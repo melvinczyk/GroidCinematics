@@ -17,11 +17,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public final class PaimonCombatDirector {
-   private static final double IMPERIAL_HALO_MIN_RANGE = 14.0D;
-   private static final double SERAPHIC_COMET_MAX_RANGE = 8.0D;
-   private static final double TELEPORT_RANGE = 26.0D;
-   private static final double TELEPORT_LANDING_DISTANCE = 6.4D;
-   private static final int TELEPORT_COOLDOWN = 120;
    private final PaimonEntity boss;
    private final EnumMap<MoveId, Integer> cooldowns = new EnumMap(MoveId.class);
    private final EnumMap<MoveId, Integer> uses = new EnumMap(MoveId.class);

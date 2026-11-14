@@ -14,7 +14,6 @@ import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.AABB;
 
 public class BigMobNodeProcessor extends WalkNodeEvaluator {
-   private static final float LINE_BIAS_STRENGTH = 0.02F;
    private double lineStartX;
    private double lineStartZ;
    private double lineGoalX;

@@ -25,9 +25,6 @@ public class SkeletonWarriorMeleeAttackGoal extends Goal {
    private final double originalSpeed = 0.3D;
    private int attackTicks = 0;
    private SkeletonWarriorMeleeAttackGoal.AttackVariant currentAttack = SkeletonWarriorMeleeAttackGoal.AttackVariant.NONE;
-   private static final int SIMPLE_DURATION = 30;
-   private static final int SIMPLE_HIT_TICK = 12;
-   private static final int SIMPLE_DASH_TICK = 8;
    private static final double ATTACK_RANGE = 5.0D;
 
    public SkeletonWarriorMeleeAttackGoal(SkeletonWarriorEntity mob, double speed, int max_cooldown, int damage_time, int dash_time) {

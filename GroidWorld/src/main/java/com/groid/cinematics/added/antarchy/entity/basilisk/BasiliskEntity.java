@@ -67,11 +67,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(BasiliskEntity.class, EntityDataSerializers.INT);
-   private static final byte ATTACK_ENTITY_EVENT = 4;
    private static final ResourceKey<Biome> FUNGAL_RESERVE = ResourceKey.create(Registries.BIOME, AntarchyPort.id("fungal_reserve"));
    private static final int DEATH_TICKS = 25;
-   private static final String TAG_HISS_COOLDOWN = "BasiliskHissCooldown";
-   private static final String TAG_PREY_PETRIFY_COOLDOWN = "BasiliskPreyPetrifyCooldown";
    private static final int ANIM_IDLE = 0;
    private static final int ANIM_WALK = 1;
    private static final int ANIM_ATTACK = 2;
@@ -80,8 +77,6 @@ public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cine
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
    private static final RawAnimation ATTACK_ANIM = RawAnimation.begin().thenPlay("attack");
    private static final RawAnimation DEATH_ANIM = RawAnimation.begin().thenPlay("death");
-   private static final float MIN_TURN_RATE_DEG_PER_TICK = 5.5F;
-   private static final float MAX_TURN_RATE_DEG_PER_TICK = 13.5F;
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private int attackAnimTicks = 0;
    private boolean attackDamagePending = false;

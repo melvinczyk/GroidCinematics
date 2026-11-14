@@ -20,7 +20,6 @@ import software.bernie.geckolib.model.DefaultedItemGeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class RoaringArmorRenderer extends GroidArmorRenderer {
-   private static final float TORSO_TO_HIP = 12.0F;
    private BakedGeoModel currentBakedModel;
    private boolean articulatedPoseApplied;
    private boolean edgeHaloOnly;

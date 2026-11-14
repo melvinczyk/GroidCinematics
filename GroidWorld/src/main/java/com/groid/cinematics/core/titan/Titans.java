@@ -440,16 +440,6 @@ public final class Titans {
         if (p != null) rise(level, e, p, s, level.getGameTime(), false);
     }
 
-    /** Dev: break a leg now ({@code /groid tremor topple}). */
-    public static boolean forceTopple(LivingEntity e) {
-        Profile p = profile(e);
-        if (p == null || !(e.level() instanceof ServerLevel level)) return false;
-        State s = STATES.computeIfAbsent(e, k -> new State());
-        if (s.downUntil > 0) return false;
-        topple(level, e, p, s, 0, level.getGameTime());
-        return true;
-    }
-
     static SoundEvent sound(ResourceLocation id) {
         SoundEvent e = ForgeRegistries.SOUND_EVENTS.getValue(id);
         return e != null ? e : SoundEvents.GENERIC_EXPLODE;

@@ -12,9 +12,6 @@ import net.minecraft.world.level.Level;
 
 public class SunkenTitanCombatGoal
 extends Goal {
-    private static final int INVALID_SCORE = -1000;
-    private static final int MIN_BASIC_SCORE = 18;
-    private static final int MIN_EPIC_SCORE = 52;
     private final TideSourcerEntity boss;
 
     public SunkenTitanCombatGoal(TideSourcerEntity boss) {

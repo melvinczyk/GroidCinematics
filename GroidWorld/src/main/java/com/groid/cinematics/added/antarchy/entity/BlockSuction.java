@@ -7,7 +7,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public final class BlockSuction {
-   private static final float MAX_EXPLOSION_RESISTANCE = 30.0F;
 
    private BlockSuction() {
    }

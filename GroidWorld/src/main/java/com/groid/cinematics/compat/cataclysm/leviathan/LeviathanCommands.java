@@ -22,23 +22,6 @@ public final class LeviathanCommands {
 
     public static void register(LiteralArgumentBuilder<CommandSourceStack> root) {
         root.then(Commands.literal("leviathan")
-                .then(Commands.literal("anim").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
-                    var pos = ctx.getSource().getPosition();
-                    var m = ctx.getSource().getLevel().getEntitiesOfClass(The_Leviathan_Entity.class, new AABB(pos, pos).inflate(96)).stream()
-                            .min(Comparator.comparingDouble(e -> e.distanceToSqr(pos))).orElse(null);
-                    if (m == null) return 0;
-                    var a = LeviathanDirector.animation(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name"));
-                    if (a == null) return 0;
-                    com.github.L_Ender.lionfishapi.server.animation.AnimationHandler.INSTANCE.sendAnimationMessage(m, a);
-                    return 1;
-                })))
-                .then(Commands.literal("clear").executes(ctx -> {
-                    // dev: every Leviathan within 300 blocks removed outright (a kill would start its death scene)
-                    var pos = ctx.getSource().getPosition();
-                    var all = ctx.getSource().getLevel().getEntitiesOfClass(The_Leviathan_Entity.class, new AABB(pos, pos).inflate(300));
-                    all.forEach(net.minecraft.world.entity.Entity::discard);
-                    return all.size();
-                }))
                 .then(Commands.literal("wake").executes(ctx -> wake(ctx.getSource())))
                 .then(Commands.literal("phase2").executes(ctx -> {
                     var pos = ctx.getSource().getPosition();

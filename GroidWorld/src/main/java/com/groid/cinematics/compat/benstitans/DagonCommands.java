@@ -21,10 +21,6 @@ public final class DagonCommands {
                     }
                     return 1;
                 }))
-                .then(Commands.literal("awake").then(Commands.argument("on", com.mojang.brigadier.arguments.BoolArgumentType.bool()).executes(ctx -> {
-                    DagonAwake.set(ctx.getSource().getLevel(), com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx, "on"));
-                    return 1;
-                })))
                 .then(Commands.literal("hp").then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100)).executes(ctx -> {
                     var m = nearest(ctx.getSource());
                     if (m == null) return 0;
@@ -34,17 +30,7 @@ public final class DagonCommands {
                 .then(Commands.literal("move").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
                     var m = nearest(ctx.getSource());
                     return m != null && DagonAttacks.force(m, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name")) ? 1 : 0;
-                })))
-                .then(Commands.literal("topple").executes(ctx -> {
-                    var m = nearest(ctx.getSource());
-                    return m != null && com.groid.cinematics.core.titan.Titans.forceTopple(m) ? 1 : 0;
-                }))
-                .then(Commands.literal("kill").executes(ctx -> {
-                    var m = nearest(ctx.getSource());
-                    if (m == null) return 0;
-                    m.kill();
-                    return 1;
-                })));
+                }))));
     }
 
     private static LivingEntity nearest(CommandSourceStack src) {

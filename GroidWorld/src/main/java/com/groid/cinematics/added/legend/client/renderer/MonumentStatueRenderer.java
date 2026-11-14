@@ -21,8 +21,6 @@ import net.minecraft.world.level.ItemLike;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class MonumentStatueRenderer extends GeoEntityRenderer<MonumentStatueEntity> {
-   private static final float ORBIT_RADIUS = 1.1F;
-   private static final float ORBIT_HEIGHT = 1.3F;
 
    public MonumentStatueRenderer(EntityRendererProvider.Context context) {
       super(context, new MonumentStatueGeoModel());

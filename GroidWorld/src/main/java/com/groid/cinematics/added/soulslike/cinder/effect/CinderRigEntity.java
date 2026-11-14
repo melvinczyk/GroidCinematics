@@ -65,7 +65,6 @@ public final class CinderRigEntity extends Entity {
    private double lerpZ;
    private float lerpYRot;
    private float lerpXRot;
-   public static final double BEAM_DROP = 1.0D;
    private int lightWaveMeter;
    private int element;
    private static final String[] ELEMENT_VARIANTS = new String[]{null, "holy", "fire", "poison", "slowness", "weakness"};
@@ -77,7 +76,6 @@ public final class CinderRigEntity extends Entity {
    private boolean burstShown;
    private static final int[][] WAVE_POINTS = new int[][]{new int[0], new int[0], {2}, {2}, {4, 6, 8}, {4, 6, 8}, {7, 9}, {7, 9}, {7, 9, 11, 13, 15}, {7, 9, 11, 13, 15}, {8, 10, 12, 14, 16}, {8, 10, 12, 14, 16}, {12}, {12}};
    private static final Map<Integer, String> CLOCK_APPEARING = Map.of(0, "invisible", 5, "default", 29, "fade_1", 45, "fade_2", 53, "fade_3", 61, "fade_4", 325, "default");
-   private static final int INCANTATION_SPIN_END = 152;
 
    public CinderRigEntity(EntityType<? extends CinderRigEntity> type, Level level) {
       super(type, level);
@@ -738,10 +736,6 @@ public final class CinderRigEntity extends Entity {
       return spawnLightWave(level, owner, (Player)null, pos, yaw, meter, element);
    }
 
-   public static CinderRigEntity spawnLightWaveForPlayer(ServerLevel level, Player caster, Vec3 pos, float yaw, int meter, int element) {
-      return spawnLightWave(level, (CinderBossEntity)null, caster, pos, yaw, meter, element);
-   }
-
    private static CinderRigEntity spawnLightWave(ServerLevel level, CinderBossEntity owner, Player caster, Vec3 pos, float yaw, int meter, int element) {
       CinderRigEntity e = new CinderRigEntity((EntityType)CinderRegistry.RIG.get(), level);
       e.entityData.set(RIG, CinderRigEntity.Rig.LIGHT_WAVE.ordinal());
@@ -1032,16 +1026,6 @@ public final class CinderRigEntity extends Entity {
       }
    }
 
-   public static void spawnFirePillarForPlayer(ServerLevel level, Player caster, Vec3 at, float damage) {
-      Vec3 floor = pillarFloor(level, at);
-      if (floor != null) {
-         CinderRigEntity e = spawnForPlayer(level, CinderRigEntity.Rig.TE_FIRE_BURST, caster, floor, 0.0F, 0.0F);
-         e.casterDamage = damage;
-         e.lifeMeter = 300;
-         e.play("big");
-      }
-   }
-
    private static Vec3 pillarFloor(ServerLevel level, Vec3 at) {
       CinderRigEntity probe = new CinderRigEntity((EntityType)CinderRegistry.RIG.get(), level);
       boolean startVoid = probe.isVoid(at);
@@ -1157,16 +1141,6 @@ public final class CinderRigEntity extends Entity {
 
    public static CinderRigEntity spawnFireWave(ServerLevel level, CinderBossEntity owner, Vec3 pos, float yaw) {
       return spawn(level, CinderRigEntity.Rig.TE_FIRE_WAVE, owner, pos, yaw, 0.0F);
-   }
-
-   public static void spawnFireWaveForPlayer(ServerLevel level, Player caster, Vec3 pos, float yaw, float damage) {
-      CinderRigEntity e = new CinderRigEntity((EntityType)CinderRegistry.RIG.get(), level);
-      e.entityData.set(RIG, CinderRigEntity.Rig.TE_FIRE_WAVE.ordinal());
-      e.casterId = caster.getUUID();
-      e.casterDamage = damage;
-      e.moveTo(pos.x, pos.y, pos.z, yaw, 0.0F);
-      e.onSummon();
-      level.addFreshEntity(e);
    }
 
    private void fireWaveFrame(int t) {

@@ -12,24 +12,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public final class BlackSunCollapseHandler extends PaimonMove {
-   private static final int TELEPORT_COUNT = 4;
    private static final int[] TELEPORT_TICKS = new int[]{14, 46, 78, 110};
-   private static final double TELEPORT_RADIUS = 14.5D;
    private static final double TELEPORT_STEP = (Math.PI / 2D);
-   private static final int ORB_TRACK_TICKS = 10;
-   private static final int ORB_IMPACT_DELAY = 30;
-   private static final int ORB_VFX_LIFE = 34;
    private static final double ORB_IMPACT_RADIUS = 1.85D;
    private static final float ORB_IMPACT_DAMAGE = 8.2F;
-   private static final int SKY_TELEPORT = 148;
-   private static final int CHARGE_START = 154;
    private static final int DROP_START = 224;
-   private static final int SPIRIT_IMPACT = 278;
-   private static final int RETURN_TICK = 296;
    private static final double SKY_HEIGHT = 20.0D;
-   private static final double HAND_OFFSET = 7.0D;
-   private static final double SPIRIT_RADIUS = 10.5D;
-   private static final float SPIRIT_DAMAGE = 18.0F;
    private final List<BlackSunCollapseHandler.OrbMine> mines = new ArrayList();
    private Vec3 orbitCenter = Vec3.ZERO;
    private Vec3 spiritOrigin = Vec3.ZERO;

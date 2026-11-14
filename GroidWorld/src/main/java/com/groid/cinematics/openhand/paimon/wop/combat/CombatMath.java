@@ -16,18 +16,6 @@ public final class CombatMath {
       return t * t * (3.0D - 2.0D * t);
    }
 
-   public static double segmentDistanceSqr(double px, double py, double pz, double ax, double ay, double az, double bx, double by, double bz) {
-      double dx = bx - ax;
-      double dy = by - ay;
-      double dz = bz - az;
-      double den = dx * dx + dy * dy + dz * dz;
-      double t = den < 1.0E-9D ? 0.0D : clamp(((px - ax) * dx + (py - ay) * dy + (pz - az) * dz) / den, 0.0D, 1.0D);
-      double x = px - (ax + t * dx);
-      double y = py - (ay + t * dy);
-      double z = pz - (az + t * dz);
-      return x * x + y * y + z * z;
-   }
-
    public static boolean segmentBox(double ax, double ay, double az, double bx, double by, double bz, double minX, double minY, double minZ, double maxX, double maxY, double maxZ, double radius) {
       double[] a = new double[]{ax, ay, az};
       double[] d = new double[]{bx - ax, by - ay, bz - az};
@@ -89,22 +77,6 @@ public final class CombatMath {
 
    public static double ringRadius(double age, double speed) {
       return 1.1D + Math.max(0.0D, age) * speed;
-   }
-
-   public static double wheelProgress(double age, double legTicks) {
-      return age <= legTicks ? clamp(age / legTicks, 0.0D, 1.0D) : clamp(2.0D - age / legTicks, 0.0D, 1.0D);
-   }
-
-   public static double flightHeight(double progress, double distance) {
-      return Math.sin(clamp(progress, 0.0D, 1.0D) * Math.PI) * Math.min(8.0D, 3.4D + Math.max(0.0D, distance) * 0.16D);
-   }
-
-   public static boolean shouldUseTransit(double distance) {
-      return distance >= 10.0D;
-   }
-
-   public static double aggressionRecovery(boolean secondPhase) {
-      return secondPhase ? 3.0D : 6.0D;
    }
 
    public static boolean leftCorpse(double corpseDistanceSqr, double displacementSqr) {

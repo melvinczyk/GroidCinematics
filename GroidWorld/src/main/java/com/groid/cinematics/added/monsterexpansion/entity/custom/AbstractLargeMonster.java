@@ -101,9 +101,6 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
    protected final int MAX_NAV_PIVOT_TICKS = 12;
    protected final Map<UUID, Float> threatMap = Maps.newHashMap();
    protected final Map<UUID, AbstractLargeMonster.ThreatModifier> temporaryThreats = new HashMap();
-   private static final float THREAT_DECAY_FACTOR = 0.98F;
-   private static final float THREAT_DECAY_FACTOR_NO_LOS = 0.95F;
-   private static final double THREAT_DECAY_RANGE_SQUARED = 1600.0D;
    protected int ignoreHighestThreatTimer = 0;
    protected boolean isProcessingPartDamage = false;
    private final Set<UUID> threatExclusions = new HashSet();
@@ -2048,8 +2045,6 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
       return AbstractLargeMonster.TrackingMode.values()[this.entityData.get(TRACKING_MODE)];
    }
 
-
-
    public final S getCurrentStaggerState() {
       int ordinal = this.entityData.get(STAGGER_STATE);
       S[] constants = (S[])(this.staggerClass.getEnumConstants());
@@ -2069,8 +2064,6 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
    public float getTargetPitch() {
       return this.entityData.get(TARGET_PITCH);
    }
-
-
 
    public boolean isApplyingQueuedDamage() {
       return this.isApplyingQueuedDamage;
@@ -2181,7 +2174,6 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
       private RelativePosition() {
       }
    }
-
 
    public static class ThreatModifier {
       public float amount;

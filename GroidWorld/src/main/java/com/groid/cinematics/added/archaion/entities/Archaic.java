@@ -4,7 +4,6 @@ import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
 
 public interface Archaic {
-    public static final int CHARGED_XP_MULTIPLIER = 20;
 
     public boolean isCharged();
 

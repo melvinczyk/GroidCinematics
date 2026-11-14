@@ -109,111 +109,22 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    private int seenAnimSerial = -1;
    private static final String ATTACK_COOLDOWN_KEY = "AttackCooldown";
    private static final String PHASE_TRANSITION_TICKS_KEY = "PhaseTransitionTicks";
-   private static final String PHASE_SUMMON_COOLDOWN_KEY = "PhaseSummonCooldown";
-   private static final String LAST_ATTACK_STATE_KEY = "LastAttackState";
-   private static final String AGGRO_TRIGGERED_KEY = "AggroTriggered";
-   private static final String WATER_ANCHOR_KEY = "WaterAnchor";
    private static final int ATTACK_NONE = 0;
    private static final int ATTACK_GRAB = 1;
-   private static final int ATTACK_SWING_LEFT = 2;
-   private static final int ATTACK_SWING_RIGHT = 3;
-   private static final int ATTACK_SLAM = 4;
-   private static final int ATTACK_BREACH = 5;
-   private static final int ANIM_NONE = 0;
    private static final int ANIM_CRY = 1;
    private static final int ANIM_GRAB = 2;
-   private static final int ANIM_SWING_LEFT = 3;
-   private static final int ANIM_SWING_RIGHT = 4;
-   private static final int ANIM_SLAM = 5;
    private static final int ANIM_DEATH = 6;
    private static final int DEATH_ANIM_TICKS = 60;
    private static final int BASE_XP_REWARD = 60;
    private static final int GLIMMER_XP_REWARD = 300;
    private static final int MINION_CAP = 12;
-   private static final double MINION_COUNT_RANGE = 64.0D;
-   private static final int ATTACK_SELECTION_RETRY_TICKS = 5;
-   private static final int GLIMMER_MINION_CAP_BONUS = 4;
-   private static final int GLIMMER_EXTRA_MINIONS = 1;
-   private static final int GLIMMER_RING_DELAY_TICKS = 15;
-   private static final double GLIMMER_RING_RADIUS = 20.0D;
-   private static final float GLIMMER_RING_DAMAGE_FRACTION = 0.5F;
-   private static final double GLIMMER_STRIKE_HEIGHT = 20.0D;
    private static final int PATROL_SEARCH_RETRY_TICKS = 10;
    private static final int ROAR_TICKS = 60;
-   private static final int PHASE_TRANSITION_TOTAL_TICKS = 60;
-   private static final int PHASE_MINION_TICK = 40;
-   private static final int COMBAT_GRACE_TICKS = 200;
-   private static final int TARGET_SWITCH_HOLD_TICKS = 100;
-   private static final double STRIKE_BAND_BELOW = 4.0D;
-   private static final double STRIKE_BAND_ABOVE = 30.0D;
    private static final double GRAB_REACH = 9.0D;
-   private static final double SWING_REACH = 11.0D;
-   private static final double SLAM_RADIUS = 16.0D;
-   private static final double SLAM_BAND_ABOVE = 22.0D;
-   private static final double SWING_ACROSS_MIDLINE = -0.1D;
-   private static final double SWING_REAR_LIMIT = -0.35D;
-   private static final int SWING_TOTAL_TICKS = 40;
-   private static final int SWING_LOCK_TICK = 35;
-   private static final int SWING_STRIKE_TICK = 24;
-   private static final int SLAM_TOTAL_TICKS = 40;
-   private static final int SLAM_LOCK_TICK = 28;
-   private static final int SLAM_STRIKE_TICK = 20;
-   private static final int GRAB_TOTAL_TICKS = 64;
-   private static final int GRAB_CLIP_DELAY = 4;
-   private static final int GRAB_LOCK_ELAPSED = 8;
-   private static final int GRAB_CAPTURE_ELAPSED = 12;
-   private static final int GRAB_RELEASE_ELAPSED = 43;
-   private static final double GRAB_CAPTURE_RADIUS = 3.0D;
-   private static final double GRAB_CAPTURE_HEIGHT = 4.0D;
    private static final double GRAB_MAX_PULL_SPEED = 1.2D;
    private static final double GRAB_CORRECTION_DISTANCE_SQR = 64.0D;
-   private static final float GRAB_BREAK_HEALTH_FRACTION = 0.04F;
-   private static final int GRAB_COOLDOWN_TICKS = 100;
-   private static final int GRAB_WHIFF_EXTRA_COOLDOWN = 20;
-   private static final int BREACH_TOTAL_TICKS = 40;
-   private static final int BREACH_COMMIT_ELAPSED = 14;
-   private static final int BREACH_ACTIVE_TICKS = 12;
-   private static final double BREACH_MAX_SPEED = 2.2D;
-   private static final double BREACH_OVERSHOOT = 6.0D;
-   private static final double BREACH_MIN_EDGE = 14.0D;
-   private static final double BREACH_MAX_EDGE = 30.0D;
-   private static final int BREACH_KITE_TICKS = 60;
-   private static final int BREACH_COOLDOWN_TICKS = 300;
-   private static final int BREACH_BLOCKED_RETRY_TICKS = 40;
-   private static final int BREACH_RECOVERY_COOLDOWN = 30;
-   private static final int BREACH_TERRAIN_EXTRA_COOLDOWN = 40;
-   private static final float ORBIT_RATE_PHASE_ONE = 0.018F;
-   private static final float ORBIT_RATE_PHASE_TWO = 0.026F;
-   private static final float ORBIT_RATE_EASE = 0.0012F;
-   private static final double ORBIT_RADIUS_PHASE_ONE = 14.0D;
-   private static final double ORBIT_RADIUS_PHASE_TWO = 11.0D;
-   private static final double ORBIT_WATER_BIAS = 0.06D;
-   private static final int DESTINATION_REFRESH_TICKS = 6;
-   private static final float COMBAT_TURN_RATE = 6.0F;
-   private static final float PATROL_TURN_RATE = 3.0F;
-   private static final float MAX_BODY_PITCH = 15.0F;
-   private static final double WATERLINE_SUBMERGE = 18.0D;
-   private static final double WATER_LEASH_RANGE = 64.0D;
-   private static final double WATER_ACQUIRE_RANGE = 56.0D;
-   private static final double PATROL_RETURN_RANGE = 32.0D;
-   private static final int WATER_SAMPLE_INTERVAL = 40;
    private static final int[] WATER_SAMPLE_RADII = new int[]{16, 32};
-   private static final double FOLLOW_RANGE_LEEWAY = 1.25D;
-   private static final int STUCK_CHECK_INTERVAL = 40;
-   private static final int STUCK_LIFT_TICKS = 40;
-   private static final int STUCK_GIVE_UP_CHECKS = 6;
-   private static final double STUCK_MIN_DISTANCE_SQR = 36.0D;
-   private static final int STRIKE_TELEGRAPH_TICKS = 25;
-   private static final int STRIKE_TELEGRAPH_TICKS_PHASE_TWO = 20;
    private static final double STRIKE_RADIUS = 3.0D;
-   private static final double STRIKE_REACH_ABOVE = 64.0D;
-   private static final int MAX_MARKED_STRIKES = 6;
-   private static final int STRIKE_NO_SKY_RETRY_TICKS = 20;
-   private static final int STORM_REFRESH_TICKS = 100;
-   private static final int STORM_DURATION_TICKS = 300;
-   private static final double DAMAGE_RANGE_FALLOFF_SPAN = 45.0D;
-   private static final double HITBOX_CREST_HEIGHT = 8.0D;
-   private static final int RANGE_FEEDBACK_INTERVAL = 20;
    private static final Map<ServerLevel, Set<UUID>> STORM_HOLDERS = new WeakHashMap();
    private static final double GLIMMER_ABANDON_RANGE = 80.0D;
    private static final int GLIMMER_ABANDON_TICKS = 600;
@@ -221,8 +132,6 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    private static final UUID PHASE_TWO_SPEED_ID = UUID.nameUUIDFromBytes("groidcinematics:antarchy_kraken_phase_two_speed".getBytes(StandardCharsets.UTF_8));
    private static final UUID PHASE_TWO_FLYING_SPEED_ID = UUID.nameUUIDFromBytes("groidcinematics:antarchy_kraken_phase_two_flying_speed".getBytes(StandardCharsets.UTF_8));
    private static final UUID PHASE_TWO_DAMAGE_ID = UUID.nameUUIDFromBytes("groidcinematics:antarchy_kraken_phase_two_damage".getBytes(StandardCharsets.UTF_8));
-   private static final double PHASE_TWO_SPEED_BONUS = 0.15D;
-   private static final double PHASE_TWO_DAMAGE_BONUS = 4.0D;
    private static final AttributeModifier PHASE_TWO_SPEED = new AttributeModifier(PHASE_TWO_SPEED_ID, "kraken_phase_two_speed", 0.15D, Operation.MULTIPLY_BASE);
    private static final AttributeModifier PHASE_TWO_FLYING_SPEED = new AttributeModifier(PHASE_TWO_FLYING_SPEED_ID, "kraken_phase_two_flying_speed", 0.15D, Operation.MULTIPLY_BASE);
    private static final AttributeModifier PHASE_TWO_DAMAGE = new AttributeModifier(PHASE_TWO_DAMAGE_ID, "kraken_phase_two_damage", 4.0D, Operation.ADDITION);
@@ -1112,30 +1021,6 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
 
    }
 
-   private void sendGrabTelegraph() {
-      if (this.grabPoint != null) {
-         Level var2 = this.level();
-         if (var2 instanceof ServerLevel) {
-            ServerLevel serverLevel = (ServerLevel)var2;
-            this.sendRing(serverLevel, this.grabPoint, 3.0D, GlimmerEchoes.particle(this, ParticleTypes.BUBBLE_POP));
-         }
-      }
-
-   }
-
-   private void tryCaptureGrab(LivingEntity target) {
-      if (this.grabPoint != null && this.canBeGrabbed(target) && this.hasClearStrike(target)) {
-         double dx = target.getX() - this.grabPoint.x;
-         double dz = target.getZ() - this.grabPoint.z;
-         if (!(dx * dx + dz * dz > 9.0D) && !(Math.abs(target.getY() - this.grabPoint.y) > 4.0D)) {
-            this.grabbedTargetId = target.getId();
-            this.grabCaptured = true;
-            this.grabBreakDamage = 0.0F;
-            target.stopRiding();
-         }
-      }
-   }
-
    private boolean canBeGrabbed(LivingEntity target) {
       if (target.isAlive() && target.getBbWidth() <= 2.5F) {
          if (!(target instanceof Player)) {
@@ -1550,41 +1435,6 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          } else {
             return side > 0.0D ? 3 : 2;
          }
-      }
-   }
-
-   private void performSwing(boolean swingRight) {
-      Level forward = this.level();
-      if (forward instanceof ServerLevel serverLevel) {
-         Vec3 var15 = this.bodyForward();
-         Vec3 right = this.bodyRight();
-         double sideSign = swingRight ? 1.0D : -1.0D;
-         float damage = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
-         Vec3 knockDir = right.scale(-sideSign);
-         AABB area = this.getBoundingBox().inflate(11.0D, 4.0D, 11.0D);
-
-         for(LivingEntity victim : serverLevel.getEntitiesOfClass(LivingEntity.class, area, this::isStrikeCandidate)) {
-            if (!(this.edgeDistance(victim) > 11.0D) && this.isWithinStrikeBand(victim, 30.0D)) {
-               Vec3 toVictim = new Vec3(victim.getX() - this.getX(), 0.0D, victim.getZ() - this.getZ());
-               if (toVictim.lengthSqr() > 1.0E-4D) {
-                  Vec3 normal = toVictim.normalize();
-                  if (right.dot(normal) * sideSign < -0.1D || var15.dot(normal) < -0.35D) {
-                     continue;
-                  }
-               }
-
-               if (this.hasClearStrike(victim) && victim.hurt(AntarchyDamageSources.krakenMauling(serverLevel, this), damage)) {
-                  victim.push(knockDir.x * 1.75D, 0.4D, knockDir.z * 1.75D);
-                  victim.hurtMarked = true;
-               }
-            }
-         }
-
-         double originDistance = (double)this.getBbWidth() * 0.5D + 5.5D;
-         Vec3 origin = this.position().add(right.scale(sideSign * originDistance));
-         double originY = this.getTarget() != null ? this.getTarget().getY() : this.getY() + 0.8D;
-         serverLevel.sendParticles(GlimmerEchoes.particle(this, ParticleTypes.SPLASH), origin.x, originY, origin.z, 24, 2.4D, 0.4D, 2.4D, 0.08D);
-         this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.2F, 0.5F);
       }
    }
 

@@ -29,19 +29,7 @@ public class DraugrOverlordMeleeAttackGoal extends Goal {
    private DraugrOverlordMeleeAttackGoal.AttackType currentAttack = DraugrOverlordMeleeAttackGoal.AttackType.NONE;
    private DraugrOverlordMeleeAttackGoal.AttackType nextAttack = DraugrOverlordMeleeAttackGoal.AttackType.NONE;
    private static final int ATTACK_RANGE = 12;
-   private static final int RUSH_DURATION = 50;
-   private static final int DOUBLE_DURATION = 70;
-   private static final int TRIPLE_DURATION = 80;
-   private static final int RUSH_DASH_TICK = 22;
-   private static final int DOUBLE_HIT_T1 = 20;
-   private static final int DOUBLE_HIT_T2 = 40;
-   private static final int TRIPLE_HIT_T1 = 16;
-   private static final int TRIPLE_HIT_T2 = 38;
-   private static final int TRIPLE_HIT_T3 = 60;
    private int distanceTickCounter = 0;
-   private static final int RUSH_TRIGGER_TICKS = 70;
-   private static final double RUSH_MIN_RANGE = 5.0D;
-   private static final double RUSH_MAX_RANGE = 16.0D;
 
    public DraugrOverlordMeleeAttackGoal(DraugrOverlordEntity mob, double speed) {
       this.mob = mob;

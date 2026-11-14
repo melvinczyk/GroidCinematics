@@ -35,10 +35,6 @@ public class RoaringArmorLayer extends GeoRenderLayer<GroidArmorItem> {
    private static final float SCALE_DECAY = 0.0F;
    private static final float SCALE_MIN = 0.8F;
    private static final float MIN_ALPHA_THRESHOLD = 0.02F;
-   private static final float PALE_STRENGTH = 0.55F;
-   private static final float PALE_R = 0.95F;
-   private static final float PALE_G = 0.97F;
-   private static final float PALE_B = 1.0F;
    private static final Map<UUID, RoaringArmorLayer.TrailState> TRAILS = new HashMap();
    private static final ResourceLocation ARMOR_TEXTURE = new ResourceLocation("groidcinematics", "textures/models/armor/roaring.png");
    private static final ResourceLocation EMISSIVE_TEXTURE = new ResourceLocation("groidcinematics", "textures/models/armor/roaring_glow.png");

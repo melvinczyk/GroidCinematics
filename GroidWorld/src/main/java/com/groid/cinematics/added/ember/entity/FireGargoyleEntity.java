@@ -151,14 +151,6 @@ public class FireGargoyleEntity extends Monster implements GeoEntity {
    private static final UUID ETERNAL_FLAME_ARMOR_UUID = UUID.fromString("3b6d142e-8054-347e-b933-e9e9dfe72b6f");
    private static final UUID ETERNAL_FLAME_ATTACK_UUID = UUID.fromString("b7757a26-a837-38b9-a2d8-6d72b8a8f793");
    private static final UUID ETERNAL_FLAME_CC_UUID = UUID.fromString("a84b2e10-859b-3a8b-8489-07b77eb1fd6c");
-   private static final String REWARD_SAVED_DATA_NAME = "ember_and_icicle_fire_gargoyle_rewards";
-   private static final long SIMULTANEOUS_DEATH_GRACE_TICKS = 100L;
-   private static final long BOSS_DEATH_ANIMATION_TICKS = 40L;
-   private static final long FULL_INVENTORY_NOTICE_COOLDOWN_TICKS = 200L;
-   private static final double REWARD_ELIGIBILITY_RADIUS = 128.0D;
-   private static final int REWARD_FRAGMENT_COUNT = 8;
-   private static final int REWARD_PRIMORDIAL_EMBER_COUNT = 1;
-   private static final int REWARD_LESSER_FLAME_COUNT = 5;
    private static final ResourceLocation FRAGMENT_ITEM_ID = new ResourceLocation("groidcinematics", "ei_gargoyle_fragment");
    private static final ResourceLocation PRIMORDIAL_EMBER_ITEM_ID = new ResourceLocation("groidcinematics", "ei_primordial_ember_item");
    private static final ResourceLocation LESSER_FLAME_ITEM_ID = new ResourceLocation("groidcinematics", "ei_lesserancestralflame");
@@ -550,18 +542,6 @@ public class FireGargoyleEntity extends Monster implements GeoEntity {
          if (var6 instanceof ServerLevel) {
             ServerLevel sLevel = (ServerLevel)var6;
             sLevel.playSound((Player)null, this.getX(), this.getY(), this.getZ(), sound, SoundSource.HOSTILE, volume, pitch);
-         }
-      }
-
-   }
-
-   private void playBossMusic(String soundName, float volume, float pitch) {
-      SoundEvent sound = (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics", "ei_" + soundName));
-      if (sound != null) {
-         Level var6 = this.level();
-         if (var6 instanceof ServerLevel) {
-            ServerLevel sLevel = (ServerLevel)var6;
-            sLevel.playSound((Player)null, this.getX(), this.getY(), this.getZ(), sound, SoundSource.RECORDS, volume, pitch);
          }
       }
 

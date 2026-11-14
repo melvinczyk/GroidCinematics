@@ -24,7 +24,6 @@ public final class PaimonScenes {
 
     public static int doorLength() { return new PaimonBeats.Door().end; }
     public static int ashLength() { return new PaimonBeats.Ash().end; }
-    public static int rebirthLength() { return new PaimonBeats.Rebirth().end; }
     public static int apotheosisLength() { return new PaimonBeats.Apotheosis().end; }
 
     private PaimonScenes() {}

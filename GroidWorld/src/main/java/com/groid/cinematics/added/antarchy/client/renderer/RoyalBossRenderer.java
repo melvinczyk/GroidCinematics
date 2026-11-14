@@ -59,12 +59,9 @@ public class RoyalBossRenderer extends GeoEntityRenderer<RoyalBossEntity> {
    private static final ResourceLocation[] GLIMMER_KING_FIRE_BEAM = glimmerBeam("king_fire");
    private static final ResourceLocation[] GLIMMER_KING_LIGHTNING_BEAM = glimmerBeam("king_lightning");
    private static final ResourceLocation[] GLIMMER_KING_ICE_BEAM = glimmerBeam("king_ice");
-   private static final float GLIMMER_ALPHA = 0.78F;
    private static final Color NORMAL_RENDER_COLOR = Color.ofRGBA(255, 255, 255, 255);
    private static final int[] QUEEN_AFTERIMAGE_COLORS = new int[]{1728012143, 1308577120, 872364882, 536815940};
    private static final int[] KING_AFTERIMAGE_COLORS = new int[]{1728043366, 1308608845, 872396078, 536841236};
-   private static final float BEAM_OUTER_RADIUS = 1.75F;
-   private static final float BEAM_INNER_RADIUS = 1.5F;
 
    public RoyalBossRenderer(EntityRendererProvider.Context context) {
       super(context, new RoyalBossModel());

@@ -15,9 +15,6 @@ import net.minecraft.world.phys.Vec3;
 import com.groid.cinematics.added.monsterexpansion.client.DistortionFieldHandler;
 
 public class SoundMineSphereParticle extends TextureSheetParticle {
-   private static final float BASE_SIZE = 0.5F;
-   private static final float TWITCH_CHANCE = 0.3F;
-   private static final float TWITCH_LERP = 0.4F;
    private final Entity targetEntity;
    private double posOffsetX;
    private double posOffsetY;

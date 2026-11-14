@@ -21,24 +21,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public final class HeavenbreakerRushHandler extends PaimonMove {
-   private static final int OBELISK_COUNT = 3;
-   private static final int INITIAL_DELAY = 120;
    private static final int ACTIVE_TICKS = 500;
    private static final int COOLDOWN_TICKS = 520;
-   private static final int FIRST_DROP = 70;
-   private static final int DROP_GAP = 80;
-   private static final int DROP_COUNT = 6;
-   private static final int FALL_TICKS = 64;
-   private static final int REFORM_DELAY = 50;
-   private static final int SHOCKWAVE_TICKS = 60;
-   private static final int SHOCKWAVE_DAMAGE_INTERVAL = 4;
-   private static final double CORNER_RADIUS = 24.0D;
    private static final double SKY_HEIGHT = 34.0D;
-   private static final double SHOCKWAVE_RADIUS = 22.0D;
-   private static final double SHOCKWAVE_WIDTH = 1.1D;
-   private static final double IMPACT_RADIUS = 3.5D;
-   private static final float IMPACT_DAMAGE = 10.0F;
-   private static final float SHOCKWAVE_DAMAGE = 6.0F;
    private static final Map<UUID, HeavenbreakerRushHandler> PASSIVES = new ConcurrentHashMap();
    private final HeavenbreakerRushHandler.Obelisk[] obelisks = new HeavenbreakerRushHandler.Obelisk[3];
    private final List<HeavenbreakerRushHandler.Shockwave> shockwaves = new ArrayList();

@@ -11,11 +11,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class AsyncSwarmFlightController {
-    private static final int PATH_RECALC_INTERVAL = 35;
-    private static final int STUCK_THRESHOLD_TICKS = 30;
-    private static final double STUCK_DISTANCE_SQ = 0.04D;
-    private static final double LOOK_AHEAD_DISTANCE = 4.0D;
-    private static final double NODE_REACHED_DISTANCE = 1.25D;
     private final Mob mob;
     private final AsyncSwarmFlightMovementExecutor movementExecutor;
     private final List<Vec3> pathNodes = new ArrayList();

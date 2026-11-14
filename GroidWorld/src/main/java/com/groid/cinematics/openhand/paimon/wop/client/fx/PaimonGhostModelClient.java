@@ -14,8 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 public final class PaimonGhostModelClient {
-   private static final int MAX_GHOSTS = 18;
-   private static final double MAX_OFFSET_SQR = 5184.0D;
    private static final Map<PaimonGhostModelClient.Key, PaimonGhostModelClient.Ghost> GHOSTS = new LinkedHashMap();
    private static boolean renderingGhost;
 
@@ -32,36 +30,6 @@ public final class PaimonGhostModelClient {
 
    public static void endGhostRender() {
       renderingGhost = false;
-   }
-
-   public static void observe(PaimonFxCast cast) {
-      if (cast != null) {
-         MoveId move = MoveId.decode(cast.packet().move());
-         int cue = cast.cue();
-         if (move == MoveId.PHANTOM_PROCESSION && (cue == 3 || cue == 4)) {
-            PaimonGhostModelClient.Kind kind = PaimonGhostModelClient.Kind.PAIMON;
-            int lifeTicks = cue == 4 ? 110 : 145;
-            PaimonEntity owner = cast.owner();
-            if (owner != null) {
-               PaimonGhostModelClient.Key key = new PaimonGhostModelClient.Key(owner.getUUID(), cast.seed(), kind);
-               if (!GHOSTS.containsKey(key)) {
-                  long now = System.currentTimeMillis();
-                  GHOSTS.put(key, new PaimonGhostModelClient.Ghost(owner.getUUID(), kind, cast.from(), cast.to(), cast.seed(), now, now + (long)lifeTicks * 50L));
-
-                  while(GHOSTS.size() > 18) {
-                     Iterator<PaimonGhostModelClient.Key> iterator = GHOSTS.keySet().iterator();
-                     if (!iterator.hasNext()) {
-                        break;
-                     }
-
-                     iterator.next();
-                     iterator.remove();
-                  }
-
-               }
-            }
-         }
-      }
    }
 
    public static List<PaimonGhostModelClient.GhostRender> rendersFor(PaimonEntity boss, float partialTick) {

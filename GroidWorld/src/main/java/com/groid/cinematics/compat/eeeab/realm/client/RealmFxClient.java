@@ -515,8 +515,4 @@ public final class RealmFxClient {
         flare(pose, buf, cam, STAR, mouth, 0.9F * flick, age * 0.2F, argb(0.7F * a, HOT));
     }
 
-    /** The eclipse bolt sprite sheet from Legendary Monsters, for the cutscene's strikes; EEEAB's surge without it. */
-    public static ResourceLocation strikeSprite(int frame) {
-        return have(ECLIPSE[Math.floorMod(frame, ECLIPSE.length)], SURGE[Math.floorMod(frame, SURGE.length)]);
-    }
 }

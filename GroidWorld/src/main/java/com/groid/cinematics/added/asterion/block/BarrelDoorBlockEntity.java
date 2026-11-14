@@ -32,7 +32,6 @@ extends BlockEntity
 implements GeoBlockEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache((GeoAnimatable)this);
     private static final float OPEN_ANGLE = 1.5707964f;
-    private static final int MOTION_TICKS = 16;
     private long motionStart;
     private float startAngle;
     private float targetAngle;

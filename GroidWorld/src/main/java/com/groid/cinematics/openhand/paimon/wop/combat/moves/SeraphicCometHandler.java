@@ -11,21 +11,7 @@ import java.util.List;
 import net.minecraft.world.phys.Vec3;
 
 public final class SeraphicCometHandler extends PaimonMove {
-   private static final int TAKEOFF_END = 18;
-   private static final int FLIGHT_START = 20;
-   private static final int FLIGHT_END = 82;
    private static final int DROP_START = 24;
-   private static final int DROP_END = 79;
-   private static final int DROP_INTERVAL = 5;
-   private static final int DROP_IMPACT_DELAY = 30;
-   private static final int DROP_VFX_LIFE = 34;
-   private static final double TAKEOFF_HEIGHT = 8.4D;
-   private static final double FLY_DISTANCE = 30.0D;
-   private static final double FLY_HEIGHT = 8.8D;
-   private static final double FLY_SIDE = 4.0D;
-   private static final double ORB_TRAIL_BACK = 1.35D;
-   private static final double ORB_TRAIL_SIDE = 0.72D;
-   private static final double ORB_TRAIL_HEIGHT = 0.95D;
    private static final double ORB_IMPACT_RADIUS = 1.85D;
    private static final float ORB_IMPACT_DAMAGE = 8.2F;
    private final List<SeraphicCometHandler.OrbDrop> drops = new ArrayList();

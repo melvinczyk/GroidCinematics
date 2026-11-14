@@ -59,9 +59,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 public final class CinderArenas {
    private static final String ACTIVE = "slb_boss_active";
    private static final Set<Marker> CENTERS = Collections.newSetFromMap(new WeakHashMap());
-   static final int MELKOR_RESUMMON_COUNT = 64;
-   static final double MELKOR_RESUMMON_RADIUS = 6.0D;
-   static final String LO_CASTLE = "lothric_castle";
    private static final String[][] LO_GUARDS = new String[][]{{"lothran_deserter", "stone_sword"}, {"lothran_deserter_2", "stone_axe"}, {"lothran_deserter_3", "stone_hoe"}, {"lothran_knight", "iron_sword"}, {"lothran_archer", "bow"}, {"lothran_black_knight", "netherite_sword"}};
 
    private CinderArenas() {
@@ -645,16 +642,6 @@ public final class CinderArenas {
             }
          }
 
-      }
-   }
-
-   public static void dropReward(CinderBossEntity boss, String name) {
-      Level stack = boss.level();
-      if (stack instanceof ServerLevel level) {
-         ItemStack stack2 = CinderItems.original(level.registryAccess(), name);
-         if (!stack2.isEmpty()) {
-            level.addFreshEntity(new ItemEntity(level, boss.getX(), boss.getY(), boss.getZ(), stack2));
-         }
       }
    }
 

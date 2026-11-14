@@ -22,12 +22,6 @@ import net.minecraft.world.entity.MobSpawnType;
 
 public class InfernalDraugrSummonAtronachGoal extends Goal {
    private final InfernalDraugrEntity draugr;
-   private static final int CAST_START = 70;
-   private static final int SUMMON_TICK = 18;
-   private static final int RESUMMON_DELAY_TICKS = 200;
-   private static final double MIN_DIST = 3.0D;
-   private static final double MAX_DIST = 4.0D;
-   private static final double CONE_DEGREES = 35.0D;
    private boolean summonedThisCycle = false;
    private boolean casting = false;
 

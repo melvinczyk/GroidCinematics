@@ -55,20 +55,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class StratosharkEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final double PATROL_SPEED = 0.95D;
-   private static final double STRAFE_SPEED = 1.2D;
    private static final double DIVE_SPEED = 1.9D;
-   private static final double RECOVERY_SPEED = 1.15D;
-   private static final double ORBIT_SPEED = 1.1D;
-   private static final double REJOIN_SPEED = 1.25D;
-   private static final int STRAFE_MIN_TICKS = 14;
-   private static final int STRAFE_MAX_TICKS = 28;
-   private static final int DIVE_RECOVERY_TICKS = 12;
-   private static final int DIVE_TOTAL_TICKS = 26;
-   private static final int PATROL_MIN_TICKS = 20;
-   private static final int PATROL_MAX_TICKS = 40;
-   private static final int FLY_SOUND_INTERVAL_TICKS = 80;
-   private static final int SHARKNADO_REFRESH_INTERVAL = 20;
-   private static final double REJOIN_SNAP_DIST_SQR = 9.0D;
    private static final int ANIM_IDLE = 0;
    private static final int ANIM_SWIM = 1;
    private static final int ANIM_ATTACK = 2;
@@ -97,7 +84,6 @@ public class StratosharkEntity extends Monster implements GeoEntity, com.groid.c
    private StratosharkEntity.SharknadoMobState sharknadoMobState = StratosharkEntity.SharknadoMobState.SOLO;
    private int nextSharknadoRefreshTick = 0;
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-   private static final int MIN_SPAWN_HEIGHT_ABOVE_TERRAIN = 16;
    // GROID: the pack's mind (StratosharkBrain, docs/ANTARCHY_OVERHAUL.md) and its clips, on their own controller
    final StratosharkBrain brain = new StratosharkBrain(this);
    private static final software.bernie.geckolib.core.animation.RawAnimation SNAP_ANIM = software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay("snap");
@@ -556,18 +542,6 @@ public class StratosharkEntity extends Monster implements GeoEntity, com.groid.c
       this.recoveryTarget = null;
       this.diveStrikeTarget = this.createDiveStrikeTarget(target);
       this.setAnimationState(2);
-   }
-
-   private boolean canStartDive(LivingEntity target) {
-      if (this.diveCooldown > 0) {
-         return false;
-      } else if (this.strafeTicks > Math.max(6, this.currentStrafeDuration / 2)) {
-         return false;
-      } else {
-         double distanceToTarget = this.distanceToSqr(target);
-         double localHeight = this.toLocal(target.position().subtract(this.position())).y;
-         return distanceToTarget >= 9.0D && distanceToTarget <= 144.0D && localHeight < -0.5D && this.hasLineOfSight(target);
-      }
    }
 
    private boolean canConnectDive(LivingEntity target) {

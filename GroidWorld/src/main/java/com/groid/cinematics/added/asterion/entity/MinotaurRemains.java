@@ -8,7 +8,6 @@ public enum MinotaurRemains {
     TORSO(8, 5),
     HEAD(0, 0);
 
-    public static final int LIMBS = 15;
     public static final int BODY = 31;
     public static final int ALL = 63;
     public final int minimumBones;

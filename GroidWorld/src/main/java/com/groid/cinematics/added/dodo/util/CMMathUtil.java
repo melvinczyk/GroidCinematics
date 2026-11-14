@@ -6,21 +6,6 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 public class CMMathUtil {
-   public static float approachSmooth(float current, float previous, float desired, float desiredSpeed, float deltaSpeed) {
-      float prevSpeed = current - previous;
-      desiredSpeed = Mth.abs(desiredSpeed);
-      desiredSpeed = current < desired ? desiredSpeed : -desiredSpeed;
-      float speed = Mth.approach(prevSpeed, desiredSpeed, deltaSpeed);
-      float speedApproachReduction = (float)(1.0D - Math.pow((double)Mth.clamp(-Mth.abs(current - desired) / Mth.abs(2.0F * desiredSpeed / deltaSpeed) + 1.0F, 0.0F, 1.0F), 4.0D));
-      speed *= speedApproachReduction;
-      return current < desired ? Mth.clamp(current + speed, current, desired) : Mth.clamp(current + speed, desired, current);
-   }
-
-   public static float approachDegreesSmooth(float current, float previous, float desired, float desiredSpeed, float deltaSpeed) {
-      float desiredDifference = Mth.degreesDifference(current, desired);
-      float previousDifference = Mth.degreesDifference(current, previous);
-      return approachSmooth(current, current + previousDifference, current + desiredDifference, desiredSpeed, deltaSpeed);
-   }
 
    public static Quaternionf quatFromRotationXYZ(float x, float y, float z, boolean degrees) {
       if (degrees) {
@@ -32,23 +17,9 @@ public class CMMathUtil {
       return (new Quaternionf()).rotationXYZ(x, y, z);
    }
 
-   public static Vec3 getOffsetPos(Entity entity, double offsetX, double offsetY, double offsetZ, float rotationX, float rotationY) {
-      Vec3 Vec3 = (new Vec3(offsetZ, offsetY, offsetX)).zRot(rotationX * ((float)Math.PI / 180F)).yRot(-rotationY * ((float)Math.PI / 180F) - ((float)Math.PI / 2F));
-      return entity.position().add(Vec3.x, Vec3.y, Vec3.z);
-   }
-
-   public static Vec3 getOffsetMotion(Entity entity, double offsetX, double offsetY, double offsetZ, float rotationX, float rotationY) {
-      return (new Vec3(offsetZ, offsetY, offsetX)).zRot(rotationX * ((float)Math.PI / 180F)).yRot(-rotationY * ((float)Math.PI / 180F) - ((float)Math.PI / 2F));
-   }
-
    public static float smin(float a, float b, float k) {
       float h = Math.max(k - Math.abs(a - b), 0.0F) / k;
       return Math.min(a, b) - h * h * k * 0.25F;
    }
 
-   public static float cullAnimationTick(int tick, float amplitude, float partialTick, int startOffset, int endAt) {
-      float i = Mth.clamp((float)tick + partialTick - (float)startOffset, 0.0F, (float)endAt);
-      float f = (float)Math.sin((double)(i / (float)endAt) * Math.PI) * amplitude;
-      return smin(f, 1.0F, 0.1F);
-   }
 }

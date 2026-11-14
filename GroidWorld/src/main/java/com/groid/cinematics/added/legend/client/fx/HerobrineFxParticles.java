@@ -31,8 +31,6 @@ import org.joml.Vector3f;
 
 public final class HerobrineFxParticles {
    private static final ResourceLocation SHEET = new ResourceLocation("groidcinematics", "textures/lb/fx/herobrine_fx.png");
-   private static final float SHEET_W = 1024.0F;
-   private static final float SHEET_H = 640.0F;
    private static final HerobrineFxParticles.Cell[] BLADE = frames(0, 0, 0, 40, 512, 40, 6);
    private static final HerobrineFxParticles.Cell CORE = HerobrineFxParticles.Cell.of(0, 240, 512, 16);
    private static final HerobrineFxParticles.Cell FLOOR = HerobrineFxParticles.Cell.of(0, 256, 512, 48);

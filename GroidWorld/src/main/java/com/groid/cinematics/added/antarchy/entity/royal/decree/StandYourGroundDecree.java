@@ -10,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public final class StandYourGroundDecree implements RoyalDecree {
-   private static final double ALLOWED_DRIFT = 6.0D;
    private final Map<UUID, Vec3> anchors = new HashMap();
 
    public String translationKey() {

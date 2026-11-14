@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Set;
 
 public final class Attack {
-    public static final double DEFAULT_COOLDOWN_SECONDS = 12.0;
     private final String id;
     private final String animationName;
     private final double animationLength;

@@ -25,8 +25,6 @@ import org.joml.Matrix4f;
 
 public final class PaimonArenaAuroraVfxClient {
    private static final Map<UUID, PaimonArenaAuroraVfxClient.Arena> ARENAS = new HashMap();
-   private static final int BLACK_RED = 1507849;
-   private static final int DEEP_RED = 6358547;
    private static final int CRIMSON = 13897777;
    private static final int RED = 16724304;
    private static final int GOLD = 16761672;

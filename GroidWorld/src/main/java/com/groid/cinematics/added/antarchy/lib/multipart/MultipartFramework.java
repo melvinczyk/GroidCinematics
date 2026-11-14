@@ -10,17 +10,12 @@ import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Nullable;
 
 public final class MultipartFramework {
-   private static final double MAX_ATTACK_DISTANCE_SQR = 10000.0D;
    private static final AtomicInteger NEXT_CLIENT_PART_ID = new AtomicInteger();
    private static boolean warnedMissingFactory;
    @Nullable
    private static MultipartFramework.@Nullable PartFactory partFactory = (owner, partIndex, spec) -> new MultipartPartEntity((Entity)owner, owner, partIndex, spec);   // GROID: the Forge side's factory, set here
 
    private MultipartFramework() {
-   }
-
-   public static void setPartFactory(MultipartFramework.PartFactory factory) {
-      partFactory = (MultipartFramework.PartFactory)Objects.requireNonNull(factory, "factory");
    }
 
    public static Entity[] createMultipartParts(MultipartEntityOwner owner) {

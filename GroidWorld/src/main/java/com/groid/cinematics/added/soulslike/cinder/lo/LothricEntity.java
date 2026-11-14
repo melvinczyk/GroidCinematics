@@ -75,10 +75,7 @@ public final class LothricEntity extends CinderBossEntity {
    private LivingEntity jumpTarget;
    private final Set<String> cuedThisTick = new HashSet();
    private int cueTick = -1;
-   private static final int SPIN_TURN_TIMEOUT = 100;
    private int spinTicksSinceTurn;
-   static final double DETECT_RADIUS_CASTLE = 10.0D;
-   static final double DETECT_RADIUS_STANDALONE = 15.0D;
 
    public LothricEntity(EntityType<? extends Monster> type, Level level) {
       super(type, level, CLIPS);

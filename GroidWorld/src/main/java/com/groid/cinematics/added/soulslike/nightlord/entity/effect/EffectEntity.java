@@ -24,11 +24,6 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class EffectEntity
 extends Entity
 implements GeoEntity {
-    public static final int VARIANT_SHOCKWAVE = 0;
-    public static final int VARIANT_STRIKE = 1;
-    public static final int VARIANT_FIRE_WAVE = 2;
-    private static final int LIGHTNING_FRAMES = 15;
-    private static final int FIRE_WAVE_FRAMES = 23;
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(EffectEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_FRAME = SynchedEntityData.defineId(EffectEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_IMPACT = SynchedEntityData.defineId(EffectEntity.class, (EntityDataSerializer)EntityDataSerializers.BOOLEAN);

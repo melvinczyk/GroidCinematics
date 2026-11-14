@@ -29,9 +29,6 @@ public class Whettled extends AbstractDraconianSwarmEntity implements CombatBody
     private static final EntityDataAccessor<Float> DATA_HORN_CHARGE_YAW = SynchedEntityData.defineId(Whettled.class, EntityDataSerializers.FLOAT);
     private static final String MOVEMENT_CONTROLLER = "movement";
     private static final String ACTION_CONTROLLER = "action";
-    private static final String EYE_CONTROLLER = "eyes";
-    private static final String CLAW_TRIGGER = "clawattack";
-    private static final String HORN_TRIGGER = "movehornattack";
     private static final String DIE_TRIGGER = "die";
     private static final String SPAWN_TRIGGER = "spawn";
     private static final RawAnimation IDLE_MOVE = RawAnimation.begin().thenLoop("whettled.animation.idleandslowmove");

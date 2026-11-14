@@ -1,6 +1,6 @@
 # The settings screen (`/groid config`)
 
-An operator opens it with `/groid` or `/groid config` (permission 2). It lists every setting of `CineConfig` and every move's damage, and changes them
+An operator opens it with `/groid` or `/groid config` (permission 2). It lists the settings of `CineConfig` an operator uses and every move's damage, and changes them
 **while the game runs**: a switch or a box per setting (Enter, or clicking away, applies), a reset to the default beside it, a search box over every
 section, a tooltip with the full description and the default. The server checks the player is an operator, validates the value against the setting's range,
 sets it and saves the config file; the screen shows what came of it along the foot. Nothing is cached anywhere (no setting is read into a static), so a change
@@ -9,19 +9,27 @@ holds from the next time the game asks. A setting that only takes hold after a r
 
 ## Tabs
 
-Settings are placed by what they do, not by mod or boss (`ConfigSync.group`, the order in `ConfigSync.TABS` and `GROUPS`):
+Settings are placed by what they do, not by mod or boss: one table, `ConfigSync.PLACES` ("Tab > Group", then the settings in the order shown). Eight tabs, so
+the list down the left never scrolls:
 
 | Tab | Holds |
 |---|---|
-| Cinematics | every boss cutscene's switch, cutscene range, boss barks, Helvar's voice |
-| World events | Helvar's nights (the Eye, the Fetching, Heralds, the King), his host and banners, soul riders and heat, envoys, camps, soul clones, the Calling, the Hunt, Tremorzilla's spawns |
-| Stages | the thresholds and switches that decide when each stage of the story begins |
+| Cinematics | the master switch, cutscene range, boss barks, every boss cutscene's switch, Helvar's voice |
+| Helvar's world | his nights (the Eye, the Fetching, Heralds, the King), host and banners, soul riders, envoys, camps, soul clones |
+| World events | the Open Hand (the Calling, caravans and pilgrims, Paimon and the cult), the Hunt, the titans' spawns and size, the wilds |
 | Wisp | visits and manner, voice and brain |
+| Memory | orbs, and what an orb opens |
 | Armor & weapons | damage scaling, then every move of every armor and weapon (see below) |
-| Boss fights | the apex bosses' damage caps (`docs/DAMAGE_CAPS.md`), Azazel's hardness, the Open Hand's bodies, Tremorzilla's size |
-| Safety & logs | mob griefing, the death trace |
+| Boss fights | damage caps (`docs/DAMAGE_CAPS.md`), fight reworks, fight tracking, boss move strength |
+| Server | mob griefing, the death trace |
 
-A setting a new section adds that `group` does not name lands in **Other** until it is placed.
+**What is listed (0.240.0).** Every switch, and of the numbers only the ones an operator reaches for: how often (`...Chance`), how long between
+(`...Cooldown...`), how hard (`...Hardness`, `...Strength`, sizes) and a few thresholds. The other 77 (multipliers, seconds, ranges, scales, lists) are tuning:
+they are still in `config/groidcinematics-common.toml` and read live, but the screen does not show them. To list one, add its name to `PLACES`.
+A switch nobody placed shows under **Other** until it is placed.
+
+**Folding.** A tab with more than 14 settings opens with its groups folded (`+ Nights (12)`); click a group's header to open or fold it. A search lists
+everything it finds, unfolded.
 
 ## Move damage
 

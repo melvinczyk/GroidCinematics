@@ -5,7 +5,6 @@ package com.groid.cinematics.added.devourer.client.sound;
  * port, so there is nothing to analyse: this keeps the same calls and answers with a slow synthetic pulse, so those visuals still breathe without music.
  */
 public final class DogMusicAnalysis {
-    public static final int SPECTRUM_BARS = 128;
 
     private DogMusicAnalysis() {}
 

@@ -46,7 +46,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class ChargeAttack
 extends SkarrnAttack {
-    private static final double TOP_SPEED = 0.75;
     private static final float STEER = 1.2f;
     private Stage stage;
     private int age;

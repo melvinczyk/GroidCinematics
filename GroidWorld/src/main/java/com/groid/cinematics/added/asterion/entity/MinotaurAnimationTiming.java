@@ -3,13 +3,8 @@ package com.groid.cinematics.added.asterion.entity;
 import com.groid.cinematics.added.asterion.port.compat.MathCompat;
 
 public final class MinotaurAnimationTiming {
-    public static final double WALK_LENGTH = 2.439;
-    public static final double RUN_LENGTH = 1.343;
-    public static final double ROAR_SOUND_SECONDS = 2.75;
-    public static final int AXE_RELEASE = 15;
     public static final int[] COMBO_HITS = new int[]{19, 33, 46};
     public static final int[] SWORD_COMBO_HITS = new int[]{18, 42};
-    public static final int PUNCH_SINGLE_HIT = 25;
     public static final Track CLEAVE = MinotaurAnimationTiming.track(48, 2.3864, 18.0, 0.9091);
     public static final Track CHOP = MinotaurAnimationTiming.track(40, 1.9583, 26.0, 1.25);
     public static final Track SLAM = MinotaurAnimationTiming.track(44, 1.9583, 26.0, 1.25);
@@ -27,11 +22,6 @@ public final class MinotaurAnimationTiming {
     public static final Track SHEATHE_SWORD = MinotaurAnimationTiming.track(24, 1.5417, new double[0]);
     public static final Track SHEATHE_AXE = MinotaurAnimationTiming.track(20, 1.0, new double[0]);
     public static final Track ROAR = MinotaurAnimationTiming.track(150, 7.4713, new double[0]);
-    public static final int ENTRY_CAMERA_TICKS = 50;
-    public static final int ENTRY_BREAK_TICK = 162;
-    public static final int ENTRY_WALK_END_TICK = 190;
-    public static final int ENTRY_END_TICK = 290;
-    public static final float ENTRY_ROAR_PITCH = 1.5f;
     public static final Track ENTRY_ROAR = new Track(new double[]{0.0, 190.0, 210.0, 290.0}, new double[]{0.0, 0.0, 2.75, 7.4713});
     public static final Track FIRE_ROAR = new Track(new double[]{0.0, 18.0, 24.0, 78.0, 92.0, 108.0}, new double[]{0.0, 2.5862, 3.0172, 5.364, 6.1303, 7.4713});
     public static final Track BELCH = MinotaurAnimationTiming.track(65, 3.25, new double[0]);

@@ -8,9 +8,6 @@ import com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity;
 import net.minecraft.world.phys.Vec3;
 
 public final class FinalSentenceHandler extends PaimonMove {
-   private static final int VERDICTS = 12;
-   private static final int FIRST_WARNING = 46;
-   private static final int VERDICT_GAP = 8;
    private static final int IMPACT_DELAY = 7;
    private final Vec3[] verdictEnd = new Vec3[12];
    private final Vec3[] verdictStart = new Vec3[12];

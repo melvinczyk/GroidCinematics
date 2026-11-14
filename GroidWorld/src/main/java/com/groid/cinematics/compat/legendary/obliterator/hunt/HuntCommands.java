@@ -19,14 +19,6 @@ public final class HuntCommands {
                     if (Mark.hunted(p)) Pursuers.due(p, 5);
                     return say(ctx.getSource(), "Mark " + Mark.get(p));
                 })))
-                .then(Commands.literal("watcher").executes(ctx -> {
-                    ServerPlayer p = ctx.getSource().getPlayerOrException();
-                    return say(ctx.getSource(), Watchers.spawn(p.serverLevel(), p, 12, 20) != null ? "A Watcher drifts in." : "No room for a Watcher.");
-                }))
-                .then(Commands.literal("pursuer").executes(ctx -> {
-                    ServerPlayer p = ctx.getSource().getPlayerOrException();
-                    return say(ctx.getSource(), Pursuers.spawn(p.serverLevel(), p, false, 18, 26) != null ? "A Pursuer opens a rift." : "No floor for a Pursuer.");
-                }))
                 .then(Commands.literal("alpha").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     return say(ctx.getSource(), Pursuers.spawn(p.serverLevel(), p, true, 18, 26) != null ? "The Alpha comes." : "No floor for the Alpha.");
@@ -57,19 +49,6 @@ public final class HuntCommands {
                     HuntState.end(ctx.getSource().getServer());
                     Pursuers.endAll(ctx.getSource().getServer());
                     return say(ctx.getSource(), "The Obliterator is dead (as far as the Hunt knows): it is over.");
-                }))
-                .then(Commands.literal("lance").executes(ctx -> {
-                    ServerPlayer p = ctx.getSource().getPlayerOrException();
-                    return say(ctx.getSource(), HuntEntities.spawn(p.serverLevel(), p, HuntEntities.LANCE, 18, 26, false) != null ? "A Sky Lance rises." : "No floor for a Sky Lance (or GeckoLib is missing).");
-                }))
-                .then(Commands.literal("drone").executes(ctx -> {
-                    ServerPlayer p = ctx.getSource().getPlayerOrException();
-                    return say(ctx.getSource(), HuntEntities.spawn(p.serverLevel(), p, HuntEntities.DRONE, 8, 12, true) != null ? "A Seeker Drone arrives." : "No room for a Seeker Drone (or GeckoLib is missing).");
-                }))
-                .then(Commands.literal("veil").executes(ctx -> {
-                    ServerPlayer p = ctx.getSource().getPlayerOrException();
-                    Mark.veil(p, p.level().getGameTime() + 20 * 60);
-                    return say(ctx.getSource(), "Veiled for a minute.");
                 }))
                 .then(Commands.literal("status").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();

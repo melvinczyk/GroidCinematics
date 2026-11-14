@@ -13,19 +13,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 public final class ImperialHaloBarrageHandler extends PaimonMove {
-   private static final int SPEAR_COUNT = 5;
-   private static final int FIRST_LAUNCH = 22;
-   private static final int LAUNCH_GAP = 14;
-   private static final int FLIGHT_TICKS = 54;
-   private static final int FULL_HOMING_TICKS = 22;
-   private static final int SOFT_HOMING_TICKS = 32;
-   private static final int CAST_RELEASE_TICK = 44;
-   private static final double SPEAR_LENGTH = 5.25D;
-   private static final double SPEAR_SPEED_MIN = 0.82D;
-   private static final double SPEAR_SPEED_MAX = 1.68D;
    private static final double HIT_RADIUS = 0.5D;
    private static final float SPEAR_DAMAGE = 10.5F;
-   private static final double FORMATION_BACK = 4.9D;
    private static final double[] SIDE_OFFSETS = new double[]{-4.25D, -2.15D, 0.0D, 2.15D, 4.25D};
    private static final double[] UP_OFFSETS = new double[]{0.1D, 1.22D, 1.82D, 1.22D, 0.1D};
    private static final double[] BACK_OFFSETS = new double[]{0.52D, 0.16D, -0.1D, 0.16D, 0.52D};

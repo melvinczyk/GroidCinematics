@@ -15,8 +15,6 @@ import net.minecraft.world.phys.Vec3;
 public final class LegendExecution {
    public static final int TICKS = 46;
    public static final int FREEZE = 6;
-   public static final int CINEMA_OFF = 28;
-   public static final float OPEN_DAMAGE = 1.5F;
    private final Mob boss;
    public final LegendExecution.Tier tier;
    private boolean used;

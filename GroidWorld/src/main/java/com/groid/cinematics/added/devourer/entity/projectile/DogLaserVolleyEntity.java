@@ -32,11 +32,7 @@ import net.minecraftforge.network.NetworkHooks;
 public class DogLaserVolleyEntity
 extends Entity
 implements IEntityAdditionalSpawnData {
-    public static final float BIG_BEAM_DAMAGE_MULT = 1.75f;
     public static final int FADE_TICKS = 8;
-    public static final int DECEPTIVE_REFIRE_GAP = 4;
-    public static final int TRIPLE_REFIRE_GAP = -6;
-    public static final float DECEPTIVE_TELEGRAPH_VISIBLE = 0.55f;
     private List<Beam> beams = List.of();
     private int telegraphTicks = 30;
     private int fireTicks = 15;

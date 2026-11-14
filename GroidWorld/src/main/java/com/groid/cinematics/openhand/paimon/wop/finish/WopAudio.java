@@ -52,14 +52,6 @@ public final class WopAudio {
 
    }
 
-   public static void privateCue(ServerPlayer player, String id) {
-      SoundEvent sound = SoundEvent.createVariableRangeEvent(new ResourceLocation("groidcinematics", "paimon." + id))   /* GROID: our copies of his sounds */;
-      if (sound != null) {
-         player.playNotifySound(sound, SoundSource.PLAYERS, 0.45F, 1.0F);
-      }
-
-   }
-
    public static void moveStart(Entity boss, String name) {
       String upper = name.toUpperCase(Locale.ROOT);
       String id = upper.contains("KNEEL") ? "edict" : (!upper.contains("FINAL") && !upper.contains("SENTENCE") ? (upper.contains("HORIZON") ? "beam_charge" : (upper.contains("COMET") ? "comet" : (upper.contains("HALO") ? "halo" : (upper.contains("PHANTOM") ? "phantom" : (!upper.contains("CLEAVE") && !upper.contains("SLASH") ? (upper.contains("RUSH") ? "rush" : (!upper.contains("STORM") && !upper.contains("RANCOR") ? (!upper.contains("SPEAR") && !upper.contains("LANCE") ? (upper.contains("BLAZING") ? "fire_cast" : (!upper.contains("THRONE") && !upper.contains("SLAM") ? "cast" : "slam_charge")) : "spear") : "storm")) : "blade_draw"))))) : "verdict");

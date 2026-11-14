@@ -1052,25 +1052,6 @@ public final class Wisps {
         };
     }
 
-    /** Test: the storage at {@code pos} is theirs (as if they had opened it). */
-    public static boolean testOwn(ServerPlayer p, BlockPos pos) {
-        if (!(p.level() instanceof ServerLevel l)) return false;
-        WispOwned.get(l).claim(l, pos, p.getUUID());
-        return true;
-    }
-
-    /** Test: pretends they died here, just now. */
-    public static void testGrave(ServerPlayer p) {
-        CompoundTag g = new CompoundTag();
-        g.putString("Dim", p.level().dimension().location().toString());
-        g.putInt("X", p.getBlockX() + 60);
-        g.putInt("Y", p.getBlockY() - 8);
-        g.putInt("Z", p.getBlockZ() - 40);
-        g.putLong("T", p.getServer().overworld().getGameTime() - 20 * 60 * 2);
-        g.putString("Cause", "a Zombie");
-        p.getPersistentData().put(GRAVE, g);
-    }
-
     // ---------------------------------------------------------------- whose storage
 
     @SubscribeEvent

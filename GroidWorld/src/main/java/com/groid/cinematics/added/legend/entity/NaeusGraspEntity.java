@@ -29,8 +29,6 @@ public class NaeusGraspEntity extends Mob {
    private static final EntityDataAccessor<Integer> DATA_OWNER = SynchedEntityData.defineId(NaeusGraspEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> DATA_VICTIM = SynchedEntityData.defineId(NaeusGraspEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> DATA_GRIP = SynchedEntityData.defineId(NaeusGraspEntity.class, EntityDataSerializers.BOOLEAN);
-   public static final double HOLD_OFFSET = 0.8D;
-   public static final double HOLD_HEIGHT = 0.95D;
    private int undriven;
    public ServerPlayer victim;
    public float angle;

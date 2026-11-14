@@ -35,9 +35,6 @@ import net.minecraftforge.network.NetworkHooks;
 public final class GeometryEffectEntity
 extends Entity {
     public static final int PORTAL = 8;
-    public static final int SEGMENT_RUPTURE = 9;
-    public static final int DEFEAT_NOVA = 10;
-    public static final int CYCLONE_WAKE = 11;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(GeometryEffectEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(GeometryEffectEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(GeometryEffectEntity.class, (EntityDataSerializer)EntityDataSerializers.INT);

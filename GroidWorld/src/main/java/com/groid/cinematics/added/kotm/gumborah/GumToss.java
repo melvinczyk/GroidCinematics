@@ -12,9 +12,6 @@ import org.joml.Matrix4f;
 public final class GumToss {
    public static final int ACTION = 19;
    static final int GRAB_T = 19;
-   static final int RELEASE_T = 42;
-   static final int LAUGH_T = 61;
-   static final int END_T = 64;
    private static final Map<KingGumborahEntity, GumToss.St> STATES = new WeakHashMap();
    private static boolean clientHooked;
    private static Field lastHurt;

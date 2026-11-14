@@ -28,7 +28,5 @@ public class ACNetwork {
 
     public static void sendToAll(Object packet) { CHANNEL.send(PacketDistributor.ALL.noArg(), packet); }
 
-    public static void sendToTrackingPlayers(Entity entity, Object packet) { CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), packet); }
-
     public static void sendToPlayer(ServerPlayer player, Object packet) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet); }
 }

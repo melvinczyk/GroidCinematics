@@ -7,7 +7,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public final class CavarynBurrowingMobBehavior {
-   private static final int MAX_UPWARD_SEARCH = 8;
 
    private CavarynBurrowingMobBehavior() {
    }

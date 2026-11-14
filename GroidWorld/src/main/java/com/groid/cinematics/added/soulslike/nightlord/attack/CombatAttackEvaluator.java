@@ -16,10 +16,6 @@ import org.slf4j.Logger;
 
 public class CombatAttackEvaluator {
     private static final Logger LOG = LogUtils.getLogger();
-    private static final int MAX_COMBO = 5;
-    private static final float EARLY_RECOVERY_CHANCE = 0.33f;
-    private static final int JUMP_BACKS_BEFORE_KAMEHAMEHA = 3;
-    private static final int ATTACKS_BETWEEN_TELEPORTS = 5;
     private final Random random = new Random();
     private final Map<String, Integer> readyAtTick = new HashMap<String, Integer>();
     private final Map<String, Integer> lastUsedTick = new HashMap<String, Integer>();
@@ -28,9 +24,6 @@ public class CombatAttackEvaluator {
     private int consecutiveJumpBacks;
     private int attacksSinceTeleport = 5;
     private Attack forcedNextAttack;
-    private static final int PHASE_1_COMBO = 1;
-    private static final float THRUST_AFTER_BACKFLIP_CHANCE = 1.0f;
-    private static final float LEAP_AFTER_JUMP_BACK_CHANCE = 1.0f;
     private static final Set<String> FOLLOW_UPS_AFTER_JUMP_BACK = Set.of("soc_gael", "aw_gael", "aw_gael2", "soc_lightning_jump", "soc_lightning_catch");
 
     public boolean hasForcedAttack() {

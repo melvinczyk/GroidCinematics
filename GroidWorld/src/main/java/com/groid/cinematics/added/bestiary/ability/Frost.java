@@ -75,8 +75,6 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public final class Frost {
-    static final int SHUT = 50;
-    static final int SHATTER_BONUS = 4;
     private static final Map<UUID, Shell> SHUT_IN = new HashMap<UUID, Shell>();
 
     private Frost() {

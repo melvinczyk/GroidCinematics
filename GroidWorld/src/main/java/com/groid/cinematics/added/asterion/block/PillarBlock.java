@@ -36,7 +36,6 @@ import javax.annotation.Nullable;
 
 public final class PillarBlock
 extends BaseEntityBlock {
-    public static final int MODEL_HEIGHT = 27;
     public static final IntegerProperty COLUMN = IntegerProperty.create((String)"column", (int)0, (int)2);
     public static final IntegerProperty ROW = IntegerProperty.create((String)"row", (int)0, (int)26);
     public static final IntegerProperty DEPTH = IntegerProperty.create((String)"depth", (int)0, (int)2);

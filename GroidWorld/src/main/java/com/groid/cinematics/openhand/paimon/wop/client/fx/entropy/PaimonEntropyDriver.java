@@ -36,7 +36,6 @@ import org.lwjgl.opengl.GL33C;
 
 // GROID: registered by WopBoot (only with GeckoLib), not by this annotation
 public final class PaimonEntropyDriver {
-   private static final String ASSET = "groidcinematics:shaders/entropy/";
    private static final GlState STATE = new GlState();
    private static ShaderProgram surface;
    private static ShaderProgram down;
@@ -491,18 +490,6 @@ public final class PaimonEntropyDriver {
 
    public static String status() {
       return "Paimon Entropy: casts=" + PaimonVfxClient.snapshot().size() + ", surfaces=" + lastSurfaces + ", worldFrames=" + frames + ", realm=" + RealmClient.active() + ", error=" + (error.isBlank() ? "none" : error);
-   }
-
-   @SubscribeEvent
-   public static void commands(RegisterClientCommandsEvent event) {
-      event.getDispatcher().register((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("paimonvfx").then(Commands.literal("status").executes((c) -> {
-         ((CommandSourceStack)c.getSource()).sendSuccess(() -> Component.literal(status()), false);
-         return 1;
-      }))).then(Commands.literal("reload").executes((c) -> {
-         reload();
-         ((CommandSourceStack)c.getSource()).sendSuccess(() -> Component.literal("Paimon shaders will reload on the next world frame."), false);
-         return 1;
-      })));
    }
 
    // GROID: registered by WopBoot (only with GeckoLib), not by this annotation

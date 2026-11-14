@@ -21,26 +21,6 @@ final class CataclysmClient {
     private CataclysmClient() {}
 
     static void init(IEventBus modBus) {
-        String shotMode = com.groid.cinematics.cinema.dev.AutoShot.mode();
-        if (shotMode.startsWith("maledictus") && !shotMode.equals("maledictus")) {
-            // a performance filmed on its own: a flat world, nothing else in it
-            com.groid.cinematics.cinema.dev.AutoShot.world = "maledictus_flat";
-            com.groid.cinematics.cinema.dev.AutoShot.flat = true;
-        }
-        if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("remnant")) {
-            // a fresh superflat world each run (delete run/saves/remnant_flat first): the whole Cursed Pyramid placed clean in it
-            com.groid.cinematics.cinema.dev.AutoShot.world = "remnant_flat";
-            com.groid.cinematics.cinema.dev.AutoShot.flat = true;
-            com.groid.cinematics.cinema.dev.AutoShot.deepFlat = true;
-        }
-        if (com.groid.cinematics.cinema.dev.AutoShot.mode().equals("scyllareal")) {
-            com.groid.cinematics.cinema.dev.AutoShot.world = "scylla_real";
-        } else if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("scylla")) {
-            // a fresh superflat world each run (delete run/saves/scylla_flat first): the whole Acropolis placed clean in it
-            com.groid.cinematics.cinema.dev.AutoShot.world = "scylla_flat";
-            com.groid.cinematics.cinema.dev.AutoShot.flat = true;
-            com.groid.cinematics.cinema.dev.AutoShot.deepFlat = true;
-        }
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after Cataclysm's own setup has registered its renderer, so ours replaces it
             EntityRenderers.register(ModEntities.IGNIS.get(), IgnisCineRenderer::new);

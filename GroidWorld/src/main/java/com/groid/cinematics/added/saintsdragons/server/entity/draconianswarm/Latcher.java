@@ -19,11 +19,8 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class Latcher extends AbstractDraconianSwarmEntity {
-    private static final double BITE_EXTRA_REACH = 1.25D;
     private static final String MOVEMENT_CONTROLLER = "movement";
     public static final String ACTION_CONTROLLER = "action";
-    public static final String BITE_TRIGGER = "bite";
-    public static final String BITE_MOVE_TRIGGER = "bite_move";
     public static final String DIE_TRIGGER = "die";
     public static final String SPAWN_TRIGGER = "spawn";
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("latcher.animation.idle");

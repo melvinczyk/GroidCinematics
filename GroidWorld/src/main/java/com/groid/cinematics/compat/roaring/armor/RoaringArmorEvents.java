@@ -45,16 +45,10 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public class RoaringArmorEvents {
-   public static final int KAIZO_PARRY_DURATION_TICKS = 20;
-   public static final int KAIZO_PARRY_COOLDOWN_TICKS = 80;
-   private static final String KAIZO_PARRY_END_TICK = "GroidKaizoArmorParryEnd";
-   private static final String KAIZO_REFLECTED_BY = "GroidKaizoReflectedBy";
-   private static final String KAIZO_REFLECTED_AT = "GroidKaizoReflectedAt";
    private static final ResourceKey<DamageType> ROARING_DARK_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("roaring", "dark"));
    private static final ResourceLocation GUARD_ACTIVATE_SOUND = new ResourceLocation("roaring", "entity.knight.summon_blade");
    private static final ResourceLocation GUARD_END_SOUND = new ResourceLocation("roaring", "item.roaring_blade.strong_shoot");
    private static final ResourceLocation GUARD_READY_SOUND = new ResourceLocation("roaring", "item.pie.heal");
-   private static final int SHADED_DURATION_TICKS = 100;
 
    @SubscribeEvent(
       priority = EventPriority.HIGHEST

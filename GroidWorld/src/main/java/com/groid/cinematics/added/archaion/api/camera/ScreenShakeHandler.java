@@ -24,14 +24,6 @@ public class ScreenShakeHandler {
         }
     }
 
-    public static void modifyCameraAngles(ViewportEvent.ComputeCameraAngles event) {
-        for (Instance instance : shakesList) {
-            float[] offsets = instance.getOffsets(event.getPartialTick());
-            event.setPitch(event.getPitch() + offsets[0]);
-            event.setYaw(event.getYaw() + offsets[1]);
-        }
-    }
-
     public static class Instance {
         public float intensity;
         public float maxDuration;

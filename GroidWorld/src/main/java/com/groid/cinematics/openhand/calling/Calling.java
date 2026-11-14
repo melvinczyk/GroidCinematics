@@ -1113,20 +1113,6 @@ public final class Calling {
         return false;
     }
 
-    /** Dev: breaks one standing seal as if by a player. */
-    public static boolean breakSeal(MinecraftServer server) {
-        ServerLevel ow = server.overworld();
-        for (Site s : data(ow).sites) {
-            if (s.phase != Phase.RITE && s.phase != Phase.CALLED) continue;
-            for (int i = 0; i < s.seals.size(); i++) if (s.up.get(i)) {
-                sealBroken(ow, s, i, null);
-                data(ow).setDirty();
-                return true;
-            }
-        }
-        return false;
-    }
-
     /** Dev: ends every altar (the land is given back). */
     public static int clear(MinecraftServer server) {
         ServerLevel ow = server.overworld();
@@ -1145,13 +1131,4 @@ public final class Calling {
         return plant(ow, g);
     }
 
-    /** Dev: the grown radius, so a test need not wait. */
-    public static boolean growTo(MinecraftServer server, double r) {
-        for (Site s : data(server.overworld()).sites) if (s.phase == Phase.CALLED) {
-            s.radius = r;
-            s.calledAt = server.overworld().getGameTime() - (long) ((r - 12) / Math.max(1, CineConfig.HAND_CALLING_RADIUS.get() - 12) * CineConfig.HAND_CALLING_GROW_SECONDS.get() * 20);
-            return true;
-        }
-        return false;
-    }
 }

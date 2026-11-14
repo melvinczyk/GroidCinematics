@@ -33,27 +33,8 @@ public final class PacketDistributor {
         PacketDistributor.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), payload, more);
     }
 
-    public static void sendToAllPlayers(CustomPacketPayload payload, CustomPacketPayload ... more) {
-        if (Server.get() == null) {
-            return;
-        }
-        PacketDistributor.send(net.minecraftforge.network.PacketDistributor.ALL.noArg(), payload, more);
-    }
-
-    public static void sendToPlayersInDimension(ServerLevel level, CustomPacketPayload payload, CustomPacketPayload ... more) {
-        PacketDistributor.send(net.minecraftforge.network.PacketDistributor.DIMENSION.with(() -> ((ServerLevel)level).dimension()), payload, more);
-    }
-
     public static void sendToPlayersNear(ServerLevel level, ServerPlayer except, double x, double y, double z, double radius, CustomPacketPayload payload, CustomPacketPayload ... more) {
         PacketDistributor.send(net.minecraftforge.network.PacketDistributor.NEAR.with(() -> new net.minecraftforge.network.PacketDistributor.TargetPoint(except, x, y, z, radius, level.dimension())), payload, more);
-    }
-
-    public static void sendToPlayersTrackingEntity(Entity entity, CustomPacketPayload payload, CustomPacketPayload ... more) {
-        PacketDistributor.send(net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY.with(() -> entity), payload, more);
-    }
-
-    public static void sendToPlayersTrackingEntityAndSelf(Entity entity, CustomPacketPayload payload, CustomPacketPayload ... more) {
-        PacketDistributor.send(net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), payload, more);
     }
 
     private static void send(net.minecraftforge.network.PacketDistributor.PacketTarget to, CustomPacketPayload payload, CustomPacketPayload ... more) {

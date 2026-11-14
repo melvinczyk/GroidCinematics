@@ -171,31 +171,6 @@ public class AnimationPlayer {
       }
    }
 
-   private AnimationPlayer.Transform getSkeletalTransform(String boneName) {
-      Vector3f defaultPos = this.toJomlVec3((Vec3)this.defaultOffsets.getOrDefault(boneName, Vec3.ZERO));
-      Vector3f defaultRotEuler = this.toJomlVec3((Vec3)this.defaultRotations.getOrDefault(boneName, Vec3.ZERO));
-      String parentName = (String)this.boneHierarchy.get(boneName);
-      Vector3f totalAnimatedRotEuler = new Vector3f();
-
-      for(AnimationPlayer.ActiveAnimation anim : this.activeAnimations.values()) {
-         Vec3 animRotVec = this.getInterpolatedVector(anim, boneName, AnimationChannel.Targets.ROTATION);
-         totalAnimatedRotEuler.add((float)(animRotVec.x * (double)anim.animationScale), (float)(animRotVec.y * (double)anim.animationScale), (float)(animRotVec.z * (double)anim.animationScale));
-      }
-
-      Vector3f finalLocalRotEuler = (new Vector3f(defaultRotEuler)).add(totalAnimatedRotEuler);
-      Quaternionf finalLocalRot = (new Quaternionf()).rotationZYX(finalLocalRotEuler.z, -finalLocalRotEuler.y, -finalLocalRotEuler.x);
-      if (parentName == null) {
-         return new AnimationPlayer.Transform(defaultPos, finalLocalRot);
-      } else {
-         AnimationPlayer.Transform parentSkeletalTransform = this.getSkeletalTransform(parentName);
-         Quaternionf finalRot = (new Quaternionf(parentSkeletalTransform.rotation)).mul(finalLocalRot);
-         Vector3f finalPos = new Vector3f(defaultPos);
-         parentSkeletalTransform.rotation.transform(finalPos);
-         finalPos.add(parentSkeletalTransform.position);
-         return new AnimationPlayer.Transform(finalPos, finalRot);
-      }
-   }
-
    public Quaternionf getAbsolutePartRotation(String boneName) {
       return this.getRecursiveRotationCorrect(boneName);
    }

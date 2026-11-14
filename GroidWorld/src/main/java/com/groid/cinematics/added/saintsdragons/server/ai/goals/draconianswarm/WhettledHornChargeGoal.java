@@ -10,11 +10,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class WhettledHornChargeGoal extends Goal {
-    private static final double MIN_DISTANCE_SQ = 12.25D;
     private static final double MAX_DISTANCE_SQ = 225.0D;
     private static final double CHARGE_SPEED = 1.5D;
-    private static final double PASS_THROUGH_DISTANCE = 7.0D;
-    private static final int WARNING_TICKS = 12;
     private static final int MAX_CHARGE_TICKS = 24;
     private static final int COOLDOWN_TICKS = 55;
     private final Whettled whettled;

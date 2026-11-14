@@ -6,8 +6,6 @@ package com.groid.cinematics.added.exomech;
 public final class DialogueRules {
     public static final int CANCEL = 0;
     public static final int START = 1;
-    public static final int VICTORY = 8;
-    public static final int ESCAPE = 9;
 
     private DialogueRules() {
     }

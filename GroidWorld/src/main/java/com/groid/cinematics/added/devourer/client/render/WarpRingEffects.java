@@ -29,10 +29,6 @@ import org.joml.Matrix4f;
 
 public final class WarpRingEffects {
     private static final int RING_SEGMENTS = 28;
-    private static final int MIN_RING_SEGMENTS = 10;
-    private static final int MAX_RINGS = 48;
-    private static final int MAX_TEARS = 12;
-    private static final int TEAR_POINTS = 9;
     private static final List<Ring> RINGS = new ArrayList<Ring>();
     private static final List<Tear> TEARS = new ArrayList<Tear>();
     private static int trailCounter = 0;

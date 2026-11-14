@@ -83,15 +83,11 @@ public class OctopusBombEntity extends Monster implements GeoEntity, GlimmerEcho
    private static final int BASE_XP_REWARD = 15;
    private static final int ATTACK_NONE = 0;
    private static final int ATTACK_GRAB = 1;
-   private static final int ATTACK_SWIPE = 2;
    private static final int ANIM_IDLE = 0;
    private static final int ANIM_SWIM = 2;
-   private static final int ANIM_SWIPE = 3;
    private static final int ANIM_GRAB = 4;
    private static final int ANIM_DEATH = 5;
    private static final int DEATH_ANIM_TICKS = 60;
-   private static final int INK_SPRAY_RANGE = 8;
-   private static final int INK_SPRAY_COOLDOWN = 80;
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
    private static final RawAnimation SWIM_ANIM = RawAnimation.begin().thenLoop("swim");
    private static final RawAnimation SWIPE_ANIM = RawAnimation.begin().thenPlay("Swipe");

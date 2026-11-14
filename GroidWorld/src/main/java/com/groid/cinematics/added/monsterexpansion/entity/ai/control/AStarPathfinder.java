@@ -15,17 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 public class AStarPathfinder {
-   private static final int MAX_SEARCH_NODES = 45000;
    public boolean debugVerbose = false;
-   private static final double HEURISTIC_WEIGHT = 1.0D;
-   private static final int MAX_DROP_HEIGHT = 10;
-   private static final double WALL_HUG_PENALTY = 3.0D;
-   private static final double HAZARD_PROXIMITY_PENALTY = 8.0D;
-   private static final double CLIMB_COST_MULTIPLIER = 3.0D;
-   private static final double CLIMB_TRANSITION_COST = 2.0D;
-   private static final double DIRECTION_CHANGE_PENALTY = 0.05D;
-   private static final double ELEVATION_CHANGE_PENALTY = 0.1D;
-   private static final double ELEVATION_REVERSAL_PENALTY = 0.3D;
    private final PathfindingCore core = PathfindingCore.getInstance();
 
    public AStarPathfinder() {

@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 
 public final class SkyIsMineDecree implements RoyalDecree {
-   private static final int AIRBORNE_LIMIT_TICKS = 10;
    private final Map<UUID, Integer> airborneTicks = new HashMap();
 
    public String translationKey() {

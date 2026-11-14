@@ -83,12 +83,7 @@ public class NotchEntity extends LegendBoss implements GeoEntity {
    private static final EntityDataAccessor<Integer> DATA_PULSE = SynchedEntityData.defineId(NotchEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> DATA_CINEMA = SynchedEntityData.defineId(NotchEntity.class, EntityDataSerializers.BOOLEAN);
    private static final ResourceLocation SLAYER_ADVANCEMENT = new ResourceLocation("groidcinematics", "lb_notch_slayer");
-   private static final float ARCHITECT_HEALTH_FRACTION = 0.66F;
-   private static final float CREATIVE_HEALTH_FRACTION = 0.33F;
-   private static final float PROJECTILE_BLOCK_CHANCE = 0.35F;
    private static final int HOVER_HEIGHT = 2;
-   private static final int HOTBAR_SHOT_INTERVAL = 50;
-   private static final int HOTBAR_PERIOD = 160;
    private static final int FLIGHT_SUSPICION_THRESHOLD = 30;
    private static final int FLIGHT_ABILITY_COOLDOWN = 200;
    private static final int GEAR_ABILITY_COOLDOWN = 220;
@@ -111,15 +106,6 @@ public class NotchEntity extends LegendBoss implements GeoEntity {
    private NotchEntity.Move lastMove;
    private NotchEntity.Move chainNext;
    private final CombatFlow flow = new CombatFlow();
-   private static final int DOOM_BUILD = 22;
-   private static final int DOOM_VOLLEYS = 4;
-   private static final int DOOM_VOLLEY_GAP = 18;
-   private static final int DOOM_FLIGHT = 12;
-   private static final int DOOM_FUSE = 10;
-   private static final double DOOM_TOWER_RADIUS = 11.0D;
-   private static final double DOOM_BLAST_RADIUS = 2.6D;
-   private static final int DOOM_IMPACT = 24;
-   private static final double DOOM_FINALE_RADIUS = 3.5D;
    private final LegendExecution execution = new LegendExecution(this, LegendExecution.Tier.NOTCH);
    private int moveTick;
    private LivingEntity moveTarget;
@@ -149,7 +135,6 @@ public class NotchEntity extends LegendBoss implements GeoEntity {
    private boolean finishingDeath;
    private DamageSource deathSource;
    private Player deathKiller;
-   private static final int CREATIVE_SHIELD_TICKS = 1200;
 
    private static CombatFlow.Role role(NotchEntity.Move move) {
       if (move == null) {
@@ -249,7 +234,6 @@ public class NotchEntity extends LegendBoss implements GeoEntity {
       }
 
    }
-
 
    public int showcasePhase() {
       return this.getPhase().ordinal();
@@ -367,10 +351,6 @@ public class NotchEntity extends LegendBoss implements GeoEntity {
 
    private boolean creative() {
       return this.getPhase() == NotchEntity.Phase.CREATIVE;
-   }
-
-   private boolean architectOrLater() {
-      return this.getPhase() != NotchEntity.Phase.CREATOR;
    }
 
    protected LegendRules.Boss bossConfig() {

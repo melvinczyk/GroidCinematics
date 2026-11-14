@@ -101,89 +101,14 @@ import org.joml.Vector3f;
 public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.added.antarchy.brain.BrainBoss {
    private static final DustParticleOptions KING_GOLD_DUST = new DustParticleOptions(new Vector3f(1.0F, 0.72F, 0.12F), 1.25F);
    private static final DustParticleOptions KING_WHITE_DUST = new DustParticleOptions(new Vector3f(1.0F, 1.0F, 1.0F), 1.35F);
-   private static final int STOMP_COOLDOWN_TICKS = 220;
-   private static final int STOMP_WINDUP_TICKS = 18;
-   private static final double STOMP_RADIUS = 22.0D;
-   private static final double STOMP_TRIGGER_DISTANCE = 15.0D;
-   private static final double STOMP_TERRAIN_RADIUS = 7.5D;
-   private static final int WING_GUST_COOLDOWN_TICKS = 320;
-   private static final int WING_GUST_WINDUP_TICKS = 14;
-   private static final double WING_GUST_RADIUS = 22.0D;
-   private static final int ROYAL_CHARGE_WINDUP_TICKS = 28;
-   private static final int ROYAL_CHARGE_AIM_LOCK_TICKS = 16;
-   private static final double ROYAL_CHARGE_LANE_HALF_WIDTH = 8.0D;
-   private static final int ROYAL_CHARGE_ACTIVE_TICKS = 18;
-   private static final int ROYAL_CHARGE_RECOVERY_TICKS = 18;
-   private static final double ROYAL_CHARGE_SPEED = 2.35D;
-   private static final double ROYAL_CHARGE_MIN_RANGE = 10.0D;
-   private static final double ROYAL_CHARGE_MAX_RANGE = 50.0D;
-   private static final int CHAIN_LIGHTNING_INTERVAL = 12;
-   private static final int CHAIN_LIGHTNING_JUMPS = 4;
-   private static final double CHAIN_LIGHTNING_JUMP_RANGE = 9.0D;
-   private static final int ICE_FREEZE_PER_TICK = 7;
-   private static final int BEHAVIOR_SCORE_CAP = 12;
-   private static final double TREE_ORBIT_RADIUS = 128.0D;
-   private static final double TREE_ORBIT_ANGLE_STEP = 0.014D;
-   private static final int TREE_ORBIT_PATH_SAMPLES = 16;
    private static final int[] TREE_ORBIT_SAMPLE_ORDER = new int[]{16, 8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15};
-   private static final int TREE_PATROL_SEARCH_RETRY_TICKS = 20;
-   private static final double COMBAT_ORBIT_ANGLE_STEP = 0.62D;
-   private static final double KING_DAMAGE_MULTIPLIER = 1.5D;
-   private static final double KING_FOLLOW_RANGE = 216.0D;
-   private static final double KING_MELEE_ATTACKER_REACH = 12.0D;
-   private static final double KING_BEAM_ORBIT_RANGE = 44.0D;
-   private static final double FIGHT_ME_ORBIT_RANGE = 20.0D;
-   private static final double SHOW_NO_MERCY_ORBIT_RANGE = 16.0D;
-   private static final double SHOW_NO_MERCY_HOVER_OFFSET = 2.5D;
-   private static final double KING_MOVEMENT_GRACE_RANGE = 24.0D;
-   private static final double KING_MOVEMENT_GRACE_SPEED = 0.02D;
-   private static final double CLOSE_QUARTERS_WAYPOINT_DISTANCE = 13.0D;
-   private static final double CLOSE_QUARTERS_WAYPOINT_VARIANCE = 2.0D;
-   private static final int DECREE_DISPLACEMENT_GRACE_TICKS = 40;
-   private static final int DECREE_TITLE_HOLD_TICKS = 60;
-   private static final int DECREE_PROCLAMATION_RECOVERY_TICKS = 40;
-   private static final int TAKEOFF_GUST_DELAY_TICKS = 14;
-   private static final int ICE_SPIKE_AIM_LOCK_TICKS = 8;
-   private static final int STAGGERED_VOLLEY_COOLDOWN_TICKS = 240;
-   private static final int STAGGERED_VOLLEY_WINDUP_TICKS = 10;
-   private static final int STAGGERED_VOLLEY_INTERVAL_TICKS = 15;
-   private static final double STAGGERED_VOLLEY_MIN_RANGE = 14.0D;
-   private static final double STAGGERED_VOLLEY_MAX_RANGE = 48.0D;
-   private static final double COME_NO_CLOSER_RADIUS = 16.0D;
-   private static final int COME_NO_CLOSER_PARTICLE_INTERVAL = 4;
-   private static final int COME_NO_CLOSER_PARTICLE_COUNT = 40;
-   private static final double CLOSE_QUARTERS_RADIUS = 16.0D;
-   private static final int CLOSE_QUARTERS_APPROACH_TICKS = 120;
-   private static final int CLOSE_QUARTERS_EXIT_GRACE_TICKS = 40;
-   private static final int DECREE_RESPONSE_GRACE_TICKS = 30;
-   private static final int DECREE_ANNOUNCEMENT_TICKS = 40;
-   private static final int PROJECTILE_PRESSURE_MAX = 60;
-   private static final int PROJECTILE_PRESSURE_PER_HIT = 10;
-   private static final int GROUND_ASSAULT_TICKS = 200;
-   private static final int GROUND_ASSAULT_COOLDOWN_MIN = 600;
-   private static final int GROUND_ASSAULT_COOLDOWN_VARIANCE = 300;
    private static final int LANDING_TELEGRAPH_TICKS = 24;
    private static final int LANDING_IMPACT_TICKS = 25;
    private static final int TAKEOFF_TICKS = 30;
-   private static final int COMBAT_WAYPOINT_MIN_TICKS = 45;
-   private static final int COMBAT_WAYPOINT_VARIANCE = 35;
-   private static final int GROUND_COMBAT_WAYPOINT_MIN_TICKS = 18;
-   private static final int GROUND_COMBAT_WAYPOINT_VARIANCE = 12;
    private static final int LANDING_DESCENT_TIMEOUT_TICKS = 120;
-   private static final int LANDING_RETRY_TICKS = 40;
-   private static final int LANDING_ROUTE_SAMPLES = 6;
    private static final int[] LANDING_ROUTE_SAMPLE_ORDER = new int[]{3, 2, 4, 1, 5};
-   private static final int KING_COMBAT_SEARCH_RETRY_TICKS = 10;
    private static final Predicate<BlockState> LEAVES_STATE = (state) -> state.is(BlockTags.LEAVES);
-   private static final int LANDING_ROUTE_CHECK_LIMIT = 4;
-   private static final double GROUND_COMBAT_BITE_DISTANCE = 19.0D;
-   private static final double GROUND_COMBAT_BITE_VARIANCE = 4.0D;
    private static final int ELEVATED_TARGET_TAKEOFF_TICKS = 40;
-   private static final int GLIMMER_DECREE_MIN_COOLDOWN = 160;
-   private static final int JUDGMENT_ACTIVE_TICKS = 9;
-   private static final int GLIMMER_JUDGMENT_ACTIVE_TICKS = 13;
-   private static final double TREE_PATROL_MIN_OFFSET = 24.0D;
-   private static final double TREE_PATROL_MAX_OFFSET = 304.0D;
    private @Nullable Vec3 patrolCenter;
    private @Nullable Vec3 treePatrolCenter;
    private @Nullable Vec3 treePatrolWaypoint;
@@ -200,8 +125,6 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    private int activeDecreeTicks;
    private int decreeAnnouncementTicks;
    private int decreeResponseGraceTicks;
-   private int stompCooldownTicks;
-   private int wingGustCooldownTicks;
    private int fireballCooldownTicks = 80;
    private int iceballCooldownTicks = 120;
    private int iceSpikeCooldownTicks = 160;
@@ -1448,32 +1371,6 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
       this.kingLandingStage = KingEntity.KingLandingStage.GROUND_COMBAT;
       this.kingLandingWaypoint = null;
       this.kingCombatWaypoint = null;
-   }
-
-   private void selectKingGroundCombatWaypoint(LivingEntity target) {
-      Vec3 radial = this.position().subtract(target.position()).multiply(1.0D, 0.0D, 1.0D);
-      if (radial.lengthSqr() < 1.0E-4D) {
-         radial = new Vec3(1.0D, 0.0D, 0.0D);
-      }
-
-      radial = radial.normalize();
-      Vec3 tangent = new Vec3(-radial.z * (double)this.kingStrafeDirection, 0.0D, radial.x * (double)this.kingStrafeDirection);
-      double distance = this.activeDecree instanceof CloseQuartersDecree ? 13.0D + this.random.nextDouble() * 2.0D : 19.0D + this.random.nextDouble() * 4.0D;
-      Vec3 candidate = target.position().add(radial.scale(distance)).add(tangent.scale(4.0D));
-      Vec3 waypoint = this.kingGroundPoint(candidate.x, candidate.z, target);
-      AABB box = this.getBoundingBox().move(waypoint.x - this.getX(), waypoint.y - this.getY(), waypoint.z - this.getZ());
-      if (!this.royalBoxClear(box)) {
-         Vec3 radialOnly = target.position().add(radial.scale(distance));
-         waypoint = this.kingGroundPoint(radialOnly.x, radialOnly.z, target);
-         box = this.getBoundingBox().move(waypoint.x - this.getX(), waypoint.y - this.getY(), waypoint.z - this.getZ());
-      }
-
-      this.kingGroundCombatWaypoint = this.royalBoxClear(box) ? waypoint : this.position();
-      this.kingGroundCombatWaypointTicks = 18 + this.random.nextInt(13);
-      if (this.random.nextInt(4) == 0) {
-         this.kingStrafeDirection *= -1;
-      }
-
    }
 
    private Vec3 kingGroundPoint(double x, double z, LivingEntity target) {

@@ -29,19 +29,6 @@ public final class PaimonMobility {
       return wanted;
    }
 
-   private Vec3 groundMove(Vec3 wanted, boolean burst) {
-      Vec3 old = this.boss.position();
-      this.boss.move(MoverType.SELF, wanted);
-      Vec3 moved = this.boss.position().subtract(old);
-      if (burst) {
-         this.boss.effects().add(MoveId.HEAVENBREAKER_RUSH, 4, old, this.boss.position(), 0.38F, 10, this.boss.getRandom().nextInt());
-         AzazelCompat.play(this.boss.server(), old, "dodge", SoundEvents.PHANTOM_FLAP, 0.82F, 1.15F);
-         AzazelCompat.wings(this.boss.server(), old.add(0.0D, 1.2D, 0.0D), 4);
-      }
-
-      return moved;
-   }
-
    private void moveTo(Vec3 wanted) {
       Vec3 delta = wanted.subtract(this.boss.position());
       this.boss.move(MoverType.SELF, delta);

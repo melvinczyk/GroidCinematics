@@ -100,25 +100,13 @@ public class BlackBoneEntity extends LegendBoss implements GeoEntity {
    private static final ResourceLocation SLAYER_ADVANCEMENT = new ResourceLocation("groidcinematics", "lb_blackbone_slayer");
    private static final EntityDimensions SIZE_MOUNTED = EntityDimensions.scalable(1.5F, 2.9F);
    private static final EntityDimensions SIZE_ON_FOOT = EntityDimensions.scalable(0.72F, 2.25F);
-   private static final float UNHORSED_HEALTH_FRACTION = 0.62F;
-   private static final float HELLFIRE_HEALTH_FRACTION = 0.3F;
    private static final int FLIGHT_SUSPICION_THRESHOLD = 30;
    private static final int FLIGHT_ABILITY_COOLDOWN = 200;
    private static final int GEAR_ABILITY_COOLDOWN = 220;
    private static final int BOUND_DURATION = 160;
    private static final int TAUNT_LINE_COUNT = 3;
-   private static final int BLADE_SCORCH_TICKS = 40;
-   private static final int LAVA_SCORCH_TICKS = 60;
-   public static final int CUTSCENE_LEAD = 100;
    public static final int[] INTRO_KNOCKS = new int[]{8, 28, 42, 51, 57};
-   public static final int INTRO_BURST_TICK = 79;
-   public static final int INTRO_LAND_TICK = 101;
    public static final int[] CUTSCENE_KNOCKS = new int[]{12, 40, 60, 74, 84};
-   public static final int CUTSCENE_BURST_TICK = 112;
-   public static final int CUTSCENE_LAND_TICK = 134;
-   private static final double INTRO_LEAP_HEIGHT = 11.0D;
-   private static final double CUTSCENE_RANGE = 64.0D;
-   private static final int SKIP_RUMBLE = 10;
    private static final DustParticleOptions ORANGE = new DustParticleOptions(new Vector3f(1.0F, 0.42F, 0.08F), 1.4F);
    private static final DustParticleOptions ORANGE_SMALL = new DustParticleOptions(new Vector3f(1.0F, 0.6F, 0.2F), 0.8F);
    private static final RawAnimation R_IDLE = RawAnimation.begin().thenLoop("animation.blackbone.r_idle");
@@ -137,14 +125,6 @@ public class BlackBoneEntity extends LegendBoss implements GeoEntity {
    private BlackBoneEntity.Move currentMove;
    private BlackBoneEntity.Move lastMove;
    private final CombatFlow flow = new CombatFlow();
-   private static final int FAULT_SEGMENTS = 7;
-   private static final int FAULT_SEG_TICKS = 8;
-   private static final double FAULT_SEG_LENGTH = 3.4D;
-   private static final double FAULT_TURN = 50.0D;
-   private static final int FAULT_WARN = 11;
-   private static final double FAULT_HALF_WIDTH = 1.3D;
-   private static final int FAULT_LEAP = 16;
-   private static final double FAULT_SLAM_RADIUS = 4.2D;
    private final LegendExecution execution = new LegendExecution(this, LegendExecution.Tier.BLACKBONE);
    private final List<Vec3> faultPoints = new ArrayList();
    private double faultAngle;
@@ -195,11 +175,6 @@ public class BlackBoneEntity extends LegendBoss implements GeoEntity {
    private double ringAngle;
    private double ringSpin = 1.0D;
    private DisplayFx.Handle boulder;
-   private static final int TIDE_RADIUS = 30;
-   private static final int TIDE_RINGS_PER_TICK = 2;
-   private static final int TIDE_TICKS = 300;
-   private static final int TIDE_RIDE_END = 260;
-   private static final float TIDE_TURN = 12.0F;
    private int tideLegStart;
    private Vec3 tideCenter = Vec3.ZERO;
    private int tideRadius;
@@ -367,7 +342,6 @@ public class BlackBoneEntity extends LegendBoss implements GeoEntity {
    private static int formBit(BlackBoneEntity.Phase phase) {
       return 1 << phase.ordinal();
    }
-
 
    public int showcasePhase() {
       return this.getPhase().ordinal();

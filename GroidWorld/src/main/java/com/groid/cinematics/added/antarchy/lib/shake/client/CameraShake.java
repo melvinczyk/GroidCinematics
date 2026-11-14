@@ -27,11 +27,6 @@ public final class CameraShake {
       STRENGTH_SOURCES.add(source);
    }
 
-   public static void triggerImpact(Vec3 position, float intensity, int durationTicks, float radius) {
-      int ticks = Math.max(1, durationTicks);
-      IMPACTS.add(new CameraShake.Impact(position, intensity, ticks, ticks, Math.max(1.0F, radius)));
-   }
-
    public static float getStrength(Vec3 cameraPos) {
       float total = 0.0F;
       Iterator<Map.Entry<LivingEntity, CameraShake.Source>> iterator = SOURCES.entrySet().iterator();

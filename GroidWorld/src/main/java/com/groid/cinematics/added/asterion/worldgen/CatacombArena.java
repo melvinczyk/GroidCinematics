@@ -98,10 +98,6 @@ public final class CatacombArena {
         }).toList();
     }
 
-    public static void invalidateBrazierScan(ServerLevel level) {
-        BRAZIER_SCANS.remove(level);
-    }
-
     public static void powerBurst(ServerLevel level, Vec3 target) {
         for (BlockPos source : CatacombArena.litBraziers(level)) {
             Vec3 start = Vec3.atCenterOf((Vec3i)source).add(0.0, 0.65, 0.0);

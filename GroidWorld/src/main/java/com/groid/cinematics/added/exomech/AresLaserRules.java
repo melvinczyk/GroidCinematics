@@ -11,15 +11,6 @@ import com.groid.cinematics.added.exomech.WrathAttack;
 import net.minecraft.world.phys.Vec3;
 
 public final class AresLaserRules {
-    public static final int ORANGE_STAGGER = 18;
-    public static final int ORANGE_ACQUIRE = 24;
-    public static final int ORANGE_WARNING = 32;
-    public static final int ORANGE_DURATION = 48;
-    public static final int GREEN_CYCLE = 70;
-    public static final int GREEN_ACQUIRE = 26;
-    public static final int GREEN_WARNING = 38;
-    public static final int GREEN_DURATION = 32;
-    public static final double ORANGE_TRACKING = 0.012;
     private static final Vec3 FORWARD = new Vec3(0.0, 0.0, 1.0);
 
     private AresLaserRules() {

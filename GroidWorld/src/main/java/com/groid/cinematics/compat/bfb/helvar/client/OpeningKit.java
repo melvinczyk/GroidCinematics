@@ -355,15 +355,6 @@ final class OpeningKit {
     static final ActorPose HERO = ActorPose.of().rightArm(-14, 0, 14).leftArm(8, 0, -18).body(0, 0, 0).head(-10, 0, 0).rightLeg(0, 0, 6).leftLeg(0, 0, -6);
     static final ActorPose BLADE_UP = ActorPose.of().rightArm(-92, -6, 0).leftArm(-30, 30, 0).head(-4, -6, 0);
 
-    /** A pose between the keys {@code poses} at times {@code times} (actor time), smoothly. */
-    static ActorPose poseAt(float t, float[] times, ActorPose[] poses) {
-        if (t <= times[0]) return poses[0];
-        for (int i = 0; i < times.length - 1; i++) {
-            if (t <= times[i + 1]) return ActorPose.lerp(poses[i], poses[i + 1], smooth((t - times[i]) / Math.max(0.01F, times[i + 1] - times[i])));
-        }
-        return poses[poses.length - 1];
-    }
-
     // ------------------------------------------------------------------ the Paladin and the Enforcer
 
     static boolean paladin() {

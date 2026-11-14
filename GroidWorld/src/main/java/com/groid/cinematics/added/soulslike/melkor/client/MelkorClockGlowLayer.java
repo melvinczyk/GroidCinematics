@@ -14,7 +14,6 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class MelkorClockGlowLayer
 extends GeoRenderLayer<MelkorClockEntity> {
-    private static final float GLOW_STRENGTH = 0.25f;
 
     public MelkorClockGlowLayer(GeoRenderer<MelkorClockEntity> renderer) {
         super(renderer);

@@ -16,10 +16,6 @@ public final class EntityCompat {
         entity.setSecondsOnFire((int)Math.ceil(seconds));
     }
 
-    public static void igniteTicks(Entity entity, int ticks) {
-        entity.setRemainingFireTicks(Math.max(entity.getRemainingFireTicks(), ticks));
-    }
-
     public static void hurtAndBreak(ItemStack stack, int amount, LivingEntity entity, EquipmentSlot slot) {
         stack.hurtAndBreak(amount, entity, e -> e.broadcastBreakEvent(slot));
     }

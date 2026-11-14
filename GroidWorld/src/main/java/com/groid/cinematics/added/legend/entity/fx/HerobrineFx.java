@@ -75,10 +75,6 @@ public final class HerobrineFx {
       send(level, center, new HerobrineFxOptions(HerobrineFxOptions.Kind.ZONE, phase, owner.getId(), radius, (float)life, wall, 0.0F, 0.0F, 0.0F, 0.0F));
    }
 
-   public static void trackedZone(ServerLevel level, Entity owner, Vec3 center, int phase, float radius, int life, float wall) {
-      send(level, center, new HerobrineFxOptions(HerobrineFxOptions.Kind.ZONE, phase, owner.getId(), radius, (float)life, wall, 1.0F, 0.0F, 0.0F, 0.0F));
-   }
-
    public static void rect(ServerLevel level, Entity owner, Vec3 center, int phase, float halfX, float halfZ, int life) {
       send(level, center, new HerobrineFxOptions(HerobrineFxOptions.Kind.RECT, phase, owner.getId(), halfX, halfZ, (float)life, 0.0F, 0.0F, 0.0F, 0.0F));
    }

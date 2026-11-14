@@ -17,7 +17,6 @@ public class PlayerBoneAnimator<T extends LivingEntity> {
    private final float blendAlpha;
    private final Map<String, TransformData> lastComputedData = new HashMap();
    private final Set<String> boneMask;
-   private static final float RAD = 0.017453292F;
    private static final float PI = 3.1415927F;
    private final Map<ModelPart, Vector3f> lastEulerMap = new HashMap();
    private final Map<ModelPart, PlayerBoneAnimator.PartState> snapshots = new HashMap();

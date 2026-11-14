@@ -87,11 +87,9 @@ public final class SkyFire {
     private static final float[][] HALO = new float[][]{{0.55f, 0.62f, 1.0f}, {0.66f, 0.38f, 1.0f}, {1.0f, 0.4f, 0.25f}, {0.3f, 1.0f, 0.48f}};
     public static final int GROUND = 0;
     public static final int CLOUD = 1;
-    public static final int CRAWL = 2;
     private static final List<Strike> STRIKES = new ArrayList<Strike>();
     private static final int MAX = 24;
     private static int quiet = 60;
-    private static final double BLOCKS_PER_TICK = 17.15;
     private static final List<Pending> SOUNDS = new ArrayList<Pending>();
     private static final boolean PROF = Boolean.getBoolean("skyfire.prof");
     private static final boolean OFF = Boolean.getBoolean("skyfire.off");

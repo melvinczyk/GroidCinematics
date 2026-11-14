@@ -104,10 +104,6 @@ public class HerobrineEntity extends LegendBoss implements GeoEntity {
    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
    private static final EntityDataAccessor<Integer> DATA_PHASE = SynchedEntityData.defineId(HerobrineEntity.class, EntityDataSerializers.INT);
    private static final ResourceLocation TEXTURE_BASE = new ResourceLocation("groidcinematics", "textures/lb/entity/herobrine.png");
-   private static final float PHASE_1_HEALTH_FRACTION = 0.66F;
-   private static final float PHASE_2_HEALTH_FRACTION = 0.33F;
-   private static final float EXECUTE_TARGET_HEALTH_FRACTION = 0.25F;
-   private static final float CLAW_PARRY_CHANCE = 0.15F;
    private static final int FLIGHT_SUSPICION_THRESHOLD = 30;
    private static final int FLIGHT_ABILITY_COOLDOWN = 200;
    private static final int GROUNDED_DURATION = Integer.MAX_VALUE;
@@ -123,12 +119,6 @@ public class HerobrineEntity extends LegendBoss implements GeoEntity {
    private HerobrineEntity.Move currentMove;
    private HerobrineEntity.Move lastMove;
    private final CombatFlow flow = new CombatFlow();
-   private static final int DUEL_DASHES = 5;
-   private static final int DUEL_DASH_TICKS = 16;
-   private static final int DUEL_WARN = 10;
-   private static final double DUEL_REACH = 6.5D;
-   private static final int DUEL_CLASH = 22;
-   private static final double DUEL_SLAM_RADIUS = 3.2D;
    private final LegendExecution execution = new LegendExecution(this, LegendExecution.Tier.HEROBRINE);
    private final Vec3[] duelLine = new Vec3[2];
    private double duelAngle;
@@ -147,36 +137,17 @@ public class HerobrineEntity extends LegendBoss implements GeoEntity {
    private static final EntityDataAccessor<Boolean> DATA_EQUALITY = SynchedEntityData.defineId(HerobrineEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Integer> DATA_PULSE = SynchedEntityData.defineId(HerobrineEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> DATA_CINEMA = SynchedEntityData.defineId(HerobrineEntity.class, EntityDataSerializers.BOOLEAN);
-   public static final double EQUALITY_RANGE = 64.0D;
-   private static final float EQUAL_SWORD_DAMAGE = 8.0F;
-   private static final float EQUAL_OTHER_DAMAGE = 4.0F;
    private static final EquipmentSlot[] KIT_SLOTS = new EquipmentSlot[]{EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
-   private static final float EQUALITY_HEALTH_PER_FIGHTER = 70.0F;
-   private static final float EQUALITY_MAX_HEALTH_SHARE = 0.4F;
    private static final Set<HerobrineEntity.Move> EQUAL_MOVES = EnumSet.of(HerobrineEntity.Move.SLASH_COMBO, HerobrineEntity.Move.SHADOW_STEP, HerobrineEntity.Move.PHANTOM_RUSH, HerobrineEntity.Move.RISING_DRAGON, HerobrineEntity.Move.CRESCENT, HerobrineEntity.Move.EXECUTION, HerobrineEntity.Move.COUNTER);
    private float equalityEndHealth = -1.0F;
    private boolean takingEqualHit;
    private Vec3 lastTargetPos;
    private Vec3 targetVelocity = Vec3.ZERO;
-   private static final int BARRAGE_RISE_TICKS = 20;
-   private static final int BARRAGE_DURATION_TICKS = 200;
-   private static final int BARRAGE_VOLLEY_INTERVAL = 10;
-   private static final int BARRAGE_BLUE_SKULL_EVERY = 4;
-   private static final double BARRAGE_HEIGHT = 12.0D;
-   private static final double SKULL_ACCELERATION = 0.12D;
-   private static final double SKULL_LAUNCH_SPEED = 1.2D;
    private boolean inBarrage;
    private int barrageTicks;
    private int barrageVolleyIndex;
    private double barrageStartY;
    private double barrageHoverY;
-   private static final float PINCER_DAMAGE = 40.0F;
-   private static final int PINCER_START_OFFSET = 4;
-   private static final int PINCER_HALF_LENGTH = 3;
-   private static final int PINCER_HEIGHT = 3;
-   private static final int PINCER_WARNING_TICKS = 12;
-   private static final int PINCER_STEP_TICKS = 4;
-   private static final int PINCER_HOLD_TICKS = 20;
    private HerobrineEntity.PincerStage pincerStage = HerobrineEntity.PincerStage.IDLE;
    private int pincerTicks;
    private int pincerOffset;
@@ -184,9 +155,7 @@ public class HerobrineEntity extends LegendBoss implements GeoEntity {
    private Direction pincerCloseDir;
    private Direction pincerLineDir;
    private final List<BlockPos> pincerBlocks = new ArrayList();
-   private static final int JUDGMENT_CHANNEL_TICKS = 70;
    private static final double JUDGMENT_RADIUS = 8.0D;
-   private static final double JUDGMENT_PULL_RANGE = 22.0D;
    private int counterCooldown;
    private static final String[] ACTION_ANIMS = new String[]{"windup", "cast", "slash_right", "slash_left", "rising_slash", "spin", "slash_wide", "slash_wide_back", "counter", "dragon_ready", "rising_dragon", "dragon_dive", "land_heavy", "leap", "stomp", "slam_raise", "ground_punch", "clap", "lift", "throw", "channel", "volley", "call_down", "slam_down", "roar", "grab", "execute_slam", "dash", "dash_right", "dash_left", "death", "broken", "executed"};
    private static final String[] HELD_ANIMS = new String[]{"channel", "volley", "windup", "dragon_ready", "rising_dragon", "dragon_dive", "leap", "slam_raise", "lift", "grab", "broken", "executed"};
@@ -197,13 +166,11 @@ public class HerobrineEntity extends LegendBoss implements GeoEntity {
    private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.herobrine.run");
    private static final RawAnimation GUARD = RawAnimation.begin().thenLoop("animation.herobrine.guard");
    private static final int DEATH_CLIMAX_TICK = 110;
-   private static final int DEATH_MAX_DEBRIS = 160;
    private static final ResourceLocation SLAYER_ADVANCEMENT = new ResourceLocation("groidcinematics", "lb_herobrine_slayer");
    private boolean finishingDeath;
    private boolean debrisAscending;
    private DamageSource deathSource;
    private Player deathKiller;
-   private static final double TELL_PARTICLE_RANGE = 64.0D;
 
    private static CombatFlow.Role role(HerobrineEntity.Move move) {
       if (move == null) {
@@ -329,7 +296,6 @@ public class HerobrineEntity extends LegendBoss implements GeoEntity {
    public boolean directorBusy() {
       return this.currentMove != null;
    }
-
 
    public int showcasePhase() {
       return this.getPhase().ordinal();

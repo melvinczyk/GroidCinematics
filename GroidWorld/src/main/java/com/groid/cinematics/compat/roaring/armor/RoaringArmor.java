@@ -46,23 +46,6 @@ public final class RoaringArmor {
         return hasFullSet(e) && isKaizoArmor(e.getItemBySlot(EquipmentSlot.HEAD));
     }
 
-    public static int wornPieces(LivingEntity e) {
-        int n = 0;
-        for (EquipmentSlot slot : SLOTS) if (isRoaringArmor(e.getItemBySlot(slot))) n++;
-        return n;
-    }
-
-    /** One for a Roaring Knight piece, two for a Kaizo Knight piece: what the second phase's blows weigh against. */
-    public static int protectionUnits(LivingEntity e) {
-        int n = 0;
-        for (EquipmentSlot slot : SLOTS) {
-            ItemStack stack = e.getItemBySlot(slot);
-            if (isKaizoArmor(stack)) n += 2;
-            else if (isRoaringArmor(stack)) n++;
-        }
-        return n;
-    }
-
     public static int guardCharge(ItemStack stack) {
         return stack.getOrCreateTag().getInt(GUARD_CHARGE_TAG);
     }

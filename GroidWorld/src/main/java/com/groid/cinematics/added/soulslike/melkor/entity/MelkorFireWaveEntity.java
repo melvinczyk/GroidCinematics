@@ -40,9 +40,6 @@ implements GeoAnimatable {
     private static final int[][] HIT_POINTS = new int[22][];
     private static final double HIT_RADIUS = 1.5;
     private static final double DAMAGE = 8.0;
-    private static final int SPAWN_TICK = 8;
-    private static final double SEGMENT_DISTANCE = 12.0;
-    private static final int MAX_SEGMENTS = 4;
     private final AnimatableInstanceCache animatableCache = GeckoLibUtil.createInstanceCache((GeoAnimatable)this);
     private int segment;
     @Nullable

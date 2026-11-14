@@ -39,7 +39,6 @@ extends EntityRenderer<LightningSpearEntity> {
     private static final float[] HALO = new float[]{0.22f, 0.45f, 1.0f};
     private static final double TIP = 1.7;
     private static final double NECK = 0.75;
-    private static final double BUTT = -1.4;
 
     public LightningSpearRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);

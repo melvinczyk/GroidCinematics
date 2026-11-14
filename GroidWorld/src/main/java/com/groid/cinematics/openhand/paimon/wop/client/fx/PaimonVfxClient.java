@@ -15,9 +15,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 public final class PaimonVfxClient {
-   private static final double MAX_DISTANCE_SQR = 78400.0D;
    private static final Map<PaimonVfxClient.Key, PaimonFxCast> CASTS = new LinkedHashMap();
-   private static final int MOVE_COUNT = 12;
 
    private PaimonVfxClient() {
    }

@@ -30,59 +30,75 @@ public final class ConfigSync {
     /** The tabs, in the order they are shown, with what each is for. */
     public static final String[][] TABS = {
             {"Cinematics", "Boss cutscenes and the voices in the fights."},
-            {"World events", "What the world does on its own: nights, hosts, camps."},
-            {"Stages", "What decides when each stage of the story begins."},
-            {"Wisp", "The Wisp companion: visits, voice and feelings."},
+            {"Helvar's world", "His nights, host, riders, envoys, camps and clones."},
+            {"World events", "The Open Hand, the Hunt, the titans, the wilds."},
+            {"Wisp", "The Wisp companion: visits, voice and brain."},
+            {"Memory", "Memory orbs, the Hall and the Delve."},
             {"Armor & weapons", "How hard each armor and weapon move hits."},
-            {"Boss fights", "The fights themselves: damage caps, Azazel, the Open Hand, Tremorzilla."},
-            {"Safety & logs", "What its creatures may break, and the log."},
+            {"Boss fights", "Damage caps, fight reworks, fight tracking."},
+            {"Server", "What its creatures may break, and the log."},
             {"Other", "Anything not placed above."}};
 
-    private static final java.util.Set<String> CUTSCENES = java.util.Set.of("ignis", "monstrosity", "harbinger", "remnant", "roaring", "scylla", "maledictus", "leviathan",
-            "immortal", "luxtructosaurus", "tremorzilla", "obliterator", "paladin", "azazel", "azazel_true", "fairkeepers", "hadean", "helvar", "paimon");
+    /**
+     * Where each setting is listed: "Tab > Group", then the settings' names. Placed by what a setting does, not by the mod or boss it came from.
+     * Every switch is listed; of the numbers, only the ones an operator reaches for (how often, how long between, how hard). The rest (multipliers,
+     * seconds, ranges, lists) are tuning: they stay in the config file and are not shown ({@link #shown}).
+     */
+    private static final String[][] PLACES = {
+            {"Cinematics > All cutscenes", "scenes.enabled", "range", "barks"},
+            {"Cinematics > Boss cutscenes", "ignis", "monstrosity", "harbinger", "remnant", "roaring", "kaizo", "scylla", "maledictus", "leviathan", "immortal", "realm_warden",
+                    "nameless_guardian", "twisted_warden", "luxtructosaurus", "tremorzilla", "obliterator", "paladin", "azazel", "azazel_true", "dragon", "fairkeepers", "hadean",
+                    "block_factorys_bosses.helvar"},
+            {"Cinematics > Helvar's voice", "helvarFace", "helvarWatches"},
+            {"Helvar's world > Nights", "regardRequired", "eye", "eyeChance", "fetching", "fetchingChance", "fetchingCooldownDays", "heralds", "heraldChance", "kingStirs",
+                    "kingStirMinutes", "dawnLedger", "ledgerDreams"},
+            {"Helvar's world > Host and banners", "helvarHostChance", "hostCooldownMinutes", "helvarBannerChance", "helvarRogueChance", "armySizeMultiplier", "armyHardness",
+                    "armyVanishOnBannerFall"},
+            {"Helvar's world > Soul riders", "helvarRiderChance", "riderCooldownMinutes", "riderMinHeat", "riderHounds", "paleRider", "paleRiderMinHeat",
+                    "paleRiderCooldownMinutes", "paleRiderOmen"},
+            {"Helvar's world > Envoys", "envoyCooldownOverworldMinutes", "envoyCooldownNetherMinutes", "sanctumEnvoyCooldownMinutes", "sanctumEnvoyChanceMultiplier"},
+            {"Helvar's world > Camps", "helvarCampClaims", "campMax", "helvarClaimOneIn", "helvarClaimFirstDay"},
+            {"Helvar's world > Soul clones", "soulClones", "soulCloneStrength"},
+            {"World events > The Calling", "calling", "callingChance", "callingMax", "handHardness"},
+            {"World events > Caravans and pilgrims", "caravans", "caravanChance", "pilgrims", "pilgrimChance", "dawnBells"},
+            {"World events > Paimon and the cult", "openHand.paimon", "paimonStrength", "skyWheel", "holyCult"},
+            {"World events > The Hunt", "hunt"},
+            {"World events > Titans", "tremorzilla_spawn_chance", "dagonzilla_spawn_chance", "tremorzilla_size", "dagonzilla_size"},
+            {"World events > Wilds", "beastRoaming", "beastRoamChance", "nullCracks", "nullCrackChance", "nullCrackCooldownMinutes"},
+            {"Wisp > Visits and manner", "wisp", "wispVisitMinutes", "wispSenses", "wispRevenge"},
+            {"Wisp > Voice and brain", "wispVoice", "wispVoiceNoiseGate", "wispBrain", "wispLogUnknown"},
+            {"Memory > Orbs", "requireAzazelDead", "orbCreativeTab", "orbChestChance", "orbUnquietChance"},
+            {"Memory > What an orb opens", "labyrinthChance", "delveChance"},
+            {"Armor & weapons > Damage scaling", "powerScaling", "powerReference", "powerMax"},
+            {"Boss fights > Damage caps", "damageCaps.enabled"},
+            {"Boss fights > Fight reworks", "realm_warden_fight", "nameless_guardian_fight", "twisted_warden_fight", "azazel_hard", "azazel_tithe"},
+            {"Boss fights > Fight tracking", "soloHud", "fightResults", "abandonMinutes"},
+            {"Server > Griefing", "modMobGriefing"},
+            {"Server > Log", "deathTrace"}};
 
-    /** Where a setting is listed: its tab and the group inside it. Placed by what it does, not by which mod or boss it came from. */
-    static String[] group(String section, String name) {
-        if (CUTSCENES.contains(name) && !section.equals("helvar")) return new String[] {"Cinematics", "Boss cutscenes"};
-        if (section.equals("scenes") && (name.equals("enabled") || name.equals("range") || name.equals("barks"))) return new String[] {"Cinematics", "All cutscenes"};
-        if (name.equals("helvarFace") || name.equals("helvarWatches")) return new String[] {"Cinematics", "Helvar's voice"};
-        if (name.startsWith("wisp")) {
-            boolean voice = name.equals("wispVoice") || name.equals("wispVoiceNoiseGate") || name.equals("wispBrain") || name.equals("wispLogUnknown");
-            return new String[] {"Wisp", voice ? "Voice and brain" : "Visits and manner"};
+    /** name (or section.name, where a name is used twice) to its place in {@link #PLACES}, and the groups in the order they are written there. */
+    private static final java.util.Map<String, String> PLACE = new java.util.HashMap<>();
+    private static final List<String> GROUPS = new ArrayList<>();
+    private static final java.util.Map<String, Integer> RANK = new java.util.HashMap<>();
+
+    static {
+        for (String[] row : PLACES) {
+            GROUPS.add(row[0].substring(row[0].indexOf(" > ") + 3));
+            for (int i = 1; i < row.length; i++) {
+                PLACE.put(row[i], row[0]);
+                RANK.put(row[i], RANK.size());
+            }
         }
-        if (name.equals("regardRequired")) return new String[] {"Stages", "After the Enforcer"};
-        if (name.equals("helvarClaimFirstDay")) return new String[] {"Stages", "Helvar's claims"};
-        if (name.equals("riderMinHeat") || name.equals("paleRiderMinHeat")) return new String[] {"Stages", "Heat thresholds"};
-        if (name.equals("paimonStrength")) return new String[] {"Stages", "After Helvar"};
-        if (section.equals("damageCaps")) return new String[] {"Boss fights", "Damage caps"};
-        if (name.equals("handHardness")) return new String[] {"Boss fights", "The Open Hand"};
-        if (name.startsWith("azazel_")) return new String[] {"Boss fights", "Azazel"};
-        if (name.equals("tremorzilla_size") || name.equals("dagonzilla_size")) return new String[] {"Boss fights", name.startsWith("tremor") ? "Tremorzilla" : "Dagonzilla"};
-        if (name.equals("modMobGriefing") || name.equals("deathTrace")) return new String[] {"Safety & logs", name.equals("deathTrace") ? "Log" : "Griefing"};
-        if (section.equals("armor_powers")) return new String[] {"Armor & weapons", "Damage scaling"};
-        if (name.startsWith("fetching") || name.startsWith("eye") || name.equals("heralds") || name.equals("heraldChance") || name.startsWith("kingStir") || name.equals("kingStirs")
-                || name.equals("dawnLedger") || name.equals("ledgerDreams")) return new String[] {"World events", "Helvar's nights"};
-        if (name.startsWith("envoy") || name.startsWith("sanctumEnvoy")) return new String[] {"World events", "Envoys"};
-        if (name.startsWith("soulClone")) return new String[] {"World events", "Soul clones"};
-        if (name.startsWith("camp") || name.startsWith("helvarCamp") || name.equals("helvarClaimOneIn")) return new String[] {"World events", "Camps"};
-        if (name.equals("calling") || name.startsWith("calling") || name.equals("riteSeconds")) return new String[] {"World events", "The Calling"};
-        if (name.startsWith("hunt")) return new String[] {"World events", "The Hunt"};
-        if (name.startsWith("tremorzilla_spawn")) return new String[] {"World events", "Tremorzilla's spawns"};
-        if (name.startsWith("rider") || name.startsWith("heat") || name.startsWith("pale") || name.equals("helvarRiderChance")) return new String[] {"World events", "Soul riders and heat"};
-        if (name.equals("scrollBlacklist")) return new String[] {"World events", "Helvar's host and banners"};
-        if (name.startsWith("host") || name.startsWith("army") || name.startsWith("banner") || name.startsWith("drum") || name.startsWith("soulDrain")
-                || name.equals("helvarBannerChance") || name.equals("helvarRogueChance") || name.equals("helvarHostChance")) return new String[] {"World events", "Helvar's host and banners"};
-        return new String[] {"Other", section.isEmpty() ? "General" : section};
+        GROUPS.add("Boss move strength");
     }
 
-    /** The groups inside each tab, in the order they are shown (any other follows, in the file's order). */
-    private static final List<String> GROUPS = List.of("All cutscenes", "Boss cutscenes", "Helvar's voice",
-            "Helvar's nights", "Helvar's host and banners", "Soul riders and heat", "Envoys", "Camps", "Soul clones", "The Calling", "The Hunt", "Tremorzilla's spawns",
-            "After the Enforcer", "After Helvar", "Heat thresholds", "Helvar's claims",
-            "Visits and manner", "Voice and brain",
-            "Damage scaling",
-            "Damage caps", "Boss move strength", "Azazel", "The Open Hand", "Tremorzilla",
-            "Griefing", "Log");
+    /** A setting's tab and group, or null when it is tuning that the screen does not list. A switch nobody placed yet shows under Other. */
+    @javax.annotation.Nullable
+    static String[] group(String section, String name, Object def) {
+        String at = PLACE.getOrDefault(section + "." + name, PLACE.get(name));
+        if (at == null) return def instanceof Boolean ? new String[] {"Other", section.isEmpty() ? "General" : section} : null;
+        return at.split(" > ");
+    }
 
     private static int groupRank(Entry e) {
         int i = GROUPS.indexOf(e.category().substring(e.category().indexOf(" > ") + 3));
@@ -153,7 +169,8 @@ public final class ConfigSync {
             }
             String key = String.join(".", p);
             String comment = vs.getComment() == null ? "" : vs.getComment();
-            String[] g = group(path.isEmpty() ? "" : path.get(0), e.getKey());
+            String[] g = group(path.isEmpty() ? "" : path.get(0), e.getKey(), def);
+            if (g == null) continue;
             out.add(new Entry(key, g[0] + " > " + g[1], e.getKey(), typeOf(def), text(cv.get()), text(def),
                     comment.length() > 900 ? comment.substring(0, 897) + "..." : comment, min, max, vs.needsWorldRestart() || RESTART.contains(key)));
         }
@@ -272,7 +289,8 @@ public final class ConfigSync {
         all.addAll(bossDamage());
         List<String> order = new ArrayList<>();
         for (String[] t : TABS) order.add(t[0]);
-        all.sort(java.util.Comparator.<Entry>comparingInt(e -> order.indexOf(e.category().substring(0, e.category().indexOf(" > ")))).thenComparingInt(ConfigSync::groupRank));   // stable: the rest keep the file's order
+        all.sort(java.util.Comparator.<Entry>comparingInt(e -> order.indexOf(e.category().substring(0, e.category().indexOf(" > ")))).thenComparingInt(ConfigSync::groupRank)
+                .thenComparingInt(e -> RANK.getOrDefault(e.path(), RANK.getOrDefault(e.name(), Integer.MAX_VALUE))));   // stable: the rest keep the file's order
         CineNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new CineNetwork.ConfigData(all, p.hasPermissions(2)));
     }
 

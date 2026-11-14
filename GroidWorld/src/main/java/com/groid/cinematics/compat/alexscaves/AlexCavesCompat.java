@@ -48,13 +48,7 @@ public final class AlexCavesCompat {
 
     private static void client(IEventBus modBus) {
         if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("lux")) {
-            com.groid.cinematics.cinema.dev.AutoShot.world = "lux_flat";
-            com.groid.cinematics.cinema.dev.AutoShot.flat = true;
-            com.groid.cinematics.cinema.dev.AutoShot.deepFlat = true;
-        }
-        if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("tremor") || com.groid.cinematics.cinema.dev.AutoShot.mode().equals("dagon")) {
-            com.groid.cinematics.cinema.dev.AutoShot.world = "tremor_flat";
-            com.groid.cinematics.cinema.dev.AutoShot.flat = true;
+            com.groid.cinematics.cinema.dev.AutoShot.deepFlat = true;      // luxmoves, luxreact: a deep superflat, so his cave fits
         }
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.alexscaves.lux.client.LuxRedFire.class);
         MinecraftForge.EVENT_BUS.register(TremorRender.class);

@@ -79,8 +79,6 @@ public final class TimeEraserEntity extends CinderBossEntity {
    private boolean deathMusicStarted;
    private static final String[] RECOVERY = new String[]{null, null, "backwards_to_idle", null, null, "light_recovery", "heavy_recovery", "abyss_recovery", "gael_recovery", "nameless_recovery", "nameless_recovery", "kamehameha_recovery", "lightning_jump_recovery", "lightning_smash_recovery"};
    private static final String[] RECOVERY_WALKING = new String[]{null, null, null, null, null, "light_recovery_to_walking", "heavy_recovery_to_walking", "abyss_recovery_to_walking", "gael_recovery_to_walking", "nameless_recovery_to_walking", "nameless_recovery_to_walking", "kamehameha_recovery_to_walking", "lightning_jump_recovery_to_walking", "lightning_smash_recovery_to_walking"};
-   private static final double LEASH_KEEP = 31.0D;
-   private static final double LEASH_OPEN = 40.0D;
    private Vec3 leashCenter;
    private double leashRadius;
    private int invisibleTicks;

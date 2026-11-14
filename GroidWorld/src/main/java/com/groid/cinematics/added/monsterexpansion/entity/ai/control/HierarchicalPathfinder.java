@@ -12,7 +12,6 @@ import net.minecraft.world.level.ChunkPos;
 public class HierarchicalPathfinder {
    private final AStarPathfinder localSolver = new AStarPathfinder();
    private final PathfindingCore core = PathfindingCore.getInstance();
-   private static final boolean VERBOSE = false;
 
    public HierarchicalPathfinder() {
    }
@@ -564,28 +563,6 @@ public class HierarchicalPathfinder {
       } else {
          return (feet == 0 || feet == 2) && (head == 0 || head == 2);
       }
-   }
-
-   private static String paletteName(int t) {
-      String var10000;
-      switch (t) {
-         case 0:
-            var10000 = "AIR";
-            break;
-         case 1:
-            var10000 = "SOL";
-            break;
-         case 2:
-            var10000 = "FLD";
-            break;
-         case 3:
-            var10000 = "AVD";
-            break;
-         default:
-            var10000 = "UNK";
-      }
-
-      return var10000;
    }
 
    private static class ChunkNode implements Comparable<HierarchicalPathfinder.ChunkNode> {

@@ -24,8 +24,5 @@ public final class EventHooks {
         return ForgeEventFactory.getMobGriefingEvent((Level)level, (Entity)entity);
     }
 
-    public static boolean onAnimalTame(Animal animal, Player tamer) {
-        return ForgeEventFactory.onAnimalTame((Animal)animal, (Player)tamer);
-    }
 }
 

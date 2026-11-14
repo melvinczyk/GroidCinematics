@@ -1286,8 +1286,6 @@ final class MemoryShots {
         AutoShot.wait(100);
     }
 
-    private static int flagN;
-
     /** Vaskar's Bestiary's six lair bosses in the Hall (added/bestiary): {@code -Pautoshot=bestiary}, each fought as in {@link #planDuelNew}; frames {@code bestiary_<boss>_<n>.png}. */
     static void planBestiary() {
         duels(new String[]{"Skarrn", "Ice Colossus", "The Ember Heart", "The Trap Crown", "The Sand Maw", "The Deep Mother"}, "bestiary");

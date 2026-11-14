@@ -93,149 +93,12 @@ public class NightmareEntity extends Monster implements GeoEntity, com.groid.cin
    private static final EntityDataAccessor<Boolean> PHASE_TRANSITIONING = SynchedEntityData.defineId(NightmareEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Float> BODY_PITCH = SynchedEntityData.defineId(NightmareEntity.class, EntityDataSerializers.FLOAT);
    private static final String ATTACK_COOLDOWN_KEY = "AttackCooldown";
-   private static final String ROAR_COOLDOWN_KEY = "RoarCooldown";
-   private static final String INTRO_ROAR_USED_KEY = "IntroRoarUsed";
-   private static final String TARGETLESS_TICKS_KEY = "TargetlessTicks";
-   private static final String PHASE_TWO_KEY = "PhaseTwo";
-   private static final String PHASE_TWO_TEXTURE_KEY = "PhaseTwoTexture";
-   private static final String PHASE_TRANSITIONING_KEY = "PhaseTransitioning";
    private static final String PHASE_TRANSITION_TICKS_KEY = "PhaseTransitionTicks";
-   private static final String PENDING_PHASE_TRANSITION_KEY = "PendingPhaseTransition";
-   private static final String PORTAL_COOLDOWN_KEY = "PortalCooldown";
    private static final int ANIM_IDLE = 0;
    private static final int ANIM_WALK = 1;
    private static final int ANIM_FLY = 2;
-   private static final int SPECIAL_NONE = 0;
-   private static final int SPECIAL_ATTACK = 1;
-   private static final int SPECIAL_ATTACK_P2 = 2;
-   private static final int SPECIAL_FLY_ATTACK = 3;
-   private static final int SPECIAL_FLY_ATTACK_P2 = 4;
-   private static final int SPECIAL_ROAR = 5;
-   private static final int SPECIAL_ROAR_P2 = 6;
-   private static final int SPECIAL_PHASE_TWO = 7;
-   private static final int SPECIAL_PORTAL_ENTER = 8;
-   private static final int SPECIAL_PORTAL_EXIT = 9;
-   private static final int SPECIAL_DEATH = 10;
-   private static final int ATTACK_TOTAL_TICKS = 20;
-   private static final int ATTACK_COMMIT_TICK = 6;
-   private static final int ATTACK_DAMAGE_TICK = 11;
-   private static final int ATTACK_RECOVERY_MISS_TICKS = 14;
-   private static final int ATTACK_RECOVERY_HIT_TICKS = 6;
-   private static final int ROAR_PULSE_REMAINING_TICKS = 18;
-   private static final double ROAR_PULSE_RADIUS = 16.0D;
-   private static final int INTRO_ROAR_TICKS = 30;
-   private static final int COMBAT_ROAR_TICKS = 30;
    private static final int DEATH_TICKS = 30;
-   private static final int TARGET_RESET_TICKS = 60;
-   private static final int MIN_AIRBORNE_TICKS_FOR_FLY_ANIM = 4;
-   private static final int DREAD_TICKS = 160;
-   private static final int WEAKNESS_TICKS = 100;
-   private static final int BLOCK_BREAK_TICKS = 10;
-   private static final int TAKEOFF_COMMIT_TICKS = 8;
-   private static final int ROAR_FLIGHT_RECOVERY_TICKS = 16;
-   private static final int PENDING_PHASE_TIMEOUT_TICKS = 100;
-   private static final int TARGET_MEMORY_TICKS = 240;
-   private static final int TARGET_HOLD_TICKS = 60;
-   private static final int FLIGHT_GOAL_LOST_TICKS = 20;
-   private static final int FLIGHT_STUCK_TICKS = 50;
-   private static final int FORCED_GROUND_TICKS = 100;
-   private static final int LAST_SEEN_PURSUIT_TICKS = 20;
-   private static final int UNREACHABLE_TICKS = 60;
-   private static final int UNREACHABLE_REPEAT_DELAY_TICKS = 40;
-   private static final double UNREACHABLE_RANGE_SQR = 64.0D;
-   private static final int PORTAL_UNSEEN_TICKS = 40;
-   private static final int WING_BEAT_TICKS = 44;
-   private static final int SWOOP_NONE = 0;
-   private static final int SWOOP_WINDUP = 1;
-   private static final int SWOOP_DIVE = 2;
-   private static final int SWOOP_WINDUP_TICKS = 14;
-   private static final int SWOOP_MAX_DIVE_TICKS = 40;
-   private static final int SWOOP_RECOVERY_TICKS = 24;
-   private static final int SWOOP_CRASH_RECOVERY_TICKS = 40;
-   private static final int SWOOP_CLIP_TICKS = 20;
-   private static final int SWOOP_FAILED_RETRY_TICKS = 40;
-   private static final int SWOOP_REPEAT_CHANCE_DIVISOR = 4;
-   private static final double SWOOP_SPEED = 1.1D;
-   private static final double SWOOP_OVERSHOOT_SPEED = 1.0D;
-   private static final double SWOOP_OVERSHOOT = 7.0D;
-   private static final double SWOOP_MIN_RANGE_SQR = 64.0D;
-   private static final double SWOOP_MAX_RANGE_SQR = 400.0D;
-   private static final double SWOOP_MAX_VERTICAL = 10.0D;
-   private static final double SWOOP_CLIP_LEAD_BLOCKS = 13.0D;
-   private static final double SWOOP_COMMIT_ARC_DOT = 0.6D;
-   private static final float SWOOP_DAMAGE_MULTIPLIER = 1.2F;
-   private static final float AMBUSH_DAMAGE_MULTIPLIER = 1.15F;
-   private static final double AMBUSH_MAX_RANGE_SQR = 144.0D;
-   private static final double ATTACK_ARC_DOT = 0.35D;
-   private static final double ATTACK_START_ARC_DOT = 0.3D;
-   private static final double ATTACK_MAX_OFFSET_ABOVE = 4.2D;
-   private static final double GROUND_ATTACK_MAX_OFFSET_BELOW = 2.0D;
-   private static final float ATTACK_START_TURN_DEGREES = 30.0F;
-   private static final float ATTACK_WINDUP_TURN_DEGREES = 12.0F;
-   private static final float FLIGHT_TURN_DEGREES = 7.0F;
-   private static final float GROUND_TURN_DEGREES = 12.0F;
-   private static final float GROUND_FACE_TURN_DEGREES = 8.0F;
-   private static final float HEAD_YAW_DEGREES = 20.0F;
-   private static final float HEAD_PITCH_DEGREES = 15.0F;
-   private static final float MAX_BODY_PITCH_DEGREES = 25.0F;
-   private static final double GROUND_FACE_RANGE_SQR = 64.0D;
-   private static final double FLIGHT_ARRIVAL_SPEED_SCALE = 0.22D;
-   private static final double FLIGHT_ACCEL_SCALE = 1.5D;
-   private static final int PHASE_TWO_TRANSITION_TICKS = 80;
-   private static final int PHASE_TWO_TEXTURE_SWAP_TICKS = 53;
-   private static final int PORTAL_TOTAL_TICKS = 79;
-   private static final int PORTAL_EXIT_OPEN_TICK = 34;
-   private static final int PORTAL_ENTER_TICK = 20;
-   private static final int PORTAL_HIDE_TICK = 55;
-   private static final int PORTAL_TELEPORT_TICK = 56;
-   private static final int PORTAL_REAPPEAR_TICK = 57;
-   private static final int PORTAL_TRAVEL_INVULNERABLE_TICKS = 2;
-   private static final int PORTAL_LIFETIME_TICKS = 89;
    private static final double PATROL_SPEED = 0.34D;
-   private static final double COMBAT_FLIGHT_SPEED = 0.725D;
-   private static final double GROUND_APPROACH_SPEED = 0.82D;
-   private static final double ATTACK_START_RANGE_SQR = 42.25D;
-   private static final double ATTACK_LUNGE_SPEED = 0.55D;
-   private static final double AMBUSH_LUNGE_SPEED = 0.75D;
-   private static final double ATTACK_HIT_FORWARD_OFFSET = 1.7D;
-   private static final double ATTACK_HIT_HALF_WIDTH = 1.85D;
-   private static final double ATTACK_HIT_MIN_Y_OFFSET = -0.35D;
-   private static final double ATTACK_HIT_MAX_Y_OFFSET = 4.4D;
-   private static final double ATTACK_COMMIT_HORIZONTAL_RANGE = 4.2D;
-   private static final double ATTACK_COMMIT_HORIZONTAL_RANGE_SQR = 17.64D;
-   private static final double FLIGHT_ENGAGE_RANGE_SQR = 42.25D;
-   private static final double FLIGHT_DISENGAGE_RANGE_SQR = 30.25D;
-   private static final double FLIGHT_ATTACK_RANGE_SQR = 49.0D;
-   private static final double ROAR_RETRY_DISTANCE_SQR = 400.0D;
-   private static final double PHASE_TWO_HEALTH_FRACTION = 0.5D;
-   private static final int PORTAL_SEARCH_RETRY_TICKS = 10;
-   private static final double PORTAL_RANGE = 72.0D;
-   private static final double PORTAL_MIN_RANGE_SQR = 81.0D;
-   private static final double PORTAL_ENTRY_EXIT_MIN_RANGE_SQR = 64.0D;
-   private static final double PORTAL_EXIT_OFFSET = 6.0D;
-   private static final double PORTAL_EXIT_SIDE_OFFSET = 4.0D;
-   private static final double PORTAL_EXIT_AIR_HEIGHT = 2.5D;
-   private static final double FLYING_APPROACH_STRAFE_OFFSET = 2.1D;
-   private static final double FLYING_APPROACH_HEIGHT = 0.0D;
-   private static final double FLYING_APPROACH_HEIGHT_PHASE_TWO = 0.12D;
-   private static final double FLYING_APPROACH_TOO_CLOSE_RANGE_SQR = 9.0D;
-   private static final double FLYING_OVERHEAD_STALL_RANGE_SQR = 4.0D;
-   private static final double FLYING_OVERHEAD_STALL_HEIGHT = 1.35D;
-   private static final double FLYING_OVERHEAD_RELEASE_HEIGHT = 1.0D;
-   private static final double LOW_PROFILE_FLIGHT_DISENGAGE_RANGE_SQR = 12.25D;
-   private static final double LOW_PROFILE_FLIGHT_DISENGAGE_VERTICAL = 1.4D;
-   private static final double LOW_PROFILE_FLIGHT_DISENGAGE_OVERHEAD = 1.35D;
-   private static final double FLYING_OVERHEAD_DESCENT_BACK_OFFSET = 2.3D;
-   private static final double FLYING_OVERHEAD_DESCENT_SIDE_OFFSET = 2.4D;
-   private static final double FLYING_ATTACK_MAX_OVERHEAD_COMMIT_HEIGHT = 1.2D;
-   private static final double FLYING_ATTACK_BODY_TARGET_HEIGHT = 0.65D;
-   private static final double FLYING_ATTACK_MIN_TARGET_HEIGHT = 0.16D;
-   private static final double LOW_PROFILE_TARGET_MAX_HEIGHT = 1.2D;
-   private static final double LOW_PROFILE_OVERHEAD_DESCENT_BACK_OFFSET = 2.9D;
-   private static final double LOW_PROFILE_OVERHEAD_DESCENT_SIDE_OFFSET = 3.0D;
-   private static final double LOW_PROFILE_TOO_CLOSE_BACK_OFFSET = 3.2D;
-   private static final double LOW_PROFILE_TOO_CLOSE_STRAFE_SCALE = 0.85D;
-   private static final double ANIMATION_MOVEMENT_THRESHOLD_SQR = 0.01D;
    private static final int[] PORTAL_EXIT_HEIGHT_ORDER = new int[]{0, 1, -1, 2, -2, 3, 4, -3};
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
@@ -243,18 +106,6 @@ public class NightmareEntity extends Monster implements GeoEntity, com.groid.cin
    private static final RawAnimation PHASE_TWO_IDLE_ANIM = RawAnimation.begin().thenLoop("idle_P2");
    private static final RawAnimation PHASE_TWO_WALK_ANIM = RawAnimation.begin().thenLoop("walk_P2");
    private static final RawAnimation PHASE_TWO_FLY_ANIM = RawAnimation.begin().thenLoop("fly_P2");
-   private static final String LOCOMOTION_CONTROLLER = "main_controller";
-   private static final int LOCOMOTION_TRANSITION_TICKS = 5;
-   private static final String SPECIAL_CONTROLLER = "special_controller";
-   private static final String SPECIAL_ATTACK_TRIGGER = "attack";
-   private static final String SPECIAL_ATTACK_P2_TRIGGER = "attack_P2";
-   private static final String SPECIAL_FLY_ATTACK_TRIGGER = "attack2";
-   private static final String SPECIAL_FLY_ATTACK_P2_TRIGGER = "attack2_P2";
-   private static final String SPECIAL_ROAR_TRIGGER = "roar";
-   private static final String SPECIAL_ROAR_P2_TRIGGER = "roar_P2";
-   private static final String SPECIAL_PHASE_TWO_TRIGGER = "phase2";
-   private static final String SPECIAL_PORTAL_ENTER_TRIGGER = "portal_enter";
-   private static final String SPECIAL_PORTAL_EXIT_TRIGGER = "portal_out";
    private static final RawAnimation ATTACK_ANIM = RawAnimation.begin().thenPlay("attack");
    private static final RawAnimation ATTACK_P2_ANIM = RawAnimation.begin().thenPlay("attack_P2");
    private static final RawAnimation FLY_ATTACK_ANIM = RawAnimation.begin().thenPlay("attack2");
@@ -1412,30 +1263,6 @@ public class NightmareEntity extends Monster implements GeoEntity, com.groid.cin
          this.attackCooldown = Math.max(this.attackCooldown, 18);
       }
 
-   }
-
-   private boolean canStartPortalAttack(LivingEntity target) {
-      if (this.isPhaseTwo() && !this.isCombatLocked() && this.portalCooldown <= 0 && this.portalSearchRetryTicks <= 0 && !this.isAttackBusy() && this.roarTicks <= 0) {
-         if (this.distanceToSqr(target) > 5184.0D) {
-            return false;
-         } else if (this.portalAttackTicks > 0) {
-            return false;
-         } else {
-            boolean seen = this.unseenTargetTicks == 0;
-            if (seen && this.horizontalDistanceToSqr(target) < 81.0D) {
-               return false;
-            } else if (!seen && this.unseenTargetTicks < 40) {
-               return false;
-            } else if (this.findPortalExitPos(target, this.getPortalEntryPosition()) == null) {
-               this.portalSearchRetryTicks = 10;
-               return false;
-            } else {
-               return true;
-            }
-         }
-      } else {
-         return false;
-      }
    }
 
    private void startPortalAttack(LivingEntity target) {

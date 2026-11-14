@@ -25,8 +25,6 @@ import net.minecraft.world.phys.Vec3;
 public class LightningSpearAttack
 extends SkarrnAttack {
     private static final int FIRST = 30;
-    private static final int GAP_MIN = 9;
-    private static final int GAP_VAR = 5;
     private int age;
     private int count;
 

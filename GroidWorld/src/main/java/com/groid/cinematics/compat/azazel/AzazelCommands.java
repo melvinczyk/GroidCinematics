@@ -52,13 +52,6 @@ public final class AzazelCommands {
                     ctx.getSource().sendSuccess(() -> Component.literal("Removed " + count + " Divine Chariot(s)."), true);
                     return n;
                 }))
-                .then(Commands.literal("wheel")                   // the sky wheel, shown to you 200 blocks east with this count (dev; the real one follows the Mansion)
-                        .then(Commands.argument("left", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 99)).executes(ctx -> {
-                            var p = ctx.getSource().getPlayerOrException();
-                            SkyWheel.force(p, new SkyWheel.Show(true, (int) p.getX() + 200, (int) p.getZ(),
-                                    com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "left"), true));
-                            return 1;
-                        })))
                 .then(Commands.literal("seal")                    // the mansion's border, world-wide
                         .then(Commands.literal("off").executes(ctx -> {
                             MansionSeal.setOff(ctx.getSource().getServer(), true);
@@ -98,32 +91,6 @@ public final class AzazelCommands {
                             return level.addFreshEntity(a) ? 1 : 0;
                         }))
                         .then(Commands.literal("wake").executes(ctx -> setTrueState(ctx.getSource(), 1)))
-                        .then(Commands.literal("hurt").then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100)).executes(ctx -> {
-                            var a = nearestTrue(ctx.getSource());
-                            if (a == null) return 0;
-                            a.setHealth(a.getMaxHealth() * com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent") / 100F);
-                            return 1;
-                        })))
-                        .then(Commands.literal("kill").executes(ctx -> {
-                            var a = nearestTrue(ctx.getSource());
-                            if (a == null) return 0;
-                            a.setHealth(0F);
-                            return 1;
-                        }))
-                        .then(Commands.literal("purge").executes(ctx -> {
-                            int n = 0;
-                            for (var level : ctx.getSource().getServer().getAllLevels()) {
-                                for (var e : level.getAllEntities()) {
-                                    if (e instanceof com.benji.netherman.entity.AzazelHumanEntity) {
-                                        e.discard();
-                                        n++;
-                                    }
-                                }
-                            }
-                            int count = n;
-                            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + count + " True Azazel(s)."), true);
-                            return n;
-                        }))
                         .then(Commands.literal("quiet")
                                 .then(Commands.literal("on").executes(ctx -> {
                                     AzazelTrueDirector.quiet = true;

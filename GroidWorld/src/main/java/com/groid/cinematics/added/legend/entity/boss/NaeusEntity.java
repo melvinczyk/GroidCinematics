@@ -100,17 +100,8 @@ public class NaeusEntity extends LegendBoss implements GeoEntity {
    private static final EntityDataAccessor<Boolean> DATA_CINEMA = SynchedEntityData.defineId(NaeusEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> DATA_SHADOW = SynchedEntityData.defineId(NaeusEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> DATA_WARDED = SynchedEntityData.defineId(NaeusEntity.class, EntityDataSerializers.BOOLEAN);
-   private static final int WARD_TICKS = 20;
-   private static final int WARD_FADE_TICKS = 5;
    private static final ResourceLocation SLAYER_ADVANCEMENT = new ResourceLocation("groidcinematics", "lb_naeus_slayer");
-   private static final float GENERAL_HEALTH_FRACTION = 0.66F;
-   private static final float DREAD_HEALTH_FRACTION = 0.33F;
    private static final int MINION_CAP = 8;
-   private static final int DISARM_COOLDOWN = 700;
-   private static final int SUMMON_COOLDOWN = 1400;
-   private static final int SOUL_EATER_HITS = 4;
-   private static final float SOUL_EATER_HEAL = 0.01F;
-   private static final int SOUL_EATER_COOLDOWN = 80;
    private static final int FLIGHT_SUSPICION_THRESHOLD = 30;
    private static final int FLIGHT_ABILITY_COOLDOWN = 200;
    private static final int GEAR_ABILITY_COOLDOWN = 220;
@@ -133,15 +124,6 @@ public class NaeusEntity extends LegendBoss implements GeoEntity {
    private NaeusEntity.Move lastMove;
    private NaeusEntity.Move chainNext;
    private final CombatFlow flow = new CombatFlow();
-   private static final int MARCH_LANES = 3;
-   private static final int MARCH_LANE_GAP = 18;
-   private static final int MARCH_WARN = 12;
-   private static final int MARCH_CHARGE = 12;
-   private static final double MARCH_LENGTH = 26.0D;
-   private static final double MARCH_HALF_WIDTH = 1.5D;
-   private static final int MARCH_PLUNGE = 16;
-   private static final double MARCH_BURST_RADIUS = 7.0D;
-   private static final double MARCH_SAFE_RADIUS = 2.0D;
    private final LegendExecution execution = new LegendExecution(this, LegendExecution.Tier.NAEUS);
    private final List<Vec3[]> marchLanes = new ArrayList();
    private final Set<Integer> marchHits = new HashSet();
@@ -186,22 +168,6 @@ public class NaeusEntity extends LegendBoss implements GeoEntity {
    private DisplayFx fx;
    private NaeusFx dfx;
    private static final int DEATH_CLIMAX_TICK = 200;
-   private static final int THROES_HANDS_AT = 30;
-   private static final int THROES_HAND_EVERY = 8;
-   private static final int THROES_HAND_COUNT = 10;
-   private static final double GRASP_REACH = 16.0D;
-   private static final double GRASP_LET_GO = 20.0D;
-   private static final int GRASPS_PER_PLAYER = 2;
-   private static final double GRASP_SPEED = 0.9D;
-   private static final double GRASP_PULL_ONE = 0.2D;
-   private static final double GRASP_PULL_TWO = 0.3D;
-   private static final double GRASP_HELD_AT = 1.4D;
-   private static final int GRASP_BLEED_EVERY = 30;
-   private static final float GRASP_BLEED = 1.0F;
-   private static final int GRASP_SLOW_TICKS = 40;
-   private static final double BLAST_CORE = 3.0D;
-   private static final double BLAST_RADIUS = 10.0D;
-   private static final float BLAST_DAMAGE = 2.1052632F;
    private static final ResourceKey<DamageType> GRASP_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics", "lb_grasp"));
    private final List<NaeusGraspEntity> grasps = new ArrayList();
    private final Map<ServerPlayer, Integer> graspBleed = new HashMap();
@@ -317,7 +283,6 @@ public class NaeusEntity extends LegendBoss implements GeoEntity {
    public void directorPhase(NaeusEntity.Phase phase) {
       this.setPhase(phase);
    }
-
 
    public int showcasePhase() {
       return this.getPhase().ordinal();

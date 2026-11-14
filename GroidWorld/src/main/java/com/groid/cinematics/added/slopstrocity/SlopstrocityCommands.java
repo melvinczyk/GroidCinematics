@@ -37,15 +37,6 @@ final class SlopstrocityCommands {
             src.sendSuccess(() -> Component.literal("THE SLOPSTROCITY arrives."), true);
             return 1;
         }));
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            ServerLevel level = ctx.getSource().getLevel();
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : level.getAllEntities()) if (e instanceof Slopstrocity) found.add(e);
-            found.forEach(Entity::discard);
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Slopstrocity from this dimension."), true);
-            return n;
-        }));
         d.then(Commands.literal("arena").executes(ctx -> {
             CommandSourceStack src = ctx.getSource();
             var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, SlopstrocityMod.prefix("slopstrocity/slopping_arena"));

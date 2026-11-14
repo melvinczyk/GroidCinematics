@@ -63,15 +63,6 @@ public final class WardenBoot {
             src.sendSuccess(() -> Component.literal("The Abyssal Warden rises."), true);
             return 1;
         }));
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : ctx.getSource().getLevel().getAllEntities())
-                if (e.getType().builtInRegistryHolder().key().location().getPath().startsWith("wr_")) found.add(e);
-            found.forEach(Entity::discard);
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + "."), true);
-            return n;
-        }));
         root.then(d);
     }
 

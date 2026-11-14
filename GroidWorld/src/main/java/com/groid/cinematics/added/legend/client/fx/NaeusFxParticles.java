@@ -29,16 +29,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public final class NaeusFxParticles {
-   private static final float PIXEL = 0.125F;
-   private static final float CRACK_STEP = 0.1875F;
    private static final int[][] RAMPS = new int[][]{{16777215, 15779071, 12479743, 9057768, 5905328, 3412090}, {15269887, 9238015, 3131112, 1345712, 742773}, {4857734, 2756437, 1509172, 721690}, {14208944, 11576968, 8287582, 5195833}, {16774336, 16765024, 16748576, 14699024, 10101256, 4853766}, {16756800, 14703120, 9054728, 3806216}, {6971998, 4867138, 3025450, 1710104}, {10132122, 6974058, 4539717, 2236962}};
-   private static final int FIRST_LAVA_RAMP = 4;
-   private static final int COLUMN_RISE = 3;
-   private static final int COLUMN_FALL = 6;
-   private static final int AGE_STEP = 3;
-   private static final int RING_FADE = 6;
-   private static final float OVERLAP = 1.2F;
-   private static final double CLEAR_VIEW = 1.5D;
    private static final int[] BAYER = new int[]{0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
    private static final Map<Integer, Integer> GENERATION = new HashMap();
    private static final ParticleRenderType FLAT = new ParticleRenderType() {

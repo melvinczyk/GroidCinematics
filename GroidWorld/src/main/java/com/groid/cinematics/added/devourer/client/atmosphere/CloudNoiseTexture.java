@@ -12,10 +12,6 @@ import net.minecraft.util.RandomSource;
 
 public final class CloudNoiseTexture {
     private static final int SIZE = 256;
-    private static final int BASE_LATTICE = 4;
-    private static final int OCTAVES = 4;
-    private static final float MASK_EDGE0 = 0.42f;
-    private static final float MASK_EDGE1 = 0.72f;
     private static ResourceLocation location = null;
 
     private CloudNoiseTexture() {

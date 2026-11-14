@@ -16,23 +16,6 @@ import net.minecraft.world.entity.ai.goal.Goal.Flag;
 
 public class DraugrOverlordSpinGoal extends Goal {
    private final DraugrOverlordEntity mob;
-   private static final int SPIN_TOTAL_TICKS = 60;
-   private static final int SPIN_DASH_TICK = 15;
-   private static final double MIN_DASH_DISTANCE = 3.0D;
-   private static final double MAX_DASH_DISTANCE = 16.0D;
-   private static final double MIN_INITIAL_DASH_POWER = 0.65D;
-   private static final double MAX_INITIAL_DASH_POWER = 2.8D;
-   private static final double MIN_EXTRA_DASH_POWER = 0.03D;
-   private static final double MAX_EXTRA_DASH_POWER = 0.25D;
-   private static final int MIN_DASH_END_TICK = 22;
-   private static final int MAX_DASH_END_TICK = 35;
-   private static final double STOP_EXTRA_DASH_DISTANCE = 2.5D;
-   private static final double MAX_HORIZONTAL_VELOCITY = 1.8D;
-   private static final int AOE_T1 = 18;
-   private static final int AOE_T2 = 22;
-   private static final int AOE_T3 = 28;
-   private static final int AOE_T4 = 34;
-   private static final int AOE_T5 = 38;
    private int spinTicks = 0;
    private final double originalSpeed = 0.3D;
    private boolean hasDashed = false;

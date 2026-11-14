@@ -9,8 +9,6 @@ import net.minecraft.world.phys.Vec3;
 import com.groid.cinematics.added.monsterexpansion.entity.custom.AbstractLargeMonster;
 
 public class LargeMonsterEscapeWaterGoal extends Goal {
-   private static final int HORIZONTAL_RADIUS = 20;
-   private static final int VERTICAL_RADIUS = 10;
    private final PathfinderMob mob;
    private final double speedModifier;
    private Vec3 targetPos;

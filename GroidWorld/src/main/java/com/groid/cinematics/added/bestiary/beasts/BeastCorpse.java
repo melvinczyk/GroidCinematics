@@ -74,7 +74,6 @@ public class BeastCorpse
 extends Entity {
     private static final EntityDataAccessor<String> KIND = SynchedEntityData.defineId(BeastCorpse.class, (EntityDataSerializer)EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> LOOTED = SynchedEntityData.defineId(BeastCorpse.class, (EntityDataSerializer)EntityDataSerializers.INT);
-    public static final int CRUMBLE = 60;
     private final List<ItemStack> loot = new ArrayList<ItemStack>();
     private final Part[] parts = new Part[]{new Part(this, 2.6f, 1.8f, 6.2, 0.0), new Part(this, 3.6f, 2.4f, -3.6, 0.0), new Part(this, 2.6f, 1.6f, -7.4, 0.6)};
     public static final String DISCS = "bestiary_discs_looted";

@@ -13,7 +13,6 @@ public class DraugrOverlordBlockGoal extends Goal {
    private final MovementUtil movementUtil;
    private static final int BLOCK_DURATION_TICKS = 120;
    private static final int STRAFE_DISTANCE = 2;
-   private static final float SPIN_TRIGGER_CHANCE = 0.04F;
    private int blockTicks = 0;
 
    public DraugrOverlordBlockGoal(DraugrOverlordEntity mob) {

@@ -83,8 +83,6 @@ public class SkrytheEntity extends AbstractLargeMonster<SkrytheEntity.Ability, S
    private final SkrytheAnimationState animationState;
    public static final double BASE_MAX_HEALTH = 750.0D;
    public static final double BASE_ATTACK_DAMAGE = 15.0D;
-   private float serverLimbSwingAmount;
-   private float serverLimbSwing;
    private static final Map<String, String> SKRYTHE_HIERARCHY = ImmutableMap.<String, String>builder().put("torso", "Skrythe").put("right_wing", "torso").put("right_wing1", "right_wing").put("right_wing2", "right_wing1").put("right_wing_part4", "right_wing2").put("right_wing_part1", "right_wing2").put("right_wing_part2", "right_wing2").put("right_wing_part3", "right_wing2").put("right_wing_anchor", "right_wing").put("left_wing", "torso").put("left_wing1", "left_wing").put("left_wing2", "left_wing1").put("left_wing_part4", "left_wing2").put("left_wing_part1", "left_wing2").put("left_wing_part2", "left_wing2").put("left_wing_part3", "left_wing2").put("left_wing_anchor", "left_wing").put("left_leg", "torso").put("left_knee", "left_leg").put("left_foot", "left_knee").put("left_toes", "left_foot").put("right_leg", "torso").put("right_knee", "right_leg").put("right_foot", "right_knee").put("right_toes", "right_foot").put("tail", "torso").put("tail1", "tail").put("tail2", "tail1").put("tail3", "tail2").put("tail4", "tail3").put("tail5", "tail4").put("tail6", "tail5").put("tail7", "tail6").put("neck", "torso").put("neck1", "neck").put("head", "neck1").put("jaw", "head").put("right_headthings", "head").put("right_headthing", "right_headthings").put("right_headthing2", "right_headthings").put("left_headthings", "head").put("left_headthing", "left_headthings").put("left_headthing2", "left_headthings").build();
    private static final Map<String, Vec3> SKRYTHE_DEFAULT_OFFSETS = ImmutableMap.<String, Vec3>builder().put("torso", new Vec3(0.0D, 3.625D, -0.3125D)).put("right_wing", new Vec3(0.68695625D, 0.194775D, -1.26838125D)).put("right_wing1", new Vec3(1.535675D, 1.11143125D, 1.77388125D)).put("right_wing2", new Vec3(4.0625D, 0.5625D, -3.8125D)).put("right_wing_part4", new Vec3(0.0D, 0.0D, 0.0D)).put("right_wing_part1", new Vec3(0.0D, 0.0D, 0.0D)).put("right_wing_part2", new Vec3(0.0D, 0.0D, 0.0D)).put("right_wing_part3", new Vec3(0.0D, 0.0D, 0.0D)).put("right_wing_anchor", new Vec3(5.00996875D, 0.14570625D, 0.33083125D)).put("left_wing", new Vec3(-0.68695625D, 0.194775D, -1.26838125D)).put("left_wing1", new Vec3(-1.535675D, 1.11143125D, 1.77388125D)).put("left_wing2", new Vec3(-4.0625D, 0.5625D, -3.8125D)).put("left_wing_part4", new Vec3(0.0D, 0.0D, 0.0D)).put("left_wing_part1", new Vec3(0.0D, 0.0D, 0.0D)).put("left_wing_part2", new Vec3(0.0D, 0.0D, 0.0D)).put("left_wing_part3", new Vec3(0.0D, 0.0D, 0.0D)).put("left_wing_anchor", new Vec3(-5.00996875D, 0.14570625D, 0.33083125D)).put("left_leg", new Vec3(-0.6875D, -0.315025D, 0.81380625D)).put("left_knee", new Vec3(-0.1875D, -1.5625D, -0.9375D)).put("left_foot", new Vec3(0.0D, -1.5625D, 1.875D)).put("left_toes", new Vec3(0.0D, -0.25D, -1.25D)).put("right_leg", new Vec3(0.6875D, -0.315025D, 0.81380625D)).put("right_knee", new Vec3(0.1875D, -1.5625D, -0.9375D)).put("right_foot", new Vec3(0.0D, -1.5625D, 1.875D)).put("right_toes", new Vec3(0.0D, -0.25D, -1.25D)).put("tail", new Vec3(0.0D, 0.372475D, 1.50130625D)).put("tail1", new Vec3(0.0D, -0.125D, 0.9375D)).put("tail2", new Vec3(0.0D, 0.0D, 1.6875D)).put("tail3", new Vec3(0.0D, -0.0625D, 1.8125D)).put("tail4", new Vec3(0.0D, 0.0D, 1.0D)).put("tail5", new Vec3(0.0D, -0.0625D, 0.875D)).put("tail6", new Vec3(0.0D, -0.0625D, 1.5625D)).put("tail7", new Vec3(0.0D, -0.0625D, 1.6875D)).put("neck", new Vec3(0.0D, 0.247475D, -1.37369375D)).put("neck1", new Vec3(0.0D, -0.25D, -0.6875D)).put("head", new Vec3(0.0D, 0.9375D, -1.75D)).put("jaw", new Vec3(0.0D, 0.0D, 0.0D)).put("right_headthings", new Vec3(0.4375D, 0.5D, 0.1875D)).put("right_headthing", new Vec3(0.0D, 0.0D, 0.0D)).put("right_headthing2", new Vec3(0.0D, 0.0D, 0.0D)).put("left_headthings", new Vec3(-0.4375D, 0.5D, 0.1875D)).put("left_headthing", new Vec3(0.0D, 0.0D, 0.0D)).put("left_headthing2", new Vec3(0.0D, 0.0D, 0.0D)).build();
    private static final Map<String, Vec3> SKRYTHE_DEFAULT_ROTATIONS = ImmutableMap.<String, Vec3>builder().put("torso", new Vec3(0.04360000044107437D, 0.0D, 0.0D)).put("right_wing", new Vec3(0.07150000333786011D, 0.05000000074505806D, -0.6090999841690063D)).put("right_wing1", new Vec3(0.4309000074863434D, -0.29089999198913574D, 0.0658000037074089D)).put("right_wing2", new Vec3(-0.40880000591278076D, -0.32350000739097595D, 0.06199999898672104D)).put("right_wing_part4", new Vec3(-0.48350000381469727D, 0.9334999918937683D, 0.03240000084042549D)).put("right_wing_part1", new Vec3(-0.4156000018119812D, -0.23970000445842743D, -0.6876000165939331D)).put("right_wing_part2", new Vec3(-0.18449999392032623D, -0.06080000102519989D, -0.2849000096321106D)).put("right_wing_part3", new Vec3(-0.2150000035762787D, 0.3668999969959259D, 0.06870000064373016D)).put("right_wing_anchor", new Vec3(0.0D, 0.0D, 0.0D)).put("left_wing", new Vec3(0.07150000333786011D, -0.05000000074505806D, 0.6090999841690063D)).put("left_wing1", new Vec3(0.4309000074863434D, 0.29089999198913574D, -0.0658000037074089D)).put("left_wing2", new Vec3(-0.40880000591278076D, 0.32350000739097595D, -0.06199999898672104D)).put("left_wing_part4", new Vec3(-0.48350000381469727D, -0.9334999918937683D, -0.03240000084042549D)).put("left_wing_part1", new Vec3(-0.34619998931884766D, 0.17000000178813934D, 0.5568000078201294D)).put("left_wing_part2", new Vec3(-0.18449999392032623D, 0.06080000102519989D, 0.2849000096321106D)).put("left_wing_part3", new Vec3(-0.2150000035762787D, -0.3668999969959259D, -0.06870000064373016D)).put("left_wing_anchor", new Vec3(0.0D, 0.0D, 0.0D)).put("left_leg", new Vec3(0.0D, 0.0D, 0.0D)).put("left_knee", new Vec3(-0.266400009393692D, -0.25949999690055847D, 0.03500000014901161D)).put("left_foot", new Vec3(0.26179999113082886D, 0.0D, 0.0D)).put("left_toes", new Vec3(-0.43630000948905945D, 0.0D, 0.0D)).put("right_leg", new Vec3(0.0D, 0.0D, 0.0D)).put("right_knee", new Vec3(-0.266400009393692D, 0.25949999690055847D, -0.03500000014901161D)).put("right_foot", new Vec3(0.26179999113082886D, 0.0D, 0.0D)).put("right_toes", new Vec3(-0.43630000948905945D, 0.0D, 0.0D)).put("tail", new Vec3(-0.3490999937057495D, 0.0D, 0.0D)).put("tail1", new Vec3(-0.04360000044107437D, 0.0D, 0.0D)).put("tail2", new Vec3(-0.04360000044107437D, 0.0D, 0.0D)).put("tail3", new Vec3(-0.04360000044107437D, 0.0D, 0.0D)).put("tail4", new Vec3(-0.04360000044107437D, 0.0D, 0.0D)).put("tail5", new Vec3(-0.04360000044107437D, 0.0D, 0.0D)).put("tail6", new Vec3(-0.04360000044107437D, 0.0D, 0.0D)).put("tail7", new Vec3(-0.04360000044107437D, 0.0D, 0.0D)).put("neck", new Vec3(0.47999998927116394D, 0.0D, 0.0D)).put("neck1", new Vec3(0.0D, 0.0D, 0.0D)).put("head", new Vec3(-0.26179999113082886D, 0.0D, 0.0D)).put("jaw", new Vec3(0.08730000257492065D, 0.0D, 0.0D)).put("right_headthings", new Vec3(0.0D, 0.0D, 0.0D)).put("right_headthing", new Vec3(0.0D, 0.0D, 0.0D)).put("right_headthing2", new Vec3(-0.7585999965667725D, 0.36579999327659607D, -2.828000068664551D)).put("left_headthings", new Vec3(0.0D, 0.0D, 0.0D)).put("left_headthing", new Vec3(0.0D, 0.0D, 0.0D)).put("left_headthing2", new Vec3(-0.7585999965667725D, -0.36579999327659607D, 2.828000068664551D)).build();
@@ -143,31 +141,14 @@ public class SkrytheEntity extends AbstractLargeMonster<SkrytheEntity.Ability, S
    private int lastAirTailSlam = -1000;
    private int lastWalkBite = -1000;
    public LivingEntity turnTarget;
-   private final int WALK_BITE_COOLDOWN = 200;
    private final int GLANCE_COOLDOWN = 200;
-   private final int AIR_CLAW_COOLDOWN = 200;
-   private final int ORB_FLY_COOLDOWN = 1000;
    private final int TURN_COOLDOWN = 50;
    private final int ROAR_COOLDOWN = 300;
-   private final int AIR_ROAR_COOLDOWN = 750;
    private final int TAILSWIPE_COOLDOWN = 250;
-   private final int WING_SLAP_COOLDOWN = 100;
    private final int TAIL_SLAM_COOLDOWN = 200;
-   private final int FRONT_BITE_COOLDOWN = 100;
    private final int CHARGE_COOLDOWN = 500;
-   private final int STOMP_COOLDOWN = 500;
-   private final int LEG_STOMP_COOLDOWN = 200;
    private final int AIR_TAILSWIPE_COOLDOWN = 200;
-   private final int AIR_BITE_COOLDOWN = 100;
    private final int RUSH_COOLDOWN = 300;
-   private final int AIR_KICK_COOLDOWN = 50;
-   private final int AIR_ORB_COOLDOWN = 150;
-   private final int GROUND_ORB_COOLDOWN = 70;
-   private final int AERIAL_ASSAULT_COOLDOWN = 1500;
-   private final int SEISMIC_ROAR_COOLDOWN = 2000;
-   private final int AIR_DASH_COOLDOWN = 100;
-   private final int HALT_COOLDOWN = 250;
-   private final int AIR_TAIL_SLAM_COOLDOWN = 600;
    private boolean wasFlyingLastTick = false;
    private boolean wasHoveringLastTick = false;
    private boolean wasFrontBitingLastTick = false;
@@ -441,7 +422,6 @@ public class SkrytheEntity extends AbstractLargeMonster<SkrytheEntity.Ability, S
          this.goalSelector.addGoal(1, new SkrytheHaltGoal(this));
          this.goalSelector.addGoal(1, new SkrytheAirTailSlamGoal(this));
       }
-
 
    }
 

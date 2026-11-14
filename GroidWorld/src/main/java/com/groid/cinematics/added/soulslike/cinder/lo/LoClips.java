@@ -4544,23 +4544,6 @@ public final class LoClips {
 
    }
 
-   private static void fx_fast_tp_in_direct_attack_leaf_15_effects_0(CinderScript b) {
-      b.set("rng_number", 0);
-      if (b.chance(0.33D)) {
-         b.set("rng_number", 1);
-      }
-
-      if (b.in("rng_number", 0, 0)) {
-         b.play("fast_direct_attack");
-      }
-
-      if (b.in("rng_number", 1, 1)) {
-         b.play("alternate_direct_attack");
-      }
-
-      b.set("rng_number", 0);
-   }
-
    private static void fx_fast_tp_in_direct_attack_leaf_16_effects_0(CinderScript b) {
       b.play("fast_direct_attack");
    }
@@ -4934,11 +4917,6 @@ public final class LoClips {
          b.variant("glowing");
       }
 
-   }
-
-   private static void fx_fast_tp_in_swing_attack_leaf_15_effects_0(CinderScript b) {
-      b.play("fast_end_swing_attack");
-      b.set("facing_target", 0);
    }
 
    private static void fx_followup_fast_light_slam_down_leaf_0_effects_0(CinderScript b) {
@@ -6660,8 +6638,4 @@ public final class LoClips {
 
    }
 
-   private static void fx_tp_in_swing_attack_leaf_20_effects_0(CinderScript b) {
-      b.set("facing_target", 0);
-      b.play("end_swing_attack");
-   }
 }

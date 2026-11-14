@@ -68,7 +68,6 @@ public final class SoulOfCinderEntity extends CinderBossEntity {
    private Vec3 deathDrop;
    private static final TagKey<Block> VOIDS = TagKey.create(Registries.BLOCK, new ResourceLocation("groidcinematics", "cinder/voids"));
    private String musicTrack = "slb.soc.music.1";
-   private static final double ABYSS_OPENER_CHANCE = 0.3D;
 
    public SoulOfCinderEntity(EntityType<? extends Monster> type, Level level) {
       super(type, level, CLIPS);

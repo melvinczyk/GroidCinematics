@@ -10,12 +10,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 public final class ScreenShaker {
-    private static final double BREATH_FOV_DEG = 2.0;
     private static final double BREATH_PERIOD_SECONDS = 3.5;
-    private static final float ROLL_DRIFT_DEG = 0.8f;
-    private static final double ROLL_PERIOD_SECONDS = 5.2;
-    private static final double PUNCH_FOV_DEG = 9.0;
-    private static final float PUNCH_DECAY_TICKS = 30.0f;
     private static float kickAmplitudeDeg = 0.0f;
     private static float kickTicksTotal = 0.0f;
     private static float kickStartTime = 0.0f;

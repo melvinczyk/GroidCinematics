@@ -69,33 +69,6 @@ public final class OpenHandCommands {
                 return say(c.getSource(), "Paimon: " + id.title + ".");
             }));
         root.then(move);
-        // his scenes, played before you (the door and the rebirth raise him for them)
-        var scene = Commands.literal("scene");
-        for (String k : new String[]{"door", "rebirth", "ash"})
-            scene.then(Commands.literal(k).executes(c -> {
-                var p = c.getSource().getPlayerOrException();
-                var at = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(9));
-                var m = com.groid.cinematics.openhand.paimon.PaimonGate.raise(p.serverLevel(), at, !k.equals("rebirth"));
-                if (m == null) return say(c.getSource(), "Paimon is not registered.");
-                switch (k) {
-                    case "door" -> com.groid.cinematics.openhand.paimon.PaimonScenes.door(p.serverLevel(), m);
-                    case "rebirth" -> com.groid.cinematics.openhand.paimon.PaimonScenes.rebirth(p.serverLevel(), m);
-                    default -> {
-                        m.held = com.groid.cinematics.openhand.paimon.PaimonScenes.ashLength();
-                        m.heldAt = m.position();
-                        com.groid.cinematics.openhand.paimon.PaimonScenes.ash(p.serverLevel(), m);
-                    }
-                }
-                return say(c.getSource(), "Paimon: " + k + ".");
-            }));
-        root.then(scene);
-        root.then(Commands.literal("phase").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 2)).executes(c -> {
-            var p = c.getSource().getPlayerOrException();
-            var all = p.serverLevel().getEntitiesOfClass(com.groid.cinematics.openhand.paimon.wop.entity.PaimonEntity.class, p.getBoundingBox().inflate(64));
-            int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n");
-            all.forEach(m -> m.debugPhase(n));
-            return say(c.getSource(), all.size() + " Paimon set to phase " + n + ".");
-        })));
         // the last blow, as a player's: the True Paimon in his second phase goes to his Ash scene, and a Chariot he stood for comes after it
         root.then(Commands.literal("fell").executes(c -> {
             var p = c.getSource().getPlayerOrException();
@@ -122,14 +95,6 @@ public final class OpenHandCommands {
             m.die(p.damageSources().playerAttack(p));
             return say(c.getSource(), "Paimon falls, and rises.");
         }));
-        root.then(Commands.literal("ash").executes(c -> {
-            AzazelLedger.set(c.getSource().getServer(), com.groid.cinematics.openhand.paimon.PaimonGate.ASH);
-            return say(c.getSource(), "Paimon is ash (flag paimon_ash).");
-        }));
-        root.then(Commands.literal("reborn").executes(c -> {
-            com.groid.cinematics.openhand.paimon.PaimonGate.reborn(c.getSource().getServer());
-            return say(c.getSource(), "Paimon is reborn (flag cleared, unless the Chariot has fallen).");
-        }));
         return root;
     }
 
@@ -144,11 +109,6 @@ public final class OpenHandCommands {
             Calling.plantHere(c.getSource().getServer().overworld(), p.blockPosition().offset(8, 0, 0));
             return say(c.getSource(), "An altar is planted beside you. The Gathering begins" + (Calling.enabled() ? "." : " (the Calling is not enabled: it is switched off, or GeckoLib is missing)."));
         }));
-        root.then(Commands.literal("plant").executes(c -> {
-            var at = Calling.plantNearPlayer(c.getSource().getServer().overworld());
-            return at == null ? say(c.getSource(), "No suitable ground within 120 blocks of any player.") : say(c.getSource(), "An altar is planted at " + at.toShortString() + ".");
-        }));
-        root.then(Commands.literal("rite").executes(c -> Calling.toRite(c.getSource().getServer()) ? say(c.getSource(), "The Gathering is finished.") : say(c.getSource(), "No altar is gathering.")));
         root.then(Commands.literal("call").executes(c -> {
             if (Calling.toRite(c.getSource().getServer())) say(c.getSource(), "The Gathering is finished; run again in a second.");
             return Calling.riteAlmost(c.getSource().getServer()) ? say(c.getSource(), "The rite is three seconds from done.") : say(c.getSource(), "No altar is in its rite yet.");
@@ -160,38 +120,7 @@ public final class OpenHandCommands {
                 return say(c.getSource(), n == 0 ? "No altar is gathering or in its rite." : "The rite will call " + r.label + " whatever its strength.");
             }));
         root.then(rung);
-        root.then(Commands.literal("move").then(Commands.argument("working", com.mojang.brigadier.arguments.StringArgumentType.word())
-                .suggests((c, b) -> {
-                    for (String n : new String[]{"flaying", "rake", "rush", "steps", "through", "hook", "spin", "horizon", "snatch", "phantoms", "pounce", "unbinding",
-                            "brand", "fall", "muster", "backhand", "charge", "splitter", "stomp", "crown", "kneel", "grasp", "starfall", "chains", "opens"}) b.suggest(n);
-                    return b.buildFuture();
-                })
-                .executes(c -> {
-                    String w = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "working");
-                    var src = c.getSource();
-                    var near = src.getLevel().getEntitiesOfClass(com.groid.cinematics.openhand.mob.LadderBoss.class, new net.minecraft.world.phys.AABB(src.getPosition(), src.getPosition()).inflate(64));
-                    if (near.isEmpty()) return say(src, "Nothing of the altar's ladder within 64.");
-                    var b = near.get(0);
-                    return say(src, b.force(w) ? b.getName().getString() + " will use " + w + " next." : "Its workings: " + String.join(", ", b.workingNames()) + ".");
-                })));
-        root.then(Commands.literal("seal").executes(c -> Calling.breakSeal(c.getSource().getServer()) ? say(c.getSource(), "A seal is broken.") : say(c.getSource(), "No seal stands.")));
-        root.then(Commands.literal("grow").then(Commands.argument("radius", DoubleArgumentType.doubleArg(12, 120)).executes(c ->
-                Calling.growTo(c.getSource().getServer(), DoubleArgumentType.getDouble(c, "radius")) ? say(c.getSource(), "The altar's ground is wider.") : say(c.getSource(), "Nothing the altar called stands."))));
         root.then(Commands.literal("end").executes(c -> say(c.getSource(), "Altars ended: " + Calling.clear(c.getSource().getServer()) + ".")));
-        var mob = Commands.literal("mob");
-        for (String k : new String[]{"occultore", "seeping", "weaver", "gilded_occultore", "believer", "bell_ringer", "called_thing", "lord_of_gehinnom"})
-            mob.then(Commands.literal(k).executes(c -> {
-                var p = c.getSource().getPlayerOrException();
-                EntityType<? extends OccultMob> t = HandMobs.byName(k);
-                if (t == null) return say(c.getSource(), k + " is not registered (GeckoLib is needed).");
-                OccultMob m = t.create(p.serverLevel());
-                var look = p.getLookAngle().multiply(1, 0, 1).normalize().scale(6);
-                m.moveTo(p.getX() + look.x, p.getY(), p.getZ() + look.z, p.getYRot() + 180, 0);
-                m.finalizeSpawn(p.serverLevel(), p.serverLevel().getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.COMMAND, null, null);
-                p.serverLevel().addFreshEntity(m);
-                return say(c.getSource(), k + " rises.");
-            }));
-        root.then(mob);
         if (extraAltar != null) extraAltar.accept(root);
         return root;
     }
@@ -217,13 +146,4 @@ public final class OpenHandCommands {
         return root;
     }
 
-    /** {@code /groid pilgrim}: a Pilgrim sets out near you for the nearest altar. */
-    public static LiteralArgumentBuilder<CommandSourceStack> pilgrim() {
-        return Commands.literal("pilgrim").executes(c -> {
-            var p = c.getSource().getPlayerOrException();
-            var altars = Calling.altars(c.getSource().getServer());
-            if (altars.isEmpty()) return say(c.getSource(), "No altar stands.");
-            return say(c.getSource(), AgeSigns.spawnPilgrim(p.serverLevel(), p.position(), altars.get(0)) ? "A Pilgrim sets out." : "No Pilgrim (Cult of Azazel missing, or no ground).");
-        });
-    }
 }

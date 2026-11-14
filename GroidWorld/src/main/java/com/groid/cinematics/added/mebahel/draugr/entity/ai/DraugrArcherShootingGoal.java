@@ -14,13 +14,8 @@ import net.minecraft.world.level.Level;
 public class DraugrArcherShootingGoal extends Goal {
    private final DraugrArcherEntity actor;
    private final MovementUtil movementUtil;
-   private static final int CYCLE_COOLDOWN = 71;
    private static final int ANIM_TICK = 25;
-   private static final int SHOOT_TICK = 9;
    private static final int STRAFE_DISTANCE = 7;
-   private static final double PROJECTILE_FORWARD_OFFSET = 1.05D;
-   private static final double PROJECTILE_LEFT_OFFSET = 0.35D;
-   private static final double PROJECTILE_FORWARD_BONUS = 0.15D;
 
    public DraugrArcherShootingGoal(DraugrArcherEntity actor) {
       this.actor = actor;

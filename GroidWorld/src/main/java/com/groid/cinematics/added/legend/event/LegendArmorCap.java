@@ -21,8 +21,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
    modid = "groidcinematics"
 )
 public final class LegendArmorCap {
-   public static final float INFINITY_HIT_DAMAGE = 15.0F;
-   private static final int FORCED_HIT_COOLDOWN = 10;
    private static final Map<LivingEntity, Integer> LAST_FORCED_HIT = new WeakHashMap();
    private static final Map<LivingEntity, Float> INCOMING = new WeakHashMap();
 

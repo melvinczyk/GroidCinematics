@@ -59,10 +59,6 @@ public class ClientboundPlayAnimationPacket {
       this.looping = false;
    }
 
-   public static ClientboundPlayAnimationPacket createStopPacket(int entityId) {
-      return new ClientboundPlayAnimationPacket(entityId);
-   }
-
    public ClientboundPlayAnimationPacket(FriendlyByteBuf buf) {
       this.entityId = buf.readInt();
       this.stop = buf.readBoolean();

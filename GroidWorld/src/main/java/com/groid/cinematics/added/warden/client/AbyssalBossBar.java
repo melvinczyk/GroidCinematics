@@ -27,8 +27,6 @@ public final class AbyssalBossBar {
    private static final int TW = 340;
    private static final int TH = 10;
    private static final int GEM = 18;
-   private static final int ATLAS_W = 512;
-   private static final int ATLAS_H = 128;
    private static final Map<UUID, float[]> TRAIL = new HashMap();
    private static final Map<UUID, BossEvent.BossBarColor> LAST_COLOR = new HashMap();
    private static final Map<UUID, Long> FLASH_UNTIL = new HashMap();

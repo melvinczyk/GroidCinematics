@@ -24,10 +24,6 @@ public final class KDraw {
         return RenderType.eyes(tex);
     }
 
-    public static RenderType solidTranslucent(ResourceLocation tex) {
-        return RenderType.entityTranslucent(tex);
-    }
-
     /** The camera relative to an entity's drawn position. */
     public static Vec3 camRel(Entity e, float pt) {
         Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();

@@ -69,12 +69,6 @@ public class DraugrEntity extends Monster implements GeoEntity {
    boolean raidSpawnIntro = false;
    private final AnimatableInstanceCache factory = new SingletonAnimatableInstanceCache(this);
    public static final EntityDataAccessor<Integer> POTION_TYPE = SynchedEntityData.defineId(DraugrEntity.class, EntityDataSerializers.INT);
-   public static final int POTION_NONE = 0;
-   public static final int POTION_HEAL = 1;
-   public static final int POTION_STRENGTH = 2;
-   public static final int POTION_RESISTANCE = 3;
-   public static final int POTION_SPEED = 4;
-   public static final int POTION_INVISIBILITY = 5;
    private boolean wantsToDrinkPotion = false;
    private boolean wantsToBlock = false;
    public static final EntityDataAccessor<Integer> DATA_ID_TYPE_VARIANT = SynchedEntityData.defineId(DraugrEntity.class, EntityDataSerializers.INT);

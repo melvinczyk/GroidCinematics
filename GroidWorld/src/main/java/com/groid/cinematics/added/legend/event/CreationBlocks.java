@@ -39,7 +39,6 @@ import org.jetbrains.annotations.Nullable;
 public final class CreationBlocks extends SavedData {
    private static final String NAME = "legendarybosses_creation";
    private static final int FLAGS = 18;
-   private static final int MAX_PER_LEVEL = 20000;
    private final Map<BlockPos, CreationBlocks.Entry> entries = new LinkedHashMap();
 
    public static CreationBlocks get(ServerLevel level) {

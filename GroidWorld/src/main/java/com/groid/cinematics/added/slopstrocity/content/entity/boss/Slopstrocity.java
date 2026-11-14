@@ -74,29 +74,12 @@ import org.jetbrains.annotations.Nullable;
 
 public class Slopstrocity
 extends AnimatableBoss {
-    public static final byte SLOP_SLAM_ATTACK_ID = 1;
-    public static final byte SLOP_SPIT_ATTACK_ID = 2;
-    public static final byte SLOP_STOMP_ATTACK_ID = 3;
-    public static final byte ROLLING_BLUNDER_ATTACK_ID = 4;
-    public static final byte LEAP_CHEQUE_ATTACK_ID = 5;
-    public static final byte SLOPPY_CLEANUP_ATTACK_ID = 6;
-    public static final int SLOP_SPIT_PROJECTILE_COUNT = 5;
-    public static final double SLOP_SPIT_VOLLEY_ARC = 67.0;
-    public static final double SLOP_SPIT_VOLLEY_RADIUS = 9.0;
-    public static final double SLOP_SPIT_VOLLEY_LIFT = 1.0;
-    public static final double SLOP_SPIT_Y_MOVEMENT_MULTIPLIER = 0.52;
-    public static final double SLOP_SPIT_VELOCITY = 0.05;
-    public static final double SLOP_SPIT_INACCURACY = 0.0;
     public static final String IDLE_ANIM = "Idle";
     public static final String DEATH_ANIM = "Death";
     public static final String SLOP_SLAM_ATTACK_ANIM = "Slop Slam Attack";
     public static final String SLOP_SPIT_ATTACK_ANIM = "Slop Spit Attack";
     public static final String SLOP_STOMP_LEFT_ATTACK_ANIM = "Slop Stomp Attack (Left)";
     public static final String SLOP_STOMP_RIGHT_ATTACK_ANIM = "Slop Stomp Attack (Right)";
-    public static final String ROLLING_BLUNDER_ATTACK_ANIM = "Rolling Blunder Attack";
-    public static final String LEAP_CHEQUE_START_ATTACK_ANIM = "Leap Cheque Attack (Start)";
-    public static final String LEAP_CHEQUE_LOOP_ATTACK_ANIM = "Leap Cheque Attack (Loop)";
-    public static final String LEAP_CHEQUE_END_ATTACK_ANIM = "Leap Cheque Attack (End)";
     public static final String SLOPPY_CLEANUP_LEFT_ATTACK_ANIM = "Sloppy Cleanup Attack (Left)";
     public static final String SLOPPY_CLEANUP_RIGHT_ATTACK_ANIM = "Sloppy Cleanup Attack (Right)";
     public static final String DOOZY_ANIM = "Doozy";

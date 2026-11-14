@@ -77,10 +77,28 @@ them) and extended (see `docs/CINEMATIC_ENGINE.md`). `GroidWorld/` (modid `groid
    sounded awful (a second lossy pass) and was reverted. Checked and not worth it: unreferenced assets (0.16 MB, nearly all looked up by name at runtime),
    byte-identical duplicates (0.28 MB, solo trophies that share a texture on purpose), lossless PNG recompression (0.2 MB).
 
+## The cleanup of 2026-11-14 (0.240.0)
+
+- **Branches.** Everything unmerged went into master (dens wave 3, the authored memory arenas, the Draugr summon fix: 0.239.0); every merged branch and
+  worktree was deleted, local and remote. Left on purpose: `claude/memory-arenas` (worktree `../GroidCinematics-arenas`), whose last commit is the
+  half-written standing arena sites (`memory/Sites`, does not compile yet).
+- **Autoshots.** `cinema/dev/AutoShot` is one table of modes (`MODES`: name, test world, plan) plus each boss compat's own (`otherPlan`: `helvar*`, `azaz*`,
+  `dragon*`). Every mode written before 2026-10-24 is gone with its `*Shots` class: the Ignis default, the Cataclysm/Legendary/Hadean/Fairkeeper scene shots,
+  armor powers, weapons, the mansion seal, boss reset, the Wisp, the host, the Eye, lore, the Calling, most of Tremorzilla and Lux. An unknown mode now says so
+  in the log and lists the modes. To bring a scene shot back, write a plan and add one `modes(...)` line.
+- **Commands.** 482 command nodes to about 365: the test and preview trees are deleted (list in `docs/COMMANDS.md`). What is left is what an operator runs,
+  what the Memory Hall summons with, and what the kept autoshots call.
+- **Settings screen.** Eight tabs, folding groups, 116 of 193 settings listed (`docs/SETTINGS_SCREEN.md`).
+- **Dead code.** 62 ported classes nothing named, and about 3,600 static or private members nothing named (unused ported settings and their setters, constants,
+  the helpers of the removed tests): about 21,000 lines in all. The scan is name based (a name used anywhere else, even in a string or a doc, keeps the
+  member), skips annotated members, mixins and fields whose initialiser calls something, and was checked by a full build and the golden tests.
+- **Not split:** `memory/delve/Delve.java` (2.9k lines) and `wisp/WispMind.java` (2.4k) are single stateful classes with no nested-type seam; splitting them
+  is design work on features still being built, not a mechanical move.
+
 ## Still to do
 - **Dead-code scan of the remaining hits.** The scan (a name that appears only at its declaration) also lists Minecraft overrides and `@SubscribeEvent` handlers;
   those are live. Things that look unused but were kept on purpose: `ScyllaBeats.SLEEP` and `ObliteratorBeats.RITUAL` (they document the other mod's values).
-- **Large files** worth splitting next, by size: `wisp/Wisps.java` (~1.3k lines; its commands could move to `wisp/WispCommands`), `wisp/Wisp.java` (~1.8k), `cinema/dev/LoreShots.java` (~1.5k).
+- **Large files** worth splitting next, by size: `memory/delve/Delve.java` (~2.9k), `wisp/WispMind.java` (~2.4k), `cinema/dev/MemoryShots.java` (~2.3k), `wisp/Wisp.java` (~1.9k), `wisp/Wisps.java` (~1.4k; its commands could move to `wisp/WispCommands`).
 - **Duplicated boss plumbing.** Every `compat/*/*Commands` repeats "find the nearest boss within N blocks, else fail". A shared helper in `core/command` would cut that.
 - Port long `if (t < ...)` scene scripts to `Storyboard` when they are next touched (not before: they work).
 - Check the renamed commands in game (`-Pautoshot=eye`, `-Pautoshot=host`, the boss autoshots).

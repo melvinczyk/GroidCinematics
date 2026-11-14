@@ -12,11 +12,7 @@ import java.nio.file.attribute.FileAttribute;
 import java.util.Properties;
 
 public final class VaskarPrefs {
-    public static final String PAUSE_BUTTONS = "pause_buttons";
-    public static final String BUTTON_SHOWS = "pause_buttons_shows";
-    public static final String MOMENTS = "moments";
     public static final String LOADING_SCREEN = "loading_screen";
-    public static final String TITLE_SCENES = "title_scenes";
     private static Properties cache;
 
     private VaskarPrefs() {

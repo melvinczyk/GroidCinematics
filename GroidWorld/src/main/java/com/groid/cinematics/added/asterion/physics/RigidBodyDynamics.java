@@ -28,27 +28,6 @@ public final class RigidBodyDynamics {
         orientation.set(qw * ox + qx * ow + qy * oz - qz * oy, qw * oy - qx * oz + qy * ow + qz * ox, qw * oz + qx * oy - qy * ox + qz * ow, qw * ow - qx * ox - qy * oy - qz * oz).normalize();
     }
 
-    public static double clampRotation(Quaternionf orientation, Quaternionf previous, BooleanSupplier clear) {
-        Quaternionf desired = new Quaternionf((Quaternionfc)orientation);
-        orientation.set((Quaternionfc)previous);
-        if (!clear.getAsBoolean()) {
-            return 0.0;
-        }
-        double low = 0.0;
-        double high = 1.0;
-        for (int i = 0; i < 6; ++i) {
-            double middle = (low + high) * 0.5;
-            orientation.set((Quaternionfc)previous).slerp((Quaternionfc)desired, (float)middle).normalize();
-            if (clear.getAsBoolean()) {
-                low = middle;
-                continue;
-            }
-            high = middle;
-        }
-        orientation.set((Quaternionfc)previous).slerp((Quaternionfc)desired, (float)low).normalize();
-        return low;
-    }
-
     public static Vec3 reflect(Vec3 velocity, Vec3 normal, double restitution, double friction) {
         double closing = velocity.dot(normal);
         if (closing >= 0.0) {
@@ -61,19 +40,5 @@ public final class RigidBodyDynamics {
         return (tangentialSpeed > 1.0E-10 ? tangent.scale(1.0 - loss / tangentialSpeed) : Vec3.ZERO).add(normal.scale(bounce));
     }
 
-    public static Vec3 momentumCorrection(Vec3[] velocities, double[] masses, Vec3 parentVelocity) {
-        Vec3 momentum = Vec3.ZERO;
-        double total = 0.0;
-        for (int i = 0; i < velocities.length; ++i) {
-            total += masses[i];
-            momentum = momentum.add(velocities[i].subtract(parentVelocity).scale(masses[i]));
-        }
-        return total > 1.0E-10 ? momentum.scale(1.0 / total) : Vec3.ZERO;
-    }
-
-    public static double impactDamage(double normalSpeed, double threshold) {
-        double ratio = Math.max(0.0, normalSpeed) / Math.max(0.05, threshold);
-        return ratio < 0.18 ? 0.0 : Math.min(1.5, ratio * ratio * 0.35);
-    }
 }
 

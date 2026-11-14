@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 
 public final class KneelDecree implements RoyalDecree {
-   private static final long KNEEL_TICKS = 100L;
    private final Map<UUID, Long> deadlines = new HashMap();
 
    public String translationKey() {

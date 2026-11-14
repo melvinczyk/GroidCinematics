@@ -44,9 +44,6 @@ import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 public final class NativeRig {
-    public static final float ARES_UNIT = 0.03125f;
-    public static final float TWIN_UNIT = 0.041666668f;
-    public static final float DRAGON_UNIT = 0.018571427f;
     public final List<Bone> bones = new ArrayList<Bone>();
     public final Map<String, Integer> indices = new HashMap<String, Integer>();
     public final Map<String, Integer> elementBones = new HashMap<String, Integer>();

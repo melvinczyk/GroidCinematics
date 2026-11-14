@@ -9,8 +9,6 @@ package com.groid.cinematics.added.bestiary.beasts;
 import net.minecraft.nbt.CompoundTag;
 
 public interface Wounded {
-    public static final int FLESH = 0;
-    public static final int ICHOR = 1;
     public static final int MOLTEN = 2;
     public static final int ICE = 3;
 

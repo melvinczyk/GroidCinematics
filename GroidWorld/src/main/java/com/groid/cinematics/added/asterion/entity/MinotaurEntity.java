@@ -145,11 +145,6 @@ implements GeoEntity {
     private static final RawAnimation ROAR_START_ANIMATION = RawAnimation.begin().thenPlayAndHold("roar_start");
     private static final RawAnimation CHARGE_RUN_ANIMATION = RawAnimation.begin().thenLoop("run charge attack");
     private static final RawAnimation PUNCH_SINGLE_ANIMATION = RawAnimation.begin().thenPlayAndHold("punch_single");
-    public static final int GRAPPLE_YANK_TICK = 25;
-    private static final double GRAPPLE_CATCH_DISTANCE = 3.0;
-    public static final int ROAR_START_TICKS = 150;
-    public static final double WALK_BLOCKS_PER_SECOND = 4.0;
-    public static final double RUN_BLOCKS_PER_SECOND = 7.0;
     private static final int[] COMBO_STRIKE_TICKS = MinotaurAnimationTiming.COMBO_HITS;
     private static final int[] SWORD_STRIKE_TICKS = MinotaurAnimationTiming.SWORD_COMBO_HITS;
     private static final int[] SWORD_CONTACT_FRAMES = new int[]{22, 50};
@@ -175,9 +170,6 @@ implements GeoEntity {
     private static final RawAnimation RUBBLE_ANIMATION = RawAnimation.begin().thenPlayAndHold("rubble_throw");
     private static final RawAnimation DIES_ANIMATION = RawAnimation.begin().thenPlayAndHold("dies");
     private static final RawAnimation REVIVE_ANIMATION = RawAnimation.begin().thenPlayAndHold("asterion_revive");
-    public static final int DRAW_SWORD_TICKS = 34;
-    public static final int DRAW_AXE_TICKS = 24;
-    public static final int AXE_CHOP_HIT_TICK = 26;
     private static final RawAnimation BELCH_ANIMATION = RawAnimation.begin().thenPlayAndHold("asterion_smoke_belch");
     private static final RawAnimation BACK_KICK_ANIMATION = RawAnimation.begin().thenPlayAndHold("asterion_back_kick");
     private int stompRecoveryCooldown = 48;
@@ -672,71 +664,6 @@ implements GeoEntity {
 
     protected void registerGoals() {
         this.goalSelector.addGoal(0, (Goal)new FloatGoal((Mob)this));
-    }
-
-    public static MinotaurEntity spawnHunter(ServerLevel level, ServerPlayer player) {
-        MinotaurEntity existing = MinotaurEntity.existingMinotaur(level);
-        if (existing != null) {
-            if (existing.behaviorPhase() != BehaviorPhase.BOSS) {
-                existing.beginHunting(player);
-            }
-            return existing;
-        }
-        MinotaurEntity minotaur = (MinotaurEntity)Asterion.MINOTAUR.create((Level)level);
-        if (minotaur == null) {
-            return null;
-        }
-        Vec3 spawn = minotaur.findHiddenSpawnPosition(player);
-        if (WorldGenerator.isApproachingCenter(player.position())) {
-            spawn = minotaur.findHiddenCenterApproachSpawn(player);
-        }
-        if (spawn == null) {
-            return null;
-        }
-        minotaur.setPos(spawn.x, spawn.y, spawn.z);
-        minotaur.setYRot(player.getYRot() + 180.0f);
-        minotaur.setPersistenceRequired();
-        minotaur.beginHunting(player);
-        if (!level.addFreshEntity((Entity)minotaur)) {
-            return null;
-        }
-        minotaur.emitShadowArrival(level);
-        return minotaur;
-    }
-
-    public static MinotaurEntity spawnRoamer(ServerLevel level, ServerPlayer player) {
-        MinotaurEntity existing = MinotaurEntity.existingMinotaur(level);
-        if (existing != null) {
-            if (existing.behaviorPhase() != BehaviorPhase.BOSS && (double)existing.distanceTo((Entity)player) > 72.0) {
-                existing.beginRoaming(player);
-            }
-            return existing;
-        }
-        MinotaurEntity minotaur = (MinotaurEntity)Asterion.MINOTAUR.create((Level)level);
-        if (minotaur == null) {
-            return null;
-        }
-        Vec3 spawn = minotaur.findHiddenSpawnPosition(player);
-        if (spawn == null) {
-            return null;
-        }
-        minotaur.setPos(spawn.x, spawn.y, spawn.z);
-        minotaur.setPersistenceRequired();
-        minotaur.beginRoaming(player);
-        if (!level.addFreshEntity((Entity)minotaur)) {
-            return null;
-        }
-        minotaur.emitShadowArrival(level);
-        return minotaur;
-    }
-
-    private static MinotaurEntity existingMinotaur(ServerLevel level) {
-        for (Entity entity : level.getAllEntities()) {
-            MinotaurEntity minotaur;
-            if (!(entity instanceof MinotaurEntity) || !(minotaur = (MinotaurEntity)entity).isAlive() || minotaur.isRemoved() || minotaur.isDefeatedBoss() || minotaur.behaviorPhase() == BehaviorPhase.BOSS) continue;
-            return minotaur;
-        }
-        return null;
     }
 
     public static MinotaurEntity activateCenterBoss(ServerLevel level, ServerPlayer player, MinotaurEntity existing, Direction playerEntrance) {
@@ -1733,17 +1660,6 @@ implements GeoEntity {
         RagdollServerNetworking.forceAuthority(player, Vec3.ZERO);
     }
 
-    private boolean isPlayerPinned(ServerLevel level, ServerPlayer player) {
-        Vec3[] directions;
-        int exits = 0;
-        AABB body = player.getBoundingBox().deflate(0.04);
-        for (Vec3 direction : directions = new Vec3[]{new Vec3(1.0, 0.0, 0.0), new Vec3(-1.0, 0.0, 0.0), new Vec3(0.0, 0.0, 1.0), new Vec3(0.0, 0.0, -1.0)}) {
-            if (!level.noCollision((Entity)player, body.move(direction.scale(3.2)))) continue;
-            ++exits;
-        }
-        return exits <= 1 || exits <= 2 && player.getDeltaMovement().horizontalDistanceSqr() < 0.018 && this.distanceToSqr((Entity)player) < 23.04;
-    }
-
     private Vec3 bestMazeThrowDirection(ServerLevel level, ServerPlayer player) {
         Vec3[] directions = new Vec3[]{new Vec3(1.0, 0.0, 0.0), new Vec3(-1.0, 0.0, 0.0), new Vec3(0.0, 0.0, 1.0), new Vec3(0.0, 0.0, -1.0)};
         int start = this.random.nextInt(directions.length);
@@ -2260,14 +2176,6 @@ implements GeoEntity {
         return this.isDefeatedBoss() || !this.isAlive() || this.isRemoved() ? -1 : (Integer)this.getEntityData().get(DATA_HELD_PLAYER);
     }
 
-    private boolean nearThrowWall(ServerPlayer player) {
-        return this.throwWallImpact != null && player.position().distanceToSqr(this.throwWallImpact) < 16.0;
-    }
-
-    public static boolean isHeld(Entity player) {
-        return !player.level().getEntitiesOfClass(MinotaurEntity.class, player.getBoundingBox().inflate(16.0), boss -> boss.isAlive() && boss.heldPlayerId() == player.getId()).isEmpty();
-    }
-
     public static boolean controlsPlayer(Entity player) {
         return !player.level().getEntitiesOfClass(MinotaurEntity.class, player.getBoundingBox().inflate(96.0), boss -> boss.isAlive() && !boss.isDefeatedBoss() && !boss.isRemoved() && (boss.heldPlayerId() == player.getId() || player.getUUID().equals(boss.thrownPlayer) || boss.bossAttack == BossAttack.WALL_SHOVE && boss.wallPinTicks > 0 && player.getUUID().equals(boss.wallComboTarget))).isEmpty();
     }
@@ -2498,16 +2406,6 @@ implements GeoEntity {
         return this.pickTacticalAttack(player, choices, distance);
     }
 
-    private static CombatRange combatRange(double distance) {
-        if (distance <= 5.0) {
-            return CombatRange.CLOSE;
-        }
-        if (distance <= 20.0) {
-            return CombatRange.MEDIUM;
-        }
-        return CombatRange.FAR;
-    }
-
     private void addReady(List<BossAttack> choices, BossAttack ... attacks) {
         for (BossAttack attack : attacks) {
             if (!this.attackReady(attack) || choices.contains(attack)) continue;
@@ -2666,15 +2564,6 @@ implements GeoEntity {
 
     public int pendingWeaponMode() {
         return MinotaurEntity.attackWeapon(this.bossAttackState());
-    }
-
-    private int nearbyBossPlayers(double radius) {
-        Level level = this.level();
-        if (!(level instanceof ServerLevel)) {
-            return 0;
-        }
-        ServerLevel serverLevel = (ServerLevel)level;
-        return serverLevel.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(radius), player -> player.isAlive() && !player.isCreative() && !player.isSpectator()).size();
     }
 
     private boolean hasClearChargeLane(Player player) {
@@ -2903,11 +2792,6 @@ implements GeoEntity {
         this.getEntityData().set(DATA_AXE_OUT, true);
         this.getEntityData().set(DATA_WEAPON, 0);
         this.playSound(Asterion.MINOTAUR_AXE_THROW, 1.0f, 1.0f);
-    }
-
-    public static ItemStack weaponAxeStack() {
-        ItemStack stack = new ItemStack((ItemLike)Items.IRON_AXE);
-        return stack;
     }
 
     public void remove(Entity.RemovalReason reason) {
@@ -5385,10 +5269,6 @@ implements GeoEntity {
         }
     }
 
-    private double bossImpactY(ServerPlayer player) {
-        return Math.max(this.combatCenter().y, player.getY());
-    }
-
     private void ragdollPlayer(ServerPlayer player, Vec3 impulse, float force) {
         this.ragdollPlayer(player, impulse, force, false);
     }
@@ -5743,36 +5623,6 @@ implements GeoEntity {
         return angleMode == 0 ? fallback : null;
     }
 
-    private Vec3 findHiddenSpawnPosition(ServerPlayer player) {
-        double preferred = AsterionConfig.INSTANCE.minotaurStalkDistance;
-        Vec3 view = player.getViewVector(1.0f);
-        double behind = Math.atan2(view.z, view.x) + Math.PI;
-        Vec3 original = this.position();
-        Vec3 best = null;
-        double bestHallway = -1.0;
-        for (int attempt = 0; attempt < 28; ++attempt) {
-            double angle = behind + (this.random.nextDouble() - 0.5) * 1.5;
-            double distance = 14.0 + this.random.nextDouble() * 8.0;
-            Vec3 candidate = WorldGenerator.nearestMazeCorridor(player.getX() + Math.cos(angle) * distance, player.getZ() + Math.sin(angle) * distance);
-            BlockPos feet = BlockPos.containing((Position)candidate);
-            if (!this.loadCandidateChunk(feet)) continue;
-            this.setPos(candidate.x, candidate.y, candidate.z);
-            boolean valid = this.isConnectedHiddenSpawn(player, candidate, feet);
-            double hallway = valid ? this.stalkingHallwaySpan() : -1.0;
-            this.setPos(original.x, original.y, original.z);
-            double dust = valid ? WorldGenerator.volumetricDustDensity(candidate, this.level().getGameTime()) : 0.0;
-            double score = hallway + dust * 12.0;
-            if (valid && score > bestHallway) {
-                best = candidate;
-                bestHallway = score;
-            }
-            if (!valid || !(hallway >= 48.0) || !(dust >= 0.4)) continue;
-            return candidate;
-        }
-        this.setPos(original.x, original.y, original.z);
-        return best;
-    }
-
     private boolean tryShadowRelocation(ServerLevel level, ServerPlayer player) {
         if (player.hasLineOfSight((Entity)this)) {
             this.shadowRelocateCooldown = 80;
@@ -5798,12 +5648,6 @@ implements GeoEntity {
         this.shadowRelocateCooldown = this.behaviorPhase() == BehaviorPhase.HUNTING ? this.random.nextIntBetweenInclusive(180, 320) : this.random.nextIntBetweenInclusive(160, 280);
         this.enterStalkMode(this.random.nextBoolean() ? StalkMode.SHADOWING : StalkMode.FLANKING);
         return true;
-    }
-
-    private void emitShadowArrival(ServerLevel level) {
-        level.sendParticles((ParticleOptions)ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + (double)this.getBbHeight() * 0.42, this.getZ(), 22, 1.05, 1.35, 1.05, 0.018);
-        level.sendParticles((ParticleOptions)Asterion.RUMBLE_SMOKE, this.getX(), this.getY() + 0.18, this.getZ(), 28, 1.25, 0.35, 1.25, 0.035);
-        this.playSound(SoundEvents.RAVAGER_STEP, 0.82f, 0.4f);
     }
 
     private Vec3 findShadowRelocation(ServerPlayer player) {
@@ -5851,25 +5695,6 @@ implements GeoEntity {
         double eastWest = this.clearHallwayDistance(serverLevel, new Vec3(1.0, 0.0, 0.0)) + this.clearHallwayDistance(serverLevel, new Vec3(-1.0, 0.0, 0.0));
         double northSouth = this.clearHallwayDistance(serverLevel, new Vec3(0.0, 0.0, 1.0)) + this.clearHallwayDistance(serverLevel, new Vec3(0.0, 0.0, -1.0));
         return Math.max(eastWest, northSouth);
-    }
-
-    private Vec3 findHiddenCenterApproachSpawn(ServerPlayer player) {
-        Vec3 original = this.position();
-        int cell = AsterionConfig.INSTANCE.cellSize;
-        for (int attempt = 0; attempt < 20; ++attempt) {
-            double angle = (double)attempt * 1.5707963267948966 + this.random.nextDouble() * 0.35;
-            double distance = (double)cell * (8.25 + this.random.nextDouble() * 2.5);
-            Vec3 candidate = WorldGenerator.nearestMazeCorridor(Math.cos(angle) * distance, Math.sin(angle) * distance);
-            BlockPos feet = BlockPos.containing((Position)candidate);
-            if (!this.loadCandidateChunk(feet)) continue;
-            this.setPos(candidate.x, candidate.y, candidate.z);
-            boolean valid = this.isConnectedHiddenSpawn(player, candidate, feet);
-            this.setPos(original.x, original.y, original.z);
-            if (!valid) continue;
-            return candidate;
-        }
-        this.setPos(original.x, original.y, original.z);
-        return null;
     }
 
     private boolean loadCandidateChunk(BlockPos position) {

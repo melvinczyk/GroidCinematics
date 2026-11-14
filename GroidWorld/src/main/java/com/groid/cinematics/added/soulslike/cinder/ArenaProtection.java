@@ -33,7 +33,6 @@ public final class ArenaProtection {
    private static final int RADIUS = 40;
    private static final int BELOW = 3;
    private static final int ABOVE = 30;
-   private static final int MAX_BLOCKS = 400000;
    private static final int RETRY_TICKS = 200;
    private static final Map<Marker, ArenaProtection.Interior> INTERIORS = new WeakHashMap();
 

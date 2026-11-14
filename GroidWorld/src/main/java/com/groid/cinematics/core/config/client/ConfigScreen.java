@@ -44,6 +44,9 @@ public final class ConfigScreen extends Screen {
     private boolean restart;
     private EditBox search;
     private final List<Row> rows = new ArrayList<>();
+    /** The groups opened by hand in this tab (a tab with many settings starts with its groups folded: {@link #FOLD_OVER}). */
+    private final java.util.Set<String> opened = new java.util.HashSet<>();
+    private static final int FOLD_OVER = 14;
     private final List<Button> tabButtons = new ArrayList<>();
     private final List<EditBox> boxes = new ArrayList<>();
     private final Map<EditBox, Boolean> focusWas = new HashMap<>();
@@ -61,6 +64,7 @@ public final class ConfigScreen extends Screen {
     private static final class Row {
         ConfigSync.Entry entry;          // null for a header
         String label, tip, group;        // group: the prefix a header's box sets, or null
+        String fold;                     // a header that folds: its group's category
         List<AbstractWidget> widgets = new ArrayList<>();
         AbstractWidget main, reset;
     }
@@ -161,6 +165,7 @@ public final class ConfigScreen extends Screen {
         for (String t : tabs()) {
             Button b = Button.builder(Component.literal(section(t)), x -> {
                 tab = t;
+                opened.clear();
                 filter = "";
                 search.setValue("");
                 scroll = 0;
@@ -204,9 +209,17 @@ public final class ConfigScreen extends Screen {
             rows.add(header("All weapon moves", "moves.*weapon."));
         }
         if (filter.isEmpty() && tab.equals("Boss fights")) rows.add(capHeader("Add a boss", "search any mob...", "Add", null));
+        Map<String, Integer> sizes = new LinkedHashMap<>();
+        int shown = 0;
+        for (var e : entries) if (matches(e)) {
+            sizes.merge(e.category(), 1, Integer::sum);
+            shown++;
+        }
+        boolean folds = filter.isEmpty() && sizes.size() > 1 && shown > FOLD_OVER;       // a short tab, or a search, lists everything
         for (var e : entries) {
             if (!matches(e)) continue;
             String group = e.category();
+            boolean folded = folds && !opened.contains(group);
             if (!group.equals(lastGroup)) {
                 lastGroup = group;
                 String sub = group.contains(" > ") ? group.substring(group.indexOf(" > ") + 3) : group;
@@ -214,9 +227,16 @@ public final class ConfigScreen extends Screen {
                 String bulk = e.type() == ConfigSync.MOVE ? "moves.*" + e.path().substring(6, e.path().lastIndexOf('.') + 1) : null;
                 if (e.path().startsWith(ConfigSync.CAPS) && filter.isEmpty()) {
                     String id = e.path().substring(ConfigSync.CAPS.length(), e.path().lastIndexOf('.'));
-                    rows.add(capHeader("Damage caps > " + mobName(id) + " (" + id + ")", null, "Remove", id));
-                } else rows.add(header(title, filter.isEmpty() ? bulk : null));
+                    rows.add(capHeader("Caps: " + mobName(id), null, "Remove", id));
+                } else rows.add(header(title, filter.isEmpty() && !folded ? bulk : null));
+                if (folds) {
+                    Row h = rows.get(rows.size() - 1);
+                    h.fold = group;
+                    h.label = (folded ? "+ " : "- ") + h.label + (folded ? "  (" + sizes.get(group) + ")" : "");
+                    if (h.tip == null) h.tip = folded ? "Click to open" : "Click to fold";
+                }
             }
+            if (folded) continue;
             rows.add(setting(e));
         }
         layout();
@@ -299,6 +319,20 @@ public final class ConfigScreen extends Screen {
             if (hit[2].equals("0")) capBox.setValue(hit[0]);
             else warn(hit[1] + " is already capped; find it in the list below");
             return true;
+        }
+        if (mx >= viewLeft && mx < viewRight && my >= viewTop && my < viewBottom) {      // a group's header folds and opens it
+            int y = viewTop - (int) scroll;
+            for (Row r : rows) {
+                int h = r.entry == null ? ROW + 2 : ROW;
+                if (r.fold != null && my >= y && my < y + h && mx < (r.main != null ? r.main.getX() : r.reset != null ? r.reset.getX() : viewRight)) {
+                    if (!opened.remove(r.fold)) opened.add(r.fold);
+                    buildRows();
+                    scroll = Math.max(0, Math.min(scroll, Math.max(0, contentHeight - (viewBottom - viewTop))));
+                    layout();
+                    return true;
+                }
+                y += h;
+            }
         }
         return super.mouseClicked(mx, my, button);
     }
@@ -526,11 +560,18 @@ public final class ConfigScreen extends Screen {
     /** Dev: open a section. */
     public void open(String section) {
         tab = section;
+        opened.clear();
         filter = "";
         if (search != null) search.setValue("");
         scroll = 0;
         buildRows();
         refreshTabs();
+    }
+
+    /** Dev: every group of the open section unfolded. */
+    public void unfold() {
+        for (var e : entries) opened.add(e.category());
+        buildRows();
     }
 
     public void scrollTo(double pixels) {
@@ -594,7 +635,7 @@ public final class ConfigScreen extends Screen {
             if (y >= viewTop - 1 && y + ROW <= viewBottom + 1) {
                 if (r.entry == null) {
                     g.fill(viewLeft - 2, y + 2, viewRight, y + h - 1, 0x55303050);
-                    g.drawString(font, font.plainSubstrByWidth(r.label, r.main != null ? Math.max(20, r.main.getX() - viewLeft - 10) : viewRight - viewLeft - 8), viewLeft + 2, y + 7, 0xFFD166);
+                    g.drawString(font, font.plainSubstrByWidth(r.label, r.main != null ? Math.max(20, r.main.getX() - viewLeft - 10) : r.reset != null ? r.reset.getX() - viewLeft - 10 : viewRight - viewLeft - 8), viewLeft + 2, y + 7, 0xFFD166);
                 } else {
                     g.drawString(font, font.plainSubstrByWidth(r.label, r.main != null ? r.main.getX() - viewLeft - 8 : viewRight - viewLeft - 8), viewLeft + 2, y + 7, r.entry.restart() ? 0xFFD166 : 0xE0E0E0);
                     if (!canEdit) g.drawString(font, values.getOrDefault(r.entry.path(), ""), viewRight - 120, y + 7, 0xA0A0A0);

@@ -23,8 +23,6 @@ import net.minecraft.world.phys.Vec3;
 public class AbyssalTrench {
     private static final int CAST_TICKS = 40;
     private static final int ACTIVE_TICKS = 160;
-    private static final double HEART_HEIGHT = 8.0;
-    private static final double PULL_RADIUS = 28.0;
 
     public static void handle(TideSourcerEntity boss, ServerLevel sl) {
         LivingEntity target = boss.getTarget();

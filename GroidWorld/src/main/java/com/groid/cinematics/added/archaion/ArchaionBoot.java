@@ -134,18 +134,6 @@ public final class ArchaionBoot {
             ctx.getSource().sendSuccess(() -> Component.literal("Woke " + woke + " Last of Deepslate (feeding one an Echo Shard wakes it too)."), true);
             return n;
         }));
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            ServerLevel level = ctx.getSource().getLevel();
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : level.getAllEntities())
-                if (e instanceof LastOfDeepslate || e instanceof Brave || e instanceof Slated || e instanceof Wight || e instanceof DeepslateSentinel || e instanceof Grimoray
-                        || e instanceof Haunter || e instanceof GrimoraySpellProjectile || e instanceof EchoStarProjectile || e instanceof LODInterceptBlast
-                        || e instanceof LODSlamEffect || e instanceof LODFallingBlock) found.add(e);
-            for (Entity e : found) e.discard();
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Archaion entit" + (n == 1 ? "y" : "ies") + " from this dimension."), true);
-            return n;
-        }));
         d.then(Commands.literal("keep").executes(ctx -> {
             CommandSourceStack src = ctx.getSource();
             ServerLevel level = src.getLevel();

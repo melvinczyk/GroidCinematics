@@ -16,7 +16,6 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 )
 public final class SoulBurn {
    private static final int DURATION = 120;
-   private static final int MAX_AMPLIFIER = 2;
    private static final float[] HEALING_CUT = new float[]{0.25F, 0.5F, 0.75F};
 
    private SoulBurn() {

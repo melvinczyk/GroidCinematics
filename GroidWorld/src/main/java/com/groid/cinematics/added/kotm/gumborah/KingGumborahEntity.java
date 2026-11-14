@@ -62,43 +62,17 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class KingGumborahEntity extends Monster {
-   public static final int ACT_NONE = 0;
-   public static final int ACT_ROAR = 1;
-   public static final int ACT_BITE_L = 2;
-   public static final int ACT_BITE_R = 3;
-   public static final int ACT_BITE_M = 4;
-   public static final int ACT_BEAM_L = 5;
-   public static final int ACT_BEAM_R = 6;
-   public static final int ACT_BEAM_M = 7;
-   public static final int ACT_BEAM_ALL = 8;
-   public static final int ACT_ASCEND = 9;
-   public static final int ACT_LAND = 10;
-   public static final int ACT_DANCE = 11;
-   public static final int ACT_ROAR_BEAM_SIDES = 12;
-   public static final int ACT_ROAR_BEAM_MID = 13;
-   public static final int ACT_ROAR_BITE_L = 14;
-   public static final int ACT_ROAR_BITE_R = 15;
-   public static final int ACT_ROAR_BITE_M = 16;
-   public static final int ROAR_BEAM_OFF = 24;
    public static final int[] ROAR_BITES = new int[]{30, 62};
    public static final String[] ACT_ANIM = GumToss.acts(new String[]{null, "alpha_roar", "attack 1", "attack 2", "attack 3", "ability_1", "ability_2", "ability_3", "ability_4", "ascend", "land", "dance", "roar_beam_sides", "roar_beam_mid", "roar_bite_l", "roar_bite_r", "roar_bite_m", "kick", "laugh_roar"});
-   public static final int ACT_LAUGH_ROAR = 18;
-   public static final int LAUGH_LOOK = 70;
-   public static final int LAUGH_ALL_ROAR = 93;
    private LivingEntity laughFocus;
    private int lastHurtTick = -1000;
-   public static final int ROAM_TICKS = 2400;
-   public static final int REST_TICKS = 1800;
    private int restTicks;
-   public static final int ACT_KICK = 17;
    public static final int KICK_HIT = 13;
    public static final int BEAM_START = 16;
    public static final int BEAM_END = 50;
-   public static final int THROW_TICK = 46;
    public static final int DEATH_TICKS = 80;
    public static final float[][] MOUTH_LOCAL = new float[][]{{-35.0F, 255.0F, -64.0F}, {35.0F, 255.0F, -64.0F}, {0.0F, 271.0F, -64.0F}};
    public static final String[] HEAD_BONES = new String[]{"left_head", "right_head", "head"};
-   public static final String[] JAW_BONES = new String[]{"left_jaw", "right_jaw", "jaw"};
    private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> ACTION_SERIAL = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> FLYING = SynchedEntityData.defineId(KingGumborahEntity.class, EntityDataSerializers.INT);
@@ -155,10 +129,6 @@ public class KingGumborahEntity extends Monster {
    private int fleeCooldownUntil;
    private LivingEntity fleeFrom;
    private Vec3 fleeFromPos;
-   public static final float FLEE_AT = 0.1F;
-   public static final float ESCAPE_AT = 0.2F;
-   public static final int ESCAPE_TICKS = 700;
-   public static final int KO_TICKS = 2400;
    private int escapeStart = -1;
    private int escapeCooldownUntil;
    int knockout;
@@ -166,7 +136,6 @@ public class KingGumborahEntity extends Monster {
    private boolean koFalling;
    private boolean guardLethal;
    public static final float SCALE = 1.2F;
-   public static final float MODEL_SCALE = 0.075F;
    public static final double SIZE = 1.6D;
    private int gcdUntil;
    int speedLockUntil;
@@ -186,9 +155,6 @@ public class KingGumborahEntity extends Monster {
    private int poseCacheTick = Integer.MIN_VALUE;
    private static final Set<String> REPORTED = Collections.synchronizedSet(new HashSet());
    public static final int ROAR_TICKS = 122;
-   public static final int ROAR_SOUND = 18;
-   public static final int ROAR_FIRST_PEAK = 32;
-   public static final int ROAR_SECOND = 83;
 
    public KingGumborahEntity(EntityType<? extends Monster> var1, Level var2) {
       super(var1, var2);
@@ -542,10 +508,6 @@ public class KingGumborahEntity extends Monster {
    public int beamOffset() {
       int var1 = this.action();
       return var1 != 12 && var1 != 13 ? 0 : 24;
-   }
-
-   public static boolean roarCombo(int var0) {
-      return var0 >= 12 && var0 <= 16;
    }
 
    private void roarStart(int var1) {
@@ -2246,7 +2208,6 @@ public class KingGumborahEntity extends Monster {
                var2.sendParticles(var3, this.getX(), this.getY() + 3.0, this.getZ(), 12, 4.0, 3.0, 4.0, 0.0);
             }
 
-
             for(int var12 = 0; var12 < 12; ++var12) {
                var2.addFreshEntity(new ExperienceOrb(var2, this.getX() + (this.random.nextDouble() - 0.5) * 4.0, this.getY() + 1.0, this.getZ() + (this.random.nextDouble() - 0.5) * 4.0, 50));
             }
@@ -2429,7 +2390,6 @@ public class KingGumborahEntity extends Monster {
          KingGumborahEntity.this.getNavigation().stop();
       }
    }
-
 
    private final class WanderGoal extends Goal {
       private double tx;

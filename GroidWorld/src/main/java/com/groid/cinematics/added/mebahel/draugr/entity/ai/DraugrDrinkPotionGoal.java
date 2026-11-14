@@ -19,7 +19,6 @@ public class DraugrDrinkPotionGoal extends Goal {
    private final DraugrEntity mob;
    private final MovementUtil movementUtil;
    private static final int STRAFE_DISTANCE = 2;
-   private static final int DRINK_DURATION_TICKS = 60;
    private int drinkTicks = 0;
 
    public DraugrDrinkPotionGoal(DraugrEntity mob) {

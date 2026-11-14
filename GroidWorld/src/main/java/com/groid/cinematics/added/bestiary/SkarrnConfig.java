@@ -52,13 +52,6 @@ public final class SkarrnConfig {
         }
     }
 
-    public static void statisticsChosen(boolean yes) {
-        if (STATISTICS != null && (Boolean)STATISTICS.get() != yes) {
-            STATISTICS.set(yes);
-            STATISTICS.save();
-        }
-    }
-
     private static void lair(ForgeConfigSpec.Builder b, String builder, String key, String what) {
         LAIRS.put(builder, b.comment(what).translation("skarrn.configuration.lairs." + key).define(key, true));
     }
@@ -76,48 +69,8 @@ public final class SkarrnConfig {
         return (Double)DAMAGE.get();
     }
 
-    public static boolean spawnInClearing() {
-        return (Boolean)SPAWN_IN_CLEARING.get();
-    }
-
     public static boolean music() {
         return (Boolean)MUSIC.get();
-    }
-
-    public static int antlerCooldown() {
-        return (Integer)ANTLER_COOLDOWN.get();
-    }
-
-    public static boolean clearingCorpses() {
-        return (Boolean)CLEARING_CORPSES.get();
-    }
-
-    public static boolean menuButtons() {
-        return VaskarPrefs.on("pause_buttons") && (MENU_BUTTONS == null || (Boolean)MENU_BUTTONS.get() != false);
-    }
-
-    public static boolean shareVictories() {
-        return VaskarPrefs.on("moments") && (SHARE_VICTORIES == null || (Boolean)SHARE_VICTORIES.get() != false);
-    }
-
-    public static void setMenuButtons(boolean on) {
-        VaskarPrefs.set("pause_buttons", on);
-        if (MENU_BUTTONS != null) {
-            MENU_BUTTONS.set(on);
-            MENU_BUTTONS.save();
-        }
-    }
-
-    public static void setLoadingScreen(boolean on) {
-        VaskarPrefs.set("loading_screen", on);
-        if (LOADING_SCREEN != null) {
-            LOADING_SCREEN.set(on);
-            LOADING_SCREEN.save();
-        }
-    }
-
-    public static boolean loadingScreen() {
-        return VaskarPrefs.on("loading_screen") && (LOADING_SCREEN == null || (Boolean)LOADING_SCREEN.get() != false);
     }
 
     static {

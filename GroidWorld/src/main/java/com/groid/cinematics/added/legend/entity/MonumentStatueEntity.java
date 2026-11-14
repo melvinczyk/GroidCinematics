@@ -42,7 +42,6 @@ public class MonumentStatueEntity extends Entity implements GeoEntity {
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
    private BlockPos center = BlockPos.ZERO;
    private boolean prisonDug;
-   public static final String REMOVABLE_TAG = "legendarybosses.removable";
 
    public MonumentStatueEntity(EntityType<? extends MonumentStatueEntity> type, Level level) {
       super(type, level);

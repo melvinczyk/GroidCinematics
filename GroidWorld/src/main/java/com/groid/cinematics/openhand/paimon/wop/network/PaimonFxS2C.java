@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
 public record PaimonFxS2C(ResourceLocation dimension, int bossId, UUID bossUuid, int effectId, int operation, int move, int cue, Vec3 from, Vec3 to, float radius, int age, int duration, int seed) {
-   public static final int UPSERT = 0;
    public static final int REMOVE = 1;
    public static final int CLEAR = 2;
 

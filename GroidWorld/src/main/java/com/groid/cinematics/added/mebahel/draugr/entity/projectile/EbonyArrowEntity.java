@@ -19,7 +19,6 @@ import software.bernie.geckolib.core.animation.Animation.LoopType;
 import software.bernie.geckolib.core.object.PlayState;
 
 public class EbonyArrowEntity extends Arrow implements GeoEntity {
-   private static final double EBONY_BONUS_DAMAGE = 4.0D;
    private boolean ebonyDamageApplied = false;
    private final AnimatableInstanceCache factory = new SingletonAnimatableInstanceCache(this);
 

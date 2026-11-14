@@ -99,7 +99,6 @@ public class Dead_Horn_Entity extends IABoss_monster implements IHoldEntity {
    public AnimationState Bite_GrabAnimationState = new AnimationState();
    public AnimationState Bite_Grab_failAnimationState = new AnimationState();
    public AnimationState Bite_Grab_fail2AnimationState = new AnimationState();
-   private int blockBreakCounter;
    private boolean grab;
    private boolean onLava = false;
    private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(Dead_Horn_Entity.class, EntityDataSerializers.BOOLEAN);
@@ -111,16 +110,11 @@ public class Dead_Horn_Entity extends IABoss_monster implements IHoldEntity {
    public static final int BITE_COOLDOWN = 40;
    private boolean counter = false;
    private int head_stomp_cooldown = 180;
-   public static final int HEAD_STOMP_COOLDOWN = 180;
    private int try_combo_cooldown = 220;
-   public static final int TRY_COMBO_COOLDOWN = 220;
    private int charge_cooldown = 320;
    public static final int CHARGE_COOLDOWN = 320;
    private int back_step_cooldown = 220;
-   public static final int BACK_STEP_COOLDOWN = 220;
    private int breathcooldown = 800;
-   public static final int BREATHCOOLDOWN = 800;
-   public static final int NATURE_HEAL_COOLDOWN = 2000;
    private int timeWithoutTarget;
    private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossBarColor.BLUE, net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);   // GROID: vanilla bar (was its CMBossInfoServer, a custom bar over its own packets)
 
@@ -1033,76 +1027,6 @@ public class Dead_Horn_Entity extends IABoss_monster implements IHoldEntity {
 
    }
 
-   private void Makeparticle(float size, float vec, float math) {
-      if (this.level().isClientSide) {
-         float f = Mth.cos(this.yBodyRot * ((float)Math.PI / 180F));
-         float f1 = Mth.sin(this.yBodyRot * ((float)Math.PI / 180F));
-         double theta = (double)this.yBodyRot * (Math.PI / 180D);
-         ++theta;
-         double vecX = Math.cos(theta);
-         double vecZ = Math.sin(theta);
-
-         for(int i1 = 0; i1 < 80 + this.random.nextInt(12); ++i1) {
-            double DeltaMovementX = this.getRandom().nextGaussian() * 0.07D;
-            double DeltaMovementY = this.getRandom().nextGaussian() * 0.07D;
-            double DeltaMovementZ = this.getRandom().nextGaussian() * 0.07D;
-            float angle = ((float)Math.PI / 180F) * this.yBodyRot + (float)i1;
-            double extraX = (double)(size * Mth.sin((float)(Math.PI + (double)angle)));
-            double extraY = (double)0.3F;
-            double extraZ = (double)(size * Mth.cos(angle));
-            int hitX = Mth.floor(this.getX() + (double)vec * vecX + extraX);
-            int hitY = Mth.floor(this.getY());
-            int hitZ = Mth.floor(this.getZ() + (double)vec * vecZ + extraZ);
-            BlockPos hit = new BlockPos(hitX, hitY, hitZ);
-            BlockState block = this.level().getBlockState(hit.below());
-            if (block.getRenderShape() != RenderShape.INVISIBLE) {
-               this.level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, block), this.getX() + (double)vec * vecX + extraX + (double)(f * math), this.getY() + extraY, this.getZ() + (double)vec * vecZ + extraZ + (double)(f1 * math), DeltaMovementX, DeltaMovementY, DeltaMovementZ);
-            }
-         }
-
-         this.level().addParticle(new RingParticle.RingData(0.0F, ((float)Math.PI / 2F), 30, 1.0F, 1.0F, 1.0F, 1.0F, 20.0F, false, RingParticle.EnumRingBehavior.GROW_THEN_SHRINK), this.getX() + (double)vec * vecX + (double)(f * math), this.getY() + (double)0.2F, this.getZ() + (double)vec * vecZ + (double)(f1 * math), 0.0D, 0.0D, 0.0D);
-      }
-
-   }
-
-   private void UpperAreaAttack(float range, float height, float arc, float damage, int shieldbreakticks, boolean knockback) {
-      List<LivingEntity> entitiesHit = this.getEntityLivingBaseNearby((double)range, (double)height, (double)range, (double)range);
-      if (!this.level().isClientSide) {
-         for(LivingEntity entityHit : entitiesHit) {
-            float entityHitAngle = (float)((Math.atan2(entityHit.getZ() - this.getZ(), entityHit.getX() - this.getX()) * (180D / Math.PI) - 90.0D) % 360.0D);
-            float entityAttackingAngle = this.yBodyRot % 360.0F;
-            if (entityHitAngle < 0.0F) {
-               entityHitAngle += 360.0F;
-            }
-
-            if (entityAttackingAngle < 0.0F) {
-               entityAttackingAngle += 360.0F;
-            }
-
-            float entityRelativeAngle = entityHitAngle - entityAttackingAngle;
-            float entityHitDistance = (float)Math.sqrt((entityHit.getZ() - this.getZ()) * (entityHit.getZ() - this.getZ()) + (entityHit.getX() - this.getX()) * (entityHit.getX() - this.getX()));
-            if ((entityHitDistance <= range && entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F || entityRelativeAngle >= 360.0F - arc / 2.0F || entityRelativeAngle <= -360.0F + arc / 2.0F) && !this.isAlliedTo(entityHit) && !(entityHit instanceof Dead_Horn_Entity) && entityHit != this) {
-               DamageSource damagesource = this.damageSources().mobAttack(this);
-               boolean hurt = entityHit.hurt(damagesource, (float)(this.getAttributeValue(Attributes.ATTACK_DAMAGE) * (double)damage));
-               if (entityHit.isDamageSourceBlocked(damagesource) && entityHit instanceof Player) {
-                  Player player = (Player)entityHit;
-                  if (shieldbreakticks > 0) {
-                     this.disableShield(player, shieldbreakticks);
-                  }
-               }
-
-               double d0 = entityHit.getX() - this.getX();
-               double d1 = entityHit.getZ() - this.getZ();
-               double d2 = Math.max(d0 * d0 + d1 * d1, 0.001D);
-               if (hurt && knockback) {
-                  entityHit.setDeltaMovement(entityHit.getDeltaMovement().add(0.0D, (double)0.8F, 0.0D));
-               }
-            }
-         }
-      }
-
-   }
-
    public void setFlying(boolean flying) {
       this.entityData.set(FLYING, flying);
    }
@@ -1314,35 +1238,6 @@ public class Dead_Horn_Entity extends IABoss_monster implements IHoldEntity {
       Vec3 forwardPosition = new Vec3(px, this.getY() + checkHeight, pz);
       BlockState blockStateBelow = this.level().getBlockState(BlockPos.containing(forwardPosition));
       return !blockStateBelow.isAir();
-   }
-
-   private void BlockBreaking() {
-      if (!this.isNoAi() && !this.level().isClientSide && this.blockBreakCounter == 0 && ForgeEventFactory.getMobGriefingEvent(this.level(), this)) {
-         for(int a = (int)Math.round(this.getBoundingBox().minX); a <= (int)Math.round(this.getBoundingBox().maxX); ++a) {
-            for(int b = (int)Math.round(this.getBoundingBox().minY); b <= (int)Math.round(this.getBoundingBox().maxY) + 1 && b <= 127; ++b) {
-               for(int c = (int)Math.round(this.getBoundingBox().minZ); c <= (int)Math.round(this.getBoundingBox().maxZ); ++c) {
-                  BlockPos blockpos = new BlockPos(a, b, c);
-                  BlockState block = this.level().getBlockState(blockpos);
-                  BlockEntity tileEntity = this.level().getBlockEntity(blockpos);
-                  if (!block.isAir() && !block.is(ModTag.NETHERITE_MONSTROSITY_IMMUNE)) {
-                     boolean flag = this.level().destroyBlock(new BlockPos(a, b, c), this.shouldDropItem(tileEntity));
-                     if (flag) {
-                        this.blockBreakCounter = 10;
-                     }
-                  }
-               }
-            }
-         }
-      }
-
-   }
-
-   private boolean shouldDropItem(BlockEntity tileEntity) {
-      if (tileEntity == null) {
-         return this.random.nextInt(3) + 1 == 3;
-      } else {
-         return true;
-      }
    }
 
    public boolean isPower() {

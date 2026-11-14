@@ -36,13 +36,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public final class KaizoCombat {
-   static final String KAIZO_PROJECTILE = "groidKaizoProjectile";
-   private static final String KAIZO_EXTRA = "groidKaizoExtra";
-   private static final String KAIZO_PROCESSED = "groidKaizoProcessed";
-   private static final String KAIZO_PRISM_BLAST = "groidKaizoPrismBlast";
-   private static final String RAPID_SECOND_WAVES = "groidKaizoRapidSecondWaves";
-   private static final String PHASE_TWO_PROJECTILE_SPEED = "groidKaizoPhaseTwoSpeed";
-   private static final int RAPID_SECOND_WAVE_DELAY = 11;
    private static final String[] ACTIVE_FLAGS = new String[]{"crystalBarrageActive", "prismRainActive", "knifeDanceActive", "rappidCutActive", "airCutActive", "homingPrismActive", "starWaveActive", "isSlashing", "preparingStarWave"};
    private static final String[] TIMER_KEYS = new String[]{"crystal_timer", "prismRainTimer", "knifeDanceTimer", "rappidCutTimer", "airCutTimer", "homing_timer", "starWaveTimer", "slash_timer", "starWavePrepTimer"};
    private static final ResourceLocation[] BLADE_TYPES = new ResourceLocation[]{id("roaring_blade"), id("roaring_blade_north"), id("roaring_blade_west"), id("roaring_blade_east"), id("roaring_blade_northeast"), id("roaring_blade_northwest"), id("roaring_blade_southeast"), id("roaring_blade_southwest")};

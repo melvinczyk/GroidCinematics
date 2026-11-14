@@ -13,9 +13,6 @@ import net.minecraft.world.phys.Vec3;
 public class DwarvenSpiderGuardianJumpAttackGoal extends Goal {
    private final DwemerSpiderGuardianEntity guardian;
    private boolean hasDealtDamage = false;
-   private static final int MAX_COOLDOWN = 280;
-   private static final double MIN_DISTANCE = 5.0D;
-   private static final double MAX_DISTANCE = 12.0D;
    private static final int ANIM_TICK = 50;
    private static final int JUMP_TICK = 41;
    private static final int DAMAGE_TICK = 29;

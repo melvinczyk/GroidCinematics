@@ -212,7 +212,4 @@ final class VfxEmitter {
         count = 0;
     }
 
-    static boolean isSprite(Layer l) {
-        return l.type == VfxDef.Type.SPRITE;
-    }
 }

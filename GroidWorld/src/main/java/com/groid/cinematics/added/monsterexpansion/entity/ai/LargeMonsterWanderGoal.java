@@ -8,13 +8,6 @@ import net.minecraft.world.phys.Vec3;
 import com.groid.cinematics.added.monsterexpansion.entity.custom.AbstractLargeMonster;
 
 public class LargeMonsterWanderGoal extends RandomStrollGoal {
-   public static final float LONG_WANDER_PROBABILITY = 0.1F;
-   private static final int SHORT_WANDER_HORIZONTAL_RADIUS = 15;
-   private static final int SHORT_WANDER_VERTICAL_RADIUS = 10;
-   private static final int LONG_WANDER_HORIZONTAL_RADIUS = 30;
-   private static final int LONG_WANDER_VERTICAL_RADIUS = 15;
-   private static final int IN_WATER_HORIZONTAL_RADIUS = 20;
-   private static final int IN_WATER_VERTICAL_RADIUS = 10;
    protected final float wanderProbability;
 
    public LargeMonsterWanderGoal(PathfinderMob mob, double speedModifier) {

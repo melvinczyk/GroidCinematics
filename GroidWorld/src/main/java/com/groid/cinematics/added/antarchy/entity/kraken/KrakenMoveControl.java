@@ -6,9 +6,6 @@ import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.phys.Vec3;
 
 final class KrakenMoveControl extends MoveControl {
-   private static final double SPEED_SCALE = 1.55D;
-   private static final double MAX_ACCELERATION = 0.06D;
-   private static final double ARRIVAL_GAIN = 0.08D;
 
    KrakenMoveControl(Mob mob) {
       super(mob);

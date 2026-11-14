@@ -18,15 +18,6 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 public class MirageExecution {
-    public static final int IDENTIFY_TICKS = 60;
-    private static final int BARRAGE_PREP_TICKS = 14;
-    private static final int RELEASE_TICK = 74;
-    private static final int FINISH_TICKS = 92;
-    private static final int SECOND_TAUNT_TICK = 67;
-    private static final int CLONE_TOTAL = 8;
-    private static final double CLONE_RADIUS = 15.0;
-    private static final float CLONE_SHOT_DAMAGE = 6.0f;
-    private static final float FINAL_SHOT_DAMAGE = 24.0f;
     private static final DustParticleOptions TRUE_BODY_PULSE = new DustParticleOptions(new Vector3f(1.0f, 0.16f, 0.2f), 1.0f);
     private static final DustParticleOptions CLONE_DECAY_PULSE = new DustParticleOptions(new Vector3f(0.16f, 0.74f, 0.86f), 0.72f);
 

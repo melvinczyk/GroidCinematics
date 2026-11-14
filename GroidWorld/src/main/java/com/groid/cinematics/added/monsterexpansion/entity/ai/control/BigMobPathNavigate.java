@@ -11,14 +11,11 @@ import net.minecraft.world.phys.Vec3;
 public class BigMobPathNavigate extends GroundPathNavigation {
    private final float mobWidth;
    private final float mobHeight;
-   private static final int RECOMPUTE_COOLDOWN_TICKS = 4;
-   private static final double RECOMPUTE_MIN_DELTA_SQR = 1.0D;
    private double lastRequestedX;
    private double lastRequestedY;
    private double lastRequestedZ;
    private int lastRequestTick = -2147483648;
    private boolean hasLastRequest = false;
-   private static final double MIN_STEERING_LOOKAHEAD_DISTANCE = 1.5D;
 
    public BigMobPathNavigate(Mob pMob, Level pLevel) {
       super(pMob, pLevel);

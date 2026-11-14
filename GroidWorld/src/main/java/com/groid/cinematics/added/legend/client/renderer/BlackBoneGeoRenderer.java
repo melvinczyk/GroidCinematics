@@ -10,8 +10,6 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 public class BlackBoneGeoRenderer extends GeoEntityRenderer<BlackBoneEntity> {
-   private static final int LEAST_LIGHT = 7;
-   private static final int SPAWN_HIDDEN_TICKS = 5;
 
    public BlackBoneGeoRenderer(EntityRendererProvider.Context context) {
       super(context, new BlackBoneGeoModel());

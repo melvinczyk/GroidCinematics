@@ -124,16 +124,6 @@ public final class FightLog {
         }
     }
 
-    public static void closeAll() {
-        for (Writer w : OPEN.values()) {
-            try {
-                w.close();
-            }
-            catch (IOException iOException) {}
-        }
-        OPEN.clear();
-    }
-
     static {
         OPEN = new HashMap<Integer, Writer>();
     }

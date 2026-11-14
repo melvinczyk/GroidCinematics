@@ -41,7 +41,6 @@ public final class CapRules {
         }
     }
 
-    public static final String[] FIELDS = {"enabled", "max_per_hit", "invulnerability_window", "window_ticks", "max_per_window"};
     /** What a boss added by hand starts with. */
     public static final Rule NEW = new Rule("", true, 1000, true, 20, 1000);
 

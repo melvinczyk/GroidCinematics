@@ -34,9 +34,6 @@ extends GeoEntityRenderer<NightLordEntity> {
     private static final Set<String> SELF_EMISSIVE_BONES = Set.of("lightning_sword", "lightning_sword2", "lightning");
     private static final Set<String> ORB_BONES = Set.of("kamehameha_orb", "kamehameha_beam");
     private boolean sharedGlowPass;
-    private static final int RANK_BEHIND = 0;
-    private static final int RANK_MIDDLE = 1;
-    private static final int RANK_FRONT = 2;
     private int renderPass = 1;
 
     public NightLordRenderer(EntityRendererProvider.Context context) {

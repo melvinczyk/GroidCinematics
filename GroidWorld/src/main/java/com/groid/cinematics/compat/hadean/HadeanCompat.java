@@ -33,12 +33,6 @@ public final class HadeanCompat {
         com.groid.cinematics.gear.weapon.client.WeaponHud.marks("hadean_breathe:ember#0", "hadean_breathe:hadean_echo|minecraft:blaze_rod", "hadean_breathe:flame_explode_trap|minecraft:magma_block");
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.hadean.client.HadeanClientEvents.class);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.compat.hadean.client.EnforcerTornado::render);
-        if (com.groid.cinematics.cinema.dev.AutoShot.mode().startsWith("hadean")) {
-            com.groid.cinematics.cinema.dev.AutoShot.otherPlan = com.groid.cinematics.compat.hadean.client.HadeanShots::plan;
-            // a fresh world each run (delete run/saves/hadean_flat first): the Nether is the Nether whatever the overworld is
-            com.groid.cinematics.cinema.dev.AutoShot.world = "hadean_flat";
-            com.groid.cinematics.cinema.dev.AutoShot.flat = true;
-        }
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             // enqueued: runs after the mod's own setup has registered its renderer, so ours replaces it
             var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("hadean_breathe", "hadean_enforcer"));

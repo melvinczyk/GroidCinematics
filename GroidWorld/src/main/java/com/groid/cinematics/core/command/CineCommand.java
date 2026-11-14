@@ -1,8 +1,8 @@
 package com.groid.cinematics.core.command;
 
 import com.groid.cinematics.GroidCinematics;
-import com.groid.cinematics.helvar.HelvarTestCommands;
-import com.groid.cinematics.wisp.WispTestCommands;
+import com.groid.cinematics.helvar.WorldEventCommands;
+import com.groid.cinematics.wisp.WispOpCommands;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -16,14 +16,9 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * {@code /groid} (operators): every test and control command of the mod, under one root.
- * <ul>
- *   <li>{@code scene stop|list}: the scenes running.</li>
- *   <li>{@code boss <name> ...}: each boss mod's compat adds its own branch ({@code /groid ignis intro}).</li>
- *   <li>{@code wisp ...}: the Wisp's tests ({@link WispTestCommands}). Players' own Wisp settings stay on {@code /wisp}.</li>
- *   <li>{@code helvar ...}: Helvar's voice, host, riders, envoys and ledger ({@link HelvarTestCommands#helvar}).</li>
- *   <li>{@code world ...}: the world events: Regard, the Eye, the Fetching, dawn, the King ({@link HelvarTestCommands#world}).</li>
- * </ul>
+ * {@code /groid} (operators): the mod's one root. Bare (or {@code config}) it opens the settings screen. Under it: {@code scene} (the engine's scene
+ * controls), {@code bosses}, {@code reset}, {@code moves}, {@code memory}/{@code delve}, {@code wisp}, the world events
+ * ({@link WorldEventCommands}), the Age of the Open Hand, and one branch per boss, added by its compat with {@link #branch}. docs/COMMANDS.md.
  */
 @Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID)
 public final class CineCommand {
@@ -69,14 +64,12 @@ public final class CineCommand {
         root.then(com.groid.cinematics.memory.MemoryCommands.build());
         root.then(com.groid.cinematics.memory.MemoryCommands.delve());                 // /groid delve place|save <set>: the room editing workflow
         for (var b : BOSSES) b.accept(root);                                  // /groid <boss> ...
-        root.then(WispTestCommands.build());
-        root.then(HelvarTestCommands.helvar());
-        for (var child : HelvarTestCommands.world().getArguments()) root.then(child);      // regard, eye, fetching, dawn, king
+        root.then(WispOpCommands.build());
+        for (var child : WorldEventCommands.build()) root.then(child);       // regard, eye, fetching, dawn, king
         root.then(com.groid.cinematics.openhand.OpenHandCommands.age());
         root.then(com.groid.cinematics.openhand.OpenHandCommands.altar());
         root.then(com.groid.cinematics.openhand.OpenHandCommands.paimon());
         root.then(com.groid.cinematics.openhand.OpenHandCommands.caravan());
-        root.then(com.groid.cinematics.openhand.OpenHandCommands.pilgrim());
         event.getDispatcher().register(root);
     }
 }

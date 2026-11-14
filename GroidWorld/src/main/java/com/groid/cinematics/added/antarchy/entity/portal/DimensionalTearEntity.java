@@ -59,14 +59,6 @@ public class DimensionalTearEntity extends Entity implements GeoEntity, GlimmerE
    private static final RawAnimation CALM_IDLE_ANIM = RawAnimation.begin().thenLoop("idle2");
    private static final RawAnimation OPENING_ANIM = RawAnimation.begin().thenPlay("opening").thenLoop("idle2");
    private static final RawAnimation CLOSING_ANIM = RawAnimation.begin().thenPlayAndHold("closing");
-   private static final int DEFAULT_LIFETIME_TICKS = 24000;
-   private static final int OPENING_ANIMATION_TICKS = 20;
-   private static final int MANTICORE_EMERGENCE_TICKS = 40;
-   private static final int CLOSING_ANIMATION_TICKS = 10;
-   private static final int EVENT_WARNING_TICKS = 80;
-   private static final int TELEPORT_COOLDOWN_TICKS = 60;
-   private static final double PORTAL_RADIUS = 1.35D;
-   private static final double EXIT_OFFSET = 2.4D;
    private static final Map<UUID, Long> TELEPORT_COOLDOWNS = new HashMap();
    private static long lastTeleportCooldownCleanupTick = Long.MIN_VALUE;
    private static final Map<UUID, Set<UUID>> QUEEN_TEAR_IDS = new HashMap();
@@ -113,13 +105,6 @@ public class DimensionalTearEntity extends Entity implements GeoEntity, GlimmerE
       tear.queenOwnerId = queenId;
       tear.queenManticoreCount = Math.max(0, count);
       ((Set)QUEEN_TEAR_IDS.computeIfAbsent(queenId, (ignored) -> new HashSet())).add(tear.getUUID());
-      return tear;
-   }
-
-   public static DimensionalTearEntity createStaffSummonTear(ServerLevel level, Vec3 pos, float yaw, int lifetimeTicks, UUID playerId, int count) {
-      DimensionalTearEntity tear = create(level, pos, yaw, lifetimeTicks);
-      tear.staffOwnerId = playerId;
-      tear.staffManticoreCount = Math.max(1, count);
       return tear;
    }
 

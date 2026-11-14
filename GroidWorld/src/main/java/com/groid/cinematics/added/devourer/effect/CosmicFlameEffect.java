@@ -18,7 +18,6 @@ extends MobEffect {
     private static final int COLOR = 4178687;
     private static final UUID ARMOR_MODIFIER = UUID.fromString("7c2f5b41-9a3e-4d68-8f10-2b6c9d4e7a31");
     private static final UUID TOUGHNESS_MODIFIER = UUID.fromString("1e8d3a97-64b2-4c05-9d7f-3a5e8c1b6042");
-    private static final double TOUGHNESS_SHARE = 0.25;
 
     public CosmicFlameEffect() {
         super(MobEffectCategory.HARMFUL, 4178687);

@@ -27,8 +27,6 @@ import vzling.lib.client.renderer.VzlingRenderType;
 @OnlyIn(Dist.CLIENT)
 public class SlashTrailEmitter implements TrailEmitter<LivingEntity> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("groidcinematics", "textures/anka/soul_slash_trail.png");
-    private static final double MAX_SEGMENT = 0.08D;
-    private static final int MAX_SUBDIVISIONS = 16;
     private final float red;
     private final float green;
     private final float blue;

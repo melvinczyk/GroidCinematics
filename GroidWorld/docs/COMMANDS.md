@@ -14,21 +14,25 @@ Typing `/groid` (or `/groid config`) as a player opens the settings screen (`doc
 
 | Group | What it does | Code |
 |---|---|---|
-| *(none)* / `config` | the operator's settings screen: every setting and every move's damage, changed while the game runs | `core/config/ConfigSync` (server), `core/config/client/ConfigScreen` |
-| `moves set <move> <percent>` / `clear <move>` / `list [prefix]` / `reload` | move damage by command (tab completes the moves), saved to `config/groidcinematics-moves.json` | `gear/armor/power/MoveDamage` |
-| `bosses` / `bosses fights` / `bosses abandon [all]` / `bosses gate [unlock\|lock <boss>]` / `bosses fixstats [heal\|ratio\|dry\|effects [dry]\|auto [on\|off]\|watch]` / `bosses spawnall [gap] [noai]` / `bosses hp [radius]` | boss fight tools: the ledger, the fights going on, abandon one, the progression gates, re-apply the pack's stats (the old `/fixbossstats`), every boss in a grid (`/spawnbosses`), real health (`/bosshp`) | `boss/BossCommands`, `boss/BossFix`; docs/BOSS_FIGHTS.md |
-| `reset [boss]` / `reset auto [on\|off]` | put loaded bosses back as they first loaded; whether idle bosses do it themselves after 10 minutes | `core/command/BossReset` |
-| `scene list` / `scene stop [id]` | list / stop running scenes (all, or one) | engine `command/SceneCommands`, mounted by `CineCommand` |
-| `scene pause\|resume [id]`, `scene step [ticks] [id]`, `scene seek <tick> [id]` | hold a scene's clock, run it on a few ticks, jump it ahead (never back) | `SceneCommands` |
-| `scene view <id> [players]` | watch a running scene from anywhere (ferried to it and home after) | `SceneCommands` |
-| `scene debug [overlay\|director\|off]` | the scene overlay; the director's view (walk the set, the camera drawn with its path) | `SceneCommands`, `CineDebug` |
-| `<boss> ...` | each boss's scenes and fight controls (`/groid ignis intro`, `/groid azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init, so a missing boss mod leaves no branch |
-| `delve place\|status\|save\|restore\|goto\|clear <set> ...` | the delve room editing workflow: every room of a set placed in a labelled grid, edited in game, saved back to its own `.nbt` with backups (docs/DELVE_ROOMS.md; same as `memory rooms ...`) | `memory/MemoryCommands`, `memory/delve/RoomShowcase` |
-| `wisp ...` | Wisp tests: `call [warning]`, `banter`, `own <pos>`, `give`, `grave`, `read`, `reset`, `regard <-100..100>`, `feel <player> <tier>`, `name <player> <name>` | `wisp/WispTestCommands` |
-| `helvar ...` | Helvar's voice and bodies: `farewell` (the Wisp's farewell after his death), `face`, `say <kind>`, `heat <n>`, `ledger`, `dream`, `banner`, `rogue`, `brand`, `hound`, `herald`, `edict`, `soulrider [near\|far]`, `palerider [near]`, `knight`, `omen`, `candle place\|lit\|done\|lost`, `host spawn [tier]\|warn\|unit <kind>\|camp`, `clone enter\|hunt\|call\|free` | `helvar/HelvarTestCommands#helvar` |
-| `regard`, `eye`, `fetching`, `dawn`, `king` | world events (no `world` prefix): `regard on\|off\|status`, `eye start\|end\|status\|config` plus its live settings (`enabled`, `chance`, `seconds`, `heat`, `cover`, `banners`, `hounds`, `regardrequired`), `fetching start\|end\|status`, `dawn`, `king [preview]` | `helvar/HelvarTestCommands#world` |
-| `null summon <kind> [count]` / `null crack` / `null cleanup` | the null mobs: summon them, open a null crack near you (3-6 come through, it closes), clear them | `added/saintsdragons/NullCommands`, `NullCracks`; docs/proposals/BEAST_ECOLOGY.md |
-| `roam check` / `roam summon <beast>` | roaming beasts: does every roamer's entity resolve, are you in the far-out lands; bring one (with its group) to you now | `ecology/EcologyCommands`, `ecology/Roaming`; docs/proposals/BEAST_ECOLOGY.md |
+| *(none)* / `config` | the operator's settings screen (`docs/SETTINGS_SCREEN.md`) | `core/config/ConfigSync` (server), `core/config/client/ConfigScreen` |
+| `moves set <move> <percent>` / `clear <move>` / `list [prefix]` / `reload` | move damage by command, saved to `config/groidcinematics-moves.json` | `gear/armor/power/MoveDamage` |
+| `bosses` / `bosses fights` / `bosses abandon [all]` / `bosses gate [unlock\|lock <boss>]` / `bosses fixstats ...` / `bosses spawnall [gap] [noai]` / `bosses hp [radius]` | boss fight tools: the ledger, the gates, BossFix | `boss/BossCommands`, `boss/BossFix` |
+| `reset [boss]` / `reset auto [on\|off]` | put loaded bosses back as they first loaded | `core/command/BossReset` |
+| `scene list\|stop\|pause\|resume\|step\|seek\|view\|debug` | the engine's scene controls | engine `command/SceneCommands` |
+| `<boss> ...` | each boss's scenes on demand and its fight controls (`/groid ignis intro`, `/groid azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init |
+| `<ported mod> summon <name>` (and the few `arena`, `move`, `wake`, `keep`, `fight`, `attack` the Hall and the autoshots call) | the ported bosses and beasts; the Memory Hall summons with these (`memory/hall.json`) | `added/<mod>/*Boot` |
+| `memory orb\|enter\|leave\|delve ...`, `delve place\|status\|save\|restore\|goto\|clear <set>` | memories and the delve; the room editing workflow (docs/DELVE_ROOMS.md) | `memory/MemoryCommands` |
+| `wisp give` / `reset` / `feel <player> <tier>` / `name <player> <name>` | give a Wisp, reset what it remembers, set how it feels and the name it knows | `wisp/WispOpCommands` |
+| `regard on\|off\|status`, `eye start\|end\|status`, `fetching start\|end\|status`, `dawn`, `king` | Helvar's world events, switched by hand | `helvar/WorldEventCommands` |
+| `age [status\|on\|off]`, `altar status\|start\|call\|rung <rung>\|end` (+ `cult`, `veil`, `raid`, `sacrifice` with Holy Hell), `paimon status\|<tier>\|move <move>\|fell\|rise`, `caravan start\|status\|end` | the Age of the Open Hand | `openhand/OpenHandCommands`, `compat/holyhell/CultCommands` |
+| `hunt mark <n>\|alpha\|laser\|leave\|gate open\|shut\|end\|status` | the Obliterator's Hunt | `compat/legendary/obliterator/hunt/HuntCommands` |
+| `null summon <kind> [count]` / `null crack` / `null cleanup`, `roam check` / `roam summon <beast>` | the null mobs and roaming beasts (docs/proposals/BEAST_ECOLOGY.md) | `added/saintsdragons/NullCommands`, `ecology/EcologyCommands` |
+
+**Removed in 0.240.0** (the test and preview trees; nothing in the game called them): every `/groid helvar` voice/body test (`face`, `say`, `heat`, `ledger`, `dream`, `banner`,
+`rogue`, `brand`, `hound`, `herald`, `edict`, the riders, `candle`, `host ...`, `clone ...`), `king preview`, the Eye's settings by command (they are in the settings screen),
+`wisp call|banter|own|grave|read|regard`, `paimon scene|phase|ash|reborn`, `altar plant|rite|move|seal|grow|mob`, `pilgrim`, each boss's dev subcommands (arena builders,
+pose labs, `anim`, `hp`, `topple`, `bare`, `look`, `state` ...), the ported mods' `cleanup` (use `/kill @e[type=...]`), `hunt watcher|pursuer|lance|drone|veil`, and the
+client root `/paimonvfx`. Before adding a command, check that an operator on the server would run it; a test belongs in an autoshot plan, which can call code directly.
 
 Boss names: `azazel`, `hadean`, `harbinger`, `helvar`, `ignis`, `immortal`, `leviathan`, `lux`, `maledictus`, `monstrosity`, `nameless`, `obliterator`, `paladin`, `realm`, `remnant`, `roaring`, `scylla`, `tremor`, `fairkeepers`.
 
@@ -55,7 +59,7 @@ Code: `view/BattleView` (server; HUD data every 2 ticks), `view/client/ViewClien
 ## Adding a command
 
 - A boss: a `register(LiteralArgumentBuilder)` in `compat/<mod>/<Boss>Commands` that adds `Commands.literal("<boss>")`, registered from the compat's init with `CineCommand.branch(...)`.
-- Anything else: a branch in the matching group (`WispTestCommands`, `HelvarTestCommands`). Do not add a new root.
+- Anything else: a branch in the matching group (`WispOpCommands`, `WorldEventCommands`, `OpenHandCommands`). Do not add a new root.
 - Dev scripts call commands by string (`cinema/dev/LoreShots`, `AutoShot`, `compat/*/client/*Shots`); `LiteralsTest` pins every string, so a rename shows up in `./gradlew test` (re-record with `-Pgolden.update` once the change is deliberate).
 
 ## Renamed in 0.67.0

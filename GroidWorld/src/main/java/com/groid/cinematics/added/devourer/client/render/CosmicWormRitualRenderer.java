@@ -18,7 +18,6 @@ import net.minecraft.world.level.ItemLike;
 
 public class CosmicWormRitualRenderer
 extends EntityRenderer<CosmicWormRitualEntity> {
-    private static final double FLOAT_HEIGHT = 4.5;
     private final ItemRenderer itemRenderer;
     private final ItemStack stack;
 

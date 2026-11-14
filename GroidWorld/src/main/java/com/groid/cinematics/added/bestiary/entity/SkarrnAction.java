@@ -35,29 +35,10 @@ public enum SkarrnAction {
     ANTLER_BREAK("antler_break", 80),
     DEATH("death", 200);
 
-    public static final int GRAZE_DOWN = 30;
-    public static final int GRAZE_BITE = 30;
-    public static final int GRAZE_BITE_AT = 9;
-    public static final int GRAZE_UP = 26;
-    public static final int BROWSE_UP = 28;
-    public static final int BROWSE_PULL = 26;
-    public static final int BROWSE_PULL_AT = 10;
-    public static final int BROWSE_DOWN = 24;
-    public static final int REAR_LAND = 44;
-    public static final int STAMP_HIT = 18;
-    public static final int STAMP_HIT2 = 30;
-    public static final int STAMP_SNORT = 36;
-    public static final int WINDUP_PAW1 = 12;
-    public static final int WINDUP_PAW2 = 21;
-    public static final int WINDUP_SNORT = 28;
     public static final int SWEEP_HIT = 15;
     public static final int STRIKE_HIT = 19;
-    public static final int CAST_RELEASE = 22;
-    public static final int FLING_RELEASE = 11;
     public static final int KICK_HIT = 13;
-    public static final int DISCHARGE_HIT = 20;
     public static final int BREAK_AT = 26;
-    public static final int GORE_HIT = 11;
     public static final int DEATH_TICKS = 200;
     public final String clip;
     public final int ticks;

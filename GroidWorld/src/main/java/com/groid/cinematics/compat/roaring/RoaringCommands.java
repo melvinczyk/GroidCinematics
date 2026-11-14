@@ -30,19 +30,6 @@ public final class RoaringCommands {
                     k.kill();
                     return 1;
                 }))
-                .then(Commands.literal("anim").then(Commands.argument("name", StringArgumentType.word()).executes(ctx -> {
-                    var k = nearest(ctx.getSource());
-                    if (k == null) return 0;
-                    String n = StringArgumentType.getString(ctx, "name");
-                    k.setAnimation(n.startsWith("animation.") ? n : "animation.roaring_knight." + n);
-                    return 1;
-                })))
-                .then(Commands.literal("health").then(Commands.argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 100)).executes(ctx -> {
-                    var k = nearest(ctx.getSource());
-                    if (k == null) return 0;
-                    k.setHealth(k.getMaxHealth() * com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "percent") / 100F);
-                    return 1;
-                })))
                 .then(Commands.literal("quiet")
                         .then(Commands.literal("on").executes(ctx -> {
                             RoaringDirector.quiet = true;

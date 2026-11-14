@@ -17,19 +17,8 @@ public final class AbyssalBossHud {
     private static final ResourceLocation CORE_TEXTURE = new ResourceLocation("groidcinematics", "textures/abyssal/gui/boss_bar_core.png");
     private static final ResourceLocation PROGRESS_TEXTURE = new ResourceLocation("groidcinematics", "textures/abyssal/gui/boss_bar_progress.png");
     private static final ResourceLocation FLOW_TEXTURE = new ResourceLocation("groidcinematics", "textures/abyssal/gui/boss_bar_flow.png");
-    private static final int FRAME_WIDTH = 214;
-    private static final int FRAME_HEIGHT = 24;
-    private static final int BAR_X_OFFSET = 16;
-    private static final int BAR_Y_OFFSET = 15;
     private static final int BAR_WIDTH = 182;
     private static final int BAR_HEIGHT = 5;
-    private static final int CORE_X_OFFSET = 97;
-    private static final int CORE_Y_OFFSET = 1;
-    private static final int CORE_WIDTH = 20;
-    private static final int CORE_HEIGHT = 12;
-    private static final int FLOW_TILE_WIDTH = 48;
-    private static final int TITLE_COLOR = 14279390;
-    private static final int TITLE_SHADOW = 725012;
 
     private AbyssalBossHud() {
     }

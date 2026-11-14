@@ -75,7 +75,6 @@ public class DwemerSphereEntity extends DwemerEntity implements GeoEntity {
    public static final EntityDataAccessor<Integer> ATTACK_BOW_SEQ = SynchedEntityData.defineId(DwemerSphereEntity.class, EntityDataSerializers.INT);
    private final AnimatableInstanceCache factory = new SingletonAnimatableInstanceCache(this);
    private boolean wasInCombat = false;
-   private static final int TRANSFORM_LOCK_TICKS = 30;
    private int transformLockTicks = 0;
    private int lastAttackBowSeqSeen = 0;
    private static final EntityDataAccessor<Integer> DATA_ID_TYPE_VARIANT = SynchedEntityData.defineId(DwemerSphereEntity.class, EntityDataSerializers.INT);

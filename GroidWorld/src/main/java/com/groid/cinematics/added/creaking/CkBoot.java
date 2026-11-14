@@ -90,15 +90,6 @@ public final class CkBoot {
             return 1;
         })));
         d.then(summon);
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : ctx.getSource().getLevel().getAllEntities())
-                if (e.getType().builtInRegistryHolder().key().location().getPath().startsWith("ck_")) found.add(e);
-            found.forEach(Entity::discard);
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Creaking Forest entities from this dimension."), true);
-            return n;
-        }));
         root.then(d);
     }
 

@@ -101,37 +101,19 @@ public class Entity303Entity extends LegendBoss implements GeoEntity {
    private static final ResourceLocation TEXTURE_BASE = new ResourceLocation("groidcinematics", "textures/lb/entity/entity_303.png");
    private static final ResourceLocation TEXTURE_INFERNO = new ResourceLocation("groidcinematics", "textures/lb/entity/entity_303_inferno.png");
    private static final ResourceLocation SLAYER_ADVANCEMENT = new ResourceLocation("groidcinematics", "lb_entity_303_slayer");
-   private static final float VIRUS_HEALTH_FRACTION = 0.66F;
-   private static final float INFERNO_HEALTH_FRACTION = 0.33F;
    private static final double HOVER_HEIGHT = 1.7D;
-   private static final int MAX_MINIS = 5;
    private static final int FLIGHT_SUSPICION_THRESHOLD = 30;
    private static final int FLIGHT_ABILITY_COOLDOWN = 200;
    private static final int GROUNDED_DURATION = Integer.MAX_VALUE;
    private static final int GEAR_ABILITY_COOLDOWN = 220;
    private static final int BOUND_DURATION = 160;
    private static final int TAUNT_LINE_COUNT = 3;
-   private static final int FAKE_MESSAGE_COUNT = 4;
    private boolean playedEntrance;
    private boolean directorHold;
    private int flightSuspicionTicks;
    private int flightAbilityCooldown;
    private int gearAbilityCooldown;
    private int fakeMessageTimer = 400;
-   private static final float EXECUTION_DAMAGE_MULTIPLIER = 3.0F;
-   private static final float EXECUTION_MAX_HEALTH_SHARE = 0.05F;
-   private static final int EXECUTION_TICKS = 46;
-   private static final int EXECUTION_FREEZE = 6;
-   private static final int DESCENT_RISE = 18;
-   private static final int DESCENT_DIVES = 4;
-   private static final int DESCENT_DIVE_TICKS = 22;
-   private static final int DESCENT_WARN = 14;
-   private static final int DESCENT_DASH = 4;
-   private static final double DESCENT_REACH = 7.0D;
-   private static final int DESCENT_FOLLOW = 12;
-   private static final int DESCENT_LOCK = 18;
-   private static final double DESCENT_SLAM_RADIUS = 4.5D;
-   private static final int DESCENT_STUCK = 70;
    private int pulseSeq;
    private String staggerAnim = "stagger";
    private boolean executedThisStagger;
@@ -166,21 +148,12 @@ public class Entity303Entity extends LegendBoss implements GeoEntity {
    private DisplayFx.Handle deleteHologram;
    private Vec3 lastTargetPos;
    private Vec3 targetVelocity = Vec3.ZERO;
-   private static final int DELETE_CHANNEL_TICKS = 100;
-   private static final double DELETE_RANGE = 48.0D;
-   private static final int DELETE_KILL_DELAY = 10;
    private final List<LivingEntity> deleteVictims = new ArrayList();
    private int interruptHits;
    private int interruptNeeded;
    private int lastInterruptTick = -1;
    private static final String[] ACTION_ANIMS = new String[]{"reap_right", "reap_overhead", "reap_hook", "spin", "cast", "channel", "conjure", "throw_left", "throw", "catch", "beam_charge", "beam_fire", "summon", "dash", "rift_slash", "call_lightning", "corrupt", "raise", "barrage", "delete_channel", "stagger", "transform", "arrive", "death", "descent_rise", "descent_dive", "descent_slam", "stuck", "executed"};
    private static final String[] HELD_ANIMS = new String[]{"spin", "channel", "conjure", "beam_charge", "barrage", "delete_channel", "stagger", "transform", "throw_left", "descent_rise", "descent_dive", "descent_slam", "stuck", "executed"};
-   private static final double DEBUG_RANGE = 48.0D;
-   private static final float DEBUG_HEALTH = 20.0F;
-   private static final float DEBUG_MAX_HEALTH_FRACTION = 0.5F;
-   private static final float DEBUG_DRAIN_HEAL_FRACTION = 0.5F;
-   private static final int DEBUG_DRAIN_TRAVEL_TICKS = 10;
-   private static final double DEBUG_SCAN_SPEED = 1.2D;
    private final Map<Integer, Integer> debugFlash = new HashMap();
    private static final int DEATH_CLIMAX_TICK = 90;
    private static final String[] CRASH_LINES = new String[]{"java.lang.IllegalStateException: Entity303 is not responding", "    at net.minecraft.world.entity.Entity303.tick(Entity303.java:303)", "    at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:303)", "Caused by: java.lang.OutOfMemoryError: 303"};
@@ -330,7 +303,6 @@ public class Entity303Entity extends LegendBoss implements GeoEntity {
    public boolean directorBusy() {
       return this.currentMove != null;
    }
-
 
    public int showcasePhase() {
       return this.getPhase().ordinal();

@@ -12,8 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public final class AbyssalTaunt {
-    private static final int TAUNT_TICKS = 28;
-    private static final float HEAL_AMOUNT = 60.0f;
 
     private AbyssalTaunt() {
     }

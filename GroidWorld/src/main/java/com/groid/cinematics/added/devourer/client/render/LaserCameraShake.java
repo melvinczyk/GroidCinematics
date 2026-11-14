@@ -14,9 +14,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 public final class LaserCameraShake {
-    private static final float SHAKE_DURATION_TICKS = 6.0f;
-    private static final float SHAKE_AMPLITUDE_DEG = 0.9f;
-    private static final double SHAKE_RANGE = 90.0;
     private static final Set<DogLaserVolleyEntity> ACTIVE = new LinkedHashSet<DogLaserVolleyEntity>();
 
     private LaserCameraShake() {

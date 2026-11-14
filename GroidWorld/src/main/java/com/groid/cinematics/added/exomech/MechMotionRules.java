@@ -6,10 +6,6 @@ package com.groid.cinematics.added.exomech;
 import com.groid.cinematics.added.exomech.ShowcaseRules;
 
 public final class MechMotionRules {
-    public static final double ARES_RADIUS = 32.0;
-    public static final double ARTEMIS_RADIUS = 30.0;
-    public static final double APOLLO_RADIUS = 27.0;
-    public static final double DRAGON_RADIUS = 35.0;
 
     private MechMotionRules() {
     }
@@ -24,10 +20,6 @@ public final class MechMotionRules {
 
     public static float twinsRatio(float artemis, float artemisMax, float apollo, float apolloMax) {
         return (artemis + apollo) / Math.max(1.0f, artemisMax + apolloMax);
-    }
-
-    public static float thresholdHealth(float threshold, float maximum, float partnerHealth, float partnerMaximum) {
-        return Math.max(0.0f, threshold * (maximum + partnerMaximum) - partnerHealth);
     }
 
     public static float wrap(float angle) {

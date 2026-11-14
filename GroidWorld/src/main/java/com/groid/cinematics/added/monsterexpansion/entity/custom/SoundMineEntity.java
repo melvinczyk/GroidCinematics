@@ -34,10 +34,8 @@ import com.groid.cinematics.added.monsterexpansion.sounds.ModSounds;
 import com.groid.cinematics.added.monsterexpansion.util.ICombatData;
 
 public class SoundMineEntity extends ThrowableProjectile {
-   private static final float DETECT_RADIUS = 2.0F;
    private static final double FRICTION = 0.85D;
    private static final int LIFETIME = 300;
-   private static final float DETONATION_RADIUS = 5.0F;
    private static final float SMOKE_R = 0.8F;
    private static final float SMOKE_G = 0.8F;
    private static final float SMOKE_B = 0.8F;

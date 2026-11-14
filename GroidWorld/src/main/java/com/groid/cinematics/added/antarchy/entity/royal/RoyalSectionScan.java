@@ -15,7 +15,6 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 
 public final class RoyalSectionScan {
-   private static final double COLLISION_EPSILON = 1.0E-7D;
    private static final Predicate<BlockState> NON_AIR = (state) -> !state.isAir();
 
    private RoyalSectionScan() {

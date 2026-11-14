@@ -80,11 +80,6 @@ extends Projectile {
         return false;
     }
 
-    public static int liveCount(Level level) {
-        LinkedHashSet<DogFireballEntity> live = LIVE_PER_LEVEL.get(level.dimension());
-        return live == null ? 0 : live.size();
-    }
-
     public static void makeRoomFor(Level level, int cap) {
         LinkedHashSet<DogFireballEntity> live = LIVE_PER_LEVEL.get(level.dimension());
         while (live != null && live.size() >= cap && !live.isEmpty()) {

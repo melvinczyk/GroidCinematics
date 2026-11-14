@@ -13,8 +13,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
 public final class EntityUtil {
-    private static final double MOUTH_FORWARD_FRACTION = 0.5;
-    private static final double MOUTH_HEIGHT_FRACTION = 0.66;
 
     private EntityUtil() {
         throw new IllegalAccessError("Attempted to construct a Utility Class!");
@@ -23,10 +21,6 @@ public final class EntityUtil {
     public static <E extends Entity> List<E> getEntitiesAround(Entity user, Class<E> entityClass, double dX, double dY, double dZ, double radius) {
         Predicate<Entity> distPredicate = living -> living != user && (user.getTeam() != null && living.getTeam() != null ? !living.getTeam().equals(user.getTeam()) : living.isAlive()) && living.getClass() != user.getClass() && (double)user.distanceTo(living) <= radius + (double)(living.getBbWidth() / 2.0f);
         return new ObjectArrayList((Collection)user.level().getEntitiesOfClass(entityClass, user.getBoundingBox().inflate(dX, dY, dZ), distPredicate));
-    }
-
-    public static <E extends Entity> List<E> getEntitiesAroundNoPredicate(LivingEntity user, Class<E> entityClass, double dX, double dY, double dZ) {
-        return new ObjectArrayList((Collection)user.level().getEntitiesOfClass(entityClass, user.getBoundingBox().inflate(dX, dY, dZ)));
     }
 
     public static <E extends Entity> List<E> getEntitiesAround(Entity user, Class<E> entityClass, double dX, double dY, double dZ, Predicate<E> detectionConditions) {

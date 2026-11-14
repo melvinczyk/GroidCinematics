@@ -254,31 +254,6 @@ public final class SoulRiders {
         return spawn(level, p, RIDER, 300, 420, true, 8, pale) || spawn(level, p, RIDER, 120, 200, true, 12, pale) || spawn(level, p, RIDER, 46, 64, true, 40, pale);
     }
 
-    /** Testing: sends the Pale Rider whatever the player's heat. */
-    public static boolean huntPale(ServerLevel level, ServerPlayer p) {
-        return spawn(level, p, RIDER, 300, 420, true, 8, true) || spawn(level, p, RIDER, 120, 200, true, 12, true) || spawn(level, p, RIDER, 46, 64, true, 40, true);
-    }
-
-    /** Testing: the Pale Rider rises close enough to see the whole rising. */
-    public static boolean huntPaleNear(ServerLevel level, ServerPlayer p) {
-        return spawn(level, p, RIDER, 18, 22, true, 40, true);
-    }
-
-    /** Testing: the mounted rider rises close enough to see the whole rising. */
-    public static boolean huntNear(ServerLevel level, ServerPlayer p) {
-        return spawn(level, p, RIDER, 18, 22, true);
-    }
-
-    /** Testing: the mounted rider rises 360 to 400 blocks away, to be watched coming over the soul road. */
-    public static boolean huntFar(ServerLevel level, ServerPlayer p) {
-        return spawn(level, p, RIDER, 360, 400, false);
-    }
-
-    /** The dismounted knight, a few blocks ahead (testing). */
-    public static boolean spawnKnight(ServerLevel level, ServerPlayer p) {
-        return spawn(level, p, KNIGHT, 10, 14, false);
-    }
-
     private static boolean spawn(ServerLevel level, ServerPlayer p, String id, double near, double far, boolean omen) {
         return spawn(level, p, id, near, far, omen, 40);
     }

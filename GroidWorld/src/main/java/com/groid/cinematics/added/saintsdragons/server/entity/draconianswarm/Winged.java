@@ -19,8 +19,6 @@ import software.bernie.geckolib.core.object.PlayState;
 public class Winged extends AbstractDraconianSwarmEntity {
     private static final String MOVEMENT_CONTROLLER = "movement";
     public static final String ACTION_CONTROLLER = "action";
-    public static final String ATTACK_TRIGGER = "attack";
-    public static final String SWOOP_TRIGGER = "attack2";
     public static final String DIE_TRIGGER = "die";
     public static final String SPAWN_TRIGGER = "spawn";
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("winged.animation.idle");

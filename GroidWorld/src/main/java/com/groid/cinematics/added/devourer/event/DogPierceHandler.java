@@ -14,10 +14,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 public final class DogPierceHandler {
-    private static final float PROTECTION_CAP = 20.0f;
-    private static final float PROTECTION_SCALE = 25.0f;
-    private static final int SOLVE_ITERATIONS = 24;
-    private static final float MAX_SCALE = 25.0f;
 
     private DogPierceHandler() {
     }

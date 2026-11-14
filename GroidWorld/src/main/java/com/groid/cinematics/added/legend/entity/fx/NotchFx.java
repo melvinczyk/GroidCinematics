@@ -19,7 +19,6 @@ public final class NotchFx {
    private final DisplayFx fx;
    private final RandomSource random;
    public static final String[] PICKAXE = new String[]{"...owwDDoo......", "...owwGGDDoo....", "....oodGRGDDo...", "......oodRGDDo..", "........odCCDo..", ".........oEERDo.", "........khHdRDo.", ".......khHkoGRDo", "......khHk.odGDo", ".....khHk...owwo", "....khHk....owwo", "...khHk......oo.", "..khHk..........", ".khHk...........", "khHk............", ".kk............."};
-   private static final int GRIP_X = 4;
    private static final int GRIP_Y = 11;
 
    public NotchFx(DisplayFx fx, RandomSource random) {

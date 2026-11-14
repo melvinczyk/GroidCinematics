@@ -13,8 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 
 public class RoyalBoltRenderer extends EntityRenderer<RoyalBoltEntity> {
    private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/particle/generic_0.png");
-   private static final float GLIMMER_SPRITE_SIZE = 0.7F;
-   private static final float GLIMMER_SPRITE_ALPHA = 0.85F;
 
    public RoyalBoltRenderer(EntityRendererProvider.Context context) {
       super(context);

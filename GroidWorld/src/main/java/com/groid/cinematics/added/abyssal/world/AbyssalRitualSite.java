@@ -12,7 +12,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class AbyssalRitualSite {
-    private static final int BLOCK_UPDATE_FLAGS = 3;
     private static final Map<ResourceKey<Level>, Map<BlockPos, Integer>> PROTECTED_BLOCKS = new HashMap<ResourceKey<Level>, Map<BlockPos, Integer>>();
     private final BlockPos center;
     private final int radius;

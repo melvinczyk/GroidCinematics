@@ -87,9 +87,6 @@ public class FlameAtronachEntity extends Monster implements GeoEntity {
    private static final int SPAWN_FREEZE_UNTIL_AGE = 32;
    private final AnimatableInstanceCache factory = new SingletonAnimatableInstanceCache(this);
    private double baseMoveSpeed = 0.0D;
-   private static final float FIRE_MULT = 0.25F;
-   private static final float FROST_MULT = 1.25F;
-   private static final float WATER_MULT = 2.0F;
    private static final DamageElementUtil.ElementConfig ELEMENT_CFG = DamageElementUtil.ElementConfig.defaultPriority(0.25F, 1.25F, 2.0F);
 
    public FlameAtronachEntity(EntityType<? extends Monster> entityType, Level world) {

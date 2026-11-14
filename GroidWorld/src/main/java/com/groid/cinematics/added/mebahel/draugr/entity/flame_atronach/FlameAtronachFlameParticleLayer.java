@@ -19,14 +19,6 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 @OnlyIn(Dist.CLIENT)
 public class FlameAtronachFlameParticleLayer extends GeoRenderLayer<FlameAtronachEntity> {
-   private static final String BONE_RIGHT_ARM = "fx_right_arm";
-   private static final String BONE_LEFT_ARM = "fx_left_arm";
-   private static final String BONE_LEGS_1 = "fx_legs_1";
-   private static final String BONE_LEGS_2 = "fx_legs_2";
-   private static final float SPAWN_CHANCE_PER_TICK = 0.12F;
-   private static final double OFFSET_RADIUS_XZ = 0.25D;
-   private static final double OFFSET_RADIUS_Y = 0.03D;
-   private static final int LOG_EVERY_N_TICKS = 60;
    private final Map<Long, Integer> lastTickProcessed = new HashMap();
 
    public FlameAtronachFlameParticleLayer(GeoRenderer<FlameAtronachEntity> renderer) {
@@ -94,7 +86,4 @@ public class FlameAtronachFlameParticleLayer extends GeoRenderLayer<FlameAtronac
 
    }
 
-   private static double round3(double v) {
-      return (double)Math.round(v * 1000.0D) / 1000.0D;
-   }
 }

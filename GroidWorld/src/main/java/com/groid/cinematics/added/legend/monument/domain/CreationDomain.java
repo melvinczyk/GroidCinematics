@@ -16,10 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 public class CreationDomain extends Domain {
-   private static final double CORE_RADIUS = 11.0D;
    private static final int[] CORE_ANGLES = new int[]{10, 130, 250};
-   private static final float MEND_SHARE = 0.002F;
-   private static final int CAGE_TICKS = 90;
    private final List<BlockPos> cores = new ArrayList();
    private final List<Boolean> standing = new ArrayList();
    private int cageCooldown = 160;

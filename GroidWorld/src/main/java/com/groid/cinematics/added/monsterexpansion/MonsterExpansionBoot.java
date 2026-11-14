@@ -102,15 +102,6 @@ public final class MonsterExpansionBoot {
                 return 1;
             })));
         }
-        d.then(Commands.literal("cleanup").executes(ctx -> {
-            ServerLevel level = ctx.getSource().getLevel();
-            List<Entity> found = new ArrayList<>();
-            for (Entity e : level.getAllEntities()) if (e instanceof AbstractLargeMonster<?, ?> || e instanceof LargeMonsterPartEntity<?>) found.add(e);
-            for (Entity e : found) e.discard();
-            int n = found.size();
-            ctx.getSource().sendSuccess(() -> Component.literal("Removed " + n + " Monster Expansion entities from this dimension."), true);
-            return n;
-        }));
         root.then(d);
     }
 

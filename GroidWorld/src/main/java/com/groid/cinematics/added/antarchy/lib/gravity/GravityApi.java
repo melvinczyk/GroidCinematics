@@ -18,10 +18,6 @@ public final class GravityApi {
       return GravityDirection.DOWN;
    }
 
-   public static GravityDirection getPrevGravityDirection(Entity entity) {
-      return GravityDirection.DOWN;
-   }
-
    public static boolean isGravityForced(Entity entity) {
       return false;
    }
@@ -46,16 +42,7 @@ public final class GravityApi {
    public static void setGravityDirection(Entity entity, GravityDirection direction, boolean forced, GravityTransition transition) {
    }
 
-   public static void setForcedGravityDirection(Entity entity, GravityDirection direction) {
-   }
-
    public static void setAirborneGravityDirection(Entity entity, GravityDirection direction, boolean forced, GravityTransition transition) {
-   }
-
-   public static void clearForcedGravity(Entity entity) {
-   }
-
-   public static void normalizeProjectileFrame(Projectile projectile) {
    }
 
    public static Vec3 getWorldVelocity(Entity entity) {
@@ -67,59 +54,4 @@ public final class GravityApi {
       entity.hurtMarked = true;
    }
 
-   public static double eyeX(Entity entity) {
-      return entity.getX();
-   }
-
-   public static double eyeY(Entity entity) {
-      return entity.getY();
-   }
-
-   public static double eyeZ(Entity entity) {
-      return entity.getZ();
-   }
-
-   public static Vec3 deltaMovement(LivingEntity target) {
-      return target.getDeltaMovement();
-   }
-
-   public static double projectileSpawnX(LivingEntity shooter) {
-      return shooter.getX();
-   }
-
-   public static double projectileSpawnY(LivingEntity shooter) {
-      return shooter.getEyeY() - 0.1D;
-   }
-
-   public static double projectileSpawnZ(LivingEntity shooter) {
-      return shooter.getZ();
-   }
-
-   public static double rangedBodyTargetX(LivingEntity target) {
-      return target.getX();
-   }
-
-   public static double rangedBodyTargetY(LivingEntity target, double heightScale) {
-      return target.getY(heightScale);
-   }
-
-   public static double rangedBodyTargetZ(LivingEntity target) {
-      return target.getZ();
-   }
-
-   public static double rangedEyeTargetX(LivingEntity target) {
-      return target.getX();
-   }
-
-   public static double rangedEyeTargetY(LivingEntity target) {
-      return target.getEyeY();
-   }
-
-   public static double rangedEyeTargetZ(LivingEntity target) {
-      return target.getZ();
-   }
-
-   public static double rangedSqrt(double value, LivingEntity target) {
-      return Math.sqrt(value);
-   }
 }

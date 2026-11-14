@@ -4,7 +4,6 @@
 package com.groid.cinematics.added.exomech;
 
 public final class EncounterRules {
-    public static final int PAIR = -2;
 
     private EncounterRules() {
     }

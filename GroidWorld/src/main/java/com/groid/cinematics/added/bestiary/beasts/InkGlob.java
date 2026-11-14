@@ -54,7 +54,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class InkGlob
 extends Entity {
-    private static final float GRAVITY = 0.05f;
     private int owner = -1;
     private int phase = 1;
 

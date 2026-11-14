@@ -22,10 +22,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class DeletionDomain extends Domain {
    private static final double BAND = 2.0D;
-   private static final double MIN_RADIUS = 8.0D;
-   private static final int ERASE_INTERVAL = 300;
-   private static final float REWRITE_SHARE = 0.06F;
-   private static final float VOID_DAMAGE = 2.0F;
    private final Deque<List<BlockPos>> deleted = new ArrayDeque();
    private double edge = 20.5D;
    private int eraseCooldown = 200;
