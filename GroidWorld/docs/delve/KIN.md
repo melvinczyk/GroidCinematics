@@ -45,8 +45,11 @@ Mebahel's Dwemer coffer whole onto the Dwarven Spider (`Variant.graft`).
 
 The owner rejected the first Toxic pass (the Isotope Lugger on the Graveyard Ghoul and the Rod Slinger: "you cannot tell what they are
 supposed to do"); they were cut with the Keep's Gibbeted and the unbuilt Ka Wraith. The second pass was rejected for its colours (host
-paint re-hued into one muddy colour) and shapes (the slime's drum, the trooper): the slime is now the vanilla slime and the trooper Alex's
-Caves' own suit and raygun, and every mob below keeps its host's own paint, its added parts painted with real blocks (`blk/<name>` in
+paint re-hued into one muddy colour) and shapes (the slime's drum, the trooper); the third ("the same textures look lazy") asked for real
+repaints: the slime is now the vanilla slime and the trooper Alex's
+Caves' own suit and raygun, and every mob below is repainted with `Variant.recolor` (each colour class of the source's own shading laid on a designed hue-shifted ramp in
+`variant_kit.PALETTES`: cool shadows, warm lights, full contrast, a share of the source's colour kept) and `Variant.grime` (dirt at hems
+with a cause), its added parts painted with real blocks (`blk/<name>` in
 `variant_kit.BLOCKS`: Alex's Caves' radrock, acid, uranium, sulfur, rusty barrel, hazard stripes; vanilla sandstone, gold, lapis), lit ones
 with `blkg/`.
 

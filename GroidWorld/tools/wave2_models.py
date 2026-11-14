@@ -181,7 +181,12 @@ def sarcophagus_crab():
     death mask, lapis bands and a carved border rides its back, its claws are wrapped in grave linen, a canopic jar hangs at each side and its
     carapace keeps its own paint. One lit point: the mask's eyes."""
     v = Variant('giant_crab', rows=120, width=512)
-    # the crab keeps its own paint (re-hued sand read washed out: owner 2026-11-13); the lid is the tomb's own materials, as painted
+    # a real repaint (owner 2026-11-13: re-hues washed out, the crab's own blue lazy): its shading kept, the carapace on a hue-shifted desert
+    # shell ramp (violet shadows, warm sandstone lights), legs a step darker and cooler, the claws bound in grave linen, the eyes as painted
+    v.recolor([('eye', lambda c: True, None), ('stalk', lambda c: True, 'shell_shade'), ('chela', lambda c: True, 'grave_linen'),
+               ('dactylus', lambda c: True, 'grave_linen'), ('claw', lambda c: True, 'grave_linen'), ('leg', lambda c: True, 'shell_shade'),
+               (None, lambda c: True, 'sand_shell')], keep=0.25)
+    v.grime('leg', 3, 'shell_shade', 0.5)                                          # sand caked at the leg tips
     v.hide('spikes')
     lid = v.bone('sarc_lid', 'shell', [0, 27, -2])
     v.cube(lid, [-24, 27, -15], [48, 3, 28], 'blk/gold')                 # the lid: three crossing slabs, rounded at the corners
@@ -272,7 +277,10 @@ def fallout_incarnation():
     stripes, two glowing fuel rods driven up through its shoulders, a respirator mask over each head with its canisters, a cracked containment
     vent on its back leaking light, its veins re-lit acid green."""
     v = Variant('incarnation', rows=96)
-    v.skin([('sphere', 'acid')])                                                     # its own flesh kept (re-hues read as mud: 2026-11-13); its core lit
+    v.skin([('sphere', 'acid')])                                                     # its core lit
+    # repainted: its flesh charred black-green with ochre lights, its red veins re-lit as waste green (the veins carry the fallout)
+    red = lambda c: c[0] > 160 and c[1] < 70 and c[2] < 90
+    v.recolor([('sphere', lambda c: True, None), (None, red, 'vein_glow'), (None, lambda c: True, 'charred')], keep=0.15)
     at(v, 'body1', [-7.5, 34, -5.2], [15, 9, 1.5], 'blk/rusty_barrel')                     # lead plates
     at(v, 'body1', [-6.5, 22, -5.2], [13, 9, 1.5], 'blk/rusty_barrel')
     at(v, 'body1', [-7.6, 32.5, -5.4], [15.2, 1.2, 1.2], 'blk/hazard')             # hazard stripes between them

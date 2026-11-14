@@ -454,6 +454,9 @@ def fallout_fly():
     there."""
     hosts()
     v = Variant('ee_fly', rows=64, width=64)
+    # repainted: its brown body to a dark radrock-green chitin with sickly yellow lights, its eyes kept, its wings a stained, yellowed membrane
+    pale = lambda c: min(c) > 150
+    v.recolor([('wing', lambda c: True, 'sick_wing'), ('body', pale, None), (None, lambda c: True, 'rad_chitin')], keep=0.2)
     s = v.bone('sac', 'body', [0, 7, 5])
     v.cube(s, [-3, 3.5, 5], [6, 6, 6], 'blk/acidic_radrock')                         # the sac, round from crossing stacks
     v.cube(s, [-3.5, 4, 5.5], [7, 5, 5], 'blk/acidic_radrock')
@@ -470,6 +473,10 @@ def sulfur_shellback():
     its haze shrug off blows. Sulfur crystals rise off the crust; the vent at its crown is lit (its weak point: a heavy blow cracks it)."""
     hosts()
     v = Variant('mc_dripper', rows=64)
+    # repainted: the crust a sulfur yellow over violet shadows, the legs and arms a charred dark, its red eyes kept
+    red = lambda c: c[0] > 120 and c[1] < 70
+    v.recolor([(None, red, None), ('arm', lambda c: True, 'charred'), ('leg', lambda c: True, 'charred'), (None, lambda c: True, 'sulfur_crust')], keep=0.35)
+    v.grime('leg', 3, 'waste_grime', 0.5)
     b = 'body'
     v.B(b)['cubes'] = [c for c in v.B(b)['cubes'] if c['size'] != [7, 9, 0]]    # the crown spike gives way to the vent
     v.cube(b, [-2.5, 21, -1.5], [5, 2.5, 5], 'blk/radrock')                # the vent: a stepped radrock chimney, lit throat
@@ -578,6 +585,14 @@ def hazmat_trooper():
     import os
     hazmat_suit_host()
     v = Variant('hazmat_trooper_host', rows=64)
+    # a Groid containment unit's suit, not Alex's Caves' as shipped: its yellow repainted containment orange, its straps and mask a cool charcoal,
+    # waste caked up the boots and trouser hems and round the gloves (where a trooper wades and handles it)
+    yellow = lambda c: c[0] > 120 and c[1] > 100 and c[2] < 110 and c[0] - c[2] > 60
+    dark = lambda c: max(c) < 110
+    v.recolor([(None, dark, 'strap'), (None, yellow, 'containment'), (None, lambda c: True, 'containment')], keep=0.15)
+    v.grime('pants', 5, 'waste_grime', 0.6)
+    v.grime('leg', 4, 'waste_grime', 0.7)
+    v.grime('sleeve', 2, 'waste_grime', 0.4)
     v.graft(os.path.join(J.CACHE, 'raygun.geo.json'), os.path.join(J.CACHE, 'raygun.png'), 'right_arm', [6, 6, -7.5], 'gun_')
     v.bones()['gun_root']['pivot'] = [6, 11, 0]                                    # turns in the fist, so it stays in the hand when aimed
     for y in range(v.p.top, v.p.img.height):                                       # the raygun's own lit green glows (its pixels, unchanged)
@@ -597,6 +612,9 @@ def blistered_brute():
     tusks it gores with. Pop the boils and it weakens."""
     hosts()
     v = Variant('mo_devolved', rows=64)
+    # repainted: its pink hide to irradiated flesh (wine shadows, a jaundiced pallor in the light), tusks and eyes kept
+    keep_c = lambda c: min(c) > 190 or max(c) < 60
+    v.recolor([(None, keep_c, None), (None, lambda c: True, 'irradiated_flesh')], keep=0.25)
     for name, o, sz in BOILS:
         b = v.bone(name, 'body1', [o[0] + sz[0] / 2, o[1], o[2] + sz[2] / 2])
         rim = [o[0] - 0.5, o[1] - 0.25, o[2] - 0.5]
@@ -630,6 +648,9 @@ def sarcophagus_bearer():
     broken, the bearer fights bare."""
     hosts()
     v = Variant('ee_petriman', rows=96)
+    # repainted: its grey stone to a warm tomb stone (violet shadows, sandstone lights), its brown loincloth to grave linen
+    brown = lambda c: c[0] > c[2] + 14 and max(c) < 150
+    v.recolor([(None, brown, 'grave_linen'), (None, lambda c: True, 'tomb_stone')], keep=0.2)
     lid = v.bone('lid', 'botharms', [0, 16, -10])
     at(v, lid, [-6, 2, -12], [12, 22, 1.5], 'blk/polished_sandstone')              # the slab, the foot it stands on
     at(v, lid, [-5, 0.5, -12], [10, 1.5, 1.5], 'blk/cut_sandstone')

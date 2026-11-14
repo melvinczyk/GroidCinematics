@@ -120,6 +120,25 @@ BLOCKS = {
 }
 _BLOCK_CACHE = {}
 
+# Designed ramps for real repaints (Variant.recolor): eight steps, shadows cooled toward violet or teal and lights warmed toward yellow, the way
+# a pixel artist hue-shifts a ramp, never one hue scaled up and down (owner 2026-11-13: re-hues read washed out; unchanged paint read lazy).
+PALETTES = {
+    'containment': [(34, 20, 30), (66, 30, 34), (118, 48, 30), (170, 76, 34), (214, 112, 42), (238, 152, 66), (248, 196, 112), (252, 230, 170)],
+    'strap': [(14, 14, 22), (26, 26, 36), (40, 40, 50), (56, 56, 66), (76, 74, 82), (98, 96, 100), (124, 120, 118), (150, 146, 138)],
+    'visor': [(10, 24, 30), (16, 40, 46), (24, 62, 64), (36, 88, 84), (60, 124, 108), (98, 164, 132), (146, 204, 160), (200, 236, 190)],
+    'waste_grime': [(22, 26, 14), (38, 46, 22), (58, 70, 30), (80, 96, 38), (104, 122, 46), (132, 150, 58), (162, 176, 76), (190, 200, 100)],
+    'sand_shell': [(44, 30, 42), (82, 52, 52), (124, 84, 62), (164, 120, 78), (196, 154, 98), (222, 186, 124), (240, 214, 156), (250, 236, 194)],
+    'shell_shade': [(30, 26, 44), (52, 40, 58), (82, 58, 66), (114, 80, 72), (146, 106, 82), (176, 136, 98), (204, 168, 120), (228, 200, 150)],
+    'grave_linen': [(54, 46, 54), (88, 78, 80), (124, 112, 104), (158, 146, 128), (190, 178, 152), (216, 206, 178), (236, 228, 204), (248, 244, 228)],
+    'rad_chitin': [(14, 18, 24), (24, 32, 34), (36, 48, 40), (52, 66, 44), (74, 88, 48), (102, 112, 54), (134, 140, 66), (168, 168, 86)],
+    'sick_wing': [(60, 58, 52), (90, 88, 72), (122, 120, 92), (152, 150, 110), (178, 176, 128), (200, 198, 148), (220, 218, 170), (236, 234, 194)],
+    'sulfur_crust': [(40, 30, 40), (70, 52, 50), (102, 80, 56), (134, 108, 62), (164, 138, 72), (188, 164, 90), (208, 188, 118), (226, 210, 150)],
+    'irradiated_flesh': [(46, 22, 36), (82, 38, 48), (122, 62, 64), (160, 92, 82), (190, 124, 100), (210, 156, 120), (222, 186, 146), (232, 212, 176)],
+    'charred': [(10, 12, 14), (20, 24, 24), (32, 38, 34), (46, 54, 44), (62, 72, 54), (84, 92, 64), (110, 114, 76), (140, 138, 92)],
+    'vein_glow': [(30, 70, 10), (52, 110, 16), (76, 150, 24), (104, 190, 34), (136, 220, 54), (170, 238, 92), (204, 248, 140), (234, 255, 196)],
+    'tomb_stone': [(40, 34, 42), (70, 60, 62), (104, 92, 84), (136, 122, 104), (166, 150, 122), (192, 176, 142), (214, 200, 164), (232, 220, 188)],
+}
+
 
 def block_png(name):
     if name not in _BLOCK_CACHE:
@@ -716,6 +735,87 @@ class Variant:
                 else:
                     k = a + min(z - a, max(0, int((lum[q] - lo) / max(1, hi - lo) * (z - a + 0.999))))
                 self.p.px[q] = r[k] + (sp[q][3],)
+
+    # -- a real repaint: the source's shading kept, each colour class laid on its own designed, hue-shifted ramp --
+    def regions(self, bone_text=None):
+        """Host texture pixels of the bones whose name (or an ancestor's) holds bone_text (all bones when None)."""
+        bones = self.bones()
+
+        def chain(n):
+            while n:
+                yield n
+                n = bones[n].get('parent')
+        W, H = self.p.base_size
+        added = {id(a) for a in self.added}
+        pts = set()
+        for b in self.g['bones']:
+            if bone_text and not any(bone_text.lower() in n.lower() for n in chain(b['name'])):
+                continue
+            for c in b.get('cubes', []):
+                if id(c) in added:
+                    continue
+                for x, y, w, h, _ in cube_faces(c):
+                    for yy in range(y, min(H, y + h)):
+                        for xx in range(x, min(W, x + w)):
+                            pts.add((xx, yy))
+        return pts
+
+    def recolor(self, rules, keep=0.2):
+        """rules: [(bone text or None, test(rgb) -> bool, palette name)], first match per pixel wins. Each rule's pixels are ranked by their
+        own light and spread over the palette's middle six steps (full contrast, never black or white), then a share (keep) of the source's
+        own colour deviation is mixed back so the paint keeps its life. Palettes are designed ramps (PALETTES): cool shadows, warm lights."""
+        src = self.p.img.copy()
+        sp = src.load()
+        lum = lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+        done = set()
+        for bone_text, test, pal in rules:
+            pts = [q for q in self.regions(bone_text) if q not in done and sp[q][3] > 0 and test(sp[q][:3])]
+            if not pts:
+                continue
+            done.update(pts)
+            if pal is None:                                             # kept as painted (eyes, lenses)
+                continue
+            vals = sorted(lum(sp[q]) for q in pts)
+            lo, hi = vals[len(vals) // 30], vals[-1 - len(vals) // 30]
+            r = PALETTES[pal]
+            mean = [sum(sp[q][k] for q in pts) / len(pts) for k in range(3)]
+            for q in pts:
+                c = sp[q]
+                f = min(1.0, max(0.0, (lum(c) - lo) / max(1, hi - lo)))
+                t = 1 + f * 5
+                i = min(5, int(t))
+                a, b = r[i], r[min(6, i + 1)]
+                fr = t - i if f < 1 else 0
+                base = [a[k] + (b[k] - a[k]) * fr for k in range(3)]
+                dev = [(c[k] - mean[k]) - (lum(c) - lum(mean)) for k in range(3)]       # the source's own colour wobble, light taken out
+                out = tuple(int(min(255, max(0, base[k] + keep * dev[k]))) for k in range(3))
+                self.p.px[q] = out + (c[3],)
+
+    def grime(self, bone_text, rows, palette, strength=0.55):
+        """Dirt with a cause: the bottom rows of every side face of those bones blended toward a palette's dark steps, strongest at the hem."""
+        r = PALETTES[palette]
+        added = {id(a) for a in self.added}
+        bones = self.bones()
+        for b in self.g['bones']:
+            if bone_text.lower() not in b['name'].lower():
+                continue
+            for c in b.get('cubes', []):
+                if id(c) in added:
+                    continue
+                for x, y, w, h, name in cube_faces(c):
+                    if name in ('up', 'down') or h < 2:
+                        continue
+                    for k in range(min(rows, h)):
+                        yy = y + h - 1 - k
+                        f = strength * (1 - k / max(1, rows))
+                        for xx in range(x, x + w):
+                            if xx >= self.p.base_size[0] or yy >= self.p.base_size[1]:
+                                continue
+                            c0 = self.p.px[xx, yy]
+                            if c0[3] == 0:
+                                continue
+                            d = r[2]
+                            self.p.px[xx, yy] = tuple(int(c0[j] * (1 - f) + d[j] * f) for j in range(3)) + (c0[3],)
 
     def shift(self, dy):
         for b in self.g['bones']:
