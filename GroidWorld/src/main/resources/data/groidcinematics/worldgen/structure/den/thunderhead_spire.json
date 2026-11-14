@@ -1,0 +1,20 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:windswept_hills"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/thunderhead_spire",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:skrythe",
+  "resident_pos": [
+    19,
+    49,
+    19
+  ]
+}

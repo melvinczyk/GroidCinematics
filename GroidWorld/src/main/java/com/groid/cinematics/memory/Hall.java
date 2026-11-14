@@ -65,7 +65,8 @@ public final class Hall {
     /** {@code souls}: how hard the boss is (its altar's orb rung, {@link #need}); {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one; {@code pale}: (\"mood\": \"pale\") a pale night of close white fog, cold light and its own amber (the Cruncher). */
     /**
      * A boss's own mod arena built whole (OwnArenas): {@code kind} "structure" (a jigsaw structure {@code id}; its centre the {@code marker} it carries or
-     * {@code local} in its first piece), "tree" (the Tree of Light's crown) or "minotaur" (Asterion's catacomb arena, delve/MinotaurBout). The player starts
+     * {@code local} in its first piece), "tree" (the Tree of Light's crown), "overworld" (the Devourer's sixteen chunks of overworld, WorldArena) or
+     * "minotaur" (Asterion's catacomb arena, delve/MinotaurBout). The player starts
      * {@code px, pz} from the centre, the boss {@code bx, bz}; {@code ownBoss}: the arena's own script brings the boss (the Cinder markers), so none is summoned.
      * {@code anchor}: an entity the structure carries that marks its fight (2026-11-14): the arena's centre is the floor under it, the player starts {@code pz}
      * in front of it; with {@code ownBoss} it is the boss (the Tree of Light's Nightlord), else it is removed and the boss summoned where it stood (Melkor's
@@ -514,7 +515,8 @@ public final class Hall {
                     if (boss instanceof Mob m) m.setPersistenceRequired();
                 }
             } else {
-                OwnArenas.Placed pl = a.kind().equals("tree") ? OwnArenas.tree(mem, o) : OwnArenas.structure(mem, a.id(), o, a.marker(), a.local());
+                OwnArenas.Placed pl = a.kind().equals("tree") ? OwnArenas.tree(mem, o) : a.kind().equals("overworld") ? WorldArena.begin(mem, o)
+                        : OwnArenas.structure(mem, a.id(), o, a.marker(), a.local());
                 LivingEntity anchor = pl == null || a.anchor() == null ? null : OwnArenas.anchor(mem, pl.box(), a.anchor());
                 if (pl == null) {
                     GroidCinematics.LOG.warn("[hall] {}'s arena {} could not be placed", s.name, a.id());
@@ -568,7 +570,7 @@ public final class Hall {
             p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, 180f, 0f);
             boss = s.ground.bossInside() ? found(mem, s, new AABB(c, c.offset(s.ground.size()))) : null;
             if (boss == null) boss = summon(mem, s, floor(mem, c.offset(s.ground.bx(), 0, s.ground.bz()), s.ground.size().getY()));
-            if (boss == null && !s.summon.isEmpty()) {                            // a summon that takes its time: the fight begins, the boss is awaited
+            if (boss == null) {                                                   // a summon that takes its time, or a boss not yet seen in its fresh chunk: awaited
                 v.fighting = s;
                 v.boss = null;
                 v.awaiting = true;
@@ -579,7 +581,8 @@ public final class Hall {
                 announce(p, mem, s, asc);
                 return;
             }
-        } else {
+        } else {                                                                  // no arena of its own yet (docs/proposals/MEMORY_ARENAS.md): the plain disc, said so
+            GroidCinematics.LOG.info("[hall] {} has no arena yet: fought on the plain {}", s.name, world ? "platform" : "disc");
             if (world) platform(mem, o, Blocks.DEEPSLATE_TILES.defaultBlockState());
             else Arena.build(mem, o, s.terrain);
             p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + (world ? 20 : Arena.R - 4) + 0.5, 180f, 0f);
@@ -622,6 +625,7 @@ public final class Hall {
     @Nullable
     private static LivingEntity summon(ServerLevel mem, Shrine s, BlockPos at) {
         Vec3 c = Vec3.atBottomCenterOf(at);
+        Entity made = null;
         if (!s.summon.isEmpty()) {                                                 // one command, or several joined by ";" (Archaion's: summon, then wake)
             var src = mem.getServer().createCommandSourceStack().withLevel(mem).withPosition(c).withPermission(4).withSuppressedOutput();
             for (String cmd : s.summon.split(";")) mem.getServer().getCommands().performPrefixedCommand(src, cmd.trim());
@@ -630,10 +634,18 @@ public final class Hall {
             if (e != null) {
                 e.moveTo(c.x, c.y, c.z, 0f, 0f);
                 if (e instanceof Mob m) m.finalizeSpawn(mem, mem.getCurrentDifficultyAt(at), net.minecraft.world.entity.MobSpawnType.EVENT, null, null);
-                mem.addFreshEntity(e);
+                if (mem.addFreshEntity(e)) made = e;
             }
         }
-        return found(mem, s, new AABB(at).inflate(64));
+        LivingEntity b = found(mem, s, new AABB(at).inflate(64));
+        // A plot's chunk can be loaded but its entities not yet searchable (it ticks once the player's arrival reaches it): the search then misses a
+        // boss made a moment ago and the fight was refused (the Draugr Overlord, now and then, 2026-11-14). One made here is taken as it is.
+        if (b == null && made instanceof LivingEntity le && !le.isRemoved()) {
+            le.addTag(MemoryRealm.TAG);
+            if (le instanceof Mob m) m.setPersistenceRequired();
+            b = le;
+        }
+        return b;
     }
 
     /** The boss in {@code box} not yet taken by a memory, tagged as the memory's own. */
@@ -757,8 +769,9 @@ public final class Hall {
             var b = v.ownBox;
             v.ownBox = null;
             AABB box = AABB.of(b).inflate(4);
-            for (Entity e : mem.getEntities((Entity) null, box.inflate(16), e -> !(e instanceof ServerPlayer))) e.discard();
-            clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
+            for (Entity e : mem.getEntities((Entity) null, box.inflate(world ? 160 : 16), e -> !(e instanceof ServerPlayer))) e.discard();
+            if (WorldArena.owns(b)) WorldArena.clear(mem, b);
+            else clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
             v.arena = null;
         }
         if (v.legend != null) {                                                   // the legend's Monument: its Domain's blocks back, then the whole footprint
@@ -770,7 +783,7 @@ public final class Hall {
             clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
         } else if (v.arena != null && v.ground != null) {
             AABB box = new AABB(v.arena, v.arena.offset(v.ground.size())).inflate(4);
-            for (Entity e : mem.getEntities((Entity) null, box.inflate(16), e -> !(e instanceof ServerPlayer))) e.discard();
+            for (Entity e : mem.getEntities((Entity) null, box.inflate(world ? 96 : 16), e -> !(e instanceof ServerPlayer))) e.discard();   // a world memory's boss flies far
             clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
         } else if (v.arena != null) {
             for (Entity e : mem.getEntities((Entity) null, new AABB(v.arena).inflate(world ? 96 : 48), e -> !(e instanceof ServerPlayer))) e.discard();
@@ -821,6 +834,7 @@ public final class Hall {
     // ---- every tick ----
 
     static void tick(MinecraftServer server) {
+        WorldArena.tick();                                                     // the Devourer's overworld, built or cleared a chunk a tick
         if (VISITS.isEmpty()) return;
         clock++;
         ServerLevel mem = server.getLevel(MemoryRealm.DIM);
@@ -830,13 +844,14 @@ public final class Hall {
             ServerPlayer p = server.getPlayerList().getPlayer(v.player);
             if (p == null || mem == null) continue;
             if (v.fighting != null && v.boss == null && v.awaiting) {           // a summon still on its way
-                LivingEntity b = v.ownBox != null ? found(mem, v.fighting, AABB.of(v.ownBox).inflate(24)) : v.arena == null ? null : found(mem, v.fighting, new AABB(v.arena).inflate(160));
+                LivingEntity b = v.ownBox != null ? found(mem, v.fighting, AABB.of(v.ownBox).inflate(v.fighting.world ? 160 : 24)) : v.arena == null ? null
+                        : found(mem, v.fighting, new AABB(v.ground == null ? v.arena : v.arena.offset(v.ground.size().getX() / 2, 0, v.ground.size().getZ() / 2)).inflate(v.fighting.world ? 256 : 160));   // the Devourer comes down out of a sky rip far off
                 if (b != null) {
                     v.awaiting = false;
                     v.boss = b.getUUID();
                     if (b instanceof Mob m) m.setTarget(p);
                     start(p, b, v.ascended);
-                } else if (now - v.start > 20 * (v.ownBox != null ? 45 : 20)) lost(p, v, "");   // an arena's own script waits for the player to step in
+                } else if (now - v.start > 20 * (v.ownBox != null || v.fighting.world ? 45 : 20)) lost(p, v, "");   // an arena's own script waits for the player to step in; the Devourer's ritual takes 20.5 s
             } else if (v.fighting != null && v.boss == null && v.legend != null) {     // waiting for the legend to step out of its statue
                 LivingEntity b = v.legend.boss();
                 if (b != null) {

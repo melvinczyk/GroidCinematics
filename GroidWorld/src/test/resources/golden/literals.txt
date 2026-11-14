@@ -1,4 +1,4 @@
-897	
+899	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -101,7 +101,7 @@
 1	 %s scale %s at %s;
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-32	 (
+33	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -1168,7 +1168,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-83	)
+85	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1214,8 +1214,9 @@
 1	+-*/^
 1	+1 heart
 1	+=
-35	,
+36	,
 95	, 
+2	, IN BLOCKS
 1	, Paladin third (untouched) 
 1	, a player's 50 took 
 2	, about 
@@ -1228,10 +1229,12 @@
 1	, before armor. 0 means no limit.
 1	, below you
 1	, block entity 
+1	, body 
 1	, body %.0f head %.0f yaw %.0f
 3	, camera is 
 2	, chance 
 1	, chunks drawn 
+2	, clear
 1	, client body at 
 1	, critical
 1	, dest=
@@ -1242,6 +1245,7 @@
 1	, fighting 
 1	, food 
 1	, gone. Well done.
+1	, ground 
 1	, hands drawn 
 1	, healed 
 1	, heard only silence or noise: 
@@ -1317,7 +1321,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-53	-
+54	-
 1	- the closed eye
 1	--:--:---
 1	--address
@@ -1730,7 +1734,7 @@
 2	22
 1	24
 1	26
-3	26000
+15	26000
 1	260e8172-4da2-3777-82a2-395195fefbb2
 6	27
 1	2D image dimensions
@@ -1774,7 +1778,7 @@
 1	5 1 5
 1	5 9 5
 2	50
-2	5000
+3	5000
 1	54
 1	540
 1	55629f0c-7c57-3c0d-9e71-27f4703ece1e
@@ -1878,7 +1882,7 @@
 1	9sweep_mad
 1	9x5
 33	:
-52	: 
+53	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1887,6 +1891,7 @@
 1	: \\"
 1	: a particle's life is a number or a range, not a curve
 1	: absorption (
+1	: after 30 s at y 
 1	: after the idle reset 
 1	: as summoned          
 1	: as written
@@ -1899,21 +1904,24 @@
 1	: food (
 1	: found 
 1	: generated 
+1	: gone
 1	: gone after 
 1	: hands drawn by Player Animator 
 1	: health (
 2	: history sampler not allocated 
 1	: in a delve
 1	: in the overworld, alive
-1	: its arena is cleared
+1	: its arena is cleared (
 1	: max health (
 1	: no 
 1	: no boss from the structure alone, placing its mob piece  
 1	: no boss left behind
+1	: no ground at 
 1	: no layer named '
 1	: no layers
 1	: no points while held (
 1	: no skills learned while held (
+1	: no such mob
 1	: no tree modifier left on the player (
 1	: not a living entity
 1	: not in this game (mod absent or id different)
@@ -1925,6 +1933,7 @@
 1	: saved state keys 
 1	: scenes after reset = 
 1	: scenes before reset = 
+1	: sealed at y 
 1	: selected slot (
 1	: set 5 cows and 3 zombies round the resident
 1	: sound '
@@ -2211,6 +2220,7 @@
 1	Abyss Watcher: cue {}
 1	Abyss Watcher: no port for function {}
 2	Abyss Watchers
+1	Abyssal Warden
 2	AccelerationCooldownTicks
 1	Acropolis at 
 3	ActionAnimTicks
@@ -3092,6 +3102,7 @@
 1	Daylight left: %s. Make it count.
 1	Days after a Fetching begins before another can.
 1	Days of world time for a camp left alone to grow one strength.
+1	Dead Horn
 8	Death
 3	DeathBudget
 4	DeathTime
@@ -4978,6 +4989,7 @@
 1	Maybe. Maybe not.
 1	Meadow. Nice. Suspiciously nice.
 2	Meals
+1	Mech Monstrosity
 1	Mech Monstrosity: 
 1	Meetings in the dark. Lights optional.
 1	Melee attack damage of the Dark Moon Greatsword, in half-hearts.
@@ -5458,6 +5470,7 @@
 1	ON_BITE: his bite only. ANY_DAMAGE: body contact, lasers and fireball impacts
 1	OPEN
 1	OPEN (forced)
+1	OUT
 1	Oath
 6	Objective
 1	Obsidian is a friend. Lava is not.
@@ -6049,6 +6062,7 @@
 1	SPEAR
 1	STABILITY
 1	STATS/ALERT
+1	STILL IN
 3	STILL THE DUMMY
 1	STILL THERE
 1	STOP/PAUSE
@@ -6647,7 +6661,7 @@
 1	The Ender Dragon remade: the bbv dragon's body and animations, asleep on the portal until a player comes near (the Waking),
 1	The Ender Dragon. A Titan, and the Obliterator's jailer. Kill it and something starts looking for you.
 1	The Ender Guardian. The Builders' Great Ward of the End.
-4	The Exo Mechs
+5	The Exo Mechs
 1	The Exo Mechs assemble.
 1	The Eye is 
 1	The Eye is OPEN: 
@@ -8085,6 +8099,7 @@
 1	[hall] the Memory Hall (v{}) is placed at {}
 1	[hall] the structure memory/hall is missing
 1	[hall] {} could not be summoned; the orb is given back
+1	[hall] {} has no arena yet: fought on the plain {}
 1	[hall] {}'s arena {} could not be placed
 1	[hall] {}'s arena: box {}, centre {} (marked {}), start {}
 1	[heard] '%s' as %s %s (%s) regard %.1f
@@ -8200,6 +8215,9 @@
 1	[swapcheck] {}: bread={}/{} sword={}/{} totem={}/{} offhand={} -> {}
 1	[swapcheck] {}: sword={}/{} beef={}/{} pearl={}/{} hand={} -> {}
 1	[swapcheck] {}: totem={}/{} offhand={} -> {}
+1	[temper] {} blocked {} (target {}, home {}, nav done {})
+1	[temper] {} dug {} blocks
+1	[temper] {} moved out to {}
 1	[tremor] move {} at {} blocks, swimming {}
 1	[trophies] {}'s {} unowned trophies are now theirs
 1	[trophy] groid_trophies.json unreadable: {}
@@ -11102,6 +11120,8 @@
 1	both_fists
 1	both_sides
 3	bottle
+1	boulder_field
+1	boulder_pond
 1	boulderroll
 5	bounce
 2	bounties
@@ -13013,6 +13033,7 @@
 2	disappear
 3	disarm
 1	disble
+1	disc
 1	discVisualizer
 1	disc_deep_mother
 1	disc_ember_heart
@@ -14053,6 +14074,8 @@
 1	entity_translucent_cull
 1	entity_translucent_emissive_cull
 1	entity_translucent_emissive_cull_depth
+1	entomb
+5	entomb 
 2	entrance
 1	entranceDarknessStrength
 1	entranceInvulnerableTicks
@@ -14780,6 +14803,7 @@
 1	flint
 5	flip
 3	floating
+1	floe_hole
 3	flood
 1	flood,breach,tail_slap,spawn
 6	floor
@@ -15462,6 +15486,7 @@
 3	gimme
 1	gimmie
 2	girros
+1	girros_warren
 1	giv
 14	give
 1	give @s minecraft:bread 3
@@ -15494,6 +15519,7 @@
 1	glacial
 1	glacial_anvil
 1	glacier_hall
+1	glacier_slide
 1	glacier_warden
 1	glad (?:youre|you are|i have you|i met you|youre here|youre with me)
 1	glaive
@@ -16023,6 +16049,7 @@
 1	groid_roamer
 1	groid_skill_hold
 2	groid_standard
+4	groid_stuck
 1	groid_tithe
 1	groid_torch
 1	groid_trial_mob
@@ -16034,11 +16061,12 @@
 1	groid_wisp_owned
 1	groid_world_apex
 1	groid_wrath
-7	groidcine.autoshot
+8	groidcine.autoshot
 1	groidcine.autoshotgui
 5	groidcine.debug
 1	groidcine.delvesteps
 2	groidcine.delvetheme
+1	groidcine.densonly
 1	groidcine.duelnew
 8	groidcine.fightlog
 2	groidcine.foesmatch
@@ -16048,6 +16076,7 @@
 1	groidcine.refrooms
 1	groidcine.roomname
 1	groidcine.roomset
+1	groidcine.temperlog
 1	groidcine.wisptrace
 1	groidcine_actor
 1	groidcine_autoreset
@@ -16215,9 +16244,11 @@
 6	groidcinematics:m3h_amphibianambient
 6	groidcinematics:m3h_arzu_damage
 6	groidcinematics:m3h_arzuroar
+1	groidcinematics:m3h_arzuros
 9	groidcinematics:m3h_bari_damage
 4	groidcinematics:m3h_bariroar
 15	groidcinematics:m3h_basar_damage
+1	groidcinematics:m3h_basarios
 4	groidcinematics:m3h_basaroar
 6	groidcinematics:m3h_boulderroll
 2	groidcinematics:m3h_chargebiped
@@ -16385,6 +16416,7 @@
 6	groidcinematics:um_entity.zinogre.heavy
 2	groidcinematics:um_entity.zinogre.hurt
 8	groidcinematics:um_entity.zinogre.idle
+1	groidcinematics:um_great_jagras
 1	groidcinematics:veilkeeper
 2	groidcinematics:viewdummy
 1	groidcinematics:voice.azazel.blip
@@ -19977,6 +20009,7 @@
 1	minecraft:badlands
 1	minecraft:barrel
 2	minecraft:basalt_deltas
+1	minecraft:beach
 20	minecraft:big_smoke_
 3	minecraft:birch_forest
 7	minecraft:block.amethyst_block.break
@@ -20060,8 +20093,8 @@
 3	minecraft:cherry_grove
 1	minecraft:chest[facing=north]{Items:[{Slot:0b,id:\\"minecraft:diamond\\",Count:3b}]}
 1	minecraft:chests/simple_dungeon
-3	minecraft:crimson_forest
-6	minecraft:dark_forest
+4	minecraft:crimson_forest
+7	minecraft:dark_forest
 4	minecraft:decorated_pot
 1	minecraft:deep_dark
 1	minecraft:deep_frozen_ocean
@@ -20165,7 +20198,7 @@
 1	minecraft:evoker
 56	minecraft:flame
 3	minecraft:flower_forest
-5	minecraft:forest
+6	minecraft:forest
 1	minecraft:frozen_ocean
 2	minecraft:frozen_peaks
 1	minecraft:frozen_river
@@ -20209,6 +20242,7 @@
 4	minecraft:item_display
 3	minecraft:jagged_peaks
 2	minecraft:jigsaw
+1	minecraft:jungle
 3	minecraft:large_smoke
 14	minecraft:lava
 1	minecraft:lukewarm_ocean
@@ -20222,33 +20256,34 @@
 3	minecraft:old_growth_birch_forest
 5	minecraft:old_growth_pine_taiga
 6	minecraft:old_growth_spruce_taiga
-9	minecraft:overworld
+21	minecraft:overworld
 27	minecraft:particle.soul_escape
+1	minecraft:plains
 2	minecraft:ravager
 2	minecraft:redstone_block
 1	minecraft:river
-1	minecraft:savanna
+2	minecraft:savanna
 2	minecraft:savanna_plateau
 2	minecraft:sea_lantern
 6	minecraft:skeleton
 1	minecraft:snowy_beach
-2	minecraft:snowy_plains
-1	minecraft:snowy_slopes
+3	minecraft:snowy_plains
+2	minecraft:snowy_slopes
 2	minecraft:snowy_taiga
 5	minecraft:soul
 12	minecraft:soul_
 44	minecraft:soul_fire_flame
 1	minecraft:soul_sand_valley
 3	minecraft:spark_
-3	minecraft:stony_peaks
+4	minecraft:stony_peaks
 2	minecraft:stony_shore
 3	minecraft:stray
-6	minecraft:swamp
-4	minecraft:taiga
+7	minecraft:swamp
+5	minecraft:taiga
 3	minecraft:text_display
 1	minecraft:textures/block/magma.png
 1	minecraft:the_end
-5	minecraft:the_nether
+6	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 2	minecraft:warden
@@ -20256,7 +20291,7 @@
 1	minecraft:weather.rain
 1	minecraft:white_ash
 2	minecraft:windswept_forest
-2	minecraft:windswept_gravelly_hills
+3	minecraft:windswept_gravelly_hills
 3	minecraft:windswept_hills
 1	minecraft:windswept_savanna
 3	minecraft:wither
@@ -20469,6 +20504,7 @@
 2	much appreciated
 1	much respect
 2	mud_body
+1	mud_mire
 2	mud_wallow
 1	muffin
 2	multiplayer.player.joined
@@ -21007,7 +21043,7 @@
 2	nobody likes you
 1	nocine
 2	noise
-46	none
+47	none
 1	none loaded
 1	nonesuch
 1	nonexistent
@@ -21376,7 +21412,7 @@
 5	overlay
 4	overpressure
 1	override
-2	overworld
+3	overworld
 1	overworld/earth
 1	overworld/royalty
 4	own
@@ -21743,6 +21779,7 @@
 2	plantedAt
 1	plasma_chase_sequence
 2	plate
+1	platform
 1	platform not initialized
 1	play
 1	play time
@@ -22877,6 +22914,7 @@
 3	royal_wing_buffet
 1	royalty
 1	rpo_launcher_blast
+1	rubbing_rock
 1	rubbish
 1	rubble_throw
 3	rude
@@ -23269,6 +23307,7 @@
 2	shaders/program/
 1	shadow
 1	shadowRadius
+1	shadow_hollow
 1	shadow_radius
 1	shadow_step
 1	shadow_strength
@@ -24489,6 +24528,7 @@
 8	storm
 1	storm thunder lightning
 1	storm_clouds
+1	storm_crag
 1	storm_of_the_throne
 3	stormrods
 8	story
@@ -24701,6 +24741,7 @@
 4	sustain
 1	sux
 4	swallow
+1	swallow_grove
 1	swamp
 1	swamp_hollow
 1	swap
@@ -25856,6 +25897,7 @@
 7	thrust_windup
 2	thunder
 1	thunder: kind {} near {} far {} -> heard after {} ticks, volume {}, pitch {}
+1	thunderhead_spire
 1	thunderstruck
 4	thx
 2	tick
@@ -25866,6 +25908,7 @@
 2	ticks_existed
 13	tidal_lock
 5	tide
+1	tide_grotto
 2	tide_one
 2	tide_two
 1	tidied
@@ -26320,6 +26363,7 @@
 1	trails
 2	trains
 1	trample
+1	trample_clearing
 1	transfer
 6	transform
 3	transform_backward
@@ -27881,7 +27925,7 @@
 1	wusp
 1	wut
 1	wyd
-27	x
+28	x
 4	x 
 2	x64
 3	x86_64

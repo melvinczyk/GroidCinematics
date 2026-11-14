@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:beach",
+    "minecraft:stony_shore"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/tide_grotto",
+  "placement": "ground",
+  "sink": 6,
+  "resident": "groidcinematics:m3h_plesioth",
+  "resident_pos": [
+    22,
+    6,
+    20
+  ]
+}

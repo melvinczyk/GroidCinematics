@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:grove",
+    "minecraft:windswept_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_spruce_taiga"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/storm_crag",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:um_zinogre",
+  "resident_pos": [
+    19,
+    31,
+    20
+  ]
+}

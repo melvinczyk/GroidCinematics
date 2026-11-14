@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:snowy_beach",
+    "minecraft:snowy_plains"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/floe_hole",
+  "placement": "ground",
+  "sink": 12,
+  "resident": "groidcinematics:m3h_zamtrios",
+  "resident_pos": [
+    20,
+    11,
+    23
+  ]
+}

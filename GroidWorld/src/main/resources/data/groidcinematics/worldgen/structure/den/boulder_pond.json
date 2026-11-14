@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:crimson_forest",
+    "minecraft:nether_wastes"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/boulder_pond",
+  "placement": "nether_floor",
+  "sink": 4,
+  "resident": "groidcinematics:m3h_tetsucabra",
+  "resident_pos": [
+    21,
+    5,
+    31
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/mud_mire",
+  "placement": "ground",
+  "sink": 6,
+  "resident": "groidcinematics:um_jyuratodus",
+  "resident_pos": [
+    21,
+    7,
+    21
+  ]
+}
