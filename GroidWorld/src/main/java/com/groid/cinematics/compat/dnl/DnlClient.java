@@ -1,7 +1,5 @@
 package com.groid.cinematics.compat.dnl;
 
-import com.groid.cinematics.cinema.dev.AutoShot;
-import com.groid.cinematics.compat.dnl.client.FairkeeperShots;
 import com.groid.cine.client.ClientScenes;
 import com.groid.cine.client.CullingCompat;
 import com.groid.cinematics.compat.dnl.client.FairkeeperWakeScript;
@@ -14,11 +12,6 @@ final class DnlClient {
     private DnlClient() {}
 
     static void init(IEventBus modBus) {
-        if (AutoShot.mode().startsWith("fairkeepers")) {
-            AutoShot.otherPlan = FairkeeperShots::plan;
-            AutoShot.world = "helvar_flat";
-            AutoShot.flat = true;
-        }
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             ClientScenes.register(FairkeeperBeats.WAKE, FairkeeperWakeScript::new);
             CullingCompat.protect(new ResourceLocation("dungeonnowloading", "fairkeeper_boros"));

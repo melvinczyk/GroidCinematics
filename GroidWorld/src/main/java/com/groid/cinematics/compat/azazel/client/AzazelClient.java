@@ -18,7 +18,7 @@ public final class AzazelClient {
 
     public static void init(IEventBus modBus) {
         if (AutoShot.mode().startsWith("azaz")) {
-            AutoShot.otherPlan = AutoShot.mode().startsWith("azaztrue") ? AzazelTrueShots::plan : AzazelShots::plan;
+            AutoShot.otherPlan = AzazelShots::plan;
             // a fresh world each run (the gradle task deletes it): the Nether is the Nether whatever the overworld is
             AutoShot.world = "azazel_flat";
             AutoShot.flat = true;

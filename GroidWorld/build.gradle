@@ -36,10 +36,10 @@ minecraft {
             }
         }
         client {
-            // ./gradlew runClient -Pautoshot=ignis : quick-play the test world and let dev/AutoShot film a scene
+            // ./gradlew runClient -Pautoshot=<mode> : make the test world and let cinema/dev/AutoShot run the mode's plan
             // (run/screenshots/cine_*.png), then quit
             if (project.hasProperty('autoshot')) {
-                property 'groidcine.autoshot', (project.property('autoshot') ?: 'ignis').toString()
+                property 'groidcine.autoshot', project.property('autoshot').toString()
                 if (project.hasProperty('cinedebug')) property 'groidcine.debug', 'true'
                 if (project.hasProperty('noghost')) property 'groidcine.noghost', 'true'
                 if (project.hasProperty('norunes')) property 'groidcine.norunes', 'true'
