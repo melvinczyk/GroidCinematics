@@ -13,24 +13,26 @@ G = 'groidcinematics:'
 
 # set: [(id, role, cost, min floor, weight, elite?)]
 FAMILIES = {
-    'archaion': [('shriekwing', 'flyer', 3, 0, 6, False), ('resonant_custodian', 'defender', 5, 1, 4, True), ('gibbeted', 'disruptor', 4, 0, 5, False),
+    'archaion': [('shriekwing', 'flyer', 3, 0, 6, False), ('resonant_custodian', 'defender', 5, 1, 4, True),
                  ('echo_reliquary', 'summoner', 5, 1, 3, False)],
     'asterion': [('aspis_twin_shield', 'defender', 5, 1, 4, True), ('stymphalian_harpy', 'flyer', 4, 0, 5, False), ('bronze_cicada', 'support', 3, 0, 4, False),
                  ('maze_scorpion', 'skirmisher', 3, 0, 6, False)],
     'dwemer': [('arc_spider', 'disruptor', 3, 0, 7, False), ('coffer_mimic', 'skirmisher', 3, 0, 3, False), ('dwarven_bellows', 'support', 3, 0, 5, False),
                ('crucible_guardian', 'brute', 6, 1, 4, True), ('pressure_junction', 'ranged', 4, 1, 3, False)],
-    'toxic': [('isotope_lugger', 'defender', 4, 0, 6, True), ('rod_slinger', 'ranged', 3, 0, 8, False), ('fallout_fly', 'flyer', 2, 0, 7, False),
-              ('sulfur_shellback', 'support', 4, 1, 5, False)],
+    'toxic': [('fallout_fly', 'flyer', 2, 0, 7, False), ('sulfur_shellback', 'support', 4, 1, 5, False), ('sludge_slime', 'melee', 4, 0, 7, False),
+              ('hazmat_trooper', 'ranged', 3, 0, 8, False), ('blistered_brute', 'brute', 6, 1, 4, True)],
+    'tomb': [('canopic_priest', 'support', 3, 0, 5, False), ('sarcophagus_bearer', 'defender', 4, 0, 6, False), ('mummy_revenant', 'melee', 5, 1, 4, True)],
 }
 
 NAMES = {
-    'shriekwing': 'Shriekwing', 'resonant_custodian': 'Resonant Custodian', 'gibbeted': 'The Gibbeted', 'echo_reliquary': 'Echo Reliquary',
+    'shriekwing': 'Shriekwing', 'resonant_custodian': 'Resonant Custodian', 'echo_reliquary': 'Echo Reliquary',
     'hollowmaw': 'The Hollowmaw',
     'aspis_twin_shield': 'Aspis Twin-Shield', 'stymphalian_harpy': 'Stymphalian Harpy', 'bronze_cicada': 'Bronze Cicada', 'maze_scorpion': 'Maze Scorpion',
     'arachne': 'Arachne, the Thread-Weaver',
     'arc_spider': 'Arc Spider', 'coffer_mimic': 'Coffer Mimic', 'dwarven_bellows': 'Dwarven Bellows', 'crucible_guardian': 'Crucible Guardian',
     'pressure_junction': 'Pressure Junction',
-    'isotope_lugger': 'Isotope Lugger', 'rod_slinger': 'Rod Slinger', 'fallout_fly': 'Fallout Fly', 'sulfur_shellback': 'Sulfur Shellback',
+    'fallout_fly': 'Fallout Fly', 'canopic_priest': 'Canopic Priest', 'sarcophagus_bearer': 'Sarcophagus Bearer', 'mummy_revenant': 'Mummy Revenant',
+    'sarcophagus_crab': 'Sarcophagus Crab', 'sludge_slime': 'Sludge Slime', 'hazmat_trooper': 'Hazmat Trooper', 'blistered_brute': 'Blistered Brute', 'sulfur_shellback': 'Sulfur Shellback',
     'fallout_incarnation': 'Fallout Incarnation',
 }
 

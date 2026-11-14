@@ -2938,7 +2938,6 @@
   "weapon.groidcinematics.soul_great_sword.switch": "Turn the blade: souls or omen",
   "entity.groidcinematics.shriekwing": "Shriekwing",
   "entity.groidcinematics.resonant_custodian": "Resonant Custodian",
-  "entity.groidcinematics.gibbeted": "The Gibbeted",
   "entity.groidcinematics.echo_reliquary": "Echo Reliquary",
   "entity.groidcinematics.hollowmaw": "The Hollowmaw",
   "entity.groidcinematics.aspis_twin_shield": "Aspis Twin-Shield",
@@ -2967,9 +2966,14 @@
   "entity.groidcinematics.asterion_minotaur": "Minotaur of Asterion",
   "entity.groidcinematics.gem_copy": "Gem Copy",
   "entity.groidcinematics.mirror_chariot": "Mirror Chariot",
-  "entity.groidcinematics.isotope_lugger": "Isotope Lugger",
-  "entity.groidcinematics.rod_slinger": "Rod Slinger",
   "entity.groidcinematics.fallout_fly": "Fallout Fly",
   "entity.groidcinematics.sulfur_shellback": "Sulfur Shellback",
-  "entity.groidcinematics.fallout_incarnation": "Fallout Incarnation"
+  "entity.groidcinematics.fallout_incarnation": "Fallout Incarnation",
+  "entity.groidcinematics.sludge_slime": "Sludge Slime",
+  "entity.groidcinematics.hazmat_trooper": "Hazmat Trooper",
+  "entity.groidcinematics.blistered_brute": "Blistered Brute",
+  "entity.groidcinematics.canopic_priest": "Canopic Priest",
+  "entity.groidcinematics.sarcophagus_bearer": "Sarcophagus Bearer",
+  "entity.groidcinematics.mummy_revenant": "Mummy Revenant",
+  "entity.groidcinematics.sarcophagus_crab": "Sarcophagus Crab"
 }

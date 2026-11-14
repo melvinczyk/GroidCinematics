@@ -468,7 +468,7 @@
   "build": {
    "animation_length": 1.0,
    "bones": {
-    "group2": {
+    "boiler": {
      "position": {
       "0": {
        "vector": [
@@ -933,7 +933,7 @@
   "blow": {
    "animation_length": 0.5,
    "bones": {
-    "group2": {
+    "boiler": {
      "position": {
       "0": {
        "vector": [
@@ -1174,7 +1174,7 @@
   "stall": {
    "animation_length": 2.0,
    "bones": {
-    "group2": {
+    "boiler": {
      "rotation": {
       "0": {
        "vector": [
@@ -1333,7 +1333,7 @@
   "death": {
    "animation_length": 1.4,
    "bones": {
-    "group2": {
+    "boiler": {
      "position": {
       "0": {
        "vector": [

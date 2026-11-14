@@ -200,6 +200,14 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     and the Dragger's heads kept the body's material. *Fix:* list the most specific bones first (heads, jaws, limbs), `body` last.
     *Check:* `palette_check.py` shows the material you meant in its share list.
 
+16. **An added cube flush with a host face flickers (z-fighting).** A hood or plate whose face lies in the same plane as the host's head or body
+    shows as hatched stripes. *Hit:* the Canopic Priest's hood (2026-11-13). *Fix:* stand it 0.1 proud of the host face (or inflate). *Check:*
+    the three-quarter views of the sheet.
+17. **A lens of 4 px or more gets an iron rim; small ones none.** `lens_face` frames a 4x4+ face in grey, so a lit boil or vein built from
+    4-wide cubes reads as a grey square with a light in it. *Hit:* the Blistered Brute's flank boils. *Fix:* build round lit parts from
+    crossing stacks under 4 px each; use a big lens only where a framed window is meant (a gauge, a visor). A lens picks its light from a host
+    face: on a busy host (the Dwemer pipe block) it reads as a patchwork, so a dial is a calm face (`steel/still`) with a needle, not a lens.
+
 ## Using Blockbench safely
 
 Blockbench (MCP plugin on port 3000) is shared and fragile. It crashed several times when pushed.

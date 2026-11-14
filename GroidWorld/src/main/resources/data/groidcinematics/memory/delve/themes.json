@@ -1168,13 +1168,6 @@
           "weight": 4
         },
         {
-          "entity": "groidcinematics:gibbeted",
-          "role": "disruptor",
-          "cost": 4,
-          "min": 0,
-          "weight": 5
-        },
-        {
           "entity": "groidcinematics:echo_reliquary",
           "role": "summoner",
           "cost": 5,
@@ -3299,20 +3292,6 @@
           "weight": 6
         },
         {
-          "entity": "groidcinematics:isotope_lugger",
-          "role": "defender",
-          "cost": 4,
-          "min": 0,
-          "weight": 6
-        },
-        {
-          "entity": "groidcinematics:rod_slinger",
-          "role": "ranged",
-          "cost": 3,
-          "min": 0,
-          "weight": 8
-        },
-        {
           "entity": "groidcinematics:fallout_fly",
           "role": "flyer",
           "cost": 2,
@@ -3325,13 +3304,34 @@
           "cost": 4,
           "min": 1,
           "weight": 5
+        },
+        {
+          "entity": "groidcinematics:sludge_slime",
+          "role": "melee",
+          "cost": 4,
+          "min": 0,
+          "weight": 7
+        },
+        {
+          "entity": "groidcinematics:hazmat_trooper",
+          "role": "ranged",
+          "cost": 3,
+          "min": 0,
+          "weight": 8
+        },
+        {
+          "entity": "groidcinematics:blistered_brute",
+          "role": "brute",
+          "cost": 6,
+          "min": 1,
+          "weight": 4
         }
       ],
       "elites": [
         "skarrier_mobs:viruleon",
         "alexscaves:nucleeper",
         "more_critters:amalgam",
-        "groidcinematics:isotope_lugger"
+        "groidcinematics:blistered_brute"
       ],
       "flow": {
         "link_min": 1,
@@ -4603,12 +4603,34 @@
           "cost": 2,
           "min": 0,
           "weight": 4
+        },
+        {
+          "entity": "groidcinematics:canopic_priest",
+          "role": "support",
+          "cost": 3,
+          "min": 0,
+          "weight": 5
+        },
+        {
+          "entity": "groidcinematics:sarcophagus_bearer",
+          "role": "defender",
+          "cost": 4,
+          "min": 0,
+          "weight": 6
+        },
+        {
+          "entity": "groidcinematics:mummy_revenant",
+          "role": "melee",
+          "cost": 5,
+          "min": 1,
+          "weight": 4
         }
       ],
       "elites": [
         "arkane_domains:reanimated",
         "enemyexpansion:scorpion",
-        "groidcinematics:antarchy_manticore"
+        "groidcinematics:antarchy_manticore",
+        "groidcinematics:mummy_revenant"
       ],
       "flow": {
         "link_min": 1,

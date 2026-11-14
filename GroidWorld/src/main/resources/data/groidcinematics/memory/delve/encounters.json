@@ -1331,6 +1331,28 @@
       ]
     },
     {
+      "id": "tomb_crab",
+      "name": "Sarcophagus Crab",
+      "title": "Shell of a Dead King",
+      "entity": "groidcinematics:sarcophagus_crab",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It heaves its lid.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "toxic_fallout",
       "name": "Fallout Incarnation",
       "title": "The Waste Given Form",
@@ -3741,6 +3763,7 @@
     "tomb": {
       "element": "curse",
       "minibosses": [
+        "tomb_crab",
         "mummified_aptrgangr",
         "tomb_gladiator",
         "tomb_wadjet",
@@ -3748,6 +3771,7 @@
         "tomb_emperor_scorpion"
       ],
       "guardians": [
+        "tomb_crab",
         "mummified_aptrgangr",
         "tomb_gladiator",
         "tomb_wadjet"

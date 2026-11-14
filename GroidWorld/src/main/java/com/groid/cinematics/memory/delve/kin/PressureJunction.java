@@ -25,7 +25,7 @@ import java.util.Map;
  * and takes x1.5. Too close and it vents a ring of steam at you.
  */
 public class PressureJunction extends Kin {
-    private static final double JET = 7, HEIGHT = 0.45;
+    private static final double JET = 7, HEIGHT = 0.7;
     private final Map<Integer, Integer> scalded = new HashMap<>();
     private int spin = 1;
 

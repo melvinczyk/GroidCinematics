@@ -77,31 +77,6 @@ def resonant_custodian():
 LIE = [-82, 0, 0]
 
 
-def gibbeted():
-    """Host clip: idle (swaying on its rope). Ours: snare (both arms reach down for you, 0.45 s), drop (cut down), crawl, lunge (bites at
-    0.4 s), death. Cut down it lies on its front: the whole body (nameless, pivot at the feet) turned onto its face."""
-    snare = {'right_arm': {'rotation': pose((0, Z), (0.3, [-30, 0, -20]), (0.45, [70, 0, -10]), (0.7, [60, 0, -10]), (1.0, Z))},
-             'left_arm': {'rotation': pose((0, Z), (0.3, [-30, 0, 20]), (0.45, [70, 0, 10]), (0.7, [60, 0, 10]), (1.0, Z))},
-             'head': {'rotation': pose((0, Z), (0.3, [10, 0, 0]), (0.45, [-25, 0, 0]), (1.0, Z))},
-             'body': {'rotation': pose((0, Z), (0.45, [-12, 0, 0]), (1.0, Z))}}
-    drop = {'nameless': {'rotation': pose((0, Z), (0.3, [-20, 0, 0]), (0.7, LIE), (0.8, LIE)), 'position': pose((0, Z), (0.7, [0, 1, 0]), (0.8, [0, 1, 0]))},
-            'left_arm': {'rotation': pose((0, Z), (0.4, [160, 0, 20]), (0.8, [150, 0, 15]))},
-            'right_arm': {'rotation': pose((0, Z), (0.4, [160, 0, -20]), (0.8, [150, 0, -15]))}}
-    crawl = {'nameless': {'rotation': hold(LIE, 1.2), 'position': wave([0, 0.4, 0], 1.2, 2, base=(0, 1, 0))},
-             'left_arm': {'rotation': wave([30, 0, 0], 1.2, base=(150, 0, 15))},
-             'right_arm': {'rotation': wave([-30, 0, 0], 1.2, base=(150, 0, -15))},
-             'left_leg': {'rotation': wave([-10, 0, 0], 1.2)}, 'right_leg': {'rotation': wave([10, 0, 0], 1.2)},
-             'head': {'rotation': wave([4, 8, 0], 1.2, base=(60, 0, 0))}}
-    lunge = {'nameless': {'rotation': hold(LIE, 0.8), 'position': pose((0, [0, 1, 0]), (0.25, [0, 1, 3]), (0.4, [0, 2, -7]), (0.8, [0, 1, 0]))},
-             'left_arm': {'rotation': pose((0, [150, 0, 15]), (0.25, [110, 0, 30]), (0.4, [175, 0, 5]), (0.8, [150, 0, 15]))},
-             'right_arm': {'rotation': pose((0, [150, 0, -15]), (0.25, [110, 0, -30]), (0.4, [175, 0, -5]), (0.8, [150, 0, -15]))},
-             'head': {'rotation': pose((0, [60, 0, 0]), (0.25, [75, 0, 0]), (0.4, [40, 0, 0]), (0.8, [60, 0, 0]))}}
-    death = {'nameless': {'rotation': hold(LIE, 1.0), 'position': pose((0, [0, 1, 0]), (0.5, [0, 0, 0]), (1.0, Z))},
-             'head': {'rotation': pose((0, [60, 0, 0]), (0.5, [80, 20, 0]), (1.0, [85, 30, 0]))},
-             'left_arm': {'rotation': pose((0, [150, 0, 15]), (0.6, [170, 0, 40]), (1.0, [170, 0, 40]))},
-             'right_arm': {'rotation': pose((0, [150, 0, -15]), (0.6, [170, 0, -40]), (1.0, [170, 0, -40]))}}
-    return [clip('snare', 1.0, False, snare), clip('drop', 0.8, 'hold_on_last_frame', drop), clip('crawl', 1.2, True, crawl),
-            clip('lunge', 0.8, False, lunge), clip('death', 1.0, 'hold_on_last_frame', death)]
 
 
 RIBS = [('left_rib', -1), ('left_rib2', -1), ('left_rib3', -1), ('left_rib4', -1), ('left_rib5', -1),
@@ -336,12 +311,12 @@ def crucible_guardian():
 
 
 def pressure_junction():
-    """Host clip: idle (its gears turning). Ours: build (the pressure climbing: it shivers harder), blow (the jets running: a steady shudder,
+    """Ours: build (the pressure climbing: it shivers harder), blow (the jets running: a steady shudder,
     held by code), stall (its valves blown: it lurches and rocks, open to blows), death (it cracks and sags)."""
-    build = {'group2': {'position': wave([0.3, 0.2, 0.3], 1.0, 8)}}
-    blow = {'group2': {'position': wave([0.2, 0.4, 0.2], 0.5, 4)}}
-    stall = {'group2': {'rotation': wave([5, 0, 7], 2.0, 2), 'position': pose((0, Z), (0.2, [0, 1.5, 0]), (0.5, Z), (2.0, Z))}}
-    death = {'group2': {'position': pose((0, Z), (0.3, [0, 1, 0]), (1.0, [0, -3, 0]), (1.4, [0, -3, 0])),
+    build = {'boiler': {'position': wave([0.3, 0.2, 0.3], 1.0, 8)}}
+    blow = {'boiler': {'position': wave([0.2, 0.4, 0.2], 0.5, 4)}}
+    stall = {'boiler': {'rotation': wave([5, 0, 7], 2.0, 2), 'position': pose((0, Z), (0.2, [0, 1.5, 0]), (0.5, Z), (2.0, Z))}}
+    death = {'boiler': {'position': pose((0, Z), (0.3, [0, 1, 0]), (1.0, [0, -3, 0]), (1.4, [0, -3, 0])),
                         'rotation': pose((0, Z), (1.0, [8, 0, -12]), (1.4, [8, 0, -12]))}}
     return [clip('build', 1.0, True, build), clip('blow', 0.5, True, blow), clip('stall', 2.0, True, stall),
             clip('death', 1.4, 'hold_on_last_frame', death)]
@@ -349,45 +324,8 @@ def pressure_junction():
 
 # ---------------------------------------------------------------- The Toxic Caves ----------------------------------------------------------------
 
-def isotope_lugger():
-    """Host clips: spawn, idle, rage, walk, attack, running. Ours: guard (the cask hefted up in front, held by code while it advances), shove
-    (it rams the cask into you at 0.4 s), stagger (the cask overloaded: it reels, held by code), death (replaces the host's looping one)."""
-    guard = {'cask': {'rotation': hold([-8, 0, 0], 1.0), 'position': hold([0, 2, 0], 1.0)},
-             'body': {'rotation': hold([6, 0, 0], 1.0)}, 'head': {'rotation': hold([10, 0, 0], 1.0)},
-             'left_arm': {'rotation': hold([-15, 0, 0], 1.0)}, 'right_arm': {'rotation': hold([-15, 0, 0], 1.0)}}
-    shove = {'cask': {'position': pose((0, [0, 2, 0]), (0.25, [0, 2.5, 3]), (0.4, [0, 1.5, -5]), (0.8, [0, 2, 0])),
-                      'rotation': pose((0, [-8, 0, 0]), (0.25, [6, 0, 0]), (0.4, [-14, 0, 0]), (0.8, [-8, 0, 0]))},
-             'body': {'rotation': pose((0, [6, 0, 0]), (0.25, [14, 0, 0]), (0.4, [-8, 0, 0]), (0.8, [6, 0, 0]))},
-             'left_arm': {'rotation': pose((0, [-15, 0, 0]), (0.25, [10, 0, 0]), (0.4, [-35, 0, 0]), (0.8, [-15, 0, 0]))},
-             'right_arm': {'rotation': pose((0, [-15, 0, 0]), (0.25, [10, 0, 0]), (0.4, [-35, 0, 0]), (0.8, [-15, 0, 0]))},
-             'left_leg': {'rotation': pose((0, Z), (0.4, [-14, 0, 0]), (0.8, Z))}, 'right_leg': {'rotation': pose((0, Z), (0.4, [10, 0, 0]), (0.8, Z))}}
-    stagger = {'body': {'rotation': wave([5, 6, 4], 2.0, 2, base=(16, 0, 0))}, 'cask': {'rotation': wave([8, 6, 10], 2.0, 4), 'position': hold([0, -2, 0], 2.0)},
-               'head': {'rotation': wave([8, 10, 0], 2.0, 3, base=(-10, 0, 0))}}
-    death = {'ghoul': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.2, [0, -6, 0]), (1.6, [0, -6, 0]))},
-             'body': {'rotation': pose((0, Z), (1.2, [40, 0, 15]), (1.6, [40, 0, 15]))},
-             'cask': {'rotation': pose((0, Z), (0.6, [20, 0, 0]), (1.2, [70, 0, -20]), (1.6, [70, 0, -20])), 'position': pose((0, Z), (1.2, [0, -4, -3]), (1.6, [0, -4, -3]))},
-             'head': {'rotation': pose((0, Z), (1.2, [30, 0, -15]), (1.6, [30, 0, -15]))}}
-    return [clip('guard', 1.0, 'hold_on_last_frame', guard), clip('shove', 0.8, False, shove), clip('stagger', 2.0, True, stagger),
-            clip('death', 1.6, 'hold_on_last_frame', death)]
 
 
-def rod_slinger():
-    """Host clips: idle, walk, sprint, charge_used. Ours: throw (the right hand reaches back over the shoulder to the quiver, comes over and
-    lets go at 0.6 s), backstep (a hop back when you close in), death."""
-    throw = {'rightarm': {'rotation': pose((0, Z), (0.35, [165, 0, -10]), (0.6, [70, 0, -5]), (0.8, [40, 0, 0]), (1.0, Z))},
-             'leftarm': {'rotation': pose((0, Z), (0.35, [40, 0, 10]), (0.6, [-20, 0, 5]), (1.0, Z))},
-             'torso': {'rotation': pose((0, Z), (0.35, [10, 15, 0]), (0.6, [-12, -12, 0]), (1.0, Z))},
-             'head': {'rotation': pose((0, Z), (0.35, [-6, -15, 0]), (0.6, [4, 10, 0]), (1.0, Z))},
-             'leftleg': {'rotation': pose((0, Z), (0.35, [-10, 0, 0]), (0.6, [18, 0, 0]), (1.0, Z))},
-             'rightleg': {'rotation': pose((0, Z), (0.35, [12, 0, 0]), (0.6, [-14, 0, 0]), (1.0, Z))}}
-    backstep = {'all': {'position': pose((0, Z), (0.2, [0, 2, 3]), (0.45, [0, 0, 5]), (0.6, [0, 0, 5]))},
-                'torso': {'rotation': pose((0, Z), (0.2, [-10, 0, 0]), (0.6, Z))},
-                'leftleg': {'rotation': pose((0, Z), (0.2, [25, 0, 0]), (0.6, Z))}, 'rightleg': {'rotation': pose((0, Z), (0.2, [-20, 0, 0]), (0.6, Z))},
-                'leftarm': {'rotation': pose((0, Z), (0.2, [-30, 0, 15]), (0.6, Z))}, 'rightarm': {'rotation': pose((0, Z), (0.2, [-30, 0, -15]), (0.6, Z))}}
-    death = {'all': {'position': pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -12, -6]), (1.5, [0, -12, -6])),
-                     'rotation': pose((0, Z), (0.5, [-10, 0, 0]), (1.1, [-85, 0, 0]), (1.5, [-85, 0, 0]))},
-             'leftarm': {'rotation': pose((0, Z), (1.1, [40, 0, 20]), (1.5, [40, 0, 20]))}, 'rightarm': {'rotation': pose((0, Z), (1.1, [40, 0, -20]), (1.5, [40, 0, -20]))}}
-    return [clip('throw', 1.0, False, throw), clip('backstep', 0.6, False, backstep), clip('death', 1.5, 'hold_on_last_frame', death)]
 
 
 def fallout_fly():
@@ -417,9 +355,80 @@ def sulfur_shellback():
     return [clip('fume', 2.0, True, fume), clip('crack', 2.0, True, crack), clip('death', 1.5, 'hold_on_last_frame', death)]
 
 
-ANIMS = {'shriekwing': shriekwing, 'resonant_custodian': resonant_custodian, 'gibbeted': gibbeted, 'echo_reliquary': echo_reliquary,
+def sludge_slime():
+    """Host clips: squish (it lands), jump, idle. Ours: death (it slumps and spreads)."""
+    death = {'outer': {'position': pose((0, Z), (0.3, [0, 1, 0]), (0.9, [0, -6, 0]), (1.2, [0, -7, 0]))},
+             'inner': {'position': pose((0, Z), (0.9, [0, -4, 0]), (1.2, [0, -4.5, 0]))}}
+    return [clip('death', 1.2, 'hold_on_last_frame', death)]
+
+
+def hazmat_trooper():
+    """Host clips: idle, walk, sprint. Ours: aim (rifle up two-handed, the barrel level: held by code while the sight tracks you), fire (the
+    recoil at 0.1 s), death. The rifle hangs from the right hand: it counter-turns the arm so it stays level (pitfall 11)."""
+    aim = {'rightarm': {'rotation': hold([85, -10, 0], 1.0)}, 'rifle': {'rotation': hold([-85, 0, 0], 1.0)},
+           'leftarm': {'rotation': hold([80, 35, 0], 1.0)}, 'head': {'rotation': hold([0, -8, 0], 1.0)}, 'torso': {'rotation': hold([0, 10, 0], 1.0)}}
+    fire = {'rightarm': {'rotation': pose((0, [85, -10, 0]), (0.1, [100, -10, 0]), (0.5, [85, -10, 0]))},
+            'rifle': {'rotation': pose((0, [-85, 0, 0]), (0.1, [-85, 0, 0]), (0.5, [-85, 0, 0])), 'position': pose((0, Z), (0.1, [0, 0, 1.5]), (0.5, Z))},
+            'leftarm': {'rotation': pose((0, [80, 35, 0]), (0.1, [92, 35, 0]), (0.5, [80, 35, 0]))},
+            'torso': {'rotation': pose((0, [0, 10, 0]), (0.1, [6, 10, 0]), (0.5, [0, 10, 0]))}, 'head': {'rotation': hold([0, -8, 0], 0.5)}}
+    death = {'all': {'position': pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -12, 6]), (1.5, [0, -12, 6])),
+                     'rotation': pose((0, Z), (0.5, [10, 0, 0]), (1.1, [85, 0, 0]), (1.5, [85, 0, 0]))},
+             'rightarm': {'rotation': pose((0, Z), (1.1, [-40, 0, -20]), (1.5, [-40, 0, -20]))}, 'leftarm': {'rotation': pose((0, Z), (1.1, [-40, 0, 20]), (1.5, [-40, 0, 20]))}}
+    return [clip('aim', 1.0, 'hold_on_last_frame', aim), clip('fire', 0.5, False, fire), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+def blistered_brute():
+    """Host clips: devolved.idle, devolved.walk, devolved.aggressive (a snapping lunge). Ours: gore (it lowers its head and paws, then charges
+    from 0.75 s: held while it runs), pop (a boil bursts: it rears and shudders), death."""
+    gore = {'head1': {'rotation': pose((0, Z), (0.4, [-18, 0, 0]), (0.75, [-22, 0, 0]), (1.5, [-22, 0, 0]))},
+            'body1': {'rotation': pose((0, Z), (0.4, [-8, 0, 0]), (1.5, [-8, 0, 0])), 'position': pose((0, Z), (0.4, [0, -1.5, 0]), (1.5, [0, -1.5, 0]))},
+            'armleft1': {'rotation': pose((0, Z), (0.2, [30, 0, 0]), (0.4, Z), (0.6, [30, 0, 0]), (0.75, Z), (0.9, [40, 0, 0]), (1.05, [-30, 0, 0]), (1.2, [40, 0, 0]), (1.35, [-30, 0, 0]), (1.5, Z))},
+            'armright1': {'rotation': pose((0, Z), (0.75, Z), (0.9, [-30, 0, 0]), (1.05, [40, 0, 0]), (1.2, [-30, 0, 0]), (1.35, [40, 0, 0]), (1.5, Z))},
+            'legleft1': {'rotation': pose((0, Z), (0.75, Z), (0.9, [-30, 0, 0]), (1.05, [35, 0, 0]), (1.2, [-30, 0, 0]), (1.35, [35, 0, 0]), (1.5, Z))},
+            'legright1': {'rotation': pose((0, Z), (0.75, Z), (0.9, [35, 0, 0]), (1.05, [-30, 0, 0]), (1.2, [35, 0, 0]), (1.35, [-30, 0, 0]), (1.5, Z))}}
+    pop = {'body1': {'rotation': pose((0, Z), (0.2, [14, 0, 6]), (0.5, [10, 0, -6]), (0.8, [4, 0, 3]), (1.2, Z))},
+           'head1': {'rotation': pose((0, Z), (0.2, [24, 0, 0]), (0.6, [10, 0, 0]), (1.2, Z))},
+           'armleft1': {'rotation': pose((0, Z), (0.2, [-25, 0, 0]), (0.6, Z))}, 'armright1': {'rotation': pose((0, Z), (0.2, [-25, 0, 0]), (0.6, Z))}}
+    death = {'body1': {'position': pose((0, Z), (0.4, [0, 1, 0]), (1.1, [0, -5, 0]), (1.5, [0, -5, 0])), 'rotation': pose((0, Z), (1.1, [0, 0, 70]), (1.5, [0, 0, 75]))},
+             'head1': {'rotation': pose((0, Z), (1.1, [15, 0, 0]), (1.5, [15, 0, 0]))},
+             'legleft1': {'rotation': pose((0, Z), (1.1, [0, 0, -40]), (1.5, [0, 0, -40]))}, 'armleft1': {'rotation': pose((0, Z), (1.1, [0, 0, -40]), (1.5, [0, 0, -40]))}}
+    return [clip('gore', 1.5, 'hold_on_last_frame', gore), clip('pop', 1.2, False, pop), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+# ---------------------------------------------------------------- The Cursed Tomb ----------------------------------------------------------------
+
+def canopic_priest():
+    """Host clips: idle, walk, sprint, slow_walk. Ours: pour (it bows, lifts its hands and the gift goes out at 0.6 s; the jars swing on the
+    yoke), death."""
+    sw = lambda a: {'rotation': pose((0, Z), (0.3, [a, 0, 0]), (0.6, [-a, 0, 0]), (1.0, Z))}
+    pour = {'torso': {'rotation': pose((0, Z), (0.3, [-14, 0, 0]), (0.6, [-20, 0, 0]), (1.0, Z))},
+            'leftarm': {'rotation': pose((0, Z), (0.3, [40, 0, -10]), (0.6, [75, 0, -15]), (1.0, Z))},
+            'rightarm': {'rotation': pose((0, Z), (0.3, [40, 0, 10]), (0.6, [75, 0, 15]), (1.0, Z))},
+            'head': {'rotation': pose((0, Z), (0.6, [-10, 0, 0]), (1.0, Z))},
+            'jar_ne': sw(12), 'jar_nw': sw(12), 'jar_se': sw(-10), 'jar_sw': sw(-10)}
+    death = {'all': {'position': pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -6, 4]), (1.5, [0, -6, 4])),
+                     'rotation': pose((0, Z), (0.5, [10, 0, 0]), (1.1, [80, 0, 0]), (1.5, [80, 0, 0]))},
+             'yoke': {'rotation': pose((0, Z), (1.1, [0, 0, 12]), (1.5, [0, 0, 12]))}}
+    return [clip('pour', 1.0, False, pour), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+def sarcophagus_bearer():
+    """Host clips: idle, idle2, walk (the arms held out before it: the lid rides them), attack, attack2. Ours: press (it hefts the lid back
+    and drives it into you at 0.45 s), stagger (the lid broken: it reels, held by code), death."""
+    press = {'botharms': {'rotation': pose((0, Z), (0.3, [-12, 0, 0]), (0.45, [16, 0, 0]), (0.8, Z)), 'position': pose((0, Z), (0.3, [0, 0, 2]), (0.45, [0, 0, -4]), (0.8, Z))},
+             'body': {'rotation': pose((0, Z), (0.3, [6, 0, 0]), (0.45, [-10, 0, 0]), (0.8, Z))},
+             'leftleg': {'rotation': pose((0, Z), (0.45, [-18, 0, 0]), (0.8, Z))}, 'rightleg': {'rotation': pose((0, Z), (0.45, [14, 0, 0]), (0.8, Z))}}
+    stagger = {'body': {'rotation': wave([5, 6, 6], 2.0, 2, base=(8, 0, 0))}, 'head': {'rotation': wave([8, 10, 0], 2.0, 3)},
+               'botharms': {'rotation': wave([10, 0, 8], 2.0, 2, base=(-30, 0, 0))}}
+    death = {'all': {'position': pose((0, Z), (0.5, [0, -2, 0]), (1.1, [0, -12, -6]), (1.5, [0, -12, -6])),
+                     'rotation': pose((0, Z), (0.5, [-10, 0, 0]), (1.1, [-85, 0, 0]), (1.5, [-85, 0, 0]))}}
+    return [clip('press', 0.8, False, press), clip('stagger', 2.0, True, stagger), clip('death', 1.5, 'hold_on_last_frame', death)]
+
+
+ANIMS = {'shriekwing': shriekwing, 'resonant_custodian': resonant_custodian, 'echo_reliquary': echo_reliquary,
          'hollowmaw': hollowmaw, 'aspis_twin_shield': aspis_twin_shield, 'stymphalian_harpy': stymphalian_harpy, 'bronze_cicada': bronze_cicada,
          'maze_scorpion': maze_scorpion, 'arachne': arachne,
          'arc_spider': arc_spider, 'coffer_mimic': coffer_mimic, 'dwarven_bellows': dwarven_bellows, 'crucible_guardian': crucible_guardian,
-         'pressure_junction': pressure_junction, 'isotope_lugger': isotope_lugger, 'rod_slinger': rod_slinger, 'fallout_fly': fallout_fly,
-         'sulfur_shellback': sulfur_shellback}
+         'pressure_junction': pressure_junction, 'fallout_fly': fallout_fly,
+         'sulfur_shellback': sulfur_shellback, 'sludge_slime': sludge_slime, 'hazmat_trooper': hazmat_trooper, 'blistered_brute': blistered_brute,
+         'canopic_priest': canopic_priest, 'sarcophagus_bearer': sarcophagus_bearer}

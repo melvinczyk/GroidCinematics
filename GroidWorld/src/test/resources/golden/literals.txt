@@ -785,6 +785,7 @@
 1	 thanks timed right (a thanks counts within 
 1	 that I can feel.
 1	 thing
+2	 throw
 1	 tick error (the game keeps running): 
 2	 ticks
 1	 ticks  
@@ -3736,7 +3737,6 @@
 22	Hand
 1	Hand Swipe
 21	Hand2
-2	Hanging
 1	Happy to glow for you.
 1	Happy, mostly. With the occasional wobble of dread. It's fine.
 1	Harbinger armor
@@ -5863,7 +5863,7 @@
 1	Since you asked.
 2	Sites
 1	Six! You're on a roll. Please don't make it seven by tripping.
-3	Size
+5	Size
 1	Size of the spectrum analyzer around the phase 2 boss bar.
 1	Skills: 
 1	Skip
@@ -8330,7 +8330,7 @@
 2	aiStep
 5	aid
 4	aight
-5	aim
+6	aim
 3	aim_at
 1	aint
 9	air
@@ -9257,7 +9257,7 @@
 1	atlas_size
 1	atm
 1	atomic_sweep,sculk_fissure,marching_quake,grab_crush
-134	attack
+136	attack
 1	attack 
 1	attack 1
 1	attack 2
@@ -9737,7 +9737,6 @@
 4	background
 4	backhand
 3	backslash
-2	backstep
 1	backstory
 1	backup
 3	backups
@@ -9934,7 +9933,7 @@
 1	be silent
 1	beacon
 1	bead
-15	beam
+16	beam
 1	beam (TremorAttacks)
 1	beam2_behind
 1	beam2_front
@@ -10157,6 +10156,7 @@
 9	blink
 3	blink_out
 10	blink_strike
+2	blistered_brute
 10	block
 1	block.
 2	block.anvil.break
@@ -10268,6 +10268,9 @@
 1	bodyicearmor
 2	boi
 2	boii
+1	boil_back
+1	boil_l
+1	boil_r
 1	bolstering
 1	bolt
 1	bond_
@@ -10687,6 +10690,7 @@
 1	candy
 1	cannot
 1	cannt
+2	canopic_priest
 5	cant
 1	cant breathe
 1	cant see
@@ -11375,7 +11379,6 @@
 2	crash
 3	crate
 1	crave
-1	crawl
 1	crayfish
 1	create
 2	create-from-soul-entity
@@ -11999,6 +12002,9 @@
 1	dev.shadowsoffire.apotheosis.adventure.loot.LootRarity
 1	dev.shadowsoffire.apotheosis.adventure.loot.RarityRegistry
 1	dev_barroth
+1	devolved.aggressive
+1	devolved.idle
+1	devolved.walk
 5	devour
 1	devoured_vitality
 3	devourer
@@ -12288,7 +12294,7 @@
 4	double_palm
 2	double_slash
 1	doughnut
-4	down
+7	down
 1	down bad for you
 4	down_jaw
 2	downjaw
@@ -12402,7 +12408,7 @@
 1	drone_ring
 1	drone_ring,drone_column,comb_cell,sting_dive
 1	drones
-21	drop
+17	drop
 1	drop a waypoint
 1	dropped
 1	dropping lore hints
@@ -13425,6 +13431,7 @@
 1	fairkeepers_wake
 2	fake
 3	fake_dead
+1	fake_death
 3	fake_death_cinematic
 1	fakedeath
 18	fall
@@ -13635,7 +13642,7 @@
 93	finger_6
 1	finisher
 1	finisherWeapon
-27	fire
+30	fire
 1	fire king
 1	fireToNextGapTicks
 1	fire_aspect
@@ -14357,7 +14364,6 @@
 2	giant_bell
 1	giant_lily_pad_supporting_fluids
 1	giant_slaying
-2	gibbeted
 1	gie
 1	giev
 1	gifft
@@ -14513,7 +14519,7 @@
 1	good|cool|smart|funny|good player|bad player|noob|pro|good at this|bad at this|awesome|great|the best|skilled|strong|rate|enough|fun|helpful|kind|nice|good person|a good person|how good am i|doing
 1	gooped_attack_speed
 1	gooped_movement_speed
-4	gore
+6	gore
 1	gore,roar,ability,bellow,punch,fly,gift
 1	gossip_bad
 1	gossip_good
@@ -15332,7 +15338,7 @@
 1	grumpzilla_e
 1	gtfo
 1	gtg
-34	guard
+33	guard
 1	guard_charred
 1	guard_knight
 1	guard_walk
@@ -15567,6 +15573,7 @@
 1	have you heard of {k}
 1	having you around makes me happy
 3	hazard
+2	hazmat_trooper
 1	hbu
 1	hd_arena.png
 1	hd_dead
@@ -15921,7 +15928,7 @@
 1	honey_cell
 1	honeycomb
 7	hook
-4	hop
+5	hop
 4	hop_back
 3	horizon
 3	horizon_dive
@@ -16282,7 +16289,7 @@
 1	identify this item
 3	idiot
 1	idk
-193	idle
+197	idle
 2	idle chatter
 4	idle2
 1	idle_1_to_knockdown
@@ -16562,7 +16569,6 @@
 1	ismusicbossfight
 1	isn't flying
 3	isnt
-2	isotope_lugger
 3	isshieldhit
 1	isspikebombtexture
 2	isstomp
@@ -16694,6 +16700,10 @@
 2	jackass
 4	jade_barroth
 1	jade_barroth_snowball
+1	jar_ne
+1	jar_nw
+1	jar_se
+1	jar_sw
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
 359	jaw
@@ -16720,7 +16730,7 @@
 1	juggernaut
 1	juggl
 3	juggle
-7	jump
+9	jump
 132	jump_animation
 9	jump_attack
 2	jump_attack_2
@@ -16941,7 +16951,7 @@
 1	key.use
 1	kfx_
 1	khHk............
-11	kick
+13	kick
 1	kick,flurry,launch,punch,battle_cry
 1	kick_end
 4	kick_roar
@@ -17622,7 +17632,7 @@
 1	libvosk.so
 3	lich
 1	lich_trespasser
-1	lid
+2	lid
 14	life
 1	life %d move %-10s %-36s via %-40s %8.2f  = %.3f x attack %.2f
 1	life %d phase %d state %s hp %.0f/%.0f last %s next %d candles %d bound %d adds %d pending %d banners %d souls %d open %s ward %.2f
@@ -18107,7 +18117,7 @@
 1	lucky to have you
 2	lumen
 4	lunar
-10	lunge
+9	lunge
 2	lunge_bite
 3	lure
 2	lurk
@@ -19115,6 +19125,7 @@
 2	mummified_aptrgangr
 1	mummified_caligan
 1	mummy-awake
+2	mummy_revenant
 1	mummy_spawn
 1	murderous
 1	mushroom
@@ -20399,6 +20410,7 @@
 3	polite
 1	pool
 1	pooling
+3	pop
 3	popo
 2	popoattack
 1	popotexture
@@ -20454,7 +20466,7 @@
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
-4	pour
+6	pour
 1	pours
 1	power
 1	power 
@@ -20484,6 +20496,7 @@
 1	prehistoric_anjanath
 4	preparingStarWave
 1	present
+2	press
 3	pressure_breath_front
 3	pressure_breath_left
 3	pressure_breath_right
@@ -20791,6 +20804,7 @@
 3	realm_wake
 5	realm_warden
 1	realm_warden_fight
+1	reanimate
 2	reap
 2	reap_hook
 2	reap_overhead
@@ -21240,7 +21254,7 @@
 1	ripen
 6	riposte
 1	riptide
-14	rise
+16	rise
 1	rise>~roll
 4	rise>~turn
 2	riseAt
@@ -21368,7 +21382,6 @@
 2	rod2
 2	rod3
 2	rod4
-2	rod_slinger
 2	rodgroup
 2	rods
 1	rofl
@@ -21395,7 +21408,6 @@
 3	root_skeleton2
 2	root_snare
 3	roots
-1	rope
 1	rose_bush
 2	roster
 2	rosters
@@ -21407,6 +21419,7 @@
 1	rough
 1	round
 1	round up
+2	rouse
 1	routine_learned
 1	routine_no
 1	routine_offer_
@@ -21466,7 +21479,7 @@
 3	runic
 1	runic_power
 1	runic_tablet
-111	running
+112	running
 1	running out of air
 3	running_long_sword
 3	running_sideways
@@ -21541,8 +21554,9 @@
 1	sanctumEnvoyChanceMultiplier
 1	sanctumEnvoyCooldownMinutes
 1	sanctums
-1	sand
+2	sand
 1	sand_column
+1	sand_fast
 11	sandworm
 1	sandworm_
 3	sandworm_bite
@@ -21551,6 +21565,8 @@
 3	sandworm_spit
 1	sapling
 1	sapling,antler_toss,root_snare,petal_drift
+2	sarcophagus_bearer
+2	sarcophagus_crab
 2	saturation
 1	savage_druid
 4	save
@@ -21878,7 +21894,7 @@
 23	shoulderright
 1	shouldnt
 1	shout
-4	shove
+2	shove
 1	shove off
 3	shovel
 5	show
@@ -22052,7 +22068,7 @@
 3	slam_down_tp_in_and_away
 4	slam_raise
 3	slap
-20	slash
+21	slash
 5	slashTimer
 6	slash_1
 6	slash_2
@@ -22274,13 +22290,14 @@
 1	slow fall
 1	slowed
 6	slowness
+2	sludge_slime
 3	sm_move_forward
 10	smack
 14	small
 1	small_aoe
 1	small_end_islands
 4	small_lightning
-19	smash
+21	smash
 1	smash,crush,shove,roar,atomic,sprint
 1	smash,uppercut,push,sweep,launch,drive,jump,block,beam
 2	smashAt
@@ -22295,10 +22312,10 @@
 1	smth
 1	snack
 2	snag
-21	snap
+22	snap
 1	snap a photo
 1	snap a picture
-4	snare
+2	snare
 9	snatch
 1	snd
 1	sneak
@@ -23176,7 +23193,7 @@
 3	swim_idle
 2	swiming
 1	swimming
-4	swing
+5	swing
 1	swing frame 
 1	swing,roar,fling,ferral,bellow,beat,punch,charge
 3	swing1
@@ -24233,7 +24250,7 @@
 4	through
 1	through by heavy hits. Does nothing while armor is 0.
 1	through the player constantly. Lasers, fireballs and Cosmic Flame are
-10	throw
+8	throw
 4	throw_left
 2	thrower
 1	throwflame
@@ -24490,6 +24507,7 @@
 2	torvosaurus
 9	toss
 1	toss me
+1	tossing
 1	tosss
 2	total
 3	totalDamage
@@ -25301,7 +25319,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-80	walk
+83	walk
 1	walk1
 3	walk2
 1	walk_P2

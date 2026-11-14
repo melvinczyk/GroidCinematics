@@ -36,7 +36,6 @@ public final class KinFoes {
     // ---- the Ancient Keep ----
     public static final RegistryObject<EntityType<Shriekwing>> SHRIEKWING = add("shriekwing", Shriekwing::new, 1.2f, 0.9f, Shriekwing::attributes);
     public static final RegistryObject<EntityType<ResonantCustodian>> RESONANT_CUSTODIAN = add("resonant_custodian", ResonantCustodian::new, 1.3f, 2.0f, ResonantCustodian::attributes);
-    public static final RegistryObject<EntityType<Gibbeted>> GIBBETED = add("gibbeted", Gibbeted::new, 0.7f, 2.0f, Gibbeted::attributes);
     public static final RegistryObject<EntityType<EchoReliquary>> ECHO_RELIQUARY = add("echo_reliquary", EchoReliquary::new, 1.5f, 1.4f, EchoReliquary::attributes);
     public static final RegistryObject<EntityType<Hollowmaw>> HOLLOWMAW = add("hollowmaw", Hollowmaw::new, 2.4f, 3.0f, Hollowmaw::attributes);
 
@@ -55,11 +54,18 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<PressureJunction>> PRESSURE_JUNCTION = add("pressure_junction", PressureJunction::new, 1.4f, 1.6f, PressureJunction::attributes);
 
     // ---- the Toxic Caves ----
-    public static final RegistryObject<EntityType<IsotopeLugger>> ISOTOPE_LUGGER = add("isotope_lugger", IsotopeLugger::new, 1.1f, 2.0f, IsotopeLugger::attributes);
-    public static final RegistryObject<EntityType<RodSlinger>> ROD_SLINGER = add("rod_slinger", RodSlinger::new, 0.6f, 2.0f, RodSlinger::attributes);
+    public static final RegistryObject<EntityType<SludgeSlime>> SLUDGE_SLIME = add("sludge_slime", SludgeSlime::new, 1.4f, 1.4f, SludgeSlime::attributes);
+    public static final RegistryObject<EntityType<HazmatTrooper>> HAZMAT_TROOPER = add("hazmat_trooper", HazmatTrooper::new, 0.6f, 2.0f, HazmatTrooper::attributes);
+    public static final RegistryObject<EntityType<BlisteredBrute>> BLISTERED_BRUTE = add("blistered_brute", BlisteredBrute::new, 1.6f, 1.7f, BlisteredBrute::attributes);
     public static final RegistryObject<EntityType<FalloutFly>> FALLOUT_FLY = add("fallout_fly", FalloutFly::new, 0.8f, 0.7f, FalloutFly::attributes);
     public static final RegistryObject<EntityType<SulfurShellback>> SULFUR_SHELLBACK = add("sulfur_shellback", SulfurShellback::new, 1.2f, 1.6f, SulfurShellback::attributes);
     public static final RegistryObject<EntityType<FalloutIncarnation>> FALLOUT_INCARNATION = add("fallout_incarnation", FalloutIncarnation::new, 1.6f, 4.0f, FalloutIncarnation::attributes);
+
+    // ---- the Cursed Tomb ----
+    public static final RegistryObject<EntityType<CanopicPriest>> CANOPIC_PRIEST = add("canopic_priest", CanopicPriest::new, 0.7f, 1.9f, CanopicPriest::attributes);
+    public static final RegistryObject<EntityType<SarcophagusBearer>> SARCOPHAGUS_BEARER = add("sarcophagus_bearer", SarcophagusBearer::new, 0.9f, 2.1f, SarcophagusBearer::attributes);
+    public static final RegistryObject<EntityType<MummyRevenant>> MUMMY_REVENANT = add("mummy_revenant", MummyRevenant::new, 0.9f, 3.0f, MummyRevenant::attributes);
+    public static final RegistryObject<EntityType<SarcophagusCrab>> SARCOPHAGUS_CRAB = add("sarcophagus_crab", SarcophagusCrab::new, 3.0f, 2.2f, SarcophagusCrab::attributes);
 
     private KinFoes() {}
 

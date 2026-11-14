@@ -218,15 +218,16 @@ def mummy_revenant():
     collar and a scarab on its chest, linen bound round ribs, arms and legs, a gold belt and linen kilt, gold cuffs and a bronze blade bound to
     each forearm, torn strips hanging from its arms. Lit: the scarab."""
     v = Variant('revenant', rows=128, width=128)
+    v.neutral('head')                                                                 # the host rests its skull tilted: the nemes sat crooked (review 2026-11-13)
     v.skin([('head', 'bone', (2, 6)), ('jaw', 'bone', (2, 6)), ('torso', 'linen'), ('arm', 'linen'), ('leg', 'linen')])
-    at(v, 'head', [-5.5, 31, -13.5], [11, 2, 9], 'obsidian/soft@head')               # the nemes: a striped cloth over the skull
+    at(v, 'head', [-5.5, 31, -13.5], [11, 2, 9], 'lapis/soft@head')               # the nemes: a striped cloth over the skull
     at(v, 'head', [-5.7, 32, -12.5], [11.4, 0.6, 8], 'gold/soft@head')
     at(v, 'head', [-5.7, 31.2, -10], [11.4, 0.6, 2], 'gold/soft@head')
     at(v, 'head', [-0.5, 33, -14.5], [1, 2, 2], 'gold/soft@head')                    # the cobra at its brow
-    at(v, 'head', [4.6, 24, -10], [1, 7, 4], 'obsidian/soft@head', pair=True)       # lappets down each side
+    at(v, 'head', [4.6, 24, -10], [1, 7, 4], 'lapis/soft@head', pair=True)       # lappets down each side
     at(v, 'head', [4.5, 26, -10.2], [1.2, 0.6, 4.4], 'gold/soft@head', pair=True)
     at(v, 'upper_torso', [-5, 26, -7], [10, 2, 9], 'gold/soft@head')                 # the broad collar
-    at(v, 'upper_torso', [-4.5, 24.5, -7.2], [9, 1.5, 1], 'obsidian/soft@head')
+    at(v, 'upper_torso', [-4.5, 24.5, -7.2], [9, 1.5, 1], 'lapis/soft@head')
     at(v, 'upper_torso', [-1.5, 21.5, -6.8], [3, 2.5, 1], 'molten/lens')            # the scarab
     at(v, 'upper_torso', [-2.5, 22, -6.6], [5, 1, 0.6], 'gold/soft@head')
     for y in (18.5, 20.5):

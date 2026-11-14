@@ -26,6 +26,10 @@ HOSTS = {
     'ee_slugger': ('EnemyExpansion*.jar', 'slugger', None),
     'ee_fly': ('EnemyExpansion*.jar', 'fly', None),
     'mc_dripper': ('More Critters*.jar', 'dripper', None),
+    'ee_goblin': ('EnemyExpansion*.jar', 'goblin', None),
+    'ee_petriman': ('EnemyExpansion*.jar', 'petriman', None),
+    'crystal_slime': ('mobcompack*.jar', 'crystallineslimenew', 'crystallineslime'),
+    'mo_devolved': ('metus_oblita*.jar', 'devolved', None),
 }
 
 
@@ -59,7 +63,11 @@ def anim_file(vid):
     h = HOST[vid]
     if h in REPO:
         return os.path.join(VK.RES, REPO[h][2])
-    return J.files(h)[2]
+    a = J.files(h)[2]
+    if a is None:                                   # an animation file under another name, extracted by hand into the cache (crystal_slime: cslime.json)
+        c = os.path.join(J.CACHE, h + '.animation.json')
+        a = c if os.path.exists(c) else None
+    return a
 
 
 # ================================================================ The Ancient Keep (sculk) ================================================================
@@ -133,29 +141,6 @@ def resonant_custodian():
     return v
 
 
-def gibbeted():
-    """The Gibbeted (Nameless Hanged; disruptor): a keep prisoner left hanging in an iron gibbet. The cage's bars round its body and head,
-    iron shackles on its wrists and ankles, sculk grown over its shoulders, its rope swapped for a hanging chain. Cut down (its chain struck
-    through), it crawls out of the cage after you."""
-    hosts()
-    v = Variant('nameless_hanged', rows=64)
-    v.skin([('head', 'host'), ('rope', 'iron', (1, 6)), ('arm', 'shroud', (1, 6)), ('leg', 'shroud', (1, 6)), ('body', 'shroud', (1, 6))])
-    c = v.bone('gibbet', 'body', [0, 24, 0])                                    # the cage hangs from the chain with the body
-    v.cube(c, [-5.5, 33.5, -5.5], [11, 1, 11], 'iron/soft@rope')                # crown ring
-    v.cube(c, [-5.5, 22.5, -5.5], [11, 1, 11], 'iron/soft@rope')                # shoulder ring
-    v.cube(c, [-5.5, 6, -5.5], [11, 1, 11], 'iron/soft@rope')                   # hip ring
-    for x, z in ((-5.5, -5.5), (4.75, -5.5), (-5.5, 4.75), (4.75, 4.75)):
-        v.cube(c, [x, 7, z], [0.75, 26.5, 0.75], 'iron/soft@rope')              # corner bars
-    for x in (-2.25, 1.5):
-        v.cube(c, [x, 7, -5.6], [0.75, 15.5, 0.6], 'iron/soft@rope')            # front bars (the face shows between them)
-        v.cube(c, [x, 7, 5], [0.75, 26.5, 0.6], 'iron/soft@rope')
-    v.cube(c, [-0.5, 34.5, -0.5], [1, 2, 1], 'iron/soft@rope')                  # the hook up to the chain
-    v.cube(c, [-1.5, 36.5, -0.5], [3, 0.75, 1], 'iron/soft@rope')
-    v.pair('left_arm', 'right_arm', [3.8, 12, -2.2], [4.4, 2, 4.4], 'iron/soft@rope')     # shackles
-    v.pair('left_leg', 'right_leg', [-0.2, 0.5, -2.2], [4.4, 2, 4.4], 'iron/soft@rope')
-    v.pair('left_arm', 'right_arm', [3.8, 22, -2.2], [4.4, 2.5, 4.4], 'soul/cloth@arm')   # sculk over the shoulders
-    v.pair('body', 'body', [1.5, 20, -3.2], [2.5, 4, 0.5], 'soul/cloth@arm')
-    return v
 
 
 def echo_reliquary():
@@ -322,17 +307,13 @@ def arc_spider():
     for y in (19, 20.75, 22.5):                                                # copper windings, tapering up
         k = (y - 19) / 3.5
         w = 3.5 - k
-        v.cube(m, [-w / 2, y, 2.5 - w / 2], [w, 1.25, w], 'copper/soft@body')
+        v.cube(m, [-w / 2, y, 2.5 - w / 2], [w, 1.25, w], 'copper@body')
     v.cube(m, [-1.5, 25.5, 1], [3, 0.75, 3], 'host@body')                       # the brass collar under the ball
-    v.cube(m, [-1.25, 26.25, 1.25], [2.5, 2.5, 2.5], 'tesla/lens')               # the arc ball
-    v.cube(m, [-1.75, 26.75, 1.75], [3.5, 1.5, 1.5], 'tesla/lens')
+    v.cube(m, [-1.5, 26.25, 1], [3, 3, 3], 'tesla/lens')                           # the arc ball, round from crossing stacks
+    v.cube(m, [-2, 26.75, 1.5], [4, 2, 2], 'tesla/lens')
+    v.cube(m, [-1, 26.75, 0.5], [2, 2, 4], 'tesla/lens')
     v.cube(m, [-0.75, 28.75, 1.75], [1.5, 0.75, 1.5], 'host@body')               # the cap
-    v.pair(m, m, [1.5, 26, 2.25], [0.5, 3, 0.5], 'host@body')                    # brass cage bars round the ball
     v.pair(m, m, [2, 17.5, 1.5], [1, 3, 2], 'iron/soft@body')                  # insulator fins either side of the foot
-    # copper contacts on the knees of the straight legs and the turned ones
-    v.pair('Foot', 'Foot4', [10.35, 10.7, -1.03], [3, 0.75, 2], 'copper/soft@body')
-    at2(v, 'Foot2', 'Foot5', [8.1, 10.4, -4.4], [3, 0.75, 2], 'copper/soft@body')
-    at2(v, 'Foot3', 'Foot6', [8.1, 10.4, 2.4], [3, 0.75, 2], 'copper/soft@body')
     return v
 
 
@@ -357,9 +338,6 @@ def coffer_mimic():
     for x in (-1.6, 0.85):
         v.cube('body', [x, 21.2, -3.4], [0.75, 1.25, 0.75], 'steel/soft@Leg')
         v.cube('body', [x, 21.2, 2.65], [0.75, 1.25, 0.75], 'steel/soft@Leg')
-    # iron hinge straps down its front and back, rivet-capped
-    for z in (-6.5, 6.0):
-        v.pair('body', 'body', [3.5, 9, z], [1, 11, 0.5], 'iron/soft@Leg')
     return v
 
 
@@ -388,7 +366,7 @@ def dwarven_bellows():
     at(v, b, [-1.5, 48, 11.25], [3, 1, 2], 'iron/soft@torso')
     at(v, b, [-1.25, 49, 11.4], [2.5, 0.75, 1.75], 'iron/dark@torso')
     at(v, b, [3.5, 31, 3], [1.5, 8, 1.5], 'host@torso', pair=True)                # twin vents
-    at(v, b, [3.25, 39, 2.75], [2, 0.75, 2], 'iron/soft@torso', pair=True)
+    at(v, b, [3.25, 39, 2.75], [2, 0.75, 2], 'host@torso', pair=True)
     at(v, 'torso', [3.2, 29, 2], [0.75, 7, 1], 'leather/cloth@torso', pair=True)  # leather straps to its shoulders
     return v
 
@@ -404,7 +382,7 @@ def crucible_guardian():
     v.cube(c, [-5, 25.5, 1], [10, 4, 6], 'iron/soft@body')
     v.cube(c, [-3, 25.5, -1], [6, 4, 10], 'iron/soft@body')
     v.cube(c, [-4.5, 30, -0.5], [9, 1, 9], 'iron/dark@body')                    # the rim, the melt inside it
-    v.cube(c, [-3.5, 30.1, 0.5], [7, 0.75, 7], 'molten/lens')
+    v.cube(c, [-3.5, 30.6, 0.5], [7, 0.75, 7], 'molten/lens')                    # the melt brimming over the rim's lip
     v.cube(c, [-1, 29.5, -2.5], [2, 1.5, 2.5], 'iron/soft@body')                # the pour spout, forward, shaped to a lip
     v.cube(c, [-0.75, 29.25, -3.5], [1.5, 1, 1], 'iron/soft@body')
     v.pair(c, c, [5, 24.5, 2.5], [1.5, 4, 3], 'host@body')                       # the brass cradle arms and their pins
@@ -417,31 +395,46 @@ def crucible_guardian():
 
 
 def pressure_junction():
-    """Pressure Junction (Dwemer pipe-gear; hazard): a junction of the Ruin's steam mains that has woken. A brass pipe block with its mains
-    running out either side (flanged, a valve wheel on each), a chimney on top, and on its face a pressure gauge (its lit point and weak
-    point). It turns slowly where it stands and blows steam out of both mains as it turns: the jets sweep the room. Strike the gauge and the
-    junction blows its own valves."""
+    """Pressure Junction (Mebahel pipe works; hazard): a steam boiler of the Ruin that has woken. A round riveted brass drum (Mebahel's own
+    brass, from the Centurion's faces) on an iron plinth, a domed crown and a soot-black chimney, flanged mains out of either side with
+    valve wheels on them, a firebox glowing behind its grate low on its face (its lit point), and above it the pressure gauge: a pale dial and red needle with a needle in
+    an iron bezel (its weak point). It turns where it stands and blows steam from both mains: the jets sweep the room."""
     hosts()
-    v = Variant('dw_pipe', rows=64, width=64)
-    g = 'group2'
-    for sx in (1,):
-        v.pair(g, g, [6, 6, -2], [5, 4, 4], 'host@group2')                       # the mains, out either side
-        v.pair(g, g, [10, 5, -3], [1, 6, 6], 'iron/soft@group2')                 # flanges at their mouths
-        v.pair(g, g, [11, 6.5, -1.5], [0.75, 3, 3], 'iron/dark@group2')          # the dark bore
-        v.pair(g, g, [7.75, 10, -0.5], [1, 1.5, 1], 'iron/soft@group2')          # valve stems and wheels
-        v.pair(g, g, [6.75, 11.5, -1.5], [3, 0.5, 3], 'steel/soft@group2')
-        v.pair(g, g, [7.75, 11.5, -2.5], [1, 0.5, 5], 'steel/soft@group2')
-    v.cube(g, [-2.5, 14, -2.5], [5, 4, 5], 'host@group2')                         # the chimney, stepped, a soot cap
-    v.cube(g, [-2, 18, -2], [4, 3, 4], 'host@group2')
-    v.cube(g, [-3, 21, -3], [6, 1, 6], 'iron/soft@group2')
-    v.cube(g, [-2, 21.5, -2], [4, 0.6, 4], 'iron/dark@group2')
-    v.cube(g, [-3, 4.5, -9], [6, 6, 1], 'iron/soft@group2')                       # the gauge: an iron bezel, a lit dial, a needle
-    v.cube(g, [-2, 5.5, -9.5], [4, 4, 0.5], 'glow/lens')
-    v.cube(g, [-0.25, 7.25, -9.75], [0.5, 2, 0.25], 'iron/dark@group2')
-    v.cube(g, [-0.5, 7, -9.8], [1, 0.5, 0.3], 'steel/soft@group2')
-    v.cube(g, [-7, 1, -9], [14, 1, 18], 'iron/soft@group2')                       # an iron footing it is bolted to
-    v.pair(g, g, [6, 2, -9], [1, 1, 1], 'steel/soft@group2')
-    v.pair(g, g, [6, 2, 8], [1, 1, 1], 'steel/soft@group2')
+    import os
+    import variant_kit as VK
+    c = REPO['dw_centurion']
+    v = Variant('dw_pipe', rows=96, width=128, extra_sources=[(os.path.join(VK.RES, c[0]), os.path.join(VK.RES, c[1]))])
+    v.hide('group2', 'bone', 'bone2', 'bone3', 'bone4', 'bone5', 'bone6')
+    b = v.bone('boiler', 'group', [0, 0, 0])
+    B = 'brass/soft@chest'
+    v.cube(b, [-7, 0, -7], [14, 1.5, 14], 'iron/soft@chest')                       # the plinth, bolted at its corners
+    for x, z in ((6, -7.25), (6, 6.25)):
+        v.pair(b, b, [x, 1.5, z], [1, 0.75, 1], 'steel/soft@chest')
+    v.cube(b, [-5, 1.5, -5], [10, 12, 10], B)                                       # the drum, round from crossing stacks
+    v.cube(b, [-6, 2, -4], [12, 11, 8], B)
+    v.cube(b, [-4, 2, -6], [8, 11, 12], B)
+    for y in (3, 11):                                                               # riveted iron bands round it
+        v.cube(b, [-6.15, y, -4.15], [12.3, 1, 8.3], 'iron/soft@chest')
+        v.cube(b, [-4.15, y, -6.15], [8.3, 1, 12.3], 'iron/soft@chest')
+        v.cube(b, [-5.15, y, -5.15], [10.3, 1, 10.3], 'iron/soft@chest')
+    v.cube(b, [-4, 13.5, -4], [8, 2, 8], B)                                         # the domed crown, the chimney, its sooted cap
+    v.cube(b, [-3, 15.5, -3], [6, 1.5, 6], B)
+    v.cube(b, [-1.5, 17, -1.5], [3, 6, 3], 'iron/soft@chest')
+    v.cube(b, [-2, 23, -2], [4, 1, 4], 'iron/dark@chest')
+    v.pair(b, b, [6, 7, -1.5], [5, 3, 3], B)                                       # the mains out of each side
+    v.pair(b, b, [10, 6, -2.5], [1, 5, 5], 'iron/soft@chest')                       # their flanges, the dark bore
+    v.pair(b, b, [11, 7, -1], [0.5, 2, 2], 'iron/dark@chest')
+    v.pair(b, b, [8, 10, -0.5], [1, 1.5, 1], 'iron/soft@chest')                     # valve stems and wheels
+    v.pair(b, b, [7, 11.5, -0.25], [3, 0.5, 0.5], 'steel/soft@chest')
+    v.pair(b, b, [8.25, 11.5, -1.5], [0.5, 0.5, 3], 'steel/soft@chest')
+    v.cube(b, [-3, 2, -6.4], [6, 3.5, 0.5], 'iron/dark@chest')                      # the firebox: its door frame, the fire behind the grate
+    v.cube(b, [-2.5, 2.5, -6.7], [5, 2.5, 0.3], 'molten/lens')
+    for x in (-1.75, -0.25, 1.25):
+        v.cube(b, [x, 2.5, -6.9], [0.5, 2.5, 0.3], 'iron/dark@chest')
+    v.cube(b, [-2.5, 6.5, -6.6], [5, 5, 0.6], 'iron/soft@chest')                    # the gauge: an iron bezel, a lit dial, the needle
+    v.cube(b, [-1.5, 7.5, -6.9], [3, 3, 0.4], 'steel/still@chest')
+    v.cube(b, [-0.3, 9, -7.1], [0.6, 1.6, 0.2], 'brick/soft@chest')                 # a red needle on a pale dial
+    v.cube(b, [-0.4, 8.75, -7.15], [0.8, 0.5, 0.2], 'iron/dark@chest')
     return v
 
 
@@ -449,64 +442,24 @@ def pressure_junction():
 # Set palette: lead dominant, radrock and hazard ochre secondary, waste green only where the waste is (rods, casks, sacs, vents): rule 20 keeps it
 # to an accent. Family anchor: lead (shielding, aprons, casks) with ochre straps.
 
-def isotope_lugger():
-    """Isotope Lugger (Ghoul; defender): a hunched waste worker hugging a lead-lined cask to its chest. Lead plate on its hump, ochre straps,
-    the cask's lit inspection window (its signature: strike or shoot the cask and it overloads into a pool that burns its own side too).
-    It walks in behind the cask."""
-    hosts()
-    v = Variant('ghoul', rows=96)
-    v.skin([('head', 'hide', (1, 6)), ('jaw', 'bone', (1, 6)), ('arm', 'hide', (1, 6)), ('leg', 'radrock', (1, 6)), ('foot', 'radrock', (1, 6)),
-            ('body', 'lead', (1, 6))])
-    c = v.bone('cask', 'body', [0, 15, -15])
-    at(v, c, [-4, 7, -19], [8, 14, 8], 'lead/soft@body_r')                     # the cask, round from crossing stacks
-    at(v, c, [-5, 8, -18], [10, 12, 6], 'lead/soft@body_r')
-    at(v, c, [-3, 8, -20], [6, 12, 10], 'lead/soft@body_r')
-    for y in (9, 17.5):                                                        # ochre hoops
-        at(v, c, [-5.25, y, -18.25], [10.5, 1.25, 6.5], 'ochre/soft@body_r')
-    at(v, c, [-1.5, 11.5, -20.6], [3, 4.5, 0.6], 'acid/lens')                   # the inspection window, iron-rimmed
-    at(v, c, [-2, 11, -20.4], [4, 0.5, 0.5], 'iron/dark@body_r')
-    at(v, c, [-2, 16, -20.4], [4, 0.5, 0.5], 'iron/dark@body_r')
-    at(v, c, [-1.5, 21, -16.5], [3, 1, 3], 'iron/soft@body_r')                  # the valve on its lid
-    at(v, c, [-2.5, 22, -15.5], [5, 0.5, 1], 'iron/soft@body_r')
-    at(v, 'upper_body', [-5.5, 28, -6], [11, 2, 8], 'lead/soft@body_r')          # lead plate over the hump, its straps
-    at(v, 'upper_body', [-6, 26, -5], [1, 4, 6], 'ochre/cloth@body_r', pair=True)
-    return v
 
 
-def rod_slinger():
-    """Rod Slinger (Slugger; ranged): a waste handler in a lead apron and respirator, throwing spent fuel rods from a quiver on its back. The
-    rods (its only glow) stick in the floor and pulse until knocked over."""
-    hosts()
-    v = Variant('ee_slugger', rows=64)
-    v.skin([('head', 'hide', (1, 6)), ('arm', 'ochre', (1, 6)), ('leg', 'lead', (1, 5)), ('body', 'lead', (1, 6))])
-    v.cube('head', [-3, 32.5, -5], [6, 3.5, 1], 'lead/soft@body')               # respirator, filters, goggles
-    v.pair('head', 'head', [2.5, 32.5, -6], [2, 2.5, 2], 'iron/soft@body')
-    v.cube('head', [-4.25, 36, -4.6], [8.5, 1.75, 0.6], 'iron/dark@body')
-    v.pair('head', 'head', [1, 36.25, -4.9], [2.25, 1.25, 0.4], 'iron/soft@body')
-    v.cube('body', [-4.5, 14, -2.8], [9, 14, 0.8], 'lead/cloth@body')            # the apron, ochre bib straps
-    v.pair('body', 'body', [2.75, 27, -2.9], [1.25, 5, 0.6], 'ochre/cloth@body')
-    v.cube('body', [-2.5, 20, 3], [5, 11, 3], 'lead/soft@body')                  # the quiver, rods standing out of it
-    v.cube('body', [-2.75, 30, 2.75], [5.5, 1, 3.5], 'ochre/soft@body')
-    for x in (-1.75, 0.75):
-        v.cube('body', [x, 31, 3.75], [1, 4, 1], 'acid/lens')
-    v.cube('body', [-0.5, 31, 4.25], [1, 5, 1], 'acid/lens')
-    v.pair('leftarm', 'rightarm', [5, 15, -2.5], [5, 3, 5.5], 'lead/soft@body')   # lead gauntlets
-    v.pair('leftleg', 'rightleg', [-0.3, 0, -2.4], [5.4, 3, 5.6], 'lead/soft@body')   # boots
-    return v
 
 
 def fallout_fly():
-    """Fallout Fly (Fly; flyer): a cave fly grown fat on the waste, its abdomen a swollen sac that glows through its plates (its lit point:
-    what it drops on you). Radrock-dark body, lead plates on its back, a proboscis."""
+    """Fallout Fly (Fly; flyer): a cave fly grown fat on the waste. Behind its dark body hangs a swollen abdomen, a round radrock sac
+    veined with the waste it carries (its lit point: what it drops on you), tipped with a dripping spout. A proboscis under its head."""
     hosts()
-    v = Variant('ee_fly', rows=48, width=64)
+    v = Variant('ee_fly', rows=64, width=64)
     v.skin([('wing', 'host'), ('legs', 'radrock', (1, 5)), ('body', 'radrock', (1, 6))])
-    v.cube('body', [-3, 5, 5], [6, 5, 4], 'radrock/soft@body')                  # the abdomen sac behind, round, lit underneath
-    v.cube('body', [-2, 4.5, 6], [4, 6, 3], 'radrock/soft@body')
-    v.cube('body', [-2.5, 4.2, 5.5], [5, 0.6, 3.5], 'acid/lens')
-    v.cube('body', [-1, 4.5, 9], [2, 2, 1.5], 'radrock/soft@body')               # its tip
-    v.cube('body', [-3, 11, -4], [6, 0.75, 7], 'lead/soft@body')                 # lead plates over the back
-    v.cube('body', [-2.5, 10.25, 3.25], [5, 0.75, 3], 'lead/soft@body')
+    s = v.bone('sac', 'body', [0, 7, 5])
+    v.cube(s, [-3, 3.5, 5], [6, 6, 6], 'radrock/soft@body')                     # the sac, round from crossing stacks, hanging low behind
+    v.cube(s, [-3.5, 4, 5.5], [7, 5, 5], 'radrock/soft@body')
+    v.cube(s, [-2.5, 3, 5.5], [5, 7, 5], 'radrock/soft@body')
+    v.pair(s, s, [3.4, 5, 6.5], [0.3, 3, 3], 'acid/lens')                        # the waste showing through its sides, a vein underneath
+    v.cube(s, [-1, 2.9, 6.5], [2, 0.3, 3], 'acid/lens')
+    v.cube(s, [-1, 4, 11], [2, 2, 1.5], 'radrock/soft@body')                     # the spout, tapering
+    v.cube(s, [-0.5, 4.5, 12.5], [1, 1, 1], 'radrock/soft@body')
     v.cube('body', [-0.75, 4, -6], [1.5, 1.5, 1.5], 'bone/soft@body')            # the proboscis, tapering down
     v.cube('body', [-0.5, 2.5, -6.25], [1, 1.5, 1], 'bone/soft@body')
     return v
@@ -531,10 +484,150 @@ def sulfur_shellback():
     return v
 
 
+def sludge_slime():
+    """Sludge Slime (Crystalline Slime; brute): a cube of waste sludge that has eaten a waste drum. The drum rides sunk in its crown, rusted
+    and split, rebar standing out beside it; its eyes and the core it grew round glow through the murk (its lit point). It hops, leaves
+    a puddle where it lands, and splits in two when it dies."""
+    hosts()
+    v = Variant('crystal_slime', rows=64)
+    v.hide('crystal2', 'crystal3')
+    v.skin([('eye', 'acid'), ('inner', 'sludge', (2, 6)), ('cube', 'sludge', (1, 5))])
+    d = 'outer'
+    v.cube(d, [-3, 10, -2], [6, 6, 6], 'rust/soft@cube', rotation=[-14, 0, 0])   # the drum, sunk in the crown and tipped toward you
+    v.cube(d, [-3.25, 15.25, -2.25], [6.5, 0.75, 6.5], 'rust/soft@cube', rotation=[-14, 0, 0], pivot=[0, 13, 1])
+    v.cube(d, [-3.25, 12, -2.25], [6.5, 0.75, 6.5], 'iron/soft@cube', rotation=[-14, 0, 0], pivot=[0, 13, 1])
+    v.cube(d, [-1.5, 15.9, -0.5], [3, 0.4, 3], 'acid/lens', rotation=[-14, 0, 0], pivot=[0, 13, 1])   # its split lid: the waste inside
+    v.pair(d, d, [4, 11.5, 1], [0.75, 6, 0.75], 'rust/soft@cube', rotation=[0, 0, -12])   # rebar standing out of it
+    v.pair(d, d, [4.6, 17.5, 1], [0.75, 1.5, 0.75], 'rust/soft@cube', rotation=[0, 0, -12], pivot=[4.4, 14.5, 1.4])
+    return v
+
+
+def hazmat_trooper():
+    """Hazmat Trooper (Slugger; ranged): a containment trooper in a hooded ochre hazmat suit with a dark visor, a lead air tank on its back
+    hosed to its mask, lead gloves and boots, carrying a ray rifle: stock, receiver, a barrel ringed with cooling fins, a power cell on the
+    side and the emitter at the muzzle (its lit points: the cell and the emitter, where the beam comes from)."""
+    hosts()
+    v = Variant('ee_slugger', rows=96)
+    v.skin([('head', 'ochre', (1, 5)), ('arm', 'ochre', (1, 6)), ('leg', 'ochre', (1, 6)), ('body', 'ochre', (1, 6))])
+    v.cube('head', [-4.5, 31.5, -4.5], [9, 9, 9], 'ochre/cloth@body')           # the hood
+    v.cube('head', [-3.5, 33.5, -4.9], [7, 4, 0.5], 'iron/dark@body')            # the visor and its frame
+    v.cube('head', [-3.75, 37.5, -4.8], [7.5, 0.5, 0.4], 'lead/soft@body')
+    v.cube('head', [-1.5, 31.5, -5.6], [3, 2, 1.2], 'lead/soft@body')            # the respirator under it
+    v.cube('body', [-3, 18, 3], [6, 11, 3.5], 'lead/soft@body')                  # the air tank, its cap, the hose over the shoulder
+    v.cube('body', [-2.5, 17, 3.25], [5, 13, 3], 'lead/soft@body')
+    v.cube('body', [-1, 29, 4], [2, 1.5, 1.5], 'iron/soft@body')
+    v.cube('body', [-0.75, 30.5, 2], [1.5, 1, 3], 'lead/dark@body')
+    v.cube('body', [-5.25, 16, -2.6], [10.5, 1.5, 5.6], 'lead/soft@body')        # the belt
+    v.pair('leftarm', 'rightarm', [5, 15, -2.5], [5, 3, 5.5], 'lead/soft@body')   # gloves
+    v.pair('leftleg', 'rightleg', [-0.3, 0, -2.4], [5.4, 3.5, 5.6], 'lead/soft@body')   # boots
+    g = v.bone('rifle', 'rightarm', [-7.5, 16, 0.5])
+    v.cube(g, [-8.5, 14.5, 1], [2, 3, 4], 'iron/dark@body')                      # stock
+    v.cube(g, [-9, 15, -4], [3, 3.5, 5], 'lead/soft@body')                       # receiver
+    v.cube(g, [-8.5, 12, -2], [2, 3, 1.5], 'iron/dark@body')                     # grip
+    v.cube(g, [-8.25, 16, -12], [1.5, 1.5, 8], 'iron/soft@body')                 # barrel, cooling fins along it
+    for z in (-11, -9, -7):
+        v.cube(g, [-8.75, 15.5, z], [2.5, 2.5, 0.75], 'lead/soft@body')
+    v.cube(g, [-9, 15.25, -13.5], [3, 3, 1.5], 'lead/soft@body')                 # the emitter housing and its lens
+    v.cube(g, [-8.5, 15.75, -13.8], [2, 2, 0.4], 'acid/lens')
+    v.cube(g, [-10.5, 15, -3], [1.5, 2.5, 3], 'acid/lens')                       # the power cell on its side
+    v.cube(g, [-10.75, 14.75, -3.25], [2, 0.5, 3.5], 'iron/soft@body')
+    v.cube(g, [-10.75, 17.25, -3.25], [2, 0.5, 3.5], 'iron/soft@body')
+    v.cube(g, [-8, 18.5, -6], [1, 1, 3], 'iron/dark@body')                       # sight rail
+    return v
+
+
+BOILS = (('boil_back', [-2, 16, 0], [4, 2.5, 4]), ('boil_l', [4, 10.5, -1], [2, 3, 3]), ('boil_r', [-6, 10.5, -1], [2, 3, 3]))
+
+
+def blistered_brute():
+    """Blistered Brute (Devolved; elite brute): a beast that wallowed in the waste until it broke out in boils. Three glowing waste boils
+    (one on its back, one on each flank: its weak points, lit, ringed in raw flesh) swell out of its hide; bone spurs along its spine and
+    tusks it gores with. Pop the boils and it weakens."""
+    hosts()
+    v = Variant('mo_devolved', rows=64)
+    for name, o, sz in BOILS:
+        b = v.bone(name, 'body1', [o[0] + sz[0] / 2, o[1], o[2] + sz[2] / 2])
+        rim = [o[0] - 0.5, o[1] - 0.25, o[2] - 0.5]
+        if name == 'boil_back':
+            v.cube(b, rim, [sz[0] + 1, 0.75, sz[2] + 1], 'brick/soft@body1')                           # raw flesh ring
+            v.cube(b, o, sz, 'acid/lens')
+            v.cube(b, [o[0] + 0.5, o[1] + sz[1], o[2] + 0.5], [sz[0] - 1, 0.75, sz[2] - 1], 'acid/lens')
+        else:
+            sx = 1 if o[0] > 0 else -1
+            fx = o[0] - 0.25 if sx > 0 else o[0] + sz[0] - 0.5
+            v.cube(b, [fx, o[1] - 0.5, o[2] - 0.5], [0.75, sz[1] + 1, sz[2] + 1], 'brick/soft@body1')
+            v.cube(b, o, sz, 'acid/lens')
+            v.cube(b, [o[0] + sz[0] if sx > 0 else o[0] - 1, o[1] + 0.5, o[2] + 0.5], [1, 2, 2], 'acid/lens')      # domed outward
+    for z, h in ((-3, 3), (1.5, 2.5), (5.5, 2)):                                               # bone spurs down the spine
+        v.cube('body1', [-0.75, 16, z], [1.5, h, 1.5], 'bone/soft@body1')
+        v.cube('body1', [-0.5, 16 + h, z + 0.25], [1, 1, 1], 'bone/soft@body1')
+    return v
+
+
+# ================================================================ The Cursed Tomb (sandstone and linen) ================================================================
+# Set palette: linen and sandstone dominant, lapis faience secondary, gold on trims; soulfire (the curse) as the one lit point. Family anchor:
+# linen wrappings with gold trims.
+
+# each jar's knob is its gift's colour: swiftness (verdigris), mending (brick), strength (amber-gold), warding (iron)
+JARS = (('jar_ne', 5.5, -1, 'verdigris'), ('jar_nw', -8.5, -1, 'brick'), ('jar_se', 7.5, 2.5, 'ochre'), ('jar_sw', -10.5, 2.5, 'iron'))
+
+
+def canopic_priest():
+    """Canopic Priest (Goblin; support): an embalmer, its face wrapped in linen under a hood that leaves it open, with a cedar yoke across its
+    shoulders and four canopic jars hanging from it: lapis faience, tapered to a foot, banded and lidded in gold, each lid's knob the colour
+    of its gift. It pours a jar's gift on an ally; strike a jar off and the gift spills as a cloud anyone can use."""
+    hosts()
+    v = Variant('ee_goblin', rows=96)
+    v.hide('earleft', 'earright')                                                    # the goblin's ears would pierce the hood
+    v.skin([('ear', 'linen', (2, 5)), ('nose', 'linen', (3, 6)), ('head', 'linen', (3, 5)), ('arm', 'linen', (2, 5)), ('leg', 'linen', (1, 4)),
+            ('torso', 'linen', (2, 5))])
+    v.cube('head', [-4.85, 24.1, -4.6], [9.7, 1, 9.45], 'brick/cloth@torso')          # the hood: crown, back and sides, the face left open
+    v.cube('head', [-4.85, 15.5, 4.1], [9.7, 8.6, 0.75], 'brick/cloth@torso')
+    v.pair('head', 'head', [4.1, 15.5, -3.5], [0.75, 8.6, 7.6], 'brick/cloth@torso')
+    v.cube('head', [-4.75, 14.5, -2], [9.5, 1.5, 6.75], 'brick/cloth@torso')        # where it falls onto the shoulders
+    v.cube('head', [-4.6, 22.75, -4.3], [9.2, 0.75, 0.5], 'gold/soft@torso')        # a gold band at its brow
+    y = v.bone('yoke', 'torso', [0, 16, 0])
+    v.cube(y, [-12, 16, -0.75], [24, 1.25, 1.5], 'wood/soft@torso')                # the yoke, capped in gold
+    v.pair(y, y, [11.5, 15.75, -1], [1, 1.75, 2], 'gold/soft@torso')
+    for name, x, z, knob in JARS:
+        j = v.bone(name, 'yoke', [x + 1.5, 16, z + 0.5])
+        v.cube(j, [x + 1.25, 13.5, z + 0.25], [0.5, 2.5, 0.5], 'linen/cloth@torso')   # the cord
+        v.cube(j, [x + 0.5, 6.5, z - 0.5], [2, 1, 2], 'lapis/soft@torso')              # the foot
+        v.cube(j, [x - 0.25, 7.5, z - 1.25], [3.5, 4, 3.5], 'lapis/soft@torso')        # the body, widest at its shoulder
+        v.cube(j, [x, 11.5, z - 1], [3, 0.75, 3], 'gold/soft@torso')                   # a gold band at the shoulder
+        v.cube(j, [x + 0.25, 12.25, z - 0.75], [2.5, 0.75, 2.5], 'lapis/soft@torso')  # the neck, the domed gold lid, the gift's knob
+        v.cube(j, [x, 13, z - 1], [3, 0.6, 3], 'gold/soft@torso')
+        v.cube(j, [x + 0.75, 13.6, z - 0.25], [1.5, 0.9, 1.5], knob + '/soft@torso')
+    return v
+
+
+def sarcophagus_bearer():
+    """Sarcophagus Bearer (Petriman; defender): a sandstone-skinned tomb guard carrying a standing sarcophagus lid before it as a tower shield:
+    a sandstone slab banded in gold, a gold face mask with a lapis-striped nemes at its head, arms crossed in relief. The lid cracks as it
+    takes blows; broken, the bearer fights bare."""
+    hosts()
+    v = Variant('ee_petriman', rows=96)
+    v.skin([('head', 'sand', (1, 6)), ('arm', 'linen', (1, 5)), ('leg', 'linen', (1, 5)), ('body', 'sand', (1, 6))])
+    lid = v.bone('lid', 'botharms', [0, 16, -10])
+    at(v, lid, [-6, 2, -12], [12, 22, 1.5], 'sand/soft@body')                     # the lid, tapering to the feet
+    at(v, lid, [-5, 0.5, -12], [10, 1.5, 1.5], 'sand/soft@body')
+    for yy in (6, 12):                                                              # gold bands
+        at(v, lid, [-6.2, yy, -12.3], [12.4, 1, 0.5], 'gold/soft@body')
+    at(v, lid, [-3, 17, -12.6], [6, 6, 0.6], 'gold/soft@head')                    # the face mask and its nemes
+    at(v, lid, [-4.5, 20, -12.4], [9, 4.5, 0.4], 'lapis/soft@head')
+    at(v, lid, [3, 14, -12.4], [1.5, 6, 0.4], 'lapis/soft@head', pair=True)
+    at(v, lid, [-3.5, 13.5, -12.5], [7, 1.2, 0.5], 'gold/soft@head')               # crossed arms in relief
+    at(v, lid, [-1, 22.5, -12.8], [2, 1.5, 0.4], 'gold/soft@head')                 # the cobra
+    at(v, 'head', [-4.3, 20, -4.3], [8.6, 1, 8.6], 'linen/cloth@body')             # linen bound round its brow and chest
+    at(v, 'body', [-4.3, 15, -2.3], [8.6, 1, 4.6], 'linen/cloth@body')
+    return v
+
+
+
+
 MODELS = {
     'shriekwing': shriekwing,
     'resonant_custodian': resonant_custodian,
-    'gibbeted': gibbeted,
     'echo_reliquary': echo_reliquary,
     'hollowmaw': hollowmaw,
     'aspis_twin_shield': aspis_twin_shield,
@@ -547,14 +640,19 @@ MODELS = {
     'dwarven_bellows': dwarven_bellows,
     'crucible_guardian': crucible_guardian,
     'pressure_junction': pressure_junction,
-    'isotope_lugger': isotope_lugger,
-    'rod_slinger': rod_slinger,
     'fallout_fly': fallout_fly,
     'sulfur_shellback': sulfur_shellback,
+    'sludge_slime': sludge_slime,
+    'hazmat_trooper': hazmat_trooper,
+    'blistered_brute': blistered_brute,
+    'canopic_priest': canopic_priest,
+    'sarcophagus_bearer': sarcophagus_bearer,
 }
 
-HOST = {'shriekwing': 'shriekbat', 'resonant_custodian': 'ancient_custodian', 'gibbeted': 'nameless_hanged', 'echo_reliquary': 'ossuary',
+HOST = {'shriekwing': 'shriekbat', 'resonant_custodian': 'ancient_custodian', 'echo_reliquary': 'ossuary',
         'hollowmaw': 'sacraphague', 'aspis_twin_shield': 'gladius', 'stymphalian_harpy': 'vampflyer', 'bronze_cicada': 'drone',
         'maze_scorpion': 'scorpion', 'arachne': 'tarantula',
         'arc_spider': 'dw_spider', 'coffer_mimic': 'dw_spider', 'dwarven_bellows': 'dw_sphere', 'crucible_guardian': 'dw_guardian',
-        'pressure_junction': 'dw_pipe', 'isotope_lugger': 'ghoul', 'rod_slinger': 'ee_slugger', 'fallout_fly': 'ee_fly', 'sulfur_shellback': 'mc_dripper'}
+        'pressure_junction': 'dw_pipe', 'fallout_fly': 'ee_fly', 'sulfur_shellback': 'mc_dripper',
+        'sludge_slime': 'crystal_slime', 'hazmat_trooper': 'ee_slugger', 'blistered_brute': 'mo_devolved',
+        'canopic_priest': 'ee_goblin', 'sarcophagus_bearer': 'ee_petriman'}

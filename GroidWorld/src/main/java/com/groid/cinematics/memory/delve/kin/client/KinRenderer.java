@@ -1,7 +1,6 @@
 package com.groid.cinematics.memory.delve.kin.client;
 
 import com.groid.cinematics.GroidCinematics;
-import com.groid.cinematics.memory.delve.kin.Gibbeted;
 import com.groid.cinematics.memory.delve.kin.Hollowmaw;
 import com.groid.cinematics.memory.delve.kin.KinFoes;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -30,7 +29,7 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
 
     @Override
     public void render(T entity, float yaw, float partialTick, PoseStack ps, MultiBufferSource buffers, int light) {
-        float s = scale * (entity instanceof Hollowmaw h ? h.growth() : 1f);
+        float s = scale * (entity instanceof Hollowmaw h ? h.growth() : entity instanceof com.groid.cinematics.memory.delve.kin.SludgeSlime sl ? sl.sizeScale() : 1f);
         ps.pushPose();
         ps.scale(s, s, s);
         super.render(entity, yaw, partialTick, ps, buffers, light);
@@ -40,8 +39,22 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
     @Override
     public void preRender(PoseStack pose, T e, BakedGeoModel model, MultiBufferSource buffers, VertexConsumer buffer, boolean isReRender,
                           float partialTick, int light, int overlay, float r, float g, float b, float a) {
-        if (e instanceof Gibbeted gb) model.getBone("rope").ifPresent(bone -> bone.setHidden(!gb.hanging()));
         if (e instanceof Hollowmaw h) model.getBone("bodyfed1").ifPresent(bone -> bone.setHidden(h.meals() == 0));
+        if (e instanceof com.groid.cinematics.memory.delve.kin.CanopicPriest cp) {
+            String[] jars = {"jar_ne", "jar_nw", "jar_se", "jar_sw"};
+            for (int i = 0; i < 4; i++) {
+                boolean gone = cp.broken(i);
+                model.getBone(jars[i]).ifPresent(bone -> bone.setHidden(gone));
+            }
+        }
+        if (e instanceof com.groid.cinematics.memory.delve.kin.SarcophagusBearer sb) model.getBone("lid").ifPresent(bone -> bone.setHidden(!sb.hasLid()));
+        if (e instanceof com.groid.cinematics.memory.delve.kin.BlisteredBrute bb) {
+            String[] boils = {"boil_back", "boil_l", "boil_r"};
+            for (int i = 0; i < 3; i++) {
+                boolean gone = bb.burst(i);
+                model.getBone(boils[i]).ifPresent(bone -> bone.setHidden(gone));
+            }
+        }
         super.preRender(pose, e, model, buffers, buffer, isReRender, partialTick, light, overlay, r, g, b, a);
     }
 
@@ -73,7 +86,6 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
     public static void register(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(KinFoes.SHRIEKWING.get(), c -> new KinRenderer<>(c, "shriekwing", 1.0f, 0.4f, true));
         e.registerEntityRenderer(KinFoes.RESONANT_CUSTODIAN.get(), c -> new KinRenderer<>(c, "resonant_custodian", 0.6f, 0.7f, true));
-        e.registerEntityRenderer(KinFoes.GIBBETED.get(), c -> new KinRenderer<>(c, "gibbeted", 1.0f, 0.4f, false));
         e.registerEntityRenderer(KinFoes.ECHO_RELIQUARY.get(), c -> new KinRenderer<>(c, "echo_reliquary", 1.5f, 0.8f, true));
         e.registerEntityRenderer(KinFoes.HOLLOWMAW.get(), c -> new KinRenderer<>(c, "hollowmaw", 1.7f, 1.4f, true));
         e.registerEntityRenderer(KinFoes.ASPIS_TWIN_SHIELD.get(), c -> new KinRenderer<>(c, "aspis_twin_shield", 0.62f, 0.6f, false));
@@ -86,8 +98,13 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.DWARVEN_BELLOWS.get(), c -> new KinRenderer<>(c, "dwarven_bellows", 0.85f, 0.5f, true));
         e.registerEntityRenderer(KinFoes.CRUCIBLE_GUARDIAN.get(), c -> new KinRenderer<>(c, "crucible_guardian", 1.0f, 1.0f, true));
         e.registerEntityRenderer(KinFoes.PRESSURE_JUNCTION.get(), c -> new KinRenderer<>(c, "pressure_junction", 1.4f, 0.8f, true));
-        e.registerEntityRenderer(KinFoes.ISOTOPE_LUGGER.get(), c -> new KinRenderer<>(c, "isotope_lugger", 1.0f, 0.6f, true));
-        e.registerEntityRenderer(KinFoes.ROD_SLINGER.get(), c -> new KinRenderer<>(c, "rod_slinger", 1.0f, 0.4f, true));
+        e.registerEntityRenderer(KinFoes.SLUDGE_SLIME.get(), c -> new KinRenderer<>(c, "sludge_slime", 1.4f, 0.9f, true));
+        e.registerEntityRenderer(KinFoes.HAZMAT_TROOPER.get(), c -> new KinRenderer<>(c, "hazmat_trooper", 1.0f, 0.5f, true));
+        e.registerEntityRenderer(KinFoes.BLISTERED_BRUTE.get(), c -> new KinRenderer<>(c, "blistered_brute", 1.6f, 1.1f, true));
+        e.registerEntityRenderer(KinFoes.CANOPIC_PRIEST.get(), c -> new KinRenderer<>(c, "canopic_priest", 1.25f, 0.5f, false));
+        e.registerEntityRenderer(KinFoes.SARCOPHAGUS_BEARER.get(), c -> new KinRenderer<>(c, "sarcophagus_bearer", 1.1f, 0.6f, false));
+        e.registerEntityRenderer(KinFoes.MUMMY_REVENANT.get(), c -> new KinRenderer<>(c, "mummy_revenant", 1.4f, 0.6f, true));
+        e.registerEntityRenderer(KinFoes.SARCOPHAGUS_CRAB.get(), c -> new KinRenderer<>(c, "sarcophagus_crab", 1.0f, 1.6f, true));
         e.registerEntityRenderer(KinFoes.FALLOUT_FLY.get(), c -> new KinRenderer<>(c, "fallout_fly", 1.6f, 0.3f, true));
         e.registerEntityRenderer(KinFoes.SULFUR_SHELLBACK.get(), c -> new KinRenderer<>(c, "sulfur_shellback", 1.0f, 0.7f, true));
         e.registerEntityRenderer(KinFoes.FALLOUT_INCARNATION.get(), c -> new KinRenderer<>(c, "fallout_incarnation", 0.9f, 1.2f, true));
