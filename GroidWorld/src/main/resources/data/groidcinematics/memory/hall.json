@@ -11,9 +11,9 @@
    "name": "Copper Monstrosity",
    "souls": 100,
    "pos": [
-    51,
-    16,
-    80
+    52,
+    6,
+    98
    ],
    "summon": "groid mb summon copper_monstrosity"
   },
@@ -22,9 +22,9 @@
    "name": "Marble Guardian",
    "souls": 100,
    "pos": [
-    77,
-    16,
-    80
+    82,
+    6,
+    98
    ],
    "summon": "groid cf summon marble_guardian"
   },
@@ -33,9 +33,9 @@
    "name": "Agony Soul",
    "souls": 120,
    "pos": [
-    48,
-    17,
-    67
+    76,
+    6,
+    98
    ],
    "summon": "groid cf summon agony_soul"
   },
@@ -44,9 +44,9 @@
    "name": "Deepest Spawn",
    "souls": 200,
    "pos": [
-    80,
-    17,
-    67
+    52,
+    6,
+    104
    ],
    "summon": "groid cf summon deep_darkest_spawn"
   },
@@ -55,9 +55,9 @@
    "name": "Slopstrocity",
    "souls": 200,
    "pos": [
-    55,
-    15,
-    85
+    46,
+    6,
+    104
    ],
    "summon": "groid slopstrocity summon",
    "arena": {
@@ -109,9 +109,9 @@
    "name": "Mech Monstrosity",
    "souls": 220,
    "pos": [
-    73,
-    15,
-    85
+    40,
+    6,
+    97
    ],
    "summon": "groid mechmonstrosity summon"
   },
@@ -120,9 +120,9 @@
    "name": "Last of Deepslate",
    "souls": 240,
    "pos": [
-    52,
-    15,
-    83
+    76,
+    6,
+    104
    ],
    "summon": "groid archaion summon lod; groid archaion wake",
    "arena": {
@@ -155,9 +155,9 @@
    "name": "Draugr Overlord",
    "souls": 240,
    "pos": [
-    76,
-    15,
-    83
+    82,
+    6,
+    104
    ],
    "summon": ""
   },
@@ -166,9 +166,9 @@
    "name": "Ice Sentinel",
    "souls": 260,
    "pos": [
-    46,
-    16,
-    77
+    57,
+    6,
+    94
    ],
    "summon": "groid ei summon ice_sentinel",
    "arena": {
@@ -201,9 +201,9 @@
    "name": "Fire Gargoyle",
    "souls": 260,
    "pos": [
-    82,
-    16,
-    77
+    88,
+    6,
+    97
    ],
    "summon": "groid ei summon fire_gargoyle",
    "arena": {
@@ -236,9 +236,9 @@
    "name": "Minotaur of Asterion",
    "souls": 400,
    "pos": [
-    47,
+    50,
     16,
-    80
+    81
    ],
    "summon": "",
    "arena": {
@@ -250,9 +250,9 @@
    "name": "Dead Horn",
    "souls": 400,
    "pos": [
-    81,
+    78,
     16,
-    80
+    81
    ],
    "summon": ""
   },
@@ -331,9 +331,9 @@
    "name": "Tide Sourcer",
    "souls": 650,
    "pos": [
-    61,
-    23,
-    53
+    45,
+    26,
+    96
    ],
    "summon": ""
   },
@@ -385,9 +385,9 @@
    "name": "Time Eraser",
    "souls": 750,
    "pos": [
-    67,
-    23,
-    53
+    66,
+    21,
+    99
    ],
    "summon": "groid soulslike time_eraser spawn",
    "arena": {
@@ -413,9 +413,9 @@
    "name": "Herobrine",
    "souls": 800,
    "pos": [
-    49,
-    21,
-    55
+    76,
+    26,
+    91
    ],
    "summon": "",
    "arena": {
@@ -427,9 +427,9 @@
    "name": "Null",
    "souls": 800,
    "pos": [
-    79,
-    21,
-    55
+    52,
+    26,
+    91
    ],
    "summon": "",
    "arena": {
@@ -441,9 +441,9 @@
    "name": "Entity 303",
    "souls": 800,
    "pos": [
-    52,
+    62,
     21,
-    52
+    91
    ],
    "summon": "",
    "arena": {
@@ -455,7 +455,7 @@
    "name": "Notch",
    "souls": 850,
    "pos": [
-    76,
+    52,
     21,
     52
    ],
@@ -469,9 +469,9 @@
    "name": "Naeus",
    "souls": 850,
    "pos": [
-    49,
-    30,
-    75
+    76,
+    21,
+    52
    ],
    "summon": "",
    "arena": {
@@ -483,9 +483,9 @@
    "name": "BlackBone",
    "souls": 850,
    "pos": [
-    79,
-    30,
-    75
+    59,
+    25,
+    47
    ],
    "summon": "",
    "arena": {
@@ -498,8 +498,8 @@
    "souls": 1200,
    "pos": [
     48,
-    30,
-    70
+    37,
+    33
    ],
    "world": true,
    "summon": "groid devourer summon"
@@ -509,9 +509,9 @@
    "name": "Thunder King",
    "souls": 0,
    "pos": [
-    50,
-    30,
-    79
+    69,
+    37,
+    18
    ]
   },
   {
@@ -519,9 +519,9 @@
    "name": "Abyssal Warden",
    "souls": 450,
    "pos": [
-    74,
-    19,
-    58
+    83,
+    16,
+    72
    ],
    "summon": "groid wr summon"
   },
@@ -530,9 +530,9 @@
    "name": "The Cruncher",
    "souls": 320,
    "pos": [
-    45,
-    16,
-    72
+    55,
+    15,
+    85
    ],
    "summon": "groid ck summon cruncher",
    "arena": {
@@ -566,9 +566,9 @@
    "name": "Skarrn",
    "souls": 380,
    "pos": [
-    83,
-    16,
-    72
+    73,
+    15,
+    85
    ]
   },
   {
@@ -576,9 +576,9 @@
    "name": "Ice Colossus",
    "souls": 520,
    "pos": [
-    45,
-    18,
-    63
+    54,
+    19,
+    58
    ]
   },
   {
@@ -586,9 +586,9 @@
    "name": "The Deep Mother",
    "souls": 560,
    "pos": [
-    83,
-    18,
-    63
+    74,
+    19,
+    58
    ],
    "terrain": "water"
   },
@@ -597,9 +597,9 @@
    "name": "The Sand Maw",
    "souls": 480,
    "pos": [
-    50,
-    20,
-    59
+    45,
+    18,
+    63
    ],
    "terrain": "sand"
   },
@@ -608,9 +608,9 @@
    "name": "The Ember Heart",
    "souls": 500,
    "pos": [
-    78,
-    20,
-    59
+    83,
+    18,
+    63
    ]
   },
   {
@@ -618,9 +618,9 @@
    "name": "The Trap Crown",
    "souls": 440,
    "pos": [
-    54,
-    19,
-    58
+    45,
+    16,
+    72
    ]
   },
   {
@@ -628,9 +628,9 @@
    "name": "The Exo Mechs",
    "souls": 1300,
    "pos": [
-    80,
-    30,
-    70
+    88,
+    37,
+    22
    ],
    "world": true,
    "summon": "groid exo summon"

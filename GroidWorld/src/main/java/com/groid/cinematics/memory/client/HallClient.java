@@ -211,9 +211,12 @@ public final class HallClient {
             float b = 0.82F + 0.18F * blockX / 15F;                                       // a fight by day: day's light everywhere, a torch still brighter
             float dr = Math.max(c.x, 1.00F * b), dg = Math.max(c.y, 0.90F * b), db = Math.max(c.z, 0.76F * b);
             // the hall: Firelink at dusk. A cool, dim ashen light that falls off indoors, and the candles and the bonfire carrying the warmth.
-            float sky = skyY / 15F, warm = (float) Math.pow(blockX / 15F, 1.35);
-            float amb = 0.16F + 0.46F * sky;
-            float hr = Math.min(1F, amb * 0.86F + warm * 1.05F), hg = Math.min(1F, amb * 0.88F + warm * 0.74F), hb = Math.min(1F, amb * 0.96F + warm * 0.42F);
+            // DS3-dim (2026-11-14, the owner): little ambient where no sky reaches, so the bonfire, the candelabras and Andre's hearth make the pools of light
+            // 2026-11-14 (second pass): the stone was lost in black. A cold blue-grey base where no light reaches (the shape of the hall always reads), the
+            // sky's pale light under the open roof, and firelight steeper and more saturated, so a candle is a warm pool and the bonfire the brightest thing.
+            float sky = skyY / 15F, warm = (float) Math.pow(blockX / 15F, 1.5);
+            float amb = 0.10F + 0.40F * (float) Math.pow(sky, 1.6);
+            float hr = Math.min(1F, amb * 0.78F + warm * 1.22F), hg = Math.min(1F, amb * 0.86F + warm * 0.74F), hb = Math.min(1F, amb * 1.06F + warm * 0.30F);
             // the pale night: a cold dim grey everywhere, the room's amber and its glow-flowers bright against it
             float pw = (float) Math.pow(blockX / 15F, 0.8);
             float pr = Math.min(1F, 0.20F + pw * 1.10F), pg = Math.min(1F, 0.22F + pw * 0.78F), pb = Math.min(1F, 0.25F + pw * 0.45F);

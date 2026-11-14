@@ -1121,6 +1121,46 @@ final class MemoryShots {
      * 5 s), then it is killed: the win counts and the arena is gone. Ends with each new shrine's head, close.
      */
     /** A look from {@code at} toward {@code to}: the player stood there (spectator: no walls in the way of the camera), a frame. */
+    /** A walk through Firelink (tools/memory_hall/hubedit.py): {@code -Pautoshot=firelink}, frames {@code hall_fl_<place>.png} from a player's eye. */
+    static void planFirelink() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            server(p, () -> {
+                p.getInventory().clearContent();
+                flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.TRIAL);
+            });
+            return true;
+        });
+        AutoShot.wait(140);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> p.setGameMode(net.minecraft.world.level.GameType.SPECTATOR));
+            return true;
+        });
+        var f = com.groid.cinematics.memory.Hall.flame();
+        double ox = f.getX() - 64, oy = f.getY() - 9, oz = f.getZ() - 71;   // the structure's corner: points below are its own coordinates
+        double[][][] tour = {
+                {{60.5, 8.6, 136.5}, {60.5, 9, 120}},     // the graves on the way up
+                {{64.5, 11.6, 121.5}, {64.5, 11, 104}},   // in at the doors
+                {{58.5, 7.6, 106.5}, {42, 7, 97}},        // the west hall
+                {{51.5, 7.6, 100.5}, {46.5, 7, 98.5}},    // the Handmaid's alcove
+                {{70.5, 7.6, 104.5}, {86, 7, 92}},        // the east hall
+                {{85.5, 7.6, 82.5}, {87.5, 7, 76.5}},     // Andre's forge
+                {{64.5, 13.6, 86.5}, {64.5, 9, 71.5}},    // up to the bonfire
+                {{64.5, 10.6, 76.5}, {64.5, 9.5, 71.5}},  // the bonfire close
+                {{64.5, 17.6, 88.5}, {46, 17, 70}},       // the gallery
+                {{64.5, 26.6, 49.5}, {64.5, 26, 41}},     // the thrones
+                {{66.5, 26.6, 47.5}, {69.5, 25.5, 45.5}}, // the Fire Keeper's place
+                {{58.5, 39.6, 29.5}, {88, 38, 22}},       // the bridge
+        };
+        String[] names = {"graves", "doors", "west", "handmaid", "east", "andre", "approach", "bonfire", "gallery", "thrones", "keeper", "bridge"};
+        for (int i = 0; i < tour.length; i++)
+            look("fl_" + names[i], new double[]{ox + tour[i][0][0], oy + tour[i][0][1], oz + tour[i][0][2]}, new double[]{ox + tour[i][1][0], oy + tour[i][1][1], oz + tour[i][1][2]});
+        AutoShot.step((mc, p) -> {
+            mc.stop();
+            return true;
+        });
+    }
+
     private static void look(String name, double[] at, double[] to) {
         AutoShot.step((mc, p) -> {
             server(p, () -> {

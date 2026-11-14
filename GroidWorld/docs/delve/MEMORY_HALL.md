@@ -56,7 +56,20 @@ One block (v2: the 3x3 stepped plinths are gone): a lodestone, used to choose th
 and what the altar shows you in fire, never words: not yet beaten, a faint shimmer in the colour of the orb it takes (brighter while you hold one that
 fits); beaten, soul fire; beaten Ascended, violet. A sealed altar holds a chain and shows nothing.
 
-## Light, sky and music (v2)
+## Firelink, second pass (2026-11-14, 0.236.0)
+
+The shrine as Dark Souls III's: one cold grey stone, warm only where fire is. All in `hubedit.py` (re-run it; no altar moves, it runs after the layout):
+- **Stone** (`stone()`): the voxeliser's ~400 patterned lodestones in walls and floors to chiseled stone bricks (a lodestone is an altar, nothing
+  else may look like one); its red brick and granite roof to weathered slate (deepslate tiles, cracked in patches); the low halls' mud and dirt floors
+  to flagstone; the grounds outside to the Cemetery of Ash: grey ash and scorched earth with ash thistle, the brown debris drifted over with ash.
+- **The thrones** (`build_thrones`): each Lord's altar is a seat under a tall polished-deepslate back with a hood, the Soul of Cinder's tallest in the
+  middle, deepslate arms with candles between them.
+- **Light**: the bonfire's warmth carried up the bowl by hidden light in two rings (11 near, 8 at the rim: `bonfire_glow`); standing candelabras
+  against the walls about ten blocks apart through the whole shrine, never where an altar or a set piece is, each checked reachable (`candelabras`).
+  The lightmap (`HallClient.Sky`): a cool blue-grey floor so the stone always reads, the open roof's pale light, firelight steeper and more
+  saturated. Checked by `-Pautoshot=firelink` (a twelve-frame tour: graves, doors, both halls, Handmaid, Andre, the bowl, gallery, thrones, Keeper, bridge).
+
+## Light, sky and music (v2; the hall itself is ashen dusk since 0.231.0, above)
 
 The memory dimension stays night (the Delve and the Labyrinth want it). In the hall and the air round it (`memory/client/HallClient`, through the dimension's
 own effects `groidcinematics:memory`) it is golden hour: a low warm sun in the west with a wide halo, long lit streaks of cloud, day's light everywhere (the

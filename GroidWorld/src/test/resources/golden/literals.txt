@@ -9131,6 +9131,7 @@
 1	and the column will walk until it finds a village.
 1	and ventory
 1	andesite
+1	andre
 1	angle
 2	anglopine
 1	anglopine_dead
@@ -9610,6 +9611,7 @@
 1	appreciate it
 1	appreciate you
 1	appreciate you bro
+1	approach
 1	aptrgangr
 3	aqua
 1	aqua_affinity
@@ -10992,6 +10994,7 @@
 1	bone_block_top
 1	bone_meal
 22	bones
+1	bonfire
 1	bonusDamage
 1	boogie
 2	bookmark
@@ -11153,6 +11156,7 @@
 2	bredda
 1	breed
 2	breh
+1	bridge
 1	bridge_troll
 1	briefly during a charge; the deeper he goes the harder he climbs out.
 1	brig
@@ -13200,6 +13204,7 @@
 4	door_name
 2	door_realm
 1	door_smoke
+1	doors
 1	doors_remembrance.png
 1	doors_start.png
 1	dormant
@@ -13488,7 +13493,7 @@
 1	easeOut
 4	easing
 3	easingArgs
-5	east
+6	east
 1	easter_bunny_spawn_egg_blacklist
 6	eat
 2	ebony_arrow
@@ -14704,6 +14709,7 @@
 1	firebolt_projectile
 3	firefly
 1	firegargoylebosstexture
+3	firelink
 3	firelink_greatsword
 1	fires all three gravity beams
 1	fires the blue gravity beam (grab and throw)
@@ -14730,6 +14736,7 @@
 1	fix_test
 6	fixed
 1	fixstats
+1	fl_
 9	flag
 2	flags
 32	flame
@@ -15137,6 +15144,7 @@
 1	gait_lift
 1	gait_swing
 8	gale
+1	gallery
 2	gallop
 1	galloping
 1	game
@@ -15639,7 +15647,7 @@
 2	grave_chill
 4	grave_construct
 2	gravel
-1	graves
+2	graves
 1	graveyard
 15	gravitic_upheaval
 1	gravity
@@ -16652,6 +16660,7 @@
 3	hand_itemR
 1	hand_r1
 1	hand_r2
+1	handmaid
 2	hang
 1	hang around
 4	hanging
@@ -18125,6 +18134,7 @@
 1	keep picking up for me again
 1	keep this spot
 3	keep_
+1	keeper
 3	keeprooms
 1	keeps
 1	kek
@@ -25825,7 +25835,7 @@
 2	throne_breaker
 2	throne_grasp
 1	thronebreaker
-2	thrones
+3	thrones
 4	through
 1	through by heavy hits. Does nothing while armor is 0.
 1	through the player constantly. Lasers, fireballs and Cosmic Flame are
@@ -27094,7 +27104,7 @@
 1	wesk
 1	wesp
 1	wesper
-6	west
+7	west
 2	west_to_east_quick_slash
 1	west_to_east_slash
 1	west_to_southwest
