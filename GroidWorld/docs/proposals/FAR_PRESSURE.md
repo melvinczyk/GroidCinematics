@@ -27,9 +27,10 @@ the Delve is a run. The far lands are the *open* test: the same capped band as t
 Reasons to go (each must be something nothing else offers):
 
 1. **The orb** (decided). The key to Memories, so to Artifact, Heirloom and Esoteric. Keep it, but a trip should yield more than one thing, so the orb is not the whole point.
-2. **Beast parts that bias reforging** (proposed). Reforging is a reroll; a part from a beast pushes the next reroll toward that beast's affix family (a lightning beast toward lightning and speed, a burrower toward
-   armor-break). Hunting becomes *build crafting*: you go for the Zinogre because your build wants it. This answers "why hunt a beast" without making dens loot rooms (owner, 2026-11-14: the fight is the reward;
-   a part is the proof of the kill, not treasure). Open: does the owner accept parts at all, or keep the kill itself as the only reward (trophy, ledger, website)?
+2. **Beasts, hunted by name** (owner, 2026-11-14: lean on the hunt). Beasts respawn from their dens (section 6), so a hunt is something you can come back to, and you can go after one *specific* beast.
+   **Beast parts that attune gear** (proposed): the parts bias reforging. Reforging is a reroll; a part from a beast pushes the next reroll toward that beast's affix family (a lightning beast toward lightning and speed, a burrower toward
+   armor-break), and attunes the new rungs' primordial affixes (section 2). Hunting becomes *build crafting*: you go for the Zinogre because your build wants it. A part is the proof of the kill, not treasure:
+   dens still hold no chests (owner, 2026-11-14). Open: parts accepted? (the owner is "not so sure"; kill-only stays the fallback.)
 3. **Contracts** (the pack has Bountiful): a board names a beast or a ring and a time; what pays is standing and the right to be asked again, not a bigger number.
 4. **Outposts** (proposed). Waystones are blocked far out, so the only anchor is one the players build: a beacon that extends the safe zone and doubles as the extraction point (section 4). Pushing a ring
    outward is a project a server can share.
@@ -48,6 +49,16 @@ Beyond the far border (Overworld 25,000, Nether and End by their own `orbFar*` d
 - **A soft curve on damage and armor**: past a knee the value grows slowly, so better gear still feels better, but a 5,000-damage build and a 600-damage build land within about 2x of each other.
   A hard cap on damage would make every item above it dead.
 - Gear is never changed or removed; the clamp is an effective value, not a rewrite. Leaving the zone ends it at once.
+
+**The ceiling ladder** (decided 2026-11-14). The clamp is not one number: it has a ceiling per rung of gear, so the new tiers are a real upgrade out there and stay bounded.
+Ancient sets the base band; each rung above (Artifact, Heirloom, Esoteric) raises the ceilings a small, fixed step (starting values 10 to 15% each, so the top is at most about 1.5x the bottom).
+Foes are tuned to the middle of that range and stagger is the equalizer, so an Ancient player can still fight everything and an Esoteric player is better, never untouchable.
+The ceiling follows the *worn gear's* highest rung (a set bonus of sorts), not the sum, so mixing cannot stack past it.
+Numbers are clamped; **verbs are not**: abilities, mobility and utility are never capped, and the new rungs are where far-only verbs live:
+- **Primordial affixes** (owner's word, 2026-11-14), found only on the new rungs and working only in the far lands: break and stagger bonuses, ring-hazard resistances, tracking sense, a parry window,
+  an extraction channel, gems that change a move instead of adding damage. They are what you are upgrading *for* out there.
+- **Outside the far lands nothing is clamped.** The new rungs are simply stronger gear there (Delve, bosses, farming), and the Mythic boss route to Fabled is unchanged.
+- **Rings gate by resistance, not damage** (section 5): ring 2 asks for a rung of resistance, so getting through takes a loadout.
 
 **The mob band.** Far mobs, beasts and calamities are authored for the clamped player: a common foe dies in about 8 to 15 hits and can take roughly a third of your health in two mistakes; a miniboss
 (beast-class) 3 to 5 minutes of phases; a calamity a long fight of rounds, never a health bar. No far foe scales its health with distance past the border. Distance adds **rules**, not numbers (section 5).
@@ -91,18 +102,36 @@ Concentric rings past the border (25k, 35k, 50k are placeholders). Each adds one
 ember rain (fire resistance or shelter), null storms (no healing while one passes), a drowned ring (breathing and swimming gear), thin air (no fliers), a quiet ring (no sound cues, so the telegraphs are visual).
 Pacts and curses from the Delve are the same grammar and can be borrowed outright.
 
-## 6. Beasts and calamities in the band
+## 6. The hunt: beasts, parts, wounds, respawn
 
-The 19 den beasts, 12 roamers and 20 calamities (BEAST_ECOLOGY) are authored for the clamped player, like the memory bosses: a fixed fight, real moves, no scaling sponge.
-Dens exist so there is a place to be hunted from; beasts are hostile to everything and terrorise the land round them (`Temper`). A calamity is a server event rather than a fight you walk into; how it is handled is open.
+The 19 den beasts, 12 roamers and 20 calamities (BEAST_ECOLOGY) are authored for the clamped player: fixed fights with real moves and phases, no scaling sponge. They are the *point* of the far lands, so the fight has a shape:
+
+- **Commit and punish.** Every big move is a commitment with a recovery; the beast is hittable in the openings. Fights are 3 to 6 minutes in 3 or 4 phases, each a different pattern, not a bigger number.
+- **Parts.** Built already (`BeastParts`, `BeastRig`, 0.197.0): weak (x1.5) and armored (x0.45) zones on the model's own bones, breakable zones that flinch it, remove armor and enrage it. The overhaul extends this:
+  - **A visible state per part**: a damage readout the player can see on the beast itself (cracks, a shredded wing, a bleeding foreleg, a hurt bar per part on the lock-on), so a hit says what it did.
+  - **A stance meter** per beast that parts feed; full means a stagger and a long opening. A broken part also removes the moves that used it (a broken tail stops the sweep, a broken head stops the breath).
+  - **Wounds persist.** A broken part stays broken for that hunt, so the fight changes as you win it; the beast fights differently at the end than at the start.
+- **Limp, flee, heal.** Under a threshold (or with a leg broken) the beast limps, then retreats to its den or another spot to recover; the hunt continues with a chase, tracks and blood. Not a wall of health but a second act.
+- **Dens respawn** (decided 2026-11-14). A den respawns its resident on a long timer (hours, a value to tune), with signs beforehand (the remains stir, tracks return) so a returning player can read that it is back.
+- **Random variants** (decided 2026-11-14). Each time a den respawns its beast, it rolls a **variant** at random: an extra move set or a changed element (an Elder, a Frenzied, a Frostbound), never more health. A hunt is never the same fight twice, and you can go after a variant by name.
+- **Hunting by name.** Evidence (tracks, kills, scorch) and a den's position let you go after a specific beast; the field guide records what you have felled and which variants.
+- **Calamities** are a server event rather than a walk-in fight; how they are handled is open (section 7).
+
+### Animation scope (owner: "maybe 30+ per beast")
+
+Thirty per beast across 51 beasts is about 1,500 clips; that is not the goal, but a beast that *reads* as alive needs about that many *states*. The way to get there: build them in layers, with `tools/beastanim.py`.
+- **Authored per beast**, about 8 to 12: its attacks and its signature moves.
+- **Shared kit per body type** (quadruped, biped, winged, serpent, aquatic), tuned per beast: turns, run, limp (3: left, right, hind), stagger (light, heavy), flinch (front, left, right), knockdown and get-up, roar, flee, heal and rest at the den, den entry and exit, idle variants (sniff, scratch, scan), eating a kill. Eighteen or so, generated from templates with per-beast keys.
+- **Order**: the 19 den beasts first, the 12 roamers get the shared kit and a few authored, calamities are bespoke. A beast ships when its attacks and its reaction set (flinch, stagger, limp, knockdown) are done; the idle variants come last.
+- Reactions come before attacks: a beast with 10 attacks and no flinch still feels like a sponge.
 
 ## 7. Open questions
 
 1. Do beast parts (section 1, reason 2) fit, or is the kill the only reward?
-2. How many stats are hard-clamped? The Duel clamps many; the far lands should clamp fewer, or players will feel the Memory Hall everywhere.
+2. How many stats are hard-clamped? The Duel clamps many; the far lands should clamp fewer, or players will feel the Memory Hall everywhere. How wide is the ladder (10 to 15% a rung)?
 3. New roster or the existing leveled mobs? Reusing is cheap but the existing mobs only get behavior if we add it.
 4. Does Far Pressure apply to the Nether and End far zones from day one, or Overworld first?
-5. Calamities: world event, a den-like lair, or summoned?
+5. Calamities: world event, a den-like lair, or summoned? Respawn timer length, and which parts of a variant roll are shared across a server?
 6. Extraction: beacon only, or also a consumable (a "Recall") with a channel the Revenant can interrupt?
 
 ## 8. Implementation notes (later)
