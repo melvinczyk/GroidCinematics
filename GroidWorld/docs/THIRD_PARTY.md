@@ -55,6 +55,23 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   the venom and despair shelters), plus the four fire blocks they set, four effects and eight particles. Seven procedures FernFlower could not decompile (`new Vec3; .<init>`:
   the jump and dash moves) were decompiled with CFR instead. Not ported: items (so no drops: loot is Groid's), the Citadel Guardian, the Marble Extruder, the rest of the mod.
   `/groid cf summon agony_soul|marble_guardian|deep_darkest_spawn|deep_darkest_spawn_two`, `/groid cf cleanup`; dev frames `-Pautoshot=portedmem`.
+- **Ember and Icicle** (0.2.4, MCreator, All Rights Reserved; used on the owner's instruction for the private pack, 2026-11-13): two memory bosses ported 1:1
+  with their own AI, `added/ember`, ids `groidcinematics:ei_*`, by `tools/port_memory_mobs.py ember`: the **Ice Sentinel** (its shield, missiles, spike bombs,
+  ice beam, high spikes, blizzard; Cryo) and the **Fire Gargoyle** (magma balls and beam, fire tornado, meteors, the ancient flame circle; Eternal Flame), their
+  particles, sounds, the Cryo screen frost, the Absolute and CC Resistance attributes on the two bosses. Their arenas (`tools/port_ember_arenas.py`): the vault's
+  room C8 (the round chamber the Sentinel guards) and the cathedral's great hall, cut out of the mod's dungeons block for block with the twenty blocks they
+  are built of (`ei_*`, no items). Cut (HAND stubs): the vault's encounter scope (rooms, scanners, spawners, rewards, resets: `CryosCombatScope`), the boss
+  music, the Gargoyle's item rewards, the statues that wake them (a memory starts mid-fight), the elemental reactions (only the mod's weapons set them off),
+  the rest of the mod. `/groid ei summon ice_sentinel|fire_gargoyle`, `/groid ei cleanup`.
+- **Legendary Bosses** by doorlegends (0.12.0-beta, All Rights Reserved; on the owner's instruction for the private pack, 2026-11-13): the six legends as memory
+  bosses, `added/legend`, ids `groidcinematics:lb_*`, by `tools/port_legendary.py`: **Herobrine, Notch, Null, Entity 303, Naeus, BlackBone**, every move,
+  phase and death scene of theirs, what they summon (Entity 303's clones and minis, Naeus's Dread Skeletons and Grasp, Herobrine's bedrock skulls), their
+  effects (Bound, Grounded, Erased, Deep Wound, Scorch, Soul Burn), particles and FX, the weapons in their hands (display items only), the flight lock, the
+  heavy-hit cap, Null's stash. **Their framework is not ported** (the owner's call, 2026-11-13): AbstractLegendBoss is our `LegendBoss`, ActionController
+  ours on GeckoLib's controller, the config fixed in `LegendRules` (numbers: the Memory Duel's), the Monument's trial our `arena/LegendArena` (the
+  Monument built for one fight; awakening, leash, seal and each legend's Domain kept). Cut: summoning rituals and offerings, monument progress, the
+  showcase/director tools, the defeat and victory scenes, BlackBone's surfacing cutscene, the custom boss bars, the items, the structure's worldgen.
+  `/groid lb summon <legend>`, `/groid lb arena <legend>`, `/groid lb cleanup`.
 - **Anka Mobs** by Lenf, shuixingshow, maple_leaf (2.1, All Rights Reserved, with permission): the Ancient Wraith and his Soul Skeletons, in
   `compat/vzling/wraith` (built on vzling, loaded only with it). No altar, tokens, treasure chest, music, black hole shader or squash mixins. `/groid wraith summon|cleanup`.
 

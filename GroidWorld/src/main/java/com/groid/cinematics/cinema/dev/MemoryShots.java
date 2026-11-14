@@ -975,6 +975,136 @@ final class MemoryShots {
         });
     }
 
+    private static net.minecraft.core.BlockPos newArena;
+    private static final String[] NEW_BOSSES = System.getProperty("groidcine.duelnew", "Ice Sentinel,Fire Gargoyle,Herobrine,Notch,Null,Entity 303,Naeus,BlackBone").split(",");
+
+    /**
+     * The second batch of memory bosses (Ember and Icicle, Legendary Bosses; docs/delve/MEMORY_HALL.md): {@code -Pautoshot=duelnew [-Dgroidcine.duelnew=Herobrine,...]}.
+     * Each is chosen at its shrine and fought in its own arena (the Ice Sentinel's vault chamber, the Fire Gargoyle's cathedral hall, a legend's Monument):
+     * the player is kept from harm and watches it fight for 20 seconds (frames {@code duelnew_<boss>_<n>.png}, the log line {@code [duelnew]} each
+     * 5 s), then it is killed: the win counts and the arena is gone. Ends with each new shrine's head, close.
+     */
+    static void planDuelNew() {
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            server(p, () -> {
+                p.getInventory().clearContent();
+                p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
+                p.getInventory().setItem(1, com.groid.cinematics.memory.Orbs.stack(OrbTier.ARTIFACT, false));
+                for (int i = 0; i < 12; i++) p.getInventory().add(com.groid.cinematics.memory.Orbs.stack(i < 4 ? OrbTier.ARTIFACT : OrbTier.ESOTERIC, false));
+                p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.TRIAL);
+            });
+            return true;
+        });
+        AutoShot.wait(120);
+        AutoShot.step((mc, p) -> {
+            server(p, () -> {
+                check("new: in the hall", flag && com.groid.cinematics.memory.Hall.in(p));
+                for (var s : com.groid.cinematics.memory.Hall.shrines())                     // every tier below IV beaten: the new shrines open
+                    if (s.boss() != null && !s.tier().equals("IV") && !s.tier().equals("W") && !s.tier().equals("S")) com.groid.cinematics.memory.Hall.devWin(p, s.boss());
+                for (String n : NEW_BOSSES) check("new: " + n + " has a live shrine", net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.containsKey(shrine(n.trim()).boss()));
+            });
+            return true;
+        });
+        for (String raw : NEW_BOSSES) {
+            String who = raw.trim(), tag = who.toLowerCase().replace(' ', '_');
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    p.removeAllEffects();
+                    var s = shrine(who);
+                    p.teleportTo(s.at().getX() + 0.5, s.at().getY(), s.at().getZ() + 2.5);
+                    com.groid.cinematics.memory.Hall.use(p, s.at());
+                    com.groid.cinematics.memory.Hall.use(p, s.at());
+                    check("new: " + who + ": the fight began", com.groid.cinematics.memory.Hall.fighting(p));
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 60, 4, false, false));
+                });
+                return true;
+            });
+            AutoShot.wait(110);                                                            // a legend steps out of its statue after ~3 s
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    var b = hallBoss(p);
+                    check("new: " + who + ": the boss is there (" + (b == null ? "-" : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(b.getType())) + ")", b != null && com.groid.cinematics.memory.Duel.isBoss(b));
+                    boolean floored = false;                                                // a slam may have the player airborne: a floor within six blocks
+                    for (int d = 1; d <= 6 && !floored; d++) floored = !p.serverLevel().getBlockState(p.blockPosition().below(d)).isAir();
+                    check("new: " + who + ": the player stands on ground", floored);
+                    newArena = p.blockPosition();
+                });
+                return true;
+            });
+            for (int i = 0; i < 4; i++) {
+                int n = i;
+                AutoShot.wait(100);
+                AutoShot.step((mc, p) -> {
+                    server(p, () -> {
+                        var b = hallBoss(p);
+                        if (b == null) return;
+                        double dx = b.getX() - p.getX(), dz = b.getZ() - p.getZ();
+                        float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz)), pitch = (float) -Math.toDegrees(Math.atan2(b.getY() + b.getBbHeight() * 0.6 - p.getEyeY(), Math.sqrt(dx * dx + dz * dz)));
+                        p.connection.teleport(p.getX(), p.getY(), p.getZ(), yaw, pitch);
+                        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 60, 4, false, false));
+                        GroidCinematics.LOG.info("[duelnew] {} t{}: hp {}/{}, {} blocks off, target {}", who, n, (int) b.getHealth(), (int) b.getMaxHealth(), (int) Math.sqrt(dx * dx + dz * dz),
+                                b instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null ? m.getTarget().getName().getString() : "none");
+                    });
+                    return true;
+                });
+                AutoShot.wait(4);
+                AutoShot.step((mc, p) -> {
+                    AutoShot.grab(mc, "duelnew_" + tag + "_" + n + ".png");
+                    return true;
+                });
+            }
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    var b = hallBoss(p);
+                    if (b != null) {
+                        com.groid.cinematics.core.caps.DamageCaps.uncapped(() -> b.setHealth(0));
+                        b.die(p.damageSources().playerAttack(p));
+                    }
+                });
+                return true;
+            });
+            AutoShot.wait(20 * 16);                                                        // a legend's death cinematic plays out before it is gone
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    check("new: " + who + ": won, back at the Flame", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.wins(p, shrine(who).boss()) >= 1);
+                    check("new: " + who + ": its arena is cleared", newArena != null && p.serverLevel().getBlockState(newArena.below()).isAir());
+                    check("new: " + who + ": no boss left behind", hallBoss(p) == null);
+                    if (com.groid.cinematics.memory.Hall.fighting(p)) {                     // a death that never came: end it so the next one runs
+                        var b = hallBoss(p);
+                        if (b != null) b.discard();
+                    }
+                });
+                return true;
+            });
+            AutoShot.wait(80);
+        }
+        for (String raw : NEW_BOSSES) {                                                     // the new floating heads, close
+            String who = raw.trim();
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    var s = shrine(who);
+                    var lvl = p.serverLevel();
+                    for (int[] d : new int[][]{{0, 3}, {3, 0}, {0, -3}, {-3, 0}, {0, 4}, {4, 0}, {0, -4}, {-4, 0}}) {
+                        var q = s.at().offset(d[0], 0, d[1]);
+                        if (lvl.getBlockState(q).isAir() && lvl.getBlockState(q.above()).isAir() && lvl.getBlockState(q.below()).isSolid()) {
+                            double dx = s.at().getX() - q.getX(), dz = s.at().getZ() - q.getZ();
+                            p.connection.teleport(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, (float) Math.toDegrees(Math.atan2(-dx, dz)), (float) -Math.toDegrees(Math.atan2(1.2, Math.sqrt(dx * dx + dz * dz))));
+                            break;
+                        }
+                    }
+                });
+                return true;
+            });
+            AutoShot.wait(30);
+            AutoShot.step((mc, p) -> {
+                AutoShot.grab(mc, "duelnew_head_" + who.toLowerCase().replace(' ', '_') + ".png");
+                return true;
+            });
+        }
+    }
+
     /** The delve's own keep rooms, one at a time: {@code -Pautoshot=keeprooms}, frames {@code keep_<room>_a|b.png} (from the doorway, from up high). */
     static void planKeepRooms() {
         AutoShot.step((mc, p) -> {

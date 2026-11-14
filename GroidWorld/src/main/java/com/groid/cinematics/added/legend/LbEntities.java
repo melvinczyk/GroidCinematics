@@ -41,6 +41,7 @@ public final class LbEntities {
         e.put(NULL.get(), NullEntity.createAttributes().build());
         e.put(NOTCH.get(), NotchEntity.createAttributes().build());
         e.put(NAEUS.get(), NaeusEntity.createAttributes().build());
+        e.put(NAEUS_GRASP.get(), NaeusGraspEntity.createAttributes().build());
         e.put(BLACKBONE.get(), BlackBoneEntity.createAttributes().build());
         e.put(DREAD_SKELETON.get(), DreadSkeletonEntity.createAttributes().build());
     }

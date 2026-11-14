@@ -138,6 +138,76 @@
    "summon": ""
   },
   {
+   "tier": "II",
+   "boss": "groidcinematics:ei_ice_sentinel",
+   "name": "Ice Sentinel",
+   "pos": [
+    64,
+    18,
+    118
+   ],
+   "summon": "groid ei summon ice_sentinel",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:ember/ice_sentinel_arena",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     63,
+     39,
+     63
+    ],
+    "player": [
+     31,
+     51
+    ],
+    "boss": [
+     31,
+     31
+    ],
+    "boss_inside": false
+   }
+  },
+  {
+   "tier": "II",
+   "boss": "groidcinematics:ei_fire_gargoyle",
+   "name": "Fire Gargoyle",
+   "pos": [
+    63,
+    28,
+    99
+   ],
+   "summon": "groid ei summon fire_gargoyle",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:ember/fire_gargoyle_arena",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     99,
+     33,
+     101
+    ],
+    "player": [
+     50,
+     80
+    ],
+    "boss": [
+     50,
+     51
+    ],
+    "boss_inside": false
+   }
+  },
+  {
    "tier": "III",
    "boss": "groidcinematics:asterion_minotaur",
    "name": "Minotaur of Asterion",
@@ -248,63 +318,97 @@
    "summon": "groid devourer summon"
   },
   {
-   "tier": "S",
-   "boss": "",
-   "name": "Thunder King",
-   "pos": [
-    64,
-    18,
-    118
-   ]
-  },
-  {
-   "tier": "S",
-   "boss": "",
+   "tier": "IV",
+   "boss": "groidcinematics:lb_herobrine",
    "name": "Herobrine",
    "pos": [
     57,
     19,
     110
-   ]
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "herobrine"
+   }
   },
   {
-   "tier": "S",
-   "boss": "",
+   "tier": "IV",
+   "boss": "groidcinematics:lb_notch",
    "name": "Notch",
    "pos": [
     49,
     20,
     107
-   ]
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "notch"
+   }
   },
   {
-   "tier": "S",
-   "boss": "",
+   "tier": "IV",
+   "boss": "groidcinematics:lb_null",
    "name": "Null",
-   "pos": [
-    65,
-    28,
-    100
-   ]
-  },
-  {
-   "tier": "S",
-   "boss": "",
-   "name": "Entity 303",
    "pos": [
     58,
     28,
     100
-   ]
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "null"
+   }
   },
   {
-   "tier": "S",
-   "boss": "",
-   "name": "Ice Sentinel",
+   "tier": "IV",
+   "boss": "groidcinematics:lb_entity_303",
+   "name": "Entity 303",
    "pos": [
     51,
     26,
     100
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "entity_303"
+   }
+  },
+  {
+   "tier": "IV",
+   "boss": "groidcinematics:lb_naeus",
+   "name": "Naeus",
+   "pos": [
+    51,
+    17,
+    117
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "naeus"
+   }
+  },
+  {
+   "tier": "IV",
+   "boss": "groidcinematics:lb_blackbone",
+   "name": "BlackBone",
+   "pos": [
+    43,
+    20,
+    102
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "blackbone"
+   }
+  },
+  {
+   "tier": "S",
+   "boss": "",
+   "name": "Thunder King",
+   "pos": [
+    58,
+    18,
+    115
    ]
   }
  ]

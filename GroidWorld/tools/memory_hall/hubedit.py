@@ -129,8 +129,11 @@ ROSTER = [  # tier, boss entity id, label, shrine theme
     ("IV", "groidcinematics:soul_of_cinder", "Soul of Cinder", "cinder"), ("IV", "groidcinematics:nightlord", "Nightlord", "night"),
     ("IV", "groidcinematics:abyssal_corrupter", "Tide Sourcer", "tide"), ("IV", "groidcinematics:time_eraser", "Time Eraser", "time"),
     ("W", "groidcinematics:devourer_head", "Devourer of Gods", "void"),
-    ("S", "", "Thunder King", "sealed"), ("S", "", "Herobrine", "sealed"), ("S", "", "Notch", "sealed"), ("S", "", "Null", "sealed"),
-    ("S", "", "Entity 303", "sealed"), ("S", "", "Ice Sentinel", "sealed"),
+    ("II", "groidcinematics:ei_ice_sentinel", "Ice Sentinel", "frost"), ("II", "groidcinematics:ei_fire_gargoyle", "Fire Gargoyle", "ember"),
+    ("IV", "groidcinematics:lb_herobrine", "Herobrine", "legend"), ("IV", "groidcinematics:lb_notch", "Notch", "legend"),
+    ("IV", "groidcinematics:lb_null", "Null", "legend"), ("IV", "groidcinematics:lb_entity_303", "Entity 303", "legend"),
+    ("IV", "groidcinematics:lb_naeus", "Naeus", "legend"), ("IV", "groidcinematics:lb_blackbone", "BlackBone", "legend"),
+    ("S", "", "Thunder King", "sealed"),
 ]
 # one pedestal per tier, in the hall's own stone with the tier's accent: base, base corners, steps (a stairs block id), the stone (right-clicked),
 # corner posts, the lights on them
@@ -204,8 +207,10 @@ if __name__ == "__main__":
         "W": lambda p: True,
         "S": lambda p: p[2] >= 100 and p[1] <= 28,
     }
-    for tier, zone in TIER_ZONE.items():
-        who = [r for r in ROSTER if r[0] == tier]
+    groups = [(t, z, [r for r in ROSTER if r[0] == t and r[3] != "legend"]) for t, z in TIER_ZONE.items()]
+    groups.insert(-1, ("L", "path", [r for r in ROSTER if r[3] == "legend"]))   # the six legends (tier IV) together on the cliff path, before the sealed
+    RULE["L"] = RULE["S"]
+    for tier, zone, who in groups:
         c = [(o, p) for o, p in pads(B, zone) if RULE[tier](p)]
         c.sort(reverse=True)
         got = []
@@ -234,7 +239,7 @@ if __name__ == "__main__":
         elif tier == "W":
             if c: got = [max((p for o, p in c), key=lambda p: p[1])]; used += got
         else:
-            space = {"I": 9, "II": 7, "IV": 5, "S": 7}[tier]
+            space = {"I": 9, "II": 7, "IV": 5, "S": 7, "L": 7}[tier]
             for o, p in c:
                 if ok(p) and all(abs(p[0]-q[0]) + abs(p[2]-q[2]) >= space for q in got):
                     got.append(p); used.append(p)
