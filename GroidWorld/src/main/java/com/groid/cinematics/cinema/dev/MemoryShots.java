@@ -1111,7 +1111,8 @@ final class MemoryShots {
     }
 
     private static net.minecraft.core.BlockPos newArena;
-    private static final String[] ARENA_BOSSES = {"Last of Deepslate", "Soul of Cinder", "Abyss Watcher", "Lothric", "Time Eraser", "Nightlord", "Minotaur of Asterion", "Devourer of Gods"};
+    private static final String[] ARENA_BOSSES = {"Last of Deepslate", "Soul of Cinder", "Abyss Watcher", "Lothric", "Time Eraser", "Nightlord", "Minotaur of Asterion", "Devourer of Gods",
+            "Mech Monstrosity", "Dead Horn", "Abyssal Warden", "The Exo Mechs"};   // the authored arenas (tools/memory_hall/authored.py)
     private static final String[] NEW_BOSSES = System.getProperty("groidcine.duelnew", "Ice Sentinel,Fire Gargoyle,Herobrine,Notch,Null,Entity 303,Naeus,BlackBone").split(",");
 
     /**
@@ -1296,7 +1297,7 @@ final class MemoryShots {
         duels(NEW_BOSSES, "duelnew");
     }
 
-    /** The memory bosses' themed arenas (tools/memory_hall/arenas.py): {@code -Pautoshot=arenas}, each fought as in {@link #planDuelNew}; frames {@code arena_<boss>_<n>.png}. */
+    /** The memory bosses' own and authored arenas (docs/proposals/MEMORY_ARENAS.md): {@code -Pautoshot=arenas}, each fought as in {@link #planDuelNew}; frames {@code arena_<boss>_<n>.png}. */
     static void planArenas() {
         duels(ARENA_BOSSES, "arena");
     }
@@ -1339,8 +1340,8 @@ final class MemoryShots {
             });
             AutoShot.wait(110);                                                            // a legend steps out of its statue after ~3 s
             int[] waited = {0};
-            AutoShot.step((mc, p) -> {                                                     // a ritual or an arena's own script can take longer: up to 40 s more
-                if (hallBoss(p) != null || ++waited[0] > 20 * 40) return true;
+            AutoShot.step((mc, p) -> {                                                     // a ritual or an arena's own script can take longer: up to 70 s more (a world arena's placing can lag the server)
+                if (hallBoss(p) != null || ++waited[0] > 20 * 70) return true;
                 if (waited[0] % 100 == 1) server(p, () -> {                               // step toward the arena's centre, as a player would, so its markers wake
                     var c = com.groid.cinematics.memory.Hall.devArena(p);
                     if (c != null && p.distanceToSqr(c.getX(), p.getY(), c.getZ()) > 36) {
@@ -1397,7 +1398,7 @@ final class MemoryShots {
             AutoShot.step((mc, p) -> {
                 server(p, () -> {
                     check("new: " + who + ": won, back at the Flame", !com.groid.cinematics.memory.Hall.fighting(p) && com.groid.cinematics.memory.Hall.wins(p, shrine(who).boss()) >= 1);
-                    check("new: " + who + ": its arena is cleared", newArena != null && p.serverLevel().getBlockState(newArena.below()).isAir());
+                    check("new: " + who + ": its arena is cleared (" + newArena + ": " + (newArena == null ? "-" : p.serverLevel().getBlockState(newArena.below())) + ")", newArena != null && p.serverLevel().getBlockState(newArena.below()).isAir());
                     check("new: " + who + ": no boss left behind", hallBoss(p) == null);
                     var left = hallBoss(p);
                     if (left != null) GroidCinematics.LOG.info("[duelnew] {} left: {} hp {}, alive {}, dying {}, removed {}, same kind near {}", who, left.getUUID(),
