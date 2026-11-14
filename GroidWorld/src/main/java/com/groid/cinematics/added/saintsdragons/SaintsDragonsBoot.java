@@ -21,8 +21,8 @@ import net.minecraftforge.registries.RegistryObject;
 /**
  * GROID: the Latcher, the Winged and the Whettled, the Draconian Swarm from Saint's Dragons by Leon Saint (MIT, 0.9.88; docs/notices/NOTICE-saintsdragons.txt), ported
  * alone: none of its dragons, items, the Draconian Nucleus that summoned them in waves, nor its config. They belong to the world after Azazel (the null mobs
- * that come through the cracks: docs/proposals/POST_AZAZEL.md). TODO(post-azazel): nothing spawns them yet. They are registered, rendered and fight, but
- * have no natural spawns, no cracks, no wave logic and no loot; until that mechanic is built they appear only by {@code /groid null summon}.
+ * that come through the cracks: docs/proposals/POST_AZAZEL.md). They come through the null cracks ({@link NullCracks}: 3-6 from a crack in the sky, now and then,
+ * after Azazel) or by {@code /groid null summon}; {@code /groid null crack} opens a crack near the operator.
  */
 public final class SaintsDragonsBoot {
     static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "groidcinematics");
@@ -45,6 +45,7 @@ public final class SaintsDragonsBoot {
             e.put(WHETTLED.get(), Whettled.createAttributes().build());
         });
         CineCommand.branch(NullCommands::command);
+        NullCracks.init();                       // the cracks in the sky that let them through (docs/proposals/BEAST_ECOLOGY.md)
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Client.init(modBus));
     }
 

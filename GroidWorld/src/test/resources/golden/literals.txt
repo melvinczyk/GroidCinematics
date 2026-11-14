@@ -1,8 +1,8 @@
-867	
+869	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-736	 
+738	 
 19	  
 4	   
 1	    
@@ -185,7 +185,7 @@
 1	 -60 0.5 -90 12
 1	 -60 3 
 1	 -96 
-13	 -> 
+14	 -> 
 1	 -> makes 
 1	 -> player 
 1	 -> success=
@@ -299,6 +299,8 @@
 1	 True Azazel(s).
 1	 Unnamed Monster entities from this dimension.
 1	 Wisp exchanges
+1	 You are in the far-out lands.
+1	 You are inside the orb distance: nothing roams here.
 1	 You won't get it at a table: books from loot or trades only.
 2	 [
 1	 [%d%s %s/%s/%s]
@@ -347,7 +349,7 @@
 1	 armour
 11	 arrives.
 2	 as 
-5	 at 
+7	 at 
 1	 attributes changed
 1	 awake 
 1	 away.
@@ -361,6 +363,7 @@
 1	 behind
 1	 behind 
 2	 below you
+1	 biome 
 1	 block
 2	 blocks
 14	 blocks 
@@ -730,6 +733,7 @@
 1	 right now, so that's without any item.
 1	 rises
 2	 rises.
+1	 roamers resolve.
 1	 room 
 1	 rooms
 1	 rooms from 
@@ -784,6 +788,7 @@
 1	 soloed
 1	 speak yet. Beat 
 1	 speaking 
+1	 spot near you.
 1	 sqrt $1 
 3	 stack
 2	 stacks
@@ -846,11 +851,12 @@
 1	 will use 
 1	 with 
 1	 with effects to change
+1	 with escorts
 2	 within 
 1	 won't last. Swap it, or mend it.
 2	 would not load
 1	 would sort that out.
-2	 x
+3	 x
 1	 x 
 1	 yet: it has not been saved.
 1	 zones: 
@@ -879,7 +885,7 @@
 2	!abyss_team
 24	!creative
 24	!spectator
-29	#
+30	#
 1	#   #####    #
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
@@ -892,6 +898,12 @@
 3	#GIB#
 1	#ff8a3d
 1	#heads
+3	#minecraft:is_badlands
+2	#minecraft:is_beach
+5	#minecraft:is_jungle
+1	#minecraft:is_ocean
+2	#minecraft:is_overworld
+2	#minecraft:is_river
 1	#version 150
 1	#version 430\\n#define USE_SSBO 1
 10	$
@@ -1219,6 +1231,7 @@
 1	, moved 
 1	, next=
 1	, no apex kills; /gamemode creative to compare
+1	, null mobs 
 1	, off their places %.2f on average, %.2f at most
 1	, one of 
 1	, or 
@@ -1352,6 +1365,7 @@
 1	.)
 1	.* (?:here|around|around here|nearby|out there|now|tonight|outside)$
 1	.*(arm|claw|blade|front|fin|wing).*
+1	.*(latcher|winged|whettled).*
 2	.*/|\\\\.geo\\\\.json
 2	.*\\\\.
 1	.*\\\\.(dll|so|dylib)$
@@ -1448,7 +1462,7 @@
 1	.part
 4	.passive
 1	.pdb
-223	.png
+225	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1463,7 +1477,7 @@
 1	.walk
 1	.wav
 1	.zip
-46	/
+47	/
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
@@ -1832,7 +1846,7 @@
 1	9sweep_mad
 1	9x5
 33	:
-49	: 
+51	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: FOUND 
@@ -1882,6 +1896,7 @@
 1	: sound cue at 
 1	: sub-emitter '
 1	: summon 
+1	: tear 
 1	: the arena is cleared
 1	: the boss is there (
 1	: the fight began
@@ -1952,7 +1967,7 @@
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
 1	><
-46	?
+47	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -2025,6 +2040,7 @@
 1	A challenger with a sword
 1	A child, unnamed
 1	A clone's maximum health and damage as a multiple of the player's own (1 = exactly the player).
+1	A crack opens in the sky.
 1	A curse
 1	A eject: player at 
 5	A farmer of the river village
@@ -2171,6 +2187,7 @@
 2	After Helvar
 1	After a boss dies (and its cutscenes end), tell each fighter their fight time, their damage share when two or more fought, and \\"Soloed\\" for a solo.
 2	After the Enforcer
+1	After the True Azazel has fallen, a crack now and then opens in the sky near a player outdoors (Overworld and End), lets 3 to 6 null mobs through and closes. docs/proposals/BEAST_ECOLOGY.md.
 1	After three minutes it hits harder every second.
 1	After what you said? Cute.
 1	Again. Of course.
@@ -2191,6 +2208,7 @@
 1	Alive enough to be annoying. That's the dream.
 1	Alive? Debatable. Present? Absolutely.
 1	All
+1	All 
 1	All armor moves
 2	All cutscenes
 1	All gone. You're welcome.
@@ -2252,6 +2270,7 @@
 1	Animation index {} is missing.
 4	AnimationAge
 4	AnimationState
+1	Anjanath
 4	AnkaBrokenBoneX
 3	AnkaBrokenBoneY
 3	AnkaBrokenBoneZ
@@ -2299,9 +2318,10 @@
 1	Armor toughness, capped at 20 by the attribute. Resists armor being eaten
 1	Armour
 1	Armour doesn't stop what he does. He takes health, not hits.
+1	Arrived: 
 1	ArrowAttackGoal requires Mob implements RangedAttackMob
 1	Artemis\\u4e8c\\u9636\\u6bb5\\u8f74\\u5411\\u6fc0\\u5149\\u67aa\\u82af
-1	Arzuros
+2	Arzuros
 9	ArzurosAttackTimer
 1	ArzurosEntity
 7	ArzurosLeapTimer
@@ -2406,7 +2426,7 @@
 1	Banshaa.Scream
 1	Bare hands. Bold.
 1	Bargain\\n
-1	Barioth
+2	Barioth
 9	BariothAttackTimer
 1	BariothEntity
 7	BariothLeapTimer
@@ -2414,7 +2434,8 @@
 8	BariothProjectileTimer
 7	BariothWATimer
 2	Barrage
-1	Basarios
+1	Barroth
+2	Basarios
 9	BasariosAttackTimer
 1	BasariosEntity
 7	BasariosLeapTimer
@@ -2424,6 +2445,7 @@
 1	Base
 1	Base maximum health, for a single player. Only applies to a newly
 6	BaseMoveSpeed
+1	Basilisk
 4	BasiliskHissCooldown
 4	BasiliskPreyPetrifyCooldown
 1	Be honest. Is {me} ever going to build a roof?
@@ -2546,6 +2568,7 @@
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
 1	Build.
 1	Builder golems have slept thousands of years. Some were never meant to be woken.
+1	Bulldrome
 1	Bulwark 
 1	Burning + Shock: big blast
 1	Burning + chilled: burst
@@ -2623,6 +2646,8 @@
 1	Chance each attempt heals him, 0 to 1.
 1	Chance from 0 to 1 that a volley mixes two firing patterns instead
 1	Chance that a natural undead spawn carries Helvar's banner (it empowers undead near it and raises more; 0 turns it off).
+1	Chance, checked every 45 seconds per player in the far-out lands, that a roaming beast (or its group) comes into the land around them.
+1	Chance, checked once a minute per player outdoors, that a crack opens near them.
 2	Charge
 2	ChargeCooldown
 3	Charged
@@ -3193,6 +3218,7 @@
 1	Ember Sneeze
 2	Emerged
 1	Emissive
+1	Emperor Scorpion
 1	Empty collider 
 1	Empty mesh
 1	Empty, as far as I can feel. Peaceful.
@@ -3456,6 +3482,7 @@
 2	GauntletVisualOnly
 1	Gear
 1	Gear up. I'll help from behind, being useless.
+1	Gem-fed beasts roam the far-out lands (past the orb distances), each in its own habitat. docs/proposals/BEAST_ECOLOGY.md.
 1	General
 1	Ghast! Cover! Now!
 1	Ghosts get a bad rap. We're mostly just misunderstood. And see-through.
@@ -3506,6 +3533,8 @@
 1	Gravity: still undefeated.
 3	GravityInverted
 2	GravityStompCooldownTicks
+1	Great Girros
+1	Great Jagras
 1	Great minds. Or great lights.
 1	Great! I found a corner to hover in. Premium real estate.
 1	Greater
@@ -4051,6 +4080,7 @@
 1	Her soul was the price.
 1	Herald of Helvar
 1	Heralds: a messenger of the host walks into a village, reads an Edict, and the village is marched on the next night (kill it first to stop it).
+1	Hercules Beetle
 1	Here I come. Try not to sneeze.
 1	Here is 
 1	Here it comes. It has your trail.
@@ -4583,6 +4613,7 @@
 1	Just the one.
 1	Just the one: 
 1	Just us. I know, riveting.
+1	Jyuratodus
 6	K
 2	KATANA_L_EMITTER
 2	KATANA_R_EMITTER
@@ -4693,7 +4724,7 @@
 1	LegRight
 2	Legend
 1	Legs
-11	Leivekilth
+12	Leivekilth
 1	Less Healing
 1	Lesser
 1	Lesser Boss
@@ -4857,7 +4888,9 @@
 1	Maledictus: the Rising (a Cursed Tombstone lit, or him joining the world), and his death.
 1	Maledictus_Entity
 1	Manners cost nothing. I'd know, I cost nothing either.
+1	Manticore
 3	ManticoreSummonCooldownTicks
+1	Mantis
 1	Marble Guardian
 2	Mark 
 1	Mark bursts on a Bleed: pays it out
@@ -4939,6 +4972,7 @@
 1	Minimum seconds between taunts he throws for hurting a player.
 1	Mining! Take torches. Don't dig straight down. Or up.
 1	Minotaur of Asterion
+1	Minutes after a crack before another can open near the same player.
 1	Minutes after a player is entered before their clone first hunts them.
 1	Minutes before another envoy may rise for the same player in the Nether.
 1	Minutes before another envoy may rise for the same player in the Overworld.
@@ -4955,6 +4989,7 @@
 1	Missing lore file {}
 1	Missing model 
 1	Missing original item: 
+1	Missing:
 1	Mm.
 1	Mm. Ask again, politely.
 1	Mm. Doing it.
@@ -5069,7 +5104,7 @@
 2	Names
 9	NargaAttackTimer
 7	NargaWATimer
-1	Nargacuga
+2	Nargacuga
 1	NargacugaEntity
 7	NargacugaLeapTimer
 5	NargacugaLeapTimerATK
@@ -5126,6 +5161,7 @@
 1	Night night. I'll keep the creepers company.
 1	Night. %s until the sun's back.
 2	Nightlord
+1	Nightmare
 2	No
 7	No 
 1	No Abyssal Corrupter found nearby.
@@ -5196,7 +5232,9 @@
 1	No modded minibosses within 
 1	No more lore hints. I'll still answer if you ask. 'Lore hints on' undoes it.
 1	No moves there
+1	No new roamer while this many roaming beasts are already within 160 blocks of the player.
 1	No one is in the Nether to feel it (go there, or use /groid king preview).
+1	No open sky near you for a crack.
 1	No place for Dagonzilla found (is Ben's Titans installed?).
 1	No place for a Tremorzilla found.
 1	No player base or bed within 400 blocks of the altar.
@@ -5209,6 +5247,7 @@
 1	No relics
 1	No respawner block entity at 
 3	No room '
+1	No room for a 
 1	No room for a Seeker Drone (or GeckoLib is missing).
 1	No room for a Watcher.
 1	No room to rise nearby.
@@ -5224,6 +5263,7 @@
 1	No such boss in the caps
 1	No such move
 1	No such move, or no one in range of him.
+1	No such roamer.
 1	No such ruin: 
 2	No such setting
 1	No such structure
@@ -5645,6 +5685,7 @@
 9	PlayerUUID
 1	Players within this many blocks of a scene watch it (and are held still and kept from harm through it).
 1	Pleasure's mine. Mostly because I don't pay for anything.
+1	Plesioth
 8	PlesiothAttackTimer
 7	PlesiothWATimer
 1	Poetic.
@@ -5652,6 +5693,7 @@
 1	Point yourself at something alive and ask again.
 1	Poison + Bleed: poison spreads
 1	Poison! Out, out, out. There. Cleaned.
+1	Popo
 1	Popped out. Still shiny?
 4	PortalCooldown
 6	Pos
@@ -5749,7 +5791,7 @@
 1	Raise it if you have remodelled him with longer segments, lower it for a denser
 3	Rake L
 3	Rake R
-9	Rakoth
+10	Rakoth
 1	Rampage
 1	Ran through the miniboss list: nothing in range. Coast is clear.
 1	Rancor Storm
@@ -5757,6 +5799,7 @@
 3	RangedCooldown
 1	Rare
 1	Rare boon
+1	Rathalos
 1	Rating 0 (orbs found further out rate higher)
 1	Ravager   FIRST BLOOD
 1	Razor Flurry
@@ -5829,9 +5872,10 @@
 7	RhenoLeapTimer
 5	RhenoLeapTimerATK
 7	RhenoWATimer
+1	Rhenokaika
 1	RhenokaikaEntity
 1	Rho
-5	Rhyza
+6	Rhyza
 4	Right
 1	Right Button
 1	Right behind you. Always.
@@ -6078,7 +6122,7 @@
 1	Skip drawing body segments buried inside solid blocks.
 1	Skipped.
 1	Skipping laser pattern {}: {}
-4	Skrythe
+5	Skrythe
 1	SlainDevourerBefore
 1	Slam Quake
 3	SlapCooldown
@@ -6187,12 +6231,14 @@
 1	Spikes are most of the body's rendering cost, and most of a 340 block
 1	Spinning Strike Miracle Cooldown
 1	Spinning Sweep
+1	Spit Bug
 1	Splash
 2	Splat
 1	SplitY
 1	Splits in two when it dies.
 1	Splitting
 2	Spots
+1	Springbug
 1	Stage 
 5	Stages
 2	StaggerCount
@@ -6237,6 +6283,7 @@
 1	Storm overhead. It lasts %s. Be less tall.
 1	StormFlash
 1	StormTime
+1	Stratoshark
 2	Streak
 1	Stream mesh capacity/layout
 1	Strength of that edge darkening. 1.0 is the intended look.
@@ -6373,7 +6420,7 @@
 1	Tell {you} to eat something.
 2	Tempered
 1	Tessellation stages must be paired
-1	Tetsucabra
+2	Tetsucabra
 9	TetsucabraAttackTimer
 1	TetsucabraEntity
 7	TetsucabraLeapTimer
@@ -6962,6 +7009,7 @@
 5	UraLeapTimerATK
 7	UraWATimer
 5	UragRollTimer
+1	Uragaan
 1	UragaanEntity
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Use blockedEffects below to block specific ids.
@@ -7390,7 +7438,7 @@
 1	Yours is the better listener, then.
 1	Yours looks tired.
 20	Z
-1	Zamtrios
+2	Zamtrios
 9	ZamtriosAttackTimer
 1	ZamtriosEntity
 7	ZamtriosLeapTimer
@@ -7400,6 +7448,7 @@
 2	Zerobarbecue117
 1	Zerobarbecue117   3:20
 1	Zeta
+1	Zinogre
 1	Zombies never say sorry. Have you noticed?
 2	Zone
 3	[
@@ -7520,7 +7569,7 @@
 1	[autoshot] dagon hard filmed
 1	[autoshot] dagon pace {}
 1	[autoshot] deleted old world {}
-70	[autoshot] done
+71	[autoshot] done
 1	[autoshot] drop: {}
 1	[autoshot] egg set down: {}
 1	[autoshot] fairkeeper drop: {} at z {}
@@ -8033,6 +8082,7 @@
 1	[viewtest] {}
 1	[weapons] could not draw {} ourselves
 1	[weapons] no model for {} ({})
+1	[wildstest] {}
 1	[wisp ears] 
 1	[wisp voice] {} said: {}
 1	[wisp] learned '{}' as {}{}
@@ -8230,7 +8280,7 @@
 1	\\uff1a\\u5168\\u5c40\\u6700\\u5927\\u751f\\u547d\\uff0c\\u540c\\u4e00\\u6e38\\u620f/\\u670d\\u52a1\\u7aef\\u76ee\\u5f55\\u7684\\u6240\\u6709\\u5b58\\u6863\\u5171\\u7528\\u3002
 1	\\uff1a\\u673a\\u52a8\\u548c\\u666e\\u901a\\u653b\\u51fb\\u9636\\u6bb5\\u3002\\u65f6\\u95f4\\u5355\\u4f4d\\u4e3a\\u523b\\uff0c20\\u523b=1\\u79d2\\uff1b\\u8ddd\\u79bb\\u5355\\u4f4d\\u4e3a\\u683c\\u3002
 1	\\uff1b\\u672a\\u5217\\u51fa\\u7684\\u53c2\\u6570\\u4e0d\\u9002\\u7528\\u4e8e\\u8be5\\u6280\\u80fd\\u3002\\u4fee\\u6539\\u65f6\\u95f4\\u5efa\\u8bae\\u6218\\u6597\\u7ed3\\u675f\\u540e\\u91cd\\u65b0\\u53ec\\u5524\\u3002
-11	]
+13	]
 2	] 
 1	]  surfaceY=
 1	] 4 -60 12 180 0
@@ -8310,7 +8360,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-63	_
+64	_
 1	_%s
 1	_1
 3	_1.png
@@ -8385,6 +8435,7 @@
 1	_inner
 1	_iron_
 1	_kamehameha
+3	_lead
 3	_leggings
 1	_m_
 1	_open.png
@@ -9311,13 +9362,23 @@
 1	antarchy/queen/shear_cut
 1	antarchy/queen/tail_drag
 9	antarchy_
+1	antarchy_basilisk
 1	antarchy_black_spark
 1	antarchy_dread
+1	antarchy_emperor_scorpion
 1	antarchy_gooped
+1	antarchy_hercules_beetle
 1	antarchy_king_judgment_flash
 1	antarchy_magic_burst
+1	antarchy_manticore
+1	antarchy_mantis
+1	antarchy_nightmare
 1	antarchy_paralyzed
 1	antarchy_royal_vitality_penalty
+1	antarchy_scorpion
+1	antarchy_spit_bug
+1	antarchy_springbug
+1	antarchy_stratoshark
 2	antbasilisk
 2	antemperor_scorpion
 6	antennas
@@ -9615,7 +9676,7 @@
 1	artifacts
 1	arzu_wa_hitbox
 1	arzuroar
-3	arzuros
+4	arzuros
 3	arzurosattack1
 1	arzurosattack1,arzurosattack2,arzurosattack3,arzurosroar,arzuroswildassault,leap
 3	arzurosattack2
@@ -10382,7 +10443,10 @@
 2	beambone
 1	beams
 9	bearer
-15	beast
+17	beast
+1	beastRoamChance
+1	beastRoamNearby
+1	beastRoaming
 4	beastkit
 1	beasts
 4	beat
@@ -10944,7 +11008,7 @@
 2	bull_rush
 1	bull_rush,grab_throw,magma_fissure,marching_fists
 1	bulldrogioth
-3	bulldrome
+4	bulldrome
 1	bulldrome.animation.json
 1	bulldrome.geo.json
 1	bulldromeremastertexture
@@ -11374,7 +11438,7 @@
 1	chatting with you
 2	chatty
 1	cheats
-2	check
+3	check
 1	check me
 1	check on me
 1	check out my new base
@@ -11864,7 +11928,8 @@
 1	cover
 1	coz
 1	crab
-6	crack
+7	crack
+1	crack t=
 1	cracked_
 1	cracked_ground
 2	craft
@@ -13205,6 +13270,7 @@
 58	effect give @s minecraft:resistance 100000 4 true
 1	effect give @s minecraft:resistance 600 4
 1	effect give @s minecraft:resistance 600 4 true
+1	effect give @s minecraft:resistance infinite 255 true
 2	effect give @s minecraft:saturation 100000 4 true
 1	effect give @s minecraft:slow_falling infinite 0 true
 1	effect give @s minecraft:slowness 3 255 true
@@ -14024,6 +14090,7 @@
 5	fade_away_3
 2	fade_duration
 1	fail
+1	failed
 1	failed (?:a|the|my) (?:test|exam|class)
 1	failed my test
 1	failed: 
@@ -14064,6 +14131,7 @@
 2	fan
 1	fancy_smoke_%d
 6	far
+1	far out: 
 1	far view: viewing 
 2	farewell
 1	farm farming crops wheat
@@ -14700,14 +14768,14 @@
 8	gale
 2	gallop
 1	game
-71	gamemode creative
+72	gamemode creative
 26	gamemode spectator
 79	gamemode survival
 2	gamerule announceAdvancements false
-83	gamerule doDaylightCycle false
+84	gamerule doDaylightCycle false
 1	gamerule doDaylightCycle true
 1	gamerule doInsomnia false
-91	gamerule doMobSpawning false
+92	gamerule doMobSpawning false
 2	gamerule doWeatherCycle false
 2	gamerule logAdminCommands false
 1	gamerule mobGriefing 
@@ -15118,7 +15186,7 @@
 1	goldenblack
 2	golem
 2	golems2
-4	gone
+5	gone
 1	goneSeconds
 3	gonna
 8	good
@@ -15209,7 +15277,7 @@
 1	great job
 1	great news
 1	great work
-6	great_girros
+7	great_girros
 1	great_girros.animation.json
 1	great_girros.geo.json
 1	great_girros_spit
@@ -15406,6 +15474,7 @@
 1	groid moves set armor.orion.third 200
 1	groid nameless madness
 1	groid nameless move 
+1	groid null crack
 2	groid obliterator clear
 1	groid obliterator crystal
 2	groid obliterator death
@@ -15439,6 +15508,7 @@
 1	groid remnant pyramid
 1	groid remnant wake
 2	groid reset 
+1	groid roam check
 1	groid roaring anim 
 1	groid roaring health 30
 1	groid roaring health 49
@@ -15556,6 +15626,7 @@
 1	groid_pursuer
 1	groid_remembrance
 1	groid_rider
+1	groid_roamer
 1	groid_skill_hold
 2	groid_standard
 1	groid_tithe
@@ -15588,7 +15659,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-758	groidcinematics
+759	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -17666,7 +17737,7 @@
 4	kill
 3	kill 
 2	kill @e[name=\\"Herald of Helvar\\"]
-1	kill @e[tag=
+3	kill @e[tag=
 1	kill @e[tag=fxcam]
 1	kill @e[tag=groid_portrait]
 4	kill @e[type=
@@ -17984,7 +18055,7 @@
 2	last_of_deepslate
 1	lastofdeepslatemodel
 3	latch
-9	latcher
+10	latcher
 1	latcher.animation.bite
 1	latcher.animation.bite_move
 1	latcher.animation.die
@@ -18281,7 +18352,7 @@
 16	legr
 22	legright
 7	legs
-4	leivekilth
+5	leivekilth
 2	leivekilth_belly_flop
 2	leivekilth_belly_flop_fast
 2	leivekilth_bite
@@ -18867,13 +18938,25 @@
 1	m3h.unprovoked
 1	m3h/
 5	m3h_
+1	m3h_arzuros
+1	m3h_barioth
+1	m3h_basarios
 1	m3h_bleeding
+1	m3h_bulldrome
+1	m3h_bullfango
 1	m3h_guard_crush
 1	m3h_infuriated
+1	m3h_nargacuga
+1	m3h_plesioth
+1	m3h_popo
+1	m3h_rhenokaika
 1	m3h_stun
 1	m3h_stun_particle
 1	m3h_terrified
+1	m3h_tetsucabra
 1	m3h_themeless
+1	m3h_uragaan
+1	m3h_zamtrios
 4	m3hall
 1	m_108829_
 1	m_109120_
@@ -19386,8 +19469,8 @@
 1	mhef/entities/anjanath
 1	mhef/entities/rathalos
 1	mhef/rathalos
-1	mhef_anjanath
-1	mhef_rathalos
+2	mhef_anjanath
+2	mhef_rathalos
 3	mhm
 2	mid
 3	middle1
@@ -19418,7 +19501,9 @@
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 3	minecraft:ash
 1	minecraft:barrel
+1	minecraft:basalt_deltas
 20	minecraft:big_smoke_
+1	minecraft:birch_forest
 7	minecraft:block.amethyst_block.break
 17	minecraft:block.amethyst_block.chime
 11	minecraft:block.amethyst_block.resonate
@@ -19497,11 +19582,21 @@
 1	minecraft:block_display
 1	minecraft:boss_event_progress
 1	minecraft:boss_overlay
+2	minecraft:cherry_grove
 1	minecraft:chest[facing=north]{Items:[{Slot:0b,id:\\"minecraft:diamond\\",Count:3b}]}
 1	minecraft:chests/simple_dungeon
+2	minecraft:crimson_forest
+3	minecraft:dark_forest
 4	minecraft:decorated_pot
+1	minecraft:deep_dark
+1	minecraft:deep_frozen_ocean
+2	minecraft:desert
+3	minecraft:dripstone_caves
 1	minecraft:elder_guardian
 1	minecraft:empty
+1	minecraft:end_barrens
+1	minecraft:end_highlands
+1	minecraft:end_midlands
 2	minecraft:end_rod
 5	minecraft:ender_dragon
 4	minecraft:ender_dragon,minecraft:wither,minecraft:elder_guardian,minecraft:warden,antarchy:alpha_mantis,antarchy:brutalfly,antarchy:emperor_scorpion,antarchy:hercules_beetle,antarchy:kraken,antarchy:toreterror,antarchy:king,antarchy:queen,antarchy:prince,antarchy:princess
@@ -19594,6 +19689,11 @@
 4	minecraft:event.raid.horn
 1	minecraft:evoker
 56	minecraft:flame
+2	minecraft:flower_forest
+2	minecraft:forest
+1	minecraft:frozen_ocean
+2	minecraft:frozen_peaks
+1	minecraft:frozen_river
 1	minecraft:generic.max_health
 40	minecraft:generic_
 1	minecraft:generic_0
@@ -19603,8 +19703,10 @@
 6	minecraft:glitter_4
 7	minecraft:glow
 2	minecraft:gold_block
+2	minecraft:grove
 1	minecraft:hopper
 6	minecraft:husk
+3	minecraft:ice_spikes
 2	minecraft:interaction
 1	minecraft:iron_block
 5	minecraft:item.armor.equip_chain
@@ -19630,31 +19732,56 @@
 2	minecraft:item.trident.throw
 2	minecraft:item.trident.thunder
 4	minecraft:item_display
+3	minecraft:jagged_peaks
 2	minecraft:jigsaw
 3	minecraft:large_smoke
 14	minecraft:lava
+1	minecraft:lukewarm_ocean
+2	minecraft:lush_caves
+3	minecraft:mangrove_swamp
+3	minecraft:meadow
 1	minecraft:mob_spawner
 1	minecraft:nautilus
+2	minecraft:nether_wastes
 2	minecraft:oak_stairs[facing=east,half=top]
+1	minecraft:old_growth_birch_forest
+2	minecraft:old_growth_pine_taiga
+3	minecraft:old_growth_spruce_taiga
 6	minecraft:overworld
 27	minecraft:particle.soul_escape
 2	minecraft:ravager
 2	minecraft:redstone_block
+1	minecraft:savanna
+2	minecraft:savanna_plateau
 2	minecraft:sea_lantern
 6	minecraft:skeleton
+1	minecraft:snowy_beach
+1	minecraft:snowy_plains
+1	minecraft:snowy_slopes
+2	minecraft:snowy_taiga
 5	minecraft:soul
 12	minecraft:soul_
 44	minecraft:soul_fire_flame
+1	minecraft:soul_sand_valley
 3	minecraft:spark_
+3	minecraft:stony_peaks
+2	minecraft:stony_shore
 3	minecraft:stray
+3	minecraft:swamp
+2	minecraft:taiga
 3	minecraft:text_display
 1	minecraft:textures/block/magma.png
 4	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 2	minecraft:warden
+1	minecraft:warm_ocean
 1	minecraft:weather.rain
 1	minecraft:white_ash
+1	minecraft:windswept_forest
+1	minecraft:windswept_gravelly_hills
+2	minecraft:windswept_hills
+1	minecraft:windswept_savanna
 3	minecraft:wither
 9	minecraft:wither_skeleton
 1	minecraft:wither_skeleton=1
@@ -20049,6 +20176,7 @@
 5	nargatheme
 2	nargawildassault
 1	native_model
+1	natural arrival 
 1	nauseous
 1	naw
 1	nay
@@ -20357,6 +20485,7 @@
 1	no room left
 1	no selectable attack for 
 1	no solo yet
+1	no spot
 1	no starting boon; unlocked starting Fragments halved
 1	no such move
 1	no target
@@ -20443,6 +20572,7 @@
 1	nothin
 5	nothing
 1	nothing I can read
+1	nothing fits here
 1	nothing they'll admit to
 1	nothing to do
 1	nothing yet
@@ -20465,6 +20595,9 @@
 10	null
 1	null.erase
 1	null.rewrite
+1	nullCrackChance
+1	nullCrackCooldownMinutes
+1	nullCracks
 1	null_eye
 1	null_pointer
 1	nullification
@@ -20548,7 +20681,7 @@
 1	oi oi
 2	oil_drop
 2	oil_engineer
-16	ok
+17	ok
 1	ok  
 10	okay
 1	oke
@@ -21171,7 +21304,7 @@
 1	pool
 1	pooling
 3	pop
-3	popo
+4	popo
 2	popoattack
 1	popotexture
 2	poppy
@@ -21479,7 +21612,7 @@
 2	raised
 9	rake
 1	rake_dive
-4	rakoth
+5	rakoth
 2	rakoth_enrage
 2	rakoth_gallop
 2	rakoth_growl
@@ -21517,7 +21650,7 @@
 1	rarely
 18	rarity
 1	rate
-8	rathalos
+9	rathalos
 1	rathalos.animation.json
 1	rathalos.geo.json
 1	rather
@@ -21815,7 +21948,7 @@
 4	rhenokaikaroar
 2	rhenokaikawildassault
 5	rhenotheme
-4	rhyza
+5	rhyza
 2	rhyza_backslash
 2	rhyza_claw
 2	rhyza_claw_unstuck
@@ -22044,6 +22177,9 @@
 1	rm_rf
 2	rn
 632	rng_number
+1	roam
+1	roamer 
+1	roamers in the world: 
 117	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
@@ -22786,7 +22922,7 @@
 1	skitter
 1	skitter_back
 1	skor
-4	skrythe
+5	skrythe
 2	skrythe_aerial_assault_crash
 2	skrythe_aerial_assault_rise
 2	skrythe_air_bite
@@ -23533,6 +23669,8 @@
 1	spread>~seethe
 1	spreadplayers 16 0 0 1 false @s
 1	spreadplayers 22 6 0 1 false @s
+1	spreadplayers 26000 26000 0 40 false @s
+1	spreadplayers 26300 26000 0 40 false @s
 3	springbug
 1	springbug_hurt
 1	springbug_idle
@@ -23769,7 +23907,7 @@
 1	strafeR
 1	strafing_run,tail_spines,spine_recall,wing_buffet
 1	strand
-4	stratoshark
+5	stratoshark
 1	stratoshark_bite
 1	stratoshark_death
 1	stratoshark_fly
@@ -23824,7 +23962,7 @@
 1	sugar_cane
 2	sulfur_shellback
 1	sum
-44	summon
+45	summon
 10	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -25131,6 +25269,7 @@
 1	tilt_
 11	time
 1	time in the floor, lower for more willingness to dive.
+1	time set 1000
 2	time set 13000
 1	time set 18000
 1	time set 23990
@@ -25830,6 +25969,7 @@
 8	um
 1	um/
 6	um_
+1	um_barroth
 1	um_circle_hit
 1	um_dragon_flame
 1	um_dragonblight
@@ -25837,7 +25977,11 @@
 1	um_entity.rathalos.
 1	um_entity.rathalos.idle
 1	um_fireblight
+1	um_girros
+1	um_great_girros
+1	um_great_jagras
 1	um_iceblight
+1	um_jyuratodus
 1	um_mud_particle
 1	um_muddy
 1	um_paralysis
@@ -25848,6 +25992,7 @@
 1	um_tempered_smoke
 1	um_thunderblight
 1	um_waterblight
+1	um_zinogre
 3	umall
 1	umbral_moss_replaceable
 2	umm
@@ -26494,7 +26639,7 @@
 1	where were you(?: all this time| this whole time)?$
 6	wheres
 1	whether
-9	whettled
+10	whettled
 1	whettled.animation.clawattack
 1	whettled.animation.die
 1	whettled.animation.idleandslowmove
@@ -26575,6 +26720,10 @@
 1	wiki
 1	wild
 1	wild_corn_spawn_biomes
+3	wilds
+1	wilds_crack_
+1	wilds_roam_
+1	wilds_test
 12	will
 1	will a rider come
 1	will it rain
@@ -26608,7 +26757,7 @@
 3	wing_slap
 3	wing_stretch
 1	wing_sweep
-9	winged
+10	winged
 1	winged.animation.attack
 1	winged.animation.attack2
 1	winged.animation.die

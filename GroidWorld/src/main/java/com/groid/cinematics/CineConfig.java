@@ -48,6 +48,9 @@ public final class CineConfig {
     public static final ForgeConfigSpec.IntValue EYE_SECONDS, EYE_HEAT_TICKS, EYE_COVER, EYE_BANNER_SECONDS, EYE_HOUND_SECONDS, KING_MINUTES;
     /** Memory orbs (docs/proposals/POST_AZAZEL.md): where they are found and how often. */
     public static final ForgeConfigSpec.BooleanValue MEMORY_REQUIRE_AZAZEL, ORB_CREATIVE_TAB;
+    public static final ForgeConfigSpec.BooleanValue NULL_CRACKS, BEAST_ROAMING;
+    public static final ForgeConfigSpec.DoubleValue NULL_CRACK_CHANCE, BEAST_ROAM_CHANCE;
+    public static final ForgeConfigSpec.IntValue NULL_CRACK_COOLDOWN, BEAST_ROAM_NEARBY;
     public static final ForgeConfigSpec.IntValue ORB_FAR_OVERWORLD, ORB_FAR_NETHER, ORB_FAR_END, ORB_RATING_MAX;
     public static final ForgeConfigSpec.DoubleValue ORB_RATING_STEP;
     public static final ForgeConfigSpec.DoubleValue LABYRINTH_CHANCE, DELVE_CHANCE, ORB_CHEST_CHANCE, ORB_UNQUIET_CHANCE, ORB_BOSS_CHANCE_MYTHIC, ORB_BOSS_CHANCE_ANCIENT, ORB_BOSS_CHANCE_ARTIFACT;
@@ -384,6 +387,16 @@ public final class CineConfig {
         ORB_BOSS_CHANCE_MYTHIC = b.comment("Chance an Apotheosis boss of Mythic rarity drops its dimension's orb (killed by a player).").defineInRange("orbBossMythic", 0.03, 0.0, 1.0);
         ORB_BOSS_CHANCE_ANCIENT = b.comment("Same, Ancient rarity.").defineInRange("orbBossAncient", 0.1, 0.0, 1.0);
         ORB_BOSS_CHANCE_ARTIFACT = b.comment("Same, Artifact rarity or above.").defineInRange("orbBossArtifact", 0.25, 0.0, 1.0);
+        b.pop();
+        b.push("wilds");
+        NULL_CRACKS = b.comment("After the True Azazel has fallen, a crack now and then opens in the sky near a player outdoors (Overworld and End), lets 3 to 6 null mobs through and closes. docs/proposals/BEAST_ECOLOGY.md.")
+                .define("nullCracks", true);
+        NULL_CRACK_CHANCE = b.comment("Chance, checked once a minute per player outdoors, that a crack opens near them.").defineInRange("nullCrackChance", 0.02, 0.0, 1.0);
+        NULL_CRACK_COOLDOWN = b.comment("Minutes after a crack before another can open near the same player.").defineInRange("nullCrackCooldownMinutes", 20, 0, 10000);
+        BEAST_ROAMING = b.comment("Gem-fed beasts roam the far-out lands (past the orb distances), each in its own habitat. docs/proposals/BEAST_ECOLOGY.md.")
+                .define("beastRoaming", true);
+        BEAST_ROAM_CHANCE = b.comment("Chance, checked every 45 seconds per player in the far-out lands, that a roaming beast (or its group) comes into the land around them.").defineInRange("beastRoamChance", 0.2, 0.0, 1.0);
+        BEAST_ROAM_NEARBY = b.comment("No new roamer while this many roaming beasts are already within 160 blocks of the player.").defineInRange("beastRoamNearby", 2, 1, 20);
         b.pop();
         b.push("damageCaps");
         CAPS_ENABLED = b.comment("Damage caps on the bosses listed under Boss fights > Damage caps. On: a capped boss never loses more health than its own limits allow, however hard the hit. Off: every boss takes whatever it is dealt.")
