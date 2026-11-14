@@ -130,7 +130,7 @@ public class CreakingBossfightEntity extends PathfinderMob implements GeoEntity 
 
    protected void registerGoals() {
       super.registerGoals();
-      this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 0.9D, false) {
+      this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.25D, false) {
          protected double getAttackReachSqr(LivingEntity entity) {
             return (double)(this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth());
          }
@@ -424,11 +424,11 @@ public class CreakingBossfightEntity extends PathfinderMob implements GeoEntity 
 
    public static AttributeSupplier.Builder createAttributes() {
       AttributeSupplier.Builder builder = Mob.createMobAttributes();
-      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.2D);
+      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.27D);
       builder = builder.add(Attributes.MAX_HEALTH, 500.0D);
       builder = builder.add(Attributes.ARMOR, 10.0D);
       builder = builder.add(Attributes.ATTACK_DAMAGE, 3.0D);
-      builder = builder.add(Attributes.FOLLOW_RANGE, 16.0D);
+      builder = builder.add(Attributes.FOLLOW_RANGE, 48.0D);
       builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 10.0D);
       return builder.add(Attributes.ATTACK_KNOCKBACK, 4.0D);
    }

@@ -44,6 +44,8 @@ public final class HallClient {
     private static final float SUN_AZ = (float) Math.toRadians(250), SUN_EL = (float) Math.toRadians(7);
 
     private static float glow;              // 0 outside .. 1 inside, eased: the light and the fog slide rather than snap
+    private static float pale;              // 0 .. 1 in a fight with "mood": "pale" (the daylight effect at amplifier 1): a pale night, cold and close
+    private static float ash;               // 0 .. 1 in the hall itself (not a fight): Firelink's dusk, ash and candlelight over the golden hour
     private static Song song;
 
     private HallClient() {}
@@ -107,7 +109,11 @@ public final class HallClient {
             if (e.phase != TickEvent.Phase.END) return;
             boolean in = inHall();
             glow += ((lit() ? 1F : 0F) - glow) * 0.08F;
+            ash += ((in ? 1F : 0F) - ash) * 0.08F;
+            var dl = mc0().player == null ? null : mc0().player.getEffect(com.groid.cinematics.memory.MemoryEntities.DAYLIGHT.get());
+            pale += ((!in && dl != null && dl.getAmplifier() == 1 ? 1F : 0F) - pale) * 0.08F;
             var mc = Minecraft.getInstance();
+            if (in && !mc.isPaused()) cinders(mc);
             if (in && (song == null || song.isStopped())) {
                 song = new Song();
                 mc.getSoundManager().play(song);
@@ -124,9 +130,37 @@ public final class HallClient {
         @SubscribeEvent
         public static void fogColor(ViewportEvent.ComputeFogColor e) {
             if (glow < 0.01F) return;
-            e.setRed(Mth.lerp(glow, e.getRed(), 0.96F));
-            e.setGreen(Mth.lerp(glow, e.getGreen(), 0.76F));
-            e.setBlue(Mth.lerp(glow, e.getBlue(), 0.55F));
+            float r = Mth.lerp(ash, 0.96F, 0.46F), g = Mth.lerp(ash, 0.76F, 0.44F), b = Mth.lerp(ash, 0.55F, 0.45F);   // the hall: an ash-grey haze
+            r = Mth.lerp(pale, r, 0.70F); g = Mth.lerp(pale, g, 0.71F); b = Mth.lerp(pale, b, 0.69F);                     // the pale night: a white-grey fog
+            e.setRed(Mth.lerp(glow, e.getRed(), r));
+            e.setGreen(Mth.lerp(glow, e.getGreen(), g));
+            e.setBlue(Mth.lerp(glow, e.getBlue(), b));
+        }
+
+        @SubscribeEvent
+        public static void fog(ViewportEvent.RenderFog e) {
+            if (ash < 0.01F && pale < 0.01F || e.getMode() != net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN) return;
+            float near = Mth.lerp(ash, e.getNearPlaneDistance(), 18F), far = Mth.lerp(ash, e.getFarPlaneDistance(), 150F);   // the far shrine fades into the haze
+            e.setNearPlaneDistance(Mth.lerp(pale, near, 2F));                          // the pale night: you see the room, and not much past its middle
+            e.setFarPlaneDistance(Mth.lerp(pale, far, 26F));
+            e.setCanceled(true);
+        }
+    }
+
+    private static Minecraft mc0() {
+        return Minecraft.getInstance();
+    }
+
+    /** Ash drifting down through the hall, and the bonfire's embers rising: client particles only, round the player. */
+    private static void cinders(Minecraft mc) {
+        var r = mc.level.random;
+        Vec3 p = mc.player.position();
+        for (int i = 0; i < 3; i++)
+            mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.WHITE_ASH, p.x + (r.nextDouble() - 0.5) * 32, p.y + r.nextDouble() * 14, p.z + (r.nextDouble() - 0.5) * 32, 0, -0.02, 0);
+        var f = com.groid.cinematics.memory.Hall.flameClient();
+        if (f != null && p.distanceToSqr(Vec3.atCenterOf(f)) < 48 * 48 && r.nextInt(3) == 0) {
+            mc.level.addParticle(r.nextInt(6) == 0 ? net.minecraft.core.particles.ParticleTypes.LAVA : net.minecraft.core.particles.ParticleTypes.SMALL_FLAME,
+                    f.getX() + 0.5 + (r.nextDouble() - 0.5) * 0.6, f.getY() + 0.6, f.getZ() + 0.5 + (r.nextDouble() - 0.5) * 0.6, (r.nextDouble() - 0.5) * 0.02, 0.06 + r.nextDouble() * 0.05, (r.nextDouble() - 0.5) * 0.02);
         }
     }
 
@@ -166,6 +200,7 @@ public final class HallClient {
         @Override
         public boolean renderSky(ClientLevel level, int ticks, float partialTick, PoseStack pose, Camera camera, Matrix4f proj, boolean foggy, Runnable setupFog) {
             if (!lit()) return false;
+            if (pale > 0.5F) return true;                                                // the pale night: no sky, only its fog
             drawSky(pose.last().pose(), (ticks + partialTick) / 20F);
             return true;
         }
@@ -173,8 +208,17 @@ public final class HallClient {
         @Override
         public void adjustLightmapColors(ClientLevel level, float partialTicks, float skyDarken, float flicker, float skyLight, int blockX, int skyY, Vector3f c) {
             if (glow < 0.01F) return;
-            float b = 0.82F + 0.18F * blockX / 15F;                                       // day's light everywhere, a torch still brighter
-            c.set(Mth.lerp(glow, c.x, Math.max(c.x, 1.00F * b)), Mth.lerp(glow, c.y, Math.max(c.y, 0.90F * b)), Mth.lerp(glow, c.z, Math.max(c.z, 0.76F * b)));
+            float b = 0.82F + 0.18F * blockX / 15F;                                       // a fight by day: day's light everywhere, a torch still brighter
+            float dr = Math.max(c.x, 1.00F * b), dg = Math.max(c.y, 0.90F * b), db = Math.max(c.z, 0.76F * b);
+            // the hall: Firelink at dusk. A cool, dim ashen light that falls off indoors, and the candles and the bonfire carrying the warmth.
+            float sky = skyY / 15F, warm = (float) Math.pow(blockX / 15F, 1.35);
+            float amb = 0.16F + 0.46F * sky;
+            float hr = Math.min(1F, amb * 0.86F + warm * 1.05F), hg = Math.min(1F, amb * 0.88F + warm * 0.74F), hb = Math.min(1F, amb * 0.96F + warm * 0.42F);
+            // the pale night: a cold dim grey everywhere, the room's amber and its glow-flowers bright against it
+            float pw = (float) Math.pow(blockX / 15F, 0.8);
+            float pr = Math.min(1F, 0.20F + pw * 1.10F), pg = Math.min(1F, 0.22F + pw * 0.78F), pb = Math.min(1F, 0.25F + pw * 0.45F);
+            float fr = Mth.lerp(pale, Mth.lerp(ash, dr, hr), pr), fg = Mth.lerp(pale, Mth.lerp(ash, dg, hg), pg), fb = Mth.lerp(pale, Mth.lerp(ash, db, hb), pb);
+            c.set(Mth.lerp(glow, c.x, fr), Mth.lerp(glow, c.y, fg), Mth.lerp(glow, c.z, fb));
         }
     }
 
@@ -193,6 +237,12 @@ public final class HallClient {
         if (d < 0) return mix(low, hor, Mth.clamp(1 + d / 20F, 0, 1));
         if (d < 18) return mix(hor, mid, d / 18F);
         return mix(mid, zen, Mth.clamp((d - 18) / 60F, 0, 1));
+    }
+
+    /** The golden hour turned to Firelink's overcast: most of its colour drained to ash grey in the hall. */
+    private static float[] ashen(float[] c) {
+        float g = (c[0] + c[1] + c[2]) / 3F * 0.78F;
+        return mix(c, new float[]{g, g * 0.99F, g * 1.03F}, ash * 0.72F);
     }
 
     private static float[] mix(float[] a, float[] b, float t) {
@@ -220,7 +270,7 @@ public final class HallClient {
             float a = SUN_AZ + (i * 2.39996F) + time * 0.0015F * (i % 2 == 0 ? 1 : -1), w = 0.18F + 0.08F * (i % 3);
             float el = (float) Math.toRadians(2.5F + (i * 37 % 11) * 1.1F), th = (float) Math.toRadians(0.6F + (i % 4) * 0.25F);
             float toward = (float) (0.5 + 0.5 * Math.cos(a - SUN_AZ));
-            float[] c = {1.0F, Mth.lerp(toward, 0.62F, 0.74F), Mth.lerp(toward, 0.66F, 0.46F)};
+            float[] c = ashen(new float[]{1.0F, Mth.lerp(toward, 0.62F, 0.74F), Mth.lerp(toward, 0.66F, 0.46F)});
             streak(bb, m, a - w, a + w, el, th, c, 0.32F + 0.25F * toward);
         }
         BufferUploader.drawWithShader(bb.end());
@@ -229,9 +279,9 @@ public final class HallClient {
                 com.mojang.blaze3d.platform.GlStateManager.SourceFactor.ONE, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ZERO);
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, SUN);
-        RenderSystem.setShaderColor(1F, 0.78F, 0.45F, 0.35F);
+        RenderSystem.setShaderColor(1F, Mth.lerp(ash, 0.78F, 0.86F), Mth.lerp(ash, 0.45F, 0.72F), Mth.lerp(ash, 0.35F, 0.22F));
         billboard(m, 60F);
-        RenderSystem.setShaderColor(1F, 0.86F, 0.58F, 1F);
+        RenderSystem.setShaderColor(1F, Mth.lerp(ash, 0.86F, 0.92F), Mth.lerp(ash, 0.58F, 0.80F), Mth.lerp(ash, 1F, 0.45F));
         billboard(m, 16F);
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
         RenderSystem.defaultBlendFunc();
@@ -244,7 +294,7 @@ public final class HallClient {
         float[] el = {e0, e0, e1, e1}, az = {a0, a1, a1, a0};
         for (int k = 0; k < 4; k++) {
             float toward = (float) Math.pow(0.5 + 0.5 * Math.cos(az[k] - SUN_AZ), 3);
-            float[] c = colour(el[k], toward);
+            float[] c = ashen(colour(el[k], toward));
             bb.vertex(m, p[k][0], p[k][1], p[k][2]).color(c[0], c[1], c[2], alpha).endVertex();
         }
     }

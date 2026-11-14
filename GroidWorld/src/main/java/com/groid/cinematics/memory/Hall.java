@@ -62,7 +62,7 @@ public final class Hall {
     record Ground(List<ResourceLocation> templates, List<BlockPos> offsets, @Nullable ResourceLocation processors, int px, int pz, BlockPos size, boolean bossInside, int bx, int bz) {}
 
     /** {@code legend}: a Legendary Boss's id (added/legend): the fight is its Monument and trial (LegendArena), the legend stepping out of its statue. */
-    /** {@code souls}: how hard the boss is (its altar's orb rung, {@link #need}); {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one. */
+    /** {@code souls}: how hard the boss is (its altar's orb rung, {@link #need}); {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one; {@code pale}: (\"mood\": \"pale\") a pale night of close white fog, cold light and its own amber (the Cruncher). */
     /**
      * A boss's own mod arena built whole (OwnArenas): {@code kind} "structure" (a jigsaw structure {@code id}; its centre the {@code marker} it carries or
      * {@code local} in its first piece), "tree" (the Tree of Light's crown) or "minotaur" (Asterion's catacomb arena, delve/MinotaurBout). The player starts
@@ -70,7 +70,7 @@ public final class Hall {
      */
     record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss) {}
 
-    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own) {
+    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale) {
         public boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
@@ -121,7 +121,8 @@ public final class Hall {
                 shrines.add(new Shrine(souls, s.has("world") && s.get("world").getAsBoolean(), !(s.has("night") && s.get("night").getAsBoolean()), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
                         s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null,
-                        s.has("arena") && s.getAsJsonObject("arena").has("kind") ? own(s.getAsJsonObject("arena")) : null));
+                        s.has("arena") && s.getAsJsonObject("arena").has("kind") ? own(s.getAsJsonObject("arena")) : null,
+                        s.has("mood") && "pale".equals(s.get("mood").getAsString())));
             }
         } catch (Exception ex) {
             GroidCinematics.LOG.error("[hall] cannot read memory/hall.json", ex);
@@ -162,6 +163,15 @@ public final class Hall {
         return shrines;
     }
 
+    /** The Flame's position for the client (its particles): the hall's fixed origin plus hall.json's offset, read once. */
+    public static BlockPos flameClient() {
+        try {
+            return flame();
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     public static BlockPos flame() {
         data();
         return flame;
@@ -170,7 +180,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 6;
+    private static final int VERSION = 7;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
@@ -356,7 +366,7 @@ public final class Hall {
             }
             v.leaveAt = now;
             p.heal(p.getMaxHealth());
-            mem.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 40, 0.25, 0.9, 0.25, 0.02);
+            mem.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 40, 0.25, 0.9, 0.25, 0.02);   // the bonfire flares
             mem.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 0.8f, 1f);
             return true;
         }
@@ -577,7 +587,7 @@ public final class Hall {
     }
 
     private static void announce(ServerPlayer p, ServerLevel mem, Shrine s, boolean asc) {
-        if (s.daylight) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MemoryEntities.DAYLIGHT.get(), FIGHT_LIMIT + 20 * 60, 0, false, false, false));
+        if (s.daylight || s.pale) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MemoryEntities.DAYLIGHT.get(), FIGHT_LIMIT + 20 * 60, s.pale ? 1 : 0, false, false, false));   // amplifier 1: the pale night (HallClient)
         title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_RED), Component.empty());
         mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, asc ? 0.6f : 0.8f);
     }
@@ -817,7 +827,7 @@ public final class Hall {
             } else if (clock % 10 == 0) {
                 altarStates(p, mem);
                 BlockPos f = flame();
-                mem.sendParticles(ParticleTypes.SOUL, f.getX() + 0.5, f.getY() + 0.8, f.getZ() + 0.5, 2, 0.3, 0.4, 0.3, 0.01);
+                mem.sendParticles(ParticleTypes.SMOKE, f.getX() + 0.5, f.getY() + 1.2, f.getZ() + 0.5, 1, 0.2, 0.3, 0.2, 0.005);
                 if (p.getY() < ORIGIN.getY() - 20) toFlame(p, mem);           // fell off the cliff: the Flame takes you back
             }
         }

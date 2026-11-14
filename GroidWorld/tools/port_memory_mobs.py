@@ -86,7 +86,19 @@ MODS = {
         particles=['creakinglocate', 'creaking_heart_locate', 'creking_break', 'creaking_heart_break', 'eye', 'pale_leave', 'blockofkeepingparticles'],
         blocks=['creaking_nerves', 'pale_stone', 'hangingflovers', 'blockof_amber', 'paleglowmushroomwall', 'hangingpalefloversdown', 'pale_oak_strippedwood',
                 'rotten_pale_log', 'paleglowmushroom', 'pale_leaves', 'palelog', 'pale_smooth_stone', 'pale_oak_wood', 'amber_in_wood', 'creaking_heart', 'pale_vines', 'pale_vines_down'],
-        plain=['amber_in_wood', 'creaking_heart']),   # plain logs here (CkBlocks): only the axis
+        plain=['amber_in_wood', 'creaking_heart'],
+        patch={   # GROID, 2026-11-14 (the owner: it stood still at the start and was not hard at all)
+            'procedures/BossFighLookingConditionsProcedure.java': [
+                # its melee goal sets the mob aggressive, and this gate then stopped every goal: it stuttered in place. The gate no longer looks at it.
+                (r'if \(_mob\.isAggressive\(\)\) \{', 'if (false /* GROID: was _mob.isAggressive(), which its own melee goal sets */) {')],
+            'entity/CreakingBossfightEntity.java': [
+                (r'new MeleeAttackGoal\(this, 0\.9D, false\)', 'new MeleeAttackGoal(this, 1.25D, false)'),     # it closes in
+                (r'Attributes\.MOVEMENT_SPEED, 0\.2D\)', 'Attributes.MOVEMENT_SPEED, 0.27D)'),
+                (r'Attributes\.FOLLOW_RANGE, 16\.0D\)', 'Attributes.FOLLOW_RANGE, 48.0D)')],
+            'procedures/CreakingBossfightOnEntityTickUpdateProcedure.java': [
+                (r'var10000 < 80 &&', 'var10000 < 50 &&'), (r'var10000 == 80 &&', 'var10000 == 50 &&'),   # 2.5 s between its moves, not 4
+                (r'AABB\.ofSize\(new Vec3\(x, y \+ 2\.0D, z\), 8\.0D, 8\.0D, 8\.0D\)', 'AABB.ofSize(new Vec3(x, y + 2.0D, z), 11.0D, 8.0D, 11.0D)'),   # its blows reach further
+                (r'Math\.random\(\) < 0\.2D', 'Math.random() < 0.45D')]}),   # from afar it acts more often (nerves, ceiling, its Creakings)   # plain logs here (CkBlocks): only the axis
 }
 C = MODS[sys.argv[1]]
 DEST = os.path.join(HERE, '..', 'src', 'main', 'java', *C['new'].split('.'))
@@ -378,8 +390,13 @@ def main():
     for rel in todo:
         p = os.path.join(DEST, rel)
         s = open(p, encoding='utf8').read()
+        s = post(s)
+        for a, b in C.get('patch', {}).get(rel.replace(os.sep, '/'), ()):
+            s2 = re.sub(a, b, s)
+            if s2 == s: raise SystemExit('patch missed: %s %s' % (rel, a))
+            s = s2
         with open(p, 'w', encoding='utf8', newline='\n') as f:
-            f.write(post(s))
+            f.write(s)
     print(len(todo), 'files')
 
 
