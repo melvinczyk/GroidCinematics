@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""The Hunt's reaction set (docs/beasts/HUNT.md section 2): how a beast takes a blow, reels, falls, limps, flees, rests and dies.
+
+Templates over a beast's bone roles (tools/gen_beast_anims.py ROLES; a role `root` is the model's top bone, so a whole beast can lie on its side even where
+its legs hang off the root and not the body). Written into the beast's own animation file by gen_beast_anims.py for every role marked `hunt=True`.
+
+Unlike the attack templates these are authored in **real seconds** (no FLOW): the Hunt layer plays them at speed 1, not at the procedure TEMPO.
+
+One-shots: g_flinch_front, g_flinch_left, g_flinch_right, g_flinch_rear, g_head_toss, g_break_reel, g_stagger, g_knockdown (ends lying, held),
+g_get_up (from lying), g_enrage_roar, g_flee_start, g_rest_down (ends resting, held), g_wake (from resting), g_last_stand, g_death (ends dead, held).
+Loops: g_down_struggle (lying), g_limp_fore_l/r, g_limp_hind_l/r, g_limp_run, g_bleed_idle, g_sleep (resting).
+
+Rotations as in gen_beast_anims: -x swings a hanging limb forward, +x tips a forward part down and a backward part up, z rolls, y yaws.
+Left bones sit at +x in these models.
+"""
+import math
+
+from gen_kotm_anims import A, R  # noqa: F401
+from gen_beast_anims import env, UP, DN, side_bones
+
+
+def legs(r):
+    """(bone, lower, side, front) for each of the four (or two) legs."""
+    out = []
+    if r['kind'] == 'quad':
+        out += [(r.get('armL'), r.get('foreL'), -1, True), (r.get('armR'), r.get('foreR'), 1, True)]
+    out += [(r.get('legL'), r.get('kneeL'), -1, False), (r.get('legR'), r.get('kneeR'), 1, False)]
+    return [x for x in out if x[0]]
+
+
+def paws(r):
+    """(paw bone, side, front): the foot below each lower leg, where the model has one (roles pawFL, pawFR, pawHL, pawHR)."""
+    out = [(r.get('pawFL'), -1, True), (r.get('pawFR'), 1, True), (r.get('pawHL'), -1, False), (r.get('pawHR'), 1, False)]
+    return [x for x in out if x[0]]
+
+
+def torso(r):
+    """The bone that carries body, neck and head but not the legs (a crouch sinks it between them), else the body."""
+    return r.get('torso') or r.get('body')
+
+
+def trunk(r):
+    """The bone that carries the whole beast: the root where the legs hang off it, else the body."""
+    return r.get('root') or r.get('body')
+
+
+def flat_paws(a, r, k=0.85):
+    """Standing clips: each paw turned back against its lower leg's bend, so the sole stays on the ground instead of the toes digging in."""
+    pairs = [(r.get('foreL'), r.get('pawFL')), (r.get('foreR'), r.get('pawFR')), (r.get('kneeL'), r.get('pawHL')), (r.get('kneeR'), r.get('pawHR'))]
+    for low, paw in pairs:
+        f = a.ch.get((low, 'rotation')) if low else None
+        if f and paw:
+            a.rot(paw, lambda t, f=f: R(-k * f(t)[0]))
+    return a
+
+
+# ---------------------------------------------------------------------------------------------------------------- poses (weight w: 0 standing, 1 full)
+
+def pose_rest(a, r, w):
+    """Lying on its belly, legs folded under, head down on the ground in front (a sphinx with its chin down)."""
+    S = r['S']
+    a.pos(trunk(r), lambda t: R(0, -9.8 * S * w(t), 0))
+    for bone, low, s, front in legs(r):
+        if front:   # forelegs laid forward along the ground
+            a.rot(bone, lambda t: R(-62 * w(t), 0, -s * 4 * w(t)))
+            a.rot(low, lambda t: R(-20 * w(t)))
+        else:       # hind legs folded under the haunch
+            a.rot(bone, lambda t: R(-70 * w(t), 0, s * 10 * w(t)))
+            a.rot(low, lambda t: R(150 * w(t)))
+    for paw, s, front in paws(r):   # hind paws laid flat behind the folded leg
+        if not front:
+            a.rot(paw, lambda t: R(-80 * w(t)))
+    a.rot(r.get('neck'), lambda t: R(4 * w(t), 0, 0))
+    a.rot(r.get('head'), lambda t: R(-4 * w(t), 0, 0))
+    for i, tb in enumerate(r['tail']):   # the tail curled round one flank on the ground
+        a.rot(tb, lambda t, i=i: R(-(14 if i == 0 else 4) * w(t), (24 + 12 * i) * w(t), 0))
+
+
+DOWN = 25
+
+
+def pose_side(a, r, w, side=1):
+    """Thrown on its side (side 1: its left flank down), legs out, head on the ground."""
+    S = r['S']
+    a.rot(trunk(r), lambda t: R(0, 0, side * 78 * w(t)))
+    a.pos(trunk(r), lambda t: R(side * -3 * S * w(t), 8.6 * S * w(t), 0))
+    for bone, low, s, front in legs(r):   # the legs underneath are pushed out along the ground, the upper ones lie across them
+        down = s == -side
+        a.rot(bone, lambda t, f=front, d=down: R((-14 if f else 18) * w(t), 0, (DOWN if d else -side * 10) * w(t)))
+        a.rot(low, lambda t: R(12 * w(t)))
+    a.rot(r.get('neck'), lambda t: R(-6 * w(t), 0, -side * 22 * w(t)))
+    a.rot(r.get('head'), lambda t: R(0, 0, -side * 18 * w(t)))
+    a.rot(r.get('jaw'), lambda t: R(16 * w(t)))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-6 * w(t), 0, -side * 10 * w(t)))
+
+
+def pose_dead(a, r, w):
+    """Death: on its side like a knockdown, but slack: the head and tail laid out, the jaw open, the legs limp."""
+    pose_side(a, r, w, 1)
+    a.rot(r.get('neck'), lambda t: R(10 * w(t), 0, -12 * w(t)))
+    a.rot(r.get('jaw'), lambda t: R(14 * w(t)))
+    for bone, low, s, front in legs(r):
+        a.rot(low, lambda t: R(10 * w(t)))
+
+
+# ----------------------------------------------------------------------------------------------------------------- one-shots
+
+def h_flinch(r, d, L=0.7):
+    """A blow it felt. d: 'front' (thrown back), 'left' / 'right' (the side struck: it recoils away), 'rear' (its hindquarters jolt and it whips round)."""
+    a = A(L)
+    S = r['S']
+    k = [(0, 0), (0.08, 1), (0.3, 0.55), (L, 0)]
+    e = lambda t: env(t, k)
+    if d == 'front':
+        a.pos(torso(r), lambda t: R(0, 0.3 * S * e(t), 1.6 * S * e(t)))
+        a.rot(r.get('body'), lambda t: R(-8 * e(t), 0, 0))
+        a.rot(r.get('neck'), lambda t: R(-24 * e(t), 0, 0))
+        a.rot(r.get('head'), lambda t: R(-14 * e(t), 0, 0))
+        for bone, low, s, front in legs(r):
+            a.rot(bone, lambda t, f=front: R((10 if f else 6) * e(t)))
+    elif d in ('left', 'right'):
+        s = 1 if d == 'left' else -1   # struck on its left (+x): pushed toward -x, rolls away, head swings away
+        a.pos(torso(r), lambda t: R(-s * 1.4 * S * e(t), 0, 0))
+        a.rot(r.get('body'), lambda t: R(0, s * 8 * e(t), -s * 9 * e(t)))
+        a.rot(r.get('neck'), lambda t: R(-8 * e(t), -s * 24 * e(t), 0))
+        a.rot(r.get('head'), lambda t: R(0, -s * 14 * e(t), -s * 8 * e(t)))
+        for bone, low, ls, front in legs(r):
+            a.rot(bone, lambda t, ls=ls: R(0, 0, -s * 9 * e(t) * (1.4 if ls == -s else 0.6)))
+            a.rot(low, lambda t, ls=ls: R(16 * e(t) if ls == s else 0))
+        for i, tb in enumerate(r['tail']):
+            a.rot(tb, lambda t, i=i: R(0, s * (12 + 6 * i) * e(t), 0))
+    else:   # rear
+        a.rot(r.get('hips') or r.get('body'), lambda t: R(10 * e(t), 0, 0))
+        a.pos(torso(r), lambda t: R(0, -0.5 * S * e(t), -0.8 * S * e(t)))
+        for bone, low, s, front in legs(r):
+            if not front:
+                a.rot(low, lambda t: R(28 * e(t)))
+                a.rot(bone, lambda t: R(-10 * e(t)))
+        a.rot(r.get('neck'), lambda t: R(-10 * e(t), 34 * e(t), 0))
+        a.rot(r.get('head'), lambda t: R(0, 22 * e(t), 0))
+        for i, tb in enumerate(r['tail']):
+            a.rot(tb, lambda t, i=i: R(-22 * e(t), 10 * e(t) * math.sin(t * 22 - i), 0))
+    a.rot(r.get('jaw'), lambda t: R(24 * e(t)))
+    return flat_paws(a, r)
+
+
+def h_head_toss(r, L=0.9):
+    """Struck on the head: it is thrown up and aside, then shaken off."""
+    a = A(L)
+    k = [(0, 0), (0.1, 1), (0.35, 0.6), (0.75, 0.15), (L, 0)]
+    sh = [(0, 0), (0.25, 0), (0.35, 1), (0.7, 1), (L, 0)]
+    e, h = (lambda t: env(t, k)), (lambda t: env(t, sh))
+    a.rot(r.get('neck'), lambda t: R(-30 * e(t), 14 * e(t) + 10 * h(t) * math.sin(t * 34), 0))
+    a.rot(r.get('head'), lambda t: R(-18 * e(t), 10 * e(t), 12 * e(t) + 14 * h(t) * math.sin(t * 34 - 0.6)))
+    a.rot(r.get('jaw'), lambda t: R(30 * e(t)))
+    a.rot(r.get('body'), lambda t: R(-5 * e(t), 0, 0))
+    a.pos(torso(r), lambda t: R(0, 0, 0.8 * r['S'] * e(t)))
+    return flat_paws(a, r)
+
+
+def h_break_reel(r, L=1.6):
+    """A part broken: the big one. Rears back from the pain, two staggering steps back, a roar of pain with the head thrown about."""
+    a = A(L)
+    S = r['S']
+    k = [(0, 0), (0.12, 1), (0.55, 0.85), (1.0, 0.45), (L, 0)]
+    step = lambda t: env(t, [(0, 0), (0.3, 0), (0.45, 1), (0.6, 0), (0.75, 1), (0.9, 0), (L, 0)])
+    e = lambda t: env(t, k)
+    a.rot(r.get('body'), lambda t: R(-18 * e(t), 0, 4 * math.sin(t * 9) * e(t)))
+    a.pos(torso(r), lambda t: R(0, 0.8 * S * e(t), 2.6 * S * env(t, [(0, 0), (0.2, 0.5), (0.9, 1), (L, 0)])))
+    for bone, low, s, front in legs(r):
+        ph = 0 if (s > 0) == front else 0.15
+        a.rot(bone, lambda t, f=front, ph=ph: R((-30 if f else 14) * e(t) + 12 * step(t - ph)))
+        a.rot(low, lambda t, ph=ph: R(26 * step(t - ph)))
+    a.rot(r.get('neck'), lambda t: R(-38 * e(t), 18 * math.sin(t * 11) * e(t), 0))
+    a.rot(r.get('head'), lambda t: R(-20 * e(t), 0, 14 * math.sin(t * 13 - 0.5) * e(t)))
+    a.rot(r.get('jaw'), lambda t: R(42 * env(t, [(0, 0), (0.15, 1), (0.9, 0.9), (L, 0)])))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(12 * e(t), (14 + 6 * i) * math.sin(t * 10 - i) * e(t), 0))
+    return flat_paws(a, r)
+
+
+def h_stagger(r, L=2.0):
+    """Its stance broken: it reels, legs splayed and buckling, head low and weaving, about to fall; it catches itself at the end."""
+    a = A(L)
+    S = r['S']
+    k = [(0, 0), (0.18, 1), (1.5, 0.9), (L, 0)]
+    e = lambda t: env(t, k)
+    sway = lambda t: math.sin(t * 5.5)
+    a.pos(torso(r), lambda t: R(1.2 * S * sway(t) * e(t), -2.2 * S * e(t), 0))
+    a.rot(torso(r), lambda t: R(0, 0, -7 * sway(t) * e(t)))
+    for bone, low, s, front in legs(r):
+        a.rot(bone, lambda t, s=s, f=front: R((-8 if f else 8) * e(t), 0, s * (14 + 6 * sway(t) * s) * e(t)))   # splayed
+        a.rot(low, lambda t, s=s, f=front: R((30 if (f and s < 0) else 14) * e(t) * (1 + 0.4 * sway(t) * s)))       # one foreleg buckles
+    a.rot(r.get('neck'), lambda t: R(16 * e(t), 16 * math.sin(t * 3.4) * e(t), 0))
+    a.rot(r.get('head'), lambda t: R(0, 10 * math.sin(t * 3.4 - 0.6) * e(t), 8 * math.sin(t * 4) * e(t)))
+    a.rot(r.get('jaw'), lambda t: R(22 * e(t)))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(14 * e(t), 10 * math.sin(t * 5.5 - 0.8 - i) * e(t), 0))
+    return flat_paws(a, r)
+
+
+def h_knockdown(r, L=1.0):
+    """Down: its legs go from under it and it crashes onto its left flank (held: g_down_struggle loops, g_get_up follows)."""
+    a = A(L)
+    w = lambda t: env(t, [(0, 0), (0.15, -0.15), (0.55, 1.08), (0.7, 0.96), (L, 1)])
+    pose_side(a, r, w, 1)
+    kick = lambda t: env(t, [(0, 0), (0.45, 0), (0.6, 1), (L, 0)])
+    for bone, low, s, front in legs(r):
+        a.rot(bone, lambda t, f=front: R((-26 if f else 22) * kick(t)))
+    a.rot(r.get('jaw'), lambda t: R(26 * env(t, [(0, 0), (0.3, 1), (0.6, 0.4), (L, 0.4)])))
+    return a
+
+
+def h_down_struggle(r, L=1.6):
+    """Lying on its side: legs paddle, the head lifts and falls, the tail beats (loop)."""
+    a = A(L, loop=True)
+    pose_side(a, r, lambda t: 1.0, 1)
+    w = lambda t: 2 * math.pi * t / L
+    for i, (bone, low, s, front) in enumerate(legs(r)):
+        a.rot(bone, lambda t, i=i, f=front: R((14 if f else -14) * math.sin(w(t) + i * 1.3)))
+        a.rot(low, lambda t, i=i: R(12 * max(0.0, math.sin(w(t) + i * 1.3 + 0.6))))
+    a.rot(r.get('neck'), lambda t: R(-10 * max(0.0, math.sin(w(t))), 0, -8 * max(0.0, math.sin(w(t)))))
+    a.rot(r.get('head'), lambda t: R(-6 * max(0.0, math.sin(w(t) - 0.4)), 0, 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(0, 0, 8 * math.sin(2 * w(t) - i)))
+    return a
+
+
+def h_get_up(r, L=1.4):
+    """From its side back onto its feet: rolls onto its belly, forelegs plant, heaves up, a shake."""
+    a = A(L)
+    w = lambda t: env(t, [(0, 1), (0.35, 0.55), (0.9, 0.08), (L, 0)])
+    pose_side(a, r, w, 1)
+    push = lambda t: env(t, [(0, 0), (0.3, 1), (0.8, 0.6), (L, 0)])
+    for bone, low, s, front in legs(r):
+        if front:
+            a.rot(bone, lambda t: R(-20 * push(t)))
+            a.rot(low, lambda t: R(-14 * push(t)))
+    sh = lambda t: env(t, [(0, 0), (0.95, 0), (1.05, 1), (1.3, 1), (L, 0)])
+    a.rot(r.get('neck'), lambda t: R(-12 * push(t), 14 * sh(t) * math.sin(t * 30), 0))
+    a.rot(r.get('head'), lambda t: R(0, 10 * sh(t) * math.sin(t * 30 - 0.6), 0))
+    return a
+
+
+def h_enrage_roar(r, L=2.0):
+    """Rage: it rears its front, throws its head to the sky and roars, the body shuddering; comes down braced."""
+    a = A(L)
+    S = r['S']
+    rise = lambda t: env(t, [(0, 0), (0.45, 1), (1.5, 1), (L, 0)])
+    roar = lambda t: env(t, [(0, 0), (0.5, 0), (0.6, 1), (1.45, 1), (1.6, 0), (L, 0)])
+    a.rot(torso(r), lambda t: R(-14 * rise(t), 0, 0))
+    a.pos(torso(r), lambda t: R(0, 1.5 * S * rise(t), 1.0 * S * rise(t)))
+    for bone, low, s, front in legs(r):
+        if front:
+            a.rot(bone, lambda t: R(-10 * rise(t)))
+        else:
+            a.rot(bone, lambda t: R(14 * rise(t)))
+            a.rot(low, lambda t: R(10 * rise(t)))
+    a.rot(r.get('neck'), lambda t: R(-36 * rise(t) + 3 * roar(t) * math.sin(t * 40), 0, 0))
+    a.rot(r.get('head'), lambda t: R(-22 * rise(t), 0, 2 * roar(t) * math.sin(t * 46)))
+    a.rot(r.get('jaw'), lambda t: R(50 * roar(t)))
+    a.rot(r.get('body'), lambda t: R(0, 0, 2.5 * roar(t) * math.sin(t * 38)))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(14 * rise(t), 4 * roar(t) * math.sin(t * 30 - i), 0))
+    return flat_paws(a, r)
+
+
+def h_flee_start(r, L=0.9):
+    """It breaks off: ducks its head, wheels away and springs off (the entity turns and runs in Java)."""
+    a = A(L)
+    S = r['S']
+    c = [(0, 0), (0.3, -1), (0.45, 1), (0.75, 0.4), (L, 0)]
+    e = lambda t: env(t, c)
+    a.pos(torso(r), lambda t: R(0, -1.4 * S * DN(e(t)) + 0.6 * S * UP(e(t)), 0))
+    a.rot(torso(r), lambda t: R(0, 18 * env(t, [(0, 0), (0.4, 1), (L, 0)]), 0))
+    for bone, low, s, front in legs(r):
+        a.rot(low, lambda t: R(26 * DN(e(t))))
+        a.rot(bone, lambda t, f=front: R((-30 if f else 30) * UP(e(t))))
+    a.rot(r.get('neck'), lambda t: R(22 * DN(e(t)) + 6 * UP(e(t)), 20 * env(t, [(0, 0), (0.35, 1), (L, 0)]), 0))
+    a.rot(r.get('head'), lambda t: R(10 * DN(e(t)), 0, 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(10 * DN(e(t)), -16 * e(t), 0))   # tail tucked low
+    return flat_paws(a, r)
+
+
+def h_rest_down(r, L=1.6):
+    """At its den: circles a step, sinks onto its belly, lays its head down (held: g_sleep loops)."""
+    a = A(L)
+    pose_rest(a, r, lambda t: env(t, [(0, 0), (0.4, 0.15), (1.2, 0.98), (L, 1)]))
+    turn = lambda t: env(t, [(0, 0), (0.35, 1), (0.8, 0)])
+    a.rot(r.get('neck'), lambda t: R(0, 22 * turn(t), 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(0, -14 * turn(t), 0))
+    return a
+
+
+def h_sleep(r, L=4.0):
+    """Asleep: the resting pose, slow deep breaths, an ear-twitch of the head now and then (loop)."""
+    a = A(L, loop=True)
+    pose_rest(a, r, lambda t: 1.0)
+    br = lambda t: math.sin(2 * math.pi * t / L * 2)
+    a.pos(r.get('body'), lambda t: R(0, 0.35 * r['S'] * br(t), 0))
+    a.rot(r.get('body'), lambda t: R(-1.2 * br(t), 0, 0))
+    a.rot(r.get('head'), lambda t: R(0, 0, 3 * env(t, [(0, 0), (2.6, 0), (2.8, 1), (3.0, 0), (L, 0)])))
+    return a
+
+
+def h_wake(r, L=1.0):
+    """Woken: the head snaps up, it scrambles to its feet and faces the threat."""
+    a = A(L)
+    pose_rest(a, r, lambda t: env(t, [(0, 1), (0.2, 0.9), (0.7, 0.05), (L, 0)]))
+    snap = lambda t: env(t, [(0, 0), (0.12, 1), (0.6, 0.6), (L, 0)])
+    a.rot(r.get('neck'), lambda t: R(-34 * snap(t), 0, 0))
+    a.rot(r.get('head'), lambda t: R(-10 * snap(t), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(28 * snap(t)))
+    return a
+
+
+def h_last_stand(r, L=2.0):
+    """Cornered: crouched low, hackles up, head down with the jaw bared; a hard stamp of both forelegs; it will not run again."""
+    a = A(L)
+    S = r['S']
+    low = lambda t: env(t, [(0, 0), (0.4, 1), (1.6, 1), (L, 0.6)])
+    stamp = lambda t: env(t, [(0, 0), (0.9, 0), (1.15, 1), (1.3, -1), (1.55, 0), (L, 0)])
+    a.pos(torso(r), lambda t: R(0, -1.8 * S * low(t) + 0.8 * S * UP(stamp(t)), 0))
+    a.rot(torso(r), lambda t: R(6 * low(t) - 8 * UP(stamp(t)), 0, 0))
+    for bone, low_, s, front in legs(r):
+        if front:
+            a.rot(bone, lambda t: R(-12 * low(t) - 30 * UP(stamp(t)), 0, s * 8 * low(t)))
+            a.rot(low_, lambda t: R(-10 * UP(stamp(t))))
+        else:
+            a.rot(low_, lambda t: R(22 * low(t)))
+    a.rot(r.get('neck'), lambda t: R(12 * low(t), 6 * math.sin(t * 7) * low(t), 0))
+    a.rot(r.get('head'), lambda t: R(-14 * low(t), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(20 * low(t) + 18 * UP(stamp(t))))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(18 * low(t), 6 * math.sin(t * 9 - i) * low(t), 0))
+    return flat_paws(a, r)
+
+
+def h_death(r, L=2.2):
+    """Death: a last lurch, the legs give, it falls onto its side and goes still (held)."""
+    a = A(L)
+    w = lambda t: env(t, [(0, 0), (0.5, -0.1), (1.2, 1.06), (1.45, 0.97), (L, 1)])
+    pose_dead(a, r, w)
+    lurch = lambda t: env(t, [(0, 0), (0.35, 1), (0.8, 0)])
+    a.rot(r.get('neck'), lambda t: R(-26 * lurch(t), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(30 * lurch(t)))
+    return a
+
+
+# ------------------------------------------------------------------------------------------------------------------------------- loops
+
+def h_limp(r, L, hurt_front, hurt_side, amp=1.0):
+    """A walk that spares one leg: it barely touches down, the step is short and quick, the body drops onto the good legs and the head bobs on it."""
+    a = A(L, loop=True)
+    S = r['S']
+    w = lambda t: 2 * math.pi * t / L
+    for bone, low, s, front in legs(r):
+        hurt = front == hurt_front and s == hurt_side
+        ph = (0.0 if (front == (s < 0)) else math.pi) if r['kind'] == 'quad' else (0.0 if s < 0 else math.pi)
+        if hurt:   # held lifted and forward, only dabbed down
+            a.rot(bone, lambda t, ph=ph: R(-14 * amp - 8 * amp * math.sin(w(t) + ph), 0, 0))
+            a.rot(low, lambda t: R(34 * amp))
+            a.pos(bone, lambda t: R(0, 0.9 * S * amp, 0))
+        else:
+            a.rot(bone, lambda t, ph=ph: R(-22 * amp * math.sin(w(t) + ph), 0, 0))
+            a.rot(low, lambda t, ph=ph: R(26 * amp * max(0.0, math.sin(w(t) + ph)) ** 1.2))
+            a.pos(bone, lambda t, ph=ph: R(0, 1.0 * S * amp * max(0.0, math.sin(w(t) + ph)) ** 1.5, 0))
+    # the body sags toward the bad leg and drops hard each time the good leg on that end takes the weight
+    a.rot(torso(r), lambda t: R((3 if hurt_front else -3) * amp, 0, -hurt_side * 5 * amp))
+    a.pos(torso(r), lambda t: R(0, -0.9 * S * amp * max(0.0, math.sin(2 * w(t))), 0))
+    a.rot(r.get('neck'), lambda t: R(10 * amp + 8 * amp * max(0.0, math.sin(2 * w(t) + 0.4)), 0, 0))
+    a.rot(r.get('head'), lambda t: R(4 * amp * math.sin(2 * w(t)), 0, 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-6, 6 * math.sin(w(t) - 0.8 - i * 0.6), 0))
+    return flat_paws(a, r)
+
+
+def h_bleed_idle(r, L=3.0):
+    """Badly hurt, standing: heavy fast breaths, head low, the jaw open, one foreleg held up off the ground, a tremble through it (loop)."""
+    a = A(L, loop=True)
+    S = r['S']
+    br = lambda t: math.sin(2 * math.pi * t / L * 4)
+    a.pos(torso(r), lambda t: R(0, -0.8 * S + 0.35 * S * br(t), 0))
+    a.rot(r.get('body'), lambda t: R(-2 * br(t), 0, 1.2 * math.sin(t * 31)))
+    a.rot(r.get('neck'), lambda t: R(17 + 4 * br(t), 0, 0))
+    a.rot(r.get('head'), lambda t: R(6 - 3 * br(t), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(20 + 6 * br(t)))
+    held = r.get('armL') if r['kind'] == 'quad' else None
+    a.rot(held, lambda t: R(-16, 0, 0))
+    a.rot(r.get('foreL') if held else None, lambda t: R(30, 0, 0))
+    a.pos(held, lambda t: R(0, 0.8 * S, 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-8, 2 * math.sin(t * 2 - i), 0))
+    return flat_paws(a, r)
+
+
+CLIPS = {
+    'g_flinch_front': lambda r: h_flinch(r, 'front'), 'g_flinch_left': lambda r: h_flinch(r, 'left'),
+    'g_flinch_right': lambda r: h_flinch(r, 'right'), 'g_flinch_rear': lambda r: h_flinch(r, 'rear', 0.8),
+    'g_head_toss': h_head_toss, 'g_break_reel': h_break_reel, 'g_stagger': h_stagger,
+    'g_knockdown': h_knockdown, 'g_get_up': h_get_up, 'g_enrage_roar': h_enrage_roar, 'g_flee_start': h_flee_start,
+    'g_rest_down': h_rest_down, 'g_wake': h_wake, 'g_last_stand': h_last_stand, 'g_death': h_death,
+}
+HELD = {'g_knockdown', 'g_rest_down', 'g_death'}   # end posed: hold_on_last_frame
+
+LOOPS = {
+    'g_down_struggle': h_down_struggle, 'g_sleep': h_sleep, 'g_bleed_idle': h_bleed_idle,
+    'g_limp_fore_l': lambda r: h_limp(r, r['WL'] * 1.15, True, -1), 'g_limp_fore_r': lambda r: h_limp(r, r['WL'] * 1.15, True, 1),
+    'g_limp_hind_l': lambda r: h_limp(r, r['WL'] * 1.15, False, -1), 'g_limp_hind_r': lambda r: h_limp(r, r['WL'] * 1.15, False, 1),
+    'g_limp_run': lambda r: h_limp(r, r['WL'] * 0.75, False, -1, amp=1.35),
+}

@@ -118,7 +118,7 @@ ROLES = {
                         foreL='left_wing2', foreR='right_wing2', legL='left_leg', legR='right_leg', kneeL='left_leg2', kneeR='right_leg2', tail=['tail', 'tail2', 'tail3']),
     'um/zinogre': dict(kind='quad', body='body', hips='body2', neck='neck', head='head', jaw='lowerjaw', armL='front_left_leg', armR='front_right_leg',
                        foreL='front_left_leg2', foreR='front_right_leg2', legL='back_left_leg', legR='back_right_leg', kneeL='back_left_leg2',
-                       kneeR='back_right_leg2', tail=['tail', 'tail2']),
+                       kneeR='back_right_leg2', tail=['tail', 'tail2'], root='zinogre', torso='bone2', pawFL='front_left_foot', pawFR='front_right_foot', pawHL='back_left_foot', pawHR='back_right_foot', hunt=True),
     'm3h/arzurosremaster': dict(kind='quad', body='body', head='head', jaw='jaw', armL='leftarm', armR='rightarm', foreL='lowerleftarm', foreR='lowerrightarm',
                                 legL='leftleg', legR='rightleg', kneeL='lowerleftleg', kneeR='lowerrightleg', tail=[]),
     'm3h/bariothremaster': dict(kind='quad', body='body', hips='lowerbody', neck='neck', head='head', jaw='jaw', armL='leftarm', armR='rightarm',
@@ -517,6 +517,7 @@ END = '\n\t},\n\t"geckolib_format_version"'
 def generate(model):
     r = dict(ROLES[model])
     only = r.pop('only', None)
+    hunt = r.pop('hunt', False)
     fam, name = model.rsplit('/', 1)
     geo = json.load(open(os.path.join(ROOT, 'geo', fam, name + '.geo.json')))['minecraft:geometry'][0]
     r['S'] = geo['description'].get('visible_bounds_height', 4) * 16 / 48.0
@@ -579,6 +580,22 @@ def generate(model):
             g = gain if key[0] in (r.get('body'), r.get('hips')) else 1.0
             a.ch[key] = lambda t, f=a.ch[key], g=g: [x * g for x in f(t)]
         lines.append(',\n\t\t' + json.dumps(prefix + clip) + ': ' + json.dumps(a.build(), separators=(',', ':')))
+    if hunt:   # the Hunt's reaction set (tools/hunt_anims.py, docs/beasts/HUNT.md): real seconds, no FLOW; body and hips keep the same gain
+        import hunt_anims
+        for clip, fn in list(hunt_anims.CLIPS.items()) + list(hunt_anims.LOOPS.items()):
+            a = fn(r)
+            lag = {r.get('head'): 0.03, r.get('jaw'): 0.03}
+            for i, tb in enumerate(r['tail']):
+                lag[tb] = 0.04 * (i + 1)
+            loop = clip in hunt_anims.LOOPS
+            for key in list(a.ch):
+                g = gain if key[0] in (r.get('body'), r.get('hips')) else 1.0
+                dl = 0.0 if loop else lag.get(key[0], 0.0)
+                a.ch[key] = lambda t, f=a.ch[key], g=g, dl=dl, L=a.length: [x * g for x in f(min(L, max(0.0, t - dl)))]
+            b = a.build()
+            if clip in hunt_anims.HELD:
+                b['loop'] = 'hold_on_last_frame'
+            lines.append(',\n\t\t' + json.dumps(prefix + clip) + ': ' + json.dumps(b, separators=(',', ':')))
     if END in text:
         i = text.rindex(END)
     elif '\n\t}\n}' in text:
