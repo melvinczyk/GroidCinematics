@@ -27,7 +27,7 @@ public class BossFighLookingConditionsProcedure {
          } else {
             if (entity instanceof Mob) {
                Mob _mob = (Mob)entity;
-               if (_mob.isAggressive()) {
+               if (false /* GROID: was _mob.isAggressive(), which its own melee goal sets */) {
                   return false;
                }
             }

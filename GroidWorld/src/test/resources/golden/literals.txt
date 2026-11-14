@@ -1,4 +1,4 @@
-860	
+867	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -8,11 +8,22 @@
 1	    
 1	      
 1	          
+5	      ##      
 1	      %-58s %8.2f -> %8.2f  (x%s, %d/%d hits, %.2f x attack)  [%s]
 1	      (it landed no blows: out of reach, or its moves need a script of ours)
 1	      (no baseline kept to compare with)
+1	     ####     
+1	    # ## #    
+1	    ## ##     
+2	    ######    
 1	    at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:303)
 1	    at net.minecraft.world.entity.Entity303.tick(Entity303.java:303)
+1	   #     #    
+1	   #  ##  #   
+1	   ##   ##    
+2	   ## ## ##   
+1	   ###  ###   
+2	   ########   
 1	   %-48s %8.2f   = %.3f x attack   [HARDCODED: never reads the attribute]
 1	   %-60s %9.2f  expected %9.2f  [%s]
 1	   (a probe failed: 
@@ -28,6 +39,9 @@
 1	   attack damage: live %.2f, datapack + Auto Leveling say %.2f  [%s]%s
 1	   health %.0f  armor %.1f  toughness %.1f  %s
 1	   •   
+1	  ##     ##   
+2	  ## #### ##  
+3	  ##########  
 1	  '
 1	  (SOURCE FILE MISSING)
 1	  (not addressed: it would ignore this without 'wisp')
@@ -69,6 +83,10 @@
 1	  weight=
 1	  where:
 2	  zeroNeighborNodes=
+1	 ##   ##   ## 
+3	 ##  ####  ## 
+1	 ### #### ### 
+1	 #### ## #### 
 1	 %.0f%s
 1	 %.0f/%.0f%s
 1	 %s %.0f/%.0f
@@ -128,7 +146,7 @@
 1	 (in another world)
 1	 (its start is the arena hall; it spreads up to 110 blocks).
 1	 (last 
-1	 (nearest 
+2	 (nearest 
 1	 (needs one more yes)
 1	 (no AI)
 1	 (no fight)
@@ -173,7 +191,7 @@
 1	 -> success=
 2	 .
 1	 /
-7	 / 
+8	 / 
 1	 / phase 
 6	 0
 5	 0 
@@ -287,6 +305,7 @@
 1	 [Creative]
 1	 [clear all]
 1	 [open menu]
+1	 [v%d st%d ph%d md%d hp%.0f/%.0f d%.0f]
 1	 [z%d lost %.0f, knocked %.1f]
 1	 \\"
 1	 \\\\| 
@@ -496,6 +515,7 @@
 1	 hp
 1	 hp %.0f/%.0f
 2	 hp .*
+1	 hp over the test)
 1	 hp, 
 1	 hunger.
 7	 in 
@@ -860,8 +880,11 @@
 24	!creative
 24	!spectator
 29	#
+1	#   #####    #
 1	# What the Wisp learned from 'did you mean...?' answers. INTENT|yeses|words, or !INTENT|words for a no. Safe to edit or delete (server restart to reload).
 1	##
+1	##  # ## #  ##
+1	### # ## # ###
 2	########
 17	##.##
 1	##.##.##
@@ -894,11 +917,11 @@
 1	%-34s -> %s
 1	%-8s job=%-6s auto=%-6s -> %s
 1	%-9s parse=%-9s(%.1f) model=%-9s %.3f  -> %s%-9s %s   [%s]%n
-3	%.0f
+4	%.0f
 2	%.0f %.0f
-18	%.1f
+21	%.1f
 1	%.1f %.1f %.1f
-1	%.1f%%
+2	%.1f%%
 18	%.2f
 1	%.2f  
 2	%.2f %.2f %.2f %.1f
@@ -908,6 +931,7 @@
 1	%02d:%02d:%03d
 1	%02x
 2	%03d
+1	%03d_
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
 1	%=
 1	%\\n
@@ -997,6 +1021,7 @@
 1	's Wisp: 
 1	's chest
 1	's here. Say hi. I'll glow politely.
+1	(
 1	(-?\\\\d+(?:\\\\.\\\\d+)?)
 1	(.)\\\\1{2,}
 1	(.+)$
@@ -1107,7 +1132,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-78	)
+80	)
 1	)  
 1	)  <- '
 1	) \\u2500\\u2500
@@ -1130,6 +1155,9 @@
 1	). Speak a sentence and pause.\\n
 2	):
 1	): 
+1	): four mechs came
+1	): its shrine is live
+1	): the fight began
 1	)?
 1	)?(?:
 2	)?(?: here| now| from here)?$
@@ -1273,7 +1301,7 @@
 1	-8
 1	-=
 2	->
-182	.
+184	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1394,6 +1422,7 @@
 13	.animation.json
 1	.applies_to
 1	.base_slot
+1	.bbmodel
 2	.bin
 1	.dSYM
 1	.dat
@@ -1419,7 +1448,7 @@
 1	.part
 4	.passive
 1	.pdb
-221	.png
+223	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1443,6 +1472,7 @@
 1	/assets/
 1	/assets/asterion/geckolib/models/physics/
 1	/assets/asterion/textures/physics/
+1	/assets/exo_mech/models/native/
 2	/assets/groidcinematics/
 1	/assets/groidcinematics/animations/dragon_extra.json
 1	/assets/groidcinematics/cinder/item_templates/
@@ -1517,7 +1547,7 @@
 1	/wisp junk menu
 1	/wisp junk remove 
 1	/wisp voice setup whisper turbo
-42	0
+43	0
 2	0 5 0
 1	0 dawn, 6000 noon, 12000 dusk, 18000 midnight.
 1	0 disables it.
@@ -1533,6 +1563,8 @@
 1	0.5 -60 -22
 1	0.56
 1	000
+1	00000/00000/00000/00000/00000/01100/01100
+1	00110/01110/00110/00110/00110/00110/11111
 2	00:00:000
 1	01
 1	0110
@@ -1541,12 +1573,14 @@
 1	01_think_me
 1	01_wisp
 1	01_zombie
+2	02 
 1	02433a22-8588-4003-bae0-9deded0cde52
 1	02_annoying
 1	02_blue
 1	02_hey
 1	02_mutant
 1	02_recall_name
+2	03 
 1	039f7c7f-9d62-3603-8ae5-4e11ea1b0a5a
 1	03_count
 1	03_love
@@ -1563,10 +1597,12 @@
 1	05_none
 1	05_think_it
 1	05_white
+2	06 
 1	06_back
 1	06_dangerous
 1	06_help_me
 1	06_know_me
+2	07 
 1	07_math
 1	07_yellow
 1	08_glow_purple
@@ -1587,7 +1623,7 @@
 1	0c4f1d0e-0000-4000-8000-00000000000a
 1	0f6b2b8e-4c51-4e7a-9a1d-6d2f3c8e5a41
 1	0x303
-26	1
+27	1
 1	1 = as that rule gives, 0.5 = half. In game: /groid config > Boss fights > Boss move strength.
 1	1 stops natural regeneration only, so potions and golden apples still work.
 5	1.0
@@ -1601,10 +1637,20 @@
 19	100
 2	1000000
 2	1000000000
+1	10001/10001/10001/11111/00001/00001/00001
 1	1010
 1	10_far
 2	11
 2	110
+1	11001/11010/00100/01000/10011/00011/00000
+1	11111/00001/00001/00010/00100/00100/00100
+1	11111/00001/00001/01111/00001/00001/11111
+1	11111/00001/00001/11111/10000/10000/11111
+1	11111/10000/10000/11111/00001/00001/11111
+1	11111/10000/10000/11111/10001/10001/11111
+1	11111/10001/10001/10001/10001/10001/11111
+1	11111/10001/10001/11111/00001/00001/11111
+1	11111/10001/10001/11111/10001/10001/11111
 1	11_advice
 1	11_mending
 7	12
@@ -1733,6 +1779,7 @@
 1	6A2FA0
 1	6a0e5d1c-7b0a-4b1e-9f3e-1b2f8a6c0d11
 2	6a102cb4-d735-4cb7-8ab2-3d383219a44e
+1	6a1f3c52-0e7d-4b8a-9c41-5d2e7f80a913
 1	6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a02
@@ -1742,6 +1789,7 @@
 1	6f1c2a52-7d0e-4c8e-9a2f-3d1b7e0c5a11
 1	6f1d2c3a-8b4e-4d7f-9a21-5c3e7b9d0f42
 1	6f3a2b9e-7f0d-4f7e-9b7a-3b3e2f6c8a51
+4	7
 1	70
 3	7107DE5E-7CE8-4030-940E-514C1F160890
 1	7945f735-5eb0-3582-aa71-4f81184c4a22
@@ -1930,7 +1978,7 @@
 1	@e[type=minecraft:ender_dragon,limit=1]
 1	@e[type=ydtwo:twisted_warden,limit=1]
 4	@previous
-2	A
+5	A
 3	A 
 1	A BRAND! Stagger it, hit it from the side, before it bursts!
 1	A Binder reads a Summoner Scroll and echoes stand up around it.
@@ -2084,6 +2132,10 @@
 1	ARMED ............ YES
 3	ARMOR_SETS
 1	ARMOUR ........... 
+1	ARM_GAUSS_SHOULDER
+1	ARM_LASER_SHOULDER
+1	ARM_PLASMA_SHOULDER
+1	ARM_TESLA_SHOULDER
 1	ASK 
 2	AUTO
 1	AUTO-START potion buff vs player, type=
@@ -2186,7 +2238,7 @@
 1	An ocean monument
 1	An optional boss on floors 2 and 3.
 1	An orb's rating goes up by one for each this share of the tier's far distance (orbFarOverworld and the like) it was found beyond it: 0.25 = every extra quarter. Rating raises the delve's Fragments (+12% each) and rewards (+8% each).
-3	Anchor
+7	Anchor
 1	Anchor 
 1	Ancient debris. Now THAT'S a find.
 2	And 
@@ -2228,7 +2280,7 @@
 1	Applies to every wave regardless of its element - the element only decides
 2	ApproachSide
 3	AreaCooldown
-1	Arena
+3	Arena
 1	Arena 
 2	Arm1
 2	Arm2
@@ -2248,6 +2300,7 @@
 1	Armour
 1	Armour doesn't stop what he does. He takes health, not hits.
 1	ArrowAttackGoal requires Mob implements RangedAttackMob
+1	Artemis\\u4e8c\\u9636\\u6bb5\\u8f74\\u5411\\u6fc0\\u5149\\u67aa\\u82af
 1	Arzuros
 9	ArzurosAttackTimer
 1	ArzurosEntity
@@ -2280,7 +2333,7 @@
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
 1	At the limit the oldest is retired to make room for the new one.
 1	Atbasic
-4	Attack
+6	Attack
 1	Attack config multiplier
 10	AttackCooldown
 2	AttackType
@@ -2295,7 +2348,7 @@
 1	Attribute location
 3	AttributeModifiers
 1	AttributeSetter
-2	Attributes
+3	Attributes
 1	Auto Leveling
 1	Auto Leveling.zip
 1	Avoid
@@ -2347,6 +2400,7 @@
 2	Backwing Shot
 1	Bad lore tooltip file in {}
 1	Badly. Ask me about the insult count.
+2	Bank
 1	Banner-boy's right there. I've marked him. You're welcome.
 1	Banshaa.IdleWalk
 1	Banshaa.Scream
@@ -2359,6 +2413,7 @@
 5	BariothLeapTimerATK
 8	BariothProjectileTimer
 7	BariothWATimer
+2	Barrage
 1	Basarios
 9	BasariosAttackTimer
 1	BasariosEntity
@@ -2464,6 +2519,7 @@
 1	Boss: 
 5	BossMusicPlaying
 3	BossUUID
+1	Boss\\u5468\\u56f4\\u7684\\u672c\\u5730\\u96f7\\u66b4\\u6f14\\u51fa\\uff0c\\u4e0d\\u4fee\\u6539\\u4e16\\u754c\\u5929\\u6c14\\u5b58\\u6863\\uff0c\\u4e0d\\u751f\\u6210\\u4f1a\\u4f24\\u4eba\\u6216\\u70b9\\u706b\\u7684\\u95ea\\u7535\\u3002
 3	Bosses
 1	Bosses are out of my league. I won't mark that one.
 1	Bosses speak in the fight itself (a taunt when struck, now and then, when a player falls, near their end).
@@ -2632,6 +2688,7 @@
 1	Color logic operations and blending cannot be enabled together
 1	Colour of his outline, as RRGGBB hex.
 2	CombatCryDone
+3	CombatOwner
 1	Coming and going
 1	Commands run once when he arrives, without the leading slash.
 1	Commands run once when he dies or leaves, same rules as above.
@@ -2670,6 +2727,7 @@
 1	Could not append entity translation key. entityType={} entityId={} err={}
 1	Could not append {} item registry id. err={}
 1	Could not append {} item translation key. err={}
+1	Could not assemble the Exo Mechs (no player near?).
 1	Could not create 
 1	Could not create the Ancient Wraith.
 1	Could not create the Slopstrocity.
@@ -2726,6 +2784,7 @@
 3	CustomModelData
 2	CustomSlowAmplifier
 2	CustomSlowTicks
+2	CustomTargeting
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
 1	Cyan again. It always felt right.
 5	D
@@ -2746,6 +2805,9 @@
 1	DISTORTION_PARTICLE
 1	DON'T YOU DARE, 
 2	DORMANT
+3	DX
+3	DY
+3	DZ
 3	Dagonzilla
 1	Dagonzilla's natural rising (only after a Tremorzilla has fallen and woken it): only around players at least this many blocks from the Overworld's spawn, in the deep ocean.
 3	Damage
@@ -2783,6 +2845,9 @@
 1	Dark. Spawn-friendly dark. Light it up?
 1	DarkMoonCharges
 1	Darkness
+2	DashX
+2	DashY
+2	DashZ
 9	DataAnger_Level
 6	DataAnger_Player_Locating
 3	DataAtackning
@@ -2948,7 +3013,7 @@
 1	Daylight left: %s. Make it count.
 1	Days after a Fetching begins before another can.
 1	Days of world time for a camp left alone to grow one strength.
-6	Death
+8	Death
 3	DeathBudget
 4	DeathTime
 2	DebrisCycloneCooldownTicks
@@ -2957,6 +3022,15 @@
 1	Deep breath. Mine, this time.
 1	Deep-veined
 1	Deepslate. Quiet, and a long way from the sun.
+3	DefeatCenterX
+2	DefeatCenterY
+2	DefeatCenterZ
+1	DefeatGlow
+3	DefeatParts
+3	DefeatStartX
+2	DefeatStartY
+2	DefeatStartZ
+3	DefeatTick
 1	Defend
 1	Defend 
 1	Delay
@@ -3076,6 +3150,7 @@
 1	Duplicate per-attachment blend
 1	Duplicate program: 
 1	Durability 
+4	Duration
 1	Duration of the altar summoning sequence in ticks.
 1	During an accident, his mother was drawn through one such portal and vanished.
 1	Dusk in %s.
@@ -3117,6 +3192,7 @@
 1	Ember Rupture
 1	Ember Sneeze
 2	Emerged
+1	Emissive
 1	Empty collider 
 1	Empty mesh
 1	Empty, as far as I can feel. Peaceful.
@@ -3182,6 +3258,8 @@
 1	Ew. Out, all of it.
 1	Ew. Out, nasty. Out.
 1	Existing config files never receive new defaults, so a balance pass
+4	ExoProjectionTime
+4	ExoSelectTime
 1	Expected 
 1	Expected namespace:path: 
 1	External buffer size
@@ -3301,6 +3379,7 @@
 1	Firelink Greatsword Orb Cooldown
 1	Firelink Greatsword Orb Damage
 1	Firelink Greatsword Settings
+2	First
 1	First blood
 1	First blood: 
 1	Fishing is just waiting with extra steps.
@@ -3422,6 +3501,7 @@
 1	Got it. They're all yours %s.
 1	Gotcha.
 3	Grab
+2	Grace
 2	GraviticUpheavalCooldownTicks
 1	Gravity: still undefeated.
 3	GravityInverted
@@ -3882,6 +3962,9 @@
 1	Head Slam
 2	HeadIceBroken
 3	HeadUUID
+3	HeadX
+2	HeadY
+2	HeadZ
 2	Head_Main
 2	Headbutt
 1	Headbutt L
@@ -3891,7 +3974,7 @@
 2	HealF
 1	Healing
 1	Healing draught\\n
-4	Health
+6	Health
 1	Health config multiplier
 1	Health he regains each time regeneration fires. 0 is off.
 1	Health multiplier applied per player beyond the first, compounding.
@@ -4031,6 +4114,7 @@
 1	His war with Papon was a clash of titans. The Nether always meant to march on the Overworld's Throne.
 2	History not allocated: 
 1	Hit the spawners until they break; what they made dies with them.
+1	HitFlash
 1	Hits beyond a full budget deal almost nothing, so bursts and multi-hit spells cannot shred him. 0 means no limit.
 1	Hits he lands before taunts move up to tier 2. Calamity escalates
 1	Hits he lands before taunts move up to tier 3. Calamity escalates
@@ -4500,6 +4584,8 @@
 1	Just the one: 
 1	Just us. I know, riveting.
 6	K
+2	KATANA_L_EMITTER
+2	KATANA_R_EMITTER
 11	KEPT
 1	KILLS
 1	KIND ............. WALKER
@@ -4575,6 +4661,7 @@
 7	LastAttackState
 1	LastHurtByMob
 1	LastHurtByPlayer
+2	LastKilled
 2	LastLightLevel
 3	LastQueenMajorAttack
 2	LastSeenTime
@@ -4584,6 +4671,7 @@
 2	Lava! Don't. Please. I can't carry anything out.
 1	LayerGlow
 1	Lead on. I'll float behind. Supportively.
+3	Leader
 4	Leap Cheque Attack (End)
 5	Leap Cheque Attack (Loop)
 5	Leap Cheque Attack (Start)
@@ -4651,6 +4739,9 @@
 1	Loaded {} laser pattern(s): {}
 1	Loads. Don't count them.
 1	Lobs blasts where you stand.
+2	LockX
+2	LockY
+2	LockZ
 2	Log
 1	Lone Pilgrims: once Helvar is gone, a single Believer now and then walks past a player toward the nearest altar (needs Cult of Azazel).
 1	Look
@@ -4773,10 +4864,12 @@
 1	Marked 
 1	Marked.
 1	Marking a mob rests for 
+2	Mask
 1	Material sampler
 1	MaxNearbyEntities
 6	MaxPlayersSeen
 1	MaxSpawnDelay
+2	Maximum
 1	Maybe they'll apologise.
 1	Maybe. I'm not holding my breath. I don't breathe.
 1	Maybe. I'm still cross.
@@ -4873,7 +4966,7 @@
 2	MobEffect
 1	Mobs? Keep your back to a wall. Or a friend. Or me. I'm not much of a wall.
 1	Mod: 
-2	Mode
+4	Mode
 5	Modifiers
 1	Molten
 2	MomentumLockCooldownTicks
@@ -5161,6 +5254,7 @@
 1	Nope. And not even a little sorry.
 1	Nope. Not today. Cleared.
 1	Normal. I warn you, drop by now and then, and don't overstay.
+1	NormalMatrix
 1	Nose Blast
 1	Nose_Main
 1	Not a single %s near you. Enjoy it.
@@ -5417,12 +5511,12 @@
 2	Overworld
 1	Ow. Back. Don't ask what happened.
 1	Owned
-30	Owner
+33	Owner
 4	OwnerDamage
 6	OwnerId
 2	OwnerUUID
 4	OwnerUuid
-4	P
+9	P
 1	PARTIAL
 12	PASS
 1	PATTERN MATCH ... WITHER 0%
@@ -5437,9 +5531,13 @@
 9	PRAISE
 1	PROCESS CRASHED
 4	PROUD
+2	PW
+1	PX
 3	Packed
+1	PackedLight
 1	Pact 
 1	Page 
+2	Paid
 2	Paimon
 1	Paimon - Hard Spar
 1	Paimon - Spar
@@ -5478,6 +5576,10 @@
 3	PartHealths
 3	PartMaxHealths
 2	PartOfRaid
+3	Participant
+2	Participants
+3	Partner
+3	PartnerPosition
 1	Passage
 1	Passengers
 1	Passive Skill Tree is loaded
@@ -5506,7 +5608,7 @@
 2	PeriodSeconds
 2	Persecution
 1	Phantom Procession
-2	Phase
+4	Phase
 2	Phase60
 3	PhaseSummonCooldown
 8	PhaseTransitionTicks
@@ -5522,6 +5624,7 @@
 1	Piglins like gold. Ghasts like you, apparently. Not in a good way.
 1	Pillar height must be 1..27
 1	Pipeline state
+2	Pitch
 1	Pixels around the crosshair kept clear of the radar trace. 0 turns it off.
 1	Place the candle first.
 2	Placed
@@ -5566,6 +5669,7 @@
 3	PounceTicks
 2	Powered
 1	Prehistoric
+2	Prelude
 1	Present and glowing.
 1	Pretty here. Don't tell the zombies.
 1	Pretty well. You're one of the good ones.
@@ -5649,6 +5753,7 @@
 1	Rampage
 1	Ran through the miniboss list: nothing in range. Coast is clear.
 1	Rancor Storm
+2	Range
 3	RangedCooldown
 1	Rare
 1	Rare boon
@@ -5689,7 +5794,7 @@
 1	Remembering you
 1	Remnant at 
 1	Remove
-22	Removed 
+23	Removed 
 1	Renamed from dragonDropsCosmicLarva, so an older config reverts to the default.
 1	Renamed from headGlow; an older config reverts to the default.
 1	Rend Combo
@@ -5909,6 +6014,7 @@
 1	Send his whole body to clients regardless of view distance.
 1	Sends out a ring: jump it.
 1	Separate from armorPierce, because Protection is a separate reduction step.
+4	Sequence
 1	SeraphicCometHandler
 1	Serpent Caller woken.
 1	Server-side particle packet quality for boss effects.
@@ -6002,7 +6108,7 @@
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 1	Solid blocks overhead needed to hide
-2	Solo
+4	Solo
 3	SoloMs
 2	Soloed by
 3	Soloist
@@ -6097,7 +6203,7 @@
 2	Starfall Chain
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 5	Stasis
-98	State
+100	State
 1	Static Leap
 1	Statistically? No.
 3	StatueScale
@@ -6129,6 +6235,8 @@
 1	Stops sniping him from outside the arena. 0 means no limit.
 1	Storm of the Throne
 1	Storm overhead. It lasts %s. Be less tall.
+1	StormFlash
+1	StormTime
 2	Streak
 1	Stream mesh capacity/layout
 1	Strength of that edge darkening. 1.0 is the intended look.
@@ -6169,6 +6277,7 @@
 1	Survive
 1	Survive 
 1	Swamps. Everything squelches and half of it watches.
+4	Sweep
 1	Swimming. I'll stay up here, being dry and smug.
 3	Swipe
 1	Sword out. I'll stay behind you. Glowing.
@@ -6387,6 +6496,7 @@
 1	The Clerk keeps his ledger. Its soul thread writes you in: break line of sight and it snaps.
 1	The Clerk! Break its line of sight or it writes you in.
 1	The Corpse Warlock. Helvar's apprentice at the Bloody Altar. He folds Azazel's cultic knowledge into Helvar's reanimation.
+1	The Cruncher
 1	The Cursed Pharaoh. He took the desert, worships the Remnant, and raised the bone mobs.
 1	The Dirge Drummer's beats quicken the host, and every war-beat ends in a volley of arrows.
 1	The Divine Chariot (Azazel's mind): the Descent (every summon and re-form) and the Mind Broken (its death, which also unlocks the Fallen Gems ledger flag).
@@ -6401,6 +6511,8 @@
 1	The Ender Dragon remade: the bbv dragon's body and animations, asleep on the portal until a player comes near (the Waking),
 1	The Ender Dragon. A Titan, and the Obliterator's jailer. Kill it and something starts looking for you.
 1	The Ender Guardian. The Builders' Great Ward of the End.
+4	The Exo Mechs
+1	The Exo Mechs assemble.
 1	The Eye is 
 1	The Eye is OPEN: 
 1	The Eye is already open.
@@ -6600,9 +6712,7 @@
 1	The mask is cracking. He split himself to rule better, and it shows.
 1	The memories are all taken. Try again in a moment.
 1	The memories do not stir.
-1	The memory fades.
 1	The memory realm and its orbs do not exist in the world until the True Azazel has fallen: no orb drops or lies in a chest, and none can be used. Off: always open (testing).
-1	The memory would not wake.
 1	The mind is broken. His body still sleeps beneath the Overworld, though.
 1	The moon's up. So are the dead, usually.
 1	The most a move's damage can be multiplied by.
@@ -6686,6 +6796,7 @@
 1	They stand at the back of a host, with the Clerk. Archers are in front of them.
 1	They tried to copy the Wither and made this.
 1	They're glowing now. You're welcome.
+4	Thickness
 1	Third move
 1	This boss's caps are on. Off: it takes whatever it is dealt.
 1	This is %1$s: a %2$s. You're at y %3$d, looking %4$s.
@@ -6707,7 +6818,7 @@
 1	Thunder! Stay low, or at least stay under something.
 1	Thunder, right now. %s more of it.
 1	Thunder. Remember: be less tall.
-5	Tick
+7	Tick
 5	Ticks
 1	Ticks between Cosmic Flame damage ticks. 20 is once per second.
 1	Ticks between a laser telegraph appearing and the laser firing.
@@ -6725,10 +6836,10 @@
 1	Time Eraser
 1	Time of day he arrives at, in vanilla ticks.
 3	Time ran out
-2	Time ran out.
+1	Time ran out.
 1	Time to 
 1	Time's up!
-2	Timer
+4	Timer
 1	Timer set: 
 1	Timers and recipes
 2	Tip
@@ -6759,6 +6870,8 @@
 1	Toughness
 1	Trading? Keep them safe. His host loves a village.
 1	TransferCooldown
+2	Transform
+2	Transformed
 3	TravelTicks
 1	Treasure
 2	TreePatrolAngle
@@ -6860,10 +6973,11 @@
 1	VII
 1	VIII
 1	VITALITY ......... 
-19	Variant
+21	Variant
 1	Veiled 
 1	Veiled for a minute.
 1	Venom Lob
+2	Version
 1	Vertex attribute
 1	Vertex must be exactly 
 1	Vertex stride
@@ -6891,7 +7005,7 @@
 1	Vortex
 1	Vosk
 1	Vosk (small, streaming: much less accurate than Whisper; 
-1	W
+4	W
 1	WAKING
 1	WALKED IN AGAIN     
 2	WANTED 
@@ -6921,7 +7035,9 @@
 1	Warming. I think he's reading your name aloud.
 2	Warmup
 1	Warn when the server's view distance is too low for him.
+2	Warning
 1	Warnings are back on: Helvar's host (heralds, camps, standard-bearers, binders, clerks, drummers), Soul Riders and the Pale Rider, envoys and hounds, the King and the Eye, the Withered Beast, Brand/Wells, clones, MUSTER/CAMP, Warden, and other dangerous events.
+2	Warp
 1	Warrior
 1	Was that a joke? I'm laughing. Internally.
 1	Watch the fireballs.
@@ -7075,13 +7191,14 @@
 1	Wow. Okay.
 1	Wow. That was uncalled for.
 1	Wraith Leap
+2	WrathSequence
 1	Wrenna
 1	Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.
 1	Write what players say to the Wisp that it does not understand (words only, no names) to config/groidcinematics_wisp_unknown.log, so its phrasebook can be grown from real play.
-14	X
+26	X
 1	X9v3mQzT
 1	Xi
-13	Y
+20	Y
 2	YES
 1	YES/ACK
 1	YES/THANKS
@@ -7090,7 +7207,7 @@
 1	YOU'VE GOT IT, 
 2	YOUR RECORD FELL
 1	YOUR RUN
-2	Yaw
+4	Yaw
 1	Yeah, yeah. I heard you the first time.
 1	Yellow! Sunshine mode.
 1	Yellow. I look like a torch with ambitions.
@@ -7272,7 +7389,7 @@
 1	Your things are right here
 1	Yours is the better listener, then.
 1	Yours looks tired.
-13	Z
+20	Z
 1	Zamtrios
 9	ZamtriosAttackTimer
 1	ZamtriosEntity
@@ -7698,6 +7815,8 @@
 1	[cine] {} could not be written: {}
 3	[cine] {} set {} = {}
 1	[cine] {} unhit for {} min: reset at {}
+1	[cruncher] leg {} t{}: no boss
+1	[cruncher] leg {} t{}: {} blocks off, player hp {}/{}, target {}
 1	[cult] HolyHell's Cherub has no wave_level: the Veilkeeper may call waves when struck
 1	[cult] a raid sets out from the altar at {} on {}
 1	[cult] could not recolour {}: {}
@@ -7781,6 +7900,8 @@
 1	[duel] {} could not be read ({}): the duel rules stay as they were
 1	[duel] {} could not be written ({})
 1	[duelnew] {} t{}: hp {}/{}, {} blocks off, target {}
+1	[exo] the death scene took {} ticks
+1	[exo] {} t{}: player hp {} / {}, mechs {}:{}
 1	[facing=south
 1	[facing=south]
 1	[fixtest] {}
@@ -7934,7 +8055,7 @@
 1	\\"twilightforest:naga\\":[{\\"time\\":\\"
 1	\\"},Time:1,Motion:[0.0,0.2,0.0]}
 2	\\\\*
-3	\\\\.
+4	\\\\.
 1	\\\\.$
 1	\\\\.\\\\d{8}-\\\\d{6}\\\\.nbt
 1	\\\\[[^\\\\]]*\\\\]|\\\\([^)]*\\\\)|\\\\*[^*]*\\\\*|♪[^♪]*♪?
@@ -7997,11 +8118,118 @@
 1	\\u03a8
 1	\\u03a9
 1	\\u2500\\u2500 Junk the Wisp keeps from you (
+1	\\u4e03\\u9636\\u6bb5\\u6218\\u6597\\u500d\\u7387\\uff1b\\u4e0d\\u7f29\\u77ed\\u6280\\u80fd\\u7684\\u5b8c\\u6574\\u9884\\u8b66\\u3002\\u7b2c\\u4e09\\u9636\\u6bb5\\u4ec5\\u4fdd\\u7559\\u57fa\\u7840\\u706b\\u529b\\u3002
+1	\\u4e09\\u7ef4\\u65cb\\u8f6c\\u675f\\u4e0a\\u4e0b\\u4ea4\\u9519\\u626b\\u63a0\\u7684\\u4fef\\u4ef0\\u5e45\\u5ea6\\u3002
+1	\\u4e0d\\u652f\\u6301\\u7684\\u539f\\u751f\\u5143\\u7d20\\uff1a
+1	\\u4e8c\\u671f\\u4e2d\\u592e\\u7b49\\u79bb\\u5b50\\u5c04\\u6d41\\u7ba1
+1	\\u4f24\\u5bb3\\u5149\\u675f\\u534a\\u5f84\\u6216\\u6ce2\\u524d\\u534a\\u5bbd\\uff1b\\u6e32\\u67d3\\u4e0e\\u547d\\u4e2d\\u4f7f\\u7528\\u76f8\\u540c\\u503c\\u3002\\u661f\\u6d41\\u80fd\\u91cf\\u4e3b\\u70ae\\u5c06\\u6b64\\u503c\\u4e586\\u4f5c\\u4e3a\\u6700\\u5927\\u534a\\u5f84\\uff08\\u9650\\u52366\\u81f324\\u683c\\uff09\\uff0c\\u65e7\\u7248\\u7329\\u7ea2\\u675f\\u4ecd\\u6309\\u539f\\u500d\\u7387\\u3002
+1	\\u4f53\\u8282\\u53cc\\u675f
+1	\\u4f53\\u8282\\u63a5\\u89e6
+1	\\u4f53\\u8282\\u8ddd\\u79bb\\u4e0e\\u53ef\\u89c1\\u6027\\u6570\\u91cf\\u4e0d\\u4e00\\u81f4
+1	\\u4fef\\u51b2\\u649e\\u51fb
+1	\\u5141\\u8bb8\\u4f4e\\u4eae\\u5ea6\\u5929\\u7a7a\\u95ea\\u5149\\uff1b\\u5149\\u654f\\u73a9\\u5bb6\\u53ef\\u5173\\u95ed\\uff0c\\u4ecd\\u4fdd\\u7559\\u5206\\u53c9\\u8f6e\\u5ed3\\u3002
+1	\\u5185\\u51f9\\u51f8\\u9762\\u6697\\u73bb\\u7483\\u77b3\\u5b54
+1	\\u51b2\\u523a\\u5f39\\u73af
+1	\\u5206\\u88c2\\u5f39
+1	\\u5355\\u6b21\\u547d\\u4e2d\\u4f24\\u5bb3\\uff082\\u70b9=1\\u9897\\u5fc3\\uff09\\uff0c0\\u4e3a\\u65e0\\u4f24\\u5bb3\\uff1b\\u529b\\u91cf\\u548c\\u865a\\u5f31\\u7ee7\\u7eed\\u4fee\\u6b63\\u3002
+1	\\u53cc\\u5b50\\u6309\\u4e24\\u53f0\\u6700\\u5927\\u751f\\u547d\\u603b\\u548c\\u7ec4\\u6210\\u5171\\u4eab\\u8840\\u6c60\\uff1b\\u4fdd\\u7559\\u5404\\u81ea\\u751f\\u547d\\u914d\\u7f6e\\u3002
+1	\\u53f3\\u4e0a\\u89d2\\u5e03\\u5c40\\u65f6\\u81ea\\u52a8\\u907f\\u8ba9\\u836f\\u6c34\\u56fe\\u6807\\uff1b\\u5b8c\\u5168\\u624b\\u52a8\\u5b9a\\u4f4d\\u65f6\\u53ef\\u5173\\u95ed\\u3002
+1	\\u542f\\u7528\\u53d8\\u8272\\u5929\\u7a7a\\u3001\\u96e8\\u5e55\\u4e0e\\u5206\\u53c9\\u95ea\\u7535\\u3002
+1	\\u56f4\\u7ed5\\u73a9\\u5bb6\\u4ea4\\u6218\\u8ddd\\u79bb\\u7684\\u57fa\\u7840\\u503c\\uff0c\\u5b9e\\u9645\\u4e580.6\\u5e76\\u9650\\u5236\\u5728\\u4ea4\\u6218\\u8ddd\\u79bb\\u5e26\\u5185\\u3002
+1	\\u5706\\u5f62\\u80cc\\u7532
+1	\\u5706\\u5f62\\u95e9
+1	\\u5728\\u951a\\u70b9\\u57fa\\u7840\\u4e0a\\u5782\\u76f4\\u504f\\u79fb\\uff1b\\u6b63\\u6570\\u5411\\u4e0b\\uff0c\\u8d1f\\u6570\\u5411\\u4e0a\\u3002
+1	\\u5728\\u951a\\u70b9\\u57fa\\u7840\\u4e0a\\u6c34\\u5e73\\u504f\\u79fb\\uff1b\\u6b63\\u6570\\u5411\\u53f3\\uff0c\\u8d1f\\u6570\\u5411\\u5de6\\u3002
+1	\\u5730\\u9762\\u51b2\\u51fb\\u6ce2
+1	\\u5730\\u9762\\u8f70\\u51fb
+1	\\u5782\\u76f4\\u951a\\u70b9\\uff1a0\\u9876\\u90e8\\uff0c0.5\\u5c45\\u4e2d\\uff0c1\\u5e95\\u90e8\\u3002
+1	\\u57fa\\u7840\\u751f\\u547d\\u503c\\uff0c2\\u70b9=1\\u9897\\u5fc3\\uff1b\\u4e0d\\u518d\\u53e0\\u52a0\\u53c2\\u6218\\u4eba\\u6570\\u500d\\u7387\\u6216\\u53cc\\u5b50\\u51cf\\u534a\\u3002
+1	\\u57fa\\u7840\\u91ca\\u653e\\u95f4\\u9694/\\u9636\\u6bb5\\u65f6\\u957f\\uff1b\\u6df7\\u6218\\u548c\\u72c2\\u66b4\\u6309\\u539f\\u6709\\u500d\\u7387\\u4fee\\u6b63\\u3002
+2	\\u5854\\u7eb3\\u6258\\u65af
+1	\\u5854\\u7eb3\\u6258\\u65af\\u5de1\\u822a\\u901f\\u5ea6\\u500d\\u7387\\u3002
+1	\\u5854\\u7eb3\\u6258\\u65af\\u7a7a\\u4e2d\\u7a81\\u88ad\\u901f\\u5ea6\\u500d\\u7387\\u3002
+1	\\u591a\\u673a\\u8840\\u6761\\u95f4\\u9694\\uff0c\\u968f\\u6574\\u4f53\\u7f29\\u653e\\u3002
+1	\\u5929\\u7a7a\\u67d3\\u8272\\u4e0e\\u96e8\\u5e55\\u5f3a\\u5ea6\\uff0c0\\u5173\\u95ed\\u3002
+1	\\u5934\\u90e8\\u63a5\\u89e6
+1	\\u5de1\\u822a\\u76f8\\u5bf9\\u76ee\\u6807\\u9ad8\\u5ea6\\u7684\\u57fa\\u7840\\u503c\\uff0c\\u5b9e\\u9645\\u4e580.5\\uff1b\\u9ed8\\u8ba46\\u683c\\u3002
+1	\\u5de1\\u822a\\u98de\\u884c\\u901f\\u5ea6\\uff08\\u683c/\\u523b\\uff09\\uff0c\\u901f\\u5ea6\\u4e0e\\u7f13\\u6162\\u6548\\u679c\\u4f1a\\u7ee7\\u7eed\\u4fee\\u6b63\\u3002
+1	\\u5de8\\u68b0\\u4e4b\\u6012\\u4e09\\u7ef4\\u7f16\\u6392\\uff1b\\u5efa\\u8bae\\u7ed3\\u675f\\u6218\\u6597\\u540e\\u4fee\\u6539\\uff0c\\u5173\\u95ed\\u53ef\\u6062\\u590d\\u65e7\\u7248\\u72ec\\u7acb\\u5faa\\u73af\\u3002
+1	\\u5f39\\u901f/\\u51b2\\u523a\\u901f\\u5ea6\\uff1b\\u65cb\\u8f6c\\u675f\\u4e3a\\u5ea6/\\u523b\\uff0c\\u9f99\\u9996\\u675f\\u4e3a\\u6bcf\\u523b\\u8ffd\\u8e2a\\u7cfb\\u6570\\uff1b\\u7329\\u7ea2\\u6b7c\\u706d\\u675f\\u6570\\u503c\\u4e584\\u4e3a\\u6700\\u5927\\u8ffd\\u8e2a\\u5f27\\u5ea6/\\u523b\\uff08\\u9ed8\\u8ba4\\u7ea61.83\\u5ea6/\\u523b\\uff09\\uff0c\\u6570\\u503c\\u4e0a\\u96500.035\\u3002
+1	\\u6218\\u6597\\u5f52\\u5c5e\\u53ea\\u80fd\\u5728\\u670d\\u52a1\\u7aef\\u8bbe\\u7f6e
+1	\\u6247\\u5f62\\u5f39\\u3001\\u5206\\u88c2\\u5f39\\u3001\\u5f39\\u73af\\u548c\\u65cb\\u8f6c\\u675f\\u6570\\u91cf\\u500d\\u7387\\uff1b\\u4f53\\u8282\\u53d1\\u5c04\\u95f4\\u8ddd\\u53cd\\u5411\\u7f29\\u5c0f\\u3002
+1	\\u6247\\u5f62\\u6fc0\\u5149
+1	\\u64ad\\u653e\\u8fdc\\u96f7\\u4e0e\\u96e8\\u58f0\\uff0c\\u53d7\\u5929\\u6c14\\u97f3\\u91cf\\u63a7\\u5236\\u3002
+1	\\u65cb\\u8f6c\\u675f\\u89d2\\u901f\\u5ea6\\u500d\\u7387\\uff1b\\u4fdd\\u7559\\u5b8c\\u6574\\u9884\\u8b66\\u3002
+1	\\u65cb\\u8f6c\\u6fc0\\u5149
+1	\\u65e0\\u6548\\u53d1\\u5c04\\u6302\\u70b9\\uff1a
+1	\\u65e0\\u6548\\u773c\\u90e8\\u6302\\u70b9\\uff1a
+1	\\u65e0\\u6548\\u9f99\\u8eab\\u8fb9\\u754c
+1	\\u65e0\\u6cd5\\u52a0\\u8f7d\\u539f\\u751f\\u6a21\\u578b\\uff1a
+1	\\u65e0\\u6cd5\\u52a0\\u8f7d\\u5609\\u767b\\u6295\\u5f71\\u6a21\\u578b
+1	\\u65e0\\u6cd5\\u8bfb\\u53d6 Oculus \\u6e32\\u67d3\\u72b6\\u6001
+1	\\u65e0\\u6cd5\\u8fde\\u63a5 Oculus \\u516c\\u5f00\\u6e32\\u67d3\\u63a5\\u53e3\\uff0c\\u5c06\\u4fdd\\u7559\\u539f\\u7248\\u6e32\\u67d3\\u8def\\u5f84
+1	\\u661f\\u6d41\\u5de8\\u68b0\\u72ec\\u7acb\\u8840\\u6761\\uff1b\\u5750\\u6807\\u5355\\u4f4d\\u4e3aGUI\\u50cf\\u7d20\\uff0c\\u4e0d\\u5f71\\u54cd\\u670d\\u52a1\\u5668\\u548c\\u5176\\u4ed6\\u73a9\\u5bb6\\u3002\\u4fee\\u6539\\u540e\\u91cd\\u542f\\u5ba2\\u6237\\u7aef\\u4fdd\\u8bc1\\u751f\\u6548\\u3002
+1	\\u662f\\u5426\\u542f\\u7528\\u8be5\\u6280\\u80fd\\uff1b\\u5173\\u95ed\\u540e\\u4e0d\\u751f\\u6210\\u5bf9\\u5e94\\u653b\\u51fb\\u53ca\\u9884\\u8b66\\u3002
+1	\\u662f\\u5426\\u663e\\u793a\\u6a21\\u578b\\u63d0\\u4f9b\\u8005\\u4e0e\\u6a21\\u7ec4\\u4f5c\\u8005\\u7684\\u4e24\\u884c\\u81f4\\u8c22\\u53ca\\u5173\\u6ce8\\u94fe\\u63a5\\u3002\\u9ed8\\u8ba4\\u5f00\\u542f\\uff0c\\u6bcf\\u6b21\\u8fdb\\u5165\\u4e16\\u754c\\u663e\\u793a\\u4e00\\u6b21\\uff1b\\u5173\\u95ed\\u540e\\u4e24\\u884c\\u5747\\u4e0d\\u663e\\u793a\\u3002\\u5efa\\u8bae\\u9000\\u51fa\\u6e38\\u620f\\u540e\\u4fee\\u6539\\uff0c\\u4e0b\\u6b21\\u8fdb\\u5165\\u4e16\\u754c\\u751f\\u6548\\u3002
+1	\\u663e\\u793a\\u81ea\\u5b9a\\u4e49\\u8840\\u6761\\u3002
+1	\\u666e\\u901a\\u5f39\\u5e55\\u95f4\\u9694\\u500d\\u7387\\uff1b\\u9884\\u8b66\\u4e0d\\u4f1a\\u88ab\\u538b\\u7f29\\uff0c\\u8d8a\\u5c0f\\u8d8a\\u5bc6\\u96c6\\u3002
+1	\\u666e\\u901a\\u9636\\u6bb5\\u65f6\\u957f\\uff1b\\u963f\\u5c14\\u5fd2\\u5f25\\u65af\\u4e8c\\u5f62\\u6001\\u6539\\u7528\\u70ed\\u80fd\\u675f\\u95f4\\u9694\\u3002
+1	\\u6700\\u5c0f\\u6c34\\u5e73\\u4ea4\\u6218\\u8ddd\\u79bb\\u7684\\u57fa\\u7840\\u503c\\uff0c\\u5b9e\\u9645\\u4e580.6\\uff1b\\u9ed8\\u8ba410.8\\u683c\\u3002
+1	\\u672a\\u77e5\\u8fdc\\u666f\\u5b9e\\u4f53\\u7c7b\\u578b
+1	\\u672a\\u7ed1\\u5b9a\\u7684\\u539f\\u751f\\u5143\\u7d20
+2	\\u673a\\u4f53\\u63a5\\u89e6
+1	\\u675f\\u6570/\\u5f39\\u6570/\\u51b2\\u523a\\u6b21\\u6570\\uff1b\\u4f53\\u8282\\u53cc\\u675f\\u8868\\u793a\\u53d1\\u5c04\\u4f53\\u8282\\u95f4\\u9694\\uff08\\u8d8a\\u5c0f\\u8d8a\\u5bc6\\uff09\\u3002
+1	\\u675f\\u957f/\\u7206\\u70b8\\u534a\\u5f84/\\u7535\\u5f27\\u8fde\\u7ebf\\u8ddd\\u79bb\\uff1b\\u6247\\u5f62\\u5f39\\u4e3a\\u6a2a\\u5411\\u95f4\\u8ddd\\uff0c\\u51b2\\u523a\\u4e3a\\u8131\\u79bb\\u8ddd\\u79bb\\uff0c\\u4f53\\u8282\\u675f\\u4e3a\\u5206\\u53c9\\u504f\\u79fb\\u3002
+1	\\u6c34\\u5e73\\u951a\\u70b9\\uff1a0\\u9760\\u5de6\\uff0c0.5\\u5c45\\u4e2d\\uff0c1\\u9760\\u53f3\\u3002
+1	\\u70ed\\u80fd\\u626b\\u5c04
+1	\\u7279\\u65af\\u62c9\\u8fde\\u9501\\u7535\\u5f27
+1	\\u7329\\u7ea2\\u6b7c\\u706d\\u6fc0\\u5149
+1	\\u7531\\u670d\\u52a1\\u7aef\\u51b3\\u5b9a\\uff1b\\u91cd\\u8f7d\\u914d\\u7f6e\\u6216\\u91cd\\u542f\\u540e\\uff0c\\u5df2\\u6709\\u673a\\u4f53\\u4fdd\\u7559\\u5269\\u4f59\\u751f\\u547d\\u6bd4\\u4f8b\\uff0c\\u5df2\\u51fb\\u7834\\u673a\\u4f53\\u4e0d\\u590d\\u6d3b\\u3002
+1	\\u76ee\\u6807\\u8d85\\u51fa\\u6700\\u5927\\u4ea4\\u6218\\u8ddd\\u79bb\\u65f6\\u7684\\u8ffd\\u8d76\\u901f\\u5ea6\\u500d\\u7387\\u3002
+1	\\u76ee\\u6807\\u8fc7\\u6ee4\\u5668\\u53ea\\u80fd\\u5728\\u670d\\u52a1\\u7aef\\u8bbe\\u7f6e
+1	\\u76f8\\u5bf9\\u76ee\\u6807\\u4e0e\\u5730\\u5f62\\u6700\\u4f4e\\u79bb\\u5730\\u9ad8\\u5ea6\\u7684\\u57fa\\u7840\\u503c\\uff0c\\u5b9e\\u9645\\u4e580.5\\uff1b\\u9ed8\\u8ba44\\u683c\\u3002
+1	\\u77b3\\u5b54\\u6697\\u84dd\\u51f8\\u955c\\u7247
+1	\\u7a7a\\u53d1\\u5c04\\u6302\\u70b9\\uff1a
+1	\\u7a7a\\u53d7\\u51fb\\u8303\\u56f4\\uff1a
+1	\\u7b2c\\u4e03\\u9636\\u6bb5\\u5168\\u90e8\\u6280\\u80fd\\u7684\\u4f24\\u5bb3\\u500d\\u7387\\u3002
+1	\\u7b2c\\u4e03\\u9636\\u6bb5\\u666e\\u901a\\u5c04\\u51fb\\u4e0e\\u5de1\\u822a\\u7b49\\u5f85\\u95f4\\u9694\\u500d\\u7387\\uff1b\\u4ecd\\u4fdd\\u7559\\u5b8c\\u6574\\u9884\\u8b66\\u3002
+1	\\u7b2c\\u4e03\\u9636\\u6bb5\\u989d\\u5916\\u5de1\\u822a\\u548c\\u51b2\\u523a\\u901f\\u5ea6\\u500d\\u7387\\u3002
+1	\\u7b2c\\u4e09\\u9636\\u6bb5\\u5168\\u90e8\\u673a\\u4f53\\u7684\\u5de1\\u822a\\u548c\\u51b2\\u523a\\u901f\\u5ea6\\u500d\\u7387\\u3002
+1	\\u7b49\\u79bb\\u5b50\\u88c2\\u89e3\\u70ae
+1	\\u7cbe\\u4fee_\\u4e3b\\u8679\\u5f69\\u6676\\u6838_cut_crystal
+1	\\u7f3a\\u5c11\\u53cc\\u5b50\\u53d1\\u5c04\\u9762\\uff1a
+1	\\u7f3a\\u5c11\\u53d1\\u5c04\\u6302\\u70b9\\uff1a
+1	\\u7f3a\\u5c11\\u9f99\\u9996\\u4e3b\\u6676\\u6838\\u53d1\\u5c04\\u9762
+1	\\u8303\\u56f4 1\\uff5e100000000\\uff1b\\u5c5e\\u6027\\u6548\\u679c\\u4ecd\\u751f\\u6548\\uff0c\\u4f46\\u6700\\u7ec8\\u6700\\u5927\\u751f\\u547d\\u4e0d\\u8d85\\u8fc7100000000\\u3002
+1	\\u83f1\\u5f62\\u4e2d\\u592e\\u810a
+1	\\u83f1\\u5f62\\u80cc\\u7532
+1	\\u84c4\\u529b/\\u9884\\u8b66\\u65f6\\u957f\\uff1b\\u6838\\u5f39\\u4e3a\\u5f15\\u7206\\u5ef6\\u8fdf\\uff0c\\u7535\\u5f27\\u4e3a\\u901a\\u7535\\u5ef6\\u8fdf\\uff0c\\u706b\\u7bad\\u4e3a\\u8ffd\\u8e2a\\u65f6\\u957f\\u3002
+1	\\u8840\\u6761\\u6574\\u4f53\\u7f29\\u653e\\uff1b\\u7a97\\u53e3\\u592a\\u5c0f\\u65f6\\u81ea\\u52a8\\u7f29\\u5c0f\\u4ee5\\u5b8c\\u6574\\u663e\\u793a\\u5168\\u90e8\\u673a\\u4f53\\u3002
+1	\\u8fd1\\u8ddd\\u4ea4\\u6218\\uff1b\\u65e7\\u5b58\\u6863\\u4fdd\\u7559\\u539f\\u53c2\\u6570\\u3002\\u6c34\\u5e73\\u8ddd\\u79bb\\u3001\\u5de1\\u822a\\u534a\\u5f84\\u4e0e\\u51b2\\u523a\\u540e\\u64a4\\u8ddd\\u79bb\\u7edf\\u4e00\\u4e580.6\\uff0c\\u9ad8\\u5ea6\\u4e0e\\u79bb\\u5730\\u9ad8\\u5ea6\\u4e580.5\\uff1b\\u6fc0\\u5149\\u5c04\\u7a0b\\u548c\\u5f39\\u5e55\\u5927\\u5c0f\\u4e0d\\u53d8\\u3002
+1	\\u8fdb\\u5165\\u4e16\\u754c\\u65f6\\u7684\\u672c\\u5730\\u81f4\\u8c22\\u63d0\\u793a\\uff0c\\u4ec5\\u5f71\\u54cd\\u5f53\\u524d\\u5ba2\\u6237\\u7aef\\u3002
+1	\\u8fdc\\u666f\\u5206\\u5305\\u6570\\u91cf\\u8d8a\\u754c
+1	\\u8fdc\\u666f\\u6570\\u636e\\u6570\\u91cf\\u8d8a\\u754c
+1	\\u8ffd\\u51fb\\u8ddd\\u79bb\\u7684\\u57fa\\u7840\\u503c\\uff0c\\u5b9e\\u9645\\u4e580.6\\uff1b\\u9ed8\\u8ba428.8\\u683c\\uff0c\\u5b9e\\u9645\\u81f3\\u5c11\\u6bd4\\u6700\\u5c0f\\u8ddd\\u79bb\\u59278\\u683c\\u3002
+1	\\u8ffd\\u8e2a\\u706b\\u7bad
+1	\\u91ca\\u653e/\\u98de\\u884c\\u65f6\\u957f\\uff1b\\u88c2\\u89e3\\u5f39\\u4e3a\\u5206\\u88c2\\u5ef6\\u8fdf\\uff0c\\u6838\\u5f39\\u4e3a\\u521d\\u59cb\\u8ffd\\u8e2a\\u65f6\\u957f\\u3002
+1	\\u956d\\u5c04\\u70ae
+2	\\u963f\\u5c14\\u5fd2\\u5f25\\u65af
+2	\\u963f\\u6ce2\\u7f57
+2	\\u963f\\u745e\\u65af
+1	\\u963f\\u745e\\u65af\\u4e0e\\u53cc\\u5b50\\u7684\\u5de1\\u822a\\u901f\\u5ea6\\u500d\\u7387\\u3002
+2	\\u9884\\u7784\\u51b2\\u523a
+1	\\u9ad8\\u65af\\u6838\\u5f39
+1	\\u9f99\\u8eab\\u4f53\\u8282\\u6309\\u5f00\\u7532\\u7a0b\\u5ea6\\u51cf\\u4f24\\uff1b\\u5934\\u90e8\\u4e0d\\u989d\\u5916\\u51cf\\u4f24\\uff0c\\u4e0d\\u8bbe\\u7f6e\\u8840\\u91cf\\u9636\\u6bb5\\u9501\\u3002
+1	\\u9f99\\u8eab\\u59ff\\u6001\\u5fc5\\u987b\\u5305\\u542b101\\u8282
+1	\\u9f99\\u9996\\u6c47\\u805a
 1	\\ud83d\\udce6 Dwarven Spider a récupéré : 
 1	\\ue001
 6	\\ue611
 3	\\ue612
 1	\\ue613
+1	\\uff1a\\u5168\\u5c40\\u6700\\u5927\\u751f\\u547d\\uff0c\\u540c\\u4e00\\u6e38\\u620f/\\u670d\\u52a1\\u7aef\\u76ee\\u5f55\\u7684\\u6240\\u6709\\u5b58\\u6863\\u5171\\u7528\\u3002
+1	\\uff1a\\u673a\\u52a8\\u548c\\u666e\\u901a\\u653b\\u51fb\\u9636\\u6bb5\\u3002\\u65f6\\u95f4\\u5355\\u4f4d\\u4e3a\\u523b\\uff0c20\\u523b=1\\u79d2\\uff1b\\u8ddd\\u79bb\\u5355\\u4f4d\\u4e3a\\u683c\\u3002
+1	\\uff1b\\u672a\\u5217\\u51fa\\u7684\\u53c2\\u6570\\u4e0d\\u9002\\u7528\\u4e8e\\u8be5\\u6280\\u80fd\\u3002\\u4fee\\u6539\\u65f6\\u95f4\\u5efa\\u8bae\\u6218\\u6597\\u7ed3\\u675f\\u540e\\u91cd\\u65b0\\u53ec\\u5524\\u3002
 11	]
 2	] 
 1	]  surfaceY=
@@ -8082,7 +8310,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-62	_
+63	_
 1	_%s
 1	_1
 3	_1.png
@@ -8446,6 +8674,7 @@
 4	aight
 6	aim
 3	aim_at
+1	aimed_laser_bursts
 1	aint
 9	air
 2	airCutActive
@@ -8651,6 +8880,8 @@
 2	anchor
 1	anchor_down
 1	anchor_up
+1	anchor_x
+1	anchor_y
 1	anchoring
 6	ancient
 1	ancient city
@@ -8889,7 +9120,7 @@
 1	animation_number
 1	animation_timer
 3	animationprocedure
-7	animations
+8	animations
 21	animations/
 1	animations/abyssal/abyssal_corrupter.animation.json
 2	animations/antarchy/
@@ -9014,6 +9245,7 @@
 2	animations/um/zinogre.animation.json
 5	animations/venom_entity.animation.json
 1	animations/weapon/empty.animation.json
+1	animators
 1	anims
 9	anjanath
 1	anjanath.animation.json
@@ -9025,6 +9257,7 @@
 1	annihilation pursuer
 4	annihilation_alpha
 1	annihilation_alpha_parts
+2	annihilation_laser
 1	annihilation_laser_charge
 5	annihilation_pursuer
 1	annihilation_team
@@ -9141,6 +9374,12 @@
 1	apex
 1	apex_swap
 1	apo_reveal
+10	apollo
+1	apollo.contact
+1	apollo.dash
+1	apollo.dash_ring
+1	apollo.plasma
+1	apollo.rocket
 1	apolog
 1	apologies
 2	apoth.boss
@@ -9218,6 +9457,14 @@
 1	arena_pillar_break
 3	arenas
 1	arent
+14	ares
+1	ares.ground_strike
+1	ares.laser
+1	ares.nuke
+1	ares.plasma
+1	ares.rotating_beam
+1	ares.tesla
+7	ares_katana
 1	arkane_domains:curse_of_the_pharaoh
 1	arm
 1	arm or
@@ -9312,6 +9559,7 @@
 1	armor_break
 1	armor_crit
 2	armor_head
+1	armor_hit
 2	armor_left_arm
 2	armor_left_boot
 2	armor_left_leg
@@ -9321,6 +9569,7 @@
 3	armor_powers.powerReference
 2	armor_powers.powerScaling
 1	armor_repair_pack
+1	armor_ricochet
 2	armor_right_arm
 2	armor_right_boot
 2	armor_right_leg
@@ -9356,6 +9605,11 @@
 1	arrows knock things further back.
 1	arrows set things on fire.
 3	arsenal
+12	artemis
+1	artemis.contact
+1	artemis.dash
+1	artemis.laser
+1	artemis.thermal_beam
 3	artifact
 1	artifact_material
 1	artifacts
@@ -9377,6 +9631,7 @@
 1	as written
 3	asap
 1	ascend
+1	ascended
 34	ash
 1	ash (the Mansion's door is open)
 1	ash over
@@ -9386,6 +9641,7 @@
 2	ask
 1	ask for
 2	aspis_twin_shield
+1	assembly
 1	assets/groidcinematics/kotm_gum_models/
 2	asshole
 2	assists
@@ -9510,6 +9766,7 @@
 1	autopsy_repeat
 1	autopsy_share
 1	avaritia
+1	avoid_effect_icons
 10	aw
 1	aw/advancement_tag
 6	aw/after_attack_close_range
@@ -9896,6 +10153,7 @@
 2	back_step_2
 2	backflip
 4	background
+1	background_core_lasers
 4	backhand
 3	backslash
 1	backstory
@@ -10440,7 +10698,7 @@
 1	bond_
 1	bond_adores
 1	bond_friendly
-26	bone
+27	bone
 2	bone2
 1	bone_block_side
 1	bone_block_top
@@ -10471,6 +10729,8 @@
 1	boss.antarchy.king.boundary_warning
 1	boss.antarchy.king.phase_three
 1	boss.antarchy.king.phase_two
+1	boss.starmech.
+3	boss.starmech.phase
 1	boss:
 2	bossAt
 1	bossBarHaloIntensity
@@ -10488,11 +10748,13 @@
 1	bossRadarRange
 1	bossRadarSize
 9	boss_active
+1	boss_atmosphere
 3	boss_damage_hitbox
 49	boss_difficulty
 3	boss_fights.json
 60	boss_health
 1	boss_hitentity
+1	boss_hud
 2	boss_inside
 3	boss_kills.json
 3	boss_max_per_hit
@@ -10703,6 +10965,7 @@
 1	bus
 1	buses
 1	bust a move
+3	busy
 2	but
 1	butterfly_breeding_foods
 1	buzz
@@ -10967,7 +11230,7 @@
 5	catched_lightning
 1	caterpillar_foods
 1	catmull
-3	catmullrom
+5	catmullrom
 3	cattle
 1	caustic
 10	cav
@@ -11068,7 +11331,7 @@
 4	change
 1	change back
 1	changed
-25	channel
+26	channel
 1	channeling
 1	chaos
 4	chaos_spawner
@@ -11133,7 +11396,7 @@
 1	chests/
 1	chests?|barrels?|furnaces?|anvils?|enchanting tables?|beacons?|portals?|villages?|fortress|bastions?|mansions?|monuments?|strongholds?|ancient cit(?:y|ies)|outposts?|spawners?|graves?|nether|biomes?|caves?|ruins?|temples?|bed
 1	chief
-3	children
+4	children
 6	chill
 1	chill out
 2	chin
@@ -11337,7 +11600,7 @@
 1	clean
 1	clean/
 3	cleanse
-19	cleanup
+20	cleanup
 10	clear
 20	clear @s
 2	clear @s minecraft:diamond 0
@@ -11380,6 +11643,7 @@
 1	clone_test
 13	close
 1	close by
+1	close_shots
 1	close_wings
 1	closed, it stays closed while still on the pedestal
 2	closest
@@ -11480,6 +11744,13 @@
 1	cone
 2	confidence
 2	config
+4	config.starmech.
+1	config.starmech.enabled
+1	config.starmech.login_credits
+1	config.starmech.login_credits.enabled
+1	config.starmech.segment_armor
+1	config.starmech.shared_twins
+1	config.starmech.wrath_enabled
 2	configgui
 1	configurablemobpotioneffects
 1	congratulate
@@ -11496,8 +11767,10 @@
 2	container
 2	containment_prowler
 1	continue
+1	continuous_laser_barrage
 21	controller
 1	converge
+1	converging_beam
 2	cookie
 1	cool
 1	cool down
@@ -11579,7 +11852,7 @@
 1	couldnt do (?:this|it) without you
 1	council
 1	counsel
-21	count
+22	count
 1	count as fighting, in blocks. Large by default, since he covers ground
 1	countdown
 3	counter
@@ -11680,8 +11953,13 @@
 1	crownwheel_pursuit
 2	crucible_guardian
 1	cruel
+1	cruise_ticks
 1	crumble
-1	cruncher
+4	cruncher
+1	cruncher: closed in on leg 
+1	cruncher: it landed blows (
+1	cruncher: the fight began
+1	cruncher_
 5	crush
 20	crushing_gravity
 4	cry
@@ -11699,6 +11977,7 @@
 1	cs_knock2
 1	cs_stomp1
 1	cs_wake
+1	cube
 1	cube_back_down_left
 1	cube_back_down_right
 1	cube_back_top_left
@@ -11869,7 +12148,7 @@
 2	cube_r97
 2	cube_r98
 2	cube_r99
-4	cubes
+5	cubes
 1	cubic
 1	cuck
 2	cuddle
@@ -11938,7 +12217,7 @@
 1	dagonzilla_spawn_distance
 1	dagonzilla_stomp
 2	dagonzillaevolved
-10	damage
+11	damage
 3	damage 
 1	damage @e[tag=abs_20,limit=1] 10 minecraft:mob_attack by 
 1	damage @e[tag=abs_4,limit=1] 10 minecraft:mob_attack by 
@@ -12008,6 +12287,7 @@
 2	dash_end
 2	dash_left
 2	dash_right
+1	dashes_and_lasers
 1	dat
 1	data
 3	data get block -4 -60 0 Items
@@ -12036,6 +12316,7 @@
 1	data merge entity @e[type=minecraft:zombie,limit=1] {NoAI:1b}
 1	data merge entity @e[type=netherman:azazel,limit=1] {Health:1f}
 1	data_beam
+1	data_points
 1	datapack enable \\"file/GroidTags.zip\\"
 1	datapack to grant nothing.
 3	dawg
@@ -12213,6 +12494,7 @@
 3	delvesmith
 3	delveverbs
 3	dem
+1	density_multiplier
 2	depart
 2	depart_foot
 1	departure
@@ -12281,6 +12563,9 @@
 1	dialogue.groidcinematics.friend.spar.paimon_win
 1	dialogue.groidcinematics.friend.spar.player_win
 1	dialogue.groidcinematics.paimon.other_decider
+1	dialogue.starmech.escape
+1	dialogue.starmech.phase
+1	dialogue.starmech.victory.
 3	diamond
 1	diamond diamonds
 1	diamond_
@@ -12552,7 +12837,7 @@
 4	double_palm
 2	double_slash
 1	doughnut
-4	down
+5	down
 1	down bad for you
 4	down_jaw
 2	downjaw
@@ -12592,10 +12877,12 @@
 3	dragon_breath
 1	dragon_clip_
 1	dragon_damage
+1	dragon_dash_multiplier
 4	dragon_dive
 1	dragon_end
 1	dragon_fight_
 1	dragon_fight_hitboxes.png
+1	dragon_flight_multiplier
 4	dragon_fly
 1	dragon_move_
 1	dragon_react_
@@ -12724,6 +13011,7 @@
 3	duration
 6	durationMs
 6	durationSeconds
+1	duration_ticks
 1	during the summon ritual.
 2	dusk
 5	dust
@@ -12819,7 +13107,7 @@
 1	easeOut
 4	easing
 3	easingArgs
-4	east
+5	east
 1	easter_bunny_spawn_egg_blacklist
 6	eat
 2	ebony_arrow
@@ -12997,6 +13285,7 @@
 1	elbowright
 1	elder_guardian
 3	electric_spark
+1	electric_supercharge
 2	element
 1	elemental_projectile
 1	elemental_sword_sci-fi_attack_01
@@ -13005,7 +13294,7 @@
 2	elemental_sword_water_attack_01
 2	elemental_sword_water_attack_02
 2	elemental_sword_water_attack_03
-2	elements
+3	elements
 3	eleven
 4	elite
 1	elite_kill
@@ -13059,7 +13348,7 @@
 4	enable
 1	enable healing
 1	enable pickup
-12	enabled
+17	enabled
 1	enabled.
 1	enble
 1	enchant
@@ -13156,6 +13445,7 @@
 3	enraged_rush_slide
 3	enraged_rush_turn
 2	enter
+1	enter_second_phase
 4	entered
 1	entertain me
 1	entities/
@@ -13227,6 +13517,7 @@
 12	entity.ender_dragon.death
 1	entity.evoker.prepare_summon
 9	entity.evoker_fangs.attack
+1	entity.exo_mech.hologram
 4	entity.firework_rocket.shoot
 12	entity.generic.death
 26	entity.generic.explode
@@ -13573,7 +13864,32 @@
 1	exist are ignored, so entries for other overhauls are harmless. The
 2	exit
 1	exitt
+4	exo
+3	exo(
+1	exo: a loss is not a win
+1	exo: all four down is a win
+1	exo: back at the Flame
+1	exo: four mechs
+1	exo: lost, out of the fight
+1	exo: no mech left after the loss
+1	exo: no mech left after the win
+1	exo: the leader down is not a win
+3	exo_
+1	exo_assembly_relay
+1	exo_battle
+1	exo_energy_blast
+1	exo_flurry
+1	exo_geometry_effect
+1	exo_hologram
+1	exo_mech
+1	exo_mech-client.toml
+1	exo_mech-health.toml
+1	exo_mech.shader_compat
+1	exo_projectile
+1	exo_stellar_mech
+1	exoelectric_portal_dashes
 1	exorcist
+1	exothermal_overload
 1	experience you pick up repairs it.
 2	explain
 1	explain {k}
@@ -13584,6 +13900,7 @@
 1	explosion_emitter
 1	explosions
 1	expo
+2	export
 3	exported
 1	extendBossTrackingRange
 1	extra
@@ -13688,6 +14005,7 @@
 1	fa.lothran.swing
 1	fa233e1c-4180-4865-b01b-bcce9785aca3
 4	face
+2	faces
 1	facesCamera
 3	facet
 2	facet_cut
@@ -13910,8 +14228,11 @@
 2	final
 1	finalThemeStarted
 5	final_boss_attack_health
+1	final_damage_multiplier
 4	final_dive
+1	final_interval_multiplier
 2	final_sentence
+1	final_speed_multiplier
 1	final_state
 1	finale
 1	finally (?:got|beat|killed|did|made|found|finished)
@@ -13976,7 +14297,7 @@
 1	fires the red gravity beam
 7	firework
 3	fireworks
-5	first
+7	first
 1	first_gift
 1	first_strike
 1	firsts
@@ -14025,6 +14346,8 @@
 3	flaying
 2	flicker
 5	flightTime
+1	flight_multiplier
+1	flight_speed
 1	flight_takeoff
 5	flinch
 4	flinch_front
@@ -14071,6 +14394,7 @@
 1	flytrap_prey
 1	flytrap_swallow
 2	focus
+1	focused_laser_bursts
 6	foe
 1	foe:
 1	foes_%s_%d.png
@@ -14207,7 +14531,7 @@
 3	frenzy_start
 5	friend
 6	friends
-10	from
+12	from
 1	from moving them. Ignored when musicReactiveVfx is false.
 2	fromMs
 5	front
@@ -14419,6 +14743,7 @@
 1	gear use playerDamageMultiplier below instead.
 1	gear2
 1	gear3
+1	gears
 1	geburah
 13	geckolib
 1	geckolib/models/
@@ -14628,7 +14953,7 @@
 1	getEquippedCurios
 2	getId
 1	getInputNames
-2	getInstance
+3	getInstance
 3	getLevel
 1	getModifier
 1	getMouthPosition
@@ -14937,7 +15262,7 @@
 1	groid antarchy move 
 1	groid archaion keep
 1	groid archaion wake
-1	groid ascended
+2	groid ascended
 1	groid asterion arena
 1	groid asterion fight
 5	groid azazel aggro
@@ -15263,7 +15588,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-743	groidcinematics
+758	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -15376,6 +15701,10 @@
 2	groidcinematics:dino_torvosaurus
 3	groidcinematics:dirge_drummer
 1	groidcinematics:distortion_orb
+1	groidcinematics:exo_geometry_effect
+1	groidcinematics:exo_hologram
+1	groidcinematics:exo_projectile
+1	groidcinematics:exo_stellar_mech
 1	groidcinematics:gem_copy
 2	groidcinematics:gilded_occultore
 2	groidcinematics:grimoray
@@ -15632,6 +15961,7 @@
 1	groundClearance
 13	ground_breath
 4	ground_charge
+1	ground_clearance
 3	ground_enrage
 3	ground_fire
 1	ground_flame_particle
@@ -15649,6 +15979,7 @@
 3	ground_wing_break_right
 1	group_a
 1	group_b
+1	groups
 1	grove
 5	grow
 5	growl
@@ -15934,7 +16265,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-840	head
+841	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16036,7 +16367,7 @@
 1	heeling
 1	heh
 1	hehe
-7	height
+9	height
 3	heirloom
 1	heirloom_material
 1	hel
@@ -16221,6 +16552,7 @@
 19	hit
 1	hit 
 1	hit, so changes apply immediately.
+1	hit_confirm
 1	hit_effect
 1	hit_fire
 5	hitbox/mount
@@ -16252,6 +16584,10 @@
 2	hollowmaw
 1	holm
 1	hologram
+1	hologram_expired
+2	hologram_loading
+1	hologram_reach
+1	holographic_rush
 16	holy
 1	holyCult
 2	holycult
@@ -16349,6 +16685,7 @@
 2	hours
 9	hover
 5	hover_cast
+1	hover_height
 3	hover_to_flying
 1	hover_turn_l
 1	hover_turn_r
@@ -16455,6 +16792,14 @@
 1	https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.19.2/onnxruntime-1.19.2.jar
 1	https://repo1.maven.org/maven2/io/github/givimad/whisper-jni/1.6.1/whisper-jni-1.6.1.jar
 1	https://repo1.maven.org/maven2/io/github/givimad/whisper-jni/1.7.1/whisper-jni-1.7.1.jar
+1	https://space.bilibili.com/1593122193
+1	https://space.bilibili.com/3546936195943180
+1	hud.starmech.hit
+1	hud.starmech.hit_absorbed
+1	hud.starmech.hologram_select
+2	hud.starmech.name
+1	hud.starmech.prelude.line1
+1	hud.starmech.prelude.line2
 6	hug
 1	hug you
 1	hugs
@@ -16508,6 +16853,7 @@
 1	hv_fallen
 1	hw
 2	hydra
+1	hydraulic
 1	hydraumatic
 16	i
 1	i adore you
@@ -16727,7 +17073,7 @@
 3	immortal_stage
 3	immortal_wake
 1	imo
-14	impact
+15	impact
 3	impale
 1	impaling
 2	imperial_halo_barrage
@@ -16771,6 +17117,7 @@
 1	infernal_draugr
 1	infernal_overlord
 5	inferno
+1	infernum_energy
 4	infinity
 1	infinity_golem
 1	infinity_golem_action_state
@@ -16780,7 +17127,7 @@
 1	infinity_spell
 1	infinitygolem
 1	infinitygolem_layer
-2	inflate
+3	inflate
 1	inflation
 1	info on {k}
 2	inform
@@ -16805,10 +17152,13 @@
 1	instead
 1	instructions
 1	interesting
+1	interpolation
 4	interpolation_duration
 1	interrupt
 1	interrupting
 1	intervalSeconds
+1	interval_multiplier
+1	interval_ticks
 2	into
 1	intricate
 37	intro
@@ -16889,7 +17239,8 @@
 10	isCharged
 1	isInvalid
 1	isOpened
-1	isShaderPackInUse
+1	isRenderingShadowPass
+2	isShaderPackInUse
 4	isSlashing
 1	is_highspikeatk
 1	is_ice_beam_atk
@@ -17264,6 +17615,12 @@
 13	kamehameha_to_nameless
 13	kamehameha_to_running
 1	katana
+2	katana_activate
+1	katana_alternating_slashes
+4	katana_cross_slashes
+1	katana_cyclone_dashes
+2	katana_deactivate
+3	katana_ready
 54	kc
 3	kc_hit
 1	keen_draft
@@ -17296,6 +17653,7 @@
 1	key.groidcinematics.view_angle
 1	key.swapOffhand
 1	key.use
+2	keyframes
 1	kfx_
 1	khHk............
 13	kick
@@ -17603,6 +17961,7 @@
 1	lap
 1	large
 2	large_smoke
+1	large_tesla_orb_blast
 1	lark
 15	laser
 1	laserDamage
@@ -17944,7 +18303,7 @@
 2	lemme
 4	len
 3	lend
-5	length
+6	length
 8	lerp_mode
 1	less damage and knockback from explosions.
 1	less damage from almost everything.
@@ -18169,6 +18528,7 @@
 2	lodestone_shulker
 1	log
 1	log this spot
+1	login_credits
 2	logout
 1	logs
 4	lol
@@ -18190,9 +18550,10 @@
 1	looking
 1	looks
 9	loom
-27	loop
+29	loop
 1	loop the loop
 3	loop2
+1	loop_dash_bombardment
 1	loopgargoylefirebean
 1	loopmagmaassault
 2	loops
@@ -18541,6 +18902,7 @@
 1	macaron
 2	mace
 2	mach
+1	machine_gun_lasers
 1	mad respect
 2	made
 1	madness
@@ -18720,7 +19082,7 @@
 3	mastery_
 1	mat.
 3	mate
-2	material
+3	material
 1	materialAttackDamage
 1	materials
 1	math
@@ -18733,10 +19095,11 @@
 3	maxHealth
 1	maxLevel
 2	maxLifetime
-1	max_health
+2	max_health
 7	max_per_hit
 7	max_per_window
 1	maximum until it is respawned.
+1	maximum_distance
 1	may be dropped
 1	mayday
 2	maze_scorpion
@@ -18802,6 +19165,7 @@
 1	mebahelcreaturesdraugr/DamageElementUtil
 21	mebahelcreaturesdwarven
 1	mech
+1	mech.starmech.short
 4	mech_
 2	mech_a01fire
 2	mech_a01hit
@@ -18896,6 +19260,7 @@
 1	mercy
 1	mergeMeleeSegmentHits
 1	merges a swing; set both for no throttling at all.
+1	mesh
 1	mess
 1	mess age
 4	message
@@ -19003,6 +19368,9 @@
 1	message.legendarybosses.null.sigkill
 1	message.legendarybosses.null.undo
 1	message.legendarybosses.withstand
+1	message.starmech.author_credit
+2	message.starmech.follow_creator
+1	message.starmech.model_credit
 1	messages
 1	metadata
 1	metal_hit
@@ -19034,6 +19402,7 @@
 1	min_health must not be above max_health
 2	mind
 7	mine
+1	mine_barrages
 53	minecraft
 4	minecraft:
 9	minecraft:air
@@ -19299,6 +19668,7 @@
 1	mini_303
 5	miniboss
 11	minibosses
+1	minimum_distance
 1	miningLevel
 1	miningSpeed
 5	minion_spawn
@@ -19360,15 +19730,18 @@
 1	miss you
 1	missed you
 1	misses
+1	missile_lunges
 3	missile_squid
 1	missile_squid_ambient
 1	missile_squid_attack
 1	missile_squid_death
 1	missile_squid_hurt
+1	missile_tail_snaps
 1	missileidle
 1	missing
 1	missing 
 1	missing model file
+1	mixed_speed_multiplier
 9	mknight
 2	mm
 2	moad
@@ -19393,6 +19766,7 @@
 2	model.txt
 2	models
 1	models/
+1	models/entity/draedon_projection.json
 1	modes
 2	modid
 2	modifier
@@ -19417,7 +19791,7 @@
 12	monstrosity
 3	monstrosity_charter
 1	monument
-3	mood
+5	mood
 1	moode
 1	moods
 1	moon_vacuum
@@ -19623,7 +19997,7 @@
 3	naga
 1	nagging
 5	nah
-94	name
+99	name
 1	named
 57	nameless
 9	nameless2
@@ -19674,6 +20048,7 @@
 4	nargaroar
 5	nargatheme
 2	nargawildassault
+1	native_model
 1	nauseous
 1	naw
 1	nay
@@ -19723,7 +20098,7 @@
 2	nemeses
 3	nemesis
 1	nemesis.pact.
-1	net.irisshaders.iris.api.v0.IrisApi
+2	net.irisshaders.iris.api.v0.IrisApi
 2	net.mcreator.benstitans.crawl
 1	net.mcreator.roaring.client.boss.RoaringKnightBossBar
 1	net.mcreator.roaring.procedures.BulletOnEntityTickUpdateProcedure
@@ -19996,6 +20371,7 @@
 1	noContext
 1	noSpeechThold
 1	noTimestamps
+1	no_battle
 1	no_heal
 1	no_mantis_climb
 2	no_shop_heal
@@ -20008,7 +20384,7 @@
 2	nobody likes you
 1	nocine
 1	noise
-40	none
+42	none
 1	none loaded
 1	nonesuch
 1	nonexistent
@@ -20020,7 +20396,7 @@
 1	normalholdleft
 1	normalholdright
 1	normals
-5	north
+6	north
 5	north-east
 4	north-west
 1	north_to_north_west
@@ -20085,6 +20461,7 @@
 1	nuclear_explosion_rumble
 1	nuclear_siren
 2	nuclear_slime
+1	nuke_and_plasma
 10	null
 1	null.erase
 1	null.rewrite
@@ -20155,6 +20532,8 @@
 1	offf
 2	offhand
 2	offset
+1	offset_x
+1	offset_y
 1	offsets_per_tick
 1	often. Under INTERVAL each taunt counts as one hit instead.
 6	og_abyss_watchers
@@ -20309,14 +20688,16 @@
 16	orb_number
 5	orbit
 3	orbit_cast
+1	orbit_radius
 1	organ eyes
 2	organise
 2	organize
 1	organized
 1	orient
 1	orig
-5	origin
+7	origin
 1	original
+1	origins
 12	orion
 2	orrery
 5	os.arch
@@ -20345,6 +20726,7 @@
 4	outer_shell
 1	outfit
 2	outline
+1	outliner
 1	outlining
 1	outpost
 5	over
@@ -20367,7 +20749,7 @@
 1	own Cosmic Flame. Add ids here to block anything that trivialises the
 2	own_boss
 4	owned
-4	owner
+5	owner
 1	ownerId
 48	ownerUUID
 4	owneruuid
@@ -20472,7 +20854,7 @@
 1	paladinphase
 1	paladinshort
 1	paladinwake
-2	pale
+3	pale
 1	pale ash
 1	paleRider
 1	paleRiderCooldownMinutes
@@ -20561,6 +20943,7 @@
 2	permanent
 1	permanenteffects.txt
 2	permanently
+1	perpendicular_body_lasers
 1	person
 10	pet
 1	petal
@@ -20601,7 +20984,7 @@
 2	phase_take
 4	phase_two_music
 1	phase_unhorsed
-4	phases
+5	phases
 1	phases may only contain 1 and 2
 1	phases must not be empty
 1	photo
@@ -20716,6 +21099,7 @@
 4	plant
 1	planted
 2	plantedAt
+1	plasma_chase_sequence
 2	plate
 1	platform not initialized
 1	play
@@ -20827,7 +21211,7 @@
 4	pose
 1	posessed
 5	posessed_paladin
-9	position
+10	position
 1	possessed_paladin
 16	post
 1	postEnforcer
@@ -20873,6 +21257,7 @@
 4	preparingStarWave
 1	present
 2	press
+1	pressure
 3	pressure_breath_front
 3	pressure_breath_left
 3	pressure_breath_right
@@ -20903,6 +21288,8 @@
 1	progression
 1	progression and closer to how Terraria treats boss summons.
 1	projectile_protection
+1	projection_confirm
+1	projection_open
 2	projector
 1	projector_flash_toasts.png
 1	projector_kill_toasts.png
@@ -20916,6 +21303,7 @@
 1	prop
 2	prot_pierce
 2	prot_shred
+3	protected
 1	protection
 2	proud of you
 1	prowl
@@ -20934,6 +21322,7 @@
 3	pullingBack
 2	pulse
 1	pulse_
+1	pulse_cannon_cage
 3	pump
 1	pumpkin_pie
 1	pumpkin_seeds
@@ -20948,6 +21337,7 @@
 1	purple_lightning
 1	purse
 8	pursuer
+1	pursuit_multiplier
 1	push to talk
 4	put
 1	put it back
@@ -21112,7 +21502,7 @@
 17	random
 2	random_phase
 1	randomly
-3	range
+4	range
 289	range_decider_mode
 305	range_type
 4	ranged
@@ -21488,7 +21878,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-451	right_arm
+452	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -21793,7 +22183,7 @@
 2	rosters
 3	rot
 1	rotate_y
-14	rotation
+18	rotation
 1	rotationLead
 1	rotten_flesh
 1	rough
@@ -21806,6 +22196,7 @@
 1	routine_stop
 1	routine_yes_stash
 5	row
+1	row_gap
 1	royal_black_hole
 1	royal_bolt
 2	royal_charge
@@ -21981,7 +22372,7 @@
 1	saying 
 1	says 
 1	sbm2
-10	scale
+12	scale
 2	scales_shed
 4	scan
 1	scan me
@@ -22097,6 +22488,8 @@
 1	segmentCount
 1	segmentDamageToHeadRatio
 1	segmentSpacing
+1	segment_armor
+1	segment_beams
 1	segment_break
 1	segments
 1	segments still counts once, so this only scales damage.
@@ -22105,6 +22498,7 @@
 3	seismic_roar
 1	seize
 1	select
+1	selection
 5	self
 2	selfie
 1	sen
@@ -22217,6 +22611,7 @@
 2	shardfall
 2	share
 1	shared per encounter phase; one third of the Netherite Monstrosity's 600
+1	shared_twins
 11	sharp
 1	sharpness
 1	shatter
@@ -22361,7 +22756,7 @@
 1	sits down / gets up
 5	six
 3	sixty
-11	size
+12	size
 1	sizeLife
 1	size_changing_immune
 4	skarrier_mobs
@@ -22432,7 +22827,9 @@
 11	sky
 1	skyWheel
 1	sky_crush
+1	sky_flash
 7	sky_lance
+1	sky_lightning
 1	skyfall
 3	sl_attack_double1
 3	sl_attack_double2
@@ -22964,7 +23361,7 @@
 1	sound_ripple_particle
 2	sound_sphere
 2	sounds
-4	south
+5	south
 4	south-east
 4	south-west
 1	southwest_to_south
@@ -22995,6 +23392,7 @@
 1	spawn2_walk
 1	spawn_agression
 2	spawn_death
+4	spawn_failed
 2	spawn_idle
 1	spawn_jawattack
 1	spawn_leftattack
@@ -23049,7 +23447,7 @@
 1	special_attack_full
 3	special_controller
 1	specialrotate
-12	speed
+13	speed
 1	speedTenths
 8	spellLevel
 3	spell_caster_trap_config.json
@@ -23197,6 +23595,8 @@
 1	star_node
 4	starfall
 1	starfall_chain
+1	starmech-server.toml
+1	starmech_battle
 2	stars
 2	starshardBurstDone
 15	start
@@ -23254,7 +23654,7 @@
 3	steam_rupture
 2	steed
 1	steel_touched
-6	step
+7	step
 2	step threw 
 1	stepped off, nothing opens
 1	stepping away.
@@ -23356,6 +23756,7 @@
 1	storing
 8	storm
 1	storm thunder lightning
+1	storm_clouds
 1	storm_of_the_throne
 3	stormrods
 8	story
@@ -23378,7 +23779,7 @@
 1	stratoshark_sky_spawn_biomes
 1	stray_summoner_scroll
 6	streak
-4	strength
+5	strength
 1	stretch
 1	stride
 1	strider
@@ -23423,7 +23824,7 @@
 1	sugar_cane
 2	sulfur_shellback
 1	sum
-43	summon
+44	summon
 10	summon 
 4	summon alexscaves:luxtructosaurus 
 7	summon alexscaves:tremorzilla 
@@ -23549,6 +23950,7 @@
 1	sunrise
 1	sunset
 3	sup
+1	supercharged_turbodashes
 3	supercool_detonation
 1	supercooled_orb
 1	supercooledorb
@@ -23575,6 +23977,8 @@
 19	sweep
 1	sweep up
 1	sweep,slam,skyblasts,beam,quake
+1	sweep_speed_multiplier
+1	sweep_tilt_degrees
 1	sweeping
 2	sweet
 1	sweetBerryBush
@@ -24044,7 +24448,9 @@
 5	tetsutheme
 1	tex
 20	text
-2	textures
+1	text_reveal
+6	texture
+3	textures
 5	textures/
 1	textures/abyssal/entity/abyssal_corrupter.png
 1	textures/abyssal/gui/boss_bar_background.png
@@ -24121,10 +24527,21 @@
 1	textures/archaion/
 1	textures/asterion/
 2	textures/block/
+1	textures/block/alloy_plate.png
 1	textures/block/asterion/
+1	textures/block/copper_core.png
+2	textures/block/dark_joint.png
 1	textures/block/draugr_chest_texture.png
 1	textures/block/dwemer_metal_pipe.png
+8	textures/block/exo_energy.png
+1	textures/block/exo_obsidian.png
+1	textures/block/exo_silver.png
+1	textures/block/green_reactor.png
+1	textures/block/mech_armor.png
+1	textures/block/prismatic_core.png
 1	textures/block/runes/
+1	textures/block/siege_armor.png
+2	textures/block/siege_trim.png
 1	textures/block/soul_fire_0.png
 1	textures/block/traphive.png
 1	textures/block/traphive_emissive_
@@ -24384,6 +24801,7 @@
 1	textures/models/armor/kaizo_glow.png
 1	textures/models/armor/roaring.png
 1	textures/models/armor/roaring_glow.png
+1	textures/native/
 1	textures/paimon_vfx/basalt_surface.png
 1	textures/paimon_vfx/flow_engraving.png
 1	textures/particle/
@@ -24439,6 +24857,14 @@
 1	tf
 1	tha
 2	than
+10	thanatos
+1	thanatos.annihilation_laser
+1	thanatos.body_contact
+1	thanatos.contact
+1	thanatos.converging_beam
+1	thanatos.dive
+1	thanatos.ground_wave
+1	thanatos.segment_beams
 3	thank
 1	thank u
 3	thank you
@@ -24703,7 +25129,7 @@
 1	tigers_eye_armor
 1	tilt
 1	tilt_
-10	time
+11	time
 1	time in the floor, lower for more willingness to dive.
 2	time set 13000
 1	time set 18000
@@ -24817,7 +25243,7 @@
 1	tkae
 1	tmrw
 1	tnt_cannon
-25	to
+26	to
 2	to 
 1	to carry him underground and keep him there. Raise if he still spends
 1	to know 
@@ -24861,6 +25287,7 @@
 1	tooltip.groidcinematics.roaring_knight.dark_resist
 1	tooltip.groidcinematics.roaring_knight.full_set
 1	tooltip.groidcinematics.roaring_knight.unbreakable
+1	tooltip.starmech.relay
 1	tooltips.json
 1	toos
 5	top
@@ -25319,7 +25746,7 @@
 6	ty
 1	ty bro
 1	ty fam
-5	type
+8	type
 3	tyrannical
 3	tysm
 1	tysm bro
@@ -25457,6 +25884,7 @@
 2	unknown
 1	unknown emitter type \\"
 3	unleash
+1	unloaded
 2	unlock
 3	unlocked
 2	unlockedWithKey
@@ -25474,7 +25902,7 @@
 1	until you say otherwise
 1	untouched
 3	unused
-12	up
+13	up
 3	upAt
 1	up_p
 1	update
@@ -25541,10 +25969,12 @@
 1	using
 1	usless
 1	usually
-3	uuid
+7	uuid
 2	uuids
-2	uv
+4	uv
+1	uv_height
 1	uv_size
+1	uv_width
 3	v
 3	v_claim1
 3	v_claim2
@@ -25585,6 +26015,7 @@
 2	verdigris_mite
 2	verdigris_prowler
 2	version
+2	vertices
 2	very
 1	vfx
 1	vfx/
@@ -25614,6 +26045,7 @@
 1	vine
 1	violent
 2	violet
+2	visibility
 1	visible
 1	visible_bones_per_tick
 1	vision
@@ -25778,6 +26210,7 @@
 7	warn
 1	warning
 1	warning you about danger
+1	warning_ticks
 2	warnings
 3	warpR
 1	warped_fungus
@@ -25856,8 +26289,12 @@
 2	weapon:form
 3	weapon_
 1	weapon_%s_%d_t%02d.png
+2	weapon_gauss
 1	weapon_helvar_turn_t
+2	weapon_laser
+2	weapon_plasma
 1	weapon_recall
+2	weapon_tesla
 3	weapons
 1	weapons. true counts a swing as a single hit. false lets every
 3	wear
@@ -25868,6 +26305,7 @@
 8	weather
 7	weather clear
 1	weather rain
+1	weather_sound
 6	weaver
 1	weeps
 1	weigh point
@@ -25882,7 +26320,7 @@
 1	wesk
 1	wesp
 1	wesper
-5	west
+6	west
 2	west_to_east_quick_slash
 1	west_to_east_slash
 1	west_to_southwest
@@ -26131,7 +26569,7 @@
 1	why does {k} matter
 1	wick
 1	wid
-5	width
+7	width
 1	wield
 4	wight
 1	wiki
@@ -26623,6 +27061,7 @@
 2	wraith_mace
 1	wraith_slash_trail
 5	wraith_smoke
+1	wrath
 1	write
 1	wrong
 1	wrought
@@ -26639,7 +27078,7 @@
 1	wusp
 1	wut
 1	wyd
-23	x
+24	x
 4	x 
 2	x64
 3	x86_64
@@ -26656,7 +27095,7 @@
 2	xpProgress
 2	xpTotal
 1	xy
-17	y
+18	y
 3	yRot
 4	ya
 2	yank
@@ -26821,7 +27260,7 @@
 1	yup
 1	yus
 1	yyyyMMdd-HHmmss
-16	z
+17	z
 1	zam_wa_hitbox
 1	zamroar
 5	zamtheme

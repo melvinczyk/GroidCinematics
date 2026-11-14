@@ -11,9 +11,9 @@
    "name": "Copper Monstrosity",
    "souls": 100,
    "pos": [
-    62,
-    10,
-    68
+    51,
+    16,
+    80
    ],
    "summon": "groid mb summon copper_monstrosity"
   },
@@ -22,9 +22,9 @@
    "name": "Marble Guardian",
    "souls": 100,
    "pos": [
-    67,
-    10,
-    69
+    77,
+    16,
+    80
    ],
    "summon": "groid cf summon marble_guardian"
   },
@@ -33,9 +33,9 @@
    "name": "Agony Soul",
    "souls": 120,
    "pos": [
-    62,
-    10,
-    74
+    48,
+    17,
+    67
    ],
    "summon": "groid cf summon agony_soul"
   },
@@ -44,9 +44,9 @@
    "name": "Deepest Spawn",
    "souls": 200,
    "pos": [
-    65,
-    10,
-    66
+    80,
+    17,
+    67
    ],
    "summon": "groid cf summon deep_darkest_spawn"
   },
@@ -55,9 +55,9 @@
    "name": "Slopstrocity",
    "souls": 200,
    "pos": [
-    67,
-    11,
-    75
+    55,
+    15,
+    85
    ],
    "summon": "groid slopstrocity summon",
    "arena": {
@@ -109,9 +109,9 @@
    "name": "Mech Monstrosity",
    "souls": 220,
    "pos": [
-    70,
-    11,
-    71
+    73,
+    15,
+    85
    ],
    "summon": "groid mechmonstrosity summon"
   },
@@ -120,9 +120,9 @@
    "name": "Last of Deepslate",
    "souls": 240,
    "pos": [
-    58,
-    11,
-    71
+    52,
+    15,
+    83
    ],
    "summon": "groid archaion summon lod; groid archaion wake",
    "arena": {
@@ -155,9 +155,9 @@
    "name": "Draugr Overlord",
    "souls": 240,
    "pos": [
-    59,
-    11,
-    66
+    76,
+    15,
+    83
    ],
    "summon": ""
   },
@@ -166,9 +166,9 @@
    "name": "Ice Sentinel",
    "souls": 260,
    "pos": [
-    61,
-    12,
-    78
+    46,
+    16,
+    77
    ],
    "summon": "groid ei summon ice_sentinel",
    "arena": {
@@ -201,9 +201,9 @@
    "name": "Fire Gargoyle",
    "souls": 260,
    "pos": [
-    58,
-    12,
-    76
+    82,
+    16,
+    77
    ],
    "summon": "groid ei summon fire_gargoyle",
    "arena": {
@@ -236,9 +236,9 @@
    "name": "Minotaur of Asterion",
    "souls": 400,
    "pos": [
-    65,
-    12,
-    79
+    47,
+    16,
+    80
    ],
    "summon": "",
    "arena": {
@@ -250,9 +250,9 @@
    "name": "Dead Horn",
    "souls": 400,
    "pos": [
-    70,
-    12,
-    77
+    81,
+    16,
+    80
    ],
    "summon": ""
   },
@@ -261,9 +261,9 @@
    "name": "Lothric",
    "souls": 420,
    "pos": [
-    70,
-    12,
-    64
+    62,
+    25,
+    41
    ],
    "summon": "groid soulslike lothric spawn",
    "arena": {
@@ -282,9 +282,9 @@
    "name": "Abyss Watcher",
    "souls": 420,
    "pos": [
-    61,
-    12,
-    62
+    66,
+    25,
+    41
    ],
    "summon": "groid soulslike abyss_watcher spawn",
    "arena": {
@@ -303,9 +303,9 @@
    "name": "Melkor",
    "souls": 450,
    "pos": [
-    67,
-    12,
-    62
+    60,
+    25,
+    41
    ],
    "summon": "groid soulslike melkor spawn",
    "arena": {
@@ -331,9 +331,9 @@
    "name": "Tide Sourcer",
    "souls": 650,
    "pos": [
-    54,
-    12,
-    70
+    61,
+    23,
+    53
    ],
    "summon": ""
   },
@@ -342,9 +342,9 @@
    "name": "Soul of Cinder",
    "souls": 700,
    "pos": [
-    74,
-    12,
-    70
+    64,
+    25,
+    41
    ],
    "summon": "groid soulslike soul_of_cinder spawn",
    "arena": {
@@ -363,9 +363,9 @@
    "name": "Nightlord",
    "souls": 700,
    "pos": [
-    57,
-    12,
-    63
+    68,
+    25,
+    41
    ],
    "summon": "groid soulslike nightlord spawn",
    "arena": {
@@ -385,9 +385,9 @@
    "name": "Time Eraser",
    "souls": 750,
    "pos": [
-    64,
-    12,
-    60
+    67,
+    23,
+    53
    ],
    "summon": "groid soulslike time_eraser spawn",
    "arena": {
@@ -413,9 +413,9 @@
    "name": "Herobrine",
    "souls": 800,
    "pos": [
-    63,
-    12,
-    82
+    49,
+    21,
+    55
    ],
    "summon": "",
    "arena": {
@@ -427,9 +427,9 @@
    "name": "Null",
    "souls": 800,
    "pos": [
-    66,
-    12,
-    84
+    79,
+    21,
+    55
    ],
    "summon": "",
    "arena": {
@@ -441,9 +441,9 @@
    "name": "Entity 303",
    "souls": 800,
    "pos": [
-    61,
-    12,
-    85
+    52,
+    21,
+    52
    ],
    "summon": "",
    "arena": {
@@ -455,9 +455,9 @@
    "name": "Notch",
    "souls": 850,
    "pos": [
-    64,
-    12,
-    87
+    76,
+    21,
+    52
    ],
    "summon": "",
    "arena": {
@@ -469,9 +469,9 @@
    "name": "Naeus",
    "souls": 850,
    "pos": [
-    54,
-    16,
-    72
+    49,
+    30,
+    75
    ],
    "summon": "",
    "arena": {
@@ -483,9 +483,9 @@
    "name": "BlackBone",
    "souls": 850,
    "pos": [
-    74,
-    16,
-    72
+    79,
+    30,
+    75
    ],
    "summon": "",
    "arena": {
@@ -497,9 +497,9 @@
    "name": "Devourer of Gods",
    "souls": 1200,
    "pos": [
-    74,
-    16,
-    77
+    48,
+    30,
+    70
    ],
    "world": true,
    "summon": "groid devourer summon"
@@ -509,9 +509,9 @@
    "name": "Thunder King",
    "souls": 0,
    "pos": [
-    54,
-    16,
-    77
+    50,
+    30,
+    79
    ]
   },
   {
@@ -519,20 +519,20 @@
    "name": "Abyssal Warden",
    "souls": 450,
    "pos": [
-    55,
-    17,
-    67
+    74,
+    19,
+    58
    ],
    "summon": "groid wr summon"
   },
   {
    "boss": "groidcinematics:ck_creaking_bossfight",
    "name": "The Cruncher",
-   "souls": 280,
+   "souls": 320,
    "pos": [
-    77,
+    45,
     16,
-    70
+    72
    ],
    "summon": "groid ck summon cruncher",
    "arena": {
@@ -558,7 +558,86 @@
      14
     ],
     "boss_inside": false
-   }
+   },
+   "mood": "pale"
+  },
+  {
+   "boss": "",
+   "name": "Skarrn",
+   "souls": 380,
+   "pos": [
+    83,
+    16,
+    72
+   ],
+   "planned": "groidcinematics:bs_skarrn"
+  },
+  {
+   "boss": "",
+   "name": "Ice Colossus",
+   "souls": 520,
+   "pos": [
+    45,
+    18,
+    63
+   ],
+   "planned": "groidcinematics:bs_ice_colossus"
+  },
+  {
+   "boss": "",
+   "name": "The Deep Mother",
+   "souls": 560,
+   "pos": [
+    83,
+    18,
+    63
+   ],
+   "planned": "groidcinematics:bs_deep_mother"
+  },
+  {
+   "boss": "",
+   "name": "The Sand Maw",
+   "souls": 480,
+   "pos": [
+    50,
+    20,
+    59
+   ],
+   "planned": "groidcinematics:bs_sand_maw"
+  },
+  {
+   "boss": "",
+   "name": "The Ember Heart",
+   "souls": 500,
+   "pos": [
+    78,
+    20,
+    59
+   ],
+   "planned": "groidcinematics:bs_ember_heart"
+  },
+  {
+   "boss": "",
+   "name": "The Trap Crown",
+   "souls": 440,
+   "pos": [
+    54,
+    19,
+    58
+   ],
+   "planned": "groidcinematics:bs_trap_crown"
+  },
+  {
+   "boss": "groidcinematics:exo_stellar_mech",
+   "name": "The Exo Mechs",
+   "souls": 1300,
+   "pos": [
+    80,
+    30,
+    70
+   ],
+   "world": true,
+   "summon": "groid exo summon"
   }
  ]
 }

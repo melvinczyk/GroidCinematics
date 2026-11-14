@@ -62,7 +62,7 @@ public final class Hall {
     record Ground(List<ResourceLocation> templates, List<BlockPos> offsets, @Nullable ResourceLocation processors, int px, int pz, BlockPos size, boolean bossInside, int bx, int bz) {}
 
     /** {@code legend}: a Legendary Boss's id (added/legend): the fight is its Monument and trial (LegendArena), the legend stepping out of its statue. */
-    /** {@code souls}: how hard the boss is (its altar's orb rung, {@link #need}); {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one. */
+    /** {@code souls}: how hard the boss is (its altar's orb rung, {@link #need}); {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one; {@code pale}: (\"mood\": \"pale\") a pale night of close white fog, cold light and its own amber (the Cruncher). */
     /**
      * A boss's own mod arena built whole (OwnArenas): {@code kind} "structure" (a jigsaw structure {@code id}; its centre the {@code marker} it carries or
      * {@code local} in its first piece), "tree" (the Tree of Light's crown) or "minotaur" (Asterion's catacomb arena, delve/MinotaurBout). The player starts
@@ -70,7 +70,7 @@ public final class Hall {
      */
     record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss) {}
 
-    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own) {
+    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale) {
         public boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
@@ -121,7 +121,8 @@ public final class Hall {
                 shrines.add(new Shrine(souls, s.has("world") && s.get("world").getAsBoolean(), !(s.has("night") && s.get("night").getAsBoolean()), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
                         s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null,
-                        s.has("arena") && s.getAsJsonObject("arena").has("kind") ? own(s.getAsJsonObject("arena")) : null));
+                        s.has("arena") && s.getAsJsonObject("arena").has("kind") ? own(s.getAsJsonObject("arena")) : null,
+                        s.has("mood") && "pale".equals(s.get("mood").getAsString())));
             }
         } catch (Exception ex) {
             GroidCinematics.LOG.error("[hall] cannot read memory/hall.json", ex);
@@ -162,6 +163,15 @@ public final class Hall {
         return shrines;
     }
 
+    /** The Flame's position for the client (its particles): the hall's fixed origin plus hall.json's offset, read once. */
+    public static BlockPos flameClient() {
+        try {
+            return flame();
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     public static BlockPos flame() {
         data();
         return flame;
@@ -170,7 +180,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 6;
+    private static final int VERSION = 7;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
@@ -356,7 +366,7 @@ public final class Hall {
             }
             v.leaveAt = now;
             p.heal(p.getMaxHealth());
-            mem.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 40, 0.25, 0.9, 0.25, 0.02);
+            mem.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 40, 0.25, 0.9, 0.25, 0.02);   // the bonfire flares
             mem.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 0.8f, 1f);
             return true;
         }
@@ -574,10 +584,11 @@ public final class Hall {
             Duel.begin(p, boss, Ascend.HEALTH, Ascend.DAMAGE, Ascend.ARMOR);
             Ascend.apply(boss);
         } else Duel.begin(p, boss, 1, 1, 0);
+        com.groid.cinematics.added.exomech.ExoBoot.matchTeam(boss, asc);          // the Exo Mechs: the other three as the leader
     }
 
     private static void announce(ServerPlayer p, ServerLevel mem, Shrine s, boolean asc) {
-        if (s.daylight) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MemoryEntities.DAYLIGHT.get(), FIGHT_LIMIT + 20 * 60, 0, false, false, false));
+        if (s.daylight || s.pale) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MemoryEntities.DAYLIGHT.get(), FIGHT_LIMIT + 20 * 60, s.pale ? 1 : 0, false, false, false));   // amplifier 1: the pale night (HallClient)
         title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_RED), Component.empty());
         mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, asc ? 0.6f : 0.8f);
     }
@@ -614,7 +625,16 @@ public final class Hall {
         return best;
     }
 
-    static void bossDied(Entity boss) {
+    /** A boss whose own code broke the fight off without a win (the Exo Mechs' encounter given up): the memory is lost, nothing paid. */
+    public static void bossFled(Entity boss) {
+        for (Visit v : new ArrayList<>(VISITS.values()))
+            if (v.fighting != null && boss.getUUID().equals(v.boss)) {
+                ServerPlayer p = boss.getServer() == null ? null : boss.getServer().getPlayerList().getPlayer(v.player);
+                if (p != null) lost(p, v, "");
+            }
+    }
+
+    public static void bossDied(Entity boss) {
         for (Visit v : new ArrayList<>(VISITS.values()))
             if (v.fighting != null && boss.getUUID().equals(v.boss)) {
                 ServerPlayer p = boss.getServer() == null ? null : boss.getServer().getPlayerList().getPlayer(v.player);
@@ -628,7 +648,7 @@ public final class Hall {
         if (v == null) return false;
         p.setHealth(p.getMaxHealth());
         p.clearFire();
-        if (v.fighting != null) lost(p, v, "The memory fades.");
+        if (v.fighting != null) lost(p, v, "");
         else toFlame(p, p.serverLevel());
         return true;
     }
@@ -680,7 +700,7 @@ public final class Hall {
 
     private static void lost(ServerPlayer p, Visit v, String why) {
         endFight(p, v);
-        title(p, Component.literal(why).withStyle(ChatFormatting.DARK_RED), Component.empty());
+        if (!why.isEmpty()) title(p, Component.literal(why).withStyle(ChatFormatting.DARK_RED), Component.empty());   // a loss explains nothing: the player is simply back at the Flame
     }
 
     /** The fight is over: the clamp off, the boss and the arena gone, the player at the Flame, rested. */
@@ -689,6 +709,7 @@ public final class Hall {
         ServerLevel mem = p.server.getLevel(MemoryRealm.DIM);
         if (mem != null) {
             Entity b = v.boss == null ? null : mem.getEntity(v.boss);
+            if (b != null) com.groid.cinematics.added.exomech.ExoBoot.dismiss(b);   // the Exo Mechs: all four and their fire
             if (b != null) b.discard();
             clear(mem, v, v.fighting != null && v.fighting.world);
             if (p.level() == mem || p.level().dimension().equals(MemoryRealm.DIM)) toFlame(p, mem);
@@ -801,13 +822,15 @@ public final class Hall {
                     }
                     v.boss = b.getUUID();
                     start(p, b, v.ascended);
-                } else if (now - v.start > 20 * 15) lost(p, v, "The memory would not wake.");
+                } else if (now - v.start > 20 * 15) lost(p, v, "");
             } else if (v.fighting != null) {
                 Entity b = mem.getEntity(v.boss);
-                v.gone = b == null || !b.isAlive() ? v.gone + 1 : 0;
+                boolean own = com.groid.cinematics.added.exomech.ExoBoot.endsItself(v.fighting.boss);   // its own code says won or given up (ExoBoot.ended)
+                v.gone = b == null || !own && !b.isAlive() ? v.gone + 1 : 0;
                 if (v.ascended && b instanceof LivingEntity le && le.isAlive()) Ascend.tick(le);
-                if (v.gone >= 60) won(p, v);                                // a death its event never showed: gone three seconds is a win
-                else if (now - v.start > FIGHT_LIMIT) lost(p, v, "Time ran out.");
+                if (v.gone >= 60 && own) lost(p, v, "");                    // gone without its own ending: never a win
+                else if (v.gone >= 60) won(p, v);                           // a death its event never showed: gone three seconds is a win
+                else if (now - v.start > FIGHT_LIMIT) lost(p, v, "");
             } else if (v.staked != null) {                                    // an orb on an altar: step onto it to go in, walk off and it comes back
                 if (onAltar(p, v.staked)) fight(p, v, v.staked);
                 else if (p.position().distanceToSqr(Vec3.atCenterOf(v.staked.at)) > 10 * 10) {
@@ -817,7 +840,7 @@ public final class Hall {
             } else if (clock % 10 == 0) {
                 altarStates(p, mem);
                 BlockPos f = flame();
-                mem.sendParticles(ParticleTypes.SOUL, f.getX() + 0.5, f.getY() + 0.8, f.getZ() + 0.5, 2, 0.3, 0.4, 0.3, 0.01);
+                mem.sendParticles(ParticleTypes.SMOKE, f.getX() + 0.5, f.getY() + 1.2, f.getZ() + 0.5, 1, 0.2, 0.3, 0.2, 0.005);
                 if (p.getY() < ORIGIN.getY() - 20) toFlame(p, mem);           // fell off the cliff: the Flame takes you back
             }
         }

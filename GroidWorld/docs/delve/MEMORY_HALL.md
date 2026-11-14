@@ -37,7 +37,13 @@ twice at most and nothing can be ground. No text ever tells the player what to d
 Added 2026-11-14 (appended to `hubedit.py`'s roster so no earlier altar moved): the **Abyssal Warden** (Warden Reborn; a Heirloom orb, the plain plot)
 and **the Cruncher** (The Creaking Forest; an Artifact orb, fought in its own boss room, `creaking/boss_room`, sealed for the plot: its dome's gaps
 capped and its rim closed, since its near blow throws you up and its blink lands it up to 8 blocks off). Next: Vaskar's Bestiary's Skarrn,
-Deep Mother and Ice Colossus, and the Exo Mechs.
+Deep Mother and Ice Colossus.
+
+**The Exo Mechs** (Exo Mech; an Esoteric orb, a world memory in open sky on the Devourer's platform, the altar facing his): four mechs assembled round the
+player, one chosen to lead off as the original's hologram would. Their end is their own: a mech that falls is one of four and lingers defeated, so the
+Hall neither counts a mech's death nor a missing boss as a win; it waits for the encounter to report (`ExoBoot.ended`): won after all four fall and their
+death scene plays (about 13 s), given up when the player is gone. A loss, time-out or leaving tears down all four (`ExoBoot.dismiss`). Ascended: all four
+take the Hall's Ascended health and glow, and their config-driven beams and shots hit x1.4. Checked by `-Pautoshot=exo`.
 
 Every ported boss with a boss bar is here except the KOTM kaiju and the Antarchy royals (the owner's call, 2026-11-13: they stay world beasts).
 

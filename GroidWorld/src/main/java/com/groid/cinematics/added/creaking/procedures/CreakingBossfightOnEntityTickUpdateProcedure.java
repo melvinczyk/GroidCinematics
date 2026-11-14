@@ -119,7 +119,7 @@ public class CreakingBossfightOnEntityTickUpdateProcedure {
                      }
 
                      if ((var10000 == 0)) {
-                        if (!world.getEntitiesOfClass(Player.class, AABB.ofSize(new Vec3(x, y + 2.0D, z), 8.0D, 8.0D, 8.0D), (e) -> true).isEmpty()) {
+                        if (!world.getEntitiesOfClass(Player.class, AABB.ofSize(new Vec3(x, y + 2.0D, z), 11.0D, 8.0D, 11.0D), (e) -> true).isEmpty()) {
                            double var39 = (double)Mth.nextInt(RandomSource.create(), 1, 6);
                            if (var39 < 5.0D) {
                               if (entity instanceof CreakingBossfightEntity) {
@@ -144,7 +144,7 @@ public class CreakingBossfightOnEntityTickUpdateProcedure {
                                  _datEntSetL.getEntityData().set(CreakingBossfightEntity.DATA_Attacking, true);
                               }
                            }
-                        } else if (Math.random() < 0.2D) {
+                        } else if (Math.random() < 0.45D) {
                            double var37 = (double)Mth.nextInt(RandomSource.create(), 1, 3);
                            if (var37 == 1.0D) {
                               if (entity instanceof CreakingBossfightEntity) {
@@ -171,7 +171,7 @@ public class CreakingBossfightOnEntityTickUpdateProcedure {
                            }
 
                            if (var37 == 3.0D) {
-                              if (Math.random() < 0.2D) {
+                              if (Math.random() < 0.45D) {
                                  if (entity instanceof CreakingBossfightEntity) {
                                     CreakingBossfightEntity _datEntSetL = (CreakingBossfightEntity)entity;
                                     _datEntSetL.getEntityData().set(CreakingBossfightEntity.DATA_Spawnin_Mobs, true);
@@ -401,7 +401,7 @@ public class CreakingBossfightOnEntityTickUpdateProcedure {
                            for(int i = -verticalRadiusSquare; i <= yIterationsSquare; ++i) {
                               for(int xi = -horizontalRadiusSquare; xi <= horizontalRadiusSquare; ++xi) {
                                  for(int zi = -horizontalRadiusSquare; zi <= horizontalRadiusSquare; ++zi) {
-                                    if (world.getBlockState(BlockPos.containing(x + (double)xi, y + (double)i, z + (double)zi)).getBlock() == CkBlocks.CREAKING_NERVES.get() && Math.random() < 0.2D && world instanceof ServerLevel) {
+                                    if (world.getBlockState(BlockPos.containing(x + (double)xi, y + (double)i, z + (double)zi)).getBlock() == CkBlocks.CREAKING_NERVES.get() && Math.random() < 0.45D && world instanceof ServerLevel) {
                                        ServerLevel _level = (ServerLevel)world;
                                        ((net.minecraft.server.level.ServerLevel)_level).sendParticles((SimpleParticleType)CkParticles.CREAKING_HEART_LOCATE.get(), x + (double)xi + 0.5D, y + (double)i + 0.5D, z + (double)zi + 0.5D, Mth.nextInt(RandomSource.create(), 5, 10), 0.1D, 0.1D, 0.1D, 0.0D);
                                     }
@@ -802,7 +802,7 @@ public class CreakingBossfightOnEntityTickUpdateProcedure {
                         var10000 = 0;
                      }
 
-                     if (var10000 < 80 && entity instanceof CreakingBossfightEntity) {
+                     if (var10000 < 50 && entity instanceof CreakingBossfightEntity) {
                         CreakingBossfightEntity _datEntSetI = (CreakingBossfightEntity)entity;
                         SynchedEntityData var210 = _datEntSetI.getEntityData();
                         EntityDataAccessor var10001 = CreakingBossfightEntity.DATA_Cooldown;
@@ -825,7 +825,7 @@ public class CreakingBossfightOnEntityTickUpdateProcedure {
                      var10000 = 0;
                   }
 
-                  if (var10000 == 80 && entity instanceof CreakingBossfightEntity) {
+                  if (var10000 == 50 && entity instanceof CreakingBossfightEntity) {
                      CreakingBossfightEntity _datEntSetI = (CreakingBossfightEntity)entity;
                      _datEntSetI.getEntityData().set(CreakingBossfightEntity.DATA_Cooldown, 0);
                   }

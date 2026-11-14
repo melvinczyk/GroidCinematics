@@ -72,6 +72,14 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   its MCreator variables (per level, in memory; the player capability is never attached), the wandering Cruncher's tick and Contamination (empty: no pale
   dimension). Cut: the pale dimension and its portal block, the creaking heart's and amber log's block entities and GUI (plain blocks here), items, world
   gen. **GPLv3**: before Groid World is published anywhere, take this out or publish under the GPLv3. `/groid ck summon cruncher`, `/groid ck cleanup`.
+- **Exo Mech** (1.6.0, plain Java, All Rights Reserved; used on the owner's instruction for the private pack, 2026-11-14): **the Exo Mechs** (XF-09 Ares,
+  XS-01 Artemis and XS-03 Apollo, XM-05 Thanatos) as one world memory, `added/exomech`, ids `groidcinematics:exo_*`, by `tools/port_exo.py` (CFR, then
+  generic fixes for its slips and a few checked by hand against FernFlower). Their own rigs (`.bbmodel`, read at run time from `assets/exo_mech/`, which
+  keeps its namespace), AI, Wrath choreography, beams, projectiles, far-view sync, storm sky and their own boss HUD. `GeneratedMod` is ours: the registries,
+  its three configs (`starmech-server.toml`, `exo_mech-client.toml`, `exo_mech-health.toml`), no items, no creative tab. Cut: Draedon's dialogue and his
+  hologram and relay (the Hall assembles the four itself, `ExoBoot.begin`), the arrival words, hit numbers, the HUD's names and figures, every chat and
+  action-bar line, the login credits, the battle music (12.6 MB). A mech's defeat is its STATE 5, not its death: the encounter reports its own end
+  (`MechEntity.abort` -> `ExoBoot.ended`), and the Hall waits for it. `/groid exo summon|cleanup`.
 - **Ember and Icicle** (0.2.4, MCreator, All Rights Reserved; used on the owner's instruction for the private pack, 2026-11-13): two memory bosses ported 1:1
   with their own AI, `added/ember`, ids `groidcinematics:ei_*`, by `tools/port_memory_mobs.py ember`: the **Ice Sentinel** (its shield, missiles, spike bombs,
   ice beam, high spikes, blizzard; Cryo) and the **Fire Gargoyle** (magma balls and beam, fire tornado, meteors, the ancient flame circle; Eternal Flame), their

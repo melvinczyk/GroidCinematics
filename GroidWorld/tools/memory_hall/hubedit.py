@@ -27,7 +27,7 @@ def empty(p):
 def put(p, st):
     NBT.pop(p, None)
     if st == "air": S.pop(p, None); return
-    S[p] = st if st.startswith("minecraft:") else "minecraft:" + st
+    S[p] = st if ":" in st.split("[")[0] else "minecraft:" + st
 def mix(*w):
     pool = [s for s, n in w for _ in range(n)]; return lambda: rnd.choice(pool)
 
@@ -47,7 +47,7 @@ def save(path):
         b = {"state": (3, pidx[st]), "pos": (9, [(3, x), (3, y), (3, z)])}
         if (x, y, z) in NBT: b["nbt"] = NBT[(x, y, z)]
         bl.append((10, b))
-    root = {"size": (9, [(3, size[0]), (3, size[1]), (3, size[2])]), "palette": (9, palette), "blocks": (9, bl), "entities": (9, []), "DataVersion": (3, 3465)}
+    root = {"size": (9, [(3, size[0]), (3, size[1]), (3, size[2])]), "palette": (9, palette), "blocks": (9, bl), "entities": (9, [(10, e) for e in ENTS]), "DataVersion": (3, 3465)}
     with gzip.open(path, "wb") as f: f.write(b"\x0a" + w_str("") + w_val(10, root))
     print("saved", path, len(bl), "blocks")
 
@@ -112,39 +112,129 @@ ROSTER = [  # boss entity id, label, souls (what a fight costs: by how hard it i
     ("groidcinematics:lb_herobrine", "Herobrine", 800), ("groidcinematics:lb_null", "Null", 800), ("groidcinematics:lb_entity_303", "Entity 303", 800),
     ("groidcinematics:lb_notch", "Notch", 850), ("groidcinematics:lb_naeus", "Naeus", 850), ("groidcinematics:lb_blackbone", "BlackBone", 850),
     ("groidcinematics:devourer_head", "Devourer of Gods", 1200), ("", "Thunder King", 0),
-    # added after the hall was laid out: appended so every earlier altar keeps its place
-    ("groidcinematics:wr_abyssal_warden", "Abyssal Warden", 450), ("groidcinematics:ck_creaking_bossfight", "The Cruncher", 280),
+    ("groidcinematics:wr_abyssal_warden", "Abyssal Warden", 450), ("groidcinematics:ck_creaking_bossfight", "The Cruncher", 320),
+    ("groidcinematics:bs_skarrn", "Skarrn", 380), ("groidcinematics:bs_ice_colossus", "Ice Colossus", 520), ("groidcinematics:bs_deep_mother", "The Deep Mother", 560),
+    ("groidcinematics:bs_sand_maw", "The Sand Maw", 480), ("groidcinematics:bs_ember_heart", "The Ember Heart", 500), ("groidcinematics:bs_trap_crown", "The Trap Crown", 440),
+    ("groidcinematics:exo_stellar_mech", "The Exo Mechs", 1300),
 ]
 FLAME = (64, 9, 71)       # the bowl's bottom, where Firelink's bonfire is
 ALTAR = "lodestone"       # one block: the stone you use; the boss's head turns over it
 
-def altars(B, n):
-    """Where the altars go: standing cells with headroom, off the Flame's ring, at least 5 apart (or a storey apart); the cheapest nearest the Flame."""
-    def ok(p):
+THRONED = ("groidcinematics:lothric", "groidcinematics:abyss_watcher", "groidcinematics:soul_of_cinder", "groidcinematics:melkor", "groidcinematics:nightlord")   # the five thrones, Soul of Cinder in the middle
+
+def walls(B):
+    """Where an altar may stand (2026-11-14, the owner: no altar in a doorway, on stairs or in the bowl): indoors (a roof within 15), on flat floor (no
+    stair, slab or wall under it), flush with a wall behind it, open floor three cells in front and free on both sides; never in the bowl round the Flame
+    nor in the entrance corridor. -> {cell: (dx, dz) it faces}."""
+    def head(x, y, z): return not free((x, y + 1, z))
+    def roofed(x, y, z): return any(not free((x, y + k, z)) for k in range(3, 16))
+    def flat(p):
+        n = nm((p[0], p[1] - 1, p[2])) or ""
+        return not any(k in n for k in ("stair", "slab", "wall", "fence", "candle", "lodestone"))
+    out = {}
+    for p in B:
         x, y, z = p
-        return free((x, y + 1, z)) and free((x, y + 2, z)) and free((x, y + 3, z)) and abs(x - FLAME[0]) + abs(z - FLAME[2]) >= 5 \
-            and sum(1 for a in (-1, 0, 1) for b in (-1, 0, 1) if (x + a, y, z + b) in B) >= 7      # room to walk round it
-    c = sorted((p for p in B if ok(p)), key=lambda p: (p[0] - FLAME[0]) ** 2 + (p[2] - FLAME[2]) ** 2 + 4 * (p[1] - FLAME[1]) ** 2)
+        if y < 9 or 57 <= x <= 71 and 79 <= z <= 100 and y < 15: continue
+        if (x - FLAME[0]) ** 2 + (z - FLAME[2]) ** 2 < 144 and y < 14: continue
+        if not roofed(*p) or not flat(p): continue
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if head(x - dx, y, z - dz) and all((x + dx * k, y, z + dz * k) in B for k in (1, 2, 3)) and (x + dz, y, z + dx) in B \
+                    and (x - dz, y, z - dx) in B and not head(x + dz, y, z + dx) and not head(x - dz, y, z - dx):
+                out[p] = (dx, dz)
+                break
+    return out
+
+def zone(p):
+    for k, (x0, z0, x1, z1) in ZONES.items():
+        if x0 <= p[0] <= x1 and z0 <= p[2] <= z1: return k
+    return "other"
+
+def altars(B, roster):
+    """The altars, laid out as Firelink lays out its people: round the walls, mirrored about the Flame's axis, never in the way. The five lords on the
+    throne terrace (its highest level: Soul of Cinder in the middle, a pair either side); the rest in mirrored pairs along the hall's walls, the easiest
+    lowest and nearest the Flame, rising with difficulty. -> one cell per roster row, in its order."""
+    W = walls(B)
+    CX = FLAME[0]
+    def mirror(p): return (2 * CX - p[0], p[1], p[2])
+    def far(p, got): return all(abs(p[1] - q[1]) >= 4 or abs(p[0] - q[0]) + abs(p[2] - q[2]) >= 4 for q in got)
     got = []
-    for p in c:
-        if all(abs(p[0] - q[0]) + abs(p[2] - q[2]) >= 5 or abs(p[1] - q[1]) >= 4 for q in got): got.append(p)
-        if len(got) == n: break
-    return got
+    thr = [p for p in W if zone(p) == "thrones"]
+    lvl = min(y for _, y, _ in thr)                                  # the throne nave's floor (the level above is its roof walk)
+    back = min(z for x, y, z in thr if y == lvl)                     # its far wall, facing the way in
+    lords = [(CX + k, lvl, back) for k in (0, -2, 2, -4, 4)]         # five in a row along it, Soul of Cinder in the middle
+    missing = [q for q in lords if q not in W]
+    if missing: raise SystemExit("a throne spot is not a wall spot: %s" % missing)
+    pairs = sorted((p for p in W if zone(p) == "hall" and p[0] < CX and mirror(p) in W),
+                   key=lambda p: (p[1] // 3, (p[0] - FLAME[0]) ** 2 + (p[2] - FLAME[2]) ** 2))
+    rest = []
+    need = sum(1 for b, *_ in roster if b not in THRONED)
+    for p in pairs:
+        if len(rest) >= need: break
+        if far(p, rest + lords) and far(mirror(p), rest + lords):
+            rest += [p, mirror(p)]
+    if len(rest) < need: raise SystemExit("only %d wall spots for %d altars" % (len(rest), need))
+    ranked = sorted((r for r in roster if r[0] not in THRONED), key=lambda r: (r[2] <= 0, r[2]))
+    where = dict(zip((r[1] for r in ranked), rest))
+    out = []
+    lord = {b: lords[i] for i, b in enumerate(("groidcinematics:soul_of_cinder", "groidcinematics:lothric", "groidcinematics:abyss_watcher", "groidcinematics:melkor", "groidcinematics:nightlord"))}
+    for b, label, _ in roster:
+        out.append(lord[b] if b in lord else where[label])
+    return out
 
 def flame():
+    """The bonfire as Firelink's: an orange fire in a low mound of ash and stone at the bowl's bottom, a sword driven into it (an item display, ENTS)."""
     x, y, z = FLAME
-    put((x, y - 1, z), "magma_block")
-    put((x, y, z), "soul_campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]")
+    put((x, y - 1, z), "tuff")
+    put((x, y, z), "campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]")
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        if empty((x + dx, y, z + dz)): put((x + dx, y, z + dz), "groidcinematics:trials_tuff_brick_slab[type=bottom,waterlogged=false]")
+    import math
+    a = math.radians(-135) / 2                                           # the sword's blade turned to point down into the fire
+    f = lambda v: (5, v)
+    ENTS.append({"pos": (9, [(6, x + 0.5), (6, y + 0.95), (6, z + 0.5)]), "blockPos": (9, [(3, x), (3, y), (3, z)]),
+                 "nbt": (10, {"id": (8, "minecraft:item_display"), "item": (10, {"id": (8, "minecraft:iron_sword"), "Count": (1, 1)}),
+                              "item_display": (8, "fixed"), "Tags": (9, [(8, "groid.hall"), (8, "groid_coiled_sword")]),
+                              "transformation": (10, {"left_rotation": (9, [f(0.0), f(0.0), f(math.sin(a)), f(math.cos(a))]),
+                                                      "right_rotation": (9, [f(0.0), f(0.0), f(0.0), f(1.0)]),
+                                                      "translation": (9, [f(0.0), f(0.0), f(0.0)]), "scale": (9, [f(1.3), f(1.3), f(1.3)])})})})
+
+def ash():
+    """The voxeliser's coral (its grey flagstone, its fans) as stone of the pack's own: our tuff bricks, tuff and andesite. Every candle lit."""
+    pick = mix(("groidcinematics:trials_tuff_bricks", 6), ("minecraft:tuff", 3), ("minecraft:andesite", 2), ("groidcinematics:trials_chiseled_tuff_bricks", 1))
+    n = 0
+    for p, st in list(S.items()):
+        if "coral_block" in st: put(p, pick()); n += 1
+        elif "coral_fan" in st or "coral_wall_fan" in st or ("_coral" in st and "block" not in st): put(p, "air"); n += 1
+        elif st.startswith("minecraft:candle["): S[p] = st.replace("lit=false", "lit=true")
+    print(n, "coral blocks replaced")
+
+def candles(B):
+    """Firelink's candles: clusters of lit candles on ledges, wall tops and steps' ends round the hall, never on a walkway."""
+    floor = {(x, y - 1, z) for x, y, z in B}
+    near = {(x + dx, z + dz) for x, y, z in B for dx in (-2, -1, 0, 1, 2) for dz in (-2, -1, 0, 1, 2) if 9 <= y <= 32}
+    n = 0
+    for (x, y, z), st in list(S.items()):
+        if not (40 <= x <= 88 and 36 <= z <= 96 and 8 <= y <= 33) or (x, z) not in near: continue
+        if (x, y, z) in floor or not solid((x, y, z)) or not empty((x, y + 1, z)) or (x, y + 1, z) in B: continue
+        if any(k in st for k in ("slab", "stairs", "lodestone", "campfire")) and "top" not in st: continue
+        if rnd.random() < 0.22:
+            put((x, y + 1, z), "candle[candles=%d,lit=true,waterlogged=false]" % rnd.choice((1, 2, 3, 3, 4, 4)))
+            n += 1
+    print(n, "candle clusters")
+
+ENTS = []
 
 if __name__ == "__main__":
     import json, os
     B = twoway(FLAME)
     flame()
-    spots = altars(B, len(ROSTER))
+    ash()
+    spots = altars(B, ROSTER)
     print(len(spots), "altars for", len(ROSTER), "bosses; levels", sorted({p[1] for p in spots}))
     placed = []
     for (boss, label, souls), p in zip(ROSTER, spots):
         put(p, ALTAR)
         placed.append({"boss": boss, "name": label, "souls": souls, "pos": list(p)})
+    candles(B - set(spots))
     json.dump({"flame": list(FLAME), "shrines": placed}, open(WS + "memory_hall.json", "w"), indent=1)
     save(WS + "memory_hall.nbt")
