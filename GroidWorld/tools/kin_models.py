@@ -72,6 +72,28 @@ def anim_file(vid):
     return a
 
 
+def repaint(v, rules, keep=0.2, span=(1, 6)):
+    """A real repaint (docs/MOB_ART.md, "Repainting a host"): rules as v.skin's [(bone text, material[, steps or test(rgb)])], first match
+    wins. Glow materials and 'host' keep their pixels (glows lit as v.skin does); every other material lays that bone's own shading on the
+    material's hue-shifted twin ('<material>_hs': cool shadows, warm lights), a share of the source's colour kept. Pair it with v.p.hs = True
+    so the parts added to the mob are painted on the same ramps."""
+    import variant_kit as VK
+    glow = [r for r in rules if r[1] in VK.GLOWS]
+    if glow:
+        v.skin(glow)
+    out = []
+    for r in rules:
+        test = r[2] if len(r) > 2 and callable(r[2]) else (lambda c: True)
+        if r[1] in VK.GLOWS or r[1] == 'host':
+            out.append((r[0], test, None))
+        else:
+            out.append((r[0], test, r[1] + '_hs' if r[1] + '_hs' in VK.RAMPS else r[1]))
+    v.recolor(out, keep, span=span)
+
+
+GREY = lambda c: max(c) - min(c) < 28                      # Mebahel's iron and steel, as opposed to its brass
+
+
 # ================================================================ The Ancient Keep (sculk) ================================================================
 # Set palette: deepslate dominant, iron and dark oak secondary, sculk (the soul ramp) as the accent where it grows (seams, joints, hems), one or two
 # soulfire-lit points. Family anchor (the Keep's own mobs): deepslate with sculk-teal light.
@@ -82,7 +104,8 @@ def shriekwing():
     lit mouth (its one lit point: the shriek lives there)."""
     hosts()
     v = Variant('shriekbat', rows=64)
-    v.skin([('eyes', 'soulfire'), ('echo_hole', 'soul'), ('ear', 'deepslate', (2, 6)), ('wing2', 'shroud', (2, 6)), ('wing1', 'shroud', (2, 6)),
+    v.p.hs = True
+    repaint(v, [('eyes', 'soulfire'), ('echo_hole', 'soul'), ('ear', 'deepslate', (2, 6)), ('wing2', 'shroud', (2, 6)), ('wing1', 'shroud', (2, 6)),
             ('tail', 'deepslate', (1, 5)), ('body', 'deepslate', (1, 6))])
     # the throat: a shrieker's bone collar framing the lit mouth (the signature: rule 22)
     v.cube('echo_hole', [-3.5, 9.5, -3.6], [7, 1, 1], 'bone/soft@ear')
@@ -116,7 +139,8 @@ def resonant_custodian():
     face holds a sculk core that brightens as it soaks up blows (the signature: what it takes, it gives back)."""
     hosts()
     v = Variant('ancient_custodian', rows=96, width=256)
-    v.skin([('eyes', 'soul'), ('screw', 'iron', (2, 6)), ('leg', 'deepslate', (1, 6))])
+    v.p.hs = True
+    repaint(v, [('eyes', 'soul'), ('screw', 'iron', (2, 6)), ('leg', 'deepslate', (1, 6))])
     tip = 'top_segment'
     # the tuning fork: a stem, a yoke, two tines tapering up (rule 11: shaped ends)
     v.cube(tip, [-2, 51, -2], [4, 3, 4], 'iron/soft@screw')
@@ -150,7 +174,8 @@ def echo_reliquary():
     point). It raises the echo of each foe that falls near it. Corner pillars capped in chiseled deepslate, sculk running down its seams."""
     hosts()
     v = Variant('ossuary', rows=64)
-    v.skin([('rib', 'bone', (2, 6)), ('bb_main', 'deepslate', (1, 6))])
+    v.p.hs = True
+    repaint(v, [('rib', 'ivory', (2, 6)), ('bb_main', 'deepslate', (1, 6))])
     # the heart inside the rib cage (the signature: what raises the echoes)
     v.cube('rib_cage', [-2.5, 11, -1.5], [5, 4.5, 4], 'soulfire/lens')
     v.cube('rib_cage', [-1.5, 15.5, -0.5], [3, 1, 2], 'soul/soft@bb_main')
@@ -169,7 +194,8 @@ def hollowmaw():
     sculk-dark hide, sculk tendrils on its back, bone teeth, and its throat lit (the signature: what it eats, you can see go down)."""
     hosts()
     v = Variant('sacraphague', rows=96)
-    v.skin([('jaw', 'bone', (2, 6)), ('neck', 'soul', (1, 5)), ('leg', 'deepslate', (1, 6)), ('tail', 'deepslate', (1, 5)),
+    v.p.hs = True
+    repaint(v, [('jaw', 'bone', (2, 6)), ('neck', 'deepslate', (1, 5)), ('leg', 'deepslate', (1, 6)), ('tail', 'deepslate', (1, 5)),
             ('bodyfed', 'soul', (1, 5)), ('body', 'deepslate', (1, 6))])
     # the throat glow, set back between the jaws (rule 22: the maw is where to look)
     at(v, 'headmain1', [-2.5, 21.5, -12], [5, 3, 1], 'soulfire/lens')
@@ -196,7 +222,8 @@ def aspis_twin_shield():
     tendrils kept, as a beard of red horsehair."""
     hosts()
     v = Variant('gladius', rows=96)
-    v.skin([('tentacle', 'brick', (1, 5)), ('head', 'bronze', (1, 6)), ('arm', 'mazesteel', (1, 6)), ('leg', 'bronze', (1, 6)),
+    v.p.hs = True
+    repaint(v, [('tentacle', 'bronze', (1, 5)), ('head', 'bronze', (1, 6)), ('arm', 'mazesteel', (1, 6)), ('leg', 'bronze', (1, 6)),
             ('torso', 'bronze', (1, 6))])
     # the crest: a plume of horsehair from brow to nape on a bronze ridge (centred)
     v.cube('head', [-1, 55, -7], [2, 1.5, 10], 'bronze/soft@head')
@@ -223,7 +250,8 @@ def stymphalian_harpy():
     bronze crest, taloned feet, a hide body and a pale bone face; its eyes lit Greek-fire."""
     hosts()
     v = Variant('vampflyer', rows=64)
-    v.skin([('wing', 'bronze', (1, 6)), ('ear', 'bronze', (2, 6)), ('head', 'bone', (1, 6)), ('leg', 'bronze', (1, 5)), ('arm', 'hide', (1, 6)),
+    v.p.hs = True
+    repaint(v, [('wing', 'bronze', (1, 6)), ('ear', 'bronze', (2, 6)), ('head', 'ivory', (1, 6)), ('leg', 'bronze', (1, 5)), ('arm', 'hide', (1, 6)),
             ('torso', 'hide', (1, 6))])
     v.cube('head', [-0.75, 35.5, -4], [1.5, 2, 7], 'bronze/soft@wing')               # crest
     v.cube('head', [-0.5, 37.5, -2], [1, 1.5, 4], 'bronze/soft@wing')
@@ -238,7 +266,8 @@ def bronze_cicada():
     (its lit point and its weak point: the song lives there) that mends every foe near it while it sings."""
     hosts()
     v = Variant('drone', rows=64)
-    v.skin([('wing', 'verdigris', (2, 6)), ('antenna', 'bronze', (2, 6)), ('head', 'bronze', (1, 6)), ('arms', 'mazesteel', (1, 5)),
+    v.p.hs = True
+    repaint(v, [('wing', 'verdigris', (2, 6)), ('antenna', 'bronze', (2, 6)), ('head', 'bronze', (1, 6)), ('arms', 'mazesteel', (1, 5)),
             ('stinger', 'bronze', (2, 6)), ('tail', 'bronze', (1, 6)), ('torso', 'bronze', (1, 6))])
     t = 'torso'
     at(v, t, [-2.5, 17.8, -5], [5, 1.5, 5], 'bronze/soft@head')                  # the drum: a rim, the lit membrane, a cap
@@ -254,7 +283,8 @@ def maze_scorpion():
     with venom-fire (the tell: it glows before the strike)."""
     hosts()
     v = Variant('scorpion', rows=64)
-    v.skin([('stingerhead', 'bronze', (1, 6)), ('stinger', 'mazesteel', (1, 6)), ('arm', 'mazesteel', (1, 6)), ('head', 'mazesteel', (1, 6)),
+    v.p.hs = True
+    repaint(v, [('stingerhead', 'bronze', (1, 6)), ('stinger', 'mazesteel', (1, 6)), ('arm', 'mazesteel', (1, 6)), ('head', 'mazesteel', (1, 6)),
             ('torso', 'mazesteel', (1, 6)), ('l', 'bronze', (1, 5)), ('r', 'bronze', (1, 5))])
     at(v, 'stingerhead_r1', [-1, 24.2, -2.6], [2, 1.5, 2], 'ember/lens')
     at(v, 'torso', [-4.5, 12, -4], [9, 1, 8], 'bronze/soft@stingerhead')        # bronze bands over the back
@@ -269,7 +299,8 @@ def arachne():
     the room with comes off it."""
     hosts()
     v = Variant('tarantula', rows=96)
-    v.skin([('head', 'mazesteel', (1, 6)), ('buttox', 'dark', (1, 5)), ('leg', 'mazesteel', (1, 6)), ('torso', 'mazesteel', (1, 6))])
+    v.p.hs = True
+    repaint(v, [('head', 'mazesteel', (1, 6)), ('buttox', 'dark', (1, 5)), ('leg', 'mazesteel', (1, 6)), ('torso', 'mazesteel', (1, 6))])
     # the mask: a bronze face proud of the head's front, a heavy brow, two lit eyes, the mouth's grief line
     v.cube('head', [-4.5, 4.5, -14], [9, 9, 1], 'bronze/soft@head')
     v.cube('head', [-5, 12.5, -14.4], [10, 1.5, 1.2], 'bronze/soft@head')
@@ -303,6 +334,7 @@ def arc_spider():
     string a crackling arc between their masts; whoever crosses it is shocked."""
     hosts()
     v = Variant('dw_spider', rows=48, width=64)
+    v.p.hs = True
     m = v.bone('mast', 'body', [0, 17, 2.5])
     v.cube(m, [-2, 17, 0.5], [4, 1.5, 4], 'host@body')                          # the foot of the mast, bolted to the back
     v.cube(m, [-0.75, 18.5, 1.75], [1.5, 7, 1.5], 'iron/soft@body')            # the iron core
@@ -316,6 +348,7 @@ def arc_spider():
     v.cube(m, [-1, 26.75, 0.5], [2, 2, 4], 'tesla/lens')
     v.cube(m, [-0.75, 28.75, 1.75], [1.5, 0.75, 1.5], 'host@body')               # the cap
     v.pair(m, m, [2, 17.5, 1.5], [1, 3, 2], 'iron/soft@body')                  # insulator fins either side of the foot
+    repaint(v, [(None, 'iron', GREY), (None, 'brass')], keep=0.3, span=(2, 5))   # Mebahel's brass and iron on their hue-shifted twins (busy paint: narrow span)
     return v
 
 
@@ -327,10 +360,12 @@ def coffer_mimic():
     import os
     import variant_kit as VK
     v = Variant('dw_spider', rows=128, width=64)
+    v.p.hs = True
     v.hide('body', 'right_arm', 'right_forearm', 'left_arm', 'left_forearm', 'gyroscope', 'between')
     chest = REPO['dw_chest']
     v.graft(os.path.join(VK.RES, chest[0]), os.path.join(VK.RES, 'mebahelcreaturesdwarven/textures/block/dwemer_chest.png'), 'body',
             [0.05, 7.5, 0.03], 'coffer_', rotation=None)
+    v.recolor([('coffer_', GREY, 'iron_hs'), ('coffer_', lambda c: True, 'brass_hs')], keep=0.3, include_added=True, span=(1, 5))   # the coffer with its legs
     # the gut under the hatch, lit; a dark throat ring round it (rule 22: where to hit)
     v.cube('body', [-3, 19.6, -3], [6, 0.75, 6], 'iron/dark@Leg')
     v.cube('body', [-2.25, 20.1, -2.25], [4.5, 0.6, 4.5], 'molten/lens')
@@ -340,6 +375,7 @@ def coffer_mimic():
     for x in (-1.6, 0.85):
         v.cube('body', [x, 21.2, -3.4], [0.75, 1.25, 0.75], 'steel/soft@Leg')
         v.cube('body', [x, 21.2, 2.65], [0.75, 1.25, 0.75], 'steel/soft@Leg')
+    repaint(v, [(None, 'iron', GREY), (None, 'brass')], keep=0.3, span=(2, 5))   # Mebahel's brass and iron on their hue-shifted twins (busy paint: narrow span)
     return v
 
 
@@ -350,6 +386,7 @@ def dwarven_bellows():
     Its sword and crossbow are gone: it has nothing to fight with but its fists."""
     hosts()
     v = Variant('dw_sphere', rows=64)
+    v.p.hs = True
     v.hide('dwemer_sword', 'crossbow_arrow')
     lp = lambda w: [round(x, 3) for x in local(v, 'torso', w)]
     b = v.bone('bellows', 'torso', lp([0, 30, 2.5]))
@@ -370,6 +407,7 @@ def dwarven_bellows():
     at(v, b, [3.5, 31, 3], [1.5, 8, 1.5], 'host@torso', pair=True)                # twin vents
     at(v, b, [3.25, 39, 2.75], [2, 0.75, 2], 'host@torso', pair=True)
     at(v, 'torso', [3.2, 29, 2], [0.75, 7, 1], 'leather/cloth@torso', pair=True)  # leather straps to its shoulders
+    repaint(v, [(None, 'iron', GREY), (None, 'brass')], keep=0.3, span=(2, 5))   # Mebahel's brass and iron on their hue-shifted twins (busy paint: narrow span)
     return v
 
 
@@ -379,6 +417,7 @@ def crucible_guardian():
     sloshes the melt in a cone ahead of it that leaves the floor burning. Strike the crucible while it is tipped and it spills on itself."""
     hosts()
     v = Variant('dw_guardian', rows=64, width=128)
+    v.p.hs = True
     c = v.bone('crucible', 'body', [0, 25, 4])
     v.cube(c, [-4, 25, 0], [8, 5, 8], 'iron/soft@body')                         # the pot, round from crossing stacks
     v.cube(c, [-5, 25.5, 1], [10, 4, 6], 'iron/soft@body')
@@ -393,6 +432,7 @@ def crucible_guardian():
     v.cube(c, [-0.5, 30.3, -3.4], [1, 0.4, 1.4], 'molten/lens')                 # melt brimming at the spout's lip
     v.cube(c, [-4.25, 26, -0.25], [8.5, 0.75, 0.5], 'host@body')                 # a brass band round the pot's waist
     v.cube(c, [-1.5, 27.25, -1.2], [3, 0.6, 0.3], 'molten/lens')                  # a lit crack in the pot's front: the heat inside
+    repaint(v, [(None, 'iron', GREY), (None, 'brass')], keep=0.3, span=(2, 5))   # Mebahel's brass and iron on their hue-shifted twins (busy paint: narrow span)
     return v
 
 
@@ -406,6 +446,7 @@ def pressure_junction():
     import variant_kit as VK
     c = REPO['dw_centurion']
     v = Variant('dw_pipe', rows=96, width=128, extra_sources=[(os.path.join(VK.RES, c[0]), os.path.join(VK.RES, c[1]))])
+    v.p.hs = True
     v.hide('group2', 'bone', 'bone2', 'bone3', 'bone4', 'bone5', 'bone6')
     b = v.bone('boiler', 'group', [0, 0, 0])
     B = 'brass/soft@chest'
@@ -437,6 +478,7 @@ def pressure_junction():
     v.cube(b, [-1.5, 7.5, -6.9], [3, 3, 0.4], 'steel/still@chest')
     v.cube(b, [-0.3, 9, -7.1], [0.6, 1.6, 0.2], 'brick/soft@chest')                 # a red needle on a pale dial
     v.cube(b, [-0.4, 8.75, -7.15], [0.8, 0.5, 0.2], 'iron/dark@chest')
+    repaint(v, [(None, 'iron', GREY), (None, 'brass')], keep=0.3, span=(2, 5))   # Mebahel's brass and iron on their hue-shifted twins (busy paint: narrow span)
     return v
 
 

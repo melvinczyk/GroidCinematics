@@ -5,7 +5,7 @@
 			"description": {
 				"identifier": "geometry.unknown",
 				"texture_width": 64,
-				"texture_height": 160,
+				"texture_height": 144,
 				"visible_bounds_width": 4,
 				"visible_bounds_height": 2.5,
 				"visible_bounds_offset": [0, 0.75, 0]
@@ -397,11 +397,7 @@
 						{"origin": [-1.6, 21.2, -3.4], "size": [0.75, 1.25, 0.75], "uv": [52, 128]},
 						{"origin": [-1.6, 21.2, 2.65], "size": [0.75, 1.25, 0.75], "uv": [56, 128]},
 						{"origin": [0.85, 21.2, -3.4], "size": [0.75, 1.25, 0.75], "uv": [60, 128]},
-						{"origin": [0.85, 21.2, 2.65], "size": [0.75, 1.25, 0.75], "uv": [0, 135]},
-						{"origin": [3.5, 9, -6.5], "size": [1, 11, 0.5], "uv": [4, 135]},
-						{"origin": [-4.5, 9, -6.5], "size": [1, 11, 0.5], "uv": [4, 135], "mirror": true},
-						{"origin": [3.5, 9, 6], "size": [1, 11, 0.5], "uv": [8, 135]},
-						{"origin": [-4.5, 9, 6], "size": [1, 11, 0.5], "uv": [8, 135], "mirror": true}
+						{"origin": [0.85, 21.2, 2.65], "size": [0.75, 1.25, 0.75], "uv": [0, 135]}
 					]
 				},
 				{

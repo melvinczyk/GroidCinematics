@@ -137,6 +137,26 @@ PALETTES = {
     'charred': [(10, 12, 14), (20, 24, 24), (32, 38, 34), (46, 54, 44), (62, 72, 54), (84, 92, 64), (110, 114, 76), (140, 138, 92)],
     'vein_glow': [(30, 70, 10), (52, 110, 16), (76, 150, 24), (104, 190, 34), (136, 220, 54), (170, 238, 92), (204, 248, 140), (234, 255, 196)],
     'tomb_stone': [(40, 34, 42), (70, 60, 62), (104, 92, 84), (136, 122, 104), (166, 150, 122), (192, 176, 142), (214, 200, 164), (232, 220, 188)],
+    # hue-shifted twins of the set materials ('<material>_hs'): a builder that sets v.p.hs paints its added parts on these, and repaint() lays
+    # the host's own paint on them, so host and parts share one ramp per material
+    'deepslate_hs': [(16, 16, 26), (28, 28, 40), (42, 42, 56), (58, 58, 72), (78, 78, 90), (100, 100, 108), (126, 124, 128), (152, 148, 148)],
+    'soul_hs': [(8, 22, 30), (10, 36, 44), (14, 54, 60), (22, 76, 78), (36, 100, 96), (60, 126, 114), (92, 156, 136), (130, 186, 160)],
+    'bone_hs': [(60, 50, 58), (96, 84, 84), (132, 120, 108), (166, 154, 132), (194, 184, 156), (216, 208, 178), (232, 226, 198), (244, 240, 218)],
+    'iron_hs': [(20, 22, 32), (36, 38, 50), (54, 58, 70), (76, 80, 90), (100, 104, 112), (128, 130, 134), (156, 156, 156), (184, 182, 176)],
+    'steel_hs': [(30, 30, 38), (50, 50, 58), (72, 72, 78), (96, 96, 100), (122, 120, 120), (148, 146, 142), (174, 170, 162), (198, 194, 182)],
+    'shroud_hs': [(14, 10, 20), (26, 18, 32), (40, 28, 46), (56, 40, 60), (74, 54, 74), (94, 70, 88), (116, 90, 104), (140, 112, 122)],
+    'bronze_hs': [(40, 22, 24), (70, 38, 28), (106, 60, 32), (144, 88, 40), (178, 118, 52), (206, 150, 70), (226, 182, 100), (240, 212, 140)],
+    'mazesteel_hs': [(18, 20, 28), (30, 32, 42), (46, 48, 58), (64, 64, 74), (86, 84, 92), (110, 106, 110), (136, 130, 128), (162, 154, 146)],
+    'brick_hs': [(34, 12, 20), (60, 20, 24), (92, 30, 28), (124, 44, 34), (152, 62, 42), (176, 84, 54), (196, 110, 70), (214, 138, 92)],
+    'hide_hs': [(30, 20, 26), (52, 34, 36), (78, 52, 46), (104, 72, 56), (128, 94, 68), (152, 118, 84), (174, 142, 104), (194, 168, 128)],
+    'verdigris_hs': [(14, 30, 34), (22, 50, 52), (32, 74, 70), (46, 100, 88), (66, 128, 106), (94, 154, 124), (126, 180, 146), (162, 204, 172)],
+    'linen_hs': [(54, 46, 54), (88, 78, 80), (124, 112, 104), (158, 146, 128), (190, 178, 152), (216, 206, 178), (236, 228, 204), (248, 244, 228)],
+    'dark_hs': [(14, 10, 14), (24, 18, 22), (36, 28, 30), (50, 38, 38), (64, 50, 46), (80, 64, 56), (98, 80, 68), (118, 98, 82)],
+    'brass_hs': [(46, 24, 18), (84, 46, 22), (126, 74, 26), (168, 108, 34), (204, 144, 48), (228, 178, 72), (242, 208, 108), (250, 232, 156)],
+    'copper_hs': [(44, 18, 22), (76, 32, 28), (112, 50, 34), (148, 72, 42), (180, 98, 56), (204, 128, 74), (222, 158, 98), (236, 188, 128)],
+    'leather_hs': [(24, 14, 18), (42, 24, 24), (62, 38, 30), (84, 52, 36), (106, 68, 44), (128, 86, 54), (150, 106, 68), (170, 128, 86)],
+    'ivory_hs': [(38, 30, 36), (64, 52, 54), (94, 80, 72), (124, 108, 90), (152, 136, 110), (178, 162, 130), (198, 184, 150), (214, 202, 170)],
+    'wood_hs': [(30, 18, 20), (52, 30, 26), (76, 46, 32), (100, 62, 40), (124, 80, 50), (146, 100, 62), (166, 122, 78), (184, 144, 98)],
 }
 
 
@@ -231,6 +251,7 @@ RAMPS.update({
     'molten': ramp((110, 30, 6), (250, 130, 24), (255, 244, 190)),
     'amber': ramp((90, 44, 10), (228, 150, 62), (255, 238, 184)),
 })
+RAMPS.update(PALETTES)                                     # so a part's spec can name one ('bronze_hs/soft@head')
 GLOWS = ('glow', 'ember', 'tesla', 'soulfire', 'acid', 'rune', 'molten', 'amber')
 P.GLOWING = tuple(set(P.GLOWING) | set(GLOWS))
 
@@ -435,6 +456,8 @@ class Painter(P.Painter):
         self.row_h = max(self.row_h, bh)
         spec, _, tag = spec.partition('@')
         mat, _, style = spec.partition('/')
+        if getattr(self, 'hs', False) and mat + '_hs' in RAMPS:    # a repainted mob: its parts on the hue-shifted twin
+            mat = mat + '_hs'
         faces = [(u + d, v, w, d, 'top'), (u + d + w, v, w, d, 'bottom'), (u, v + d, d, h, 'east'),
                  (u + d, v + d, w, h, 'north'), (u + d + w, v + d, d, h, 'west'), (u + 2 * d + w, v + d, w, h, 'south')]
         salt = zlib.crc32(('%s %s %s' % (spec, size, self.y)).encode())
@@ -737,16 +760,17 @@ class Variant:
                 self.p.px[q] = r[k] + (sp[q][3],)
 
     # -- a real repaint: the source's shading kept, each colour class laid on its own designed, hue-shifted ramp --
-    def regions(self, bone_text=None):
-        """Host texture pixels of the bones whose name (or an ancestor's) holds bone_text (all bones when None)."""
+    def regions(self, bone_text=None, include_added=False):
+        """Host texture pixels of the bones whose name (or an ancestor's) holds bone_text (all bones when None); with include_added, the
+        added and grafted cubes' pixels too (a grafted model's own paint, to repaint it with its new host)."""
         bones = self.bones()
 
         def chain(n):
             while n:
                 yield n
                 n = bones[n].get('parent')
-        W, H = self.p.base_size
-        added = {id(a) for a in self.added}
+        W, H = self.p.img.size if include_added else self.p.base_size
+        added = set() if include_added else {id(a) for a in self.added}
         pts = set()
         for b in self.g['bones']:
             if bone_text and not any(bone_text.lower() in n.lower() for n in chain(b['name'])):
@@ -760,7 +784,7 @@ class Variant:
                             pts.add((xx, yy))
         return pts
 
-    def recolor(self, rules, keep=0.2):
+    def recolor(self, rules, keep=0.2, include_added=False, span=(1, 6)):
         """rules: [(bone text or None, test(rgb) -> bool, palette name)], first match per pixel wins. Each rule's pixels are ranked by their
         own light and spread over the palette's middle six steps (full contrast, never black or white), then a share (keep) of the source's
         own colour deviation is mixed back so the paint keeps its life. Palettes are designed ramps (PALETTES): cool shadows, warm lights."""
@@ -769,7 +793,7 @@ class Variant:
         lum = lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
         done = set()
         for bone_text, test, pal in rules:
-            pts = [q for q in self.regions(bone_text) if q not in done and sp[q][3] > 0 and test(sp[q][:3])]
+            pts = [q for q in self.regions(bone_text, include_added) if q not in done and sp[q][3] > 0 and self.p.gx[q][3] == 0 and test(sp[q][:3])]
             if not pts:
                 continue
             done.update(pts)
@@ -782,9 +806,9 @@ class Variant:
             for q in pts:
                 c = sp[q]
                 f = min(1.0, max(0.0, (lum(c) - lo) / max(1, hi - lo)))
-                t = 1 + f * 5
-                i = min(5, int(t))
-                a, b = r[i], r[min(6, i + 1)]
+                t = span[0] + f * (span[1] - span[0])                # a busy source (Mebahel brass) takes a narrower span: rule 6
+                i = min(span[1] - 1, int(t))
+                a, b = r[i], r[min(span[1], i + 1)]
                 fr = t - i if f < 1 else 0
                 base = [a[k] + (b[k] - a[k]) * fr for k in range(3)]
                 dev = [(c[k] - mean[k]) - (lum(c) - lum(mean)) for k in range(3)]       # the source's own colour wobble, light taken out

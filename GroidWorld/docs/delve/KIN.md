@@ -85,3 +85,7 @@ at two. Next by thinness: Copper (Patina Warden), Magnetic (Degausser, Observer 
 few large parts that each depict something (a lid, a raygun, a boil), and never re-shaded scraps on boxes. Keep the host's own paint;
 paint added parts with real blocks in their own colours (`blk/`); never re-hue a host into the set's colour. Use the pack's own art for
 what it already has (the hazmat suit, the raygun, the vanilla slime). Compare beside the host.
+
+**Every wave-3 mob is repainted the same way (2026-11-14):** the Keep, Asterion and Dwemer sets on their materials' hue-shifted twins
+(`kin_models.repaint`, `v.p.hs`), reviewed one mob at a time over three passes (Blockbench sheets twice, then the in-game lineup);
+docs/MOB_ART.md, "Repainting a host".

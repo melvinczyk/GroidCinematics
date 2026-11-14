@@ -185,7 +185,7 @@ def sarcophagus_crab():
     # shell ramp (violet shadows, warm sandstone lights), legs a step darker and cooler, the claws bound in grave linen, the eyes as painted
     v.recolor([('eye', lambda c: True, None), ('stalk', lambda c: True, 'shell_shade'), ('chela', lambda c: True, 'grave_linen'),
                ('dactylus', lambda c: True, 'grave_linen'), ('claw', lambda c: True, 'grave_linen'), ('leg', lambda c: True, 'shell_shade'),
-               (None, lambda c: True, 'sand_shell')], keep=0.25)
+               (None, lambda c: True, 'sand_shell')], keep=0.25, span=(1, 5))   # its broad shell faces read bleached in daylight at full span
     v.grime('leg', 3, 'shell_shade', 0.5)                                          # sand caked at the leg tips
     v.hide('spikes')
     lid = v.bone('sarc_lid', 'shell', [0, 27, -2])

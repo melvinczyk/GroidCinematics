@@ -210,6 +210,34 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     crossing stacks under 4 px each; use a big lens only where a framed window is meant (a gauge, a visor). A lens picks its light from a host
     face: on a busy host (the Dwemer pipe block) it reads as a patchwork, so a dial is a calm face (`steel/still`) with a needle, not a lens.
 
+## Repainting a host (wave 3, 2026-11-13/14: what the owner accepted after three rejected rounds)
+
+Rejected: a host left in its own paint ("lazy"), a host re-hued into one set colour ("washed out", "muddy"), props of plain boxes and
+invented gear where the pack already has the thing (a boxy hazmat trooper beside Alex's Caves' own suit). Accepted direction:
+
+1. **Use the pack's own art for what it has.** A slime is the vanilla slime; a hazmat trooper wears Alex's Caves' hazmat suit and carries its
+   raygun. Java models convert: `tools/java_model_geo.py` (vanilla LayerDefinition), `tools/citadel_model_geo.py` (Citadel AdvancedModelBox:
+   Alex's Mobs and Caves, Cataclysm). Armour with two layers goes on one atlas (`kin_models.hazmat_suit_host`).
+2. **Repaint each colour class, not the whole mob.** `Variant.recolor([(bone text, test(rgb), palette)])` (or `kin_models.repaint` with v.skin's
+   rule form) keeps the source's shading and lays each class (a suit's yellow, its straps; a crab's shell, legs, claws) on its own designed
+   ramp in `variant_kit.PALETTES`: eight steps, shadows cooled (violet, teal), lights warmed (yellow), never one hue scaled. A share (`keep`)
+   of the source's own colour wobble is mixed back so the paint stays alive. Lit pixels (the glowmask) are never repainted.
+3. **Parts on the same ramps.** `v.p.hs = True` paints every added part on its material's hue-shifted twin (`bronze/soft@x` -> `bronze_hs`), so
+   host and parts match. Real materials (a lid's sandstone, gold, lapis; radrock, acid, sulfur) come from the block textures as painted:
+   `blk/<name>`, lit `blkg/<name>` (`variant_kit.BLOCKS`).
+4. **Busy sources take a narrow span.** Mebahel's brass is already high-frequency: spread over the full ramp it turns to speckle (rule 6). Pass
+   `span=(2, 5)` and a higher `keep` for such paint; a flat source (the Dwemer coffer) takes a darker span (`(1, 5)`) for depth.
+5. **Grafted models repaint with their host:** `recolor(..., include_added=True)` reaches a grafted model's pasted paint.
+6. **Wear has a cause.** `Variant.grime(bone, rows, palette)` darkens hems smoothly (boots in waste, sand at leg tips); never a checker or
+   speckle (a per-pixel alternation read as a chessboard).
+7. **Review every mob alone, in passes.** Pass 1: render all of a set (`bb_variants.py sheets`), judge each mob on its own (does each part read
+   as what it is, does any one colour flood a big area, is anything flat or speckled). Fix only what failed, re-render only those, pass 2.
+   Common fixes found: bone or ivory too bright on big areas (`ivory_hs`), a saturated accent flooding a torso (move it to the bone it belongs
+   to), tentacles or straps in a loud accent reading as stray blocks (paint them in the body's material). Pass 3 is in game (`-Pautoshot=delvefoes`,
+   daylight): broad flat faces on a ramp's top steps read bleached there though fine in Blockbench (the Crab's shell): take `span=(1, 5)`.
+8. **Blockbench draws translucent boxes opaque**; check a see-through mob's core with its outer bone hidden, and give it a translucent render
+   type in game (`KinRenderer.getRenderType`).
+
 ## Using Blockbench safely
 
 Blockbench (MCP plugin on port 3000) is shared and fragile. It crashed several times when pushed.
