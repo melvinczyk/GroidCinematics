@@ -110,12 +110,12 @@ def foot_point(side, local, foot_abs_delta):
     return rot(local, SEG[side]['af'] + foot_abs_delta)
 
 
-def ik(side, foot_pivot, meta_delta, foot_delta, bob):
+def ik(side, foot_pivot, meta_delta, foot_delta, bob, hipz=0.0):
     """GeckoLib angle deltas [legcore, hip, knee, ankle, foot] placing the foot pivot at `foot_pivot` (world y, z), the metatarsus turned
     `meta_delta` from its rest angle and the foot `foot_delta` from its rest angle (both absolute), the hip carried `bob` up."""
     S = SEG[side]
     (_, hip_r, _, _, _), _ = REST[side]
-    hip = (hip_r[0] + bob, hip_r[1])
+    hip = (hip_r[0] + bob, hip_r[1] + hipz)
     am = S['a3'] + meta_delta
     ankle = sub(foot_pivot, (S['L3'] * math.cos(am), S['L3'] * math.sin(am)))
     d = sub(ankle, hip)
@@ -248,7 +248,7 @@ def gait(length, stride, duty, lift, *, body_drop=0.0, lean=0.0, head_low=0.0, r
         c.key('neck', 'rotation', t, [-pitch * 0.6 + head_low, wave(p, neck_yaw, 0.3), wave(p, -roll * 0.6, 0.05)])
         c.key('neck2', 'rotation', t, [head_low * 0.6 - 0.8 * math.cos(4 * math.pi * p - 0.6), 0, wave(p, -roll * 0.3, 0.1)])
         c.key('head', 'rotation', t, [head_low * 0.3 - 1.0 * math.cos(4 * math.pi * p - 1.0), 0, 0])
-        c.key('Jaw', 'rotation', t, [jaw * (0.6 + 0.4 * math.sin(4 * math.pi * p)), 0, 0])
+        c.key('Jaw', 'rotation', t, [-jaw * (0.6 + 0.4 * math.sin(4 * math.pi * p)), 0, 0])   # jaw < 0 here means parted (+X opens)
         # the tail: a counterweight, its wave lagging and growing to the tip; it lifts a little when the hips drop
         for i, (b, a) in enumerate((('Tail1', 1.0), ('Tail_2', 1.2), ('Tail2', 1.4), ('Tail_3', 1.7), ('tail3', 2.1))):
             c.key(b, 'rotation', t, [tail_lift * (1 if i == 0 else 0.3) + (0.8 * a) * math.cos(4 * math.pi * p - 0.5 * i), wave(p, tail_amp * a / 2, 0.08 * i + 0.1), 0])
@@ -358,7 +358,7 @@ def idle_calm(c, t, p):
     br = stand(c, t, p, shift=shift)
     c.key('torso', 'rotation', t, [1.2 * br, 0, -1.5 * shift])
     look(c, t, ease_keys([(0, 0), (2, 12), (4, 12), (5.5, -8), (8, -8), (9, 0)], t), ease_keys([(0, 0), (2, -4), (4, -2), (6, 3), (9, 0)], t) + 1.0 * br)
-    c.key('Jaw', 'rotation', t, [-1.5 - 1.5 * max(0, br), 0, 0])
+    c.key('Jaw', 'rotation', t, [1.5 + 1.5 * max(0, br), 0, 0])
     tail_sway(c, t, 3.5)
     for b, s in (('Arm_left', 1), ('Arm_right', -1)):
         c.key(b, 'rotation', t, [2 * math.sin(2 * math.pi * t / 3.2 + 0.5) * s, 0, 0])
@@ -374,7 +374,7 @@ def idle_look(c, t, p):
     pitch = ease_keys([(0, 0), (1.0, 2), (2.6, 2), (3.4, -42), (4.6, -42), (5.4, 0), (6.8, 4), (7.2, 18), (7.7, 18), (8, 0)], t)
     look(c, t, yaw, pitch, roll=yaw * -0.15)
     c.key('torso', 'rotation', t, [-pitch * 0.08, yaw * 0.12, 0])
-    c.key('Jaw', 'rotation', t, [ease_keys([(0, -1), (7.2, -1), (7.4, -9), (7.7, -2), (8, -1)], t), 0, 0])   # it scents the air, mouth parted
+    c.key('Jaw', 'rotation', t, [ease_keys([(0, 1), (7.2, 1), (7.4, 9), (7.7, 2), (8, 1)], t), 0, 0])   # it scents the air, mouth parted
     tail_sway(c, t, 3.0, lift=yaw * 0.0)
 
 
@@ -389,7 +389,7 @@ def idle_sniff(c, t, p):
     c.key('neck2', 'rotation', t, [14 * down, sweep * 0.3, 0])
     c.key('head', 'rotation', t, [8 * down + sniff, sweep * 0.3, 0])
     c.key('Nose_Main', 'rotation', t, [1.5 * math.sin(2 * math.pi * 3.2 * t + 1) * (1 if 1.6 < t < 5.0 else 0), 0, 0])
-    c.key('Jaw', 'rotation', t, [-1, 0, 0])
+    c.key('Jaw', 'rotation', t, [1, 0, 0])
     tail_sway(c, t, 2.5, lift=4 * down)          # the tail rises to balance the lowered head
 
 
@@ -399,7 +399,7 @@ def idle_shake(c, t, p):
     sh = math.sin(2 * math.pi * 3.0 * t)
     c.key('torso', 'rotation', t, [0, 6 * sh * env, 9 * sh * env])
     look(c, t, 22 * sh * env, ease_keys([(0, 0), (0.6, -6), (2.8, -6), (3.4, 0)], t), roll=30 * sh * env)
-    c.key('Jaw', 'rotation', t, [-6 * env * (0.5 + 0.5 * math.sin(2 * math.pi * 6 * t)), 0, 0])
+    c.key('Jaw', 'rotation', t, [6 * env * (0.5 + 0.5 * math.sin(2 * math.pi * 6 * t)), 0, 0])
     tail_sway(c, t, 3.0 + 10 * env, rate=0.18 + 2.6 * env)
 
 
@@ -407,7 +407,7 @@ def idle_breathe(c, t, p):     # in a fight: panting, head low, braced
     br = stand(c, t, p, crouch=4, breathe=2.2, rate=2.2)
     c.key('torso', 'rotation', t, [3 + 3 * br, 0, 0])
     look(c, t, 0, -14 + 2.5 * br)
-    c.key('Jaw', 'rotation', t, [-4 - 5 * max(0, -br), 0, 0])        # it opens on the exhale
+    c.key('Jaw', 'rotation', t, [4 + 7 * max(0, -br), 0, 0])         # it opens on the exhale
     tail_sway(c, t, 5, rate=0.4, lift=3)
 
 
@@ -437,7 +437,7 @@ def idle_paw(c, t, p):        # it scrapes the ground twice with its right foot,
     c.key('body', 'position', t, [0, hb, 0])
     c.key('torso', 'rotation', t, [5, 0, 2])
     look(c, t, 0, -18 + 2 * math.sin(2 * math.pi * 1.5 * t))
-    c.key('Jaw', 'rotation', t, [-5 - 3 * math.sin(2 * math.pi * 4 * t), 0, 0])       # the growl
+    c.key('Jaw', 'rotation', t, [6 + 3 * math.sin(2 * math.pi * 4 * t), 0, 0])        # the growl
     tail_sway(c, t, 6, rate=0.5, lift=4)
 
 
@@ -448,7 +448,419 @@ def idle_lash(c, t, p):       # its tail lashes, the body counter-swaying, eyes 
         c.key(b, 'rotation', t, [3, 9 * a * math.sin(2 * math.pi * 0.9 * t - i * 0.55), 0])
     c.key('torso', 'rotation', t, [3, -3 * lash, -2 * lash])
     look(c, t, 4 * lash, -10)
-    c.key('Jaw', 'rotation', t, [-3 - 2 * max(0, lash), 0, 0])
+    c.key('Jaw', 'rotation', t, [3 + 3 * max(0, lash), 0, 0])
+
+
+# ------------------------------------------------------------------------------------------------------------------------ actions
+
+# The action rig: a move is a set of eased beats on body controls, not on bones. The controls map onto the bones with a lag down every
+# chain (neck -> neck2 -> head, tail root -> tip), so overlapping action and follow-through come from the rig itself: the head arrives a
+# beat after the neck, the tail answers the body late and overshoots. Feet stay planted (IK) unless a beat moves them.
+#
+# Controls (file degrees unless noted; this model faces -Z):
+#   crouch (px, hips down)   hipz (px, + back: weight back, - forward: a lunge)   shift (-1 left leg .. 1 right leg loaded)
+#   lean (+ nose down)   twist (+ the chest turns to its right)   roll (+ rolls to its right)   chest (+ the chest pitches down)
+#   neck (+ down)   yaw (+ looks right)   head (+ the head pitches down, on top of the neck)   hroll (head roll)   jaw (+ open)
+#   tail (+ swings to its left)   tailp (+ up)   arms (+ forward reach is negative: - reaches)   nose (the nose sail, + flares)
+#   fl_z fl_y fr_z fr_y (px: each foot's offset from rest, z + back, y up; l = its left leg)   fl_r fr_r (foot heel lift, degrees)
+LAG = {'neck2': 0.035, 'head': 0.07}
+TAIL_LAG = 0.055
+
+
+def act_clip(length, beats, extra=None):
+    """A one-shot from beats {control: [(t, v), ...]} (unlisted controls rest at 0)."""
+    c = Clip(length, loop=False)
+
+    def v(name, t):
+        b = beats.get(name)
+        return ease_keys(b, t) if b else 0.0
+
+    def f(t, p):
+        crouch, hipz, shift = v('crouch', t), v('hipz', t), v('shift', t)
+        hb = -crouch
+        for side in LEGS:
+            (_, _, _, _, foot_r), _ = REST[side]
+            k = 'fl' if side == 'l' else 'fr'
+            dz, dy, heel = v(k + '_z', t), v(k + '_y', t), v(k + '_r', t)
+            load = (1 if side == 'r' else -1) * shift
+            fd = -math.radians(heel) * 0.9                  # heel up: a negative turn of the foot
+            md = -0.06 * load - math.radians(heel) * 0.35 - 0.012 * dy
+            d = ik(side, (foot_r[0] + dy, foot_r[1] + dz), md, fd, hb - 1.2 * load, hipz)
+            hip, knee, ankle, foot, toes = LEGS[side]
+            c.key(hip, 'rotation', t, [deg(d[1]), 0, 0])
+            c.key(knee, 'rotation', t, [deg(d[2]), 0, 0])
+            c.key(ankle, 'rotation', t, [deg(d[3]), 0, 0])
+            c.key(foot, 'rotation', t, [deg(d[4]), 0, 0])
+            curl = min(1.0, dy / 8.0) * 25 if dy > 0.5 else 0.0        # lifted, the toes curl; planted with the heel up, they stay flat
+            for i, toe in enumerate(toes):
+                c.key(toe, 'rotation', t, [-curl + heel * 0.9, 0, 0])
+        c.key('legcore', 'position', t, [0, hb, hipz])
+        c.key('body', 'position', t, [0, hb, hipz])
+        c.key('legcore', 'rotation', t, [0, 0, 2.0 * shift])
+        lean, twist, roll = v('lean', t), v('twist', t), v('roll', t)
+        c.key('body', 'rotation', t, [lean, twist * 0.4, roll * 0.5 + 2.0 * shift])
+        c.key('torso', 'rotation', t, [v('chest', t), twist * 0.6, roll * 0.5])
+        c.key('neck', 'rotation', t, [v('neck', t) * 0.45, v('yaw', t) * 0.4, 0])
+        c.key('neck2', 'rotation', t, [v('neck', t - LAG['neck2']) * 0.3, v('yaw', t - LAG['neck2']) * 0.3, 0])
+        c.key('head', 'rotation', t, [v('neck', t - LAG['head']) * 0.25 + v('head', t), v('yaw', t - LAG['head']) * 0.3, v('hroll', t)])
+        c.key('Jaw', 'rotation', t, [v('jaw', t), 0, 0])
+        c.key('Nose_Main', 'rotation', t, [-v('nose', t) * 0.4, 0, 0])
+        for i, (b, a) in enumerate((('Tail1', 1.0), ('Tail_2', 1.15), ('Tail2', 1.3), ('Tail_3', 1.5), ('tail3', 1.8))):
+            tt = t - TAIL_LAG * i
+            c.key(b, 'rotation', t, [v('tailp', tt) * (1.0 if i == 0 else 0.35), v('tail', tt) * a * 0.5, 0])
+        for b, lag in (('Arm_left', 0.0), ('Arm_right', 0.03)):
+            c.key(b, 'rotation', t, [v('arms', t - lag), 0, 0])
+        for b, lag in (('Eibow_Left', 0.05), ('Eibow_Right', 0.08)):
+            c.key(b, 'rotation', t, [v('arms', t - lag) * 0.5, 0, 0])
+        if extra:
+            extra(c, t, p, v)
+    n = max(2, int(round(length * 20)))          # one-shots at 20 keys a second: they play at the move tempo (1.7)
+    for i in range(n + 1):
+        t = length * i / n
+        f(t, t / length)
+    return c
+
+
+MIRROR_NEG = ('yaw', 'twist', 'roll', 'tail', 'hroll', 'shift')
+
+
+def mirror(beats):
+    """The same move to the other side: yaw, twist, roll, tail, head roll and weight negated, the feet swapped."""
+    out = {}
+    for k, b in beats.items():
+        if k in MIRROR_NEG:
+            out[k] = [(t, -x) for t, x in b]
+        elif k.startswith('fl_'):
+            out['fr_' + k[3:]] = b
+        elif k.startswith('fr_'):
+            out['fl_' + k[3:]] = b
+        else:
+            out[k] = b
+    return out
+
+
+def B(*pts):
+    return list(pts)
+
+
+def bite(H, L):
+    """A lunging bite to its right, hit at H: it loads back and up looking at the prey, drives forward and down off its right foot, the jaw
+    gaping wide just before the strike and snapping shut on it, a head shake on the hold, the tail counter-swinging; then it settles."""
+    a, r = H - 0.42, H + 0.18
+    return {
+        'crouch': B((0, 0), (a + 0.25, 3), (H, 2), (r, 3), (L - 0.3, 0)),
+        'hipz': B((0, 0), (a + 0.25, 4), (H - 0.05, -7), (r, -6), (L - 0.25, 0)),
+        'lean': B((0, 0), (a + 0.25, -5), (H, 13), (r + 0.1, 12), (L - 0.2, 0)),
+        'chest': B((0, 0), (a + 0.25, -4), (H, 8), (L - 0.2, 0)),
+        'neck': B((0, 0), (a + 0.25, -20), (H, 40), (r + 0.1, 44), (L - 0.15, 0)),
+        'head': B((0, 0), (a + 0.25, -8), (H, 8), (L - 0.2, 0)),
+        'yaw': B((0, 0), (a + 0.25, 22), (H, 30), (r + 0.25, 18), (L - 0.15, 0)),
+        'twist': B((0, 0), (a + 0.25, 6), (H, 14), (r + 0.2, 10), (L - 0.15, 0)),
+        'roll': B((0, 0), (a + 0.25, 3), (H, -6), (L - 0.2, 0)),
+        'hroll': B((0, 0), (H, 0), (r, 9), (r + 0.1, -7), (r + 0.2, 5), (r + 0.3, 0)),
+        'jaw': B((0, 0), (a + 0.25, 12), (H - 0.08, 72), (H + 0.04, 4), (r + 0.25, 10), (L - 0.15, 0)),
+        'shift': B((0, 0), (a + 0.25, -0.3), (H, 0.7), (L - 0.2, 0)),
+        'fr_z': B((0, 0), (H - 0.22, 0), (H - 0.06, -10), (L - 0.45, -10), (L - 0.15, 0)),
+        'fr_y': B((0, 0), (H - 0.22, 0), (H - 0.14, 8), (H - 0.05, 0), (L - 0.45, 0), (L - 0.3, 6), (L - 0.15, 0)),
+        'tail': B((0, 0), (a + 0.25, -10), (H + 0.05, 16), (r + 0.25, -6), (L - 0.1, 0)),
+        'tailp': B((0, 0), (a + 0.25, 4), (H, 8), (L - 0.15, 0)),
+        'arms': B((0, 0), (a + 0.25, 8), (H, -22), (r + 0.2, -10), (L - 0.15, 0)),
+    }
+
+
+def headbutt(H, L):
+    """A rising, sweeping headbutt to its left: it rears and draws its head up and back on a long wind-up, then drives it down and across
+    off a step with its left foot, the whole body twisting behind it; a long recovery (the move's opening) with an angry head shake."""
+    a = H - 0.55
+    return {
+        'crouch': B((0, 0), (a + 0.35, 5), (H, 2), (H + 0.3, 4), (L - 0.5, 0)),
+        'hipz': B((0, 0), (a + 0.35, 6), (H - 0.03, -9), (H + 0.3, -7), (L - 0.4, 0)),
+        'lean': B((0, 0), (a + 0.35, -11), (H, 13), (H + 0.25, 10), (L - 0.4, 0)),
+        'chest': B((0, 0), (a + 0.35, -8), (H, 10), (L - 0.4, 0)),
+        'neck': B((0, 0), (a + 0.35, -28), (H, 32), (H + 0.3, 26), (H + 1.6, 12), (L - 0.3, 0)),
+        'head': B((0, 0), (a + 0.35, -10), (H, 14), (L - 0.4, 0)),
+        'yaw': B((0, 0), (a + 0.35, 14), (H, -30), (H + 0.25, -36), (H + 1.0, -14), (L - 0.3, 0)),
+        'twist': B((0, 0), (a + 0.35, 10), (H, -18), (H + 0.25, -24), (L - 0.4, 0)),
+        'roll': B((0, 0), (a + 0.35, 4), (H, -8), (L - 0.4, 0)),
+        'hroll': B((0, 0), (H + 1.2, 0), (H + 1.35, 12), (H + 1.5, -12), (H + 1.65, 10), (H + 1.8, -8), (H + 1.95, 0)),
+        'jaw': B((0, 0), (a + 0.35, 8), (H, 2), (H + 1.25, 6), (H + 1.5, 22), (H + 1.9, 4), (L - 0.3, 0)),
+        'nose': B((0, 0), (H + 1.2, 0), (H + 1.4, 10), (H + 1.8, 0)),
+        'shift': B((0, 0), (a + 0.35, 0.5), (H, -0.8), (L - 0.4, 0)),
+        'fl_z': B((0, 0), (H - 0.3, 0), (H - 0.08, -12), (L - 0.9, -12), (L - 0.5, 0)),
+        'fl_y': B((0, 0), (H - 0.3, 0), (H - 0.2, 9), (H - 0.06, 0), (L - 0.9, 0), (L - 0.7, 6), (L - 0.5, 0)),
+        'tail': B((0, 0), (a + 0.35, 12), (H + 0.05, -22), (H + 0.4, 8), (L - 0.3, 0)),
+        'tailp': B((0, 0), (a + 0.35, -2), (H, 9), (L - 0.4, 0)),
+        'arms': B((0, 0), (a + 0.35, 10), (H, -18), (L - 0.4, 0)),
+    }
+
+
+def hip_check(H, L):
+    """It loads onto its right leg and slams its hips and flank out to its left: the body rolls hard into the blow, the tail whips after it
+    (the hip check chains into the left tail swipe), the head stays on the target."""
+    a = H - 0.38
+    return {
+        'shift': B((0, 0), (a + 0.25, 0.9), (H, -0.9), (H + 0.3, -0.5), (L - 0.15, 0)),
+        'crouch': B((0, 0), (a + 0.25, 4), (H, 3), (L - 0.15, 0)),
+        'roll': B((0, 0), (a + 0.25, 8), (H, -16), (H + 0.15, -18), (L - 0.15, 0)),
+        'twist': B((0, 0), (a + 0.25, 10), (H, -16), (L - 0.15, 0)),
+        'yaw': B((0, 0), (a + 0.25, -12), (H, 14), (L - 0.15, 0)),
+        'neck': B((0, 0), (a + 0.25, 6), (H, 12), (L - 0.15, 0)),
+        'lean': B((0, 0), (a + 0.25, 2), (H, 4), (L - 0.15, 0)),
+        'fl_z': B((0, 0), (a + 0.2, 0), (H - 0.1, 3), (L - 0.3, 3), (L - 0.15, 0)),
+        'fl_y': B((0, 0), (a + 0.15, 0), (a + 0.3, 6), (H - 0.1, 0), (L - 0.15, 0)),
+        'tail': B((0, 0), (a + 0.25, -18), (H + 0.05, 26), (L - 0.05, 4)),
+        'jaw': B((0, 0), (H - 0.1, 8), (H, 16), (L - 0.15, 0)),
+        'arms': B((0, 0), (H, -8), (L - 0.15, 0)),
+    }
+
+
+def back_kick(H, L):
+    """For whoever stands behind: weight onto its right leg, the left foot drawn up and forward, then driven back hard with the heel, the
+    nose dipping to raise the rear and the tail lifting clear; it looks back over its left shoulder; the foot stamps back down."""
+    a = H - 0.4
+    return {
+        'shift': B((0, 0), (a + 0.2, 0.9), (H + 0.35, 0.9), (L - 0.4, 0)),
+        'crouch': B((0, 0), (a + 0.2, 4), (H, 2), (H + 0.6, 4), (L - 0.4, 0)),
+        'lean': B((0, 0), (a + 0.25, 8), (H, 14), (H + 0.3, 10), (L - 0.4, 0)),
+        'neck': B((0, 0), (a + 0.25, -6), (H, -2), (L - 0.4, 0)),
+        'yaw': B((0, 0), (a + 0.25, -30), (H, -38), (H + 0.5, -30), (L - 0.3, 0)),
+        'twist': B((0, 0), (a + 0.25, -8), (H, -12), (L - 0.4, 0)),
+        'fl_z': B((0, 0), (a + 0.3, -8), (H, 26), (H + 0.15, 24), (H + 0.5, 4), (H + 0.62, 0)),
+        'fl_y': B((0, 0), (a + 0.3, 12), (H, 7), (H + 0.15, 9), (H + 0.5, 5), (H + 0.62, 0)),
+        'fl_r': B((0, 0), (a + 0.3, 10), (H, 25), (H + 0.5, 0)),
+        'tail': B((0, 0), (H, 8), (L - 0.4, 0)),
+        'tailp': B((0, 0), (a + 0.25, 10), (H, 16), (L - 0.4, 0)),
+        'jaw': B((0, 0), (H - 0.1, 10), (H + 0.1, 24), (H + 0.5, 4), (L - 0.4, 0)),
+    }
+
+
+def tail_swipe(H, L):
+    """Its tail swept to its left-rear: wound the other way with the chest turned right, then the body twists hard left and the tail follows
+    and overshoots (the tip peaks after the hit, from the lag), a pivot step with the right foot, a look back to where it struck."""
+    a = H - 0.6
+    return {
+        'twist': B((0, 0), (a + 0.4, 16), (H - 0.05, -24), (H + 0.25, -30), (L - 0.25, 0)),
+        'roll': B((0, 0), (a + 0.4, 4), (H, -8), (L - 0.25, 0)),
+        'tail': B((0, 0), (a + 0.4, -24), (H - 0.1, 30), (H + 0.15, 46), (H + 0.5, 30), (L - 0.15, 0)),
+        'tailp': B((0, 0), (a + 0.4, 4), (H, 2), (L - 0.2, 0)),
+        'yaw': B((0, 0), (a + 0.4, -18), (H, -40), (H + 0.4, -30), (L - 0.2, 0)),
+        'neck': B((0, 0), (a + 0.4, 4), (H, 10), (L - 0.2, 0)),
+        'crouch': B((0, 0), (a + 0.4, 3), (H, 4), (L - 0.2, 0)),
+        'lean': B((0, 0), (H, 5), (L - 0.2, 0)),
+        'shift': B((0, 0), (a + 0.4, 0.5), (H, -0.6), (L - 0.2, 0)),
+        'fr_z': B((0, 0), (H - 0.3, 0), (H - 0.05, 6), (L - 0.5, 6), (L - 0.25, 0)),
+        'fr_y': B((0, 0), (H - 0.3, 0), (H - 0.18, 6), (H - 0.05, 0), (L - 0.5, 0), (L - 0.38, 5), (L - 0.25, 0)),
+        'jaw': B((0, 0), (H, 14), (H + 0.4, 4), (L - 0.2, 0)),
+    }
+
+
+def tail_sweep(H, L):
+    """The spin (BeastKit turns the body 300 degrees from the hit tick over 14 ticks: 1.2 file seconds): a deep wind-up the other way, then held
+    low and leaned into the turn, tail stretched flat, feet shuffling under it; it comes out of the spin a little off balance."""
+    spin = 14 * 1.7 / 20
+    a = H - 0.9
+    return {
+        'twist': B((0, 0), (a + 0.6, -22), (H, 14), (H + spin, 16), (H + spin + 0.3, -6), (L - 0.1, 0)),
+        'roll': B((0, 0), (a + 0.6, -6), (H + 0.1, 12), (H + spin, 12), (H + spin + 0.25, -4), (L - 0.1, 0)),
+        'tail': B((0, 0), (a + 0.6, 28), (H + 0.1, -10), (H + spin, -14), (H + spin + 0.35, 10), (L, 0)),
+        'tailp': B((0, 0), (a + 0.6, 6), (H, 2), (H + spin, 2), (L - 0.1, 0)),
+        'crouch': B((0, 0), (a + 0.6, 6), (H + spin, 6), (L - 0.15, 0)),
+        'lean': B((0, 0), (a + 0.6, 6), (H, 8), (H + spin, 8), (L - 0.15, 0)),
+        'neck': B((0, 0), (a + 0.6, 10), (H, 6), (H + spin, 6), (L - 0.15, 0)),
+        'yaw': B((0, 0), (a + 0.6, 26), (H, -14), (H + spin, -10), (L - 0.15, 0)),
+        'jaw': B((0, 0), (a + 0.6, 6), (H, 22), (H + spin, 18), (L - 0.15, 0)),
+        'arms': B((0, 0), (H, 14), (H + spin, 14), (L - 0.15, 0)),
+        # the feet patter under the turn
+        'fl_y': B((0, 0), *[(H + spin * k / 6, 7 if k % 2 == 0 else 0) for k in range(7)], (L, 0)),
+        'fr_y': B((0, 0), *[(H + spin * k / 6, 0 if k % 2 == 0 else 7) for k in range(7)], (L, 0)),
+        'shift': B((0, 0), *[(H + spin * k / 6, 0.5 if k % 2 == 0 else -0.5) for k in range(7)], (L - 0.1, 0)),
+    }
+
+
+def body_slam(H, L):
+    """The leap (BeastKit throws the body at the hit): a deep crouch, the tail up, the head low; the legs drive it off the ground, tuck in the
+    air; it lands at the hit with the whole weight: deep give at the knees, the head and tail slammed down, the jaw open on the impact."""
+    up = H - 0.45
+    return {
+        'crouch': B((0, 0), (up - 0.1, 9), (up + 0.08, -5), (up + 0.25, -3), (H - 0.02, -2), (H + 0.08, 11), (H + 0.4, 6), (L - 0.25, 0)),
+        'lean': B((0, 0), (up - 0.1, 10), (up + 0.1, -8), (H - 0.1, 6), (H + 0.05, 18), (H + 0.45, 8), (L - 0.25, 0)),
+        'neck': B((0, 0), (up - 0.1, 18), (up + 0.15, -10), (H - 0.1, 10), (H + 0.05, 28), (H + 0.45, 12), (L - 0.2, 0)),
+        'tailp': B((0, 0), (up - 0.1, 16), (up + 0.2, 4), (H, -10), (H + 0.3, -4), (L - 0.2, 0)),
+        'tail': B((0, 0), (H, 0), (H + 0.15, 8), (H + 0.4, -5), (L - 0.1, 0)),
+        'jaw': B((0, 0), (up, 10), (H - 0.1, 30), (H + 0.05, 55), (H + 0.5, 8), (L - 0.2, 0)),
+        'arms': B((0, 0), (up, 10), (up + 0.2, -30), (H, -24), (H + 0.3, 0)),
+        'fl_y': B((0, 0), (up + 0.05, 0), (up + 0.25, 16), (H - 0.12, 10), (H - 0.02, 0), (L, 0)),
+        'fr_y': B((0, 0), (up + 0.1, 0), (up + 0.3, 16), (H - 0.1, 10), (H - 0.0, 0), (L, 0)),
+        'fl_z': B((0, 0), (up + 0.25, -10), (H - 0.05, -4), (H, 0), (L, 0)),
+        'fr_z': B((0, 0), (up + 0.3, -10), (H - 0.05, -4), (H, 0), (L, 0)),
+        'fl_r': B((0, 0), (up - 0.1, 0), (up + 0.05, 30), (up + 0.25, 0), (L, 0)),
+        'fr_r': B((0, 0), (up - 0.05, 0), (up + 0.1, 30), (up + 0.3, 0), (L, 0)),
+    }
+
+
+def fire_breath(H, L):
+    """It rears and draws a long breath (the chest rises, the nose sail flares, the jaw parts), swings its head down to aim and pours fire
+    from the hit, sweeping left to right, braced against it (the hips back, the legs set); it shakes the smoke off at the end."""
+    pour = H + 1.5
+    return {
+        'crouch': B((0, 0), (0.6, -2), (H - 0.6, -2), (H - 0.1, 5), (pour, 5), (L - 0.4, 0)),
+        'hipz': B((0, 0), (H - 0.6, 2), (H, 6), (pour, 6), (L - 0.4, 0)),
+        'lean': B((0, 0), (0.6, -6), (H - 0.6, -10), (H, 6), (pour, 6), (L - 0.4, 0)),
+        'chest': B((0, 0), (0.8, -8), (H - 0.6, -10), (H, 4), (pour, 4), (L - 0.4, 0)),
+        'neck': B((0, 0), (0.8, -24), (H - 0.6, -32), (H - 0.05, 22), (pour, 18), (pour + 0.4, 6), (L - 0.3, 0)),
+        'head': B((0, 0), (0.8, -12), (H - 0.6, -16), (H, -6), (pour, -6), (L - 0.4, 0)),
+        'jaw': B((0, 0), (0.8, 12), (H - 0.6, 18), (H - 0.1, 58), (pour, 54), (pour + 0.3, 8), (pour + 0.9, 14), (L - 0.2, 0)),
+        'nose': B((0, 0), (0.8, 6), (H - 0.6, 14), (H, 10), (pour, 10), (L - 0.4, 0)),
+        'yaw': B((0, 0), (H - 0.1, -24), (pour, 26), (pour + 0.4, 6), (L - 0.3, 0)),
+        'twist': B((0, 0), (H - 0.1, -8), (pour, 8), (L - 0.3, 0)),
+        'hroll': B((0, 0), (pour + 0.5, 0), (pour + 0.65, 10), (pour + 0.8, -10), (pour + 0.95, 6), (pour + 1.1, 0)),
+        'tailp': B((0, 0), (0.8, 6), (H, -2), (pour, -2), (L - 0.3, 0)),
+        'tail': B((0, 0), (H - 0.1, 8), (pour, -8), (L - 0.3, 0)),
+        'arms': B((0, 0), (0.8, 10), (H, -6), (L - 0.3, 0)),
+        'shift': B((0, 0), (H - 0.1, -0.3), (pour, 0.3), (L - 0.3, 0)),
+    }
+
+
+def sneeze(H, L):
+    """Ember sneeze: the nose itches (two sharp upward twitches with quick breaths), then a violent sneeze at the hit: the head whips down, the
+    jaw snaps open, the whole body jolts forward; it shakes its head after."""
+    return {
+        'neck': B((0, 0), (0.25, -12), (0.35, -6), (0.55, -18), (0.65, -10), (H - 0.12, -22), (H, 34), (H + 0.15, 28), (L - 0.4, 0)),
+        'head': B((0, 0), (0.25, -6), (0.35, 0), (0.55, -10), (0.65, -2), (H - 0.12, -14), (H, 18), (H + 0.2, 10), (L - 0.4, 0)),
+        'jaw': B((0, 0), (0.3, 8), (0.4, 2), (0.6, 10), (0.7, 2), (H - 0.12, 14), (H + 0.02, 42), (H + 0.3, 6), (L - 0.4, 0)),
+        'nose': B((0, 0), (0.3, 8), (0.4, 0), (0.6, 12), (0.7, 0), (H - 0.1, 16), (H + 0.1, 0)),
+        'lean': B((0, 0), (H - 0.12, -6), (H, 10), (H + 0.3, 4), (L - 0.4, 0)),
+        'hipz': B((0, 0), (H - 0.12, 3), (H, -5), (H + 0.4, -2), (L - 0.4, 0)),
+        'crouch': B((0, 0), (H - 0.12, -1), (H, 4), (H + 0.4, 2), (L - 0.4, 0)),
+        'hroll': B((0, 0), (H + 0.5, 0), (H + 0.65, 12), (H + 0.8, -12), (H + 0.95, 8), (H + 1.1, -4), (H + 1.25, 0)),
+        'tail': B((0, 0), (H, 0), (H + 0.12, 10), (H + 0.35, -6), (H + 0.6, 0)),
+        'tailp': B((0, 0), (H, 6), (H + 0.5, 0)),
+        'fl_y': B((0, 0), (H + 0.05, 0), (H + 0.15, 5), (H + 0.28, 0)),
+        'fl_z': B((0, 0), (H + 0.05, 0), (H + 0.25, -3), (L - 0.4, -3), (L - 0.1, 0)),
+    }
+
+
+def nose_blast(H, L):
+    """The tell is the nose: the sail flares in growing pulses while it lowers its head and braces; at the hit the blast bursts out of its
+    open mouth and the recoil throws its head up and its weight back."""
+    return {
+        'nose': B((0, 0), *[(0.2 + k * 0.22, (8 + k * 2.5) if k % 2 == 0 else 2) for k in range(10)], (H - 0.05, 30), (H + 0.15, 4), (L - 0.3, 0)),
+        'crouch': B((0, 0), (0.6, 4), (H, 5), (H + 0.2, 2), (L - 0.3, 0)),
+        'neck': B((0, 0), (0.6, 16), (H - 0.1, 22), (H + 0.08, -14), (H + 0.35, -4), (L - 0.3, 0)),
+        'head': B((0, 0), (0.6, 6), (H - 0.1, 8), (H + 0.08, -12), (L - 0.3, 0)),
+        'jaw': B((0, 0), (H - 0.15, 4), (H, 66), (H + 0.3, 20), (L - 0.2, 0)),
+        'hipz': B((0, 0), (0.6, 2), (H - 0.1, 2), (H + 0.1, 8), (L - 0.3, 0)),
+        'lean': B((0, 0), (0.6, 4), (H - 0.1, 6), (H + 0.1, -8), (L - 0.3, 0)),
+        'tailp': B((0, 0), (0.6, 4), (H + 0.1, -6), (L - 0.3, 0)),
+        'tail': B((0, 0), *[(0.2 + k * 0.4, 4 if k % 2 == 0 else -4) for k in range(5)], (H, 0), (L, 0)),
+        'hroll': B((0, 0), *[(0.3 + k * 0.18, 3 if k % 2 == 0 else -3) for k in range(10)], (H, 0)),
+    }
+
+
+def roar(H, L, rear=1.0, aimed=False):
+    """A roar: it draws itself up (rear: how far), the chest swelling, the head thrown up (or held at its prey when aimed), the jaw wide at the
+    hit with a shaking tremor through the head, the arms flung out, the tail up and lashing; it settles."""
+    end = H + (L - H) * 0.6
+    neck = -32 * rear if not aimed else 8
+    tremor = [(H + k * 0.06, (5 if k % 2 == 0 else -5)) for k in range(int((end - H) / 0.06))]
+    return {
+        'crouch': B((0, 0), (H - 0.6, 4), (H - 0.1, -3 * rear), (end, -3 * rear), (L - 0.3, 0)),
+        'lean': B((0, 0), (H - 0.6, 6), (H - 0.1, -14 * rear if not aimed else 6), (end, -12 * rear if not aimed else 6), (L - 0.3, 0)),
+        'chest': B((0, 0), (H - 0.6, 4), (H - 0.1, -10 * rear), (end, -8 * rear), (L - 0.3, 0)),
+        'neck': B((0, 0), (H - 0.6, 18), (H - 0.1, neck), (end, neck * 0.9), (L - 0.3, 0)),
+        'head': B((0, 0), (H - 0.6, 8), (H - 0.1, -16 if not aimed else -22), (end, -14 if not aimed else -20), (L - 0.3, 0)),
+        'jaw': B((0, 0), (H - 0.6, 6), (H - 0.05, 64), (end, 60), (end + 0.25, 10), (L - 0.2, 0)),
+        'hroll': B((0, 0), *tremor, (end + 0.05, 0)),
+        'yaw': B((0, 0), *[(H + k * 0.33, (10 if k % 2 == 0 else -10)) for k in range(int((end - H) / 0.33))], (end + 0.1, 0)),
+        'arms': B((0, 0), (H - 0.6, 6), (H - 0.05, -34), (end, -30), (L - 0.3, 0)),
+        'tailp': B((0, 0), (H - 0.6, -4), (H, 14), (end, 12), (L - 0.3, 0)),
+        'tail': B((0, 0), *[(H + k * 0.4, (12 if k % 2 == 0 else -12)) for k in range(int((end - H) / 0.4))], (end + 0.2, 0)),
+        'nose': B((0, 0), (H - 0.1, 12), (end, 12), (L - 0.3, 0)),
+    }
+
+
+def stomp(H, L):
+    """New (0.253): its answer to a player under its feet. It rears back a little and looks straight down between its legs, lifts its right
+    foot high, and stamps it down at the hit with its weight behind it: the knees give, the head snaps lower, a snarl; then it settles."""
+    return {
+        'hipz': B((0, 0), (H - 0.35, 5), (H, -2), (L - 0.25, 0)),
+        'lean': B((0, 0), (H - 0.35, -6), (H, 8), (H + 0.25, 4), (L - 0.25, 0)),
+        'neck': B((0, 0), (H - 0.4, 34), (H, 44), (H + 0.3, 38), (L - 0.2, 0)),
+        'head': B((0, 0), (H - 0.4, 14), (H, 20), (L - 0.2, 0)),
+        'shift': B((0, 0), (H - 0.35, -0.9), (H, 0.6), (L - 0.25, 0)),
+        'crouch': B((0, 0), (H - 0.35, 1), (H + 0.02, 6), (H + 0.3, 3), (L - 0.25, 0)),
+        'fr_y': B((0, 0), (H - 0.42, 18), (H - 0.25, 20), (H, 0), (L, 0)),
+        'fr_z': B((0, 0), (H - 0.42, -6), (H, -3), (L - 0.3, -3), (L - 0.1, 0)),
+        'fr_r': B((0, 0), (H - 0.42, -10), (H, 0)),
+        'jaw': B((0, 0), (H - 0.1, 12), (H + 0.05, 30), (H + 0.4, 6), (L - 0.2, 0)),
+        'tailp': B((0, 0), (H - 0.35, 8), (H, -4), (L - 0.2, 0)),
+        'tail': B((0, 0), (H, 0), (H + 0.12, 8), (H + 0.3, -4), (L, 0)),
+        'arms': B((0, 0), (H - 0.35, 8), (H, -14), (L - 0.2, 0)),
+    }
+
+
+def lunge_bite(H, L):
+    """The Hunt's Jaw Lunge: a longer, lower lunge than the bite, both feet driving, the head straight at the prey."""
+    b = bite(H, L)
+    b['hipz'] = B((0, 0), (H - 0.3, 5), (H - 0.03, -12), (H + 0.3, -10), (L - 0.4, 0))
+    b['lean'] = B((0, 0), (H - 0.3, -6), (H, 17), (H + 0.3, 14), (L - 0.4, 0))
+    b['yaw'] = B((0, 0), (H - 0.3, 6), (H, 4), (L - 0.3, 0))
+    b['twist'] = B((0, 0), (H, 2), (L - 0.3, 0))
+    b['fl_z'] = B((0, 0), (H - 0.25, 0), (H - 0.05, -9), (L - 0.6, -9), (L - 0.3, 0))
+    b['fl_y'] = B((0, 0), (H - 0.25, 0), (H - 0.15, 7), (H - 0.04, 0), (L - 0.6, 0), (L - 0.45, 5), (L - 0.3, 0))
+    return b
+
+
+def tail_crash(H, L):
+    """The Hunt's Tail Crash: the tail raised high behind it and brought down on the ground at the hit, the body pitching back to swing it."""
+    return {
+        'tailp': B((0, 0), (H - 0.6, 28), (H - 0.1, 30), (H, -14), (H + 0.2, -10), (L - 0.3, 0)),
+        'tail': B((0, 0), (H - 0.6, 6), (H, -4), (L - 0.3, 0)),
+        'lean': B((0, 0), (H - 0.6, 10), (H, -6), (H + 0.3, -3), (L - 0.3, 0)),
+        'hipz': B((0, 0), (H - 0.6, -4), (H, 4), (L - 0.3, 0)),
+        'crouch': B((0, 0), (H - 0.6, 3), (H, 6), (H + 0.3, 3), (L - 0.3, 0)),
+        'neck': B((0, 0), (H - 0.6, 14), (H, -6), (L - 0.3, 0)),
+        'yaw': B((0, 0), (H - 0.6, -24), (H, -30), (L - 0.3, 0)),
+        'jaw': B((0, 0), (H, 16), (L - 0.3, 0)),
+    }
+
+
+def actions(data):
+    """Every move, at the source clip's own length and with its blow on the kit's hit fraction (BeastKits.mhef)."""
+    A = data['animations']
+
+    def L(name, default):
+        a = A.get(name + '_mhef') or A.get(name)
+        return float(a.get('animation_length', default)) if a else default
+    out = {}
+    hits = {'right_bite': 0.42, 'left_bite': 0.42, 'headbutt_left': 0.27, 'headbutt_right': 0.27, 'hip_check': 0.46, 'left_back_kick': 0.33,
+            'right_back_kick': 0.34, 'left_tail_swipe': 0.54, 'right_tail_swipe': 0.56, 'tail_sweep': 0.62, 'jump_attack': 0.45, 'fire': 0.52,
+            'sneeze': 0.30, 'slime_sneeze': 0.80, 'enraged_roar': 0.34, 'roar': 0.51, 'stomp': 0.47, 'g_lunge_bite': 0.48, 'g_tail_slam': 0.55}
+    lens = {n: L(n, 1.6) for n in hits}
+    lens['stomp'] = 1.6
+
+    def H(n):
+        return hits[n] * lens[n]
+    out['right_bite'] = act_clip(lens['right_bite'], bite(H('right_bite'), lens['right_bite']))
+    out['left_bite'] = act_clip(lens['left_bite'], mirror(bite(H('left_bite'), lens['left_bite'])))
+    out['headbutt_left'] = act_clip(lens['headbutt_left'], headbutt(H('headbutt_left'), lens['headbutt_left']))
+    out['headbutt_right'] = act_clip(lens['headbutt_right'], mirror(headbutt(H('headbutt_right'), lens['headbutt_right'])))
+    out['hip_check'] = act_clip(lens['hip_check'], hip_check(H('hip_check'), lens['hip_check']))
+    out['left_back_kick'] = act_clip(lens['left_back_kick'], back_kick(H('left_back_kick'), lens['left_back_kick']))
+    out['right_back_kick'] = act_clip(lens['right_back_kick'], mirror(back_kick(H('right_back_kick'), lens['right_back_kick'])))
+    out['left_tail_swipe'] = act_clip(lens['left_tail_swipe'], tail_swipe(H('left_tail_swipe'), lens['left_tail_swipe']))
+    out['right_tail_swipe'] = act_clip(lens['right_tail_swipe'], mirror(tail_swipe(H('right_tail_swipe'), lens['right_tail_swipe'])))
+    out['tail_sweep'] = act_clip(lens['tail_sweep'], tail_sweep(H('tail_sweep'), lens['tail_sweep']))
+    out['jump_attack'] = act_clip(lens['jump_attack'], body_slam(H('jump_attack'), lens['jump_attack']))
+    out['fire'] = act_clip(lens['fire'], fire_breath(H('fire'), lens['fire']))
+    out['sneeze'] = act_clip(lens['sneeze'], sneeze(H('sneeze'), lens['sneeze']))
+    out['slime_sneeze'] = act_clip(lens['slime_sneeze'], nose_blast(H('slime_sneeze'), lens['slime_sneeze']))
+    out['enraged_roar'] = act_clip(lens['enraged_roar'], roar(H('enraged_roar'), lens['enraged_roar'], rear=1.2))
+    out['roar'] = act_clip(lens['roar'], roar(H('roar'), lens['roar'], aimed=True))
+    out['stomp'] = act_clip(lens['stomp'], stomp(H('stomp'), lens['stomp']))
+    out['g_lunge_bite'] = act_clip(lens['g_lunge_bite'], lunge_bite(H('g_lunge_bite'), lens['g_lunge_bite']))
+    out['g_tail_slam'] = act_clip(lens['g_tail_slam'], tail_crash(H('g_tail_slam'), lens['g_tail_slam']))
+    return out
 
 
 def build():
@@ -516,8 +928,10 @@ if __name__ == '__main__':
     if '--check' in sys.argv:
         sys.exit(0)
     data = json.load(open(ANIM))
+    if '--no-actions' not in sys.argv:
+        clips.update(actions(data))
     for name, c in clips.items():
-        if name in data['animations'] and not name.startswith('g_') and name + '_mhef' not in data['animations']:
+        if name in data['animations'] and name + '_mhef' not in data['animations'] and (not name.startswith('g_') or name in ('g_lunge_bite', 'g_tail_slam')):
             data['animations'][name + '_mhef'] = data['animations'][name]        # MHEF's own, kept beside ours
         data['animations'][name] = c.json()
     json.dump(data, open(ANIM, 'w'), separators=(',', ':'))

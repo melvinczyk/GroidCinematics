@@ -6135,7 +6135,7 @@
 1	Still thinking about what you said.
 2	StoleWeather
 1	Stomach's rumbling. 
-10	Stomp
+11	Stomp
 2	Stomp1
 2	Stomp2
 1	Stone cold. He hasn't heard of you. Embarrassing, honestly.
@@ -23788,7 +23788,7 @@
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
-60	stomp
+61	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
