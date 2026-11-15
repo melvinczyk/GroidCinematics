@@ -433,6 +433,9 @@ public final class BeastParts {
     /** A hit on a zone: scaled, shown, counted toward its break, passed to the beast. */
     boolean hit(BeastPart part, DamageSource source, float amount) {
         if (this.mob.level().isClientSide()) return false;
+        // GROID 0.262: a beast's own blows, shots and thrown things never land on its own parts (its re-rigged body reaches round its mouth and tail)
+        if (source.getEntity() == this.mob || source.getDirectEntity() == this.mob
+                || source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile pj && pj.getOwner() == this.mob) return false;
         Zone z = this.zone(part.spec);
         float dealt = amount * z.mult * Hunt.incoming(this.mob, part);   // the Hunt: an ambush, an opening, the beast's theme
         Hunt.PART.set(part);   // the Hunt counts the blow to this part (Hunt.damaged, after armor)

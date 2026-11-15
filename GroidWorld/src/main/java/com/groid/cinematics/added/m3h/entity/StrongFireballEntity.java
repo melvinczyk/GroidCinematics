@@ -65,6 +65,14 @@ public class StrongFireballEntity extends AbstractArrow implements ItemSupplier 
       entity.setArrowCount(entity.getArrowCount() - 1);
    }
 
+   /** GROID 0.262: its shot never strikes the beast that threw it or that beast's parts (its re-rigged body is bigger round the mouth: it hit itself for 20-60 a time). */
+   @Override
+   protected boolean canHitEntity(net.minecraft.world.entity.Entity e) {
+      net.minecraft.world.entity.Entity o = this.getOwner();
+      if (o != null && (e == o || e instanceof net.minecraftforge.entity.PartEntity<?> pe && pe.getParent() == o)) return false;
+      return super.canHitEntity(e);
+   }
+
    public void onHitEntity(EntityHitResult entityHitResult) {
       super.onHitEntity(entityHitResult);
       StrongFireballProjectileHitsBlockProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
