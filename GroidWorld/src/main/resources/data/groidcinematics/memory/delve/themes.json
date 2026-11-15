@@ -10452,6 +10452,13 @@
      "cost": 4,
      "min": 1,
      "weight": 3
+    },
+    {
+     "entity": "groidcinematics:bolt_thrower",
+     "role": "ranged",
+     "cost": 4,
+     "min": 1,
+     "weight": 3
     }
    ],
    "elites": [

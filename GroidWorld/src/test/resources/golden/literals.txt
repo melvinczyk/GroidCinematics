@@ -10618,6 +10618,7 @@
 1	bolstering
 3	bolt
 1	bolt_fast
+3	bolt_thrower
 1	bombardier
 1	bombers_bearer
 1	bond
@@ -15475,6 +15476,7 @@
 1	groidcinematics:battleview
 1	groidcinematics:bell_ringer
 1	groidcinematics:blistered_brute
+1	groidcinematics:bolt_thrower
 1	groidcinematics:brass_roller
 3	groidcinematics:brave
 1	groidcinematics:bronze_cicada

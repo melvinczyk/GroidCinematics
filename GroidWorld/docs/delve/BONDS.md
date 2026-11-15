@@ -205,4 +205,5 @@ entity that follows the ally. Never a flat effect.
 - **Bonds (66):** every row of section 3, same ids as the tables (`bond list`). A bond whose mob is missing (the `sm_*` ports and a few mods in the dev client) does not spawn there.
 - **Shells are stand-ins:** a scaled block (slime, ice, wool, gold, moss, magma, waxed copper, iron bars) until the Blockbench shells of section 4 are modelled.
 - **Test without a fight:** `/groid memory delve bond <id>` spawns the pair ten blocks ahead, links them and runs them against you (`bond list`); `GROID_BOND=<id>` forces a bond into every fight of its set (stop the Gradle daemon between values). All 66 spawned and ran clean in a bridge sweep.
-- **Not built yet:** the Dwemer Bolt-Thrower and the real shell models.
+- **Bolt-Thrower (built, 0.249.0):** `dwemer/BoltThrower` (a `SteamBallista` subclass: 48 health, same anchor, aim and bolt moves), its geo and clips copied from the Ballista, its texture hue-shifted to verdigris, rendered at 0.8; first ward of Sphere Wall.
+- **Not built yet:** hand-modelled shell models (the stand-in blocks stay), and a Bolt-Thrower of its own silhouette.

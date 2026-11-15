@@ -54,7 +54,7 @@ public final class Bonds {
             // Screen: the guard keeps itself on the line from you to its ward
             new Def("bulwark_line", "archaion", Verb.SCREEN, List.of("groidcinematics:deepslate_sentinel"), List.of("groidcinematics:wight"), "", "", 0x4aa8a0),
             new Def("shield_wall", "asterion", Verb.SCREEN, List.of("groidcinematics:aspis_twin_shield"), List.of("eeeabsmobs:immortal_archer"), "", "", 0xc8943a),
-            new Def("sphere_wall", "dwemer", Verb.SCREEN, List.of("groidcinematics:mb_dwarven_sphere"), List.of("groidcinematics:pressure_junction", "groidcinematics:magma_watcher"), "", "", 0xd4a43c),
+            new Def("sphere_wall", "dwemer", Verb.SCREEN, List.of("groidcinematics:mb_dwarven_sphere"), List.of("groidcinematics:bolt_thrower", "groidcinematics:pressure_junction", "groidcinematics:magma_watcher"), "", "", 0xd4a43c),
             new Def("barrow_line", "draugr", Verb.SCREEN, List.of("majruszsdifficulty:cursed_armor"), List.of("groidcinematics:mb_draugr_archer"), "", "", 0x7a8a9a),
             new Def("wither_wall", "sanctum", Verb.SCREEN, List.of("bygonenether:wither_skeleton_knight"), List.of("netherexp:vessel"), "", "", 0x59c9d8),
             new Def("sand_wall", "tomb", Verb.SCREEN, List.of("groidcinematics:sarcophagus_bearer"), List.of("crypticfoes:petrified"), "", "", 0xe0b84a),
