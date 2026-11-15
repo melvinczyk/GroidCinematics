@@ -21,7 +21,8 @@ Written 2026-11-15 at the end of the first overhaul session (0.258-0.264). Read 
 | Khezu, Barioth | 0.258, 0.261 | KHEZU.md, BARIOTH.md | originals restored 0.261 |
 | Arzuros | 0.260 | ARZUROS.md | the pilot for every rule above |
 | Basarios | 0.262 | BASARIOS.md | slow-gait tuning, combat bug checklist |
-| Blangonga | 0.264 | BLANGONGA.md | first beast made with `new_beast.py` |
+| Blangonga | 0.264-0.265 | BLANGONGA.md | first beast made with `new_beast.py`; the limb spaz found on it |
+| Tetsucabra | 0.267 | TETSUCABRA.md | sprawled `fore3` arms, rotated body cubes cut in their own frame (`carve(cut_rotated=True)`), a new mud prop shape; hide the mod's prop bones (`boulder1-3`) in our clips |
 
 ## To do (M3H, in this order; each row is a model that is STILL the mod's original: the snapshot and `new_beast.py` apply)
 
@@ -33,7 +34,6 @@ Written 2026-11-15 at the end of the first overhaul session (0.258-0.264). Read 
 | poporemaster | 9 | death, popoattack |  | arzuros (small, 9 bones) |
 | rhenokaikaremaster | 24 | leap, death, rhenokaikaroar, sleep, spawn, rhenokaikaattack1, rhenokaikaattack2, rhenokaikaattack3, rhenokaikaattack4, rhenokaikawildassault | Horn Rush (DASH: rhenokaikaattack2), Quill Barrage (VOLLEY: rhenokaikaattack1), Tail Whip (SPIN: rhenokaikaattack3) | barioth or arzuros (check limbs) |
 | somnacanthremaster | 32 | swim, leap, death, DSsomnaroar, sleep, spawn, somnaattack1, somnaattack2, somnaattack3, somnaattack4, somnawildassault |  | basarios/khezu (wings? 32 bones) or plesioth family |
-| tetsucabraremaster | 24 | leap, death, tetsucabraroar, sleep, spawn, tetsucabraattack1, tetsucabraattack2, tetsucabraattack3, tetsucabraattack4, TETSUCABRAWILDASSAULT | Tusk Charge (DASH: tetsucabraattack3), Mud Spit (VOLLEY: tetsucabraattack4), Slam Quake (SHOCK: tetsucabraattack2) | arzuros (a toad: hop-heavy) |
 | uragaanremaster | 18 | leap, death, uragaanroar, sleep, spawn, uragaanattack1, uragaanattack2, uragaanattack3, uragaanattack4, uragaanattack5, uragaanwildassault | Chin Quake (ERUPT: uragaanattack1), Rock Bash (SHOCK: uragaanattack4), Boulder Toss (VOLLEY: uragaanattack3) | arzuros (huge, slow; the roll clip is 7 s) |
 | zamtriosremaster | 24 | leap, death, zamtriosroar, sleep, spawn, zamtriosattack1, zamtriosattack2, zamtriosattack3, zamtriosattack4, zamtriosattack5, zamtrioswildassault | Slide Charge (DASH: zamtriosattack1), Ice Shard Barrage (VOLLEY: zamtriosattack5), Freezing Breath (BREATH: zamtriosattack2), Belly Crush (SHOCK: zamtriosattack4) | barioth (4 arms: 2 pairs) |
 
@@ -59,6 +59,8 @@ Written 2026-11-15 at the end of the first overhaul session (0.258-0.264). Read 
 `new_beast.py` (audit + scaffold), `rerig.py` `Geo.carve`, `beastrig.start_from_source / write_originals / source_poses / raw_clip`, `bb_ground_fix.py` (tailless beasts, clip-name arguments), `beast_range_audit.py` (tailless waiver), `BeastKit.Def.air`, `M3hFx` (shared effects helpers), `BlockProp.stonePillar`.
 
 ## Gotchas (macOS, this repo)
+- The mod's own prop bones (Tetsucabra `boulder1-3`) show in every clip that does not key their scale: put them in the generator's `FX` list (hidden by `write`).
+- `tetsucabraremaster_anims.py --names` rebuilds every clip (6 minutes with `fore3`): derive our clip names from the file (not in `refs/rig_src` and not the kept originals) instead when you only need the list.
 
 - `sed -i` needs `''` on macOS; there is no `timeout`; zsh does not word-split `$VAR` (use `${=VAR}`); `agent.py respawn` after the player dies; one client port per checkout (25671 here).
 - Long jobs (`bb_ground_fix` 5 passes: 3-12 min; the 3D `fore3` generator: ~6 min) run in the background with a monitor; Blockbench can serve one tool at a time.

@@ -1,4 +1,4 @@
-1048	
+1047	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2285,7 +2285,7 @@
 2	BORED
 1	BREATHE
 1	Back
-6	Back Hop
+7	Back Hop
 2	Back Kick
 1	Back Kick L
 1	Back Kick R
@@ -2355,6 +2355,7 @@
 2	Belly Crush
 1	Belly Drop
 5	Belly Flop
+1	Belly Flop Crash
 1	Belly Roll
 3	Belly Slam
 1	Below 1 makes him tankier without changing his health bar, which is
@@ -2423,6 +2424,7 @@
 1	Body Slam
 1	Body segments behind the head. Applies to a newly summoned boss only.
 54	Body2
+1	Bog Geyser
 1	Bold of you to call it that.
 1	Bold. {you} uses one and calls it a base.
 1	Bomber 
@@ -4149,8 +4151,8 @@
 1	Honestly? Best human I've had. Don't let it go to your head.
 1	Honestly? I can barely look at you.
 1	Hoofbeats. Far off. Heading for you and nobody else. Keep moving.
-6	Hop L
-6	Hop R
+7	Hop L
+7	Hop R
 1	Horn Ram
 2	Horn Rush
 1	Horns to the %s. His army is up and walking.
@@ -5031,9 +5033,11 @@
 1	Mu
 1	Much better. Thank you.
 2	Mud Ball Barrage
+2	Mud Barrage
 2	Mud Bite
 2	Mud Dive
 2	Mud Fling
+1	Mud Slap
 3	Mud Spit
 2	Mud Splash
 3	Mud Wave
@@ -6985,6 +6989,7 @@
 1	Tricks
 1	Triggered skill '
 1	Triggered state 
+1	Triple Hop Quake
 3	Triple Thunder Slam
 2	TruePaimon
 1	Try it with a 'please' and we'll see.
@@ -6995,6 +7000,7 @@
 1	Turn rate during the passive phase, in degrees per tick. Turning
 1	Turning red. Not from embarrassment.
 2	Tusk Charge
+3	Tusk Gore
 1	Twice. It's a hobby.
 1	Twin Fang Rush
 1	Twisted Rooms
@@ -10553,7 +10559,7 @@
 1	bellows_forge
 3	belly
 1	belly_drop
-1	belly_flop
+2	belly_flop
 3	belly_flop_end
 3	belly_flop_mega_crash
 3	belly_flop_mega_leap
@@ -10875,6 +10881,7 @@
 1	body_r1
 1	bodyfed1
 1	bodyicearmor
+1	bog_geyser
 1	bog_toad
 2	boi
 2	boii
@@ -11610,7 +11617,7 @@
 1	ches
 1	chesed
 2	chess
-49	chest
+50	chest
 2	chest_beat
 1	chest_r1
 2	chestplate
@@ -14956,7 +14963,6 @@
 1	g_hop_slam=Belly Drop
 1	g_hop_slam=Chest Drop
 1	g_hop_slam=Chin Drop
-1	g_hop_slam=Frog Leap
 1	g_hop_slam=Frost Drop
 1	g_hop_slam=Gut Drop
 1	g_hot_hop
@@ -15002,7 +15008,6 @@
 1	g_lunge_bite=Mud Snap
 1	g_lunge_bite=Night Lunge
 1	g_lunge_bite=Shark Lunge
-1	g_lunge_bite=Tusk Lunge
 2	g_lunge_bite=Water Snap
 1	g_near
 1	g_o_t
@@ -16881,7 +16886,7 @@
 7	hip_check
 1	hip_r1
 1	hip_r2
-23	hips
+24	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
@@ -16963,9 +16968,9 @@
 1	hoof_strike
 5	hook
 5	hop
-9	hop_back
-6	hop_l
-6	hop_r
+10	hop_back
+7	hop_l
+7	hop_r
 1	horizon
 3	horizon_dive
 2	horizon_impact
@@ -18378,7 +18383,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-478	left_arm
+479	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -20254,8 +20259,10 @@
 1	much
 2	much appreciated
 1	much respect
+1	mud_barrage
 3	mud_body
 1	mud_mire
+1	mud_slap
 2	mud_wallow
 1	muffin
 2	multiplayer.player.joined
@@ -20478,9 +20485,9 @@
 5	nearest
 1	nearly
 1	nearly all
-448	neck
+451	neck
 279	neck1
-112	neck2
+113	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -21340,7 +21347,7 @@
 1	pearls
 1	peckish
 2	peel
-38	pelvis
+39	pelvis
 6	pendingDay
 4	penitent
 1	peony
@@ -22296,7 +22303,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-491	right_arm
+492	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -26046,6 +26053,7 @@
 2	trigger
 3	triggered_enemy_spawn
 1	triple
+1	triple_hop
 1	triple_slam
 6	triune_sweep
 1	trophies
@@ -26110,7 +26118,8 @@
 1	turning
 2	turquoise
 2	tusk
-5	tusks
+1	tusk_gore
+7	tusks
 3	twelve
 4	twelve_hours
 2	twelve_hours_cast

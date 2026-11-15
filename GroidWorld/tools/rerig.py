@@ -139,14 +139,14 @@ class Geo:
             self.bone(dst).setdefault('cubes', []).append(other)
         self.log.append('split %s[%d] at %s=%s, %s part -> %s' % (bone, index, axis, at, 'high' if low_to is None else 'low', dst or bone))
 
-    def carve(self, bone, axis, at, low_to=None, high_to=None):
+    def carve(self, bone, axis, at, low_to=None, high_to=None, cut_rotated=False):
         """Hand everything of `bone` on one side of the plane axis=at to another bone: whole cubes by where they lie, a cube the plane crosses is
-        cut (paint kept), a rotated cube (never cut) by its own pivot. Replaces the loop every recipe used to repeat (0.259)."""
+        cut (paint kept), a rotated cube (never cut) by its own pivot, or with cut_rotated=True cut in its OWN frame (both halves keep its pivot and rotation: exact). Replaces the loop every recipe used to repeat (0.259)."""
         i = AX[axis]
         cubes = self.bone(bone)['cubes']
         for k in range(len(cubes) - 1, -1, -1):
             c = cubes[k]
-            if c.get('rotation') and any(c['rotation']):
+            if c.get('rotation') and any(c['rotation']) and not cut_rotated:
                 piv = c.get('pivot') or [c['origin'][j] + c['size'][j] / 2 for j in range(3)]
                 if piv[i] < at and low_to:
                     self.move_cube(bone, k, low_to)
@@ -525,6 +525,32 @@ def basarios(check):
         print('saved', g.path)
 
 
+def tetsucabra(check):
+    """Tetsucabra (M3H): a toad wyvern, arms sprawled to the sides, its body and head turned -10 degrees at bind. The body cubes are rotated, so they are cut in their
+    own frame (carve cut_rotated). Three-piece spine (chest: shoulders, arms; body: waist; pelvis: hips, legs, tail) and a two-piece neck for the head, whose own bind
+    rotation moves to the neck chain (it now inherits the body's -10)."""
+    g = Geo(os.path.join(RES, 'geo/m3h/tetsucabraremaster.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    g.add('chest', 'body', [0, 30, -16], after='body')
+    g.add('pelvis', 'body', [0, 32, 12], after='chest')
+    g.carve('body', 'z', -12, low_to='chest', cut_rotated=True)
+    g.carve('body', 'z', 8, high_to='pelvis', cut_rotated=True)
+    for b in ('leftarm', 'rightarm'):
+        g.reparent(b, 'chest')
+    for b in ('leftleg', 'rightleg', 'tail'):
+        g.reparent(b, 'pelvis')
+    g.add('neck', 'chest', [0, 26, -24], after='chest')
+    g.add('neck2', 'neck', [0, 25, -26], after='neck')
+    g.reparent('head', 'neck2')
+    g.bone('head')['rotation'] = [0, 0, 0]   # the body's bind (-10) now reaches the head through the chain
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 def blangonga(check):
     """Blangonga (M3H): a snow ape on four pillar limbs with a mane and a two-piece tail. The body turned about the shoulders (pivot z -22), the head hung off
     the root (no neck) and the tail off the body: a three-piece spine (chest: shoulders, arms, mane; body: the waist; pelvis: hips, legs, tail), a two-piece
@@ -552,7 +578,7 @@ def blangonga(check):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga', 'tetsucabra'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)
