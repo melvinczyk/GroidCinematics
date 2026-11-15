@@ -63,7 +63,7 @@ public final class BeastKit {
         final String id, clip;
         final Kind kind;
         double min, max;
-        final double hit;
+        double hit;
         final int cooldown;
         BeastDamage.Move m = BeastDamage.Move.CLAW;
         double a, b;
@@ -87,6 +87,8 @@ public final class BeastKit {
         java.util.function.Predicate<Mob> when;
         /** GROID 0.254: the clip a DASH runs on after its windup (null: the beast's gallop). */
         String runClip;
+        /** GROID 0.263: a LEAP's clip lands at this fraction of its length (-1: unknown, the old fixed flight): the body is in the air exactly that long. */
+        double land = -1;
         float shake = 0.5F;
         double knock = 0.9, knockUp = 0.35;
         /** A swing also lands on anyone within {@code reach} blocks of its middle inside {@code arcCos} of its facing (behind it for a tail move): a head 12 blocks out cannot whiff on someone at its chest. */
@@ -152,6 +154,9 @@ public final class BeastKit {
         public Def start(java.util.function.Consumer<Mob> r) { this.start = r; return this; }
         public Def when(java.util.function.Predicate<Mob> w) { this.when = w; return this; }
         public Def runClip(String c) { this.runClip = c; return this; }
+
+        /** A LEAP: its clip leaves the ground at {@code launch} (the hit fraction) and lands at {@code land}, both fractions of its length (tools: the root's y track). */
+        public Def air(double launch, double land) { this.hit = launch; this.land = land; return this; }
         public Def shake(float s) { this.shake = s; return this; }
         public Def arc(double reach, double halfDegrees) { this.reach = reach; this.arcCos = Math.cos(Math.toRadians(halfDegrees)); return this; }
         public Def knock(double h, double v) { this.knock = h; this.knockUp = v; return this; }
@@ -617,7 +622,12 @@ public final class BeastKit {
             }
             case LEAP -> {
                 r.launched = true;
-                com.groid.cinematics.added.m3h.M3hCombat.leap(mob, 0.9);
+                double vy = 0.9;
+                if (d.land > d.hit) {   // GROID 0.263 (owner: it hung in the air in its landing pose): the flight lasts as long as the clip's own, launch to landing
+                    double flight = (d.land - d.hit) * r.total;   // ticks; a jump of vy stays up ~25.5 x vy ticks (gravity 0.08, drag 0.98)
+                    vy = Mth.clamp(flight / 25.5, 0.62, 1.3);   // not under ~16 ticks: a shorter hop at a distance is a teleport
+                }
+                com.groid.cinematics.added.m3h.M3hCombat.leap(mob, vy);
                 mob.setOnGround(false);
             }
             case STRIKE -> {

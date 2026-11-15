@@ -115,7 +115,7 @@ public final class BeastKits {
                 move("Spin Swat", STRIKE, "spin_swat", 0, 7, 160, 0.375).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm", "body").a(1.3).arc(7, 180).n(14).knock(1.6, 0.5).weight(11),
                 move("Stomp", SHOCK, "stomp", 0, 5, 120, 0.489).dmg(BeastDamage.Move.SLAM).a(4.0).from(BODY).trunk().weight(12).shake(0.9F).run(com.groid.cinematics.added.m3h.ArzurosMoves::stomp),
                 move("Bull Rush", DASH, "bruiser_rush", 6, 20, 240, 0.70).dmg(BeastDamage.Move.CHARGE).a(1.0).n(16).b(1.8).fx(ROCK).knock(0.5, 0.3).runClip("run").weight(9),
-                move("Leap Slam", LEAP, "leap_slam", 7.5, 18, 280, 0.317).dmg(BeastDamage.Move.POUNCE).b(4.0).fx(ROCK).knock(0.4, 0.3).weight(11).run(com.groid.cinematics.added.m3h.ArzurosMoves::land),
+                move("Leap Slam", LEAP, "leap_slam", 7.5, 18, 280, 0.317).air(0.317, 0.78).dmg(BeastDamage.Move.POUNCE).b(4.0).fx(ROCK).knock(0.4, 0.3).weight(11).run(com.groid.cinematics.added.m3h.ArzurosMoves::land),
                 move("Rock Heave", CUSTOM, "rock_heave", 6, 22, 240, 0.438).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.ArzurosMoves::rockHeave),
                 move("Hop L", HOP, "hop_l", 0, 9, 80, 0.25).a(1.4).n(-1).weight(7).then("Claw Swipe", 0.4),
                 move("Hop R", HOP, "hop_r", 0, 9, 80, 0.25).a(1.4).n(1).weight(7).then("Claw Swipe L", 0.4),
@@ -128,7 +128,7 @@ public final class BeastKits {
                 move("Bear Hug", CUSTOM, "bear_hug", 0, 6, 500, 0.152).front().turn(10).weight(6).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.ArzurosMoves::bearHug));
         kit(BariothEntity.class,
                 // the mod's own three (kept, retargeted onto the re-rig; its attack, wild-assault and fireball procedures run again too)
-                move("Ice Pounce", LEAP, "leap", 8.5, 20, 300, 0.38).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)).knock(0.4, 0.3),
+                move("Ice Pounce", LEAP, "leap", 8.5, 20, 300, 0.38).air(0.35, 0.65).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)).knock(0.4, 0.3),
                 move("Frost Spike Line", ERUPT, "bariothattack6", 6.5, 18, 280, 0.30).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(SNOWROCK).hits(freeze(2)),
                 move("Tail Lash", SPIN, "bariothattack4", 0, 8, 220, 0.40).dmg(BeastDamage.Move.TAIL).a(9).n(14).fx(FROST).hits(slow(2, 1)),
                 // GROID 0.258 (tools/barioth_anims.py, docs/beasts/BARIOTH.md): its own clips on the re-rigged model, one move per idea, every blow its
@@ -143,7 +143,7 @@ public final class BeastKits {
                         .run(com.groid.cinematics.added.m3h.BariothMoves::rearCrash),
                 move("Ice Roll", DASH, "ice_roll", 6, 20, 260, 0.667).dmg(BeastDamage.Move.CHARGE).a(1.2).n(18).b(2.0).fx(SNOWROCK).hits(slow(2, 1)).runClip("roll_loop").weight(10),
                 move("Fang Charge", DASH, "fang_charge", 8, 24, 240, 0.70).dmg(BeastDamage.Move.CHARGE).a(1.1).n(16).b(2.0).fx(FROST).hits(freeze(2)).runClip("charge_run").weight(10),
-                move("Snow Pounce", LEAP, "snow_pounce", 8.5, 20, 300, 0.38).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)).knock(0.4, 0.3).weight(12).then("Sabre Stab", 0.35),
+                move("Snow Pounce", LEAP, "snow_pounce", 8.5, 20, 300, 0.38).air(0.38, 0.73).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)).knock(0.4, 0.3).weight(12).then("Sabre Stab", 0.35),
                 move("Snow Fling", CUSTOM, "snow_fling", 5, 22, 240, 0.4348).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.BariothMoves::snowFling),
                 move("Ice Shards", VOLLEY, "ice_shards", 7, 24, 230, 0.4167).dmg(BeastDamage.Move.SHOT).n(3).a(1.2).b(12).from(MOUTH).fx(SNOWROCK).hits(freeze(2)).weight(10),
                 move("Glacier Line", ERUPT, "glacier_line", 6.5, 18, 280, 0.40).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(SNOWROCK).hits(freeze(2)).weight(10)
@@ -161,7 +161,7 @@ public final class BeastKits {
                         .start(com.groid.cinematics.added.m3h.BariothMoves::quake));
         kit(BasariosEntity.class,
                 move("Rolling Crush", DASH, "basariosattack2", 7, 18, 300, 0.30).dmg(BeastDamage.Move.CHARGE).a(0.7).n(20).b(2.8).fx(ROCK).hits(slow(2, 1)).runClip("run"),
-                move("Rock Leap", LEAP, "leap", 8, 22, 260, 0.37).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(ROCK).knock(0.4, 0.3).weight(10),
+                move("Rock Leap", LEAP, "leap", 8, 22, 260, 0.37).air(0.38, 0.6).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(ROCK).knock(0.4, 0.3).weight(10),
                 move("Quake Cry", RAIN, "basariosroar", 4, 22, 340, 0.28).dmg(BeastDamage.Move.STRIKE).n(7).a(6.5).b(2.6).fx(ROCK),
                 move("Wing Slam", SHOCK, "basariosattack3", 0, 7.5, 240, 0.66).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(TARGET).fx(ROCK),
                 // GROID 0.262 (tools/basarios_anims.py, docs/beasts/BASARIOS.md): ADDITIONS beside the mod's own three (its attack, wild-assault and projectile
@@ -221,7 +221,7 @@ public final class BeastKits {
         // real thing (the ground's blocks, the mod's own thunderbolt and Shock Shield: KhezuMoves)
         kit(KhezuEntity.class,
                 // the mod's own four (kept, retargeted onto the re-rig; its attack, wild-assault and shockball procedures run too)
-                move("Static Leap", LEAP, "leap", 7, 18, 280, 0.45).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)).knock(0.4, 0.3),
+                move("Static Leap", LEAP, "leap", 7, 18, 280, 0.45).air(0.33, 0.68).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)).knock(0.4, 0.3),
                 move("Shock Rush", DASH, "khezuattack3", 6, 16, 260, 0.56).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(1.8).fx(SPARK).hits(shock(2)).knock(0.5, 0.3),
                 move("Thunder Bolts", VOLLEY, "khezuprojectile", 6, 24, 240, 0.84).dmg(BeastDamage.Move.SHOT).n(3).a(1.0).b(12).fx(SPARK).hits(shock(3)),
                 move("Thunder Nova", SHOCK, "khezuattack4", 0, 8, 260, 0.78).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(BODY).fx(SPARK).hits(shock(3)),
@@ -236,7 +236,7 @@ public final class BeastKits {
                 move("Pale Stamp", STRIKE, "stamp", 0, 5, 200, 0.4).dmg(BeastDamage.Move.SLAM).zones("right_leg", "left_leg", "body").a(2.0).arc(5, 180).n(14).trunk().knock(1.0, 0.5).shake(1.0F).weight(8).run(com.groid.cinematics.added.m3h.KhezuMoves::stamp).hits(shock(2)),
                 move("Belly Flop", STRIKE, "belly_flop", 0, 8, 260, 0.482).dmg(BeastDamage.Move.SLAM).zones("body", "right_arm", "left_arm", "right_wing", "left_wing", "head").a(1.6).arc(7, 70).front().n(6).trunk().knock(2.0, 0.7).shake(1.3F).weight(8).run(com.groid.cinematics.added.m3h.KhezuMoves::flop).hits(shock(3)),
                 // far
-                move("Arc Leap", LEAP, "arc_leap", 7, 18, 280, 0.327).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)),
+                move("Arc Leap", LEAP, "arc_leap", 7, 18, 280, 0.327).air(0.327, 0.91).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)),
                 move("Shock Charge", DASH, "rush", 6, 16, 260, 0.714).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(1.8).runClip("g_gallop").fx(SPARK).hits(shock(2)),
                 move("Spark Spit", CUSTOM, "spit", 6, 24, 240, 0.432).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.KhezuMoves::spit),
                 // repositioning
