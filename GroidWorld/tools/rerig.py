@@ -221,8 +221,34 @@ def nargacuga(check):
         print('saved', g.path)
 
 
+def nargacuga2(check):
+    """Nargacuga, round 2 (owner, 2026-11-14: "never bend the body or the head"): a three-piece spine (chest, body, hips: it arches, curls
+    and bends side to side; the hind legs and tail ride the hips) and a two-piece neck (neck, neck2: the head curls down and round). Cubes are
+    cut in their own frame, so the halves keep their pivot and rotation and the rest pose is unchanged."""
+    g = Geo(os.path.join(RES, 'geo/m3h/nargacugaremaster.geo.json'))
+    if g.has('hips'):
+        print('already re-rigged')
+        return
+    # the spine: the long belly cube cut where the chest bends; the hip block, legs and tail onto a new hips bone
+    g.set_pivot('chest', [0, 31, -12])
+    g.split_cube('body', 0, 'z', -12, low_to='chest')
+    g.add('hips', 'body', [0, 30, 6])
+    hip = next(i for i, c in enumerate(g.bone('body')['cubes']) if c['origin'][2] == -3)
+    g.move_cube('body', hip, 'hips')
+    for b in ('rightleg', 'leftleg', 'tail'):
+        g.reparent(b, 'hips')
+    # the neck: cut at its middle, the front half and the head on neck2
+    g.add('neck2', 'neck', [0, 28, -52])
+    g.split_cube('neck', 0, 'z', -52, low_to='neck2')
+    g.reparent('head', 'neck2')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

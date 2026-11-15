@@ -285,6 +285,23 @@ root hundreds of pixels (leaps inside the clip), stood the body vertical, spun i
 (px, the body lunges in the clip; negative is forward on a -Z model), `rooty` (a leap), `rootyaw` (a whole-body turn), `rootpitch` with
 `rooty` (a flip about its middle). Wind-ups and follow-throughs at full joint range, not a few degrees.
 
+### 10.1c The body and the limbs must articulate (owner, 2026-11-14, Nargacuga round 2)
+"You keep the arms in this weird awkward position all the time and never bend the body or the head." What fixed it, for every beast:
+- **A spine of three pieces** (chest / body / pelvis: `Beast(pelvis=...)`), driven by `arch`, `bend`, `curl`; twists and rolls run through
+  it automatically. Every move should use it: coil away before a blow and uncoil into it, hump on landing, stretch in a leap, curl in a flip.
+- **A neck of two pieces** at least (cut the neck cube in its own frame: the halves keep its pivot and rotation, so even a rotated cube cuts
+  exactly).
+- **Limbs solved, not spun.** A strike is a paw arc (`<leg>_x/_y/_z`); the IK folds the elbow. Spinning a forearm bone through 100+ degrees
+  on top of the IK is what looked stuck and awkward. A limb drawn in a sprawl gets the 3D solver (`kind='fore3'`) and a designed home stance.
+- **A flip is a curl**: the spine balled, the head tucked, all four paws drawn in, then opening out to land.
+
+### 10.1d Traps found on Nargacuga
+- **`rear` sank the hind feet** (0.55 px a degree): the root's effective pivot in Blockbench is not the 2D model's. Measure it (pose a pure
+  30 degree pitch, read the paw) and set `beast.rear_lever` (Nargacuga: (-23.6, 53.6)); check a 30 and a 60 degree rear keep the paw at 0.
+- **Low heads and long tails go into the floor**: a 20 degree nod or a 40 degree rear put Nargacuga's jaw or tail tip a block under in 70
+  clips. Run `tools/bb_ground_fix.py <model>` after every generation: it measures every frame in Blockbench and lifts the neck, tail or body
+  by just enough.
+
 ### 10.2 Moves that hit and things that are real (owner, 2026-11-14)
 - **No particle-only attacks.** Fire is a burning blow of the body (the Searing Sweep drags the jaws along the ground: a STRIKE on the head
   zone for 16 ticks, with a flame trail), or it makes a thing: `BlockProp` (added/mhef) draws the game's own block models: chunks of the

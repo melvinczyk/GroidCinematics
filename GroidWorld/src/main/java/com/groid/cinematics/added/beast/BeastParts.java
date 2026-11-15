@@ -97,7 +97,7 @@ public final class BeastParts {
                 p("head", A, 0.15F, "head"), p("body", N, 0, "body"),
                 p("front_legs", N, 0, "rightarm", "lowerrightarm", "leftarm", "lowerleftarm"), p("hind_legs", W, 0, "rightleg", "lowerrightleg", "leftleg", "lowerleftleg"));
         put(NargacugaEntity.class, "geo/" + m + "nargacugaremaster.geo.json", "animations/" + m + "nargacugaremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body"),
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest", "hips"),
                 p("right_blade", A, 0.08F, "rightwingblade1", "rightwingblade2"), p("left_blade", A, 0.08F, "leftwingblade1", "leftwingblade2"),
                 p("right_arm", W, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", W, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
