@@ -269,8 +269,7 @@ public class RathalosEntity extends Monster implements GeoEntity, com.groid.cine
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new com.groid.cinematics.added.beast.BeastGait.Controller(this, "movement", 7, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 7, this::procedurePredicate).setAnimationSpeed(UmCombat.TEMPO)});
+      data.add(new AnimationController[]{com.groid.cinematics.added.beast.BeastAnim.Body.of(this, null)});   // GROID 0.250: the action (BeastAnim); its movement is a blend space (BeastPose)
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

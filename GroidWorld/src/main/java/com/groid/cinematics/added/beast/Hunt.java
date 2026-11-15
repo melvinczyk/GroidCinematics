@@ -5,7 +5,6 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
@@ -140,7 +139,7 @@ public final class Hunt {
         int sentAct = -1, sentLimp = -1, sentFlags = -1;
     }
 
-    private static final Map<Entity, State> STATES = new WeakHashMap<>();
+    private static final Map<Entity, State> STATES = BeastMaps.weak();
 
     public static State state(Entity e) {
         return STATES.computeIfAbsent(e, k -> new State());
@@ -361,20 +360,21 @@ public final class Hunt {
         if (p == null) return;
         s.clip = clip;
         s.clipStart = mob.tickCount;
-        BeastKit.play(mob, p.pre() + clip);
-        try {
-            mob.getClass().getField("animationprocedure").set(mob, p.pre() + clip);   // the server's copy, for the zones
-        } catch (ReflectiveOperationException ignored) {}
+        BeastAnim.action(mob, p.pre() + clip);   // the state machine: the client plays it, the zones follow it
+    }
+
+    private static String p0(Mob mob) {
+        Profile p = profile(mob);
+        return p == null ? "" : p.pre();
     }
 
     private static void end(ServerLevel level, Mob mob, State s) {
         var slow = mob.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
         if (slow != null && slow.getAmplifier() == 12) mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         s.act = Act.FIGHT;
+        String was = s.clip == null ? null : p0(mob) + s.clip;
         s.clip = null;
-        try {
-            mob.getClass().getField("animationprocedure").set(mob, "empty");
-        } catch (ReflectiveOperationException ignored) {}
+        if (was != null && was.equals(BeastAnim.current(mob))) BeastAnim.stop(mob);   // its own reaction only, never a move begun since
         dirty(mob);
     }
 
@@ -683,7 +683,7 @@ public final class Hunt {
 
     // ------------------------------------------------------------------------------------------------------------------------ sync
 
-    private static final java.util.Set<Entity> DIRTY = java.util.Collections.newSetFromMap(new WeakHashMap<>());
+    private static final java.util.Set<Entity> DIRTY = BeastMaps.weakSet();
 
     public static void markDirty(Entity e) {
         dirty(e);

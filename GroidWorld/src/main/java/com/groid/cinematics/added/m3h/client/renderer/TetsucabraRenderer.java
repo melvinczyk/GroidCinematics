@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class TetsucabraRenderer extends GeoEntityRenderer<TetsucabraEntity> {
    public TetsucabraRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new TetsucabraModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.BeastPose.Layer<>(this));   // GROID 0.250: its pose (movement blend space, action, look), first
       this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 2.7F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk's width (was the whole wingspan and tail)
    }

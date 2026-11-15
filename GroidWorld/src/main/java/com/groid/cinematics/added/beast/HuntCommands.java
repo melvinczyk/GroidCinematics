@@ -35,8 +35,14 @@ public final class HuntCommands {
             var ce = cl == null ? null : cl.getEntity(m.getId());
             if (!(ce instanceof Mob cm)) return "no client copy";
             String[] g = BeastGait.current(cm);
+            if (c.getInput().endsWith("pose")) return "pose " + BeastPose.describe(cm) + " action " + BeastAnim.current(cm);
             return String.format(java.util.Locale.ROOT, "client gait %s clip %s proc %s pos %.2f,%.2f yaw %.0f | server pos %.2f,%.2f nav %s", BeastGait.describe(cm),
                     g == null ? "-" : g[0], BeastParts.playing(cm), cm.getX(), cm.getZ(), cm.yBodyRot, m.getX(), m.getZ(), m.getNavigation().isDone() ? "done" : "moving");
+        })));
+        h.then(Commands.literal("pose").executes(c -> say(c, m -> {   // the client's blend space: the slots with weight, the action's weight, the look
+            var cl = net.minecraft.client.Minecraft.getInstance().level;
+            var ce = cl == null ? null : cl.getEntity(m.getId());
+            return ce instanceof Mob cm ? "pose " + BeastPose.describe(cm) + " action " + BeastAnim.current(cm) : "no client copy";
         })));
         h.then(Commands.literal("gaitlog").executes(c -> {
             BeastGait.LOG = !BeastGait.LOG;

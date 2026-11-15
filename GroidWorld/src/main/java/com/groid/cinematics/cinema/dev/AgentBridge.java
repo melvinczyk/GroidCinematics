@@ -127,7 +127,13 @@ final class AgentBridge {
             }
             case "ent": return onServer(p -> ent(p, Integer.parseInt(arg)));
             case "shot": return shot(mc, arg);
-            case "close": return onClient(() -> { mc.setScreen(null); return "closed"; });   // any open screen (a book, a menu) shut
+            case "close": return onClient(() -> { mc.setScreen(null); return "closed"; });
+            case "respawn": return onClient(() -> {   // a test player killed by what it was testing: back up, the death screen shut
+                if (mc.player == null || !mc.player.isDeadOrDying()) return "alive";
+                mc.player.respawn();
+                mc.setScreen(null);
+                return "respawned";
+            });   // any open screen (a book, a menu) shut
             case "reload": {
                 CompletableFuture<Void> f = onClient(mc::reloadResourcePacks);
                 f.get(300, TimeUnit.SECONDS);

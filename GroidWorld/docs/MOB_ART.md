@@ -238,6 +238,27 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
 23. **Hunt one-shots are authored in real seconds.** The procedure controller plays at the family TEMPO (1.7): the generator stretches one-shots
     by it (role `tempo`), never loops (they play on the movement controller). Server-side timing uses `Hunt.ticks` (file seconds / tempo).
 
+24. **An entity-keyed `WeakHashMap` is shared by the server and the client in single player.** `Entity.equals`/`hashCode` compare the network
+    id, and the client copy has the server's id: one map entry for both sides, written from two threads. *Hit:* `BeastGait` (the client read the
+    server's last position against its own lagging one: a beast walking forward measured as backing up, `g_back` pinned at 0.4, the clip
+    flipping every tick: 592 clip changes in a 40 s Anjanath fight, 76 after) and `Hunt` (client sync packets rewound the server's act and its
+    start tick). *Fix:* `BeastMaps.weak()` (Guava `MapMaker().weakKeys()`: identity keys, concurrent) for every per-entity map in `added/beast`.
+    *Check:* any new `Map<Entity|Mob|LivingEntity, ...>` uses `BeastMaps`.
+25. **A frame with no controller on the bones pops toward the rest pose.** GeckoLib eases undriven bones to rest over `getBoneResetTime()`
+    (default 1 tick). *Hit:* the end of every move, the frame before the movement controller took over. *Fix:* `BeastPartsHolder`/`KotmBeast`
+    return `BeastGait.BONE_RESET` (5); the blend space (27) drives movement with no controller at all.
+26. **A beast's action is the server's state, start to end.** The old path sent a bare clip name the server cleared to "undefined" 3 ticks
+    later; the client was never told when the server freed the body (a move's end, a cancel, a flinch), so it slid on in the attack pose, and a
+    repeat inside 3 ticks was lost. *Fix:* `BeastAnim`: `action`/`stop` on the server, synced as `clip|serial` and never cleared, ended at the
+    clip's own length; one `Body` controller plays it. Start every action through `BeastKit.play`/`Hunt.play` (they call `BeastAnim.action`).
+27. **Movement is a blend space, not a clip switch; the look is chosen on the client.** Picking one of ~11 movement clips per tick, each at a
+    rate re-read every tick, is the "animations fighting" look. *Fix:* `BeastPose` (a render layer, first in each converted renderer): every
+    movement clip weighted by the smoothed body motion, eased, on one stride phase with a per-clip sync marker; the action cross-faded over it;
+    the look last. Two traps it hit: (a) a bone no movement clip keys must start from its bind or the action's pose, never the bone's current
+    value (that is our own last frame: the head added its look onto itself, -16 rad); (b) the synced head yaw flips on the server (the move
+    engine snaps it to the body, the look control turns it to the target), so the look picks its own target on the client and wraps the angle.
+    *Check:* `/groid beast gaitlog` on, fight 30 s: `[pose]` lines show `frozen 0/n`, and every `jump` over 0.6 is inside an action (`act 1.00`).
+
 ## Repainting a host (wave 3, 2026-11-13/14: what the owner accepted after three rejected rounds)
 
 Rejected: a host left in its own paint ("lazy"), a host re-hued into one set colour ("washed out", "muddy"), props of plain boxes and

@@ -226,9 +226,8 @@ public class BulldromeEntity extends Monster implements GeoEntity, com.groid.cin
    }
 
    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-      data.add(new AnimationController[]{new com.groid.cinematics.added.beast.BeastGait.Controller(this, "movement", 4, this::movementPredicate)});
+      data.add(new AnimationController[]{com.groid.cinematics.added.beast.BeastAnim.Body.of(this, null)});   // GROID 0.250: the action (BeastAnim); its movement is a blend space (BeastPose)
       data.add(new AnimationController[]{new AnimationController(this, "attacking", 4, this::attackingPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

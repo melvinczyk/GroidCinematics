@@ -4,7 +4,6 @@ import com.groid.cinematics.added.m3h.entity.*;
 import com.groid.cinematics.added.unnamed.entity.*;
 import java.util.IdentityHashMap;
 import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -112,12 +111,39 @@ public final class BeastGait {
         return f != null && f[i] != null ? f[i] : calm;
     }
 
+    /** GROID: its fight look's clip (its own aggro idle or walk) if it has one and is fighting, else {@code calm} ({@code i}: 0 idle, 1 walk). */
+    public static String fightLook(Mob e, String calm, int i) {
+        return look(e, calm, i);
+    }
+
+    /** GROID (client): how its body moves, smoothed: ahead and aside (blocks a tick, + its right), turning (degrees a tick, + clockwise). */
+    public static double[] motion(Entity e) {
+        double[] st = state(e);
+        return new double[] {st[0], st[1], st[2]};
+    }
+
+    /** GROID: the loop that stands in for its legs (flight, swimming), or null. */
+    public static String ownLoop(Entity e) {
+        if (e instanceof OwnLoop o) return o.ownLoop();
+        if (e instanceof com.groid.cinematics.added.kotm.KotmBeast kb) return kb.ownLoopPlaying();
+        return null;
+    }
+
     public static Gait of(Entity e) {
         return e == null ? null : GAITS.get(e.getClass());
     }
 
     /** The generated clips' natural speeds, as a share of its walk's (tools/gen_beast_anims.py: their strides and cadences against the walk's). */
     private static final double TROT_K = 1.8, STRAFE_K = 0.6, BACK_K = 0.7, TURN_K = 0.5;
+    /**
+     * GROID: the slowest a stepping clip plays. It was 0.4: a body easing up from a stop (a beast coming out of a move at 1-2 blocks a second on a 6
+     * block-a-second walk) stepped at 2.5 and its planted feet slid under it (20 GLIDE ticks in a 40 s Anjanath fight, all slow circling).
+     */
+    static final double MIN_RATE = 0.2;
+    /** GROID: ticks for bones no controller drives to ease back to rest (BeastParts.BeastPartsHolder#getBoneResetTime). */
+    public static final double BONE_RESET = 5;
+    /** GROID: the blend between two moving loops that do not share one stride (its own walk and a generated trot): short, so the legs never freeze mid-step. */
+    static final int LOOP_BLEND = 3;
 
     // ------------------------------------------------------------------------------------------------------------------------ server
 
@@ -161,17 +187,17 @@ public final class BeastGait {
      * Per beast, client: [0] ahead, [1] aside (blocks a tick, + its right), [2] turn (degrees a tick, + clockwise), all smoothed; [3] the clip state;
      * [4] [5] its last x and z, [6] its last body yaw, [7] whether those are set; [8] its idle variant, [9] the tick it is chosen again.
      */
-    private static final Map<Entity, double[]> STATE = new WeakHashMap<>();
+    private static final Map<Entity, double[]> STATE = BeastMaps.weak();
 
     private static double[] state(Entity e) {
         return STATE.computeIfAbsent(e, k -> new double[14]);
     }
 
     /** Last clip named by {@link #current}, per entity (server and client each their own), to restart its clock on a change. */
-    private static final Map<Entity, String> CLIP = new WeakHashMap<>();
+    private static final Map<Entity, String> CLIP = BeastMaps.weak();
     /** Dev: log each movement clip change on the client ({@code /groid beast gaitlog}). */
     public static volatile boolean LOG;
-    private static final Map<Entity, String> VIS = new WeakHashMap<>();
+    private static final Map<Entity, String> VIS = BeastMaps.weak();
 
     /**
      * GROID (the Hunt): the movement clip it is on and how far into it (seconds, as a string), on either side, so the hit zones step with the legs:
@@ -231,9 +257,10 @@ public final class BeastGait {
                     org.apache.logging.log4j.LogManager.getLogger("gait").info("[visclip] " + e.getId() + " t" + e.tickCount + " " + vis.substring(vis.lastIndexOf('.') + 1));
                 }
             }
+            if (LOG && e.level().isClientSide()) org.apache.logging.log4j.LogManager.getLogger("gait").info("[pose] " + e.getId() + " t" + e.tickCount + " " + BeastPose.describe(m) + " action " + BeastAnim.current(m));
             if (LOG && e.level().isClientSide() && "empty".equals(BeastParts.playing(e))) {   // dev: every tick the legs show, and whether they keep up
                 double bps = Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0, r = rate(e);
-                boolean glide = bps > 0.8 && (r >= 2.39 || r <= 0.41 || c.endsWith("idle") || c.contains("g_idle"));
+                boolean glide = bps > 0.8 && (r >= 2.39 || r <= MIN_RATE + 0.01 || c.endsWith("idle") || c.contains("g_idle"));
                 double mv = Math.toDegrees(Math.atan2(-(e.getX() - st[4] + 1e-9), e.getZ() - st[5] + 1e-9));
                 org.apache.logging.log4j.LogManager.getLogger("gait").info(String.format(java.util.Locale.ROOT, "[gaittick] %d %s %.1f %.2f%s yRot %.0f body %.0f head %.0f st0 %.3f st1 %.3f", e.getId(),
                         c.substring(c.lastIndexOf('.') + 1), bps, r, glide ? " GLIDE" : "", Mth.wrapDegrees(e.getYRot()), Mth.wrapDegrees(e.yBodyRot), Mth.wrapDegrees(e.getYHeadRot()), st[0], st[1]));
@@ -380,7 +407,7 @@ public final class BeastGait {
                 double[] s = state(e);
                 double bps = Math.sqrt(s[0] * s[0] + s[1] * s[1]) * 20.0;
                 double k = hg.endsWith("g_gallop") ? GALLOP_K : hg.endsWith("g_prowl") ? PROWL_K : CIRCLE_K;
-                return Mth.clamp(bps / (g.walkSpeed() * k), 0.4, 2.4);
+                return Mth.clamp(bps / (g.walkSpeed() * k), MIN_RATE, 2.4);
             }
         }
         if (e instanceof OwnLoop o && o.ownLoop() != null) return 1.0;
@@ -392,7 +419,7 @@ public final class BeastGait {
             int gear = (int) st[3];
             boolean moving = gear == WALK || gear == TROT || gear == RUN || gear == STRAFE_L || gear == STRAFE_R || gear == BACKSTEP;
             if (hs.act == Hunt.Act.DOWN || hs.act == Hunt.Act.SLEEP || hs.act == Hunt.Act.BED || !moving || hs.limp == 0) return 1.0;
-            return Mth.clamp(Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0 / (walk * (gear == RUN || gear == TROT ? 1.6 : 0.8)), 0.4, 2.4);
+            return Mth.clamp(Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0 / (walk * (gear == RUN || gear == TROT ? 1.6 : 0.8)), MIN_RATE, 2.4);
         }
         switch ((int) st[3]) {
             case WALK -> r = st[0] * 20.0 / walk;
@@ -406,7 +433,7 @@ public final class BeastGait {
             }
             default -> r = 1.0;
         }
-        return Mth.clamp(r, 0.4, 2.4);
+        return Mth.clamp(r, MIN_RATE, 2.4);
     }
 
     /**
@@ -437,7 +464,7 @@ public final class BeastGait {
             String next = raw == null || raw.getAnimationStages().isEmpty() ? null : raw.getAnimationStages().get(0).animationName();
             if (next != null && !next.equals(this.playing)) {
                 boolean stride = stride(this.playing) && stride(next);
-                this.transitionLength = stride ? 0 : this.baseTransition;
+                this.transitionLength = stride ? 0 : moving(this.playing) && moving(next) ? Math.min(LOOP_BLEND, this.baseTransition) : this.baseTransition;
                 this.carry = stride ? this.phase : -1;
                 this.carryTo = stride ? next : null;
                 this.playing = next;
@@ -452,6 +479,14 @@ public final class BeastGait {
             String c = n.substring(i);
             return c.equals("g_trot") || c.startsWith("g_strafe") || c.equals("g_back") || c.startsWith("g_turn") || c.equals("g_prowl")
                     || c.startsWith("g_circle") || c.equals("g_gallop") || c.startsWith("g_limp");
+        }
+
+        /** A loop the feet travel on: the stepping set, or the beast's own walk, run, sprint or swim. */
+        static boolean moving(String n) {
+            if (n == null) return false;
+            if (stride(n)) return true;
+            String c = n.substring(n.lastIndexOf('.') + 1).toLowerCase(java.util.Locale.ROOT);
+            return c.startsWith("walk") || c.startsWith("run") || c.startsWith("sprint") || c.startsWith("swim") || c.startsWith("charge_running");
         }
 
         @Override

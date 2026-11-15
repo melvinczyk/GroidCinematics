@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -273,12 +272,16 @@ public final class BeastKit {
         com.groid.cinematics.added.kotm.fx.KotmFx.shake(level, at, 40F, magnitude, 10);
     }
 
-    private static final Map<Entity, State> STATES = new WeakHashMap<>();
+    private static final Map<Entity, State> STATES = BeastMaps.weak();
     private static final Map<Class<?>, Method> SET_ANIM = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static final Map<Class<?>, Def> ALERT = new java.util.concurrent.ConcurrentHashMap<>();
 
     static void play(Entity e, String clip) {
+        if (!e.level().isClientSide()) {   // GROID 0.250: the state machine (BeastAnim) owns the action, start to end
+            BeastAnim.action(e, clip);
+            return;
+        }
         try {
             Method m = SET_ANIM.computeIfAbsent(e.getClass(), c -> {
                 try {
@@ -463,11 +466,7 @@ public final class BeastKit {
 
     /** The server's copy of the playing clip is only ever set (by the animation sync), never cleared: without this a clip played twice in a row never restarts its zones. */
     private static void clearAnim(Entity e) {
-        try {
-            e.getClass().getField("animationprocedure").set(e, "empty");
-        } catch (ReflectiveOperationException ignored) {
-            // no such field: nothing to clear
-        }
+        BeastAnim.stop(e);   // GROID 0.250: the client is told too: it stops the clip the tick the body is free
     }
 
     /** A move's tracking turn, no faster than its body comes round: 105 / length degrees a tick (4-14). GROID 0.199: a 27-block beast swung 14. */

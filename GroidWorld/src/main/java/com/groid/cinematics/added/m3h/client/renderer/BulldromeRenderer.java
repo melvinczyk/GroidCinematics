@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class BulldromeRenderer extends GeoEntityRenderer<BulldromeEntity> {
    public BulldromeRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new BulldromeModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.BeastPose.Layer<>(this));   // GROID 0.250: its pose (movement blend space, action, look), first
       this.shadowRadius = 1.1F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 

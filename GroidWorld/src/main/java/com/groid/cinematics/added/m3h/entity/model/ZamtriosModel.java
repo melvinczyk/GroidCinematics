@@ -22,12 +22,7 @@ public class ZamtriosModel extends GeoModel<ZamtriosEntity> {
    }
 
    public void setCustomAnimations(ZamtriosEntity animatable, long instanceId, AnimationState animationState) {
-      CoreGeoBone head = this.getAnimationProcessor().getBone("head");
-      if (head != null) {
-         EntityModelData entityData = (EntityModelData)animationState.getData(DataTickets.ENTITY_MODEL_DATA);
-         head.setRotX(entityData.headPitch() * ((float)Math.PI / 180F));
-         head.setRotY(entityData.netHeadYaw() * ((float)Math.PI / 180F));
-      }
+      // GROID 0.250: its look is BeastPose's last layer (added along the neck, wrapped, eased); set here it replaced the head's own animation
 
    }
 }
