@@ -9141,6 +9141,8 @@
 1	anjanath.geo.json
 1	anjanath_no_nostril
 2	anka.
+1	ankleleft
+1	ankleright
 2	annihilate
 1	annihilating
 1	annihilation pursuer
@@ -14122,8 +14124,8 @@
 1	feeling
 7	feelings
 3	feet
-2	feetleft
-2	feetright
+3	feetleft
+3	feetright
 6	feint
 3	fell
 1	fell or left
@@ -20141,7 +20143,7 @@
 1	nearly all
 428	neck
 279	neck1
-103	neck2
+104	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -22285,7 +22287,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-38	run
+39	run
 1	run along
 2	run charge attack
 1	run_end
@@ -25332,6 +25334,12 @@
 71	toe_4
 71	toe_5
 71	toe_6
+1	toe_in_l
+1	toe_in_r
+1	toe_mid_l
+1	toe_mid_r
+1	toe_out_l
+1	toe_out_r
 1	toffee
 1	toggle
 2	token_type_ids
