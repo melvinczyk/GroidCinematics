@@ -19,6 +19,7 @@ LEGS = [br.Leg('lh', ['leftleg', 'lowerleftleg', 'leftfoot'], 'l', 'hind', 'ik',
         br.Leg('lf', ['leftarm', 'lowerleftarm', 'lefthand'], 'l', 'fore', 'ik', 'back'),
         br.Leg('rf', ['rightarm', 'lowerrightarm', 'righthand'], 'r', 'fore', 'ik', 'back')]
 N = br.Beast(GEO, 1.0, LEGS, 'body', 'chest', ['neck', 'neck2'], 'head', 'jaw', ['tail', 'tail2'], pelvis='pelvis')
+N.base_crouch = 4   # px: the legs are never fully straight (a straight leg is an IK singularity: a small lift swings the short thigh 60 degrees in one key)
 SWAP = {'lh': 'rh', 'lf': 'rf'}
 FX = ['specialfx1', 'specialfx2', 'specialfx3']   # the source's ground patch, claw slashes and falling shards
 
@@ -114,32 +115,40 @@ def flare1(L_beats, side, k=1.0):
 
 # ------------------------------------------------------------------------------------------------------------------------ movement
 
+STRIDE_PX = 20.0   # the stance travel a Blangonga leg (16 px long) can make: cycle <= STRIDE_PX / (16 x speed x duty); the foot's lift <= 45% of the leg
+
+
+def _g(N_, length, bps, duty, lift, *a, **k):
+    """br.gait with the cycle and the lift fitted to this beast's leg length (BEAST_PLAYBOOK: the limb spaz)."""
+    return br.gait(N_, min(length, STRIDE_PX / (16.0 * bps * duty)), bps, duty, max(2, min(lift, 7)), *a, **k)
+
+
 def movement():
     m = {}
-    m['walk'] = br.gait(N, 1.5, WALK, 0.68, 7, WALK_SEQ, drop=3, bob=1.0, roll=3, head_low=4, tail_amp=4, tail_lift=2, spine=5)
-    m['g_prowl'] = br.gait(N, 2.4, WALK * 0.55, 0.76, 5, WALK_SEQ, drop=3, bob=0.5, roll=2, head_low=10, tail_amp=2, tail_lift=-3, spine=5)   # the stalk
-    m['g_trot'] = br.gait(N, 0.78, WALK * 1.8, 0.5, 9, TROT_SEQ, drop=4, lean=2, bob=1.4, roll=3, head_low=6, tail_amp=3, spine=3)
-    m['g_gallop'] = br.gait(N, 0.56, WALK * 2.9, 0.36, 12, GALLOP_SEQ, drop=4, lean=4, bob=2.4, roll=2, head_low=8, tail_amp=2, tail_lift=0, flex=6, spine=2)
-    m['run'] = br.gait(N, 0.5, 10.0, 0.3, 12, GALLOP_SEQ, drop=3, lean=4, bob=2.0, roll=2.5, head_low=8, tail_amp=1.5, flex=4)   # a bear's lumbering lope, not a cat's bound
+    m['walk'] = _g(N, 1.5, WALK, 0.68, 7, WALK_SEQ, drop=3, bob=1.0, roll=3, head_low=4, tail_amp=4, tail_lift=2, spine=5)
+    m['g_prowl'] = _g(N, 2.4, WALK * 0.55, 0.76, 5, WALK_SEQ, drop=3, bob=0.5, roll=2, head_low=10, tail_amp=2, tail_lift=-3, spine=5)   # the stalk
+    m['g_trot'] = _g(N, 0.78, WALK * 1.8, 0.5, 9, TROT_SEQ, drop=4, lean=2, bob=1.4, roll=3, head_low=6, tail_amp=3, spine=3)
+    m['g_gallop'] = _g(N, 0.56, WALK * 2.9, 0.36, 12, GALLOP_SEQ, drop=4, lean=4, bob=2.4, roll=2, head_low=8, tail_amp=2, tail_lift=0, flex=6, spine=2)
+    m['run'] = _g(N, 0.5, 10.0, 0.3, 12, GALLOP_SEQ, drop=3, lean=4, bob=2.0, roll=2.5, head_low=8, tail_amp=1.5, flex=4)   # a bear's lumbering lope, not a cat's bound
     m['sprint'] = m['run']
-    m['g_back'] = br.gait(N, 1.8, WALK * 0.7, 0.68, 6, WALK_SEQ, back=True, drop=6, lean=-2, head_low=6, tail_amp=4, tail_lift=3)
+    m['g_back'] = _g(N, 1.8, WALK * 0.7, 0.68, 6, WALK_SEQ, back=True, drop=6, lean=-2, head_low=6, tail_amp=4, tail_lift=3)
     for name, d in (('g_strafe_l', -1), ('g_strafe_r', 1)):   # a cat's side-step: low, the head turned in on its prey
         def ex(c, t, p, d=d):
             c.add('neck', 'rotation', t, 1, -16 * d)
             c.add('neck2', 'rotation', t, 1, -10 * d)
-        m[name] = br.gait(N, 1.5, 0.4, 0.64, 7, TROT_SEQ, drop=2, bob=1.2, roll=4, head_low=8, tail_amp=6, tail_lift=2, extra=ex)
+        m[name] = _g(N, 1.5, 0.4, 0.64, 7, TROT_SEQ, drop=2, bob=1.2, roll=4, head_low=8, tail_amp=6, tail_lift=2, extra=ex)
     for name, d in (('g_turn_l', -1), ('g_turn_r', 1)):
         def ex(c, t, p, d=d):
             c.add('chest', 'rotation', t, 1, 10 * d)
             c.add('neck', 'rotation', t, 1, 16 * d)
             c.add('neck2', 'rotation', t, 1, 10 * d)
-        m[name] = br.gait(N, 1.4, 0.5, 0.62, 6, TROT_SEQ, drop=3, bob=0.8, roll=2, tail_amp=6, extra=ex)
+        m[name] = _g(N, 1.4, 0.5, 0.62, 6, TROT_SEQ, drop=3, bob=0.8, roll=2, tail_amp=6, extra=ex)
     for name, d in (('g_circle_l', -1), ('g_circle_r', 1)):   # circling its prey: shoulders up, head low and turned in
         def ex(c, t, p, d=d):
             c.add('neck', 'rotation', t, 1, -22 * d)
             c.add('neck2', 'rotation', t, 1, -12 * d)
-        m[name] = br.gait(N, 1.6, WALK * 0.8, 0.66, 6, WALK_SEQ, drop=3, bob=0.9, roll=3, head_low=12, tail_amp=6, tail_lift=3, extra=ex)
-    m['g_wade'] = br.gait(N, 2.0, WALK * 0.7, 0.66, 14, WALK_SEQ, drop=-2, lean=-3, head_low=-6, tail_amp=6, tail_lift=10)
+        m[name] = _g(N, 1.6, WALK * 0.8, 0.66, 6, WALK_SEQ, drop=3, bob=0.9, roll=3, head_low=12, tail_amp=6, tail_lift=3, extra=ex)
+    m['g_wade'] = _g(N, 2.0, WALK * 0.7, 0.66, 14, WALK_SEQ, drop=-2, lean=-3, head_low=-6, tail_amp=6, tail_lift=10)
     return m
 
 
@@ -389,9 +398,9 @@ def roar(H, L, rear=1.0):
 def hunt():
     h = {}
     for leg, nm in (('lh', 'g_limp_hind_l'), ('rh', 'g_limp_hind_r'), ('lf', 'g_limp_fore_l'), ('rf', 'g_limp_fore_r')):
-        h[nm] = br.gait(N, 1.8, WALK * 0.8, 0.66, 6, WALK_SEQ, limp=leg, drop=4, head_low=8, roll=5, bob=1.0, tail_amp=5)
-    h['g_limp_run'] = br.gait(N, 0.9, WALK * 1.8, 0.5, 8, TROT_SEQ, limp='rh', drop=4, lean=4, head_low=8, roll=5, bob=2, tail_amp=4)
-    h['g_limp_heavy'] = br.gait(N, 2.2, WALK * 0.6, 0.68, 5, WALK_SEQ, limp='rh', drop=5, head_low=14, roll=6, bob=1.2, tail_amp=2, tail_lift=-8)
+        h[nm] = _g(N, 1.8, WALK * 0.8, 0.66, 6, WALK_SEQ, limp=leg, drop=4, head_low=8, roll=5, bob=1.0, tail_amp=5)
+    h['g_limp_run'] = _g(N, 0.9, WALK * 1.8, 0.5, 8, TROT_SEQ, limp='rh', drop=4, lean=4, head_low=8, roll=5, bob=2, tail_amp=4)
+    h['g_limp_heavy'] = _g(N, 2.2, WALK * 0.6, 0.68, 5, WALK_SEQ, limp='rh', drop=5, head_low=14, roll=6, bob=1.2, tail_amp=2, tail_lift=-8)
 
     def bleed(c, t, p):
         br_ = br.stand(N, c, t, crouch=8, shift=-0.7, breathe=2.4, rate=1.8, arch=10, bend=-8)
@@ -938,6 +947,51 @@ def ice_barrage_raw(H, L):
                               ('jaw', 'rotation', 0, [(0, 0), (H - 0.3, 40), (th[-1], 60), (L - 0.2, 0)]), ('head', 'rotation', 0, [(0, 0), (H, -10), (th[-1], 10), (L - 0.2, 0)])])
 
 
+def snowball_roll(H, L):
+    """Snowball Roll (signature): it drops onto its fore paws and scoops snow into a lump, rolling it under its chest in great circles (the paws going round),
+    heaves up with it on its hind legs and hurls it; the whole body follows the throw."""
+    a, b = 0.25, H - 0.55
+    out = pp(L, (a, {'crouch': 14, 'lean': 10, 'neck': 30, 'jaw': 20}), (b, {'crouch': 16, 'lean': 12, 'neck': 34, 'jaw': 24, 'twist': 10}),
+             (H - 0.25, {'rear': 22, 'crouch': 4, 'lean': -10, 'arch': -12, 'neck': -22, 'jaw': 52}),
+             (H, {'rear': 4, 'crouch': 16, 'lean': 16, 'arch': 14, 'neck': 36, 'jaw': 10, 'rootz': -10}, True), (H + 0.6, {'crouch': 6, 'lean': 2, 'neck': 8}), (L - 0.2, {}))
+    for leg, ph in (('lf', 0.0), ('rf', 0.35)):   # the paws go round under it: scoop, push, lift, again
+        out[leg + '_y'] = B((0, 0), *[(a + ph + k * 0.7, 0 if k % 2 == 0 else 26) for k in range(int((b - a) / 0.7) + 1)], (b + 0.15, 30), (H - 0.1, 44), (H, 0), (L, 0))
+        out[leg + '_z'] = B((0, 0), *[(a + ph + k * 0.7, -24 if k % 2 == 0 else 14) for k in range(int((b - a) / 0.7) + 1)], (H - 0.1, 10), (H, -30), (H + 0.5, 0), (L, 0))
+    return out
+
+
+def frostbite_flurry(H, L):
+    """Frostbite Flurry (signature): five claw swipes in a breath, right, left, right, left, then both paws together, the body carried forward on each
+    and the head snapping after; it keeps pressing, never settling between."""
+    hits = [H + 0.34 * i for i in range(5)]
+    poses_ = [(hits[0] - 0.4, {'rear': 6, 'crouch': 8, 'lean': -6, 'neck': -20, 'jaw': 30, 'twist': 14, 'yaw': 16})]
+    for i, t in enumerate(hits):
+        sg = 1 if i % 2 == 0 else -1
+        poses_.append((t, {'crouch': 12, 'lean': 12, 'twist': -22 * sg, 'yaw': -16 * sg, 'neck': 26, 'jaw': 54, 'rootz': -8 - 5 * i}, True))
+        poses_.append((t + 0.17, {'crouch': 8, 'lean': 4, 'twist': 10 * sg, 'yaw': 8 * sg, 'neck': -6, 'jaw': 30}))
+    poses_.append((hits[-1] + 0.7, {'crouch': 6, 'lean': 0, 'twist': 0, 'yaw': 0}))
+    poses_.append((L - 0.2, {}))
+    out = pp(L, *poses_)
+    for i, t in enumerate(hits):
+        out |= arm('r' if i % 2 == 0 else 'l', t - 0.28, t, up=46, z=-38, back=0.12)
+    return out
+
+
+def pin_raw(H, L):
+    """Frost Pin (signature): it leaps onto its prey, comes down with both fists in the slam of its own attack4, and holds them under its paws, mauling:
+    three bites, a rake, then it throws them off."""
+    bites = [H + 0.5 + 0.45 * k for k in range(3)]
+    jaw = [(0, 0), (H - 0.2, 30)] + sum([[(t - 0.15, 60), (t, 6)] for t in bites], []) + [(bites[-1] + 0.5, 40), (L - 0.2, 0)]
+    return br.raw_clip(poses(), L, [(0, {}), (H - 0.5, {'REAR': 0.6}), (H - 0.05, {'REAR': 0.9}), (H + 0.1, {'SLAM': 1.0}), (bites[-1] + 0.6, {'SLAM': 0.7}), (bites[-1] + 1.0, {'REAR': 0.5}), (L - 0.15, {})],
+                       extra=[('jaw', 'rotation', 0, jaw), ('head', 'rotation', 0, [(0, 0), (H + 0.1, 20)] + sum([[(t - 0.15, -14), (t, 24)] for t in bites], []) + [(L - 0.2, 0)])])
+
+
+def glacier_cage_raw(H, L):
+    """Glacier Cage (signature): it rears in its roaring pose, arms wide, and brings both fists down; a ring of ice spears erupts round its prey and closes in."""
+    return br.raw_clip(poses(), L, [(0, {}), (0.6, {'ROAR': 0.7}), (H - 0.5, {'ROAR': 1.0}), (H - 0.06, {'ROAR': 1.0}), (H + 0.1, {'SLAM': 0.9}), (H + 1.0, {'SLAM': 0.5}), (L - 0.2, {})],
+                       extra=[('jaw', 'rotation', 0, [(0, 0), (H - 0.5, 50), (H + 0.1, 70), (L - 0.2, 0)])])
+
+
 def attacks():
     a = {}
     mk(a, 'frost_hook', 1.2, 0.42, claw_swipe(0.42, 1.2, 'r'))        # the generic bear swipe, the mod's hook being slow
@@ -950,6 +1004,12 @@ def attacks():
     mk(a, 'blizzard_spin', 3.4, 0.9, rubble_cyclone(0.9, 3.4))        # the cyclone, throwing ice (BlangongaMoves.blizzard)
     a['ice_barrage'] = ice_barrage_raw(1.5, 3.6)
     HITS['ice_barrage'] = 1.5 / 3.6
+    mk(a, 'snowball_roll', 3.0, 1.9, snowball_roll(1.9, 3.0))
+    mk(a, 'frostbite_flurry', 3.0, 0.6, frostbite_flurry(0.6, 3.0))
+    a['frost_pin'] = pin_raw(0.9, 4.0)
+    HITS['frost_pin'] = 1.0 / 4.0
+    a['glacier_cage'] = glacier_cage_raw(1.5, 3.4)
+    HITS['glacier_cage'] = 1.6 / 3.4
     for nm, d in (('hop_l', -1), ('hop_r', 1)):
         mk(a, nm, 1.2, 0.3, hop(1.2, d))
     mk(a, 'hop_back', 1.2, 0.3, hop(1.2, 0, back=True))

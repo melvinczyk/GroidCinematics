@@ -219,8 +219,8 @@ public final class BeastKits {
                 move("Permafrost Slam", SHOCK, "blangongaattack4", 0, 7, 240, 0.79).dmg(BeastDamage.Move.WAVE).a(7*0.55).from(TARGET).fx(SNOWROCK).hits(freeze(2)),
                 // GROID 0.264 (tools/blangongaremaster_anims.py, docs/beasts/BLANGONGA.md): ADDITIONS beside the mod's own three (its attack, wild-assault procedures run
                 // too); stand-ups blended from its own roar and rear-up poses
-                move("Frost Hook", STRIKE, "frost_hook", 0, 7, 60, 0.350).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm").a(1.0).arc(7, 65).front().turn(12).n(4).knock(0.8, 0.4).weight(16).then("Frost Hook L", 0.4),
-                move("Frost Hook L", STRIKE, "frost_hook_l", 0, 7, 60, 0.350).dmg(BeastDamage.Move.CLAW).zones("left_arm", "right_arm").a(1.0).arc(7, 65).front().turn(12).n(4).knock(0.8, 0.4).weight(12),
+                move("Frost Hook", STRIKE, "frost_hook", 0, 8, 40, 0.350).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm").a(1.0).arc(7, 65).front().turn(12).n(4).knock(0.8, 0.4).weight(20).then("Frost Hook L", 0.55),
+                move("Frost Hook L", STRIKE, "frost_hook_l", 0, 8, 40, 0.350).dmg(BeastDamage.Move.CLAW).zones("left_arm", "right_arm").a(1.0).arc(7, 65).front().turn(12).n(4).knock(0.8, 0.4).weight(12),
                 move("Fang Snap", STRIKE, "fang_snap", 0, 7, 100, 0.278).dmg(BeastDamage.Move.BITE).zones("head", "jaw").a(0.9).arc(7, 45).front().turn(12).n(14).knock(0.6, 0.3).weight(14),
                 move("Hip Check", STRIKE, "hip_check", 0, 5, 90, 0.367).dmg(BeastDamage.Move.SLAM).zones("body", "hips", "right_leg", "left_leg").a(1.4).arc(4.5, 120).trunk().n(4).knock(1.2, 0.4).weight(12),
                 move("Back Kick", STRIKE, "back_kick", 0, 6.5, 100, 0.365).dmg(BeastDamage.Move.SLAM).zones("right_leg", "left_leg", "hips").a(1.2).arc(6.5, 80).behind().n(4).knock(1.4, 0.6).weight(14),
@@ -230,7 +230,12 @@ public final class BeastKits {
                 move("Back Hop", HOP, "hop_back", 0, 10, 100, 0.25).a(1.3).n(0).weight(6).then("Frost Pounce", 0.3),
                 // signatures
                 move("Ice Chunk Barrage", CUSTOM, "ice_barrage", 4, 22, 360, 0.417).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.BlangongaMoves::barrage),
-                move("Blizzard Spin", CUSTOM, "blizzard_spin", 0, 9, 420, 0.265).weight(8).run(com.groid.cinematics.added.m3h.BlangongaMoves::blizzard));
+                move("Blizzard Spin", CUSTOM, "blizzard_spin", 0, 9, 420, 0.265).weight(8).run(com.groid.cinematics.added.m3h.BlangongaMoves::blizzard),
+                move("Snowball Roll", CUSTOM, "snowball_roll", 6, 24, 300, 0.633).front().turn(10).weight(9).run(com.groid.cinematics.added.m3h.BlangongaMoves::snowball),
+                move("Frostbite Flurry", STRIKE, "frostbite_flurry", 0, 7, 140, 0.200).dmg(BeastDamage.Move.COMBO).zones("right_arm", "left_arm").a(1.2).arc(7, 75).front().turn(10).n(62).knock(0.5, 0.3).weight(14),
+                move("Frost Pin", CUSTOM, "frost_pin", 4, 16, 380, 0.250).front().turn(8).weight(7)
+                        .start(com.groid.cinematics.added.m3h.BariothMoves::leapIn).run(com.groid.cinematics.added.m3h.BariothMoves::pinMaul),
+                move("Glacier Cage", CUSTOM, "glacier_cage", 3, 22, 460, 0.471).front().turn(8).weight(7).run(com.groid.cinematics.added.m3h.BlangongaMoves::cage));
         // GROID 0.258 (tools/khezu_anims.py, docs/beasts/KHEZU.md): its own clips on the re-rigged model, one move per idea, every blow its body or a
         // real thing (the ground's blocks, the mod's own thunderbolt and Shock Shield: KhezuMoves)
         kit(KhezuEntity.class,
@@ -365,7 +370,7 @@ public final class BeastKits {
         BeastKit.pace(TetsucabraEntity.class, 24, 60);
         BeastKit.pace(UragaanEntity.class, 30, 70);
         BeastKit.pace(ZamtriosEntity.class, 24, 60);
-        BeastKit.pace(BlangongaEntity.class, 14, 40);   // GROID 0.264: it presses
+        BeastKit.pace(BlangongaEntity.class, 8, 26);   // GROID 0.265: it never stops pressing (owner: more aggressive)
         BeastKit.pace(KhezuEntity.class, 24, 60);
         BeastKit.pace(DeepSeaSomnacanthEntity.class, 30, 70);
         BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));

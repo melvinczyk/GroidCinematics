@@ -25,3 +25,11 @@ Barrage** (stands in the roar pose and heaves four chunks of ice, one per arm, a
   the `KEEP`/`RETARGET` lines (written by the tool) and a fresh `attacks()`. Do the same for similar beasts.
 - The template's Arzuros-specific `source_poses`/`raw_clip` helpers read `arzurosattack3`; use the generic `br.source_poses` / `br.raw_clip` with this beast's own clip names.
 - The leap clip flips the root 378 degrees and has no y track, so `.air(...)` was not measured (still the old flight).
+
+## 0.265: limbs, aggression, four more signatures (owner)
+- **Spazzing limbs** were the IK angle wrap (playbook: "The limb spaz"): fixed in every beast's file.
+- **Aggression:** pause between moves 8-26 ticks (was 14-40), hooks on a 40-tick cooldown at weight 20, a hook chains into the other at 55%.
+- **Four more signatures:** **Snowball Roll** (scoops snow into a lump, rolls it under its chest, heaves it up and hurls it: a 2.6-size packed-snow mass on a lead),
+  **Frostbite Flurry** (five claw swipes in a breath, advancing, then both paws), **Frost Pin** (leaps onto its prey, comes down in the slam of its own attack4,
+  pins and mauls: Barioth's `leapIn`/`pinMaul`), **Glacier Cage** (rears in its roar pose; two rings of ice spears rise round the player and close in).
+  With Ice Chunk Barrage, Blizzard Spin and Frost Stomp that is seven additions beyond the hooks, snaps and hops.
