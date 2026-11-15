@@ -45,6 +45,7 @@ public class ArzurosAttacksProcedure {
    }
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity sourceentity) {
+      if (com.groid.cinematics.added.m3h.ArzurosMoves.OWNS_FIGHT) return;   // GROID 0.259: Arzuros's own kit (BeastKits, tools/arzuros_anims.py) is its whole fight
       if (sourceentity != null) {
          if (!world.isClientSide() && sourceentity instanceof ArzurosEntity) {
             boolean var10000;
@@ -71,11 +72,11 @@ public class ArzurosAttacksProcedure {
                   if (sourceentity instanceof LivingEntity) {
                      LivingEntity _entity = (LivingEntity)sourceentity;
                      if (!_entity.level().isClientSide()) {
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(80), 10, false, false));
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, M3hCombat.beat(62), 10, false, false));
                      }
                   }
 
-                  M3hBoot.queueServerWork(60, () -> {
+                  M3hBoot.queueServerWork(46, () -> {
                      if (sourceentity.isAlive()) {
                         if (sourceentity instanceof LivingEntity) {
                            LivingEntity _livEnt7 = (LivingEntity)sourceentity;

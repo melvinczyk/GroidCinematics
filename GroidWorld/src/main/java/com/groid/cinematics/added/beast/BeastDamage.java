@@ -215,7 +215,12 @@ public final class BeastDamage {
 
     /** Where a hit looks for its victims: the striking zones, grown a little; or the original's box round {@code c}. */
     public static AABB area(Entity mob, Vec3 c, double r, Move move) {
-        AABB old = new AABB(c, c).inflate(r);
+        // GROID 0.260 (owner: the claws and the rend never hit): the original procedures box 'r' round the beast's MIDDLE, but the fight goal stops the
+        // target at the trunk's edge, a body-length out. The box grows by how far the body reaches ahead (its profile's front), so a target standing where
+        // the beast stands it is inside the swing.
+        BeastBody.Profile prof = BeastBody.of(mob);
+        double reach = prof == null ? 0 : prof.front() * 0.8;
+        AABB old = new AABB(c, c).inflate(r + reach);
         BeastParts bp = BeastParts.get(mob);
         Move m = move != null ? move : playing(mob);
         if (bp == null || m == null) return old;
@@ -223,7 +228,7 @@ public final class BeastDamage {
         for (var p : bp.parts())
             if (strikes(m, ((BeastPart) p).partName())) box = box == null ? p.getBoundingBox() : box.minmax(p.getBoundingBox());
         if (box == null) return old;
-        box = box.inflate(1.25);
+        box = box.inflate(1.25 + reach * 0.6);
         return m == Move.SLAM ? box.minmax(new AABB(c, c).inflate(r * 0.7)) : box;   // a slam's shockwave still spreads round the spot
     }
 

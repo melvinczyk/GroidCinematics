@@ -100,9 +100,32 @@ public final class BeastKits {
     public static void init() {
         // ---- M3H. Clips are the beast's own ("arzurosattack2"); impact = the fraction of the clip where its limbs peak.
         kit(ArzurosEntity.class,
+                // the mod's own three (kept, retargeted onto the re-rig; its attack and wild-assault procedures still run too)
                 move("Bruiser Rush", DASH, "arzurosattack2", 5.0, 14, 240, 0.40).dmg(BeastDamage.Move.CHARGE).a(0.85).n(14).b(1.6).fx(ROCK),
                 move("Ground Pound", SHOCK, "arzurosattack3", 0, 6, 260, 0.69).dmg(BeastDamage.Move.WAVE).a(6.5*0.55).from(TARGET).fx(ROCK),
-                move("Rend Combo", COMBO, "arzurosattack1", 0, 5.5, 200, 0.50).dmg(BeastDamage.Move.COMBO).n(3).b(2.4).weight(14));
+                move("Rend Combo", COMBO, "arzurosattack1", 0, 5.5, 200, 0.50).dmg(BeastDamage.Move.COMBO).n(3).b(2.4).weight(14),
+                // GROID 0.259 (tools/arzuros_anims.py, docs/beasts/ARZUROS.md): ADDITIONS in the source's own style (stand-ups copied from its slam), one move
+                // per idea, every blow its paws, jaws and weight or the ground it tears up (ArzurosMoves)
+                move("Claw Swipe", STRIKE, "claw_swipe", 0, 7, 60, 0.350).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm").a(1.0).arc(6, 65).front().turn(12).n(4).knock(1.0, 0.4).weight(16).then("Claw Swipe L", 0.4),
+                move("Claw Swipe L", STRIKE, "claw_swipe_l", 0, 7, 60, 0.350).dmg(BeastDamage.Move.CLAW).zones("left_arm", "right_arm").a(1.0).arc(6, 65).front().turn(12).n(4).knock(1.0, 0.4).weight(12),
+                move("Rend Pair", STRIKE, "rend_pair", 0, 7, 100, 0.265).dmg(BeastDamage.Move.COMBO).zones("right_arm", "left_arm").a(1.0).arc(6, 65).front().turn(10).n(24).knock(0.8, 0.4).weight(14),
+                move("Maul", STRIKE, "maul", 0, 6, 100, 0.275).dmg(BeastDamage.Move.BITE).zones("head", "jaw").a(0.9).arc(6, 45).front().turn(12).n(14).knock(0.6, 0.3).weight(14),
+                move("Hip Check", STRIKE, "hip_check", 0, 5, 90, 0.367).dmg(BeastDamage.Move.SLAM).zones("body", "hips", "right_leg", "left_leg").a(1.4).arc(4.5, 120).trunk().n(4).knock(1.8, 0.4).weight(12),
+                move("Back Kick", STRIKE, "back_kick", 0, 6.5, 100, 0.365).dmg(BeastDamage.Move.SLAM).zones("right_leg", "left_leg", "hips").a(1.2).arc(6.5, 80).behind().n(4).knock(2.0, 0.6).weight(14),
+                move("Spin Swat", STRIKE, "spin_swat", 0, 7, 160, 0.375).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm", "body").a(1.3).arc(7, 180).n(14).knock(1.6, 0.5).weight(11),
+                move("Stomp", SHOCK, "stomp", 0, 5, 120, 0.489).dmg(BeastDamage.Move.SLAM).a(4.0).from(BODY).trunk().weight(12).shake(0.9F).run(com.groid.cinematics.added.m3h.ArzurosMoves::stomp),
+                move("Bull Rush", DASH, "bruiser_rush", 6, 20, 240, 0.70).dmg(BeastDamage.Move.CHARGE).a(1.0).n(16).b(1.8).fx(ROCK).knock(0.5, 0.3).runClip("g_gallop").weight(9),
+                move("Leap Slam", LEAP, "leap_slam", 7.5, 18, 280, 0.317).dmg(BeastDamage.Move.POUNCE).b(4.0).fx(ROCK).knock(0.4, 0.3).weight(11).run(com.groid.cinematics.added.m3h.ArzurosMoves::land),
+                move("Rock Heave", CUSTOM, "rock_heave", 6, 22, 240, 0.438).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.ArzurosMoves::rockHeave),
+                move("Hop L", HOP, "hop_l", 0, 9, 80, 0.25).a(1.4).n(-1).weight(7).then("Claw Swipe", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 9, 80, 0.25).a(1.4).n(1).weight(7).then("Claw Swipe L", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 10, 100, 0.25).a(1.5).n(0).weight(6).then("Leap Slam", 0.3),
+                // ultras: Ground Pound and Rend Combo on long clocks, Bear Hug and Wild Assault when enraged or hunting
+                move("Double Hammer", CUSTOM, "ground_pound", 0, 9, 360, 0.4250).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.ArzurosMoves::groundPound),
+                move("Rend Trio", STRIKE, "rend_combo", 0, 6.5, 300, 0.182).dmg(BeastDamage.Move.COMBO).zones("right_arm", "left_arm").a(1.2).arc(6.5, 70).front().turn(8).n(52).weight(8).knock(1.0, 0.5),
+                move("Rock Juggler", CUSTOM, "rock_juggler", 3, 18, 330, 0.346).front().turn(10).weight(9).run(com.groid.cinematics.added.m3h.ArzurosMoves::juggle),
+                move("Rubble Cyclone", CUSTOM, "rubble_cyclone", 0, 9, 380, 0.265).weight(8).run(com.groid.cinematics.added.m3h.ArzurosMoves::cyclone),
+                move("Bear Hug", CUSTOM, "bear_hug", 0, 6, 500, 0.152).front().turn(10).weight(6).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.ArzurosMoves::bearHug));
         kit(BariothEntity.class,
                 // GROID 0.258 (tools/barioth_anims.py, docs/beasts/BARIOTH.md): its own clips on the re-rigged model, one move per idea, every blow its
                 // body or a real thing (the ground's blocks, pillars of ice: BariothMoves); the ultras only enraged or on long clocks
@@ -191,7 +214,7 @@ public final class BeastKits {
                 move("Belly Flop", STRIKE, "belly_flop", 0, 8, 260, 0.482).dmg(BeastDamage.Move.SLAM).zones("body", "right_arm", "left_arm", "right_wing", "left_wing", "head").a(1.6).arc(7, 70).front().n(6).trunk().knock(2.0, 0.7).shake(1.3F).weight(8).run(com.groid.cinematics.added.m3h.KhezuMoves::flop).hits(shock(3)),
                 // far
                 move("Static Leap", LEAP, "leap", 7, 18, 280, 0.327).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)),
-                move("Shock Rush", DASH, "rush", 6, 16, 260, 0.714).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(1.8).runClip("rush_run").fx(SPARK).hits(shock(2)),
+                move("Shock Rush", DASH, "rush", 6, 16, 260, 0.714).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(1.8).runClip("g_gallop").fx(SPARK).hits(shock(2)),
                 move("Thunder Bolts", CUSTOM, "spit", 6, 24, 240, 0.432).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.KhezuMoves::spit),
                 // repositioning
                 move("Hop L", HOP, "g_hop_l", 0, 9, 90, 0.333).a(1.3).n(-1).weight(7).then("Rake Combo", 0.4),
@@ -308,7 +331,6 @@ public final class BeastKits {
         BeastKit.pace(BlangongaEntity.class, 24, 60);
         BeastKit.pace(KhezuEntity.class, 24, 60);
         BeastKit.pace(DeepSeaSomnacanthEntity.class, 30, 70);
-        BeastKit.extend(ArzurosEntity.class, brawl(ArzurosEntity.class, null, false, false, ROCK));
         BeastKit.extend(BasariosEntity.class, brawl(BasariosEntity.class, null, false, true, ROCK));
         BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));
         BeastKit.extend(PlesiothEntity.class, brawl(PlesiothEntity.class, null, true, true, WATER));

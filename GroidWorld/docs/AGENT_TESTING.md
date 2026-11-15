@@ -64,3 +64,9 @@ then a line holding `.`. Code: `cinema/dev/AgentBridge.java`, launched by `AutoS
   memory/Delve plans need a real player.
 - Java hotswap: plain JDK 17 swaps only method bodies; relaunch with `--keep` instead.
 - Pixel diffs against golden frames: the pack's random mobs, particles and lighting make frames differ run to run.
+
+## Notes from the beast overhauls (0.259-0.260)
+- A test player killed by what it tests leaves the client on the death screen and every later command meaningless: `python tools/agent.py respawn`.
+  Test with `effect give @p resistance infinite 3` (a move's damage is a fifth) and read `state` hp before and after each forced move.
+- Summon by registry name `groidcinematics:m3h_<beast>`; `execute as @e[tag=b] at @s rotated ~ 0 run tp @p ^ ^ ^4 facing entity @s` puts the player in front.
+- A move that kills the player ends the series: check hp is above 0 before trusting the next result.

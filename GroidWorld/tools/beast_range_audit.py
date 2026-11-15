@@ -112,7 +112,7 @@ def audit(beast, clip):
                 run = 0
         held = max(held, best / len(ts))
     res['held'] = held
-    fails = [k for k, v in BAR.items() if res[k] < v]
+    fails = [k for k, v in BAR.items() if res[k] < v and (k != 'tail' or beast.tail)]   # a tailless beast has no tail bar
     if held > HELD_MAX:
         fails.append('held')
     return res, fails

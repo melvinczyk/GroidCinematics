@@ -79,7 +79,7 @@ public final class BeastParts {
         String m = "m3h/", u = "um/";
         // M3H: heads are the weak points except where they wear their armor (Tetsucabra's tusks, Uragaan's chin, Bulldrome's tusks)
         put(ArzurosEntity.class, "geo/" + m + "arzurosremaster.geo.json", "animations/" + m + "arzurosremaster.animation.json", 1F,
-                p("head", W, 0.12F, "head", "jaw"), p("body", N, 0, "body"),
+                p("head", W, 0.12F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest"), p("hips", N, 0, "pelvis"),
                 p("right_arm", W, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", W, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"));
         put(BariothEntity.class, "geo/" + m + "bariothremaster.geo.json", "animations/" + m + "bariothremaster.animation.json", 1F,

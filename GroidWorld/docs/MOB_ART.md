@@ -277,6 +277,22 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     on it disappeared, while Blockbench showed them. Fix: hiding lists apply to the beast they were written for (`instanceof DinoTorvosaurus`).
     Check: after any re-rig, look at the beast in game from three sides before anything else; grep the renderer for bone names you add.
 
+31. **A cat's spine ranges open a seam in a stocky body (Arzuros, 2026-11-15, owner: "the back part is in the air disconnected" in `g_startle`).** The re-rig
+    cuts the body into chest / body / pelvis pieces that rotate about their own pivots; 20-30 degrees of `arch`/`bend`/`curl` on a short body swings the
+    pelvis (rump, hips, hind legs) away from the waist. *Fix:* scale the spine controls for the body and cap chest/pelvis rotation (`clamp_spine`,
+    9 degrees), applied to EVERY clip (idles write the bones directly). *Check:* a side sheet of a rear-up, an arch (startle) and the stretch idle.
+32. **Hand-keyed leg zigzags make legs spaz; parts under the ground are the standing top failure.** Keying `<leg>_y/_z` as a fast sawtooth, looped foot
+    keys and a hand-built run loop fight the rig's planting (BEAST_PLAYBOOK "Before you start" 3). *Fix:* deliberate held beats only, the real gait for
+    a move that travels, `beast_paw_scan.py` and `bb_ground_fix.py` after every generation. *Check:* `bb_ground_fix.py --check` lists what is still under.
+33. **A beast copied from a cat inherits a cat's speed.** 13 b/s bounds on a bear. *Fix:* set the character's speed (walk, lope, chase) per beast; only
+    agile and T-rex-style beasts run fast.
+
+34. **A GeoRenderLayer's `partialTick` is garbage in GeckoLib 4.8.4** (it is `packedLight`): anything animated from it runs at 20 fps. Use
+    `Minecraft.getInstance().getFrameTime()`. Hit: every converted beast's pose (BeastPose) until 0.260 (owner: "they look like 20 fps").
+35. **Replacing a source's clips is wrong; add beside them.** Re-rigging moves pivots and parents, so the source's own clips must be RETARGETED
+    (`beastrig.retarget`, world matrices matched per frame), not dropped, and the mod's own attack procedures keep running (BEAST_PLAYBOOK "The two
+    owner rules"). Hit: Arzuros's slash and big attack were switched off by the overhaul (owner, 2026-11-15).
+
 ## Repainting a host (wave 3, 2026-11-13/14: what the owner accepted after three rejected rounds)
 
 Rejected: a host left in its own paint ("lazy"), a host re-hued into one set colour ("washed out", "muddy"), props of plain boxes and

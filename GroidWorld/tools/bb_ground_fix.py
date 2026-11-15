@@ -103,7 +103,8 @@ def main():
     bones = {b['name']: b for b in g['bones']}
     root = [b['name'] for b in g['bones'] if not b.get('parent') and not b['name'].startswith(SKIP_BONES)][0]
     neck = sorted([n for n in bones if 'neck' in n.lower()], key=lambda n: len(n))[0]
-    tail0 = [n for n in bones if n.startswith('tail')][0]
+    tails = [n for n in bones if n.startswith('tail')]
+    tail0 = tails[0] if tails else None   # a tailless beast (Arzuros): no tail to lift
 
     def under(n, top):   # n is top or carried by it
         while n is not None:
@@ -113,7 +114,7 @@ def main():
         return False
     # the head: named so, or carried by the neck (Zinogre's teeth, ears, horns); the tail: carried by its first bone
     head_bones = {n for n in bones if 'neck' in n.lower() or 'head' in n.lower() or 'jaw' in n.lower() or under(n, neck)}
-    TAIL_BONES.update(n for n in bones if under(n, tail0))
+    TAIL_BONES.update(n for n in bones if tail0 and under(n, tail0))
 
     def lever(top, tips):   # px from a bone's pivot to the farthest cube corner of its chain's tip bones
         p = bones[top]['pivot']
@@ -127,7 +128,7 @@ def main():
         return far
 
     head_lever = lever(neck, [n for n in head_bones if n != neck])
-    tail_lever = lever(tail0, [n for n in bones if n.startswith('tail') or n.startswith('spikes')]) * 0.8
+    tail_lever = (lever(tail0, [n for n in bones if n.startswith('tail') or n.startswith('spikes')]) * 0.8) if tail0 else 1.0
     for it in range(1 if check else passes):
         data = json.load(open(anim))
         A = data['animations']
@@ -174,7 +175,7 @@ def main():
                 dt = [max(0.0, x - l) for x, l in zip(dt, lift)]
             if any(dh):
                 add_track(clip, neck, 'rotation', 0, [-math.degrees(math.asin(min(0.95, x / head_lever))) * 1.15 for x in smooth(dh)], times)
-            if any(dt):
+            if any(dt) and tail0:
                 add_track(clip, tail0, 'rotation', 0, [math.degrees(math.asin(min(0.95, x / tail_lever))) * 1.15 for x in smooth(dt)], times)
         if not check:
             json.dump(data, open(anim, 'w'), separators=(',', ':'))

@@ -303,7 +303,10 @@ public final class BeastPose {
         @Override
         public void preRender(PoseStack poseStack, T animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer,
                 float partialTick, int packedLight, int packedOverlay) {
-            if (animatable instanceof Mob mob) apply(mob, bakedModel, this.getGeoModel().getAnimationResource(animatable), partialTick);
+            // GeckoLib 4.8.4 passes packedLight where a layer's partialTick belongs (GeoRenderer.render: preApplyRenderLayers(..., packedLight, packedLight, ...)):
+            // every beast was posed at 15728640 + tick, i.e. at whole ticks, 20 frames a second (owner, 2026-11-15: "they look like they are on 20 fps").
+            // The frame's real fraction of a tick is the client's own, as GeckoLib's animation code reads it.
+            if (animatable instanceof Mob mob) apply(mob, bakedModel, this.getGeoModel().getAnimationResource(animatable), net.minecraft.client.Minecraft.getInstance().getFrameTime());
         }
     }
 
