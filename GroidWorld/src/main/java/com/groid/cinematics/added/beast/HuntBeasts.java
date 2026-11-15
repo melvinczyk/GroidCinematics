@@ -127,7 +127,7 @@ public final class HuntBeasts {
         Hunt.enable(ArzurosEntity.class, "", 0x5A1A0A, new SignatureTheme("arzuros", "").fx(HONEY, 0xF0B020).burst(Burst.ROCK, 2.6, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 1))
                 .build("g_rest_down", 40, SoundEvents.HONEY_DRINK).heal(0.1F).parts("head", "head", 0.06F).power(600, 0.18F, 0, SoundEvents.POLAR_BEAR_WARNING)
                 .reads(null, "Ground Pound", "Bruiser Rush", null), m3);
-        moves(ArzurosEntity.class, "", ROCK, "g_double_slam=Paw Pummel", "g_claw_combo=Bear Swipes", "g_hop_slam=Belly Flop");
+        // GROID 0.259: Arzuros's own kit carries its theme moves (Rend Combo, Bear Hug, Ground Pound)
         Hunt.enable(BariothEntity.class, "", 0x2A2A4A, new SignatureTheme("barioth", "").fx(SNOW, 0xCFF0FF).burst(Burst.FROST, 3.0, FREEZE)
                 .build("g_enrage_roar", 50, SoundEvents.POLAR_BEAR_WARNING).parts("head", "right_wing", 0.05F).power(750, 0.2F, 2.4, SoundEvents.GLASS_BREAK)
                 .gated("Frost Spike Line").reads("Tail Lash", "Tail Lash", "Ice Pounce", "Frost Spike Line"), m3);

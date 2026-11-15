@@ -335,3 +335,14 @@ root hundreds of pixels (leaps inside the clip), stood the body vertical, spun i
 `BeastGait.chase` over-reads the ground physics: a requested 13 blocks a second gave 7.2 in game (measured with `[engage]` lines, `v ahead`).
 Measure a beast's real chase speed before tuning; Anjanath's entry asks 23.5 for a real 13 (TODO: recalibrate the constant for every beast).
 Plan for players at 1.5x speed (owner): a sprinting player makes ~8.4 b/s, so a hunter needs ~13.
+
+## 11. Findings from Arzuros (0.259, a tailless pillar-limbed bear)
+
+- **Straight pillar limbs are `kind='ik'`, bend `'back'`** (not `fore3`): the sprawl solver left the fore paws 5.8 px above the floor and walked them at
+  2 of 3 b/s; IK planted all four and built 93 clips in a second (`fore3`: ~13 minutes).
+- **No tail, no neck bones:** add empty `neck`/`neck2` bones the head rides (the head must not be a sibling of the body); pass `tail=[]` and drop every
+  `tail`/`tailp` control and `c.add('tail', ...)` line the template had; the audit and ground-fix tools tolerate it.
+- **Spine ranges are per body** (MOB_ART 31). **Speeds are per character** (playbook "Before you start" 4): Arzuros walk 2.2, trot 4.0, gallop 6.4, lope 8.
+- **`pp()` (pose to pose)** writes a move as a few `(time, {control: value})` poses with `snap=True` on the blow: the hold-then-snap of the Wild Assault with
+  none of the per-control beat lists.
+- **Steps in a blow:** `step(leg, t, up, dz, dur, back)` lifts and sets a paw; use it for the paw that actually moves, hold it 0.3 s or more, never loop it.

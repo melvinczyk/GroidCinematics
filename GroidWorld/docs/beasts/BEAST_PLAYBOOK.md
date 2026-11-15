@@ -81,6 +81,82 @@ have to keep them in a V position the entire time... you didn't bend the legs mo
 - [ ] Hold-and-snap timing on the signature moves; compare side by side with the source's best clip (render both).
 - [ ] `--check` (planted gaits: all four legs at their speed, nothing under 0), then `bb_ground_fix.py`, then GIFs.
 
+## The two owner rules that override everything below (2026-11-15)
+
+1. **KEEP THE ORIGINALS, for every beast.** The mod's own clips and moves (attacks, wild assault, roar, leap, sleep, death, spawn, and the procedures
+   that trigger them) are never replaced or switched off ("this is just an addition from the pre-existing ones that WE made, not the ones that were
+   in the original mod. The goal was to add more that have the exact same styles as the original animations, NOT to override the originals").
+   Only our own earlier generated `g_*` clips and the stand/walk/run (planted IK, kept beside as `<name>_src`) may be regenerated. In practice:
+   start the generator's output file from the mod's own animation file (`tools/refs/rig_src/<model>.animation.json`, saved from git before the first
+   re-rig, with `refs/rig_src/<model>.geo.json`); retarget every original onto the re-rig (`br.retarget`, `KEEP` list, `RETARGET` = the reparented or
+   re-pivoted bones); keep the original kit moves and their procedures (`OWNS_FIGHT = false`); ours get NEW names (Arzuros: Bull Rush, Double Hammer, Rend Trio).
+   Barioth, Khezu, Rathalos, Nargacuga, Zinogre and Anjanath were done before this rule: audit each for replaced originals and restore them (TODO).
+2. **Copy the originals' style, especially standing on the hind legs.** Read how the mod's own clip does it and build from its poses. The source's
+   slam: body pitched -62, both hind legs counter-rotated +64 (vertical, flat), root back 50 px and up 27, arms thrown up (-130) then slammed. An
+   IK `rear` (feet solved under a pitched body) looked like a seesaw. `arzuros_anims.raw_clip` blends the source's own retargeted poses (rest, R, S)
+   with weights and a few extra beats: no IK, no planting fights. Do the same for any rear-up, leap or flip that the source already has a clip for.
+
+## Reach and knockback (owner, 2026-11-15: "the claw and the rend never hit the player; the jumps push the player OUT of reach")
+
+- The mod's own procedures damage `BeastDamage.area(mob, centre, r, ...)`: a box `r` round the beast's MIDDLE. The fight goal stops the target at the
+  trunk's edge, a body-length out, so the box never reached. *Fix (0.260, `BeastDamage.area`, every M3H original):* the box grows by the profile's front
+  reach x0.8, and a zone box by 0.6 of it. *Check:* a free fight against a player standing still: count hp drops (Arzuros: 9 hits in 60 s).
+- `M3hCombat.knock` threw the target 1.5x the move's push and out of the next blow's reach: now 0.9x. A kit leap or rush sets `.knock(0.4-0.5, 0.3)`.
+- A windup you can walk out of is a miss. Original timings may be tightened when the owner asks: the claw (`arzurosattack1`) plays 1.3x faster
+  (`retime` in the generator) and its procedure delay is 60/1.3 = 46 ticks. Ours: hit by 0.35-0.45 s authored.
+- **Every beast gets new, spectacular signature attacks, not only re-animations (owner: "we want cool unique attacks too").** Arzuros: Rock Juggler
+  (scoops the ground, tosses it, punches three lumps of real ground at its prey, `ArzurosMoves.juggle`), Rubble Cyclone (two spins, three rings of
+  rubble, `cyclone`), Double Hammer, Bear Hug throw. Design them from what the creature does in its own lore and give each a real thing (`BlockProp`) and
+  a body blow, never a particle.
+
+## The 20 fps look: a GeckoLib bug, found and fixed in 0.260 (owner: "all the beasts look like they are on 20 fps")
+
+Not the keyframe count. `GeoRenderer.render` (GeckoLib 4.8.4) calls `preApplyRenderLayers(..., packedLight, packedLight, packedOverlay)`: **the layer's
+`partialTick` is the light value** (15728640). `BeastPose.apply` took it as the fraction of a tick, so every beast was posed at `tickCount + 15728640`:
+whole ticks, 20 frames a second, however fast the client ran. Found by logging the layer's raw `partialTick` next to `Minecraft.getFrameTime()`.
+*Fix:* `BeastPose.Layer.preRender` ignores its argument and passes `getFrameTime()`. *Rule:* never trust the `partialTick` of a `GeoRenderLayer.preRender`;
+a layer that needs it asks the client. *Check:* a probe counting calls with a fractional `partialTick` (0 of 36 before).
+
+## Before you start: read these, in this order (owner, 2026-11-15: "you didn't read the design doc")
+
+Arzuros (0.259) went wrong in ways this file, ANIMATION_STYLE and MOB_ART already warned about. A session that skips them repeats the rounds.
+1. **This file's "Read this first" and the checklist below**, `ANIMATION_STYLE.md` sections 5, 7, 9, 10, and **MOB_ART "Known pitfalls" 18-30**.
+2. **Parts under the ground are the biggest recurring failure** (jaws, forearms, feet, a rump; Nargacuga 70 clips, Arzuros 22 of 24 attacks 15-35 px).
+   Run `tools/bb_ground_fix.py <fam>/<model>` after EVERY generator run (it overwrites the generator's clips), then `--check`: only idle/reaction
+   foot corners within ~8 px may remain, and look at a front sheet of them.
+3. **Legs "spaz" when I key them by hand in fast zigzags.** `beastrig.act` already plants paws, tucks them in a leap and lets them slide when
+   outrun. Keying `<leg>_y/_z` as a sawtooth (a 0.16 s skip, a hop's four-leg lift, a run loop built of `bound_cycle`) fights it. Rules:
+   a foot control is for a DELIBERATE beat (a raised claw, a kick), held and eased over 0.3 s or more; never loop foot keys; a move that
+   carries the body runs on the beast's real gait (`.runClip("g_gallop")`, pitfall 21), not a hand-built run loop; leave a leap's and a hop's legs
+   to the rig. Check with `tools/beast_paw_scan.py <gen>` (held must be 0 or a deliberate raised paw) and a side sheet of the push, the peak and
+   the landing.
+4. **Speed is part of the character** (owner, 2026-11-15): only the agile beasts (cats, Barioth, Nargacuga, Girros) and the T-rex types (Anjanath)
+   run at 12+ b/s. A bear (Arzuros), a heavy rock wyvern, a brute: walk 2-2.5, lope 6-8, chase constant 1.8x the lope. Fliers (Rathalos) fly fast
+   and walk and sprint fast on the ground too. Copying a cat generator copies a cat's 13 b/s: change `WALK`, `run`, `BeastGait.m3h`.
+5. **Re-rig body proportions decide the spine ranges.** A short stocky body cannot take a long cat's 20-30 degree arch, bend or curl: the chest and
+   pelvis pieces separate and the rump floats. Scale them down for the body (`SPINE_K`, `clamp_spine` in `arzuros_anims.py`), and sheet a rear-up,
+   a startle and an idle from the side.
+
+## The seamless path for the next beast (what to do, in order, with the time each step really took on Arzuros)
+
+| Step | How | Notes |
+|---|---|---|
+| 1. Study | profile the source geo and clips (bones, pivots, keyed bones, lengths); `bb_beast.py sheet` its best clips | 10 min |
+| 2. Rig | add a recipe to `tools/rerig.py` using **`Geo.carve(bone, axis, at, low_to=, high_to=)`** (one call replaces the 10-line cube loop); run `--check` then for real; sheet the rest pose at `ZOOM=3.2` | a pillar-armed beast (straight limbs, bones on one z) uses `kind='ik'`, bend `'back'`; only a sprawl needs `fore3` (and `fore3` is slow: ~13 min; IK builds 93 clips in 1 s) |
+| 3. Generator | copy the closest sibling's generator (`barioth_anims.py` for quadrupeds, `khezu_anims.py` for bipeds), cut its attacks, keep its movement/idles/reactions/hunt/world groups, then **remove every control for a part this beast lacks** (fins, wings, tail) and re-tune the cat's values to the body (speed, `drop`, `crouch`, spine) | the non-attack groups are ~470 lines that are generic; a shared `beast_common.py` that takes a body description is the next refactor (not done) |
+| 4. Moves | write them with **`pp(L, (t, {control: value}), ...)`** (pose to pose; `snap=True` for the blow) in `arzuros_anims.py`: 6-10 lines a move, hold-then-snap timing for free | `arm()`/`step()` helpers for a paw arc |
+| 5. Gates | `python tools/<beast>_anims.py` -> `beast_paw_scan.py` -> `bb_ground_fix.py --passes 5` then `--check` -> `beast_range_audit.py` (it now waives the tail bar for a tailless beast) -> sheets from the side and front | run them as one chain; fix the cause in the generator, not by editing the JSON |
+| 6. Wire | one kit block in `BeastKits`; a `<Beast>Moves` class that uses **`m3h/M3hFx`** (shared helpers: `at`, `toTarget`, `faceDir`, `ground`, `fling`, `burst`, `hurtNear`, `thud`); stand the source procedures down with `OWNS_FIGHT`; update `BeastParts` zones, `BeastGait.m3h`, `HuntBeasts` (drop the old `moves(...)` clips: they no longer exist); **remove it from `BeastKit.extend(... brawl(...))`** | `./gradlew :GroidWorld:compileJava` |
+| 7. Test | agent bridge: `/groid beast pick off`, `/groid beast move "<Name>"`, the player at 80% resistance (`effect give @p resistance infinite 3`) so a hard move does not kill it, hp before/after, `grep Exception` | the entity id is `groidcinematics:m3h_<name>` (`M3hBoot.SUMMONABLE`) |
+
+### Tooling findings from Arzuros (0.259)
+- `Geo.carve` added to `rerig.py`; `bb_ground_fix.py` and `beast_range_audit.py` accept a tailless beast.
+- macOS `sed -i` needs `''` (`sed -i '' 's/a/b/' f`); use python for multi-line edits. There is no `timeout` command on this Mac.
+- A `br.act` wrapper (`_act_scaled`) applies a per-beast scale to ALL clips, not just the attack group: wrap the library's functions, do not patch every caller.
+- Failing a gate by 1-5 px on one clip is not worth chasing: render it. The range audit's `fore` score read 22 for a swipe whose paw travelled 48.
+- Every regeneration overwrites `bb_ground_fix` results: the order is always generator, then ground fix.
+- Stale clips stay in the animation JSON when the generator stops writing them: list them in `GONE`.
+
 ## Phase 1. Research the beast (do not skip; it is where the character comes from)
 
 1. **The source.** Read the beast's own mod: its model and every clip (render them at their hit frames: `tools/bb_beast.py sheet`), its AI

@@ -139,6 +139,26 @@ class Geo:
             self.bone(dst).setdefault('cubes', []).append(other)
         self.log.append('split %s[%d] at %s=%s, %s part -> %s' % (bone, index, axis, at, 'high' if low_to is None else 'low', dst or bone))
 
+    def carve(self, bone, axis, at, low_to=None, high_to=None):
+        """Hand everything of `bone` on one side of the plane axis=at to another bone: whole cubes by where they lie, a cube the plane crosses is
+        cut (paint kept), a rotated cube (never cut) by its own pivot. Replaces the loop every recipe used to repeat (0.259)."""
+        i = AX[axis]
+        cubes = self.bone(bone)['cubes']
+        for k in range(len(cubes) - 1, -1, -1):
+            c = cubes[k]
+            if c.get('rotation') and any(c['rotation']):
+                piv = c.get('pivot') or [c['origin'][j] + c['size'][j] / 2 for j in range(3)]
+                if piv[i] < at and low_to:
+                    self.move_cube(bone, k, low_to)
+                elif piv[i] >= at and high_to:
+                    self.move_cube(bone, k, high_to)
+            elif c['origin'][i] < at < c['origin'][i] + c['size'][i] and c['size'][i] > 0:
+                self.split_cube(bone, k, axis, at, high_to=high_to, low_to=low_to) if (low_to is None) != (high_to is None) else None
+            elif c['origin'][i] + c['size'][i] <= at and low_to:
+                self.move_cube(bone, k, low_to)
+            elif c['origin'][i] >= at and high_to:
+                self.move_cube(bone, k, high_to)
+
     def set_pivot(self, name, pivot):
         """A new pivot for a bone with no bind rotation (its rest pose does not change; only what it turns about)."""
         b = self.bone(name)
@@ -447,8 +467,66 @@ def barioth2(check):
         print('saved', g.path)
 
 
+def arzuros(check):
+    """Arzuros (M3H): a bear. One body bone with the head a sibling under the root and no neck, no tail: a three-piece spine (chest carries the
+    shoulders and arms, body the waist, pelvis the hips and legs: it arches, bends, curls), a two-piece neck (empty bones the head rides: the
+    head pivots at the shoulder's front, so the neck is what lets it reach and swing)."""
+    g = Geo(os.path.join(RES, 'geo/m3h/arzurosremaster.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    g.set_pivot('body', [0, 26, 5])
+    g.add('chest', 'body', [0, 26, -6], after='body')
+    g.add('pelvis', 'body', [0, 24, 17], after='chest')
+    g.carve('body', 'z', 2, low_to='chest')
+    g.carve('body', 'z', 12, high_to='pelvis')
+    for b in ('rightarm', 'leftarm'):
+        g.reparent(b, 'chest')
+    for b in ('rightleg', 'leftleg'):
+        g.reparent(b, 'pelvis')
+    g.add('neck', 'chest', [0, 25, -13], after='chest')
+    g.add('neck2', 'neck', [0, 24, -18], after='neck')
+    g.reparent('head', 'neck2')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
+def basarios(check):
+    """Basarios (M3H): a rock wyvern. Body, neck and a two-piece tail all hung off one pivot (z -28) so nothing flexed: a three-piece spine (chest
+    carries the wing-arms and neck, body the waist, pelvis the legs and tail), the neck in two (head on neck2), the tail in four."""
+    g = Geo(os.path.join(RES, 'geo/m3h/basariosremaster.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    g.set_pivot('body', [0, 32, -4])
+    g.add('chest', 'body', [0, 34, -18], after='body')
+    g.add('pelvis', 'body', [0, 32, 8], after='chest')
+    g.carve('body', 'z', -8, low_to='chest')
+    g.carve('body', 'z', 4, high_to='pelvis')
+    for b in ('leftarm', 'rightarm', 'neck'):
+        g.reparent(b, 'chest')
+    for b in ('leftleg', 'rightleg', 'tail'):
+        g.reparent(b, 'pelvis')
+    g.set_pivot('neck', [0, 32, -26])
+    g.add('neck2', 'neck', [0, 31, -40], after='neck')
+    g.carve('neck', 'z', -40, low_to='neck2')
+    g.reparent('head', 'neck2')
+    g.set_pivot('tail', [0, 33, 12])
+    g.add('tail_b', 'tail', [0, 33, 26], after='tail')
+    g.carve('tail', 'z', 26, high_to='tail_b')
+    g.reparent('tail2', 'tail_b')
+    g.add('tail2_b', 'tail2', [0, 33, 48], after='tail2')
+    g.carve('tail2', 'z', 48, high_to='tail2_b')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

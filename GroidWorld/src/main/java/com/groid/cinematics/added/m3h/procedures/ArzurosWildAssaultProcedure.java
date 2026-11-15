@@ -23,6 +23,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public class ArzurosWildAssaultProcedure {
    public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
+      if (com.groid.cinematics.added.m3h.ArzurosMoves.OWNS_FIGHT) return;   // GROID 0.259: Arzuros's own kit (BeastKits, tools/arzuros_anims.py) is its whole fight
       if (entity != null && sourceentity != null) {
          boolean var10000;
          label41: {

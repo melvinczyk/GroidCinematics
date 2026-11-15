@@ -1,4 +1,4 @@
-1051	
+1050	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2284,7 +2284,8 @@
 2	BORED
 1	BREATHE
 1	Back
-3	Back Hop
+4	Back Hop
+1	Back Kick
 1	Back Kick L
 1	Back Kick R
 3	Back Press
@@ -2336,6 +2337,7 @@
 1	Be honest. Is {me} ever going to build a roof?
 1	Be nice to the villagers. They hum at me when I pass.
 1	Be nicer to yours. It helps.
+1	Bear Hug
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
 1	BeastBreath
 6	BeastBroken
@@ -2471,6 +2473,7 @@
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
 1	Build.
 1	Builder golems have slept thousands of years. Some were never meant to be woken.
+1	Bull Rush
 1	Bulldrome
 1	Bulwark 
 1	Burning + Shock: big blast
@@ -2585,6 +2588,8 @@
 4	Class
 1	Claw Clutch
 2	Claw Rake
+2	Claw Swipe
+3	Claw Swipe L
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
 1	Cleaning you up. Brace.
@@ -3090,6 +3095,7 @@
 1	Done: I won't make anything glow. 'Highlight again' undoes it.
 2	Doozy
 6	Dormant
+1	Double Hammer
 1	Double Slash
 1	Double Stomp
 1	Down you go. Gently.
@@ -4078,7 +4084,7 @@
 1	Hind Kick
 1	Hind Kick L
 1	Hind Kick R
-5	Hip Check
+6	Hip Check
 2	Hip Check L
 2	Hip Check R
 1	His army is 
@@ -4131,8 +4137,8 @@
 1	Honestly? Best human I've had. Don't let it go to your head.
 1	Honestly? I can barely look at you.
 1	Hoofbeats. Far off. Heading for you and nobody else. Keep moving.
-3	Hop L
-3	Hop R
+4	Hop L
+4	Hop R
 1	Horn Ram
 2	Horn Rush
 1	Horns to the %s. His army is up and walking.
@@ -4680,6 +4686,7 @@
 3	Leap Cheque Attack (End)
 4	Leap Cheque Attack (Loop)
 4	Leap Cheque Attack (Start)
+2	Leap Slam
 2	LeapTimer
 1	LeapTimerATK
 1	Leaping Cutwing
@@ -4873,6 +4880,7 @@
 1	Marking a mob rests for 
 2	Mask
 1	Material sampler
+1	Maul
 1	MaxNearbyEntities
 6	MaxPlayersSeen
 1	MaxSpawnDelay
@@ -5807,6 +5815,8 @@
 1	Renamed from dragonDropsCosmicLarva, so an older config reverts to the default.
 1	Renamed from headGlow; an older config reverts to the default.
 1	Rend Combo
+1	Rend Pair
+1	Rend Trio
 1	Render graph dependency cycle
 1	Renderer details
 2	Rendering entity in world
@@ -5882,6 +5892,8 @@
 5	RoaringKnightGuardEffectEnd
 1	RoaringKnightWasFullSet
 2	Rock Bash
+1	Rock Heave
+1	Rock Juggler
 3	Rolling Blunder Attack
 2	Rolling Crush
 1	Rooted!
@@ -5897,6 +5909,7 @@
 3	RoyalFlying
 2	RoyalScalingInitialized
 3	RoyalScalingParticipants
+1	Rubble Cyclone
 1	Rude. Noted.
 1	Rude. Quiet it is.
 1	Rudolph
@@ -6214,6 +6227,7 @@
 2	SpikeDamage
 1	Spikes are most of the body's rendering cost, and most of a 340 block
 1	Spin Kick
+1	Spin Swat
 1	Spinning Strike Miracle Cooldown
 1	Spinning Sweep
 1	Spit Bug
@@ -6256,7 +6270,7 @@
 1	Still thinking about what you said.
 2	StoleWeather
 1	Stomach's rumbling. 
-13	Stomp
+14	Stomp
 1	Stomp L
 2	Stomp1
 2	Stomp2
@@ -10192,6 +10206,7 @@
 1	back_days
 1	back_head
 1	back_hours
+1	back_kick
 1	back_left_foot
 7	back_left_leg
 3	back_left_leg2
@@ -10442,6 +10457,7 @@
 5	beam_throw
 2	beambone
 1	beams
+1	bear_hug
 8	bearer
 17	beast
 2	beast.
@@ -10820,7 +10836,7 @@
 1	boar_hurt
 1	bob
 23	bod
-411	body
+413	body
 1	body 
 1	body.
 7	body2
@@ -11077,6 +11093,7 @@
 2	bruhh
 2	bruhhh
 2	bruhs
+1	bruiser_rush
 2	bruther
 2	bruv
 1	bruvva
@@ -11567,7 +11584,7 @@
 1	ches
 1	chesed
 2	chess
-46	chest
+47	chest
 2	chest_beat
 1	chest_r1
 2	chestplate
@@ -11769,6 +11786,8 @@
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
 2	claw_lunge
 4	claw_rake
+1	claw_swipe
+1	claw_swipe_l
 2	clawattack
 1	clawdian
 1	claws
@@ -14866,7 +14885,6 @@
 1	g_circle_l
 1	g_circle_r
 1	g_claw_combo
-1	g_claw_combo=Bear Swipes
 1	g_claw_combo=Frost Claws
 1	g_claw_combo=Ice Claws
 1	g_claw_combo=Pincer Pair
@@ -14877,7 +14895,6 @@
 1	g_done
 1	g_double_slam
 2	g_double_slam=Crown Slam
-1	g_double_slam=Paw Pummel
 4	g_down_struggle
 2	g_drink
 1	g_eat
@@ -14892,7 +14909,7 @@
 1	g_flip_slam=Backflip Tail
 1	g_flip_slam=Barrel Roll
 1	g_flip_slam=Shadow Backflip
-7	g_gallop
+9	g_gallop
 1	g_get_up
 1	g_god
 5	g_harvest
@@ -14905,7 +14922,6 @@
 2	g_hop_r
 1	g_hop_slam
 1	g_hop_slam=Belly Drop
-1	g_hop_slam=Belly Flop
 1	g_hop_slam=Boulder Drop
 1	g_hop_slam=Chest Drop
 1	g_hop_slam=Chin Drop
@@ -16254,6 +16270,7 @@
 3	ground_left_wing_break
 3	ground_orb
 1	ground_plow
+1	ground_pound
 2	ground_punch
 1	ground_rake
 3	ground_right_wing_break
@@ -16547,7 +16564,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-984	head
+985	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16832,10 +16849,10 @@
 3	hint
 1	hints
 158	hip
-5	hip_check
+6	hip_check
 1	hip_r1
 1	hip_r2
-17	hips
+20	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
@@ -16917,9 +16934,9 @@
 1	hoof_strike
 5	hook
 5	hop
-6	hop_back
-3	hop_l
-3	hop_r
+7	hop_back
+4	hop_l
+4	hop_r
 1	horizon
 3	horizon_dive
 2	horizon_impact
@@ -17655,7 +17672,7 @@
 1	jade_barroth_snowball
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
-396	jaw
+397	jaw
 2	jaw0
 2	jaw1
 2	jaw2
@@ -18285,6 +18302,7 @@
 50	leap
 1	leap_land
 2	leap_marker
+1	leap_slam
 1	leaping_cutwing
 1	leaping_to_ceiling
 2	learn
@@ -18330,7 +18348,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-465	left_arm
+473	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -18377,7 +18395,7 @@
 2	left_horn2
 8	left_item
 345	left_knee
-433	left_leg
+435	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -19334,7 +19352,7 @@
 1	materials
 1	math
 1	mats
-2	maul
+3	maul
 1	maw_breach
 1	maw_burrow
 1	maw_roar
@@ -20427,9 +20445,9 @@
 5	nearest
 1	nearly
 1	nearly all
-443	neck
+445	neck
 279	neck1
-109	neck2
+110	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -21289,7 +21307,7 @@
 1	pearls
 1	peckish
 2	peel
-35	pelvis
+36	pelvis
 6	pendingDay
 4	penitent
 1	peony
@@ -22087,6 +22105,8 @@
 2	removed
 2	removed_parts
 1	rend
+1	rend_combo
+1	rend_pair
 1	render(Ltwilightforest/block/entity/TrophyBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V
 1	renderBeam
 1	renderByItem
@@ -22243,7 +22263,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-476	right_arm
+485	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -22292,7 +22312,7 @@
 2	right_horn2
 49	right_item
 345	right_knee
-421	right_leg
+423	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3
@@ -22503,6 +22523,8 @@
 1	roars with his side heads while the middle head fires
 1	roars, soars up and crashes down on a mob
 1	rock_crab
+1	rock_heave
+1	rock_juggler
 2	rock_throw
 5	rocket
 1	rocket_fist
@@ -22584,6 +22606,7 @@
 1	rpo_launcher_blast
 1	rubbing_rock
 1	rubbish
+1	rubble_cyclone
 1	rubble_throw
 3	rude
 1	ruin_puzzle_claw_turn
@@ -22637,7 +22660,6 @@
 18	rush
 1	rush_charge
 1	rush_dust
-1	rush_run
 2	rx
 2	ry
 2	rz
@@ -23911,6 +23933,7 @@
 1	spin_kick
 2	spin_loop
 4	spin_start
+1	spin_swat
 2	spin_x
 2	spin_y
 2	spin_z
@@ -24120,7 +24143,7 @@
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
-62	stomp
+63	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
