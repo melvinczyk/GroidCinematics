@@ -83,11 +83,11 @@ public final class BeastParts {
                 p("right_arm", W, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", W, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"));
         put(BariothEntity.class, "geo/" + m + "bariothremaster.geo.json", "animations/" + m + "bariothremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body", "chest"), p("hips", N, 0, "lowerbody"),
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest"), p("hips", N, 0, "lowerbody"),
                 p("right_wing", A, 0.08F, "rightwing", "rightwing2"), p("left_wing", A, 0.08F, "leftwing", "leftwing2"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", N, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
-                p("tail", W, 0, "tail"), p("tail_tip", W, 0, "tail2"));
+                p("tail", W, 0, "tail", "tail_b"), p("tail_tip", W, 0, "tail2", "tail2_b"));
         put(BasariosEntity.class, "geo/" + m + "basariosremaster.geo.json", "animations/" + m + "basariosremaster.animation.json", 1F,
                 p("head", N, 0, "head", "mouth"), p("neck", N, 0, "neck"), p("back", A, 0.12F, "body"),
                 p("right_wing", A, 0.08F, "rightwing", "rightarm", "rightarm2"), p("left_wing", A, 0.08F, "leftwing", "leftarm", "leftarm2"),

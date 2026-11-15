@@ -210,7 +210,7 @@ public final class BeastKit {
     public static volatile boolean PICK = true;
 
     /** GROID 0.254: brutes that barely pause between moves (owner: Anjanath "isn't aggressive enough"): a third of the Hunt's breath between blows. */
-    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class, com.groid.cinematics.added.m3h.entity.NargacugaEntity.class);
+    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class, com.groid.cinematics.added.m3h.entity.NargacugaEntity.class, com.groid.cinematics.added.m3h.entity.BariothEntity.class);
 
     /** A beast that runs phases of its own (Rathalos in the air): while {@link #kitPaused} the engine picks nothing for it; it starts its moves with {@link #force}. */
     public interface Phased {

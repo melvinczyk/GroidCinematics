@@ -48,6 +48,7 @@ public class BariothAttacksProcedure {
    }
 
    public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
+      if (com.groid.cinematics.added.m3h.BariothMoves.OWNS_FIGHT) return;   // GROID 0.258: Barioth's own kit (BeastKits, tools/barioth_anims.py) is its whole fight
       execute((Event)null, world, x, y, z, entity, sourceentity);
    }
 

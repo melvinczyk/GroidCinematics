@@ -61,7 +61,8 @@ public final class BeastGait {
     static {
         // measured at 1.75x (tools/beast_gait.py), divided by 1.75 for BeastScale.K 1.0 (0.255; re-measure each beast as it is redone; the M3H gallops are noisy, the value is the hind and fore feet's agreement)
         m3h(ArzurosEntity.class, 0.63, 3.0, 2.86, 1.46, 5.0, true);
-        m3h(BariothEntity.class, 0.86, 2.5, 2.57, 1.0, 6.5, true);
+        // GROID 0.258: its own IK set (tools/barioth_anims.py): walk 3.0 over 1.5 s, a 13 b/s bounding sprint over 0.40 s; chase 23.5 as Nargacuga's (reads ~0.55x low)
+        m3h(BariothEntity.class, 3.0, 1.5, 13.0, 0.40, 23.5, true);
         m3h(BasariosEntity.class, 0.74, 4.0, 2.86, 1.5, 4.0, true);
         m3h(BulldromeEntity.class, 2.51, 0.83, 0, 0, 6.0, false);
         m3h(BullfangoEntity.class, 1.66, 0.83, 0, 0, 5.5, false);
