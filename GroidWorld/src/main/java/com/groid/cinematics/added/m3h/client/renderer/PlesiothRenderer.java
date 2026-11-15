@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class PlesiothRenderer extends GeoEntityRenderer<PlesiothEntity> {
    public PlesiothRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new PlesiothModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 3.8F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 

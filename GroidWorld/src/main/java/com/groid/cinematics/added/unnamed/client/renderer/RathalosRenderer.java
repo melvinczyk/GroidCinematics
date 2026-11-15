@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class RathalosRenderer extends GeoEntityRenderer<RathalosEntity> {
    public RathalosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new RathalosModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 0.9F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 

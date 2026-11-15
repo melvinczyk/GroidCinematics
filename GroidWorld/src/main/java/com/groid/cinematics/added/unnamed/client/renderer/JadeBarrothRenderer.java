@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class JadeBarrothRenderer extends GeoEntityRenderer<JadeBarrothEntity> {
    public JadeBarrothRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new JadeBarrothModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 1.2F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 

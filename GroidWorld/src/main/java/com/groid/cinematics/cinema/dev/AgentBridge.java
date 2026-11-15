@@ -127,6 +127,7 @@ final class AgentBridge {
             }
             case "ent": return onServer(p -> ent(p, Integer.parseInt(arg)));
             case "shot": return shot(mc, arg);
+            case "close": return onClient(() -> { mc.setScreen(null); return "closed"; });   // any open screen (a book, a menu) shut
             case "reload": {
                 CompletableFuture<Void> f = onClient(mc::reloadResourcePacks);
                 f.get(300, TimeUnit.SECONDS);

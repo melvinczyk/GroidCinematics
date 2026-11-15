@@ -235,7 +235,7 @@ public class ZinogreEntity extends Monster implements GeoEntity, com.groid.cinem
 
    protected void tickDeath() {
       ++this.deathTime;
-      if (this.deathTime == 20) {
+      if (this.deathTime == com.groid.cinematics.added.beast.Hunt.deathTicks(this, 20)) {   // GROID: the Hunt's death clip plays out
          this.remove(RemovalReason.KILLED);
          this.dropExperience();
       }

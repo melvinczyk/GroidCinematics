@@ -30,6 +30,8 @@ public class BeastEngageGoal extends MeleeAttackGoal {
     private final boolean swings;
     private int cooldown, repath, recover, side = 1, stillTicks;
     private boolean wasBusy;
+    /** GROID (the Hunt): closing in (true) or in reach (false), with room either side of the standoff: it hovered on the line, a step in, a step round, every tick. */
+    private boolean closing = true;
     private Vec3 lastPos = Vec3.ZERO;
 
     public BeastEngageGoal(PathfinderMob mob, double speed, boolean swings) {
@@ -51,7 +53,7 @@ public class BeastEngageGoal extends MeleeAttackGoal {
     @Override
     public boolean canUse() {
         LivingEntity t = this.mob.getTarget();
-        if (!valid(t)) return false;
+        if (!valid(t) || Hunt.away(this.mob)) return false;   // GROID: fleeing or asleep: not fighting
         super.canUse();   // computes the path when there is one; with none, we steer
         return true;
     }
@@ -59,7 +61,7 @@ public class BeastEngageGoal extends MeleeAttackGoal {
     @Override
     public boolean canContinueToUse() {
         LivingEntity t = this.mob.getTarget();
-        return valid(t) && this.mob.isWithinRestriction(t.blockPosition());
+        return valid(t) && !Hunt.away(this.mob) && this.mob.isWithinRestriction(t.blockPosition());
     }
 
     @Override
@@ -92,7 +94,7 @@ public class BeastEngageGoal extends MeleeAttackGoal {
         double d = Math.sqrt(dx * dx + dz * dz);
         double stop = BeastBody.standoff(this.mob, t);
 
-        boolean busy = busy(this.mob);
+        boolean busy = busy(this.mob) || Hunt.holds(this.mob);
         if (busy) {   // committed to its move: it only tracks a little
             this.mob.getNavigation().stop();
             if (!BeastKit.active(this.mob)) face(dx, dz, turn * 0.3F);   // (a kit move tracks and locks by itself)
@@ -122,18 +124,35 @@ public class BeastEngageGoal extends MeleeAttackGoal {
             return;
         }
 
-        if (d > stop) {
+        if (Hunt.enabled(this.mob)) this.closing = this.closing ? d > stop - 0.5 : d > stop + 2.0;
+        if (BeastGait.LOG) {
+            Vec3 v = this.mob.getDeltaMovement(), fw = BeastBody.forward(this.mob);
+            org.apache.logging.log4j.LogManager.getLogger("gait").info(String.format(java.util.Locale.ROOT, "[engage] %d d %.1f stop %.1f closing %s busy %s kit %s v ahead %.3f side %.3f yRot %.0f body %.0f nav %s",
+                    this.mob.getId(), d, stop, this.closing, busy(this.mob), BeastKit.active(this.mob), v.x * fw.x + v.z * fw.z, v.x * -fw.z + v.z * fw.x,
+                    Mth.wrapDegrees(this.mob.getYRot()), Mth.wrapDegrees(this.mob.yBodyRot), this.mob.getNavigation().isDone() ? "done" : "path"));
+        }
+        if (Hunt.enabled(this.mob) ? this.closing : d > stop) {
             approach(t, d, stop, style, rage);
         } else {
             // in reach, the target in under its head: it stands and fights (its close moves reach here, BeastKit). It never backs off: one in under
             // its trunk gets its body moves (stomps, sweeps), not a beast walking backwards over the ground
             this.mob.getNavigation().stop();
             boolean under = BeastBody.under(this.mob, t);
-            if (!under || d > (p == null ? 1.0 : p.radius())) face(dx, dz, turn);
+            boolean circling = Hunt.enabled(this.mob) && !under && (style == BeastBody.Style.STALKER || style == BeastBody.Style.SWEEPER) && !BeastKit.active(this.mob);
+            if (!circling && (!under || d > (p == null ? 1.0 : p.radius()))) face(dx, dz, turn);   // (circling, the walk turns it)
             // GROID 0.199: the hunters circle their prey between blows (on their sidestep clips, BeastGait: the legs step it), changing way now and then
             if (!under && (style == BeastBody.Style.STALKER || style == BeastBody.Style.SWEEPER) && !BeastKit.active(this.mob)) {
                 if (this.mob.tickCount % 50 == 0 && this.mob.getRandom().nextInt(3) == 0) this.side = -this.side;
-                this.mob.getMoveControl().strafe(d < stop - 1.0 ? -0.2F : 0.0F, 0.55F * this.side);
+                if (Hunt.enabled(this.mob)) {
+                    // GROID (the Hunt): it circles on its feet: walks an arc round its quarry at its walking pace, body along the arc (its circling
+                    // clip bends it in, head on the quarry); never a sideways glide (the strafe ran it sideways at 6 blocks a second on a 2-block clip)
+                    double a = Math.atan2(this.mob.getZ() - t.getZ(), this.mob.getX() - t.getX()) + this.side * 0.45;
+                    double rr = Math.max(stop + 0.5, d);
+                    this.mob.getMoveControl().setWantedPosition(t.getX() + Math.cos(a) * rr, t.getY(), t.getZ() + Math.sin(a) * rr,
+                            BeastGait.speedFor(this.mob, BeastGait.walkSpeed(this.mob)));
+                } else {
+                    this.mob.getMoveControl().strafe(d < stop - 1.0 ? -0.2F : 0.0F, 0.55F * this.side);
+                }
             }
         }
         this.checkAndPerformAttack(t, this.mob.distanceToSqr(t));

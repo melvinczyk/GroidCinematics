@@ -235,7 +235,7 @@ public class StygianZinogreEntity extends Monster implements GeoEntity, com.groi
 
    protected void tickDeath() {
       ++this.deathTime;
-      if (this.deathTime == 20) {
+      if (this.deathTime == com.groid.cinematics.added.beast.Hunt.deathTicks(this, 20)) {
          this.remove(RemovalReason.KILLED);
          this.dropExperience();
       }
