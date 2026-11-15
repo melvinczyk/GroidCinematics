@@ -15,6 +15,49 @@ Every beast gets, at a minimum (owner, 2026-11-14):
 | Hunt acts | limps (one per leg that can break), limping run, bleeding idle, flee start, rest down, sleep (loop), wake, alert, last stand, enrage roar |
 | Attacks | 10+ of its own, each a blow of its body or a real thing, **plus at least 4 ultra / signature attacks** that only it could do |
 
+## Read this first: what Nargacuga cost, and how to skip it (2026-11-15)
+
+Nargacuga took three rejected rounds. Every rejection was one of the failures below, and each one was found by the owner, not by me. Do
+these checks **before** showing anything.
+
+### What the owner rejected, in their words, and the cause
+
+| Owner's words | Real cause | Now handled by |
+|---|---|---|
+| "you are constraining each model too much" | joints moved 10-40 degrees, the body planted; the source's own clips leapt, flipped, stood up | Phase 1b (study the source's best clip first) |
+| "keep the arms in this weird awkward position", "never bend the body or the head" | the fore legs kept the source's lizard sprawl; slashes were made by spinning a forearm bone 100+ degrees on top of the leg IK (it fought the IK); one-piece spine and neck | the 3D fore-leg solve (`kind='fore3'`), a 3-piece spine (`pelvis=`, controls `arch bend curl`), a 2-piece neck: AS-10.1c |
+| "it just rises the entire body... looks like it's floating", "you didn't take into account weight... the arm is supposed to be on the ground to push it up" | `rooty`/`rootz`/`rear` moved the root and the legs rode along: nothing pushed, tucked or landed | `beastrig.act` now plants paws in the world under root motion; legs push until out of reach, then hang tucked, then plant where they come down |
+| "too many duplicate animations" | 50+ moves by count: mirrored L/R pairs, a second bite, three tail lashes, three quill shots | one clip per idea; an L/R pair only when the side is the move (hops) |
+| "nothing you have created can rival nargawildassault" | smooth, evenly eased beats everywhere | pose-to-pose timing: hold, then snap in 0.04-0.2 s (`snap()` in `nargacuga_anims.py`); travel across the arena; glimpses (`vis`) |
+
+### Why it was hard (so you do not rediscover it)
+
+1. **The 3D solve had y and z backwards** (fixed 0.255). GeckoLib and Blockbench mirror x on load, so in the geo's own frame a bone turns by
+   (gx, -gy, -gz) of its GeckoLib angles. The 2D (side-plane) legs only use x and never showed it; any limb turned on two axes did. Found by
+   keying a known rotation (file 10, 30, -50 on one arm) and reading the bone's world position in Blockbench (`Group.mesh.getWorldPosition`).
+   **Rule: when Python and Blockbench disagree, test one known rotation; do not tune numbers.**
+2. **"Below the ground" was measured wrong once.** The lowest corner of a foot is a different corner as the foot tilts (the heel), which
+   looked like a pivot error; I fitted a fake "rear lever" to it. The real fix was solving the legs against the root (feet stay flat).
+   **Rule: measure a named point (a pivot), not a bounding-box minimum, when you are checking a transform.**
+3. **A low head and a long tail reach the floor** with ordinary nods and rear-ups (70 clips a block under). `tools/bb_ground_fix.py` measures
+   every frame in Blockbench and lifts the neck, tail or body just enough. Run it after every generation (4 passes; idles only correct the
+   head and tail, their paws are planted).
+4. **The source's limbs were drawn for its own clips** (cubes with their own rotations, a humerus lying sideways): its x axis spins, it
+   does not swing. Do not try a hinge solve on it; solve the paw position in 3D over all the angles with a pull toward a designed home stance.
+5. **`length` shadowed `length()`** inside `act()` (its parameter). Inside `beastrig.act` use `math.hypot`.
+6. **Generation is slow** (the 3D arm solve is pure Python: ~13 min for ~110 clips). Test a move with a 1-3 clip script (write `zz_` clips with
+   `hidden=FX`, render them with a sheet) before regenerating everything. Without `hidden=FX` the source's trail planes show as a white cage.
+7. **Retarget only source bones.** `RETARGET` (the kept source clips) may list only bones the source model has; new bones rest at 0.
+
+### Before you show the owner anything (the checklist that would have saved three rounds)
+- [ ] Sheet from the **side** at the wind-up, the peak and the landing of every move that leaves the ground: are the legs pushing, tucked,
+      reaching? Is anything floating?
+- [ ] Sheet from the **front** of every arm move: does the paw travel in an arc with the elbow folding, or does a bone just spin?
+- [ ] Does the spine bend (arch, bend, curl) and the neck curl in every move and idle? A straight back is a rejection.
+- [ ] One clip per idea. Count near-copies and cut them.
+- [ ] Hold-and-snap timing on the signature moves; compare side by side with the source's best clip (render both).
+- [ ] `--check` (planted gaits: all four legs at their speed, nothing under 0), then `bb_ground_fix.py`, then GIFs.
+
 ## Phase 1. Research the beast (do not skip; it is where the character comes from)
 
 1. **The source.** Read the beast's own mod: its model and every clip (render them at their hit frames: `tools/bb_beast.py sheet`), its AI
