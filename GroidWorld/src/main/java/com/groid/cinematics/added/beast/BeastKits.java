@@ -171,9 +171,9 @@ public final class BeastKits {
                 move("Tail Hammer", STRIKE, "tail_hammer", 0, 11, 150, 0.357).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.3).arc(11, 110).behind().n(6).knock(1.0, 0.5).shake(0.9F).weight(14),
                 move("Boulder Stomp", SHOCK, "boulder_stomp", 0, 6, 160, 0.425).dmg(BeastDamage.Move.SLAM).a(4.5).from(BODY).trunk().weight(12).shake(1.0F).run(com.groid.cinematics.added.m3h.BasariosMoves::stomp),
                 move("Rock Spit", CUSTOM, "rock_spit", 6, 24, 240, 0.409).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.BasariosMoves::rockSpit),
-                move("Hop L", HOP, "hop_l", 0, 10, 100, 0.231).a(1.4).n(-1).weight(6).then("Stone Bite", 0.4),
-                move("Hop R", HOP, "hop_r", 0, 10, 100, 0.231).a(1.4).n(1).weight(6).then("Stone Bite", 0.4),
-                move("Back Hop", HOP, "hop_back", 0, 11, 120, 0.231).a(1.5).n(0).weight(5).then("Rock Spit", 0.3),
+                move("Hop L", HOP, "hop_l", 0, 10, 100, 0.231).a(0.9).n(-1).weight(6).then("Stone Bite", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 10, 100, 0.231).a(0.9).n(1).weight(6).then("Stone Bite", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 11, 120, 0.231).a(1.0).n(0).weight(5).then("Rock Spit", 0.3),
                 // signatures: the spears on a long clock, the collapse only enraged
                 move("Stalagmite Burst", CUSTOM, "stalagmite_burst", 3, 20, 420, 0.375).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.BasariosMoves::stalagmites),
                 move("Cliff Collapse", CUSTOM, "cliff_collapse", 0, 24, 600, 0.350).weight(6).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.BasariosMoves::collapse));

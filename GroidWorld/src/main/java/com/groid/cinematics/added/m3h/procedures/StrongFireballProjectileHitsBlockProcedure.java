@@ -13,7 +13,11 @@ public class StrongFireballProjectileHitsBlockProcedure {
          if (world instanceof Level) {
             Level _level = (Level)world;
             if (!_level.isClientSide()) {
+               Entity owner = immediatesourceentity instanceof net.minecraft.world.entity.projectile.Projectile pr ? pr.getOwner() : null;
+               boolean was = owner != null && owner.isInvulnerable();
+               if (owner != null) owner.setInvulnerable(true);   // GROID 0.262: its own blast does not hurt the beast that threw it
                _level.explode((Entity)null, x, y, z, 5.0F, ExplosionInteraction.NONE);
+               if (owner != null) owner.setInvulnerable(was);
             }
          }
 

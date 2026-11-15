@@ -1394,7 +1394,7 @@
 12	.json
 1	.khHk...........
 1	.kk.............
-2	.m3h.
+3	.m3h.
 2	.mhef.
 11	.nbt
 1	.nbt from 
@@ -5899,6 +5899,7 @@
 2	Rock Bash
 1	Rock Heave
 1	Rock Juggler
+1	Rock Leap
 2	Rock Spit
 3	Rolling Blunder Attack
 2	Rolling Crush
@@ -14924,7 +14925,7 @@
 1	g_flip_slam=Backflip Tail
 1	g_flip_slam=Barrel Roll
 1	g_flip_slam=Shadow Backflip
-9	g_gallop
+8	g_gallop
 1	g_get_up
 1	g_god
 5	g_harvest
@@ -18312,7 +18313,7 @@
 3	lean
 2	lean_in
 2	lean_out
-50	leap
+51	leap
 1	leap_land
 2	leap_marker
 1	leap_slam
@@ -22636,7 +22637,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-43	run
+45	run
 1	run along
 2	run charge attack
 1	run_end

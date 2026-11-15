@@ -113,6 +113,23 @@ have to keep them in a V position the entire time... you didn't bend the legs mo
   rubble, `cyclone`), Double Hammer, Bear Hug throw. Design them from what the creature does in its own lore and give each a real thing (`BlockProp`) and
   a body blow, never a particle.
 
+## Combat bugs found on Basarios (0.262.1): check these on every beast
+
+- **A beast hurt itself (20-60 a time).** Its own shot (`StrongFireballEntity`) collided with its own part entities (the re-rig made the body reach round the
+  mouth), then exploded on itself. *Fix:* the shot's `canHitEntity` ignores its owner and the owner's `PartEntity` parts; the explosion makes the owner
+  invulnerable for the blast; `BeastParts.hit` refuses any blow from the beast or its own projectiles; `BeastDamage.hurt` never hurts the attacker, its parts
+  or another beast. *Check:* log `hurt()` with its stack (the first `com.groid` frames name the culprit) through a 45 s fight: the beast's hp must stay put.
+- **"Leaves and comes back" attacks (the wild assaults) never hit.** `M3hCombat.pounce` lands the beast on where the player stood when it LEFT; the hitbox
+  fires 40-85 ticks later. *Fix:* `pounce(mob, target, hitDelay)` re-lands on the player 14 ticks before the hit (0.4 s to react), used by every M3H wild
+  assault (11 call sites).
+- **A dash faster than its legs glides.** `DASH` moves `.a(0.7)x1.3` (18 b/s) on a gait clip that carries 5: *Fix:* the dash's speed is capped at 2.3x the run clip's
+  speed for M3H beasts and runs on the `run` clip (`.runClip("run")`); hops `.a(1.4)` are a cat's, a heavy beast gets 0.9.
+- **A leap's clip lands before the body does.** The mod's own `leap` clip (3 s) is authored to land at 1.2 s real; the kit's flight takes ~1.1 s from a launch
+  at the hit fraction, so the beast hangs in its landing pose in the air. Not fixed (the flight time is set by the LEAP kind); choose the hit fraction so the
+  clip's landing and the body's meet, or give the kit move its own clip.
+- **Aggression** is `BeastKit.pace(class, min, max)` (ticks between moves, a quarter of it is used) and each move's weight: a heavy beast still presses (Basarios 14-40).
+- Procedures that hit the player check `BeastDamage.reaches` from the beast's middle: radius + 2.6 for claws and slams, +3.2 for charges.
+
 ## The 20 fps look: a GeckoLib bug, found and fixed in 0.260 (owner: "all the beasts look like they are on 20 fps")
 
 Not the keyframe count. `GeoRenderer.render` (GeckoLib 4.8.4) calls `preApplyRenderLayers(..., packedLight, packedLight, packedOverlay)`: **the layer's
