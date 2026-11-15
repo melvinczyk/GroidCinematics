@@ -52,6 +52,10 @@ public final class UmBoot {
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastParts::tick);
         com.groid.cinematics.added.beast.BeastKits.init();   // the beasts' own extra moves
         com.groid.cinematics.added.beast.fx.Cfx.init(modBus);   // their hit effects (Cursed Fate's sprites, tinted)
+        com.groid.cinematics.added.beast.HuntBeasts.init();
+        com.groid.cinematics.added.beast.HuntCommands.init();   // /groid beast (testing the Hunt)   // the Hunt: which beasts fight as bodies, and each one's theme
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.Hunt::tick);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.Hunt::damaged);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::tick);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::levelTick);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastFeel::tick);

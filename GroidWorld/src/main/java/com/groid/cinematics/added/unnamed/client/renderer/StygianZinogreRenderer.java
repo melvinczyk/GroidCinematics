@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class StygianZinogreRenderer extends GeoEntityRenderer<StygianZinogreEntity> {
    public StygianZinogreRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new StygianZinogreModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 0.5F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 

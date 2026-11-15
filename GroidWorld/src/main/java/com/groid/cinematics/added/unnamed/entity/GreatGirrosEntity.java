@@ -247,7 +247,7 @@ public class GreatGirrosEntity extends Monster implements GeoEntity, com.groid.c
 
    protected void tickDeath() {
       ++this.deathTime;
-      if (this.deathTime == 20) {
+      if (this.deathTime == com.groid.cinematics.added.beast.Hunt.deathTicks(this, 20)) {
          this.remove(RemovalReason.KILLED);
          this.dropExperience();
       }

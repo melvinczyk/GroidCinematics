@@ -15,6 +15,7 @@ public class ZinogreRenderer extends GeoEntityRenderer<ZinogreEntity> {
    public ZinogreRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ZinogreModel());
       this.shadowRadius = 1.1F * com.groid.cinematics.added.beast.BeastScale.K;
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
    }
 
    public RenderType getRenderType(ZinogreEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

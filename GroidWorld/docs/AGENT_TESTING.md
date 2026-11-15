@@ -38,7 +38,11 @@ python tools/agent.py report [log]                # summary of latest.log (also 
 python tools/agent.py stop
 ```
 
-The bridge listens on 127.0.0.1 only (port 25599, `-Pagentport`, `GROID_AGENT_PORT` for the tool). Protocol: one line in; reply lines,
+The bridge listens on 127.0.0.1 only (port 25599, `-Pagentport`, `GROID_AGENT_PORT` for the tool).
+**One port per checkout.** Several sessions run clients at once (other worktrees). A second client cannot take 127.0.0.1:25599, binds it on IPv6
+instead, and `agent.py` (IPv4) then talks to the *other* session's client: commands land in someone else's world (2026-11-14). Every worktree
+sets its own `GROID_AGENT_PORT` (e.g. 25633) for both `start` and every later call, and checks `state` (dimension, position) before acting.
+Find your own client by its working directory (`lsof -a -p <pid> -d cwd`) before killing anything. Protocol: one line in; reply lines,
 then a line holding `.`. Code: `cinema/dev/AgentBridge.java`, launched by `AutoShot` in mode `agent` or with `-Pagent` after any mode.
 
 ## Launch options

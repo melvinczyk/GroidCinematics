@@ -412,6 +412,13 @@ public final class CineNetwork {
                 com.groid.cinematics.vfx.Vfx.Msg::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(71, com.groid.cinematics.vfx.Vfx.Stop.class, com.groid.cinematics.vfx.Vfx.Stop::encode, com.groid.cinematics.vfx.Vfx.Stop::decode,
                 com.groid.cinematics.vfx.Vfx.Stop::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(72, HuntSync.class, (m, b) -> {   // the Hunt: a beast's act, limp, part wounds, theme flags
+            b.writeVarInt(m.entity());
+            b.writeByte(m.act());
+            b.writeByte(m.limp());
+            b.writeByteArray(m.parts());
+            b.writeVarInt(m.flags());
+        }, b -> new HuntSync(b.readVarInt(), b.readByte(), b.readByte(), b.readByteArray(), b.readVarInt()), HuntSync::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(56, DelveHud.class, (m, b) -> {
             b.writeBoolean(m.active());
             b.writeUtf(m.theme());
@@ -591,6 +598,14 @@ public final class CineNetwork {
     }
 
     /** A Pale Rider is sent for the local player, or tolls near them: the ground shakes and the world goes dark with ash and soul-light for a while. {@code strength} 1 is the full omen. */
+    /** The Hunt: one beast's state for its client (act, limp, each part's wound state, its theme's flags). */
+    public record HuntSync(int entity, int act, int limp, byte[] parts, int flags) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.added.beast.Hunt.received(entity, act, limp, parts, flags)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
     public record PaleOmen(float strength) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.helvar.client.PaleOmenFx.start(strength)));
