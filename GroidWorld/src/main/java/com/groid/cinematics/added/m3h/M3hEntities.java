@@ -14,7 +14,7 @@ public final class M3hEntities {
 
     public static final RegistryObject<EntityType<ArzurosEntity>> ARZUROS = register("arzuros", EntityType.Builder.<ArzurosEntity>of(ArzurosEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(ArzurosEntity::new).fireImmune().sized(4.9F, 4.4F));
     public static final RegistryObject<EntityType<TetsucabraEntity>> TETSUCABRA = register("tetsucabra", EntityType.Builder.<TetsucabraEntity>of(TetsucabraEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(TetsucabraEntity::new).fireImmune().sized(9.5F, 5.2F));
-    public static final RegistryObject<EntityType<NargacugaEntity>> NARGACUGA = register("nargacuga", EntityType.Builder.<NargacugaEntity>of(NargacugaEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(NargacugaEntity::new).fireImmune().sized(8.0F, 8.8F));
+    public static final RegistryObject<EntityType<NargacugaEntity>> NARGACUGA = register("nargacuga", EntityType.Builder.<NargacugaEntity>of(NargacugaEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(NargacugaEntity::new).fireImmune().sized(4.6F, 5.0F));   // GROID 0.255: its original size (BeastScale.of)
     public static final RegistryObject<EntityType<UragaanEntity>> URAGAAN = register("uragaan", EntityType.Builder.<UragaanEntity>of(UragaanEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(UragaanEntity::new).fireImmune().sized(10.5F, 10.5F));
     public static final RegistryObject<EntityType<RhenokaikaEntity>> RHENOKAIKA = register("rhenokaika", EntityType.Builder.<RhenokaikaEntity>of(RhenokaikaEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(RhenokaikaEntity::new).fireImmune().sized(8.8F, 7.9F));
     public static final RegistryObject<EntityType<PopoEntity>> POPO = register("popo", EntityType.Builder.<PopoEntity>of(PopoEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(PopoEntity::new).sized(5.2F, 5.2F));
@@ -37,6 +37,14 @@ public final class M3hEntities {
     public static final RegistryObject<EntityType<WindBallEntity>> WIND_BALL = register("wind_ball", EntityType.Builder.<WindBallEntity>of(WindBallEntity::new, MobCategory.MISC).setCustomClientFactory(WindBallEntity::new).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5F, 0.5F));
     public static final RegistryObject<EntityType<BariWAHitboxEntity>> BARI_WA_HITBOX = register("bari_wa_hitbox", EntityType.Builder.<BariWAHitboxEntity>of(BariWAHitboxEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(BariWAHitboxEntity::new).fireImmune().sized(12.2F, 7.0F));
     public static final RegistryObject<EntityType<BullfangoEntity>> BULLFANGO = register("bullfango", EntityType.Builder.<BullfangoEntity>of(BullfangoEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(BullfangoEntity::new).sized(1.8F, 1.8F));
+    public static final RegistryObject<EntityType<BlangongaEntity>> BLANGONGA = register("blangonga", EntityType.Builder.<BlangongaEntity>of(BlangongaEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(BlangongaEntity::new).fireImmune().sized(5.0F, 2.5F));
+    public static final RegistryObject<EntityType<KhezuEntity>> KHEZU = register("khezu", EntityType.Builder.<KhezuEntity>of(KhezuEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(KhezuEntity::new).fireImmune().sized(5.0F, 3.5F));
+    public static final RegistryObject<EntityType<DeepSeaSomnacanthEntity>> DEEP_SEA_SOMNACANTH = register("deep_sea_somnacanth", EntityType.Builder.<DeepSeaSomnacanthEntity>of(DeepSeaSomnacanthEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(DeepSeaSomnacanthEntity::new).fireImmune().sized(6.0F, 4.5F));
+    public static final RegistryObject<EntityType<BlangoWAHitboxEntity>> BLANGO_WA_HITBOX = register("blango_wa_hitbox", EntityType.Builder.<BlangoWAHitboxEntity>of(BlangoWAHitboxEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(BlangoWAHitboxEntity::new).fireImmune().sized(5.0F, 4.0F));
+    public static final RegistryObject<EntityType<KhezuWAHitboxEntity>> KHEZU_WA_HITBOX = register("khezu_wa_hitbox", EntityType.Builder.<KhezuWAHitboxEntity>of(KhezuWAHitboxEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(KhezuWAHitboxEntity::new).fireImmune().sized(6.0F, 1.8F));
+    public static final RegistryObject<EntityType<SomnaWAHitboxEntity>> SOMNA_WA_HITBOX = register("somna_wa_hitbox", EntityType.Builder.<SomnaWAHitboxEntity>of(SomnaWAHitboxEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(SomnaWAHitboxEntity::new).fireImmune().sized(6.0F, 3.0F));
+    public static final RegistryObject<EntityType<ShockShieldEntity>> SHOCK_SHIELD = register("shock_shield", EntityType.Builder.<ShockShieldEntity>of(ShockShieldEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(ShockShieldEntity::new).fireImmune().sized(6.0F, 5.0F));
+    public static final RegistryObject<EntityType<WeakThunderboltEntity>> WEAK_THUNDERBOLT = register("weak_thunderbolt", EntityType.Builder.<WeakThunderboltEntity>of(WeakThunderboltEntity::new, MobCategory.MISC).setCustomClientFactory(WeakThunderboltEntity::new).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5F, 0.5F));
 
     private M3hEntities() {}
 
@@ -67,5 +75,12 @@ public final class M3hEntities {
         e.put(TORNADO.get(), TornadoEntity.createAttributes().build());
         e.put(BARI_WA_HITBOX.get(), BariWAHitboxEntity.createAttributes().build());
         e.put(BULLFANGO.get(), BullfangoEntity.createAttributes().build());
+        e.put(SHOCK_SHIELD.get(), ShockShieldEntity.createAttributes().build());
+        e.put(BLANGONGA.get(), BlangongaEntity.createAttributes().build());
+        e.put(KHEZU.get(), KhezuEntity.createAttributes().build());
+        e.put(DEEP_SEA_SOMNACANTH.get(), DeepSeaSomnacanthEntity.createAttributes().build());
+        e.put(BLANGO_WA_HITBOX.get(), BlangoWAHitboxEntity.createAttributes().build());
+        e.put(KHEZU_WA_HITBOX.get(), KhezuWAHitboxEntity.createAttributes().build());
+        e.put(SOMNA_WA_HITBOX.get(), SomnaWAHitboxEntity.createAttributes().build());
     }
 }

@@ -11,7 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 public final class M3hSounds {
     static final DeferredRegister<SoundEvent> REGISTRY = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, "groidcinematics");
-    static final String[] EVENTS = {"amphibianambient", "arzuroar", "bariroar", "basaroar", "boulderroll", "chargebiped", "chargequad", "fwoosh", "heavymonsterambient", "heavyshot", "nargaambient", "nargaroar", "plesiroar", "rhenokaikaroar", "scratch", "smash", "tetsuroar", "uragroar", "wind", "zamroar"};
+    static final String[] EVENTS = {"amphibianambient", "arzuroar", "bariroar", "basaroar", "blangoroar", "boulderroll", "chargebiped", "chargequad", "dssroar", "fwoosh", "heavymonsterambient", "heavyshot", "khezuroar", "nargaambient", "nargaroar", "plesiroar", "rhenokaikaroar", "scratch", "smash", "tetsuroar", "thundershot", "uragroar", "wind", "zamroar"};
 
     static {
         for (String e : EVENTS) REGISTRY.register("m3h_" + e, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation("groidcinematics", "m3h_" + e)));

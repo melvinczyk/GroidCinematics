@@ -60,6 +60,9 @@ public final class BeastBody {
         put(TetsucabraEntity.class, 4.4, 4.5, 2.7, Style.CHARGER);
         put(UragaanEntity.class, 6.3, 5.2, 3.0, Style.CHARGER);
         put(ZamtriosEntity.class, 6.3, 5.7, 2.5, Style.SWEEPER);
+        put(BlangongaEntity.class, 3.0, 3.0, 1.5, Style.STALKER);   // 0.255
+        put(KhezuEntity.class, 2.9, 3.0, 1.3, Style.STALKER);
+        put(DeepSeaSomnacanthEntity.class, 4.5, 6.3, 2.0, Style.SWEEPER);
         // Unnamed Monster, model extents times the renderer's scale
         put(AnjanathEntity.class, 7.0, 8.5, 1.5, Style.BRUTE);   // jaws at 8.7, but its skills reach 8 from its middle: the target stands in its bite
         put(BarrothEntity.class, 5.1, 6.8, 1.2, Style.CHARGER);
@@ -77,7 +80,8 @@ public final class BeastBody {
     }
 
     private static void put(Class<?> c, double front, double back, double radius, Style style) {
-        PROFILES.put(c, new Profile(front * BeastScale.K, back * BeastScale.K, radius * BeastScale.K, style));
+        float k = BeastScale.of(c);
+        PROFILES.put(c, new Profile(front * k, back * k, radius * k, style));
     }
 
     public static Profile of(Entity e) {

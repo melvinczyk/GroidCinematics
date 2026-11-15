@@ -135,6 +135,12 @@ ROLES = {
                                 kneeL='lowerleftleg', kneeR='lowerrightleg', tail=['tail']),
     'm3h/zamtriosremaster': dict(kind='quad', body='body', head='head', jaw='jaw', armL='leftarm', armR='rightarm', foreL='lowerleftarm', foreR='lowerrightarm',
                                  legL='leftleg', legR='rightleg', kneeL='lowerleftleg', kneeR='lowerrightleg', tail=['tail1', 'tail2']),
+    'm3h/blangongaremaster': dict(kind='quad', body='body', head='head', jaw='jaw', armL='leftarm', armR='rightarm', foreL='lowerleftarm', foreR='lowerrightarm',
+                                  legL='leftleg', legR='rightleg', kneeL='lowerleftleg', kneeR='lowerrightleg', tail=['tail', 'tail2']),
+    'm3h/khezuremaster': dict(kind='quad', body='body', neck='neck', head='head', jaw='jaw', armL='leftarm', armR='rightarm', foreL='lowerleftarm', foreR='lowerrightarm',
+                              legL='leftleg', legR='rightleg', kneeL='lowerleftleg', kneeR='lowerrightleg', tail=['tail', 'tail2', 'tail3']),
+    'm3h/somnacanthremaster': dict(kind='quad', body='body', neck='neck', head='head', jaw='jaw', armL='leftarm', armR='rightarm', foreL='lowerleftarm', foreR='lowerrightarm',
+                                   legL='leftleg', legR='rightleg', kneeL='lowerleftleg', kneeR='lowerrightleg', tail=['tail', 'tail2', 'tail3']),
     'm3h/plesiothremaster': dict(kind='biped', body='body', neck='neck', head='head', jaw='jaw', armL='leftfin', armR='rightfin', legL='leftleg', legR='rightleg',
                                  kneeL='lowerleftleg', kneeR='lowerrightleg', tail=['tail', 'tail2']),
 }
@@ -147,6 +153,7 @@ HUNT = {
     'm3h/arzurosremaster': (1.0, 1.1), 'm3h/bariothremaster': (1.0, 1.5), 'm3h/basariosremaster': (1.0, 1.3), 'm3h/nargacugaremaster': (1.0, 2.3),
     'm3h/rhenokaikaremaster': (1.0, 1.4), 'm3h/tetsucabraremaster': (1.0, 3.0), 'm3h/uragaanremaster': (1.0, 1.4), 'm3h/zamtriosremaster': (1.0, 2.5),
     'm3h/plesiothremaster': (1.0, 0.0),
+    'm3h/blangongaremaster': (1.0, 1.3), 'm3h/khezuremaster': (1.0, 2.95), 'm3h/somnacanthremaster': (1.0, 0.0),   # 0.255: the second batch
     'mhef/anjanath': (1.0, 6.3), 'mhef/rathalos': (0.85, 3.1), 'dino/torvosaurus': (1.1, 4.6),
 }
 

@@ -275,7 +275,7 @@ public class NargacugaEntity extends Monster implements GeoEntity, com.groid.cin
       builder = builder.add(Attributes.MOVEMENT_SPEED, 0.45D);
       builder = builder.add(Attributes.MAX_HEALTH, 950.0D);   // GROID 0.199: on the pack scale beside the Unnamed beasts
       builder = builder.add(Attributes.ARMOR, 25.0D);
-      builder = builder.add(Attributes.ATTACK_DAMAGE, 24.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 30.0D);   // GROID 0.255: it hits hard (owner: hard hits, not health)
       builder = builder.add(Attributes.FOLLOW_RANGE, 40.0D);
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 999.0D);
    }

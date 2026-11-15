@@ -58,8 +58,11 @@ public final class Habitats {
         h("Popo", "m3h_popo", OW, Place.GROUND, Time.DAY, 3, 3, 5, "minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:grove", "minecraft:ice_spikes"),
         h("Barioth", "m3h_barioth", OW, Place.GROUND, Time.ANY, 2, 1, 1, "minecraft:frozen_peaks", "minecraft:snowy_slopes", "minecraft:ice_spikes", "minecraft:jagged_peaks"),
         h("Leivekilth", "leivekilth", OW, Place.GROUND, Time.ANY, 1, 1, 1, "minecraft:frozen_peaks", "minecraft:ice_spikes", "minecraft:jagged_peaks"),
+        h("Blangonga", "m3h_blangonga", OW, Place.GROUND, Time.ANY, 2, 1, 1, "minecraft:snowy_slopes", "minecraft:frozen_peaks", "minecraft:grove", "minecraft:snowy_taiga"),
+        h("Khezu", "m3h_khezu", OW, Place.CAVE, Time.ANY, 2, 1, 1, "minecraft:snowy_slopes", "minecraft:frozen_peaks", "minecraft:snowy_plains", "minecraft:ice_spikes"),
         h("Zamtrios", "m3h_zamtrios", OW, Place.SHORE, Time.ANY, 2, 1, 1, "minecraft:frozen_ocean", "minecraft:deep_frozen_ocean", "minecraft:frozen_river", "minecraft:snowy_beach"),
         // ---- Overworld: water and shores
+        h("Deep Sea Somnacanth", "m3h_deep_sea_somnacanth", OW, Place.WATER, Time.ANY, 1, 1, 1, "minecraft:deep_ocean", "minecraft:deep_cold_ocean", "minecraft:deep_lukewarm_ocean", "minecraft:deep_frozen_ocean"),
         h("Plesioth", "m3h_plesioth", OW, Place.WATER, Time.ANY, 2, 1, 1, "#minecraft:is_river", "minecraft:warm_ocean", "minecraft:lukewarm_ocean", "#minecraft:is_beach"),
         h("Jyuratodus", "um_jyuratodus", OW, Place.SHORE, Time.ANY, 2, 1, 1, "minecraft:swamp", "minecraft:mangrove_swamp"),
         h("Basilisk", "antarchy_basilisk", OW, Place.GROUND, Time.ANY, 2, 1, 1, "minecraft:swamp", "minecraft:mangrove_swamp"),

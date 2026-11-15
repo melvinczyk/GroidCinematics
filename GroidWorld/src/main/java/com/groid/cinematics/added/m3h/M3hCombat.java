@@ -61,12 +61,24 @@ public final class M3hCombat {
         else if (e instanceof TetsucabraEntity) wild(e, "TetsucabraWATimer", TetsucabraEntity.DATA_tetsuattack);
         else if (e instanceof UragaanEntity) wild(e, "UraWATimer", UragaanEntity.DATA_uragaanattack);
         else if (e instanceof ZamtriosEntity) wild(e, "ZamtriosWATimer", ZamtriosEntity.DATA_zamattacks);
+        else if (e instanceof BlangongaEntity) wild(e, "BlangongaWATimer", BlangongaEntity.DATA_blangoattack);
+        else if (e instanceof KhezuEntity) wild(e, "KhezuWATimer", KhezuEntity.DATA_khezuattack);
+        else if (e instanceof DeepSeaSomnacanthEntity) wild(e, "DSSWATimer", DeepSeaSomnacanthEntity.DATA_somnaattacks);
     }
 
-    private static final java.util.Map<Class<?>, String> ATTACK_CLOCK = java.util.Map.of(ArzurosEntity.class, "ArzurosAttackTimer",
-            BariothEntity.class, "BariothAttackTimer", BasariosEntity.class, "BasariosAttackTimer", NargacugaEntity.class, "NargaAttackTimer",
-            PlesiothEntity.class, "PlesiothAttackTimer", RhenokaikaEntity.class, "RhenoAttackTimer", TetsucabraEntity.class, "TetsucabraAttackTimer",
-            UragaanEntity.class, "UraAttackTimer", ZamtriosEntity.class, "ZamtriosAttackTimer");
+    private static final java.util.Map<Class<?>, String> ATTACK_CLOCK = java.util.Map.ofEntries(
+            java.util.Map.entry(ArzurosEntity.class, "ArzurosAttackTimer"),
+            java.util.Map.entry(BariothEntity.class, "BariothAttackTimer"),
+            java.util.Map.entry(BasariosEntity.class, "BasariosAttackTimer"),
+            java.util.Map.entry(NargacugaEntity.class, "NargaAttackTimer"),
+            java.util.Map.entry(PlesiothEntity.class, "PlesiothAttackTimer"),
+            java.util.Map.entry(RhenokaikaEntity.class, "RhenoAttackTimer"),
+            java.util.Map.entry(TetsucabraEntity.class, "TetsucabraAttackTimer"),
+            java.util.Map.entry(UragaanEntity.class, "UraAttackTimer"),
+            java.util.Map.entry(ZamtriosEntity.class, "ZamtriosAttackTimer"),
+            java.util.Map.entry(BlangongaEntity.class, "BlangongaAttackTimer"),
+            java.util.Map.entry(KhezuEntity.class, "KhezuAttackTimer"),
+            java.util.Map.entry(DeepSeaSomnacanthEntity.class, "DSSAttackTimer"));
 
     /** Enraged (a zone broken, or low: {@code BeastParts}): its attack clock runs half again as fast, never past 2 (the timer's own 1 and 0 stand). */
     private static void rage(LivingEntity e) {

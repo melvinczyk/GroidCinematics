@@ -158,6 +158,19 @@ public final class HuntBeasts {
                 .build("g_rest_down", 50, SoundEvents.POWDER_SNOW_PLACE).regrow("head_ice", "body_ice").parts("head", "body_ice", 0.07F).power(800, 0.08F, 2.4, SoundEvents.GLASS_BREAK)
                 .gated("Ice Shard Barrage", "Freezing Breath").reads(null, "Belly Crush", "Slide Charge", "Ice Shard Barrage"), m3);
         moves(ZamtriosEntity.class, "", SNOW, "g_hop_slam=Belly Drop", "g_lunge_bite=Shark Lunge", "g_claw_combo=Ice Claws");
+        // 0.255: the second batch
+        Hunt.enable(BlangongaEntity.class, "", 0x2A3A5A, new SignatureTheme("blangonga", "").fx(SNOW, 0xCFE8FF).burst(Burst.FROST, 3.0, FREEZE)
+                .build("g_rest_down", 45, SoundEvents.POWDER_SNOW_STEP).regrow("mane").parts("head", "mane", 0.07F).power(700, 0.12F, 0, SoundEvents.POLAR_BEAR_WARNING)
+                .gated("Permafrost Slam").reads("Fang Rush", "Frost Pounce", "Fang Rush", "Permafrost Slam"), m3);
+        moves(BlangongaEntity.class, "", SNOW, "g_claw_combo=Frost Claws", "g_lunge_bite=Fang Snap", "g_hop_slam=Snow Drop");
+        Hunt.enable(KhezuEntity.class, "", 0x3A3A5A, new SignatureTheme("khezu", "").fx(SPARK, 0xE8E060).burst(Burst.SHADOW, 2.6, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 2))
+                .build("g_enrage_roar", 40, SoundEvents.LIGHTNING_BOLT_THUNDER).parts("head", "tail_tip", 0.05F).power(600, 0.15F, 0, SoundEvents.LIGHTNING_BOLT_IMPACT)
+                .gated("Thunder Nova").reads("Static Leap", "Shock Rush", "Thunder Bolts", "Thunder Nova"), m3);
+        moves(KhezuEntity.class, "", SPARK, "g_lunge_bite=Neck Snap", "g_tail_slam=Tail Crack");
+        Hunt.enable(DeepSeaSomnacanthEntity.class, "", 0x1A2A4A, new SignatureTheme("somnacanth", "").fx(SPLASH, 0x5A8AFF).burst(Burst.WATER, 3.0, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 1))
+                .build("g_enrage_roar", 45, SoundEvents.GUARDIAN_AMBIENT).parts("head", "head", 0.06F).power(700, 0.1F, 0, SoundEvents.GENERIC_SPLASH)
+                .gated("Tidal Slam").reads("Tail Cyclone", "Belly Flop", null, "Tidal Slam"), m3);
+        moves(DeepSeaSomnacanthEntity.class, "", SPLASH, "g_tail_slam=Tail Splash", "g_lunge_bite=Water Snap");
         Hunt.enable(PlesiothEntity.class, "", 0x1A3A4A, new SignatureTheme("plesioth", "").fx(SPLASH, 0x5AA0FF).burst(Burst.WATER, 3.0, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 1))
                 .build("g_enrage_roar", 45, SoundEvents.GUARDIAN_AMBIENT).parts("head", "head", 0.06F).power(700, 0.1F, 0, SoundEvents.GENERIC_SPLASH)
                 .gated("Water Jet").reads("Tail Cyclone", "Belly Flop", null, "Water Jet"), m3);

@@ -1,0 +1,865 @@
+#!/usr/bin/env python3
+"""The shared beast rig library: what tools/anjanath_anims.py proved, made general for every beast (docs/beasts/BEAST_PLAYBOOK.md, Phase 3).
+
+A beast's generator (tools/<beast>_anims.py) describes its body once (a Beast: its legs, hips, chest, neck, head, jaw, tail, the draw scale)
+and then writes its own clips with:
+
+  gait(beast, name, ...)        a stepping loop for any number of legs: IK foot paths, planted, at an exact ground speed
+  idle(beast, length, fn)       an idle scene: fn(c, t, v) keys what it wants over stand() (both/all feet planted, breathing)
+  act(beast, length, beats)     a move or reaction from eased control beats, lag down every chain (BEAST_PLAYBOOK 5.2, ANIMATION_STYLE 10.1)
+  mirror(beats)                 the other side's version of a move
+  write(beast, anim_path, clips, keep='_src')   into the animation file, the source's clips kept beside ours once
+  check(beast, clips)           the planted-foot check (ground speed, lowest point)
+
+Conventions (ANIMATION_STYLE 6): GeckoLib negates X and Y rotations on load; all leg math runs in GeckoLib's own angles (radians), keys are
+written as file degrees by deg(). On a model facing -Z: + file X pitches a front down (lowers the head, leans the body forward) and lifts a
+tail; + file Y turns to its right. Leg kinds: 'ik' (a leg in the side plane: hip, knee, [hock], [foot]) and 'lateral' (a sprawled fore leg:
+the shoulder swings the paw forward and back, the elbow lifts it outward, the hand keeps it flat).
+"""
+import json
+import math
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+FPS = 12          # loops: keys a second
+FPS_ACT = 20      # one-shots: keys a second (they play at the move tempo)
+
+
+def smooth(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def rot(v, a):
+    y, z = v
+    return (y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a))
+
+
+def add(a, b):
+    return (a[0] + b[0], a[1] + b[1])
+
+
+def sub(a, b):
+    return (a[0] - b[0], a[1] - b[1])
+
+
+def ang(v):
+    return math.atan2(v[1], v[0])
+
+
+def length(v):
+    return math.hypot(v[0], v[1])
+
+
+def wrap(a):
+    while a > math.pi:
+        a -= 2 * math.pi
+    while a < -math.pi:
+        a += 2 * math.pi
+    return a
+
+
+def deg(a):
+    """GeckoLib angle (radians) to a file X (or Y) rotation."""
+    return -math.degrees(a)
+
+
+def ease_keys(beats, t):
+    """Value at t of beats [(time, value), ...], smoothstep between them, held before the first and after the last."""
+    if not beats:
+        return 0.0
+    if t <= beats[0][0]:
+        return beats[0][1]
+    for (t0, v0), (t1, v1) in zip(beats, beats[1:]):
+        if t <= t1:
+            return v0 + (v1 - v0) * smooth((t - t0) / max(1e-6, t1 - t0))
+    return beats[-1][1]
+
+
+def B(*pts):
+    return sorted(pts, key=lambda p: p[0])
+
+
+def wave(p, amp, lag=0.0, k=1.0):
+    return amp * math.sin(2 * math.pi * (p * k - lag))
+
+
+# ------------------------------------------------------------------------------------------------------------------------ the body
+
+class Leg:
+    """bones: hip first, the paw's bone last (2-4 bones). side 'l'/'r'; end 'hind'/'fore'; kind 'ik' or 'lateral'; bend 'fwd'/'back': which
+    way its middle joint points (a theropod's and a cat's hind knee: 'fwd'; a cat's elbow: 'back')."""
+
+    def __init__(self, name, bones, side, end='hind', kind='ik', bend='fwd', toes=()):
+        self.name, self.bones, self.side, self.end, self.kind, self.bend, self.toes = name, list(bones), side, end, kind, bend, list(toes)
+
+
+class Beast:
+    def __init__(self, geo, draw, legs, hips, chest=None, neck=(), head=None, jaw=None, tail=(), facing=-1, ground=None):
+        g = json.load(open(geo))['minecraft:geometry'][0]
+        self.bones = {b['name']: b for b in g['bones']}
+        self.draw = draw
+        self.legs = legs
+        self.hips, self.chest, self.neck, self.head, self.jaw, self.tail = hips, chest, list(neck), head, jaw, list(tail)
+        self.facing = facing
+        for leg in legs:
+            self._contact(leg)
+        self.ground = ground if ground is not None else min(self.rest_contact(l)[0] for l in legs)
+
+    # -- the side plane
+    def bind(self, n):
+        r = self.bones[n].get('rotation') or [0, 0, 0]
+        return -math.radians(r[0])
+
+    def piv(self, n):
+        p = self.bones[n]['pivot']
+        return (p[1], p[2])
+
+    def chain(self, n):
+        out = []
+        while n is not None:
+            out.insert(0, n)
+            n = self.bones[n].get('parent')
+        return out
+
+    def fk(self, upto, deltas):
+        """World (y, z) of each bone's pivot from the root to `upto`, and each bone's cumulative angle.
+        deltas: {bone: (rot, pos_y, pos_z)} in GeckoLib angles / pixels."""
+        pos, acc = {}, {}
+        joint, base, a = None, None, 0.0
+        for n in self.chain(upto):
+            p = self.piv(n)
+            r, py, pz = deltas.get(n, (0.0, 0.0, 0.0))
+            if joint is None:
+                joint = (p[0] + py, p[1] + pz)
+            else:
+                joint = add(add(joint, rot(sub(p, base), a)), rot((py, pz), a))
+            base = p
+            a += self.bind(n) + r
+            pos[n], acc[n] = joint, a
+        return pos, acc
+
+    def _contact(self, leg):
+        """The paw's ground point: the lowest corner of the last bone's cubes (rest pose), kept in that bone's frame."""
+        last = leg.bones[-1]
+        low = None
+        for c in self.bones[last].get('cubes', []):
+            o, s = c['origin'], c['size']
+            for y in (o[1],):
+                for z in (o[2], o[2] + s[2]):
+                    if low is None or y < low[0] - 1e-6 or (abs(y - low[0]) < 1e-6 and z < low[1]):
+                        low = (y, z)
+            mid = (o[1], o[2] + s[2] * 0.5)
+            if low is not None and abs(mid[0] - low[0]) < 1e-6:
+                low = mid
+        pos, acc = self.fk(last, {})
+        leg.contact_local = rot(sub(low, pos[last]) if low else (-2.0, 0.0), -acc[last])
+
+    def rest_contact(self, leg):
+        return self.contact(leg, {})
+
+    def contact(self, leg, deltas):
+        pos, acc = self.fk(leg.bones[-1], deltas)
+        return add(pos[leg.bones[-1]], rot(leg.contact_local, acc[leg.bones[-1]]))
+
+    # -- the leg solve
+    def ik(self, leg, target, carrier, meta=0.0, rot3=None):
+        """Rotation deltas for the leg's bones placing its paw at `target` (world y, z), the body carried by `carrier` deltas; `meta` turns
+        the last segment (hock and paw) from its rest angle: the heel up at push-off, folded in the swing. Returns {bone: rot}."""
+        if leg.kind == 'lateral':
+            return self._lateral(leg, target, carrier, rot3 or {})
+        bs = leg.bones
+        rest_pos, rest_acc = self.fk(bs[-1], {})
+        pos, acc = self.fk(bs[0], carrier)
+        parent = self.bones[bs[0]].get('parent')
+        acc_parent = acc[parent] if parent in acc else 0.0
+        rest_parent = rest_acc[parent] if parent in rest_acc else 0.0
+        hip = pos[bs[0]]
+        # the segments: hip -> next pivot -> ... -> the paw
+        pts = [rest_pos[b] for b in bs] + [self.rest_contact(leg)]
+        segs = [sub(pts[i + 1], pts[i]) for i in range(len(bs))]
+        want = [None] * len(bs)
+        # from the paw back: every segment past the second keeps its rest direction (+ meta on the last); the first two are the 2-link solve
+        end = target
+        for i in range(len(bs) - 1, 1, -1):
+            a = ang(segs[i]) + (meta if i == len(bs) - 1 else 0.0)   # the paw stays as the ground has it, whatever the body does
+            want[i] = a
+            end = sub(end, (length(segs[i]) * math.cos(a), length(segs[i]) * math.sin(a)))
+        if len(bs) == 1:
+            return {}
+        L1, L2 = length(segs[0]), length(segs[1])
+        d = sub(end, hip)
+        dist = max(abs(L1 - L2) + 1e-3, min(length(d), L1 + L2 - 1e-3))
+        a_ = (L1 ** 2 - L2 ** 2 + dist ** 2) / (2 * dist)
+        h = math.sqrt(max(0.0, L1 ** 2 - a_ ** 2))
+        u = (d[0] / max(1e-6, length(d)), d[1] / max(1e-6, length(d)))
+        mid = add(hip, (u[0] * a_, u[1] * a_))
+        perp = (-u[1], u[0])
+        cands = [add(mid, (perp[0] * h * s, perp[1] * h * s)) for s in (1, -1)]
+        if leg.bend == 'rest':   # the solution nearest its own rest knee, carried with the hip (a leg clearly bent at rest)
+            rk = add(rest_pos[bs[1]], sub(hip, rest_pos[bs[0]]))
+            knee = min(cands, key=lambda k: length(sub(k, rk)))
+        else:
+            knee = min(cands, key=lambda k: k[1] * (1 if leg.bend == 'fwd' else -1) * self.facing * -1)
+        want[0] = ang(sub(knee, hip))
+        want[1] = ang(sub(end, knee))
+        # absolute angles to per-bone deltas (each bone turns its segment; its child inherits)
+        out = {}
+        prev_actual, prev_rest = acc_parent, rest_parent
+        for i, b in enumerate(bs):
+            rest_seg = ang(segs[i])
+            # the bone's cumulative angle must turn its segment from rest_seg to want[i]
+            d_acc = wrap(want[i] - rest_seg)
+            acc_target = rest_acc[b] + d_acc
+            own_rest = rest_acc[b] - prev_rest
+            out[b] = wrap(acc_target - prev_actual - own_rest)
+            prev_actual, prev_rest = acc_target, rest_acc[b]
+        return out
+
+    # -- 3D, for limbs that do not work in the side plane (a sprawled fore leg)
+    def bind3(self, n):
+        r = self.bones[n].get('rotation') or [0, 0, 0]
+        return (-math.radians(r[0]), -math.radians(r[1]), math.radians(r[2]))
+
+    def fk3(self, upto, rots, carrier=None):
+        """4x4 world matrices of the bones from the root to `upto` (GeckoLib's order: pivot, Z, Y, X, back), rots: {bone: (x, y, z)} GeckoLib
+        angles added to the binds; carrier: the side-plane carrier deltas {bone: (pitch, pos_y, pos_z)}."""
+        M = _ident()
+        out = {}
+        for n in self.chain(upto):
+            p = self.bones[n]['pivot']
+            bx, by, bz = self.bind3(n)
+            dx, dy, dz = rots.get(n, (0.0, 0.0, 0.0))
+            if carrier and n in carrier:
+                cp, cy, cz = carrier[n]
+                dx += cp
+                M = _mul(M, _trans(0, cy, cz))
+            M = _mul(M, _trans(p[0], p[1], p[2]))
+            M = _mul(M, _rz(bz + dz))
+            M = _mul(M, _ry(by + dy))
+            M = _mul(M, _rx(bx + dx))
+            M = _mul(M, _trans(-p[0], -p[1], -p[2]))
+            out[n] = M
+        return out
+
+    def _paw3(self, leg, rots, carrier):
+        M = self.fk3(leg.bones[-1], rots, carrier)[leg.bones[-1]]
+        if not hasattr(leg, 'paw3'):
+            R = self.fk3(leg.bones[-1], {})[leg.bones[-1]]
+            rc = self.rest_contact(leg)
+            x = self.bones[leg.bones[-1]]['pivot'][0]
+            for c in self.bones[leg.bones[-1]].get('cubes', []):   # the paw's x: its lowest cube's middle
+                if abs(c['origin'][1] - rc[0]) < 1e-3:
+                    x = c['origin'][0] + c['size'][0] / 2
+            leg.paw3 = _apply(_inv_rigid(R), (x, rc[0], rc[1]))
+        return _apply(M, leg.paw3)
+
+    def _lateral(self, leg, target, carrier, rot3):
+        """A sprawled fore leg: the shoulder's pitch (about x) and the elbow's splay (about z) solved together in 3D so its paw lands on
+        `target` (y, z) at its own x; the hand turned back so the paw stays flat."""
+        sh, el, hand = leg.bones[0], leg.bones[1], leg.bones[-1]
+        side = 1 if leg.side == 'l' else -1
+        x = [getattr(leg, '_guess', (0.0, 0.0))[0], getattr(leg, '_guess', (0.0, 0.0))[1]]
+        carried = carrier.get(self.hips, (0.0,))[0] if carrier else 0.0
+
+        def f(v):
+            rots = dict(rot3)
+            rots.update({sh: (v[0], 0.0, 0.0), el: (0.0, 0.0, v[1]), hand: (-(v[0] + carried), 0.0, -v[1])})
+            p = self._paw3(leg, rots, carrier)
+            return (p[1] - target[0], p[2] - target[1])
+        for _ in range(12):
+            r = f(x)
+            if abs(r[0]) + abs(r[1]) < 0.02:
+                break
+            h = 1e-4
+            j00 = (f([x[0] + h, x[1]])[0] - r[0]) / h
+            j01 = (f([x[0], x[1] + h])[0] - r[0]) / h
+            j10 = (f([x[0] + h, x[1]])[1] - r[1]) / h
+            j11 = (f([x[0], x[1] + h])[1] - r[1]) / h
+            det = j00 * j11 - j01 * j10
+            if abs(det) < 1e-9:
+                break
+            x[0] -= (j11 * r[0] - j01 * r[1]) / det
+            x[1] -= (-j10 * r[0] + j00 * r[1]) / det
+            x[0] = max(-1.4, min(1.4, x[0]))
+            x[1] = max(-1.5, min(1.5, x[1]))
+        leg._guess = tuple(x)
+        return {sh: x[0], el + ':z': x[1], hand: -(x[0] + carried), hand + ':hz': -x[1]}
+
+
+def _ident():
+    return [[1.0 if i == j else 0.0 for j in range(4)] for i in range(4)]
+
+
+def _mul(A, Bm):
+    return [[sum(A[i][k] * Bm[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def _trans(x, y, z):
+    M = _ident()
+    M[0][3], M[1][3], M[2][3] = x, y, z
+    return M
+
+
+def _rx(a):
+    c, s = math.cos(a), math.sin(a)
+    return [[1, 0, 0, 0], [0, c, -s, 0], [0, s, c, 0], [0, 0, 0, 1]]
+
+
+def _ry(a):
+    c, s = math.cos(a), math.sin(a)
+    return [[c, 0, s, 0], [0, 1, 0, 0], [-s, 0, c, 0], [0, 0, 0, 1]]
+
+
+def _rz(a):
+    c, s = math.cos(a), math.sin(a)
+    return [[c, -s, 0, 0], [s, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+
+
+def _apply(M, p):
+    return tuple(M[i][0] * p[0] + M[i][1] * p[1] + M[i][2] * p[2] + M[i][3] for i in range(3))
+
+
+def _inv_rigid(M):
+    R = [[M[j][i] for j in range(3)] for i in range(3)]
+    t = [M[i][3] for i in range(3)]
+    tt = [-sum(R[i][k] * t[k] for k in range(3)) for i in range(3)]
+    return [R[0] + [tt[0]], R[1] + [tt[1]], R[2] + [tt[2]], [0, 0, 0, 1]]
+
+
+# ------------------------------------------------------------------------------------------------------------------------ clips
+
+class Clip:
+    def __init__(self, length, loop=True):
+        self.length, self.loop, self.bones = length, loop, {}
+
+    def key(self, bone, ch, t, v):
+        self.bones.setdefault(bone, {}).setdefault(ch, {})['%.4f' % t] = [round(x, 3) for x in v]
+
+    def add(self, bone, ch, t, axis, val):
+        """Adds to one axis of a key (creating it at 0)."""
+        k = self.bones.setdefault(bone, {}).setdefault(ch, {}).setdefault('%.4f' % t, [0.0, 0.0, 0.0])
+        k[axis] = round(k[axis] + val, 3)
+
+    def json(self):
+        return {'loop': True if self.loop else False, 'animation_length': round(self.length, 4),
+                'bones': {b: {ch: (_sorted_keys(keys) if isinstance(keys, dict) else keys) for ch, keys in chs.items()} for b, chs in self.bones.items()}}
+
+
+def _sorted_keys(keys):
+    """Keyframes in time order; a channel copied from a source clip that is not keyed by time (a constant {'vector': ...}) as it is."""
+    try:
+        return dict(sorted(keys.items(), key=lambda kv: float(kv[0])))
+    except ValueError:
+        return keys
+
+
+def key_leg(beast, c, leg, t, d):
+    for b, r in d.items():
+        if b.endswith(':z'):
+            c.add(b[:-2], 'rotation', t, 2, math.degrees(r))
+        elif b.endswith(':hz'):
+            c.add(b[:-3], 'rotation', t, 2, math.degrees(r))
+        else:
+            c.add(b, 'rotation', t, 0, deg(r))
+
+
+def rot3_of(beast, hips=(0, 0, 0), chest=(0, 0, 0)):
+    """The hips' yaw and roll and the chest's pitch, yaw and roll (file degrees) as GeckoLib angles, for the 3D limb solve."""
+    out = {beast.hips: (0.0, -math.radians(hips[1]), math.radians(hips[2]))}
+    if beast.chest:
+        out[beast.chest] = (-math.radians(chest[0]), -math.radians(chest[1]), math.radians(chest[2]))
+    return out
+
+
+def carrier_of(beast, hb, hz=0.0, lean=0.0):
+    """The deltas that carry the legs: the hips moved (bob, shift) and pitched (lean, GeckoLib angle)."""
+    return {beast.hips: (lean, hb, hz)}
+
+
+# ---- the foot path (ANIMATION_STYLE 5.1)
+
+def foot_path(beast, leg, p, stride, duty, lift, back=False):
+    """Its paw at phase p: (y, z) and the last segment's turn. Stance: on the ground, sliding back at an even speed (forward when back),
+    the heel rolling up over the toes in its last fifth. Swing: up and forward on an eased arc, folded, set down a little ahead."""
+    r = beast.rest_contact(leg)
+    z0, sign = r[1], (-1 if back else 1)
+    if p < duty:
+        s = p / duty
+        z = z0 - sign * stride / 2 + sign * stride * s
+        roll = smooth((s - 0.8) / 0.2) if not back else 0.0
+        return (beast.ground, z), -0.45 * roll
+    s = (p - duty) / (1 - duty)
+    e = smooth(s)
+    z = z0 + sign * stride / 2 - sign * stride * e
+    y = beast.ground + lift * math.sin(math.pi * min(1.0, s * 1.12)) + 1.0 * math.sin(math.pi * s)
+    return (y, z), -0.5 * math.sin(math.pi * s)
+
+
+def speed(beast, length, stride, duty):
+    return stride / 16.0 * beast.draw / (duty * length)
+
+
+def stride_for(beast, bps, length, duty):
+    return bps * duty * length * 16.0 / beast.draw
+
+
+def gait(beast, length, bps, duty, lift, offsets, *, back=False, drop=0.0, lean=0.0, bob=1.4, roll=4.0, head_low=0.0, tail_amp=5.0,
+         tail_lift=0.0, flex=0.0, jaw=0.0, limp=None, extra=None, fore_duty=1.0):
+    """A stepping loop. offsets: {leg name: phase} (a lateral walk: LH 0, LF .25, RH .5, RF .75; a trot: LH+RF 0, RH+LF .5; a gallop: rotary).
+    flex: the spine's flex at a gallop (chest and hips pitching against each other, degrees). limp: a leg's name: it spares it."""
+    c = Clip(length)
+    stride = stride_for(beast, bps, length, duty)
+    n = max(24, int(round(length * FPS)))   # at least 24 keys a cycle: a fast gait's short stance must fall on keys (a 0.36 s sprint had 4)
+    for i in range(n + 1):
+        t = length * i / n
+        p = t / length
+        hb = -drop - bob * (0.5 + 0.5 * math.cos(4 * math.pi * p))
+        if limp:
+            ph = (p + offsets[limp]) % 1.0
+            hb -= 2.0 * (1.0 if ph >= duty - 0.14 else 0.0)
+        pitch = lean + 1.0 * math.cos(4 * math.pi * p) + flex * math.sin(2 * math.pi * p)
+        lean_rad = -math.radians(pitch)
+        carrier = carrier_of(beast, hb, 0.0, lean_rad)
+        hips3 = (0.0, wave(p, 2.0, 0.25), 0.0 if beast.chest else wave(p, roll))
+        chest3 = (-flex * 1.6 * math.sin(2 * math.pi * p), wave(p, -1.5, 0.25), wave(p, roll)) if beast.chest else (0, 0, 0)
+        r3 = rot3_of(beast, hips3, chest3)
+        for leg in beast.legs:
+            ph = (p + offsets.get(leg.name, 0.0)) % 1.0
+            d_i, lift_i = duty * (fore_duty if leg.end == 'fore' else 1.0), lift   # fore_duty: a bounder's fore feet touch down for less
+            if limp == leg.name:
+                d_i, lift_i = duty - 0.14, lift * 0.55
+            elif limp:
+                d_i = min(0.9, duty + 0.05)
+            target, meta = foot_path(beast, leg, ph, bps * d_i * length * 16.0 / beast.draw, d_i, lift_i, back)
+            key_leg(beast, c, leg, t, beast.ik(leg, target, carrier, meta, r3))
+            curl = 18 * math.sin(math.pi * (ph - d_i) / (1 - d_i)) if ph >= d_i else 0.0
+            for toe in leg.toes:
+                c.add(toe, 'rotation', t, 0, -curl)
+        c.key(beast.hips, 'position', t, [0, hb, 0])
+        c.add(beast.hips, 'rotation', t, 0, pitch)
+        c.add(beast.hips, 'rotation', t, 1, wave(p, 2.0, 0.25))
+        if beast.chest:
+            c.add(beast.chest, 'rotation', t, 0, -flex * 1.6 * math.sin(2 * math.pi * p))   # the chest pitching against the hips
+            c.add(beast.chest, 'rotation', t, 1, wave(p, -1.5, 0.25))
+            c.add(beast.chest, 'rotation', t, 2, wave(p, roll))
+        else:
+            c.add(beast.hips, 'rotation', t, 2, wave(p, roll))
+        jerk = 0.0
+        if limp:
+            ph = (p + offsets[limp]) % 1.0
+            jerk = -9 * max(0.0, math.sin(math.pi * min(1.0, ph / max(0.05, duty - 0.14)))) ** 3 if ph < duty - 0.14 else 0.0
+        # the neck rides it out, the head steady
+        steady = -(pitch - lean) * 0.6 - (flex * -1.6 * math.sin(2 * math.pi * p) if beast.chest else 0.0) * 0.6
+        for k, b in enumerate(beast.neck):
+            c.add(b, 'rotation', t, 0, (steady + head_low + jerk) * (1.0 if k == 0 else 0.5) - 0.8 * math.cos(4 * math.pi * p - 0.6 * (k + 1)) * (k > 0))
+            c.add(b, 'rotation', t, 2, wave(p, -roll * 0.5 / (k + 1), 0.05 * (k + 1)))
+        if beast.head:
+            c.add(beast.head, 'rotation', t, 0, head_low * 0.3 - 1.0 * math.cos(4 * math.pi * p - 1.0))
+        if beast.jaw and jaw:
+            c.add(beast.jaw, 'rotation', t, 0, jaw * (0.6 + 0.4 * math.sin(4 * math.pi * p)))
+        for k, b in enumerate(beast.tail):
+            a = 1.0 + 0.25 * k
+            c.add(b, 'rotation', t, 0, (tail_lift if k == 0 else tail_lift * 0.3) + 0.8 * a * math.cos(4 * math.pi * p - 0.5 * k))
+            c.add(b, 'rotation', t, 1, wave(p, tail_amp * a / 2, 0.08 * k + 0.1))
+        if extra:
+            extra(c, t, p)
+    return c
+
+
+# ---- idles (ANIMATION_STYLE 5.8)
+
+def stand(beast, c, t, crouch=0.0, shift=0.0, breathe=1.0, rate=1.0, lean=0.0, feet=None):
+    """All paws planted at rest (or at feet[name] offsets (dy, dz)); the hips lowered and shifted (shift: -1 its left legs .. 1 its right);
+    breathing. Returns the breath (-1..1)."""
+    br = math.sin(2 * math.pi * rate * t / 3.2)
+    hb = -crouch + 0.5 * br * breathe
+    carrier = carrier_of(beast, hb, 0.0, -math.radians(lean))
+    for leg in beast.legs:
+        r = beast.rest_contact(leg)
+        off = (feet or {}).get(leg.name, (0.0, 0.0))
+        load = (1 if leg.side == 'r' else -1) * shift
+        tgt = (r[0] + off[0], r[1] + off[1])
+        key_leg(beast, c, leg, t, beast.ik(leg, tgt, carrier_of(beast, hb - 1.2 * load, 0.0, -math.radians(lean)), -0.05 * load,
+                                           rot3_of(beast, (0, 0, 2.0 * shift), (1.2 * br * breathe, 0, 0))))
+    c.key(beast.hips, 'position', t, [0, hb, 0])
+    c.add(beast.hips, 'rotation', t, 0, lean)
+    c.add(beast.hips, 'rotation', t, 2, 2.0 * shift)
+    if beast.chest:
+        c.add(beast.chest, 'rotation', t, 0, 1.2 * br * breathe)
+    return br
+
+
+def look(beast, c, t, yaw, pitch, roll=0.0):
+    """The head turned through the neck: yaw (+ its right), pitch (+ up), shared base to tip."""
+    chain = beast.neck + ([beast.head] if beast.head else [])
+    share = [i + 1 for i in range(len(chain))]
+    tot = sum(share)
+    for b, k in zip(chain, share):
+        c.add(b, 'rotation', t, 0, -pitch * k / tot)
+        c.add(b, 'rotation', t, 1, yaw * k / tot)
+        c.add(b, 'rotation', t, 2, roll * k / tot)
+
+
+def tail_sway(beast, c, t, amp=4.0, rate=0.18, lift=0.0, lag=0.12):
+    for i, b in enumerate(beast.tail):
+        a = 1.0 + 0.2 * i
+        c.add(b, 'rotation', t, 0, lift * (1 if i == 0 else 0.25) + 1.2 * math.sin(2 * math.pi * 0.11 * t - i * 0.4))
+        c.add(b, 'rotation', t, 1, amp * a * math.sin(2 * math.pi * rate * t - i * lag * 2 * math.pi))
+
+
+def idle(beast, length, fn):
+    c = Clip(length)
+    n = max(2, int(round(length * FPS)))
+    for i in range(n + 1):
+        t = length * i / n
+        fn(c, t, t / length)
+    return c
+
+
+# ---- actions (BEAST_PLAYBOOK 5.2)
+
+LAG_NECK, LAG_TAIL = 0.035, 0.055
+
+
+def act(beast, length, beats, loop=False, extra=None):
+    """A move or reaction from beats {control: [(t, v), ...]}. Controls: crouch hipz shift lean twist roll chest neck yaw head hroll jaw
+    tail tailp; per leg '<leg>_y' '<leg>_z' (paw offset px) '<leg>_r' (heel/hand roll, deg) '<leg>_j0' '<leg>_j1'.. (extra bend, deg);
+    'b:<bone>:x|y|z' (any bone, degrees) and 'p:<bone>:x|y|z' (any bone's position, px); 'rootroll' 'rootpitch' 'rootx' 'rooty'."""
+    c = Clip(length, loop=loop)
+
+    def v(name, t):
+        return ease_keys(beats.get(name, ()), t)
+
+    n = max(2, int(round(length * FPS_ACT)))
+    root = beast.chain(beast.hips)[0]
+    for i in range(n + 1):
+        t = length * i / n
+        hb, hz, shift, lean = -v('crouch', t), v('hipz', t), v('shift', t), v('lean', t)
+        for leg in beast.legs:
+            r = beast.rest_contact(leg)
+            tgt = (r[0] + v(leg.name + '_y', t), r[1] + v(leg.name + '_z', t))
+            load = (1 if leg.side == 'r' else -1) * shift
+            r3 = rot3_of(beast, (0, v('twist', t) * (0.4 if beast.chest else 1.0), v('roll', t) * (0.5 if beast.chest else 1.0) + 2.0 * shift),
+                         (v('chest', t), v('twist', t) * 0.6, v('roll', t) * 0.5))
+            d = beast.ik(leg, tgt, carrier_of(beast, hb - 1.2 * load, hz, -math.radians(lean)), -math.radians(v(leg.name + '_r', t)) * 0.8, r3)
+            key_leg(beast, c, leg, t, d)
+            for j, b in enumerate(leg.bones):
+                if leg.name + '_j%d' % j in beats:
+                    c.add(b, 'rotation', t, 0, v(leg.name + '_j%d' % j, t))
+            lifted = v(leg.name + '_y', t)
+            for toe in leg.toes:
+                c.add(toe, 'rotation', t, 0, -min(25.0, lifted * 3.0) if lifted > 0.5 else 0.0)
+        c.key(beast.hips, 'position', t, [0, hb, hz])
+        c.add(beast.hips, 'rotation', t, 0, lean)
+        c.add(beast.hips, 'rotation', t, 1, v('twist', t) * (0.4 if beast.chest else 1.0))
+        c.add(beast.hips, 'rotation', t, 2, v('roll', t) * (0.5 if beast.chest else 1.0) + 2.0 * shift)
+        if beast.chest:
+            c.add(beast.chest, 'rotation', t, 0, v('chest', t))
+            c.add(beast.chest, 'rotation', t, 1, v('twist', t) * 0.6)
+            c.add(beast.chest, 'rotation', t, 2, v('roll', t) * 0.5)
+        chain = beast.neck + ([beast.head] if beast.head else [])
+        for k, b in enumerate(chain):
+            share = 1.0 / len(chain)
+            tt = t - LAG_NECK * k
+            c.add(b, 'rotation', t, 0, v('neck', tt) * share + (v('head', t) if b == beast.head else 0.0))
+            c.add(b, 'rotation', t, 1, v('yaw', tt) * share)
+            if b == beast.head:
+                c.add(b, 'rotation', t, 2, v('hroll', t))
+        if beast.jaw:
+            c.add(beast.jaw, 'rotation', t, 0, v('jaw', t))
+        for k, b in enumerate(beast.tail):
+            tt = t - LAG_TAIL * k
+            a = 1.0 + 0.2 * k
+            c.add(b, 'rotation', t, 0, v('tailp', tt) * (1.0 if k == 0 else 0.35))
+            c.add(b, 'rotation', t, 1, v('tail', tt) * a * 0.5)
+        for name in beats:
+            if name.startswith('b:') or name.startswith('p:'):
+                _, bone, axis = name.split(':')
+                c.add(bone, 'rotation' if name[0] == 'b' else 'position', t, 'xyz'.index(axis), v(name, t))
+        if any(k in beats for k in ('rootroll', 'rootpitch', 'rootx', 'rooty', 'rootz', 'rootyaw', 'rear')):
+            # 'rear' (degrees, + up): the whole body pitched up about its hind feet, which stay where they are (the base clips' stand-up)
+            rear = v('rear', t)
+            py, pz = v('rooty', t), v('rootz', t)
+            if rear:
+                hind = [l for l in beast.legs if l.end == 'hind'] or beast.legs
+                hp = beast.rest_contact(hind[0])
+                piv = beast.piv(root)
+                a = math.radians(rear)      # nose up: a GeckoLib +x on a -Z model (the key is file x = -rear)
+                d = sub(hp, piv)
+                rd = rot(d, a)
+                py += d[0] - rd[0]
+                pz += d[1] - rd[1]
+            c.key(root, 'rotation', t, [v('rootpitch', t) - rear, v('rootyaw', t), v('rootroll', t)])
+            c.key(root, 'position', t, [v('rootx', t), py, pz])
+        if extra:
+            extra(c, t, v)
+    return c
+
+
+MIRROR_NEG = ('yaw', 'twist', 'roll', 'tail', 'hroll', 'shift')
+
+
+def mirror(beats, swap):
+    """The other side: yaw, twist, roll, tail, head roll and weight negated; legs swapped by `swap` {left leg name: right leg name};
+    'b:' controls on a bone swapped by name (left<->right) with y and z negated."""
+    pairs = dict(swap)
+    pairs.update({r: l for l, r in swap.items()})
+    out = {}
+    for k, b in beats.items():
+        if k in MIRROR_NEG:
+            out[k] = [(t, -x) for t, x in b]
+            continue
+        done = False
+        for l, r in pairs.items():
+            if k.startswith(l + '_'):
+                out[r + k[len(l):]] = b
+                done = True
+                break
+        if done:
+            continue
+        if k.startswith('b:') or k.startswith('p:'):
+            kind, bone, axis = k.split(':')
+            sb = bone.replace('left', '#').replace('right', 'left').replace('#', 'right')
+            neg = (axis in 'yz') if kind == 'b' else (axis == 'x')
+            out['%s:%s:%s' % (kind, sb, axis)] = [(t, -x) for t, x in b] if neg else b
+            continue
+        out[k] = b
+    return out
+
+
+def copy_tracks(src_clip, bones):
+    """Tracks of a source clip (its painted trail bones, its effects), to lay into one of ours: {bone: channels}."""
+    return {b: src_clip['bones'][b] for b in bones if b in src_clip.get('bones', {})}
+
+
+# ------------------------------------------------------------------------------------------------------------------------ output
+
+def write(anim_path, clips, keep='_src', keep_names=None, hidden=()):
+    """Writes the clips; a source clip replaced for the first time is kept as <name><keep> (only those in keep_names, if given). `hidden`:
+    bones a clip that does not move them keeps at scale 0 (the source's painted trail bones, shown only by the moves that carry them)."""
+    data = json.load(open(anim_path))
+    A = data['animations']
+    for name, c in clips.items():
+        if isinstance(c, Clip):
+            for hb in hidden:
+                if hb not in c.bones:
+                    c.key(hb, 'scale', 0.0, [0, 0, 0])
+                    c.key(hb, 'scale', c.length, [0, 0, 0])
+        j = c.json() if isinstance(c, Clip) else c
+        if name in A and name + keep not in A and (keep_names is None or name in keep_names) and not name.startswith('g_'):
+            A[name + keep] = A[name]
+        A[name] = j
+    json.dump(data, open(anim_path, 'w'), separators=(',', ':'))
+    return len(clips)
+
+
+def check(beast, clips, names):
+    """Each stepping clip: the planted paws' ground speed and the lowest paw point."""
+    for name in names:
+        c = clips[name]
+        for leg in beast.legs[:1] + beast.legs[-1:]:
+            keys = sorted(c.bones[leg.bones[0]]['rotation'], key=float)
+            ys, zs, ts = [], [], []
+            for k in keys:
+                deltas = {}
+                for b in leg.bones:
+                    rr = c.bones.get(b, {}).get('rotation', {}).get(k, [0, 0, 0])
+                    deltas[b] = (-math.radians(rr[0]), 0.0, 0.0)
+                hp = c.bones[beast.hips]['position'][k]
+                hr = c.bones[beast.hips]['rotation'][k]
+                deltas[beast.hips] = (-math.radians(hr[0]), hp[1], hp[2])
+                if leg.kind == 'lateral':
+                    rots = {b: (-math.radians(c.bones[b]['rotation'][k][0]), 0.0, math.radians(c.bones[b]['rotation'][k][2])) for b in leg.bones if b in c.bones}
+                    hk = c.bones[beast.hips]['rotation'][k]
+                    rots[beast.hips] = (0.0, -math.radians(hk[1]), math.radians(hk[2]))
+                    if beast.chest and beast.chest in c.bones:
+                        ck = c.bones[beast.chest]['rotation'][k]
+                        rots[beast.chest] = (-math.radians(ck[0]), -math.radians(ck[1]), math.radians(ck[2]))
+                    _, y, z = beast._paw3(leg, rots, {beast.hips: deltas[beast.hips]})
+                else:
+                    y, z = beast.contact(leg, deltas)
+                ys.append(y)
+                zs.append(z)
+                ts.append(float(k))
+            ground = min(ys)
+            v = sorted(abs(zs[i + 1] - zs[i]) / (ts[i + 1] - ts[i]) / 16 * beast.draw for i in range(len(ys) - 1)
+                       if ys[i] - ground < 0.6 and ys[i + 1] - ground < 0.6 and ts[i + 1] > ts[i])
+            print('%-14s %-14s ground speed %5.2f b/s, lowest %.2f (ground %.2f)' % (name, leg.name, v[len(v) // 2] if v else 0, ground, beast.ground))
+
+
+# ------------------------------------------------------------------------------------------------------------------------ retargeting
+
+def _sample_channel(keys, t):
+    """A source channel's value at t (seconds): keyframes {time: vec | {pre, post, lerp_mode}}, linear between; a constant {'vector': v}."""
+    if not isinstance(keys, dict):
+        return [float(x) if isinstance(x, (int, float)) else 0.0 for x in keys]
+    if 'vector' in keys and not any(_isnum(k) for k in keys):
+        return [float(x) if isinstance(x, (int, float)) else 0.0 for x in keys['vector']]
+
+    def vec(v, which):
+        if isinstance(v, dict):
+            v = v.get(which, v.get('post', v.get('pre', v.get('vector'))))
+            if isinstance(v, dict):
+                v = v.get('vector')
+        return [float(x) if isinstance(x, (int, float)) else 0.0 for x in v]
+    ks = sorted(((float(k), v) for k, v in keys.items() if _isnum(k)), key=lambda kv: kv[0])
+    if not ks:
+        return [0.0, 0.0, 0.0]
+    if t <= ks[0][0]:
+        return vec(ks[0][1], 'pre')
+    for (t0, v0), (t1, v1) in zip(ks, ks[1:]):
+        if t <= t1:
+            a, b = vec(v0, 'post'), vec(v1, 'pre')
+            k = (t - t0) / max(1e-6, t1 - t0)
+            return [a[i] + (b[i] - a[i]) * k for i in range(3)]
+    return vec(ks[-1][1], 'post')
+
+
+def _isnum(s):
+    try:
+        float(s)
+        return True
+    except ValueError:
+        return False
+
+
+def _local(bones, n, src):
+    """A bone's local matrix in a geo for a source clip's channels at a moment: GeckoLib's translate(-px, py, pz), pivot, Z Y X, back."""
+    b = bones[n]
+    p = b['pivot']
+    br_ = b.get('rotation') or [0, 0, 0]
+    r = src.get('rotation', [0, 0, 0])
+    q = src.get('position', [0, 0, 0])
+    x = -math.radians(br_[0] + r[0])
+    y = -math.radians(br_[1] + r[1])
+    z = math.radians(br_[2] + r[2])
+    M = _trans(-q[0], q[1], q[2])
+    M = _mul(M, _trans(p[0], p[1], p[2]))
+    M = _mul(M, _rz(z))
+    M = _mul(M, _ry(y))
+    M = _mul(M, _rx(x))
+    return _mul(M, _trans(-p[0], -p[1], -p[2]))
+
+
+def _world(bones, n, chans):
+    chain = []
+    while n is not None:
+        chain.insert(0, n)
+        n = bones[n].get('parent')
+    M = _ident()
+    for b in chain:
+        M = _mul(M, _local(bones, b, chans.get(b, {})))
+    return M
+
+
+def _euler_zyx(R, prev):
+    """R = Rz(z) Ry(y) Rx(x): the (x, y, z) nearest `prev` (spins stay continuous)."""
+    sy = max(-1.0, min(1.0, -R[2][0]))
+    y = math.asin(sy)
+    if abs(math.cos(y)) > 1e-6:
+        x = math.atan2(R[2][1], R[2][2])
+        z = math.atan2(R[1][0], R[0][0])
+    else:
+        x, z = math.atan2(-R[1][2], R[1][1]), 0.0
+    cands = [(x, y, z), (x + math.pi, math.pi - y, z + math.pi)]
+    best = None
+    for c in cands:
+        c = tuple(prev[i] + wrap(c[i] - prev[i]) for i in range(3))
+        d = sum((c[i] - prev[i]) ** 2 for i in range(3))
+        if best is None or d < best[0]:
+            best = (d, c)
+    return best[1]
+
+
+def retarget(src_geo, dst_geo, clip, fix, fps=20):
+    """A source clip made to look the same on a re-rigged model: every bone in `fix` (new parent or new pivot) gets the local transform that
+    puts it where it was in the world; the rest keep their channels. Returns the new clip (a dict, ready for write)."""
+    sg = {b['name']: b for b in json.load(open(src_geo))['minecraft:geometry'][0]['bones']}
+    dg = {b['name']: b for b in json.load(open(dst_geo))['minecraft:geometry'][0]['bones']}
+    L = float(clip.get('animation_length') or 1.0)
+    n = max(2, int(round(L * fps)))
+    out = json.loads(json.dumps(clip))
+    bones = out.setdefault('bones', {})
+    prev = {f: (0.0, 0.0, 0.0) for f in fix}
+    newk = {f: {'rotation': {}, 'position': {}} for f in fix}
+    order = sorted(fix, key=lambda f: len([1 for _ in iter(lambda: None, 1)]) if False else 0)
+    for i in range(n + 1):
+        t = L * i / n
+        chans = {b: {ch: _sample_channel(k, t) for ch, k in c.items() if ch in ('rotation', 'position')} for b, c in clip.get('bones', {}).items()}
+        dchans = {b: dict(v) for b, v in chans.items()}
+        # parents first, so a fixed child sees its fixed parent
+        for f in sorted(fix, key=lambda b: len(_chain(dg, b))):
+            W = _world(sg, f, chans)
+            parent = dg[f].get('parent')
+            P = _world(dg, parent, dchans) if parent else _ident()
+            Ml = _mul(_inv_rigid(P), W)
+            b = dg[f]
+            p = b['pivot']
+            br_ = b.get('rotation') or [0, 0, 0]
+            R = [row[:3] for row in Ml[:3]]
+            ex = _euler_zyx(R, prev[f])
+            prev[f] = ex
+            Rm = _mul(_mul(_rz(ex[2]), _ry(ex[1])), _rx(ex[0]))
+            tvec = [Ml[k][3] for k in range(3)]
+            Rp = [sum(Rm[k][j] * p[j] for j in range(3)) for k in range(3)]
+            posv = [tvec[k] - p[k] + Rp[k] for k in range(3)]
+            rx = -math.degrees(ex[0]) - br_[0]
+            ry = -math.degrees(ex[1]) - br_[1]
+            rz = math.degrees(ex[2]) - br_[2]
+            key = '%.4f' % t
+            newk[f]['rotation'][key] = [round(rx, 3), round(ry, 3), round(rz, 3)]
+            newk[f]['position'][key] = [round(-posv[0], 3), round(posv[1], 3), round(posv[2], 3)]
+            dchans[f] = {'rotation': newk[f]['rotation'][key], 'position': newk[f]['position'][key]}
+    for f in fix:
+        bones.setdefault(f, {})
+        bones[f]['rotation'] = newk[f]['rotation']
+        bones[f]['position'] = newk[f]['position']
+    return out
+
+
+def _chain(bones, n):
+    c = []
+    while n is not None:
+        c.insert(0, n)
+        n = bones[n].get('parent')
+    return c
+
+
+def blend_pose(src_clip, at, length, ease_in=True, loop=False):
+    """A clip easing from the rest pose into `src_clip`'s pose at time `at` (or, ease_in False, out of it back to rest): lying down into a
+    source's sleep, getting up out of it. Every channel the source keys, smoothstep, keyed at 20 a second."""
+    c = Clip(length, loop=loop)
+    pose = {b: {ch: _sample_channel(k, at) for ch, k in chs.items() if ch in ('rotation', 'position', 'scale')} for b, chs in src_clip.get('bones', {}).items()}
+    n = max(2, int(round(length * FPS_ACT)))
+    for i in range(n + 1):
+        t = length * i / n
+        k = smooth(t / length) if ease_in else 1 - smooth(t / length)
+        for b, chs in pose.items():
+            for ch, v in chs.items():
+                base = 1.0 if ch == 'scale' else 0.0
+                c.key(b, ch, t, [base + (x - base) * k for x in v])
+    return c
+
+
+def shift_tracks(src_clip, bones, shift, length):
+    """The source's tracks for `bones` (its painted trails), moved `shift` seconds later and cut to [0, length]."""
+    out = {}
+    for b in bones:
+        chs = src_clip.get('bones', {}).get(b)
+        if not chs:
+            continue
+        out[b] = {}
+        for ch, keys in chs.items():
+            if not isinstance(keys, dict) or not any(_isnum(k) for k in keys):
+                out[b][ch] = keys
+                continue
+            nk = {}
+            for k, v in keys.items():
+                if _isnum(k):
+                    t = float(k) + shift
+                    if -1e-6 <= t <= length + 1e-6:
+                        nk['%.4f' % max(0.0, t)] = v
+            out[b][ch] = nk
+    return out

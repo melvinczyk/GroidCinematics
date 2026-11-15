@@ -4,6 +4,7 @@ eleven Beast picks' entities, their AI (timer, attack, roar, leap, wild-assault,
 effects, renderers and models. Package renamed, SRG names remapped to Mojang's (tools/srg_to_moj.py), registry, sound and damage-type ids moved to ours.
 
   java -jar forgeflower.jar M3H-1.5.3-1.20.1.jar <out>;  unzip <out>/M3H-1.5.3-1.20.1.jar -d <out>;  python tools/port_m3h.py <out> [--clean]    (from GroidWorld/)
+  python tools/port_m3h.py <out> --new                  only the files not ported yet (0.255: Blangonga, Khezu, Deep Sea Somnacanth)
   python tools/port_m3h.py x --tune                    our tuning alone (tune(): pace, tempo, leaps, knockback, ...), over the ported files as they are
   python tools/port_m3h.py <unzipped jar> --assets     the resources the Java names: geo/, animations/, textures/ under m3h/, sounds m3h_<event>
                                                         (the boss themes left out), damage types and entity tags m3h_<name>
@@ -23,13 +24,15 @@ import srg_to_moj
 
 SRC = 'net/mcreator/mhheavenandhell'
 OLDPKG, NEWPKG = 'net.mcreator.mhheavenandhell', 'com.groid.cinematics.added.m3h'
-DEST = os.path.join(HERE, '..', 'src', 'main', 'java', *NEWPKG.split('.'))
+DEST = os.environ.get('M3H_DEST') or os.path.join(HERE, '..', 'src', 'main', 'java', *NEWPKG.split('.'))   # M3H_DEST: a scratch copy, to diff a fresh port against the hand-fixed files
 
 MOBS = {'Arzuros': 'Arzu', 'Barioth': 'Bari', 'Basarios': 'Basar', 'Nargacuga': 'Narga', 'Plesioth': 'Ples', 'Rhenokaika': 'Rheno',
-        'Tetsucabra': 'Tetsu', 'Uragaan': 'Urag', 'Zamtrios': 'Zam'}
+        'Tetsucabra': 'Tetsu', 'Uragaan': 'Urag', 'Zamtrios': 'Zam',
+        'Blangonga': 'Blango', 'Khezu': 'Khezu', 'DeepSeaSomnacanth': 'Somna'}     # 0.255: the second batch (Hermitaur has no AI in the mod: left out)
+EXTRA_PREFIX = {'DeepSeaSomnacanth': ['DSSomna']}     # a prefix the mob's procedures use besides its full and short names
 # per mob: the procedure names the originals use (full or short prefix)
 # (SpawnAnim and AntiOverspawn only turn the natural-spawn placeholder entities into the mob: natural spawns are not ported)
-PROCS = ['Timer', 'Attacks', 'ROAR', 'RoarReset', 'WildAssault', 'Fireball', 'WAHitboxOnInitialEntitySpawn']
+PROCS = ['Timer', 'Attacks', 'ROAR', 'RoarReset', 'WildAssault', 'Fireball', 'Shockball', 'WAHitboxOnInitialEntitySpawn']
 SHARED = ['SlowRotMoveControl.java',
           'procedures/AggroProcedureProcedure.java', 'procedures/BulldromeAttackProcedure.java',
           'entity/BulldromeEntity.java', 'entity/PopoEntity.java', 'entity/model/BulldromeModel.java', 'entity/model/PopoModel.java',
@@ -37,6 +40,9 @@ SHARED = ['SlowRotMoveControl.java',
           'entity/BullfangoEntity.java', 'entity/model/BullfangoModel.java', 'client/renderer/BullfangoRenderer.java',   # Bulldrome's summons
           'entity/NargacugaBulletEntity.java', 'procedures/NargacugaBulletWhileProjectileFlyingTickProcedure.java',
           'procedures/BasicBulletProjectileHitsBlockProcedure.java', 'procedures/BleedBulletProjectileHitsBlockProcedure.java',
+          'entity/ShockShieldEntity.java', 'entity/model/ShockShieldModel.java', 'client/renderer/ShockShieldRenderer.java', 'entity/layer/ShockShieldLayer.java', 'potion/ParalyzedMobEffect.java',   # Khezu's shield and paralysis
+          'procedures/ParalyzedOnEffectActiveTickProcedure.java', 'procedures/ShockShieldOnInitialEntitySpawnProcedure.java', 'procedures/ShockShieldPlayerCollidesWithThisEntityProcedure.java',
+          'entity/WeakThunderboltEntity.java', 'procedures/WeakThunderboltProjectileHitsLivingEntityProcedure.java', 'procedures/WeakThunderboltWhileProjectileFlyingTickProcedure.java',   # Khezu's bolt
           'entity/StrongFireballEntity.java', 'procedures/StrongFireballProjectileHitsBlockProcedure.java', 'procedures/StrongFireballWhileProjectileFlyingTickProcedure.java',
           'entity/WindBallEntity.java', 'procedures/WindBallHitsBlockProcedure.java', 'procedures/WindBallWhileFlyingTickProcedure.java',
           'entity/TornadoEntity.java', 'entity/model/TornadoModel.java', 'entity/layer/TornadoLayer.java', 'client/renderer/TornadoRenderer.java',
@@ -46,6 +52,75 @@ SHARED = ['SlowRotMoveControl.java',
           'procedures/BleedingActiveTickConditionProcedure.java', 'procedures/BleedingOnEffectActiveTickProcedure.java', 'procedures/GuardCrushOnEffectActiveTickProcedure.java',
           'procedures/StunEffectExpiresProcedure.java', 'procedures/StunEffectStartedappliedProcedure.java', 'procedures/StunOnEffectActiveTickProcedure.java',
           'procedures/TerrifiedOnEffectActiveTickProcedure.java', 'client/particle/StunParticleParticle.java']
+
+
+# 0.255: the second batch's pack tuning (what the first nine got by hand, from a fresh port of Zamtrios and Plesioth): health and attack on the pack scale,
+# the beast's parts (hit zones), pose layers, size. mob -> (health, attack, swimmer, shadow radius at scale 1: its trunk's half width)
+BEASTS = {'Blangonga': (900.0, 22.0, False, 1.5), 'Khezu': (650.0, 18.0, False, 1.3), 'DeepSeaSomnacanth': (950.0, 22.0, True, 2.0)}
+
+
+def beast_wire(s, path):
+    m = re.search(r'/(entity|client/renderer)/(\w+?)(Entity|Renderer)\.java$', path.replace(os.sep, '/'))
+    if not m or m.group(2) not in BEASTS:
+        return s
+    hp, dmg, swim, rad = BEASTS[m.group(2)]
+    if m.group(1) == 'client/renderer':
+        s = s.replace('this.shadowRadius = 4.0F;', 'this.addRenderLayer(new com.groid.cinematics.added.beast.BeastPose.Layer<>(this));   // GROID 0.250: its pose (movement blend space, action, look), first\n'
+                      '      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt\'s wounds, where it was hurt\n'
+                      '      this.shadowRadius = %sF * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk\'s width (was the whole wingspan and tail)' % rad) if not swim else s
+        if swim:
+            s = re.sub(r'this\.shadowRadius = [\d.]+F;', 'this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt\'s wounds, where it was hurt\n'
+                       '      this.shadowRadius = %sF * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk\'s width (was the whole wingspan and tail)' % rad, s)
+        return s.replace('float scale = 1.0F;', 'float scale = 1.0F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale')
+    s = s.replace(' implements GeoEntity {', ' implements GeoEntity, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder {', 1)
+    s = s.replace('return false;\n   }', 'return false;   // GROID: a giant: it pushes players out of its box, a player does not shove it (it slid)\n   }', 1)
+    s = re.sub(r'   protected void doPush\(Entity entityIn\) \{\n   \}\n\n?', '', s)
+    s = re.sub(r'   protected void pushEntities\(\) \{\n   \}\n\n?', '', s)
+    s = re.sub(r'(MAX_HEALTH, )[\d.]+D\);', r'\g<1>%sD);   // GROID 0.199: on the pack scale beside the Unnamed beasts' % hp, s)
+    s = re.sub(r'(ATTACK_DAMAGE, )[\d.]+D\);', r'\g<1>%sD);' % dmg, s)
+    if swim:     # as the Plesioth: its own swim predicate, slower blends
+        s = s.replace('new AnimationController(this, "movement", 0, this::movementPredicate)', 'new AnimationController(this, "movement", 5, this::movementPredicate)')
+        s = s.replace('new AnimationController(this, "procedure", 0, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)', 'new AnimationController(this, "procedure", 3, this::procedurePredicate).setAnimationSpeed(M3hCombat.TEMPO)')
+    else:
+        s = re.sub(r'(private PlayState movementPredicate\(AnimationState event\) \{\n).*?\n   \}\n', r'\1      return com.groid.cinematics.added.beast.BeastGait.movement(this, event);   // GROID: idle, walk or run by its real speed (BeastGait)\n   }\n', s, count=1, flags=re.S)
+        s = re.sub(r'      data\.add\(new AnimationController\[\]\{new AnimationController\(this, "movement".*?\n      data\.add\(new AnimationController\[\]\{new AnimationController\(this, "procedure"[^\n]*\n',
+                   '      data.add(new AnimationController[]{com.groid.cinematics.added.beast.BeastAnim.Body.of(this, null)});   // GROID 0.250: the action (BeastAnim); its movement is a blend space (BeastPose)\n', s, count=1, flags=re.S)
+    parts = """
+   // GROID: hit zones on the model's own bones, weak and armored (added/beast/BeastParts)
+   private final com.groid.cinematics.added.beast.BeastParts groidParts = com.groid.cinematics.added.beast.BeastParts.of(this);
+
+   public com.groid.cinematics.added.beast.BeastParts groid$parts() {
+      return this.groidParts;
+   }
+
+   @Override
+   public boolean isMultipartEntity() {
+      return this.groidParts != null;
+   }
+
+   @Override
+   public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+      return this.groidParts == null ? null : this.groidParts.parts();
+   }
+
+   @Override
+   public void setId(int id) {
+      super.setId(id);
+      if (this.groidParts != null) this.groidParts.setIds(id);
+   }
+
+   @Override
+   public boolean isPickable() {
+      return this.groidParts == null && super.isPickable();   // the zones take the hits
+   }
+}
+"""
+    s = s.rstrip()
+    assert s.endswith('}')
+    s = s[:-1].rstrip() + '\n' + parts
+    if swim and 'import com.groid.cinematics.added.m3h.M3hCombat;' not in s:
+        s = s.replace('\nimport ', '\nimport com.groid.cinematics.added.m3h.M3hCombat;\nimport ', 1)
+    return s
 
 
 def files(root):
@@ -58,7 +133,7 @@ def files(root):
         out += ['entity/%sEntity.java' % full, 'entity/model/%sModel.java' % full, 'client/renderer/%sRenderer.java' % full,
                 'entity/%sWAHitboxEntity.java' % short, 'client/renderer/%sWAHitboxRenderer.java' % short]
         for p in PROCS:
-            for pre in (full, short):
+            for pre in (full, short) + tuple(EXTRA_PREFIX.get(full, ())):
                 out.append('procedures/%s%sProcedure.java' % (pre, p))
     return sorted(f for f in set(out) if f in have)
 
@@ -82,7 +157,7 @@ def rewrite(s):
 
 
 RES = os.path.join(HERE, '..', 'src', 'main', 'resources')
-THEMES = ('tundrastorm', 'heathaze', 'blackonslaught', 'vibrantviolence', 'speedstrikeshadow', 'noplaceforhumans', 'kaijuenbu')
+THEMES = ('khezutheme', 'tundrastorm', 'heathaze', 'blackonslaught', 'vibrantviolence', 'speedstrikeshadow', 'noplaceforhumans', 'kaijuenbu')
 
 
 def assets(jar):
@@ -169,6 +244,8 @@ def assets(jar):
 
 
 def copy(src, dst):
+    if os.path.exists(dst) and '--force' not in sys.argv:     # 0.255: never overwrite what is there (the shrunk sounds and textures, the re-authored clips)
+        return
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(src, dst)
 
@@ -196,8 +273,9 @@ def post(s, path=None):
     s = re.sub(r'\n\s*MhheavenandhellModVariables\.MapVariables\.get\(world\)\.syncData\(world\);', '', s)
     s = s.replace('import ' + NEWPKG + '.network.MhheavenandhellModVariables;', 'import ' + NEWPKG + '.M3hVars;') if 'M3hVars' in s else s
     # the stun's end resets every M3H monster's animation: only the ported ones are left
-    s = re.sub(r'\n\s*if \(entity instanceof (Blangonga|DeepSeaSomnacanth|Khezu|Malfestio|YianKutKu)Entity\) \{\n[^\n]*\n\s*\}', '', s)
-    s = re.sub(r'import [\w.]+\.entity\.(Blangonga|DeepSeaSomnacanth|Khezu|Malfestio|YianKutKu)Entity;\n', '', s)
+    if 'StunEffectExpires' in (path or 'StunEffectExpires'):     # 0.255: only there (the ported three's own RoarReset names them)
+      s = re.sub(r'\n\s*if \(entity instanceof (Blangonga|DeepSeaSomnacanth|Khezu|Malfestio|YianKutKu)Entity\) \{\n[^\n]*\n\s*\}', '', s)
+      s = re.sub(r'import [\w.]+\.entity\.(Blangonga|DeepSeaSomnacanth|Khezu|Malfestio|YianKutKu)Entity;\n', '', s)
     # the melee goal stops at body contact instead of walking onto the target (M3hMeleeGoal); not the tornado's, which should pass through
     if 'public class TornadoEntity ' not in s and 'new MeleeAttackGoal(this' in s:
         s = s.replace('new MeleeAttackGoal(this', 'new M3hMeleeGoal(this')
@@ -431,6 +509,8 @@ def main():
                 if f not in ('M3hBoot.java', 'M3hAnimationSync.java', 'M3hMeleeGoal.java', 'M3hCombat.java', 'M3hEntities.java', 'M3hMobEffects.java', 'M3hSounds.java', 'M3hVars.java', 'M3hParticles.java'):
                     os.remove(os.path.join(d, f))
     todo = files(root)
+    if '--new' in sys.argv:       # only the files not ported yet: the earlier ones were hand-fixed since (marked GROID), a re-port would overwrite them
+        todo = [f for f in todo if not os.path.exists(os.path.join(DEST, f))]
     for rel in todo:
         dst = os.path.join(DEST, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -443,7 +523,7 @@ def main():
         p = os.path.join(DEST, rel)
         s = open(p, encoding='utf8').read()
         with open(p, 'w', encoding='utf8', newline='\n') as f:
-            f.write(post(s, p))
+            f.write(beast_wire(post(s, p), p) if '--new' in sys.argv else post(s, p))
     print(len(todo), 'files')
 
 

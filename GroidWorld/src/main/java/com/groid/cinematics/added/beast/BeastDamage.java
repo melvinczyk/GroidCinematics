@@ -107,7 +107,26 @@ public final class BeastDamage {
             Map.entry("zamtriosattack4", Move.SLAM),
             Map.entry("zamtriosattack5", Move.CLAW),
             Map.entry("zamtriosroar", Move.ROAR),
-            Map.entry("zamtrioswildassault", Move.POUNCE)
+            Map.entry("zamtrioswildassault", Move.POUNCE),
+            Map.entry("blangongaattack1", Move.CLAW),
+            Map.entry("blangongaattack2", Move.CLAW),
+            Map.entry("blangongaattack3", Move.CLAW),
+            Map.entry("blangongaattack4", Move.SLAM),
+            Map.entry("blangongaroar", Move.ROAR),
+            Map.entry("blangongawildassault", Move.POUNCE),
+            Map.entry("khezuattack1", Move.CLAW),
+            Map.entry("khezuattack2", Move.BITE),
+            Map.entry("khezuattack3", Move.CLAW),
+            Map.entry("khezuattack4", Move.CLAW),
+            Map.entry("khezuprojectile", Move.SHOT),
+            Map.entry("khezuroar", Move.ROAR),
+            Map.entry("khezuwildassault", Move.POUNCE),
+            Map.entry("somnaattack1", Move.BITE),
+            Map.entry("somnaattack2", Move.TAIL),
+            Map.entry("somnaattack3", Move.CLAW),
+            Map.entry("somnaattack4", Move.SLAM),
+            Map.entry("DSsomnaroar", Move.ROAR),
+            Map.entry("somnawildassault", Move.POUNCE)
     );
 
     /** Which zones a move strikes with (by zone name). */
@@ -173,9 +192,9 @@ public final class BeastDamage {
         BeastBody.Profile p = BeastBody.of(mob);
         if (p == null) return true;
         double reach = switch (m) {
-            case BITE, CLAW, SLAM, GRAB, COMBO -> p.radius() + 2.6 * BeastScale.K;
+            case BITE, CLAW, SLAM, GRAB, COMBO -> p.radius() + 2.6 * BeastScale.of(mob);
             case TAIL -> p.radius() + p.back() * 0.55;
-            case CHARGE -> p.radius() + 3.2 * BeastScale.K;
+            case CHARGE -> p.radius() + 3.2 * BeastScale.of(mob);
             default -> -1;
         };
         if (reach < 0) return true;

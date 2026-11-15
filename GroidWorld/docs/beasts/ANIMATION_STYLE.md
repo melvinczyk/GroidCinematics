@@ -278,6 +278,13 @@ Feet stay planted through the leg IK unless a foot control moves them. `mirror()
 Reading Anjanath's moves (`bite`, `headbutt`, `tail_swipe`, `stamps`, `searing_sweep`, `grapple_drag`...) is the fastest way to learn the
 timing: wind-up beats 0.25-0.6 s before the hit, the blow on the hit, overshoot 0.1-0.25 s after, settle by the end.
 
+### 10.1b Range: use the whole model (owner, 2026-11-14, Nargacuga)
+Attacks are not walking. My first Nargacuga moves kept its feet planted and its joints within 10-40 degrees; the source's own moved the
+root hundreds of pixels (leaps inside the clip), stood the body vertical, spun it 360, windmilled limbs. That range is the bar (BEAST_PLAYBOOK
+1b). Action-rig controls for it: `rear` (degrees: the body pitched up about its hind feet, which stay put; 60-90 stands it up), `rootz`
+(px, the body lunges in the clip; negative is forward on a -Z model), `rooty` (a leap), `rootyaw` (a whole-body turn), `rootpitch` with
+`rooty` (a flip about its middle). Wind-ups and follow-throughs at full joint range, not a few degrees.
+
 ### 10.2 Moves that hit and things that are real (owner, 2026-11-14)
 - **No particle-only attacks.** Fire is a burning blow of the body (the Searing Sweep drags the jaws along the ground: a STRIKE on the head
   zone for 16 ticks, with a flame trail), or it makes a thing: `BlockProp` (added/mhef) draws the game's own block models: chunks of the

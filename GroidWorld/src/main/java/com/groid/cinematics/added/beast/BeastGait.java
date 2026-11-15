@@ -65,11 +65,16 @@ public final class BeastGait {
         m3h(BasariosEntity.class, 1.3, 4.0, 5.0, 1.5, 4.0, true);
         m3h(BulldromeEntity.class, 4.4, 0.83, 0, 0, 6.0, false);
         m3h(BullfangoEntity.class, 2.9, 0.83, 0, 0, 5.5, false);
-        m3h(NargacugaEntity.class, 2.3, 3.0, 10.0, 0.79, 7.5, true);
+        // GROID 0.255: its own IK set (tools/nargacuga_anims.py), at its original size: walk 3.0 over 1.5 s, a 13 b/s bounding sprint over
+        // 0.36 s (13: the stride its legs reach at this size); chase 23.5 asks chase() for a real ~13 (it reads 0.55x low: ANIMATION_STYLE 10.4)
+        m3h(NargacugaEntity.class, 3.0, 1.5, 13.0, 0.36, 23.5, true);
         m3h(RhenokaikaEntity.class, 1.4, 3.0, 5.5, 1.46, 5.0, true);
         m3h(TetsucabraEntity.class, 3.0, 2.0, 5.5, 1.17, 5.5, true);
         m3h(UragaanEntity.class, 1.4, 4.0, 2.8, 2.0, 3.8, true);
         m3h(ZamtriosEntity.class, 2.5, 1.67, 5.0, 1.0, 5.0, true);
+        m3h(BlangongaEntity.class, 1.3, 2.0, 6.0, 0.83, 6.0, true);   // 0.255: measured at the drawn scale (tools/beast_gait.py: hind feet 1.1-1.5 walking, 6.5 running)
+        m3h(KhezuEntity.class, 2.95, 2.58, 0, 0, 5.0, true);   // no run clip of its own: the Hunt's generated gaits carry its chase
+        GAITS.put(DeepSeaSomnacanthEntity.class, new Gait("idle", "swim", 0, 1.5, null, 0, 0, "death", 0, null));   // a swimmer like the Plesioth
         GAITS.put(PlesiothEntity.class, new Gait("idle", "swim", 0, 3.0, null, 0, 0, "death", 0, null));   // a swimmer: its own predicate and move control
         um(AnjanathEntity.class, "anjanath", 3.15, 2.0, "sprint", 8.6, 1.0, 6.0);
         um(BarrothEntity.class, "barroth", 3.7, 2.0, "run", 7.8, 1.25, 5.5);

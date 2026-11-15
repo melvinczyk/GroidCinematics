@@ -30,13 +30,17 @@ public final class M3hAnimationSync {
         else if (e instanceof TetsucabraEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
         else if (e instanceof UragaanEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
         else if (e instanceof ZamtriosEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof BlangongaEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof KhezuEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
+        else if (e instanceof DeepSeaSomnacanthEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
         else if (e instanceof TornadoEntity m) sync(m, m::getSyncedAnimation, m::setAnimation, a -> m.animationprocedure = a);
     }
 
     /** Each monster's leap timers, as its timer sets them while it is calm (after our pacing): entity class, timer prefix, first count. */
     private static final String[][] LEAPS = {{"ArzurosEntity", "Arzuros", "27"}, {"BariothEntity", "Barioth", "27"}, {"BasariosEntity", "Basarios", "27"},
             {"NargacugaEntity", "Nargacuga", "27"}, {"RhenokaikaEntity", "Rheno", "27"}, {"TetsucabraEntity", "Tetsucabra", "90"},
-            {"UragaanEntity", "Ura", "68"}, {"ZamtriosEntity", "Zamtrios", "27"}};
+            {"UragaanEntity", "Ura", "68"}, {"ZamtriosEntity", "Zamtrios", "27"},
+            {"BlangongaEntity", "Blangonga", "27"}, {"KhezuEntity", "Khezu", "90"}, {"DeepSeaSomnacanthEntity", "DSS", "27"}};
 
     /**
      * The timers only set the leap's counters while the monster is calm, and the leap fires when they read 0. One that spawns beside a player turns on it in its

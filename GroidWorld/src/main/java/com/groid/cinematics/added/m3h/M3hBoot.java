@@ -51,6 +51,9 @@ public final class M3hBoot {
         SUMMONABLE.put("arzuros", M3hEntities.ARZUROS);
         SUMMONABLE.put("barioth", M3hEntities.BARIOTH);
         SUMMONABLE.put("basarios", M3hEntities.BASARIOS);
+        SUMMONABLE.put("blangonga", M3hEntities.BLANGONGA);
+        SUMMONABLE.put("khezu", M3hEntities.KHEZU);
+        SUMMONABLE.put("deep_sea_somnacanth", M3hEntities.DEEP_SEA_SOMNACANTH);
         SUMMONABLE.put("bulldrome", M3hEntities.BULLDROME);
         SUMMONABLE.put("nargacuga", M3hEntities.NARGACUGA);
         SUMMONABLE.put("plesioth", M3hEntities.PLESIOTH);
@@ -122,9 +125,17 @@ public final class M3hBoot {
             e.registerEntityRenderer(M3hEntities.TETSU_WA_HITBOX.get(), TetsuWAHitboxRenderer::new);
             e.registerEntityRenderer(M3hEntities.URAG_WA_HITBOX.get(), UragWAHitboxRenderer::new);
             e.registerEntityRenderer(M3hEntities.ZAM_WA_HITBOX.get(), ZamWAHitboxRenderer::new);
+            e.registerEntityRenderer(M3hEntities.SHOCK_SHIELD.get(), ShockShieldRenderer::new);
+            e.registerEntityRenderer(M3hEntities.BLANGONGA.get(), BlangongaRenderer::new);
+            e.registerEntityRenderer(M3hEntities.KHEZU.get(), KhezuRenderer::new);
+            e.registerEntityRenderer(M3hEntities.DEEP_SEA_SOMNACANTH.get(), DeepSeaSomnacanthRenderer::new);
+            e.registerEntityRenderer(M3hEntities.BLANGO_WA_HITBOX.get(), BlangoWAHitboxRenderer::new);
+            e.registerEntityRenderer(M3hEntities.KHEZU_WA_HITBOX.get(), KhezuWAHitboxRenderer::new);
+            e.registerEntityRenderer(M3hEntities.SOMNA_WA_HITBOX.get(), SomnaWAHitboxRenderer::new);
             e.registerEntityRenderer((EntityType) M3hEntities.NARGACUGA_BULLET.get(), ThrownItemRenderer::new);
             e.registerEntityRenderer((EntityType) M3hEntities.STRONG_FIREBALL.get(), ThrownItemRenderer::new);
             e.registerEntityRenderer((EntityType) M3hEntities.WIND_BALL.get(), ThrownItemRenderer::new);
+            e.registerEntityRenderer((EntityType) M3hEntities.WEAK_THUNDERBOLT.get(), ThrownItemRenderer::new);
         }
     }
 }

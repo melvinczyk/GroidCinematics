@@ -10189,5 +10189,41 @@
         "stream": false
       }
     ]
+  },
+  "m3h_blangoroar": {
+    "subtitle": "subtitles.m3h_blangoroar",
+    "sounds": [
+      {
+        "name": "groidcinematics:m3h/blangoroar",
+        "stream": false
+      }
+    ]
+  },
+  "m3h_dssroar": {
+    "subtitle": "subtitles.m3h_dssroar",
+    "sounds": [
+      {
+        "name": "groidcinematics:m3h/dssroar",
+        "stream": false
+      }
+    ]
+  },
+  "m3h_khezuroar": {
+    "subtitle": "subtitles.m3h_khezuroar",
+    "sounds": [
+      {
+        "name": "groidcinematics:m3h/khezuroar",
+        "stream": false
+      }
+    ]
+  },
+  "m3h_thundershot": {
+    "subtitle": "subtitles.m3h_thundershot",
+    "sounds": [
+      {
+        "name": "groidcinematics:m3h/thundershot",
+        "stream": false
+      }
+    ]
   }
 }

@@ -15,6 +15,7 @@ public final class M3hMobEffects {
     public static final RegistryObject<MobEffect> STUN = REGISTRY.register("m3h_stun", StunMobEffect::new);
     public static final RegistryObject<MobEffect> INFURIATED = REGISTRY.register("m3h_infuriated", InfuriatedMobEffect::new);
     public static final RegistryObject<MobEffect> THEMELESS = REGISTRY.register("m3h_themeless", ThemelessMobEffect::new);
+    public static final RegistryObject<MobEffect> PARALYZED = REGISTRY.register("m3h_paralyzed", ParalyzedMobEffect::new);
 
     private M3hMobEffects() {}
 }
