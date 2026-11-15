@@ -1259,6 +1259,260 @@ def land(L):
     }
 
 
+
+# ---- round 4 (0.254): thirteen more, a true fire beast (owner, 2026-11-14)
+
+def twin_fang_rush(L, hits):
+    """Left, right, left: three bites in a quarter second each, a step forward into every one, the body swinging from side to side behind its jaws."""
+    out = {'jaw': [(0, 0)], 'yaw': [(0, 0)], 'twist': [(0, 0)], 'roll': [(0, 0)], 'neck': [(0, 0)], 'hipz': [(0, 0)], 'tail': [(0, 0)],
+           'fl_z': [(0, 0)], 'fl_y': [(0, 0)], 'fr_z': [(0, 0)], 'fr_y': [(0, 0)], 'shift': [(0, 0)]}
+    for i, h in enumerate(hits):
+        sd = -1 if i % 2 == 0 else 1                     # left, right, left
+        f = 'fl' if sd < 0 else 'fr'
+        out['jaw'] += [(h - 0.18, 66), (h + 0.02, 4)]
+        out['yaw'] += [(h - 0.15, 12 * -sd), (h, 30 * sd)]
+        out['twist'] += [(h - 0.15, 6 * -sd), (h, 14 * sd)]
+        out['roll'] += [(h, -6 * sd)]
+        out['neck'] += [(h - 0.16, -6), (h, 38)]
+        out['hipz'] += [(h - 0.15, 2 - 4 * i), (h, -6 - 4 * i)]
+        out['tail'] += [(h + 0.06, -18 * sd)]
+        out['shift'] += [(h, 0.7 * sd)]
+        out[f + '_z'] += [(h - 0.2, 0), (h - 0.05, -9)]
+        out[f + '_y'] += [(h - 0.22, 0), (h - 0.14, 8), (h - 0.04, 0)]
+    end = hits[-1]
+    for k in out:
+        out[k] = sorted(out[k]) + [(end + 0.35, out[k][-1][1] if k.endswith('_z') else 0), (L - 0.2, 0)]
+    out['fl_z'] = out['fl_z'][:-2] + [(L - 0.5, out['fl_z'][-3][1]), (L - 0.2, 0)]
+    out['fr_z'] = out['fr_z'][:-2] + [(L - 0.5, out['fr_z'][-3][1]), (L - 0.2, 0)]
+    out.update({'lean': B((0, 0), (hits[0] - 0.2, 4), (hits[0], 14), (end + 0.2, 12), (L - 0.2, 0)),
+                'crouch': B((0, 0), (hits[0], 3), (L - 0.2, 0)), 'arms': B((0, 0), (hits[0], -20), (L - 0.2, 0)),
+                'tailp': B((0, 0), (hits[0], 8), (L - 0.2, 0))})
+    return out
+
+
+def side_swipe(H, L):
+    """Its head and neck swung sideways like a club, from its right round to its left at the height of a man, the chest whipping round
+    behind it, a hop of the feet; whoever stands at its flank is batted away."""
+    return {
+        'yaw': B((0, 0), (H - 0.4, 34), (H - 0.06, 20), (H + 0.12, -46), (H + 0.4, -36), (L - 0.2, 0)),
+        'twist': B((0, 0), (H - 0.4, 18), (H, -10), (H + 0.15, -24), (L - 0.2, 0)),
+        'roll': B((0, 0), (H - 0.4, 8), (H + 0.1, -12), (L - 0.2, 0)),
+        'neck': B((0, 0), (H - 0.4, 14), (H, 30), (H + 0.3, 24), (L - 0.2, 0)),
+        'hroll': B((0, 0), (H - 0.4, -10), (H + 0.12, 18), (L - 0.2, 0)),
+        'lean': B((0, 0), (H - 0.4, 2), (H, 10), (L - 0.2, 0)),
+        'crouch': B((0, 0), (H - 0.4, 4), (H, 3), (L - 0.2, 0)),
+        'jaw': B((0, 0), (H - 0.2, 18), (H + 0.1, 34), (H + 0.4, 6), (L - 0.2, 0)),
+        'shift': B((0, 0), (H - 0.4, 0.8), (H + 0.1, -0.8), (L - 0.2, 0)),
+        'tail': B((0, 0), (H - 0.4, -20), (H + 0.15, 30), (H + 0.5, -8), (L, 0)),
+        'fl_y': B((0, 0), (H - 0.1, 0), (H, 6), (H + 0.12, 0)), 'fr_y': B((0, 0), (H, 0), (H + 0.08, 6), (H + 0.2, 0)),
+        'arms': B((0, 0), (H, -14), (L - 0.2, 0)),
+    }
+
+
+def spin_kick(L, sweep, kick):
+    """A pivot on its left leg: the tail swept round low behind it, and as the body comes back round the right foot kicks out backward at
+    whoever dodged behind (both blows in one window)."""
+    return {
+        'twist': B((0, 0), (sweep - 0.35, 18), (sweep, -30), (kick - 0.1, -10), (kick, 8), (L - 0.2, 0)),
+        'tail': B((0, 0), (sweep - 0.35, -26), (sweep + 0.05, 44), (kick, 10), (L, 0)),
+        'tailp': B((0, 0), (sweep - 0.3, 2), (sweep, -2), (kick, 12), (L - 0.2, 0)),
+        'shift': B((0, 0), (sweep - 0.35, -0.9), (kick + 0.3, -0.9), (L - 0.3, 0)),
+        'lean': B((0, 0), (sweep, 4), (kick, 14), (kick + 0.3, 8), (L - 0.3, 0)),
+        'yaw': B((0, 0), (sweep - 0.35, -14), (sweep, -34), (kick, 30), (L - 0.2, 0)),
+        'neck': B((0, 0), (kick - 0.2, -4), (kick, -8), (L - 0.2, 0)),
+        'crouch': B((0, 0), (sweep - 0.35, 4), (kick, 2), (L - 0.3, 0)),
+        'fr_z': B((0, 0), (kick - 0.35, -8), (kick, 26), (kick + 0.15, 22), (kick + 0.5, 0)),
+        'fr_y': B((0, 0), (kick - 0.35, 12), (kick, 8), (kick + 0.5, 0)),
+        'fr_r': B((0, 0), (kick - 0.3, 10), (kick, 25), (kick + 0.5, 0)),
+        'jaw': B((0, 0), (sweep, 14), (kick, 26), (L - 0.2, 0)),
+    }
+
+
+def quake_stomp(H, L):
+    """It rears tall on its left leg, the right foot raised as high as its knee will go, and drives it down with its whole weight: the knees
+    give, the head and tail are thrown down then up by the shock (the ground bursts round it: AnjanathMoves.quake)."""
+    return {
+        'lean': B((0, 0), (H - 0.5, -14), (H - 0.1, -12), (H, 12), (H + 0.3, 6), (L - 0.3, 0)),
+        'chest': B((0, 0), (H - 0.5, -8), (H, 8), (L - 0.3, 0)),
+        'crouch': B((0, 0), (H - 0.5, -4), (H - 0.1, -3), (H + 0.03, 9), (H + 0.35, 5), (L - 0.3, 0)),
+        'hipz': B((0, 0), (H - 0.5, 4), (H, -2), (L - 0.3, 0)),
+        'shift': B((0, 0), (H - 0.5, -1), (H, 0.6), (L - 0.3, 0)),
+        'fr_y': B((0, 0), (H - 0.55, 24), (H - 0.15, 24), (H, 0), (L, 0)),
+        'fr_z': B((0, 0), (H - 0.55, -10), (H, -4), (L - 0.4, -4), (L - 0.15, 0)),
+        'fr_r': B((0, 0), (H - 0.5, -12), (H, 0)),
+        'neck': B((0, 0), (H - 0.5, -26), (H, 30), (H + 0.15, 10), (H + 0.4, 20), (L - 0.3, 0)),
+        'head': B((0, 0), (H - 0.5, -10), (H, 10), (L - 0.3, 0)),
+        'jaw': B((0, 0), (H - 0.5, 30), (H, 60), (H + 0.5, 12), (L - 0.3, 0)),
+        'tailp': B((0, 0), (H - 0.5, 16), (H, -10), (H + 0.2, 8), (L - 0.3, 0)),
+        'tail': B((0, 0), (H, 0), (H + 0.15, 12), (H + 0.4, -8), (L, 0)),
+        'arms': B((0, 0), (H - 0.5, -40), (H, 20), (L - 0.3, 0)),
+        'nose': B((0, 0), (H - 0.3, 14), (H + 0.3, 4), (L - 0.3, 0)),
+    }
+
+
+def ground_plow(H, L, hold):
+    """It rams its lower jaw into the earth at the hit and drives forward with its legs churning, head down, the ground fanning up ahead of it
+    (AnjanathMoves.plow), then heaves its head up out of the furrow."""
+    e = H + hold
+    churn = [(H + k * 0.14, (8 if k % 2 == 0 else 0)) for k in range(int(hold / 0.14))]
+    return {
+        'neck': B((0, 0), (H - 0.4, -10), (H, 48), (e, 46), (e + 0.2, -16), (L - 0.2, 0)),
+        'head': B((0, 0), (H, 16), (e, 16), (e + 0.2, -16), (L - 0.2, 0)),
+        'lean': B((0, 0), (H - 0.4, -6), (H, 18), (e, 18), (e + 0.25, -2), (L - 0.3, 0)),
+        'crouch': B((0, 0), (H - 0.4, 3), (H, 8), (e, 8), (L - 0.3, 0)),
+        'hipz': B((0, 0), (H - 0.4, 4), (H, -10), (e, -10), (L - 0.3, 0)),
+        'jaw': B((0, 0), (H - 0.1, 30), (H, 20), (e, 20), (e + 0.2, 50), (L - 0.2, 0)),
+        'tailp': B((0, 0), (H, 14), (e, 14), (L - 0.2, 0)),
+        'tail': B((0, 0), *[(t, (8 if i % 2 == 0 else -8)) for i, (t, _) in enumerate(churn)], (L, 0)),
+        'fl_y': B((0, 0), *churn, (e, 0)), 'fr_y': B((0, 0), *[(t, 8 - v) for t, v in churn], (e, 0)),
+        'fl_z': B((0, 0), *[(t, (6 if v else -4)) for t, v in churn], (e + 0.3, 0)),
+        'fr_z': B((0, 0), *[(t, (-4 if v else 6)) for t, v in churn], (e + 0.3, 0)),
+        'arms': B((0, 0), (H, 20), (e, 20), (L - 0.2, 0)),
+    }
+
+
+def magma_breath(H, L):
+    """It rears and draws breath, sails and nose flaring, then plunges its open jaws at the ground before it and breathes fire straight down into
+    the earth (the pillars march out from there: AnjanathMoves.magmaLine), braced and shuddering, until it pulls back."""
+    pour = H + 0.9
+    return {
+        'lean': B((0, 0), (H - 0.6, -12), (H, 16), (pour, 15), (L - 0.3, 0)),
+        'chest': B((0, 0), (H - 0.6, -10), (H, 8), (pour, 8), (L - 0.3, 0)),
+        'crouch': B((0, 0), (H - 0.6, -2), (H, 6), (pour, 6), (L - 0.3, 0)),
+        'hipz': B((0, 0), (H, 5), (pour, 6), (L - 0.3, 0)),
+        'neck': B((0, 0), (H - 0.6, -34), (H, 50), (pour, 48), (pour + 0.25, -8), (L - 0.2, 0)),
+        'head': B((0, 0), (H - 0.6, -14), (H, 18), (pour, 18), (L - 0.3, 0)),
+        'jaw': B((0, 0), (H - 0.6, 20), (H - 0.05, 64), (pour, 60), (pour + 0.3, 10), (L - 0.2, 0)),
+        'nose': B((0, 0), (H - 0.6, 18), (pour, 16), (L - 0.3, 0)),
+        'hroll': B((0, 0), *[(H + k * 0.08, (3 if k % 2 == 0 else -3)) for k in range(int(0.9 / 0.08))], (pour + 0.05, 0)),
+        'tailp': B((0, 0), (H - 0.6, 8), (H, 12), (L - 0.3, 0)),
+        'arms': B((0, 0), (H - 0.6, 10), (H, -10), (L - 0.3, 0)),
+    }
+
+
+def inferno_slam(H, L):
+    """Enraged: it sinks deep, sails flared, and springs up off both legs to slam both feet down together; the shock rolls out in rings of fire
+    (AnjanathMoves.infernoRing)."""
+    up = H - 0.3
+    return {
+        'crouch': B((0, 0), (up - 0.25, 9), (up, -6), (H - 0.03, -4), (H + 0.05, 12), (H + 0.4, 6), (L - 0.3, 0)),
+        'lean': B((0, 0), (up - 0.25, 10), (up, -12), (H, 14), (H + 0.4, 6), (L - 0.3, 0)),
+        'neck': B((0, 0), (up - 0.25, 20), (up, -30), (H, 34), (H + 0.4, 10), (L - 0.3, 0)),
+        'jaw': B((0, 0), (up, 40), (H, 66), (H + 0.6, 14), (L - 0.3, 0)),
+        'nose': B((0, 0), (up - 0.5, 20), (H + 0.5, 20), (L - 0.3, 0)),
+        'tailp': B((0, 0), (up, 18), (H, -12), (H + 0.3, 6), (L - 0.3, 0)),
+        'arms': B((0, 0), (up, -40), (H, 20), (L - 0.3, 0)),
+        'fl_y': B((0, 0), (up - 0.05, 0), (up + 0.12, 10), (H - 0.02, 4), (H, 0)), 'fr_y': B((0, 0), (up - 0.05, 0), (up + 0.12, 10), (H - 0.02, 4), (H, 0)),
+        'fl_r': B((0, 0), (up - 0.1, 0), (up, 30), (up + 0.15, 0)), 'fr_r': B((0, 0), (up - 0.1, 0), (up, 30), (up + 0.15, 0)),
+    }
+
+
+def rampage_run(L):
+    """The Rampage's run (BeastKit plays it through the dash): its sprint, head low and forward, the jaws snapping three times a second."""
+    c = gait(0.75, 13.0 * 0.30 * 0.75 * 16 / DRAW, 0.30, 16, body_drop=3, lean=14, head_low=18, roll=3, bob=3.6, tail_amp=1.5, tail_lift=4, arms=12)
+    out = Clip(L, loop=False)
+    keys = sorted(c.bones['walk' if False else 'LegLeft']['rotation'], key=float)
+    n = len(keys) - 1
+    reps = int(round(L / 0.75))
+    for b, chs in c.bones.items():
+        for ch, kv in chs.items():
+            ks = sorted(kv, key=float)
+            for r_ in range(reps):
+                for k in ks[:-1] if r_ < reps - 1 else ks:
+                    out.key(b, ch, float(k) + r_ * 0.75, kv[k])
+    for i in range(int(L / 0.33) + 1):   # snapping
+        t = i * 0.33
+        out.key('Jaw', 'rotation', min(L, t), [55, 0, 0])
+        out.key('Jaw', 'rotation', min(L, t + 0.12), [4, 0, 0])
+    return out
+
+
+def pounce(H, L):
+    """A leap onto its prey that lands with its right foot planted on it, its weight bearing down and its head snapping down to bite (Pin Bite follows)."""
+    b = body_slam(H, L)
+    b['fr_z'] = B((0, 0), (H - 0.45, -10), (H - 0.05, -14), (H, -12), (L - 0.4, -12), (L - 0.15, 0))
+    b['fr_y'] = B((0, 0), (H - 0.4, 16), (H - 0.1, 12), (H, 2), (L - 0.4, 2), (L - 0.25, 6), (L - 0.15, 0))
+    b['neck'] = B((0, 0), (H - 0.55, 18), (H - 0.2, -10), (H, 30), (H + 0.15, 44), (H + 0.5, 40), (L - 0.2, 0))
+    b['jaw'] = B((0, 0), (H - 0.2, 40), (H + 0.1, 70), (H + 0.2, 6), (L - 0.2, 0))
+    return b
+
+
+def grapple_drag(H, L):
+    """It lunges and its jaws close on its prey (a STRIKE), then it backs away dragging it along the ground, head low and clamped, shaking it, its
+    feet stepping backward, until it heaves its head up and flings it (AnjanathMoves.grapple)."""
+    drag = H + 1.4
+    steps = [(H + 0.1 + k * 0.28, k % 2) for k in range(int(1.3 / 0.28))]
+    return {
+        'hipz': B((0, 0), (H - 0.3, 5), (H, -10), (drag, 4), (L - 0.3, 0)),
+        'lean': B((0, 0), (H - 0.3, -6), (H, 16), (drag, 6), (drag + 0.2, -8), (L - 0.3, 0)),
+        'neck': B((0, 0), (H - 0.3, -16), (H, 40), (drag, 36), (drag + 0.15, -20), (L - 0.2, 0)),
+        'head': B((0, 0), (H, 12), (drag, 10), (drag + 0.15, -16), (L - 0.3, 0)),
+        'jaw': B((0, 0), (H - 0.3, 20), (H - 0.06, 68), (H + 0.04, 10), (drag, 10), (drag + 0.12, 56), (drag + 0.5, 8), (L - 0.2, 0)),
+        'hroll': B((0, 0), *[(H + 0.15 + k * 0.1, (10 if k % 2 == 0 else -10)) for k in range(12)], (drag, 0)),
+        'yaw': B((0, 0), *[(H + 0.2 + k * 0.2, (8 if k % 2 == 0 else -8)) for k in range(6)], (drag + 0.1, 20), (L - 0.2, 0)),
+        'crouch': B((0, 0), (H, 4), (drag, 4), (L - 0.3, 0)),
+        'fl_z': B((0, 0), *[(t, (8 if s_ == 0 else 2)) for t, s_ in steps], (drag + 0.3, 0)),
+        'fr_z': B((0, 0), *[(t, (2 if s_ == 0 else 8)) for t, s_ in steps], (drag + 0.3, 0)),
+        'fl_y': B((0, 0), *[(t - 0.1, (6 if s_ == 0 else 0)) for t, s_ in steps], (drag, 0)),
+        'fr_y': B((0, 0), *[(t - 0.1, (0 if s_ == 0 else 6)) for t, s_ in steps], (drag, 0)),
+        'tail': B((0, 0), *[(t, (10 if s_ == 0 else -10)) for t, s_ in steps], (L, 0)),
+        'arms': B((0, 0), (H, -40), (drag, -40), (L - 0.2, 0)),
+    }
+
+
+def tail_slams(L, a, b):
+    """Its tail, burning, raised high and slammed to the ground at its left, raised again and slammed to its right (each slam bursts a pillar:
+    AnjanathMoves.tailPillars), the body pitching back to swing it and twisting to aim it."""
+    return {
+        'tailp': B((0, 0), (a - 0.45, 28), (a - 0.05, 30), (a, -16), (a + 0.15, -10), (b - 0.25, 26), (b, -16), (b + 0.2, -8), (L - 0.3, 0)),
+        'tail': B((0, 0), (a - 0.45, 10), (a, 26), (a + 0.15, 22), (b - 0.25, 0), (b, -26), (b + 0.3, -18), (L - 0.2, 0)),
+        'twist': B((0, 0), (a - 0.45, 8), (a, -14), (b - 0.25, 0), (b, 14), (L - 0.3, 0)),
+        'lean': B((0, 0), (a - 0.45, 10), (a, -6), (b - 0.25, 8), (b, -6), (L - 0.3, 0)),
+        'hipz': B((0, 0), (a - 0.45, -4), (a, 4), (b - 0.25, -3), (b, 4), (L - 0.3, 0)),
+        'crouch': B((0, 0), (a - 0.45, 3), (a, 6), (b, 6), (L - 0.3, 0)),
+        'yaw': B((0, 0), (a - 0.45, -24), (a, -34), (b - 0.25, 10), (b, 30), (L - 0.3, 0)),
+        'neck': B((0, 0), (a - 0.45, 10), (a, -4), (b, -4), (L - 0.3, 0)),
+        'jaw': B((0, 0), (a, 20), (b, 24), (L - 0.3, 0)),
+        'shift': B((0, 0), (a, -0.5), (b, 0.5), (L - 0.3, 0)),
+    }
+
+
+def ember_volley(H, L):
+    """It draws its head back, the chest heaving and the nose flaring, and spits three lumps of glowing magma in quick jerks of the head
+    (AnjanathMoves.volley throws them where its prey is running to)."""
+    jerks = [H, H + 0.12, H + 0.24]
+    return {
+        'neck': B((0, 0), (H - 0.45, -26), (H - 0.05, -22), *[(j, 14 - 4 * i) for i, j in enumerate(jerks)], (H + 0.5, 0), (L - 0.2, 0)),
+        'head': B((0, 0), (H - 0.45, -10), *[(j, 4) for j in jerks], (L - 0.2, 0)),
+        'jaw': B((0, 0), (H - 0.45, 18), *sum([[(j - 0.04, 20), (j, 58)] for j in jerks], []), (H + 0.5, 10), (L - 0.2, 0)),
+        'chest': B((0, 0), (H - 0.45, -10), (H - 0.2, -4), (H - 0.1, -10), (H, 4), (L - 0.3, 0)),
+        'nose': B((0, 0), (H - 0.45, 16), (H + 0.3, 6), (L - 0.3, 0)),
+        'hipz': B((0, 0), (H - 0.45, 3), (H, -2), (L - 0.3, 0)),
+        'lean': B((0, 0), (H - 0.45, -8), (H, 6), (L - 0.3, 0)),
+        'tailp': B((0, 0), (H - 0.45, 6), (H, 10), (L - 0.3, 0)),
+    }
+
+
+def sail_flare(H, L):
+    """Enraged: it sinks and coils, shuddering, its nose sail glowing hotter (pulses), then throws itself up tall with a roar as the heat bursts
+    out of it (the blast and the ring of pillars: AnjanathMoves.flare)."""
+    shudder = [(0.3 + k * 0.07, (3 if k % 2 == 0 else -3)) for k in range(int((H - 0.35) / 0.07))]
+    return {
+        'crouch': B((0, 0), (H - 0.8, 8), (H - 0.05, 9), (H + 0.1, -4), (L - 0.6, -3), (L - 0.2, 0)),
+        'lean': B((0, 0), (H - 0.8, 10), (H - 0.05, 10), (H + 0.1, -16), (L - 0.6, -12), (L - 0.2, 0)),
+        'chest': B((0, 0), (H - 0.8, 6), (H + 0.1, -12), (L - 0.6, -10), (L - 0.2, 0)),
+        'neck': B((0, 0), (H - 0.8, 24), (H - 0.05, 26), (H + 0.1, -36), (L - 0.6, -30), (L - 0.2, 0)),
+        'head': B((0, 0), (H - 0.05, 8), (H + 0.1, -16), (L - 0.2, 0)),
+        'jaw': B((0, 0), (H - 0.8, 10), (H, 20), (H + 0.1, 70), (L - 0.6, 64), (L - 0.3, 8)),
+        'nose': B((0, 0), *[(0.2 + k * 0.15, (10 + k * 1.5) if k % 2 == 0 else 6) for k in range(int((H - 0.2) / 0.15))], (H, 30), (L - 0.4, 20), (L - 0.1, 0)),
+        'roll': B((0, 0), *shudder, (H, 0)),
+        'hroll': B((0, 0), *[(t, v * 2) for t, v in shudder], (H, 0), *[(H + 0.15 + k * 0.06, (6 if k % 2 == 0 else -6)) for k in range(14)], (L - 0.5, 0)),
+        'arms': B((0, 0), (H - 0.8, 20), (H + 0.1, -45), (L - 0.4, -40), (L - 0.1, 0)),
+        'tailp': B((0, 0), (H - 0.8, -6), (H + 0.1, 18), (L - 0.4, 14), (L - 0.1, 0)),
+        'tail': B((0, 0), *[(H + 0.2 + k * 0.3, (14 if k % 2 == 0 else -14)) for k in range(int((L - H - 0.6) / 0.3))], (L, 0)),
+    }
+
+
 def actions(data):
     """Every move, at the source clip's own length and with its blow on the kit's hit fraction (BeastKits.mhef)."""
     A = data['animations']
@@ -1321,6 +1575,22 @@ def actions(data):
     out['g_alert'] = act_clip(1.8, alert(1.8))
     out['g_last_stand'] = act_clip(3.0, last_stand(3.0))
     out['g_enrage_roar'] = act_clip(3.0, roar(1.2, 3.0, rear=1.1))
+    # round 4: thirteen more
+    out['twin_fang_rush'] = act_clip(2.4, twin_fang_rush(2.4, [0.6, 0.95, 1.3]))
+    out['side_swipe_l'] = act_clip(1.8, side_swipe(0.72, 1.8))
+    out['side_swipe_r'] = act_clip(1.8, mirror(side_swipe(0.72, 1.8)))
+    out['spin_kick'] = act_clip(2.2, spin_kick(2.2, 0.7, 1.15))
+    out['quake_stomp'] = act_clip(2.4, quake_stomp(1.08, 2.4))
+    out['ground_plow'] = act_clip(2.8, ground_plow(0.84, 2.8, 14 * 1.7 / 20))
+    out['magma_pillars'] = act_clip(3.2, magma_breath(1.44, 3.2))
+    out['inferno_ring'] = act_clip(3.0, inferno_slam(1.5, 3.0))
+    out['rampage'] = act_clip(1.4, stomp(0.9, 1.4))                     # its wind-up: a stamp and a lowered head before it charges
+    out['rampage_run'] = rampage_run(2.25)
+    out['pounce'] = act_clip(2.5, pounce(1.12, 2.5))
+    out['grapple_drag'] = act_clip(3.4, grapple_drag(1.02, 3.4))
+    out['burning_tail_slam'] = act_clip(3.0, tail_slams(3.0, 1.0, 1.55))
+    out['ember_volley'] = act_clip(2.2, ember_volley(0.99, 2.2))
+    out['sail_flare'] = act_clip(3.2, sail_flare(1.6, 3.2))
     out['g_fall'] = act_clip(1.0, fall_loop(1.0), loop=True)
     out['g_land'] = act_clip(1.0, land(1.0))
     return out

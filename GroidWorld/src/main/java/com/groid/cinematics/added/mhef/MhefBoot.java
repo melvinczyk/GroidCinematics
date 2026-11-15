@@ -43,6 +43,9 @@ public final class MhefBoot {
 
     static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "groidcinematics");
 
+    /** GROID 0.254: Anjanath's props of real blocks (BlockProp): flung debris, magma pillars, spat embers. */
+    public static final RegistryObject<EntityType<BlockProp>> BLOCK_PROP = ENTITIES.register("block_prop", () -> EntityType.Builder
+            .<BlockProp>of(BlockProp::new, MobCategory.MISC).sized(0.9F, 0.9F).clientTrackingRange(10).updateInterval(1).fireImmune().build("groidcinematics:block_prop"));
     public static final RegistryObject<EntityType<MhefAnjanath>> ANJANATH = ENTITIES.register("mhef_anjanath", () -> EntityType.Builder
             .<MhefAnjanath>of(MhefAnjanath::new, MobCategory.MONSTER).sized(3.5F, 7.0F).fireImmune().clientTrackingRange(12).updateInterval(2).build("groidcinematics:mhef_anjanath"));
     public static final RegistryObject<EntityType<MhefRathalos>> RATHALOS = ENTITIES.register("mhef_rathalos", () -> EntityType.Builder
@@ -88,6 +91,7 @@ public final class MhefBoot {
     static final class Client {
         static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(ANJANATH.get(), c -> new Renderer<>(c, "mhef/anjanath", ANJANATH_SCALE, 1.6F));
+            e.registerEntityRenderer(BLOCK_PROP.get(), BlockPropRenderer::new);
             e.registerEntityRenderer(RATHALOS.get(), c -> new Renderer<>(c, "mhef/rathalos", RATHALOS_SCALE, 2.0F));
             e.registerEntityRenderer(TORVOSAURUS.get(), c -> new Renderer<>(c, "dino/torvosaurus", TORVO_SCALE, 1.4F));
         }

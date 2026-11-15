@@ -135,6 +135,7 @@
 2	 (base 
 1	 (bond 
 1	 (bosses in unloaded chunks: /groid bosses fixstats auto on)
+1	 (busy, or no such move)
 1	 (capped)
 1	 (damage ratio kept)
 1	 (dry run)
@@ -1394,6 +1395,7 @@
 1	.khHk...........
 1	.kk.............
 2	.m3h.
+2	.mhef.
 11	.nbt
 1	.nbt from 
 1	.o.o.
@@ -2341,6 +2343,7 @@
 1	Behind
 3	Belly Charge
 2	Belly Crush
+1	Belly Drop
 2	Belly Flop
 3	Belly Slam
 1	Below 1 makes him tankier without changing his health bar, which is
@@ -2362,7 +2365,7 @@
 1	Bing! That's my laugh. Bing.
 10	Bite
 3	Bite L
-3	Bite R
+4	Bite R
 2	BiteCooldown
 2	BiteDamageApplied
 2	BiteSoundPlayed
@@ -2455,6 +2458,7 @@
 1	Bulwark 
 1	Burning + Shock: big blast
 1	Burning + chilled: burst
+1	Burning Tail Slam
 1	Burning, but he sent one lately. Not for another 
 1	Burning. A rider could come any night now. Or any time, in the Nether.
 2	BurstTicks
@@ -2562,7 +2566,7 @@
 3	ClaimedRewardKeys
 4	Class
 1	Claw Clutch
-1	Claw Rake
+2	Claw Rake
 2	Claw Slash
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
@@ -3034,6 +3038,7 @@
 2	Doozy
 6	Dormant
 1	Double Slash
+1	Double Stomp
 1	Down you go. Gently.
 2	Downloaded, but it did not load: see the server log for 'The Wisp will not hear voice chat'.
 1	Downloaded. Loading it and learning the phrasebook (a minute or two, once)...
@@ -3101,6 +3106,7 @@
 1	Ember
 1	Ember Rupture
 1	Ember Sneeze
+1	Ember Volley
 2	Emerged
 1	Emissive
 1	Emperor Scorpion
@@ -3265,7 +3271,7 @@
 1	Fine. You could say sorry, you know.
 3	Fingers
 1	Finish what is left
-6	Fire Breath
+5	Fire Breath
 1	Fire falls across the room; watch the rings.
 1	Fire! Out of it. I've put a ward on you.
 1	FireFall2
@@ -3411,6 +3417,7 @@
 1	Gotcha.
 3	Grab
 2	Grace
+1	Grapple Drag
 2	GraviticUpheavalCooldownTicks
 1	Gravity: still undefeated.
 2	GravityInverted
@@ -3741,6 +3748,7 @@
 1	GroidWispTreatHintAt
 1	GroidWispTreatOwedW
 1	GroidWispVoiceDebug
+1	Ground Plow
 2	Ground Pound
 4	Ground Smash
 1	Guardian
@@ -4378,6 +4386,7 @@
 1	Infernal Dragon armor
 1	Infernal Dragon armor (burnt)
 3	InfernalCooldown
+1	Inferno Ring
 1	Initial data exceeds buffer
 1	Input range min cannot equal max
 1	Integer depth external
@@ -4767,6 +4776,7 @@
 1	MOUTH_LOCAL
 1	MUSIC category is also stopped; boss music is unaffected because it
 1	Made it. I'm all tingly.
+1	Magma Pillars
 1	Major bargain\\n
 1	Maledictus
 1	Maledictus. Sealed in the Frosted Prison. He made a deal with Helvar for immortality, and Helvar kept the letter of it: sealed in his own prison.
@@ -5165,7 +5175,7 @@
 1	Nope. Not today. Cleared.
 1	Normal. I warn you, drop by now and then, and don't overstay.
 1	NormalMatrix
-1	Nose Blast
+1	Nose Ram
 1	Nose_Main
 1	Not a single %s near you. Enjoy it.
 1	Not a single death. You must be good, or careful, or both.
@@ -5528,6 +5538,7 @@
 1	Piglins like gold. Ghasts like you, apparently. Not in a good way.
 1	Pillar height must be 1..27
 3	Pillars
+2	Pin Bite
 1	Pipeline state
 2	Pitch
 1	Pixels around the crosshair kept clear of the radar trace. 0 turns it off.
@@ -5571,7 +5582,7 @@
 6	PostY
 6	PostZ
 3	PotionType
-1	Pounce
+2	Pounce
 2	PounceCooldown
 2	PounceTicks
 2	Powered
@@ -5609,6 +5620,7 @@
 1	Pylon lost
 1	Pylon lost: finish them
 3	Quake Cry
+1	Quake Stomp
 2	QueenChronosphereCooldownTicks
 3	QueenLandingCooldownTicks
 2	QueenManticoreCount
@@ -5657,7 +5669,7 @@
 3	Rake L
 3	Rake R
 10	Rakoth
-2	Rampage
+3	Rampage
 1	Ran through the miniboss list: nothing in range. Coast is clear.
 1	Rancor Storm
 2	Range
@@ -5848,6 +5860,7 @@
 2	Said
 1	Said some things. I remember them all.
 1	Said that many times, it starts to sound like a spell.
+1	Sail Flare
 1	Same tone as last time. Same result.
 1	Same words, less sting. Keep going, it's getting boring.
 1	Same, Ancient rarity.
@@ -5892,6 +5905,7 @@
 1	Search
 1	Search every setting...
 1	Search results from every section
+1	Searing Sweep
 1	Seconds a Watcher must keep a player in sight to mark them.
 1	Seconds a Wisp stays with a player who likes it (it stays 40% of that for one who has not said either way, and a few seconds for one who sent it away, which it then visits only for something urgent).
 1	Seconds a bearer's raised summon lasts.
@@ -5967,6 +5981,8 @@
 1	Show the memory orbs in the creative menu. Off: only /groid memory orb gives one.
 1	Showing
 1	Shrine
+1	Side Swipe L
+1	Side Swipe R
 1	Sidestep L
 1	Sidestep R
 1	Sigil-marked
@@ -6093,6 +6109,7 @@
 1	SphereDataSampler
 2	SpikeDamage
 1	Spikes are most of the body's rendering cost, and most of a 340 block
+1	Spin Kick
 1	Spinning Strike Miracle Cooldown
 1	Spinning Sweep
 1	Spit Bug
@@ -6135,7 +6152,8 @@
 1	Still thinking about what you said.
 2	StoleWeather
 1	Stomach's rumbling. 
-11	Stomp
+12	Stomp
+1	Stomp L
 2	Stomp1
 2	Stomp2
 1	Stone cold. He hasn't heard of you. Embarrassing, honestly.
@@ -6797,6 +6815,7 @@
 1	Tougher Elites
 1	Toughness
 1	Trading? Keep them safe. His host loves a village.
+1	Trample
 1	TransferCooldown
 2	Transform
 2	Transformed
@@ -6825,6 +6844,7 @@
 1	Turning red. Not from embarrassment.
 2	Tusk Charge
 1	Twice. It's a hobby.
+1	Twin Fang Rush
 1	Twisted Rooms
 1	Twisted Warden
 1	Twisted Warden armor
@@ -7561,6 +7581,7 @@
 1	[azazelfx] after {}: player health {}/{}
 1	[azazelfx] done
 1	[azazelfx] {} p{}
+1	[beast] a later move step failed
 1	[beast] no rig for {}: {}
 1	[beastkit]   contact {} by {} ({} b/t)
 1	[beastkit]   hit {} by {} ({})
@@ -10361,6 +10382,7 @@
 4	bellow
 1	bellows_forge
 3	belly
+1	belly_drop
 3	belly_flop_end
 3	belly_flop_mega_crash
 3	belly_flop_mega_leap
@@ -10615,6 +10637,7 @@
 2	block_factorys_bosses:soul_smoke
 1	block_factorys_bosses:soul_trail
 7	block_factorys_bosses:underworld_knight
+1	block_prop
 2	block_scan_entity
 11	block_state
 1	block_walk
@@ -10964,6 +10987,7 @@
 4	burn
 2	burning
 1	burning_furrow
+1	burning_tail_slam
 1	burnt web
 1	burnt_clearing
 1	burnt_clearings
@@ -11593,7 +11617,7 @@
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
 2	claw_lunge
-3	claw_rake
+4	claw_rake
 2	clawattack
 1	clawdian
 1	claws
@@ -11848,6 +11872,7 @@
 1	could not copy Groid Tags.zip: 
 1	could not learn skills: 
 1	could not spawn 
+1	could not start 
 1	couldn't crush (
 1	couldn't toss (
 1	couldnt
@@ -12331,7 +12356,7 @@
 3	deadgargo
 1	deal
 1	dear
-138	death
+137	death
 1	death count
 1	death.attack.mob
 1	death.sub
@@ -12845,6 +12870,7 @@
 3	double
 4	double_palm
 2	double_slash
+1	double_stomp
 1	doughnut
 5	down
 1	down bad for you
@@ -13343,6 +13369,7 @@
 1	ember_smoke
 1	ember_step
 1	ember_sweep
+1	ember_volley
 1	ember_ward
 1	embers
 2	emerald
@@ -14673,7 +14700,7 @@
 1	g_claw_combo=Twin Rake
 1	g_claw_l
 1	g_claw_r
-2	g_death
+3	g_death
 1	g_done
 1	g_double_slam
 2	g_double_slam=Crown Slam
@@ -14682,6 +14709,7 @@
 1	g_double_slam=Paw Pummel
 4	g_down_struggle
 12	g_enrage_roar
+2	g_fall
 2	g_fist
 4	g_flee_start
 2	g_flinch
@@ -14722,8 +14750,9 @@
 1	g_kick_l
 1	g_kick_r
 7	g_knockdown
+3	g_land
 1	g_last_stand
-2	g_limp
+3	g_limp
 1	g_limp_fore_l
 1	g_limp_fore_r
 1	g_limp_hind_l
@@ -14779,6 +14808,7 @@
 1	g_turn
 2	g_turn_l
 2	g_turn_r
+2	g_wade
 1	g_wake
 49	gael
 8	gael2
@@ -15296,6 +15326,7 @@
 3	grant
 1	grantSkillPoints
 2	grapple_claw
+1	grapple_drag
 14	grasp
 1	grasp_controller
 1	grass
@@ -15627,6 +15658,7 @@
 1	groidcinematics:battleview
 1	groidcinematics:bell_ringer
 1	groidcinematics:blistered_brute
+1	groidcinematics:block_prop
 1	groidcinematics:bolt_thrower
 1	groidcinematics:brass_roller
 3	groidcinematics:brave
@@ -16018,6 +16050,7 @@
 1	ground_impact
 3	ground_left_wing_break
 3	ground_orb
+1	ground_plow
 2	ground_punch
 3	ground_right_wing_break
 7	ground_stagger
@@ -16310,7 +16343,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-943	head
+954	head
 2	head_
 30	head_anchor
 33	head_break
@@ -17008,7 +17041,7 @@
 1	icespikemarkermodel
 2	icicle
 15	icon
-71	id
+73	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -17156,6 +17189,7 @@
 1	infernal_draugr
 1	infernal_overlord
 5	inferno
+1	inferno_ring
 1	infernum_energy
 4	infinity
 1	infinity_golem
@@ -18060,7 +18094,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-445	left_arm
+447	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -18107,7 +18141,7 @@
 2	left_horn2
 8	left_item
 345	left_knee
-421	left_leg
+424	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -18892,6 +18926,7 @@
 1	magma_block
 1	magma_fling
 1	magma_gargoyle_ball
+1	magma_pillars
 1	magma_surge
 1	magma_tide
 2	magma_watcher
@@ -19883,7 +19918,7 @@
 1	mountain
 1	mountain_troll
 7	mouth
-18	move
+19	move
 6	move 
 1	move.charge
 1	move.forwards
@@ -20141,7 +20176,7 @@
 5	nearest
 1	nearly
 1	nearly all
-428	neck
+431	neck
 279	neck1
 104	neck2
 101	neck3
@@ -20613,7 +20648,7 @@
 1	of segments caught. Projectiles are never merged either way, so each
 1	of using one.
 1	ofd
-30	off
+31	off
 1	off (wispBrain=false)
 1	off for you
 1	off i go
@@ -20669,7 +20704,7 @@
 1	omg
 1	ominous_catalyst
 1	omw
-38	on
+39	on
 1	on a low setting most of his 340 block body is never sent and players
 1	on again
 1	on do
@@ -21066,7 +21101,7 @@
 1	physics/axe
 1	physics/sword
 1	pi
-10	pick
+11	pick
 1	pick ax
 1	pick axe
 1	pick em up
@@ -21124,6 +21159,7 @@
 21	pin
 1	pin this
 1	pin this spot
+1	pin_bite
 11	pincer
 2	pinch
 10	ping
@@ -21292,7 +21328,7 @@
 11	potion
 1	potion's
 1	potions
-15	pounce
+16	pounce
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
@@ -21421,6 +21457,7 @@
 1	quad
 1	quads
 7	quake
+1	quake_stomp
 1	quart
 9	queen
 1	queen_beam_end
@@ -21567,7 +21604,8 @@
 6	rally
 4	ram
 1	rambling
-2	rampage
+3	rampage
+1	rampage_run
 3	rampart
 1	rancor_storm
 17	random
@@ -21943,7 +21981,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-452	right_arm
+454	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -21992,7 +22030,7 @@
 2	right_horn2
 49	right_item
 345	right_knee
-408	right_leg
+411	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3
@@ -22367,6 +22405,7 @@
 1	saddlehead
 1	safe
 1	sail
+1	sail_flare
 1	sails
 1	sails_hidden
 1	saintsdragons.
@@ -22765,6 +22804,8 @@
 1	shy_guy.trigger
 1	sick
 2	side
+1	side_swipe_l
+1	side_swipe_r
 1	siege
 2	sig
 1	sigil
@@ -23578,6 +23619,7 @@
 1	spin_
 2	spin_cleave
 4	spin_end
+1	spin_kick
 2	spin_loop
 4	spin_start
 2	spin_x
@@ -23722,6 +23764,7 @@
 4	start_interpolation
 1	start_sit
 1	started
+1	started 
 6	startedAt
 1	startgargoylefirebean
 1	starting...
@@ -23793,6 +23836,7 @@
 2	stompAt
 2	stomp_attack
 3	stomp_end
+1	stomp_l
 3	stomp_start
 4	stone
 2	stone_axe
@@ -24140,7 +24184,7 @@
 1	tag that
 1	tagging
 5	tags
-412	tail
+414	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -24198,7 +24242,7 @@
 10	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-15	tail_tip
+17	tail_tip
 1	tail_whip
 11	tails
 1	tailspin_first
@@ -25543,7 +25587,7 @@
 1	trail_5
 1	trails
 2	trains
-1	trample
+2	trample
 1	trample_clearing
 1	transfer
 6	transform
@@ -25712,6 +25756,7 @@
 2	twin
 2	twin_cross
 1	twin_crush
+1	twin_fang_rush
 1	twin_slam
 2	twirl
 1	twist

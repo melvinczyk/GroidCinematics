@@ -81,6 +81,10 @@ public final class BeastKit {
         String then;
         double thenChance;
         java.util.function.Consumer<Mob> run = m -> {};
+        /** GROID 0.254: only picked while this holds (an enraged-only move); null: always. */
+        java.util.function.Predicate<Mob> when;
+        /** GROID 0.254: the clip a DASH runs on after its windup (null: the beast's gallop). */
+        String runClip;
         float shake = 0.5F;
         double knock = 0.9, knockUp = 0.35;
         /** A swing also lands on anyone within {@code reach} blocks of its middle inside {@code arcCos} of its facing (behind it for a tail move): a head 12 blocks out cannot whiff on someone at its chest. */
@@ -141,7 +145,10 @@ public final class BeastKit {
         public Def behind() { this.bearing = -1; return this; }
         public Def turn(int deg) { this.turn = deg; return this; }
         public Def then(String id, double chance) { this.then = id; this.thenChance = chance; return this; }
+        /** At the impact: a CUSTOM move's whole effect, or (GROID 0.254) anything a move adds to its blow (debris, pillars, a buff). */
         public Def run(java.util.function.Consumer<Mob> r) { this.run = r; return this; }
+        public Def when(java.util.function.Predicate<Mob> w) { this.when = w; return this; }
+        public Def runClip(String c) { this.runClip = c; return this; }
         public Def shake(float s) { this.shake = s; return this; }
         public Def arc(double reach, double halfDegrees) { this.reach = reach; this.arcCos = Math.cos(Math.toRadians(halfDegrees)); return this; }
         public Def knock(double h, double v) { this.knock = h; this.knockUp = v; return this; }
@@ -196,6 +203,9 @@ public final class BeastKit {
         return new Def(id, kind, clip, min, max, cooldownTicks, hit);
     }
 
+    /** Dev ({@code /groid beast pick}): false stops every beast choosing its own moves, so one forced move can be tested alone. */
+    public static volatile boolean PICK = true;
+
     /** GROID 0.254: brutes that barely pause between moves (owner: Anjanath "isn't aggressive enough"): a third of the Hunt's breath between blows. */
     static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class);
 
@@ -234,6 +244,10 @@ public final class BeastKit {
     }
 
     private static final class State {
+
+        Vec3 pushV = Vec3.ZERO;   // GROID 0.254: a body push held for pushLeft ticks (applied in its own tick, the way a dash is)
+
+        int pushLeft;
         Run run;
         int gcd = 20;
         Def last, last2;
@@ -308,11 +322,17 @@ public final class BeastKit {
         List<Def> kit = kitOf(e);
         if (kit == null || !(e instanceof Mob mob)) return;
         State s = STATES.computeIfAbsent(e, k -> new State());
+        if (s.pushLeft > 0) {   // GROID 0.254: a move's push (a plow, a step into a bite, a drag): set here, just before it moves, as a dash's is
+            s.pushLeft--;
+            Vec3 v = mob.getDeltaMovement();
+            mob.setDeltaMovement(s.pushV.x, v.y, s.pushV.z);
+        }
         aggro(level, mob);
         if (s.run != null) {
             run(level, mob, s);
             return;
         }
+        if (!PICK) return;   // dev: moves only by command (/groid beast pick off)
         if (e instanceof Phased ph && ph.kitPaused()) return;   // it runs a phase of its own (Rathalos in the air): it starts its moves itself (force)
         if (Hunt.holds(e)) return;   // GROID: reeling, down, fleeing, asleep: the Hunt has it
         LivingEntity t = mob.getTarget();
@@ -344,6 +364,7 @@ public final class BeastKit {
         for (Def def : kit) {
             if (d < def.min || d > def.max || Math.abs(off.y) > 6 || (def.ranged && !sight)) continue;
             if (!Hunt.allows(mob, def)) continue;   // a broken part takes its moves away; the theme has its say
+            if (def.when != null && !def.when.test(mob)) continue;
             if (!desperate && ((def == s.last || def == s.last2) && kit.size() > 3 || s.ready.getOrDefault(def, 0) > e.tickCount)) continue;
             boolean body = under && def.body();
             if (under && !body && (!desperate || def.kind == Kind.DASH || def.kind == Kind.LEAP || def.ranged)) continue;
@@ -561,6 +582,7 @@ public final class BeastKit {
     private static void impact(ServerLevel level, Mob mob, Run r) {
         Def d = r.d;
         Hunt.impact(level, mob, d, r.spot);
+        if (d.kind != Kind.CUSTOM) d.run.accept(mob);   // GROID 0.254: what the move adds at its blow (debris, pillars, a buff)
         switch (d.kind) {
             case SHOCK -> {
                 shake(level, d.origin == Origin.TARGET ? r.spot : mob.position(), Math.max(d.shake, 0.9F));
@@ -604,7 +626,8 @@ public final class BeastKit {
             case CUSTOM -> d.run.accept(mob);
             case DASH -> {   // GROID (the Hunt): it runs its dash on its gallop, not on no clip at all (it glided 20 blocks a second in its idle)
                 Hunt.Profile hp = Hunt.profile(mob);
-                play(mob, hp != null && BeastParts.clipSeconds(mob, hp.pre() + "g_gallop") > 0 ? hp.pre() + "g_gallop" : "empty");
+                if (d.runClip != null) play(mob, d.runClip);   // GROID 0.254: its own run (Anjanath's Rampage: snapping as it charges)
+                else play(mob, hp != null && BeastParts.clipSeconds(mob, hp.pre() + "g_gallop") > 0 ? hp.pre() + "g_gallop" : "empty");
             }
             case HOP -> {
                 Vec3 f = BeastBody.forward(mob);
@@ -921,8 +944,36 @@ public final class BeastKit {
     private static final List<Burst> bursts = new ArrayList<>();
 
     /** End of each level tick: shots fly, bursts count down. */
+    /** GROID 0.254: work a move leaves for later ticks (a line of pillars marching out, a drag): runs on the level's tick. */
+    private static final List<Object[]> LATER = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    public static void later(ServerLevel level, int ticks, Runnable r) {
+        LATER.add(new Object[] {level, level.getGameTime() + Math.max(1, ticks), r});
+    }
+
+    /** GROID 0.254: moves its body at {@code v} (blocks a tick, flat) for {@code ticks} ticks, from its own tick. Velocity set from a level task did not hold. */
+    public static void push(Mob mob, Vec3 v, int ticks) {
+        State s = STATES.computeIfAbsent(mob, k -> new State());
+        s.pushV = v;
+        s.pushLeft = ticks;
+    }
+
+    /** GROID 0.254: the middle of one of its zones as the rig poses it now (head, tail_tip, left_leg...), or null. */
+    public static Vec3 zone(Mob mob, String name) {
+        BeastParts bp = BeastParts.get(mob);
+        if (bp == null) return null;
+        for (var p : bp.parts())
+            if (p instanceof BeastPart bpart && bpart.partName().contains(name)) return bpart.getBoundingBox().getCenter();
+        return null;
+    }
+
     public static void levelTick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.level.isClientSide()) return;
+        for (Object[] t : LATER)
+            if (t[0] == event.level && event.level.getGameTime() >= (Long) t[1]) {
+                LATER.remove(t);
+                try { ((Runnable) t[2]).run(); } catch (RuntimeException ex) { com.groid.cinematics.GroidCinematics.LOG.warn("[beast] a later move step failed", ex); }
+            }
         shots.removeIf(s -> s.level == event.level && !s.tick());
         bursts.removeIf(b -> b.level == event.level && !b.tick());
     }
