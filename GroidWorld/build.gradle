@@ -108,6 +108,9 @@ dependencies {
     // Block Factory's Bosses (Helvar) and the GeckoLib it renders with
     implementation fg.deobf("local:block_factorys_bosses:${bfb_version}")
     implementation fg.deobf("local:geckolib:${geckolib_version}")
+    // GeckoLib's MoLang values (mclib) ride nested in its jar and load with it: compile against them (added/beast/BeastPose samples keyframes)
+    def geckoJar = rootProject.file("libs/geckolib-${geckolib_version}.jar")
+    if (geckoJar.exists()) compileOnly files(zipTree(geckoJar).matching { include 'META-INF/jarjar/mclib-*.jar' }.files)
     // Dungeon Now Loading (the Fairkeepers: Boros and Ouros)
     implementation fg.deobf("local:dungeonnowloading:${dnl_version}")
     // EEEAB's Mobs (the Immortal)

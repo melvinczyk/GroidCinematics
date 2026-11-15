@@ -3,7 +3,6 @@ package com.groid.cinematics.added.beast;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -24,8 +23,8 @@ public final class BeastContact {
     static final double FAST = 0.4;
     static final int EVERY = 12;
 
-    private static final Map<BeastPart, Vec3> LAST = new WeakHashMap<>();
-    private static final Map<LivingEntity, Map<UUID, Integer>> STRUCK = new WeakHashMap<>();
+    private static final Map<BeastPart, Vec3> LAST = BeastMaps.weak();
+    private static final Map<LivingEntity, Map<UUID, Integer>> STRUCK = BeastMaps.weak();
 
     public static void tick(LivingEvent.LivingTickEvent event) {
         LivingEntity e = event.getEntity();

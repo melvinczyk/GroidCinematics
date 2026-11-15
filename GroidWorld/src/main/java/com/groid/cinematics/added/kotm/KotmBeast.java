@@ -1139,4 +1139,10 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
+
+    /** GROID: an action's end eases back instead of popping to the rest pose in the frame before the movement clip takes over (BeastParts.BeastPartsHolder). */
+    @Override
+    public double getBoneResetTime() {
+        return com.groid.cinematics.added.beast.BeastGait.BONE_RESET;
+    }
 }

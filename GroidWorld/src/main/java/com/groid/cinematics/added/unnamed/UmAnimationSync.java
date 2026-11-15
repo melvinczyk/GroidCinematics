@@ -29,6 +29,6 @@ public final class UmAnimationSync {
     }
 
     private static void sync(net.minecraft.world.entity.Entity e, Supplier<String> synced, Consumer<String> set, Consumer<String> play) {
-        com.groid.cinematics.added.beast.BeastAnimSync.sync(e, synced, set, play);   // GROID 0.199: the request is held 3 ticks (a jittery client lost it)
+        com.groid.cinematics.added.beast.BeastAnim.sync(e, synced, play);   // GROID 0.250: the beast state machine (BeastAnim)
     }
 }

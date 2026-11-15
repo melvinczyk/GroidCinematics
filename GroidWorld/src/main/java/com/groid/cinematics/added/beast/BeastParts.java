@@ -281,8 +281,18 @@ public final class BeastParts {
     }
 
     /** Implemented by every beast with zones (its field holds them). */
-    public interface BeastPartsHolder {
+    public interface BeastPartsHolder extends software.bernie.geckolib.animatable.GeoEntity {
         BeastParts groid$parts();
+
+        /**
+         * GROID: bones no controller drives ease back to rest over this many ticks (GeckoLib's default 1). A move's clip ends a frame or two before
+         * the movement controller takes the body again: at 1 tick the whole pose popped toward its rest shape in that gap, then blended into the idle,
+         * a snap at the end of every attack. docs/MOB_ART.md, pitfall 25.
+         */
+        @Override
+        default double getBoneResetTime() {
+            return BeastGait.BONE_RESET;
+        }
     }
 
     /** Both sides, each tick: pose the zones from the move it is playing. */
@@ -319,6 +329,20 @@ public final class BeastParts {
         }
     }
 
+    /** GROID: sets its {@code animationprocedure} (the move it is playing, "empty" between), the field the original mods' code reads. */
+    public static void setPlaying(Entity e, String clip) {
+        Field f = ANIM_FIELD.computeIfAbsent(e.getClass(), c -> {
+            try {
+                return c.getField("animationprocedure");
+            } catch (NoSuchFieldException ex) {
+                return null;
+            }
+        });
+        try {
+            if (f != null) f.set(e, clip);
+        } catch (IllegalAccessException ignored) {}
+    }
+
     /** Length in seconds of one of this beast's clips (its geo's animation file), 0 if it has none or no zones. */
     public static float clipSeconds(Entity e, String clip) {
         BeastParts bp = get(e);
@@ -341,6 +365,8 @@ public final class BeastParts {
             this.anim = a;
             this.animStart = this.mob.tickCount;
         }
+        int started = BeastAnim.startTick(this.mob);   // GROID: the state machine's start: a move played twice in a row restarts its zones
+        if (started >= 0) this.animStart = started;
         String use;
         float time;
         float tempo = (float) com.groid.cinematics.added.m3h.M3hCombat.TEMPO;   // both families' moves play at 1.3

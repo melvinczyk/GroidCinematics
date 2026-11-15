@@ -1,7 +1,6 @@
 package com.groid.cinematics.added.beast;
 
 import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,7 +25,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 public final class BeastFeel {
     private BeastFeel() {}
 
-    private static final Map<LivingEntity, double[]> STATE = new WeakHashMap<>();   // distance since the last step, which foot
+    private static final Map<LivingEntity, double[]> STATE = BeastMaps.weak();   // distance since the last step, which foot
 
     public static void tick(LivingEvent.LivingTickEvent event) {
         LivingEntity e = event.getEntity();

@@ -1,8 +1,8 @@
-1041	
+1045	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-421	 
+422	 
 14	  
 4	   
 1	    
@@ -88,6 +88,7 @@
 1	 %.0f/%.0f%s
 1	 %s %.0f/%.0f
 1	 %s scale %s at %s;
+1	 %s=%.2f@%.2f
 1	 %s=(%.1f %.1f %.1f)
 2	 '
 32	 (
@@ -296,6 +297,7 @@
 1	 a night).
 1	 a while back. Want me to start again? Say 
 2	 above you
+3	 action 
 1	 active_effects
 2	 after 
 1	 after armour
@@ -738,7 +740,7 @@
 1	 strike 10 on each zone: 
 1	 sub boss 
 1	 summon 
-1	 t
+2	 t
 1	 t=
 1	 taken anyway
 1	 takes 
@@ -968,6 +970,7 @@
 1	's chest
 1	's here. Say hi. I'll glow politely.
 3	(
+1	(%.2f>%.2f)
 1	(-?\\\\d+(?:\\\\.\\\\d+)?)
 1	(.)\\\\1{2,}
 1	(.+)$
@@ -1230,7 +1233,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-57	-
+58	-
 1	- 
 1	- the closed eye
 1	--:--:---
@@ -1255,7 +1258,7 @@
 1	-8
 1	-=
 2	->
-173	.
+174	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -2609,6 +2612,7 @@
 2	Compute alone or vertex + fragment required
 2	ConfigStatsApplied
 1	Conjurer 
+1	Constant
 1	Constantly. It's like being poked by a very polite finger.
 2	ControllerSummoned
 1	Cook 
@@ -7893,6 +7897,7 @@
 1	[obl] t={} state={} ticks={} death={} hp={}
 1	[paimon] music {}
 1	[porttest] {}
+1	[pose] 
 1	[powers] grasp {} -> {}
 1	[powers] no player animation {}
 1	[projector] could not read {}'s gear from {}
@@ -8441,7 +8446,7 @@
 1	acid_pitcher
 1	acid_splat
 7	act
-47	action
+48	action
 38	actionProgress
 24	actionTicks
 1	action_animator
@@ -8653,7 +8658,7 @@
 1	alexsmobs:guster
 1	alexsmobs:rocky_roller
 2	alexsmobs:void_worm
-6	alive
+7	alive
 1	alive 
 21	all
 1	all alone
@@ -9002,7 +9007,7 @@
 10	animation_length
 1	animation_number
 1	animation_timer
-5	animationprocedure
+3	animationprocedure
 8	animations
 21	animations/
 1	animations/abyssal/abyssal_corrupter.animation.json
@@ -11335,7 +11340,7 @@
 2	chargeHit
 3	chargeLeft
 6	charge_end
-3	charge_running
+4	charge_running
 7	charge_start
 1	charge_stop
 1	charge_up
@@ -13355,7 +13360,7 @@
 1	emperor_scorpion_hurt
 1	emperor_scorpion_roar
 1	emperor_scorpion_sting
-465	empty
+462	empty
 17	empty_hand
 1	en
 1	enabel
@@ -14649,9 +14654,9 @@
 1	g2g
 3	g_
 2	g_alert
-2	g_back
+3	g_back
 1	g_bite_low
-1	g_bleed_idle
+3	g_bleed_idle
 1	g_break_reel
 1	g_circle
 1	g_circle_l
@@ -14673,7 +14678,7 @@
 1	g_double_slam=Double Slam
 1	g_double_slam=Grave Slam
 1	g_double_slam=Paw Pummel
-3	g_down_struggle
+4	g_down_struggle
 12	g_enrage_roar
 2	g_fist
 4	g_flee_start
@@ -14686,7 +14691,7 @@
 1	g_flip_slam=Shadow Backflip
 1	g_flip_slam=Thunder Flip
 1	g_flip_slam=Wraith Flip
-5	g_gallop
+7	g_gallop
 1	g_get_up
 1	g_god
 5	g_harvest
@@ -14706,22 +14711,22 @@
 1	g_hop_slam=Frost Drop
 1	g_hop_slam=Gut Drop
 1	g_idle
-1	g_idle_breathe
-1	g_idle_lash
-1	g_idle_look
-1	g_idle_paw
-1	g_idle_shake
-1	g_idle_sniff
+2	g_idle_breathe
+2	g_idle_lash
+2	g_idle_look
+2	g_idle_paw
+2	g_idle_shake
+2	g_idle_sniff
 1	g_kick_l
 1	g_kick_r
 7	g_knockdown
 1	g_last_stand
-1	g_limp
+2	g_limp
 1	g_limp_fore_l
 1	g_limp_fore_r
 1	g_limp_hind_l
 1	g_limp_hind_r
-1	g_limp_run
+2	g_limp_run
 3	g_lookup
 1	g_lunge_bite
 1	g_lunge_bite=Bite Lunge
@@ -14741,17 +14746,17 @@
 1	g_o_t
 1	g_pounce
 5	g_present
-3	g_prowl
+5	g_prowl
 6	g_read
 1	g_rear_slam
 10	g_rest_down
-3	g_sleep
+4	g_sleep
 1	g_spin
 3	g_stagger
 1	g_stomp
 1	g_strafe
-1	g_strafe_l
-1	g_strafe_r
+2	g_strafe_l
+2	g_strafe_r
 1	g_tail_l
 1	g_tail_r
 1	g_tail_slam
@@ -14768,10 +14773,10 @@
 1	g_tail_slam=Tail Sweep Down
 1	g_tail_slam=Tail Whack
 7	g_toward
-2	g_trot
+4	g_trot
 1	g_turn
-1	g_turn_l
-1	g_turn_r
+2	g_turn_l
+2	g_turn_r
 1	g_wake
 49	gael
 8	gael2
@@ -14793,7 +14798,7 @@
 2	gain
 1	gained.1
 1	gained.2
-4	gait
+5	gait
 1	gait log 
 1	gait_lift
 1	gait_swing
@@ -15015,7 +15020,7 @@
 2	geo/venom_entity.geo.json
 1	geo/weapon/helvar_sword.geo.json
 1	geode
-15	get
+16	get
 1	get a picture
 1	get back here
 1	get drops
@@ -16303,7 +16308,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-957	head
+943	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16311,6 +16316,7 @@
 27	head_flinch
 7	head_ice
 4	head_left
+1	head_main
 3	head_pieces
 1	head_pitch
 1	head_r1
@@ -16332,6 +16338,7 @@
 2	headbutt_right
 1	heading out
 1	headless_walk
+1	headmain
 2	heads
 1	headspin
 1	headsup
@@ -19888,7 +19895,7 @@
 1	move.walk
 4	move_forward
 2	movehornattack
-79	movement
+59	movement
 1322	movement_active
 341	movement_mode
 3	moves
@@ -20132,7 +20139,7 @@
 5	nearest
 1	nearly
 1	nearly all
-427	neck
+428	neck
 279	neck1
 103	neck2
 101	neck3
@@ -20408,7 +20415,7 @@
 1	no auto healing
 1	no cap
 1	no caravan
-1	no client copy
+2	no client copy
 2	no command understood
 1	no delve
 1	no delve room set is installed
@@ -21021,6 +21028,7 @@
 1	phantoms
 3	pharaoh
 23	phase
+1	phase %.2f act %.2f look %.2f(yaw %.0f raw %.0f) jump %.2f frozen %d/%d %s
 1	phase trial over
 7	phase2
 1	phase2DamageMultiplier
@@ -21267,7 +21275,8 @@
 2	posX
 2	posY
 2	posZ
-3	pose
+5	pose
+2	pose 
 1	posessed
 5	posessed_paladin
 10	position
@@ -21341,7 +21350,7 @@
 1	privacy
 1	pro
 1	proc
-55	procedure
+35	procedure
 2	processors
 2	progress
 1	progression
@@ -21808,7 +21817,8 @@
 1	resident
 1	resident_pos
 2	resonant_custodian
-7	respawn
+8	respawn
+1	respawned
 2	respawning
 1	respect
 1	respiration
@@ -22275,7 +22285,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-37	run
+38	run
 1	run along
 2	run charge attack
 1	run_end
@@ -22354,6 +22364,7 @@
 1	saddle2
 1	saddlehead
 1	safe
+1	sail
 1	sails
 1	sails_hidden
 1	saintsdragons.
@@ -22572,7 +22583,7 @@
 1	set piece {}
 1	set timer
 1	set waypoint
-1	setAnimation
+2	setAnimation
 1	setCaster
 1	setHealth
 1	setInterOpNumThreads
@@ -23629,7 +23640,7 @@
 1	springbug_hurt
 1	springbug_idle
 2	springbug_jump
-10	sprint
+11	sprint
 1	spruce_sapling
 1	spun
 1	spurn
@@ -24026,7 +24037,7 @@
 7	swift
 1	swift_sneak
 1	swiftcall
-10	swim
+11	swim
 1	swim bite
 3	swim_idle
 2	swiming
@@ -25832,10 +25843,10 @@
 3	unbreakable
 1	unbreaking
 1	unchanged  
-43	unchecked
+45	unchecked
 4	uncommon
 1	uncommon_material
-79	undefined
+80	undefined
 1	under a minute
 1	under_roost
 1	underside
@@ -26143,7 +26154,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-89	walk
+90	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -26811,6 +26822,7 @@
 2	xpProgress
 2	xpTotal
 1	xy
+1	xyz
 19	y
 3	yRot
 4	ya
@@ -27076,7 +27088,7 @@
 1	{} {}
 1	{}: state {} -> {} at {} (phase {}, hp {})
 1	{}: winded for {} (hp {})
-39	|
+40	|
 1	|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?
 1	|(?:how )?(?:dangerous|safe) is it
 1	|(?:is there |are there |anything |any )(?:dangerous|hostile|bad|scary|deadly)(?: things| mobs| stuff)?

@@ -44,7 +44,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <li>It dies on its own death clip, then lies still {@link #corpseTicks} before it goes.</li>
  * </ul>
  */
-public abstract class MhBeast extends Monster implements GeoEntity, BeastParts.BeastPartsHolder {
+public abstract class MhBeast extends Monster implements GeoEntity, BeastParts.BeastPartsHolder, BeastGait.OwnLoop {
     public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(MhBeast.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(MhBeast.class, EntityDataSerializers.INT);
 
@@ -141,7 +141,7 @@ public abstract class MhBeast extends Monster implements GeoEntity, BeastParts.B
     @Override
     public void tick() {
         super.tick();
-        BeastAnimSync.sync(this, this::getSyncedAnimation, this::setAnimation, c -> this.animationprocedure = c);
+        com.groid.cinematics.added.beast.BeastAnim.sync(this, this::getSyncedAnimation, c -> this.animationprocedure = c);   // GROID 0.250: the state machine
         if (!this.level().isClientSide() && !this.animationprocedure.equals(this.heard)) {
             this.heard = this.animationprocedure;
             if (!this.heard.equals("empty")) this.onClip(this.heard);
@@ -232,14 +232,16 @@ public abstract class MhBeast extends Monster implements GeoEntity, BeastParts.B
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-        data.add(new BeastGait.Controller<>(this, "movement", 7, e -> {
-            if (this.isDeadOrDying()) return e.setAndContinue(RawAnimation.begin().thenPlayAndHold(this.deathClip()));
-            String air = this.airClip();
-            if (air != null) return "empty".equals(this.animationprocedure) ? e.setAndContinue(RawAnimation.begin().thenLoop(air)) : PlayState.STOP;
-            return BeastGait.movement(this, e);
-        }));
-        data.add(new AnimationController<>(this, "procedure", 6, this::procedure).setAnimationSpeed(M3hCombat.TEMPO));
+        // GROID 0.250: one controller for its actions and death (the server's state machine, BeastAnim); its movement and flight are a blend space
+        // (BeastPose), the action cross-faded over it
+        data.add(com.groid.cinematics.added.beast.BeastAnim.Body.of(this, MhBeast::deathClip));
         this.extraControllers(data);
+    }
+
+    /** Its flight loop stands in for its legs (BeastPose). */
+    @Override
+    public String ownLoop() {
+        return this.airClip();
     }
 
     /** False while it fights in a way of its own (Rathalos in the air): the walking fight goal stands down. */

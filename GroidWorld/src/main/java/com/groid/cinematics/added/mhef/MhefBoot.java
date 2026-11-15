@@ -134,12 +134,7 @@ public final class MhefBoot {
                 angry.setHidden(!spit);
                 calm.setHidden(spit);
             }
-            CoreGeoBone h = this.getAnimationProcessor().getBone(this.head);
-            if (h != null && "empty".equals(e.animationprocedure) && !e.isDeadOrDying()) {   // it looks where it looks, between moves
-                EntityModelData d = state.getData(DataTickets.ENTITY_MODEL_DATA);
-                h.setRotX(h.getRotX() + d.headPitch() * 0.5F * ((float) Math.PI / 180F));
-                h.setRotY(h.getRotY() + d.netHeadYaw() * 0.5F * ((float) Math.PI / 180F));
-            }
+            // GROID 0.250: its look is BeastPose's last layer (wrapped, clamped, along the neck, eased): added here unwrapped, the head spun round
         }
     }
 
@@ -148,6 +143,7 @@ public final class MhefBoot {
 
         Renderer(EntityRendererProvider.Context c, String path, float scale, float shadow) {
             super(c, new Model<>(path, path.endsWith("anjanath") ? "Head_Main" : "head"));
+            this.addRenderLayer(new com.groid.cinematics.added.beast.BeastPose.Layer<>(this));   // GROID 0.250: its pose (movement blend space, action, look), first
             this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
             this.scale = scale * com.groid.cinematics.added.beast.BeastScale.K;
             this.shadowRadius = shadow * com.groid.cinematics.added.beast.BeastScale.K;

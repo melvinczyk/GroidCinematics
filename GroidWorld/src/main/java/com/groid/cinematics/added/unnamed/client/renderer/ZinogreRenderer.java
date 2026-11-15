@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class ZinogreRenderer extends GeoEntityRenderer<ZinogreEntity> {
    public ZinogreRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new ZinogreModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.BeastPose.Layer<>(this));   // GROID 0.250: its pose (movement blend space, action, look), first
       this.shadowRadius = 1.1F * com.groid.cinematics.added.beast.BeastScale.K;
       this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
    }

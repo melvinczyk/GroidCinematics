@@ -1,7 +1,6 @@
 package com.groid.cinematics.added.beast;
 
 import java.util.Map;
-import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.world.entity.Entity;
@@ -18,7 +17,7 @@ public final class BeastAnimSync {
     static final int HOLD = 3;
 
     /** Server only: the clip being held and the tick it is cleared at. */
-    private static final Map<Entity, Object[]> HELD = new WeakHashMap<>();
+    private static final Map<Entity, Object[]> HELD = BeastMaps.weak();
 
     public static void sync(Entity e, Supplier<String> synced, Consumer<String> set, Consumer<String> play) {
         String a = synced.get();
