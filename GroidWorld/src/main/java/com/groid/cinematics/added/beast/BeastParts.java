@@ -161,9 +161,11 @@ public final class BeastParts {
                 p("tail", N, 0, "tail"), p("tail_tip", W, 0.06F, "tail2", "tail3"));
         // MHEF (CC0) and Dinosauria (added/mhef)
         put(com.groid.cinematics.added.mhef.MhefAnjanath.class, "geo/mhef/anjanath.geo.json", "animations/mhef/anjanath.animation.json", 1.0F,
-                p("head", W, 0.10F, "Head_Main", "head", "nose", "Nose_Main", "Jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "Body2"), p("hips", N, 0, "body"),
+                p("head", W, 0.10F, "Head_Main", "head", "nose", "Nose_Main", "Jaw"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "Body2"), p("hips", N, 0, "body"),
                 p("right_arm", N, 0, "Arm_right", "rightarm2"), p("left_arm", N, 0, "Arm_left", "leftarm2"),
-                p("right_leg", N, 0, "LegRight", "rightleg", "kneeright", "rightleg2"), p("left_leg", N, 0, "LegLeft", "leftleg", "kneeleft", "leftleg2"),
+                // GROID 0.252 re-rig (tools/rerig.py): the legs down to the toes, so a player under its feet stands in a zone
+                p("right_leg", N, 0, "LegRight", "rightleg", "kneeright", "rightleg2", "ankleright", "feetleft", "toe_mid_r", "toe_out_r", "toe_in_r"),
+                p("left_leg", N, 0, "LegLeft", "leftleg", "kneeleft", "leftleg2", "ankleleft", "feetright", "toe_mid_l", "toe_out_l", "toe_in_l"),
                 p("tail", N, 0, "Tail1", "tail", "Tail_2", "Tail2"), p("tail_tip", W, 0.06F, "Tail_3", "tail3"));
         put(com.groid.cinematics.added.mhef.MhefRathalos.class, "geo/mhef/rathalos.geo.json", "animations/mhef/rathalos.animation.json", 0.85F,
                 p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "Neck"), p("body", N, 0, "body"),

@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Re-rig a GeckoLib/Bedrock geo without touching its paint: split cubes at a joint, add bones, regroup cubes, reparent.
+
+A split cube keeps exactly the pixels it had: its box UV is turned into per-face UVs and each half takes its crop of every face (a face
+lying across the cut is cut with it; the faces on the cut itself, hidden inside, reuse the end faces). Existing bones keep their names,
+pivots and bind rotations, so every clip that keys them plays as before; the new bones rest at 0 until a clip keys them.
+
+  python tools/rerig.py anjanath            # the MHEF Anjanath recipe (docs/beasts/MHEF.md, "The re-rig")
+  python tools/rerig.py anjanath --check    # print what would change, write nothing
+
+Verify with a rest-pose render before and after (tools/bb_beast.py sheet ... __rest__:0): the two must match pixel for pixel.
+"""
+import copy
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
+
+AX = {'x': 0, 'y': 1, 'z': 2}
+
+
+def box_faces(c):
+    """Per-face UV rects {face: [u, v, w, h]} of a box-UV cube (Bedrock layout; mirror flips each face and swaps east/west).
+    The down face is stored flipped vertically, as Blockbench exports it."""
+    u, v = c['uv']
+    w, h, d = c['size']
+    f = {
+        'north': [u + d, v + d, w, h],
+        'east': [u, v + d, d, h],
+        'south': [u + d + w + d, v + d, w, h],
+        'west': [u + d + w, v + d, d, h],
+        'up': [u + d, v, w, d],
+        'down': [u + d + w, v + d, w, -d],
+    }
+    if c.get('mirror'):
+        f['east'], f['west'] = f['west'], f['east']
+        for k in f:
+            x, y, ww, hh = f[k]
+            f[k] = [x + ww, y, -ww, hh]
+    return f
+
+
+def crop(rect, a0, a1, horizontal, reverse):
+    """The part [a0, a1] (fractions 0-1 along the face's u (horizontal) or v axis; reversed: measured from the other end) of a face rect."""
+    x, y, w, h = rect
+    if reverse:
+        a0, a1 = 1 - a1, 1 - a0
+    if horizontal:
+        return [x + w * a0, y, w * (a1 - a0), h]
+    return [x, y + h * a0, w, h * (a1 - a0)]
+
+
+# which faces run along each axis, and along which of their own axes (True: u) and from which end (True: from the far end)
+# x: north (u runs -x... from the viewer's left), south, up, down; y: the four sides along v (top first); z: east, west, up, down
+ALONG = {
+    'x': {'north': (True, True), 'south': (True, False), 'up': (True, False), 'down': (True, False)},
+    'y': {'north': (False, True), 'south': (False, True), 'east': (False, True), 'west': (False, True)},
+    'z': {'east': (True, True), 'west': (True, False), 'up': (False, True), 'down': (False, False)},
+}
+ENDS = {'x': ('west', 'east'), 'y': ('down', 'up'), 'z': ('north', 'south')}   # the face at the low end, at the high end
+
+
+def split(c, axis, at):
+    """Split cube c at model coordinate `at` on `axis`: (low part, high part), each with per-face UVs."""
+    i = AX[axis]
+    o, s = c['origin'], c['size']
+    lo_len = at - o[i]
+    assert 0 < lo_len < s[i], ('cut outside the cube', axis, at, o, s)
+    k = lo_len / s[i]
+    faces = box_faces(c) if isinstance(c.get('uv'), list) else {f: [r['uv'][0], r['uv'][1], r['uv_size'][0], r['uv_size'][1]] for f, r in c['uv'].items()}
+    parts = []
+    for a0, a1, end in ((0, k, 0), (k, 1, 1)):
+        p = copy.deepcopy(c)
+        p.pop('mirror', None)
+        p['origin'] = list(o)
+        p['size'] = list(s)
+        p['origin'][i] = o[i] + s[i] * a0
+        p['size'][i] = s[i] * (a1 - a0)
+        uv = {}
+        for f, r in faces.items():
+            if f in ALONG[axis]:
+                hz, rev = ALONG[axis][f]
+                r = crop(r, a0, a1, hz, rev)
+            elif f == ENDS[axis][1 - end]:        # the face on the cut: hidden inside; the cut end's own face stands in
+                r = faces[ENDS[axis][end]]
+            uv[f] = {'uv': [round(r[0], 4), round(r[1], 4)], 'uv_size': [round(r[2], 4), round(r[3], 4)]}
+        p['uv'] = uv
+        parts.append(p)
+    return parts
+
+
+class Geo:
+    def __init__(self, path):
+        self.path = path
+        self.data = json.load(open(path))
+        self.g = self.data['minecraft:geometry'][0]
+        self.log = []
+
+    def bone(self, name):
+        for b in self.g['bones']:
+            if b['name'] == name:
+                return b
+        raise KeyError(name)
+
+    def has(self, name):
+        return any(b['name'] == name for b in self.g['bones'])
+
+    def add(self, name, parent, pivot, after=None):
+        if self.has(name):
+            raise ValueError('bone exists: ' + name)
+        b = {'name': name, 'parent': parent, 'pivot': [round(x, 5) for x in pivot]}
+        bones = self.g['bones']
+        idx = next(i for i, x in enumerate(bones) if x['name'] == (after or parent)) + 1
+        bones.insert(idx, b)
+        self.log.append('add %s under %s at %s' % (name, parent, b['pivot']))
+        return b
+
+    def reparent(self, name, parent):
+        self.bone(name)['parent'] = parent
+        self.log.append('reparent %s -> %s' % (name, parent))
+
+    def move_cube(self, src, index, dst):
+        c = self.bone(src)['cubes'].pop(index)
+        self.bone(dst).setdefault('cubes', []).append(c)
+        self.log.append('cube %s[%d] -> %s' % (src, index, dst))
+        return c
+
+    def split_cube(self, bone, index, axis, at, high_to=None, low_to=None):
+        """Split bone's cube `index` at `at`; the high part (larger coordinate) goes to `high_to`, the low to `low_to` (None: stays)."""
+        cubes = self.bone(bone)['cubes']
+        lo, hi = split(cubes[index], axis, at)
+        cubes[index] = lo if low_to is None else hi
+        other, dst = (hi, high_to) if low_to is None else (lo, low_to)
+        if dst is None:
+            cubes.insert(index + 1, other)
+        else:
+            self.bone(dst).setdefault('cubes', []).append(other)
+        self.log.append('split %s[%d] at %s=%s, %s part -> %s' % (bone, index, axis, at, 'high' if low_to is None else 'low', dst or bone))
+
+    def save(self):
+        json.dump(self.data, open(self.path, 'w'), indent=1)
+
+
+def anjanath(check):
+    g = Geo(os.path.join(RES, 'geo/mhef/anjanath.geo.json'))
+    if g.has('torso'):
+        print('already re-rigged')
+        return
+    # 1. the chest swings on its own: MHEF's clips key "torso" (the walk's roll, the bite's twist) and almost never Body2
+    b2 = g.bone('Body2')
+    g.add('torso', 'body', b2['pivot'], after='body')
+    g.reparent('Body2', 'torso')
+    # 2. a two-piece neck: the long neck cube cut in half, the front half and the head on "neck2"
+    g.add('neck2', 'neck', [0, 58.47296, -50.0])
+    g.split_cube('neck', 0, 'z', -50.0, low_to='neck2')        # the front half (smaller z: toward the head) to neck2
+    g.reparent('Head_Main', 'neck2')
+    # 3. the tail joints the clips already key: Tail2 (an empty pivot at z 84 that 23 clips turn) becomes a real joint, tail3 the tip
+    g.split_cube('Tail_2', 0, 'z', 84.30384, high_to='Tail2')
+    g.reparent('Tail_3', 'Tail2')
+    g.split_cube('Tail_3', 0, 'z', 125.30384, high_to='tail3')
+    # 4. an ankle on each leg: the 40-tall shin cut at y 15 (tibia above, metatarsus below), the foot under the ankle
+    for knee, foot, ankle in (('kneeleft', 'feetright', 'ankleleft'), ('kneeright', 'feetleft', 'ankleright')):
+        k = g.bone(knee)
+        x = k['pivot'][0]
+        sc = k['cubes'][0]
+        zc = sc['origin'][2] + sc['size'][2] / 2
+        g.add(ankle, knee, [x, 15.0, zc])
+        g.split_cube(knee, 0, 'y', 15.0, low_to=ankle)
+        g.reparent(foot, ankle)
+    # 5. toes: the three toe cubes of each foot on their own bones, hinged where they meet the pad
+    for foot, side in (('feetright', 'l'), ('feetleft', 'r')):
+        f = g.bone(foot)
+        cubes = f['cubes']
+        pad = cubes[0]
+        pad_front = pad['origin'][2]                                   # the front of the pad (toward the head, -z)
+        names = {1: 'toe_mid_' + side, 2: 'toe_out_' + side, 3: 'toe_in_' + side}
+        for idx in (3, 2, 1):                                          # from the end, so indices hold
+            c = cubes[idx]
+            cx = c['origin'][0] + c['size'][0] / 2
+            g.add(names[idx], foot, [cx, c['origin'][1] + c['size'][1] / 2, min(pad_front + 2, c['origin'][2] + c['size'][2])])
+            g.move_cube(foot, idx, names[idx])
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath',):
+        print(__doc__)
+        sys.exit(1)
+    globals()[sys.argv[1]]('--check' in sys.argv)
