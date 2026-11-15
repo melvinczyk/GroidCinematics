@@ -1,5 +1,7 @@
 # The beast playbook: one beast from research to a merged, tested fight
 
+**Handoff (0.264): `OVERHAUL_STATUS.md` lists every beast, what is done, what is next and the open problems. Start the next beast with `python tools/new_beast.py <model> --template arzuros|barioth|khezu|basarios [--write]`.**
+
 **Owner-approved standard (2026-11-14, Anjanath 0.252-0.254):** movement "absolutely perfect... amazing life, flow and distribution of the
 weight"; attacks "a true fire beast". This is the whole process, start to finish, written so that another session or model can take any beast
 and make it the same. `ANIMATION_STYLE.md` is the motion reference this playbook points into (the sections are cited as AS-n).

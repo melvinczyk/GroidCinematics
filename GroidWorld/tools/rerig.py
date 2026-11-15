@@ -525,8 +525,34 @@ def basarios(check):
         print('saved', g.path)
 
 
+def blangonga(check):
+    """Blangonga (M3H): a snow ape on four pillar limbs with a mane and a two-piece tail. The body turned about the shoulders (pivot z -22), the head hung off
+    the root (no neck) and the tail off the body: a three-piece spine (chest: shoulders, arms, mane; body: the waist; pelvis: hips, legs, tail), a two-piece
+    neck (empty bones the head rides)."""
+    g = Geo(os.path.join(RES, 'geo/m3h/blangongaremaster.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    g.set_pivot('body', [0, 29, 2])
+    g.add('chest', 'body', [0, 29, -10], after='body')
+    g.add('pelvis', 'body', [0, 27, 14], after='chest')
+    g.carve('body', 'z', -4, low_to='chest')
+    g.carve('body', 'z', 12, high_to='pelvis')
+    for b in ('mane', 'rightarm', 'leftarm'):
+        g.reparent(b, 'chest')
+    for b in ('rightleg', 'leftleg', 'tail'):
+        g.reparent(b, 'pelvis')
+    g.add('neck', 'chest', [0, 31, -22], after='chest')
+    g.add('neck2', 'neck', [0, 30, -27], after='neck')
+    g.reparent('head', 'neck2')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)
