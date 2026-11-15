@@ -61,6 +61,8 @@ and **animations** where nothing comes apart. If it would look out of place stan
     a hatch in the hatch bone), and every bone's pivot is where that part hinges. This is what keeps animations from tearing the model apart.
 
 ### Animations
+**Beasts: follow `docs/beasts/ANIMATION_STYLE.md`** (the owner-approved style: planted IK feet, the body riding the legs, a steady head, a lagging tail, idles with a temper).
+
 14. **Ten or more per mob**, each tied to a move in the entity's code (idle, walk, every attack, its telegraph, recovery, stagger, death).
 15. **Animate bones that exist.** Every bone name in the animation file must exist in the geo. A misspelt bone is silently ignored in game.
 16. **Mirrored twins get mirrored rotations.** If the left arm rotates (x, y, z), the right arm rotates (x, -y, -z).
