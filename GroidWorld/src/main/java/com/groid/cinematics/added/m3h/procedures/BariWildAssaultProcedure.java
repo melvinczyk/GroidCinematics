@@ -83,7 +83,7 @@ public class BariWildAssaultProcedure {
                }
 
                M3hBoot.queueServerWork(10, () -> {
-                  M3hCombat.pounce(sourceentity, entity);
+                  M3hCombat.pounce(sourceentity, entity, 50);
                   if (sourceentity instanceof ServerPlayer _serverPlayer) {
                      _serverPlayer.connection.teleport(entity.getX(), entity.getY(), entity.getZ(), sourceentity.getYRot(), sourceentity.getXRot());
                   }

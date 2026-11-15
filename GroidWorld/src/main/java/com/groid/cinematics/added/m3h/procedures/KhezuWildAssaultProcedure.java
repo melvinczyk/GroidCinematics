@@ -66,7 +66,7 @@ public class KhezuWildAssaultProcedure {
                }
 
                M3hBoot.queueServerWork(15, () -> {
-                  M3hCombat.pounce(sourceentity, entity);
+                  M3hCombat.pounce(sourceentity, entity, 65);
                   if (sourceentity instanceof ServerPlayer _serverPlayer) {
                      _serverPlayer.connection.teleport(entity.getX(), entity.getY(), entity.getZ(), sourceentity.getYRot(), sourceentity.getXRot());
                   }

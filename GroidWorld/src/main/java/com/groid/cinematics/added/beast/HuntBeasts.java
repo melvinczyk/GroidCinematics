@@ -134,7 +134,7 @@ public final class HuntBeasts {
         Hunt.enable(BasariosEntity.class, "", 0x4A3A2A, new SignatureTheme("basarios", "").fx(ROCK, 0x9A8A7A).burst(Burst.ROCK, 3.2, eff(MobEffects.POISON, 4, 1))
                 .build("g_rest_down", 50, SoundEvents.STONE_BREAK).regrow("back").parts("head", "back", 0.07F).power(800, -0.05F, 2.6, SoundEvents.DEEPSLATE_BREAK)
                 .gated("Quake Cry").reads("Wing Slam", "Wing Slam", "Rolling Crush", "Quake Cry"), m3);
-        moves(BasariosEntity.class, "", ROCK, "g_hop_slam=Boulder Drop", "g_tail_slam=Rock Tail");
+        // GROID 0.262: Basarios's own kit carries its theme moves (Stalagmite Burst, Cliff Collapse, Tail Hammer)
         Hunt.enable(NargacugaEntity.class, "", 0x1A1A1A, new SignatureTheme("nargacuga", "").fx(SMOKE, 0x3A3A4A).burst(Burst.SHADOW, 2.4, eff(MobEffects.BLINDNESS, 2, 0))
                 .build("g_enrage_roar", 45, SoundEvents.PHANTOM_AMBIENT).stealth().parts("head", "tail_tip", 0.05F).power(700, 0.25F, 0, SoundEvents.PHANTOM_SWOOP)
                 .gated("Tail Spike Fan").reads("Tail Sweep", "Tail Sweep", "Shadow Dash", "Tail Spike Fan"), m3);

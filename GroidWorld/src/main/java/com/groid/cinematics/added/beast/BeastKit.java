@@ -695,7 +695,10 @@ public final class BeastKit {
             case DASH -> {
                 if (k <= r.left) {
                     Vec3 v = mob.getDeltaMovement();
-                    mob.setDeltaMovement(r.dir.x * d.a, v.y, r.dir.z * d.a);
+                    BeastGait.Gait dg = BeastGait.of(mob);
+                    double sp = d.a;
+                    if (dg != null && dg.runSpeed() > 0 && mob.getClass().getName().contains(".m3h.")) sp = Math.min(sp, 2.3 * dg.runSpeed() / 20.0);   // GROID 0.262: its legs carry 2.3x the run clip at most: faster was a glide
+                    mob.setDeltaMovement(r.dir.x * sp, v.y, r.dir.z * sp);
                     mob.setYRot((float) (Mth.atan2(r.dir.z, r.dir.x) * Mth.RAD_TO_DEG) - 90F);
                     mob.yBodyRot = mob.getYRot();
                     BeastBody.Profile p = BeastBody.of(mob);

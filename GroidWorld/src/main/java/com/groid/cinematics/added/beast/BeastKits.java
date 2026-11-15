@@ -114,7 +114,7 @@ public final class BeastKits {
                 move("Back Kick", STRIKE, "back_kick", 0, 6.5, 100, 0.365).dmg(BeastDamage.Move.SLAM).zones("right_leg", "left_leg", "hips").a(1.2).arc(6.5, 80).behind().n(4).knock(2.0, 0.6).weight(14),
                 move("Spin Swat", STRIKE, "spin_swat", 0, 7, 160, 0.375).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm", "body").a(1.3).arc(7, 180).n(14).knock(1.6, 0.5).weight(11),
                 move("Stomp", SHOCK, "stomp", 0, 5, 120, 0.489).dmg(BeastDamage.Move.SLAM).a(4.0).from(BODY).trunk().weight(12).shake(0.9F).run(com.groid.cinematics.added.m3h.ArzurosMoves::stomp),
-                move("Bull Rush", DASH, "bruiser_rush", 6, 20, 240, 0.70).dmg(BeastDamage.Move.CHARGE).a(1.0).n(16).b(1.8).fx(ROCK).knock(0.5, 0.3).runClip("g_gallop").weight(9),
+                move("Bull Rush", DASH, "bruiser_rush", 6, 20, 240, 0.70).dmg(BeastDamage.Move.CHARGE).a(1.0).n(16).b(1.8).fx(ROCK).knock(0.5, 0.3).runClip("run").weight(9),
                 move("Leap Slam", LEAP, "leap_slam", 7.5, 18, 280, 0.317).dmg(BeastDamage.Move.POUNCE).b(4.0).fx(ROCK).knock(0.4, 0.3).weight(11).run(com.groid.cinematics.added.m3h.ArzurosMoves::land),
                 move("Rock Heave", CUSTOM, "rock_heave", 6, 22, 240, 0.438).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.ArzurosMoves::rockHeave),
                 move("Hop L", HOP, "hop_l", 0, 9, 80, 0.25).a(1.4).n(-1).weight(7).then("Claw Swipe", 0.4),
@@ -160,9 +160,23 @@ public final class BeastKits {
                 move("Permafrost Quake", CUSTOM, "permafrost_quake", 0, 14, 650, 0.38).front().turn(8).weight(6).when(BeastParts::enraged)
                         .start(com.groid.cinematics.added.m3h.BariothMoves::quake));
         kit(BasariosEntity.class,
-                move("Rolling Crush", DASH, "basariosattack2", 7, 18, 300, 0.30).dmg(BeastDamage.Move.CHARGE).a(0.7).n(20).b(2.8).fx(ROCK).hits(slow(2, 1)),
+                move("Rolling Crush", DASH, "basariosattack2", 7, 18, 300, 0.30).dmg(BeastDamage.Move.CHARGE).a(0.7).n(20).b(2.8).fx(ROCK).hits(slow(2, 1)).runClip("run"),
+                move("Rock Leap", LEAP, "leap", 8, 22, 260, 0.37).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(ROCK).knock(0.4, 0.3).weight(10),
                 move("Quake Cry", RAIN, "basariosroar", 4, 22, 340, 0.28).dmg(BeastDamage.Move.STRIKE).n(7).a(6.5).b(2.6).fx(ROCK),
-                move("Wing Slam", SHOCK, "basariosattack3", 0, 7.5, 240, 0.66).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(TARGET).fx(ROCK));
+                move("Wing Slam", SHOCK, "basariosattack3", 0, 7.5, 240, 0.66).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(TARGET).fx(ROCK),
+                // GROID 0.262 (tools/basarios_anims.py, docs/beasts/BASARIOS.md): ADDITIONS beside the mod's own three (its attack, wild-assault and projectile
+                // procedures run too): a heavy rock wyvern's slow wind-ups and blows that arrive at once; every blow its body or the ground it breaks
+                move("Stone Bite", STRIKE, "stone_bite", 0, 9, 90, 0.350).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.1).arc(9, 50).front().turn(10).n(14).knock(0.6, 0.3).weight(15),
+                move("Wing Swat", STRIKE, "wing_swat", 0, 10, 120, 0.350).dmg(BeastDamage.Move.CLAW).zones("right_wing", "left_wing").a(1.4).arc(10, 110).turn(8).n(10).knock(1.0, 0.4).weight(12),
+                move("Tail Hammer", STRIKE, "tail_hammer", 0, 11, 150, 0.357).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.3).arc(11, 110).behind().n(6).knock(1.0, 0.5).shake(0.9F).weight(14),
+                move("Boulder Stomp", SHOCK, "boulder_stomp", 0, 6, 160, 0.425).dmg(BeastDamage.Move.SLAM).a(4.5).from(BODY).trunk().weight(12).shake(1.0F).run(com.groid.cinematics.added.m3h.BasariosMoves::stomp),
+                move("Rock Spit", CUSTOM, "rock_spit", 6, 24, 240, 0.409).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.BasariosMoves::rockSpit),
+                move("Hop L", HOP, "hop_l", 0, 10, 100, 0.231).a(1.4).n(-1).weight(6).then("Stone Bite", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 10, 100, 0.231).a(1.4).n(1).weight(6).then("Stone Bite", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 11, 120, 0.231).a(1.5).n(0).weight(5).then("Rock Spit", 0.3),
+                // signatures: the spears on a long clock, the collapse only enraged
+                move("Stalagmite Burst", CUSTOM, "stalagmite_burst", 3, 20, 420, 0.375).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.BasariosMoves::stalagmites),
+                move("Cliff Collapse", CUSTOM, "cliff_collapse", 0, 24, 600, 0.350).weight(6).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.BasariosMoves::collapse));
         kit(NargacugaEntity.class,
                 // GROID 0.255 (tools/nargacuga_anims.py, docs/beasts/NARGACUGA.md): one move per idea (owner: no near-copies), every move a blow of
                 // its body or a real thing (its own spikes, the ground's blocks), the specials in the Wild Assault's idiom
@@ -330,7 +344,7 @@ public final class BeastKits {
         // ---- 0.199: everyone's close fighting (brawl), 13-15 moves more each
         BeastKit.pace(ArzurosEntity.class, 24, 60);
         BeastKit.pace(BariothEntity.class, 16, 50);
-        BeastKit.pace(BasariosEntity.class, 30, 70);
+        BeastKit.pace(BasariosEntity.class, 14, 40);   // GROID 0.262: it presses (owner: not aggressive enough)
         BeastKit.pace(NargacugaEntity.class, 16, 50);
         BeastKit.pace(PlesiothEntity.class, 30, 70);
         BeastKit.pace(RhenokaikaEntity.class, 24, 60);
@@ -340,7 +354,6 @@ public final class BeastKits {
         BeastKit.pace(BlangongaEntity.class, 24, 60);
         BeastKit.pace(KhezuEntity.class, 24, 60);
         BeastKit.pace(DeepSeaSomnacanthEntity.class, 30, 70);
-        BeastKit.extend(BasariosEntity.class, brawl(BasariosEntity.class, null, false, true, ROCK));
         BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));
         BeastKit.extend(PlesiothEntity.class, brawl(PlesiothEntity.class, null, true, true, WATER));
         BeastKit.extend(RhenokaikaEntity.class, brawl(RhenokaikaEntity.class, null, false, true, ParticleTypes.CRIT));

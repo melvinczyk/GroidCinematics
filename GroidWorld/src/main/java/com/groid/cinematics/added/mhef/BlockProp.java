@@ -80,6 +80,11 @@ public class BlockProp extends Entity {
         return spawn(level, owner, PILLAR, Blocks.PACKED_ICE.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
     }
 
+    /** GROID 0.262: a spear of plain rock (Basarios's Stalagmite Burst): the same prop, deepslate, no flame and no frost: it throws up and blocks. */
+    public static BlockProp stonePillar(ServerLevel level, Entity owner, Vec3 at, float size, int stand) {
+        return spawn(level, owner, PILLAR, Blocks.DEEPSLATE.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
+    }
+
     public static BlockProp ember(ServerLevel level, Entity owner, Vec3 at, Vec3 vel) {
         return spawn(level, owner, EMBER, Blocks.MAGMA_BLOCK.defaultBlockState(), at, vel, 0.7F, 100);
     }
@@ -237,12 +242,12 @@ public class BlockProp extends Entity {
         if (this.tickCount > RISE && this.tickCount < life() - SINK) {
             boolean fire = block().is(Blocks.MAGMA_BLOCK);
             if (this.tickCount % 3 == 0)
-                level.sendParticles(fire ? ParticleTypes.FLAME : ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + 3.5 * s * this.random.nextFloat(), this.getZ(), 3, 0.5 * s, 0.2, 0.5 * s, 0.01);
+                level.sendParticles(fire ? ParticleTypes.FLAME : block().is(Blocks.PACKED_ICE) ? ParticleTypes.SNOWFLAKE : ParticleTypes.POOF, this.getX(), this.getY() + 3.5 * s * this.random.nextFloat(), this.getZ(), 3, 0.5 * s, 0.2, 0.5 * s, 0.01);
             if (this.tickCount % 10 == 0) {   // it burns (or freezes) to stand against
                 AABB box = new AABB(this.getX() - 0.9 * s, this.getY(), this.getZ() - 0.9 * s, this.getX() + 0.9 * s, this.getY() + 4 * s, this.getZ() + 0.9 * s);
                 for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Player && e.isAlive())) {
                     if (fire) v.setSecondsOnFire(3);
-                    else v.setTicksFrozen(Math.min(v.getTicksRequiredToFreeze() + 40, v.getTicksFrozen() + 60));
+                    else if (block().is(Blocks.PACKED_ICE)) v.setTicksFrozen(Math.min(v.getTicksRequiredToFreeze() + 40, v.getTicksFrozen() + 60));
                 }
             }
         }

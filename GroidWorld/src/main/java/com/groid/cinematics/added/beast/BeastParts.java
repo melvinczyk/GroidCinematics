@@ -89,10 +89,11 @@ public final class BeastParts {
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", W, 0, "tail", "tail_b"), p("tail_tip", W, 0, "tail2", "tail2_b"));
         put(BasariosEntity.class, "geo/" + m + "basariosremaster.geo.json", "animations/" + m + "basariosremaster.animation.json", 1F,
-                p("head", N, 0, "head", "mouth"), p("neck", N, 0, "neck"), p("back", A, 0.12F, "body"),
-                p("right_wing", A, 0.08F, "rightwing", "rightarm", "rightarm2"), p("left_wing", A, 0.08F, "leftwing", "leftarm", "leftarm2"),
+                p("head", N, 0, "head", "mouth"), p("neck", N, 0, "neck", "neck2"), p("back", A, 0.12F, "body", "chest", "pelvis"),
+                p("right_wing", A, 0.08F, "rightwing", "rightarm", "rightarm2", "rightfinger1", "rightfinger2", "rightfinger3"),
+                p("left_wing", A, 0.08F, "leftwing", "leftarm", "leftarm2", "leftfinger1", "leftfinger2", "leftfinger3"),
                 p("right_leg", W, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", W, 0, "leftleg", "lowerleftleg", "leftfoot"),
-                p("tail", N, 0, "tail", "tail2"));
+                p("tail", N, 0, "tail", "tail_b"), p("tail_tip", N, 0, "tail2", "tail2_b"));
         put(BulldromeEntity.class, "geo/" + m + "bulldrome.geo.json", "animations/" + m + "bulldrome.animation.json", 1F,
                 p("head", A, 0.15F, "head"), p("body", N, 0, "body"),
                 p("front_legs", N, 0, "rightarm", "lowerrightarm", "leftarm", "lowerleftarm"), p("hind_legs", W, 0, "rightleg", "lowerrightleg", "leftleg", "lowerleftleg"));
