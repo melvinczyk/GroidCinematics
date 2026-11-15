@@ -51,6 +51,11 @@ public final class MemoryCommands {
                             c.getSource().sendSuccess(() -> Component.literal(r), false);
                             return 1;
                         })))
+                        .then(Commands.literal("bond").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
+                            String r = com.groid.cinematics.memory.delve.Bonds.devSpawn(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "id"));
+                            c.getSource().sendSuccess(() -> Component.literal(r), false);
+                            return 1;
+                        })))
                         .then(Commands.literal("skip").executes(c -> delve(c.getSource(), d -> d.skip(), "Skipped.")))
                         .then(Commands.literal("state").executes(c -> {
                             var d = MemoryRealm.delve(c.getSource().getPlayerOrException());
