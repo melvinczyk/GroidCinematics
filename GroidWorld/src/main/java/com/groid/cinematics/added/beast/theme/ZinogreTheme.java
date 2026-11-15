@@ -81,6 +81,14 @@ public final class ZinogreTheme implements Hunt.Theme {
         Vec3 back = back(mob);
         if (now % 2 == 0) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, back.x, back.y, back.z, 4, mob.getBbWidth() * 0.35, 0.5, mob.getBbWidth() * 0.35, 0.05);
         if (now % 5 == 0) Cfx.spawn(level, Cfx.Kind.BOLT, back.add(0, 0.6, 0), 0x9FE8FF, 2.2F, mob.getRandom().nextFloat() * 360F);
+        if (now % 3 == 0) {   // GROID 0.256: the aura crackles over its whole body (head, paws, tail club), arcs jumping off it
+            String[] at = {"head", "front_left_leg", "front_right_leg", "tail_tip", "hind_left_leg", "hind_right_leg", "tail"};
+            Vec3 z = com.groid.cinematics.added.beast.BeastKit.zone(mob, at[mob.getRandom().nextInt(at.length)]);
+            if (z != null) {
+                Cfx.spawn(level, Cfx.Kind.BOLT, z, 0x9FE8FF, 1.6F + mob.getRandom().nextFloat(), mob.getRandom().nextFloat() * 360F);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, z.x, z.y, z.z, 6, 0.6, 0.6, 0.6, 0.15);
+            }
+        }
         boolean fighting = s.act == Hunt.Act.FIGHT;
         if (fighting && now % 40 == 40 - WARN) aura(level, mob, false);   // the warning: sparks round its feet
         if (fighting && now % 40 == 0) aura(level, mob, true);
@@ -120,8 +128,9 @@ public final class ZinogreTheme implements Hunt.Theme {
 
     @Override
     public boolean allows(Mob mob, Hunt.State s, BeastKit.Def def) {
+        if (def.id().equals("Thunderbomb")) return s.themeOn;   // its finisher: only supercharged (MH)
         if (ULTRAS.contains(def.id())) return s.themeOn || BeastParts.enraged(mob);   // GROID 0.256: its signature, only charged or in rage
-        if (lightning(def)) return s.themeOn || s.meter >= 40;
+        if (lightning(def)) return s.themeOn || s.meter >= 40 || BeastParts.enraged(mob);
         return true;
     }
 
@@ -186,10 +195,10 @@ public final class ZinogreTheme implements Hunt.Theme {
 
     // ----------------------------------------------------------------------------------------------------------------------------------------------
 
-    private static final java.util.Set<String> ULTRAS = java.util.Set.of("Thunderfall Somersault", "Triple Thunder Slam", "Thunder Storm", "Lightning Zigzag");
+    private static final java.util.Set<String> ULTRAS = java.util.Set.of("Thunderfall Somersault", "Triple Thunder Slam", "Thunder Storm", "Lightning Zigzag", "Thunderbomb");
 
     private static boolean lightning(BeastKit.Def d) {
-        return d.id().equals("Thunder Orbs");
+        return d.id().equals("Thunder Orbs") || d.id().equals("Soul Orbs") || d.id().equals("Rising Claw");
     }
 
     private void supercharge(ServerLevel level, Mob mob, Hunt.State s) {

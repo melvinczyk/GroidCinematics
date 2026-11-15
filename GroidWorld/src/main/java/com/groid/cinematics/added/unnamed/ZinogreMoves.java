@@ -141,29 +141,67 @@ public final class ZinogreMoves {
         com.groid.cinematics.added.kotm.fx.KotmFx.shake(level, mob.position(), 30F, 1.0F, 14);
     }
 
-    /** Thunder Orbs: three thunderbug swarms leave its back and drift at its prey, each breaking into a bolt where its prey was. */
+    /** Lightning Orbs (MH): each spin's tail slam flings two thunderbug orbs out to one side (this slam, then the other side at the second);
+     * each orb curves out, then homes on where its prey will be and breaks into a bolt. */
     public static void orbs(Mob mob) {
-        if (!(mob.level() instanceof ServerLevel level) || mob.getTarget() == null) return;
-        Vec3 back = zone(mob, "back", 0).add(0, 1.5, 0);
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        orbPair(level, mob, 1);
+        BeastKit.later(level, at(1.8 - 0.85), () -> {
+            if (mob.isAlive()) orbPair(level, mob, -1);
+        });
+    }
+
+    private static void orbPair(ServerLevel level, Mob mob, int side) {
         LivingEntity t = mob.getTarget();
-        for (int i = 0; i < 3; i++) {
-            int k = i;
-            Vec3 side = new Vec3(-toTarget(mob).z, 0, toTarget(mob).x).scale((i - 1) * 3.0);
-            Vec3 end = t.position().add(t.getDeltaMovement().multiply(1, 0, 1).scale(12)).add(side);
-            int travel = 18 + i * 4;
-            for (int s = 0; s <= travel; s += 2) {
-                double f = s / (double) travel;
-                Vec3 p = back.lerp(end, f).add(0, Math.sin(f * Math.PI) * 3 + Math.sin(f * 9 + k) * 0.4, 0);
-                BeastKit.later(level, s + 1, () -> {
-                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 6, 0.25, 0.25, 0.25, 0.05);
-                    level.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0.1, 0.1, 0.1, 0.0);
+        Vec3 from = zone(mob, "tail_tip", -4).add(0, 0.6, 0);
+        Vec3 to = toTarget(mob), perp = new Vec3(-to.z, 0, to.x).scale(side);
+        level.playSound(null, mob.blockPosition(), SoundEvents.BEEHIVE_WORK, SoundSource.HOSTILE, 2.0F, 1.6F);
+        level.playSound(null, mob.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.2F, 1.7F);
+        crater(level, mob, from.subtract(0, 0.6, 0), 6, 0.5, 2.0, 0.45);
+        for (int i = 0; i < 2; i++) {
+            int k = i, travel = 22 + i * 6;
+            Vec3 out = from.add(perp.scale(5 + i * 3)).add(to.scale(2 - i * 3)).add(0, 2.5, 0);
+            Vec3 end = t == null ? from.add(perp.scale(9)).add(to.scale(6)) : t.position().add(t.getDeltaMovement().multiply(1, 0, 1).scale(14)).add(perp.scale(i * 2.5));
+            for (int st = 0; st <= travel; st += 2) {
+                double f = st / (double) travel;
+                // a quadratic curve: out to the side first, then in on its prey
+                Vec3 p = from.scale((1 - f) * (1 - f)).add(out.scale(2 * f * (1 - f))).add(end.add(0, 1.0, 0).scale(f * f)).add(0, Math.sin(f * 11 + k) * 0.3, 0);
+                BeastKit.later(level, st + 1, () -> {
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 8, 0.3, 0.3, 0.3, 0.06);
+                    level.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0.12, 0.12, 0.12, 0.0);
+                    if (k == 0 && level.random.nextInt(3) == 0) Cfx.spawn(level, Cfx.Kind.BOLT, p, 0x9FE8FF, 1.2F, level.random.nextFloat() * 360F);
                 });
             }
             BeastKit.later(level, travel + 2, () -> {
-                if (mob.isAlive()) ZinogreTheme.bolt(level, mob, end, 2.2);
+                if (mob.isAlive()) ZinogreTheme.bolt(level, mob, end, 2.4);
             });
         }
-        level.playSound(null, mob.blockPosition(), SoundEvents.BEEHIVE_WORK, SoundSource.HOSTILE, 2.0F, 1.6F);
+    }
+
+    /** Rising Claw (MH, enraged): the uppercut tears three lines of lightning out of the ground ahead of the raking paw, marching out fast;
+     * what they catch is thrown up. */
+    public static void risingClaw(Mob mob) {
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        Vec3 f = BeastBody.forward(mob), side = new Vec3(-f.z, 0, f.x);
+        Vec3 o = zone(mob, "front_right_leg", 3);
+        o = new Vec3(o.x, mob.getY(), o.z).add(f.scale(1.5));
+        Set<UUID> once = new HashSet<>();
+        level.playSound(null, mob.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 2.2F, 1.3F);
+        for (int line = -1; line <= 1; line++) {
+            for (int step = 0; step < 8; step++) {
+                Vec3 p = o.add(side.scale(line * 1.6 + step * 0.12 * line)).add(f.scale(step * 1.6));
+                int when = 1 + step;
+                boolean big = step % 3 == 2 && line == 0;
+                BeastKit.later(level, when, () -> {
+                    if (!mob.isAlive()) return;
+                    Cfx.spawn(level, Cfx.Kind.BOLT, p.add(0, 0.8, 0), 0x9FE8FF, 2.4F, level.random.nextFloat() * 360F);
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y + 0.4, p.z, 10, 0.3, 0.6, 0.3, 0.12);
+                    fling(level, mob, p.x, p.z, new Vec3(0, 0.45 + level.random.nextDouble() * 0.2, 0), 0.45F);
+                    if (big) ZinogreTheme.bolt(level, mob, p, 0);
+                    hurtNear(level, mob, p, 1.5, BeastDamage.Move.CLAW, 0.6, 1.0, once);
+                });
+            }
+        }
     }
 
     // ---- ultras
@@ -238,48 +276,155 @@ public final class ZinogreMoves {
         });
     }
 
-    /** Lightning Zigzag: three dashes (diagonals left, right, left of its prey), each blasting whoever it passes and leaving a bolt; then the
-     * pouncing slam onto its prey. */
-    public static void zigzag(Mob mob) {
-        if (!(mob.level() instanceof ServerLevel level)) return;
-        double[] dashes = {0.6, 1.3, 2.0};
+    /** Faces the body along a flat direction. */
+    private static void faceAlong(Mob mob, Vec3 d) {
+        if (d.lengthSqr() < 1e-6) return;
+        mob.setYRot((float) (Math.atan2(d.z, d.x) * 180 / Math.PI) - 90F);
+        mob.yBodyRot = mob.getYRot();
+        mob.yHeadRot = mob.getYRot();
+    }
+
+    /** A dash at thunder speed to {@code to} over n ticks: faced along it, blasting whoever it passes, sparks in its wake; a bolt where it
+     * ends ({@code boltR} 0: none). */
+    private static void dash(ServerLevel level, Mob mob, Vec3 to, int n, double maxPerTick, double boltR) {
+        Vec3 d = new Vec3(to.x - mob.getX(), 0, to.z - mob.getZ());
+        double len = d.length();
+        if (len < 0.5) return;
+        Vec3 v = d.scale(Math.min(maxPerTick, len / n) / len);
+        BeastKit.push(mob, v, n);
         Set<UUID> hit = new HashSet<>();
-        for (int i = 0; i < 3; i++) {
-            int side = i % 2 == 0 ? -1 : 1;
-            int when = Math.max(1, at(dashes[i] - dashes[0]));
-            BeastKit.later(level, when, () -> {
+        level.playSound(null, mob.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.5F, 1.4F);
+        for (int s = 0; s <= n; s++) {
+            BeastKit.later(level, s + 1, () -> {
                 if (!mob.isAlive()) return;
-                hit.clear();
-                Vec3 to = toTarget(mob);
-                Vec3 dir = to.scale(Math.cos(Math.toRadians(40))).add(new Vec3(-to.z, 0, to.x).scale(side * Math.sin(Math.toRadians(40))));
-                int n = at(0.3);
-                BeastKit.push(mob, dir.scale(1.1), n);
-                level.playSound(null, mob.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.5F, 1.4F);
-                for (int s = 1; s <= n; s++) {
-                    BeastKit.later(level, s, () -> {
-                        if (!mob.isAlive()) return;
-                        Vec3 c = mob.position().add(0, 1.5, 0);
-                        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 12, 1.2, 0.8, 1.2, 0.1);
-                        hurtNear(level, mob, mob.position(), 2.8, BeastDamage.Move.CHARGE, 1.4, 0.5, hit);
-                    });
-                }
-                BeastKit.later(level, n + 1, () -> {
-                    if (mob.isAlive()) bolt(level, mob, mob.position(), 2.6, 0);
-                });
+                faceAlong(mob, v);
+                Vec3 c = mob.position().add(0, 1.4, 0);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 14, 1.2, 0.8, 1.2, 0.12);
+                Cfx.spawn(level, Cfx.Kind.BOLT, c.subtract(v.scale(2)), 0x9FE8FF, 2.0F, level.random.nextFloat() * 360F);
+                hurtNear(level, mob, mob.position(), 2.8, BeastDamage.Move.CHARGE, 1.5, 0.5, hit);
             });
         }
-        BeastKit.later(level, at(2.9 - 0.6), () -> {   // the pounce at its prey
+        if (boltR > 0) BeastKit.later(level, n + 2, () -> {
+            if (mob.isAlive()) bolt(level, mob, mob.position(), boltR, 0);
+        });
+    }
+
+    /** Lightning Zigzag (the Wild Assault's idiom): a back-hop, then four ricochets round its prey at ~35 b/s (left of it, across behind it, its
+     * right, back across in front), a bolt at each corner; then a high leap and a plunge onto its prey, lightning bursting out round it. */
+    public static void zigzag(Mob mob) {
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        double[] dashes = {0.5, 0.88, 1.26, 1.64};
+        double[][] corners = {{-6.5, 1.5}, {6.5, -4.5}, {-6.5, -4.5}, {6.5, 3.0}};   // (side, along) round its prey, along: + toward the beast
+        for (int i = 0; i < 4; i++) {
+            double[] c = corners[i];
+            BeastKit.later(level, Math.max(1, at(dashes[i] - dashes[0])), () -> {
+                if (!mob.isAlive()) return;
+                LivingEntity t = mob.getTarget();
+                Vec3 to = toTarget(mob), side = new Vec3(-to.z, 0, to.x);
+                Vec3 base = t == null ? mob.position().add(to.scale(8)) : t.position();
+                dash(level, mob, base.add(side.scale(c[0])).subtract(to.scale(c[1])), at(0.3), 2.2, 2.6);
+            });
+        }
+        BeastKit.later(level, at(2.2 - 0.5), () -> {   // the leap at its prey
             if (!mob.isAlive()) return;
             LivingEntity t = mob.getTarget();
-            double d = t == null ? 6 : Math.min(14, Math.sqrt(mob.distanceToSqr(t)) - 2.0);
-            BeastKit.push(mob, toTarget(mob).scale(Math.max(0.3, d / at(0.45))).add(0, 0.3, 0), at(0.45));
+            Vec3 d = t == null ? BeastBody.forward(mob).scale(6) : t.position().subtract(mob.position()).multiply(1, 0, 1);
+            d = d.lengthSqr() > 4 ? d.subtract(d.normalize().scale(1.5)) : d;
+            faceAlong(mob, d);
+            int n = at(0.55);
+            BeastKit.push(mob, d.scale(1.0 / n), n);
+            level.playSound(null, mob.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3, SoundSource.HOSTILE, 2.0F, 0.8F);
         });
-        BeastKit.later(level, at(2.9 + 0.45 - 0.6), () -> {   // ... and its paws come down
+        BeastKit.later(level, at(2.75 - 0.5), () -> {   // ... and the plunge
             if (!mob.isAlive()) return;
             Vec3 f = zone(mob, "front_right_leg", 4).add(zone(mob, "front_left_leg", 4)).scale(0.5);
-            crater(level, mob, f, 14, 1.0, 3.6, 0.6);
-            ZinogreTheme.bolt(level, mob, f, 3.0);
-            hurtNear(level, mob, f, 3.2, BeastDamage.Move.POUNCE, 1.4, 0.7, null);
+            f = new Vec3(f.x, mob.getY(), f.z);
+            crater(level, mob, f, 18, 1.0, 4.2, 0.65);
+            ZinogreTheme.bolt(level, mob, f, 3.2);
+            hurtNear(level, mob, f, 3.6, BeastDamage.Move.POUNCE, 1.6, 0.8, null);
+            for (int i = 0; i < 5; i++) {
+                double a = i * Math.PI * 2 / 5 + level.random.nextDouble();
+                bolt(level, mob, f.add(Math.cos(a) * 5, 0, Math.sin(a) * 5), 2.2, 6 + i * 2);
+            }
+            com.groid.cinematics.added.kotm.fx.KotmFx.shake(level, f, 36F, 1.1F, 14);
         });
+    }
+
+    /** Thunderbomb (MH, supercharged finisher), from its start: the roar; the lightning dash straight through its prey, bolts falling in its
+     * wake; the skid as it slews round to face its prey again; the somersault leap carried onto its prey. The dive-bomb is {@link #thunderbomb}. */
+    public static void thunderbombStart(Mob mob) {
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        BeastKit.later(level, at(0.3), () -> {
+            if (!mob.isAlive()) return;
+            level.playSound(null, mob.blockPosition(), SoundEvents.WOLF_HOWL, SoundSource.HOSTILE, 3.0F, 0.5F);
+            level.playSound(null, mob.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 2.5F, 0.8F);
+            Vec3 c = zone(mob, "back", 0);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 80, 2.0, 1.5, 2.0, 0.5);
+            for (int i = 0; i < 4; i++) {
+                double a = i * Math.PI / 2 + 0.4;
+                bolt(level, mob, mob.position().add(Math.cos(a) * 7, 0, Math.sin(a) * 7), 0, 0);
+            }
+        });
+        BeastKit.later(level, at(1.0), () -> {   // the dash: through its prey and on past it
+            if (!mob.isAlive()) return;
+            LivingEntity t = mob.getTarget();
+            Vec3 to = toTarget(mob);
+            double d = t == null ? 10 : Math.sqrt(mob.distanceToSqr(t));
+            int n = at(0.9);
+            dash(level, mob, mob.position().add(to.scale(d + 8)), n, 2.4, 0);
+            for (int i = 2; i < n; i += 3)
+                BeastKit.later(level, i, () -> {
+                    if (mob.isAlive()) bolt(level, mob, mob.position(), 2.2, 10);   // bolts fall in its wake
+                });
+        });
+        BeastKit.later(level, at(1.9), () -> {   // the skid: slewed round to face its prey
+            int n = Math.max(2, at(0.4));
+            for (int i = 1; i <= n; i++) {
+                int k = i;
+                BeastKit.later(level, i, () -> {
+                    LivingEntity t = mob.getTarget();
+                    if (!mob.isAlive() || t == null) return;
+                    float want = (float) (Math.atan2(t.getZ() - mob.getZ(), t.getX() - mob.getX()) * 180 / Math.PI) - 90F;
+                    float yaw = net.minecraft.util.Mth.approachDegrees(mob.getYRot(), want, 180F / n + 4F);
+                    mob.setYRot(yaw);
+                    mob.yBodyRot = yaw;
+                    mob.yHeadRot = yaw;
+                    if (k % 2 == 0) {
+                        Vec3 c = mob.position();
+                        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y + 0.3, c.z, 20, 1.5, 0.2, 1.5, 0.2);
+                    }
+                });
+            }
+        });
+        BeastKit.later(level, at(2.75), () -> {   // the somersault leap onto its prey
+            if (!mob.isAlive()) return;
+            LivingEntity t = mob.getTarget();
+            Vec3 d = t == null ? BeastBody.forward(mob).scale(6) : t.position().subtract(mob.position()).multiply(1, 0, 1);
+            faceAlong(mob, d);
+            int n = at(0.85);
+            BeastKit.push(mob, d.scale(1.0 / n), n);
+            level.playSound(null, mob.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3, SoundSource.HOSTILE, 2.5F, 0.5F);
+        });
+    }
+
+    /** ... the dive-bomb, back first: the ground explodes in lightning, a bolt at its middle, two rings of bolts walking out beyond it. */
+    public static void thunderbomb(Mob mob) {
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        Vec3 c = zone(mob, "back", 0);
+        c = new Vec3(c.x, mob.getY(), c.z);
+        ZinogreTheme.bolt(level, mob, c, 4.5);
+        hurtNear(level, mob, c, 6.5, BeastDamage.Move.SLAM, 2.2, 1.1, null);
+        crater(level, mob, c, 34, 1.5, 7.0, 0.85);
+        Cfx.spawn(level, Cfx.Kind.RING, c.add(0, 0.3, 0), 0x9FE8FF, 16F, 0);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y + 1, c.z, 160, 4, 1.5, 4, 0.8);
+        for (int i = 0; i < 8; i++) {
+            double a = i * Math.PI / 4;
+            bolt(level, mob, c.add(Math.cos(a) * 5.5, 0, Math.sin(a) * 5.5), 2.4, 4);
+        }
+        for (int i = 0; i < 12; i++) {
+            double a = i * Math.PI / 6 + 0.26;
+            bolt(level, mob, c.add(Math.cos(a) * 10, 0, Math.sin(a) * 10), 2.4, 12);
+        }
+        com.groid.cinematics.added.kotm.fx.KotmFx.shake(level, c, 48F, 1.5F, 22);
     }
 }

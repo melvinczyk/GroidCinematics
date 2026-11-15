@@ -53,12 +53,23 @@ piece and a two-piece tail.
 | Flanks | Hip Check, Tail Spin (`hit4`: a full turn on its fore paws, the club flung flat) |
 | Behind | Tail Hammer (it looks back, heaves the club over its back, hammers it down) |
 | Under it | Back Press (thrown on its back, legs flailing, the ground thrown up), Ground Smash (`hit1`: rears high and crashes both paws down) |
-| Far | Static Leap (`pounce`), Shoulder Charge (`hit3`, on its own `charge_run`), Thunder Orbs (three thunderbug swarms that break into bolts) |
+| Far | Static Leap (`pounce`), Shoulder Charge (`hit3`, on its own `charge_run`), Lightning Orbs (`orbs`: two jump-spins the other way each, the tail club slammed to fling two thunderbug orbs to each side; they curve out and home on its prey) |
+| Lightning (40 charge, supercharged or enraged) | Rising Claw (MH: rears, feints with the left claw, the right charged low and trembling, then a rising rake that tears three lines of lightning out of the ground) |
 | Repositioning | Hop L/R, Back Hop |
-| Ultras (supercharged or enraged) | Thunderfall Somersault, Triple Thunder Slam, Thunder Storm, Lightning Zigzag |
+| Ultras (supercharged or enraged) | Thunderfall Somersault, Triple Thunder Slam, Thunder Storm, Lightning Zigzag (the Wild Assault's idiom: a back-hop, four ricochets round its prey at ~35 b/s with a bolt at each corner, a high leap and a plunge in a ring of bolts) |
+| Its finisher (supercharged only) | Thunderbomb (MH: a roar, a lightning dash straight through its prey with bolts falling in its wake, a skid round, a somersault onto its back high in the air and a dive-bomb back first: two rings of bolts walk out from the crater) |
 
 Every blow is its body or a real thing: the ground's blocks (`BlockProp` debris) and the game's lightning bolts (which hurt only through
 `ZinogreTheme.bolt`). The charge-up is its own clip (`charge`), played by `ZinogreTheme`.
+
+## The charge and its aura
+
+Charging (`charge`, `ZinogreTheme` flag 2) the aura builds over 2.5 s; supercharged (flag 1) it holds: `ZinogreAuraLayer` glows the source's
+own charged veins (cut from Unnamed Monster's `zinogre_enraged.png` as `zinogre_charge.png`, full-bright and flickering) and wraps the body in
+a crackling lightning shell (the charged creeper's swirl, tinted; Stygian's is red, no veins); on the server arcs jump off its head, paws and
+tail club every few ticks (`Cfx.BOLT`) besides its back. Research (2026-11-15, MH Rise wiki and guides): the Claw Stomp chain, Horn Uppercut,
+Headbutt, Shoulder Tackle, Lightning Orbs, Somersault Tail Slam, Rising Tail Sweep, Rising Claw (enraged), Thunderbomb (supercharged); its
+fur stands on end and glows silver charged, it gets faster and its blows carry lightning.
 
 ## Beyond attacks
 

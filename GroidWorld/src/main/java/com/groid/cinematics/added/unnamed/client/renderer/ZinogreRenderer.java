@@ -17,6 +17,7 @@ public class ZinogreRenderer extends GeoEntityRenderer<ZinogreEntity> {
       this.addRenderLayer(new com.groid.cinematics.added.beast.BeastPose.Layer<>(this));   // GROID 0.250: its pose (movement blend space, action, look), first
       this.shadowRadius = 1.1F * com.groid.cinematics.added.beast.BeastScale.K;
       this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
+      this.addRenderLayer(new ZinogreAuraLayer<>(this, new ResourceLocation("groidcinematics", "textures/um/entities/zinogre_charge.png"), 0x8FE6FF));   // GROID 0.256: its lightning aura, charging and supercharged
    }
 
    public RenderType getRenderType(ZinogreEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

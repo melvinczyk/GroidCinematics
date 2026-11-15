@@ -5851,6 +5851,7 @@
 1	RightWingEdge
 1	Rings and tears thrown off by his charge.
 1	Rise and shine. I'm already shining.
+2	Rising Claw
 1	Rising Cut
 2	RitualTotalTicks
 9	Roar
@@ -6144,7 +6145,7 @@
 1	Soul Hounds run you down and pounce: put your back to a wall. Their bite is cold.
 1	Soul Hounds that must be slain to end a Fetching before the dawn.
 1	Soul Leap
-2	Soul Orbs
+3	Soul Orbs
 1	Soul Rider
 1	Soul Rider, Unhorsed
 1	Soul Rider: hit it from the side. The front is armour and spite.
@@ -6850,6 +6851,7 @@
 1	Thunder! Stay low, or at least stay under something.
 1	Thunder, right now. %s more of it.
 1	Thunder. Remember: be less tall.
+3	Thunderbomb
 3	Thunderfall Somersault
 7	Tick
 5	Ticks
@@ -10149,7 +10151,7 @@
 1	babble
 1	babbling
 2	baby
-28	back
+29	back
 1	back off
 1	back on
 1	back to normal
@@ -14696,14 +14698,14 @@
 1	front_hoof_r
 1	front_left
 1	front_left_foot
-14	front_left_leg
+15	front_left_leg
 2	front_left_leg2
 5	front_legs
 1	front_lower_l
 1	front_lower_r
 1	front_right
 1	front_right_foot
-18	front_right_leg
+21	front_right_leg
 2	front_right_leg2
 3	front_slam
 1	front_upper_l
@@ -15762,7 +15764,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-774	groidcinematics
+775	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -16500,7 +16502,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-972	head
+974	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16774,10 +16776,10 @@
 1	hind_cannon_r
 1	hind_kick
 1	hind_left
-1	hind_left_leg
+2	hind_left_leg
 5	hind_legs
 1	hind_right
-2	hind_right_leg
+3	hind_right_leg
 1	hind_shank_l
 1	hind_shank_r
 1	hind_thigh_l
@@ -22328,6 +22330,7 @@
 1	rise>~roll
 4	rise>~turn
 2	riseAt
+1	rising_claw
 1	rising_cut
 4	rising_dragon
 2	rising_slash
@@ -24398,7 +24401,7 @@
 1	tag that
 1	tagging
 5	tags
-424	tail
+425	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -24461,7 +24464,7 @@
 10	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-34	tail_tip
+36	tail_tip
 2	tail_whip
 1	tailfin1
 1	tailfin2
@@ -24916,7 +24919,7 @@
 1	textures/entity/brave_glow.png
 1	textures/entity/champion_forge_iron.png
 1	textures/entity/cherub.png
-2	textures/entity/creeper/creeper_armor.png
+3	textures/entity/creeper/creeper_armor.png
 1	textures/entity/danger_zone.png
 1	textures/entity/dead_horn.png
 1	textures/entity/deepslate_sentinel.png
@@ -25188,6 +25191,7 @@
 1	textures/slopstrocity/entity/slopstrocity/slopstrocity.png
 1	textures/slopstrocity/gui/bossbar/
 10	textures/um/entities/
+1	textures/um/entities/zinogre_charge.png
 1	textures/vfx/
 1	tf
 2	tg
@@ -25435,6 +25439,7 @@
 2	thunder
 1	thunder: kind {} near {} far {} -> heard after {} ticks, volume {}, pitch {}
 1	thunder_storm
+1	thunderbomb
 1	thunderfall
 1	thunderhead_spire
 1	thundershot
