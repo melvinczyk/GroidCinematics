@@ -23,6 +23,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public class BariWildAssaultProcedure {
    public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
+      if (com.groid.cinematics.added.m3h.BariothMoves.OWNS_FIGHT) return;   // GROID 0.258: Barioth's own kit (BeastKits, tools/barioth_anims.py) is its whole fight
       if (entity != null && sourceentity != null) {
          boolean var10000;
          label39: {

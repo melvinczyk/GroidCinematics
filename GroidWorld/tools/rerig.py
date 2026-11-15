@@ -360,8 +360,95 @@ def khezu(check):
         print('saved', g.path)
 
 
+def barioth(check):
+    """Barioth (M3H): a sabre-fanged ice cat on four short, sprawled limbs. Round 1 of its overhaul: a three-piece spine (chest on the
+    shoulders / body, the waist / lowerbody, the hips: it arches, bends and curls, the gallop flexes it), a two-piece neck (neck / neck2,
+    the head on neck2), a four-piece tail (tail / tail_b / tail2 / tail2_b). Cubes with their own rotation are never cut: they go to the
+    piece their own pivot lies in."""
+    g = Geo(os.path.join(RES, 'geo/m3h/bariothremaster.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    # the spine: the shoulders' cube cut at z -2, the front on a new chest (pivot mid-chest); the waist (body) now turns about its middle
+    g.add('chest', 'body', [0, 29, -8], after='body')
+    g.set_pivot('body', [0, 29, -1])
+    cubes = g.bone('body')['cubes']
+    for i in range(len(cubes) - 1, -1, -1):
+        c = cubes[i]
+        if c.get('rotation') and c.get('pivot'):
+            if c['pivot'][2] < -3:
+                g.move_cube('body', i, 'chest')
+        elif c['origin'][2] < -2 < c['origin'][2] + c['size'][2]:
+            g.split_cube('body', i, 'z', -2, low_to='chest')
+        elif c['origin'][2] + c['size'][2] <= -2:
+            g.move_cube('body', i, 'chest')
+    for b in ('rightarm', 'leftarm', 'neck'):
+        g.reparent(b, 'chest')
+    g.reparent('head', 'neck')   # the head was a sibling of the body under the root; neck2 (below) carries it
+    # the neck in two: cut at z -23, the front half and the head on neck2
+    g.add('neck2', 'neck', [0, 29, -23], after='neck')
+    cubes = g.bone('neck')['cubes']
+    for i in range(len(cubes) - 1, -1, -1):
+        c = cubes[i]
+        if c.get('rotation') and c.get('pivot'):
+            if c['pivot'][2] < -23:
+                g.move_cube('neck', i, 'neck2')
+        elif c['origin'][2] < -23 < c['origin'][2] + c['size'][2]:
+            g.split_cube('neck', i, 'z', -23, low_to='neck2')
+        elif c['origin'][2] + c['size'][2] <= -23:
+            g.move_cube('neck', i, 'neck2')
+    g.reparent('head', 'neck2')
+    # the tail in four: tail cut at z 55 (tail_b), tail2 at z 89 (tail2_b, with the tip)
+    g.add('tail_b', 'tail', [0, 27, 55], after='tail')
+    cubes = g.bone('tail')['cubes']
+    for i in range(len(cubes) - 1, -1, -1):
+        c = cubes[i]
+        if c.get('rotation') and c.get('pivot'):
+            if c['pivot'][2] > 55:
+                g.move_cube('tail', i, 'tail_b')
+        elif c['origin'][2] < 55 < c['origin'][2] + c['size'][2]:
+            g.split_cube('tail', i, 'z', 55, high_to='tail_b')
+        elif c['origin'][2] >= 55:
+            g.move_cube('tail', i, 'tail_b')
+    g.reparent('tail2', 'tail_b')
+    g.add('tail2_b', 'tail2', [0, 26, 89], after='tail2')
+    cubes = g.bone('tail2')['cubes']
+    for i in range(len(cubes) - 1, -1, -1):
+        c = cubes[i]
+        if c.get('rotation') and c.get('pivot'):
+            if c['pivot'][2] > 89:
+                g.move_cube('tail2', i, 'tail2_b')
+        elif c['origin'][2] < 89 < c['origin'][2] + c['size'][2]:
+            g.split_cube('tail2', i, 'z', 89, high_to='tail2_b')
+        elif c['origin'][2] >= 89:
+            g.move_cube('tail2', i, 'tail2_b')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
+def barioth2(check):
+    """Barioth, round 1b: the hind legs' joints. The source put the leg bones' pivots where its clips wanted them (hip to knee 5 px), not where the leg
+    cubes bend, so a leg solved over them could not reach and sank 4-7 px into the ground at speed. The thigh, shin and flat foot are drawn from
+    cubes rotated about their own pivots, so a bone's pivot can move to the true joint without moving a pixel of the paint (measured from the
+    rotated cubes' corners: thigh from (y 24.7, z 29) to (15.4, 46.8), shin to (2, 54), the pad flat under it)."""
+    g = Geo(os.path.join(RES, 'geo/m3h/bariothremaster.geo.json'))
+    if g.bone('rightleg')['pivot'][1] > 24:
+        print('legs already re-pivoted')
+        return
+    for side, x in (('right', 14.0), ('left', -14.0)):
+        g.set_pivot(side + 'leg', [x, 24.7, 30.0])
+        g.set_pivot('lower' + side + 'leg', [x, 19.0, 46.5])
+        g.set_pivot(side + 'foot', [x, 4.0, 54.0])
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

@@ -131,7 +131,6 @@ public final class HuntBeasts {
         Hunt.enable(BariothEntity.class, "", 0x2A2A4A, new SignatureTheme("barioth", "").fx(SNOW, 0xCFF0FF).burst(Burst.FROST, 3.0, FREEZE)
                 .build("g_enrage_roar", 50, SoundEvents.POLAR_BEAR_WARNING).parts("head", "right_wing", 0.05F).power(750, 0.2F, 2.4, SoundEvents.GLASS_BREAK)
                 .gated("Frost Spike Line").reads("Tail Lash", "Tail Lash", "Ice Pounce", "Frost Spike Line"), m3);
-        moves(BariothEntity.class, "", SNOW, "g_flip_slam=Ice Roll", "g_lunge_bite=Sabre Lunge", "g_claw_combo=Frost Claws");
         Hunt.enable(BasariosEntity.class, "", 0x4A3A2A, new SignatureTheme("basarios", "").fx(ROCK, 0x9A8A7A).burst(Burst.ROCK, 3.2, eff(MobEffects.POISON, 4, 1))
                 .build("g_rest_down", 50, SoundEvents.STONE_BREAK).regrow("back").parts("head", "back", 0.07F).power(800, -0.05F, 2.6, SoundEvents.DEEPSLATE_BREAK)
                 .gated("Quake Cry").reads("Wing Slam", "Wing Slam", "Rolling Crush", "Quake Cry"), m3);

@@ -75,6 +75,11 @@ public class BlockProp extends Entity {
         return spawn(level, owner, PILLAR, Blocks.MAGMA_BLOCK.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
     }
 
+    /** GROID 0.258: a pillar of ice (Barioth's Permafrost Quake, Whiteout Pounce): the same prop, snow instead of flame, a freeze instead of a burn. */
+    public static BlockProp icePillar(ServerLevel level, Entity owner, Vec3 at, float size, int stand) {
+        return spawn(level, owner, PILLAR, Blocks.PACKED_ICE.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
+    }
+
     public static BlockProp ember(ServerLevel level, Entity owner, Vec3 at, Vec3 vel) {
         return spawn(level, owner, EMBER, Blocks.MAGMA_BLOCK.defaultBlockState(), at, vel, 0.7F, 100);
     }
@@ -230,12 +235,15 @@ public class BlockProp extends Entity {
         }
         if (this.tickCount == RISE - 1) hitUnder(level, 1.2F * s + 0.4F, BeastDamage.Move.SPIKE, 0.5, 1.05, true);   // the eruption throws up
         if (this.tickCount > RISE && this.tickCount < life() - SINK) {
+            boolean fire = block().is(Blocks.MAGMA_BLOCK);
             if (this.tickCount % 3 == 0)
-                level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 3.5 * s * this.random.nextFloat(), this.getZ(), 3, 0.5 * s, 0.2, 0.5 * s, 0.01);
-            if (this.tickCount % 10 == 0) {   // it burns to stand against
+                level.sendParticles(fire ? ParticleTypes.FLAME : ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + 3.5 * s * this.random.nextFloat(), this.getZ(), 3, 0.5 * s, 0.2, 0.5 * s, 0.01);
+            if (this.tickCount % 10 == 0) {   // it burns (or freezes) to stand against
                 AABB box = new AABB(this.getX() - 0.9 * s, this.getY(), this.getZ() - 0.9 * s, this.getX() + 0.9 * s, this.getY() + 4 * s, this.getZ() + 0.9 * s);
-                for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Player && e.isAlive()))
-                    v.setSecondsOnFire(3);
+                for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Player && e.isAlive())) {
+                    if (fire) v.setSecondsOnFire(3);
+                    else v.setTicksFrozen(Math.min(v.getTicksRequiredToFreeze() + 40, v.getTicksFrozen() + 60));
+                }
             }
         }
     }
@@ -250,7 +258,8 @@ public class BlockProp extends Entity {
                 out = out.lengthSqr() < 1e-4 ? Vec3.ZERO : out.normalize();
                 v.setDeltaMovement(out.x * knock, up, out.z * knock);
                 v.hurtMarked = true;
-                if (burn) v.setSecondsOnFire(4);
+                if (burn && block().is(Blocks.MAGMA_BLOCK)) v.setSecondsOnFire(4);
+                else if (burn) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
                 this.struck = true;
             }
         }

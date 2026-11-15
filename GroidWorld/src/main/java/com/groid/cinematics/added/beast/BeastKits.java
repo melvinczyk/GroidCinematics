@@ -104,9 +104,34 @@ public final class BeastKits {
                 move("Ground Pound", SHOCK, "arzurosattack3", 0, 6, 260, 0.69).dmg(BeastDamage.Move.WAVE).a(6.5*0.55).from(TARGET).fx(ROCK),
                 move("Rend Combo", COMBO, "arzurosattack1", 0, 5.5, 200, 0.50).dmg(BeastDamage.Move.COMBO).n(3).b(2.4).weight(14));
         kit(BariothEntity.class,
-                move("Ice Pounce", LEAP, "leap", 8.5, 20, 300, 0.38).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)),
-                move("Frost Spike Line", ERUPT, "bariothattack6", 6.5, 18, 280, 0.30).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(SNOWROCK).hits(freeze(2)),
-                move("Tail Lash", SPIN, "bariothattack4", 0, 8, 220, 0.40).dmg(BeastDamage.Move.TAIL).a(9).n(14).fx(FROST).hits(slow(2, 1)));
+                // GROID 0.258 (tools/barioth_anims.py, docs/beasts/BARIOTH.md): its own clips on the re-rigged model, one move per idea, every blow its
+                // body or a real thing (the ground's blocks, pillars of ice: BariothMoves); the ultras only enraged or on long clocks
+                move("Sabre Stab", STRIKE, "sabre_stab", 0, 7, 70, 0.4105).dmg(BeastDamage.Move.BITE).zones("head", "jaw").a(0.9).arc(7, 45).front().turn(12).n(3).b(1.2).knock(0.6, 0.5).weight(16),
+                move("Frost Claws", STRIKE, "frost_claws", 0, 6.5, 120, 0.2583).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm", "right_wing", "left_wing").a(1.1).arc(6, 60).front().turn(8).n(22).weight(14).hits(slow(2, 1)),
+                move("Blade Spin", STRIKE, "blade_spin", 0, 8, 220, 0.413).dmg(BeastDamage.Move.CLAW).zones("right_wing", "left_wing", "right_arm", "left_arm").a(1.3).arc(8, 180).n(18).knock(1.8, 0.5).weight(11),
+                move("Tail Lash", STRIKE, "tail_whip", 0, 10, 110, 0.3647).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.1).arc(10, 120).n(5).knock(1.8, 0.5).fx(FROST).hits(slow(2, 1)).weight(13),
+                move("Tail Hammer", STRIKE, "tail_hammer", 0, 10, 130, 0.353).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail").a(1.2).arc(10, 100).behind().n(4).knock(1.6, 0.6).shake(0.9F).weight(14),
+                move("Hip Check", STRIKE, "hip_check", 0, 5, 90, 0.40).dmg(BeastDamage.Move.SLAM).zones("body", "hips", "right_leg", "left_leg").a(1.4).arc(4.5, 120).trunk().n(4).knock(1.8, 0.4).weight(12),
+                move("Rear Crash", STRIKE, "rear_crash", 0, 5.5, 200, 0.4615).dmg(BeastDamage.Move.SLAM).zones("body", "hips", "neck", "right_arm", "left_arm").a(1.5).arc(5.5, 180).trunk().n(8).shake(1.2F).weight(14)
+                        .run(com.groid.cinematics.added.m3h.BariothMoves::rearCrash),
+                move("Ice Roll", DASH, "ice_roll", 6, 20, 260, 0.667).dmg(BeastDamage.Move.CHARGE).a(1.2).n(18).b(2.0).fx(SNOWROCK).hits(slow(2, 1)).runClip("roll_loop").weight(10),
+                move("Fang Charge", DASH, "fang_charge", 8, 24, 240, 0.70).dmg(BeastDamage.Move.CHARGE).a(1.1).n(16).b(2.0).fx(FROST).hits(freeze(2)).runClip("charge_run").weight(10),
+                move("Ice Pounce", LEAP, "leap", 8.5, 20, 300, 0.38).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)).weight(12).then("Sabre Stab", 0.35),
+                move("Snow Fling", CUSTOM, "snow_fling", 5, 22, 240, 0.4348).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.BariothMoves::snowFling),
+                move("Ice Shards", VOLLEY, "ice_shards", 7, 24, 230, 0.4167).dmg(BeastDamage.Move.SHOT).n(3).a(1.2).b(12).from(MOUTH).fx(SNOWROCK).hits(freeze(2)).weight(10),
+                move("Frost Spike Line", ERUPT, "glacier_line", 6.5, 18, 280, 0.40).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(SNOWROCK).hits(freeze(2)).weight(10)
+                        .run(com.groid.cinematics.added.m3h.BariothMoves::glacierLine),
+                move("Hop L", HOP, "hop_l", 0, 9, 80, 0.25).a(1.4).n(-1).weight(7).then("Frost Claws", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 9, 80, 0.25).a(1.4).n(1).weight(7).then("Frost Claws", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 10, 100, 0.25).a(1.5).n(0).weight(6).then("Ice Pounce", 0.3),
+                // ultras: Glacier Roll and Pin and Maul on long clocks, Whiteout Pounce and Permafrost Quake only when enraged
+                move("Whiteout Pounce", CUSTOM, "whiteout", 6, 24, 600, 0.5556).weight(6).when(BeastParts::enraged)
+                        .start(com.groid.cinematics.added.m3h.BariothMoves::whiteoutStart).run(com.groid.cinematics.added.m3h.BariothMoves::whiteoutLand),
+                move("Glacier Roll", CUSTOM, "glacier_roll", 4, 20, 500, 0.152).front().turn(8).weight(7).start(com.groid.cinematics.added.m3h.BariothMoves::glacierRoll),
+                move("Pin and Maul", CUSTOM, "pin_maul", 5, 16, 420, 0.28125).front().turn(8).weight(7)
+                        .start(com.groid.cinematics.added.m3h.BariothMoves::leapIn).run(com.groid.cinematics.added.m3h.BariothMoves::pinMaul),
+                move("Permafrost Quake", CUSTOM, "permafrost_quake", 0, 14, 650, 0.38).front().turn(8).weight(6).when(BeastParts::enraged)
+                        .start(com.groid.cinematics.added.m3h.BariothMoves::quake));
         kit(BasariosEntity.class,
                 move("Rolling Crush", DASH, "basariosattack2", 7, 18, 300, 0.30).dmg(BeastDamage.Move.CHARGE).a(0.7).n(20).b(2.8).fx(ROCK).hits(slow(2, 1)),
                 move("Quake Cry", RAIN, "basariosroar", 4, 22, 340, 0.28).dmg(BeastDamage.Move.STRIKE).n(7).a(6.5).b(2.6).fx(ROCK),
@@ -272,7 +297,7 @@ public final class BeastKits {
         kit(StygianZinogreEntity.class, zinogre(SOUL, um(UmMobEffects.DRAGONBLIGHT, 15), "Wraith Leap", "Soul Orbs"));
         // ---- 0.199: everyone's close fighting (brawl), 13-15 moves more each
         BeastKit.pace(ArzurosEntity.class, 24, 60);
-        BeastKit.pace(BariothEntity.class, 24, 60);
+        BeastKit.pace(BariothEntity.class, 16, 50);
         BeastKit.pace(BasariosEntity.class, 30, 70);
         BeastKit.pace(NargacugaEntity.class, 16, 50);
         BeastKit.pace(PlesiothEntity.class, 30, 70);
@@ -284,7 +309,6 @@ public final class BeastKits {
         BeastKit.pace(KhezuEntity.class, 24, 60);
         BeastKit.pace(DeepSeaSomnacanthEntity.class, 30, 70);
         BeastKit.extend(ArzurosEntity.class, brawl(ArzurosEntity.class, null, false, false, ROCK));
-        BeastKit.extend(BariothEntity.class, brawl(BariothEntity.class, null, false, true, FROST));
         BeastKit.extend(BasariosEntity.class, brawl(BasariosEntity.class, null, false, true, ROCK));
         BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));
         BeastKit.extend(PlesiothEntity.class, brawl(PlesiothEntity.class, null, true, true, WATER));
