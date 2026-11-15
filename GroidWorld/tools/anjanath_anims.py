@@ -1348,8 +1348,10 @@ def build():
     clips['g_trot'] = gait(**tr, body_drop=1, lean=3, head_low=5, roll=5, bob=2.0, tail_amp=4, tail_lift=1, arms=8, jaw=-2)
     rn = dict(length=0.95, stride=walk_v * 2.9 * 0.36 * 0.95 * 16 / DRAW, duty=0.36, lift=14)
     run = gait(**rn, body_drop=2, lean=8, head_low=10, roll=4, bob=3.0, tail_amp=2.5, tail_lift=3, arms=10, jaw=-5)
-    clips['run'] = run
-    clips['g_gallop'] = run
+    clips['g_gallop'] = run                     # the gallop (2.9 x walk): between the trot and the sprint
+    # the sprint (owner, 2026-11-14: very fast, players run at 1.5x): 13 blocks a second, a long flight phase, low and flat, the tail a stiff rudder
+    sp = dict(length=0.75, stride=13.0 * 0.30 * 0.75 * 16 / DRAW, duty=0.30, lift=16)
+    clips['run'] = gait(**sp, body_drop=3, lean=12, head_low=14, roll=3, bob=3.6, tail_amp=1.5, tail_lift=4, arms=12, jaw=-6)
     bk = dict(length=2.6, stride=walk_v * 0.7 * 0.65 * 2.6 * 16 / DRAW, duty=0.65, lift=7)
     clips['g_back'] = gait(**bk, back=True, body_drop=2, lean=-2, head_low=4, roll=3, bob=1.0, tail_amp=4, tail_lift=4, arms=4)
     clips['g_strafe_l'] = strafe(2.2, 1)
@@ -1375,12 +1377,12 @@ def build():
     clips['g_idle_breathe'] = idle_clip(4.0, idle_breathe)
     clips['g_idle_paw'] = idle_clip(4.0, idle_paw)
     clips['g_idle_lash'] = idle_clip(3.4, idle_lash)
-    return clips, dict(walk=walk_v, run=walk_v * 2.9, walk_len=W['length'], run_len=rn['length'])
+    return clips, dict(walk=walk_v, run=speed(sp['length'], sp['stride'], sp['duty']), walk_len=W['length'], run_len=sp['length'])
 
 
 def check(clips):
     """Each stepping clip: the planted foot's ground speed (blocks a second) and how far its pad's lowest point strays from the ground."""
-    for name in ('walk', 'g_prowl', 'g_trot', 'run', 'g_back'):
+    for name in ('walk', 'g_prowl', 'g_trot', 'g_gallop', 'run', 'g_back'):
         c = clips[name]
         side = 'l'
         hip, knee, ankle, foot, _ = LEGS[side]

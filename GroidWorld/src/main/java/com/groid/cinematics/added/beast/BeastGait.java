@@ -82,7 +82,9 @@ public final class BeastGait {
         um(StygianZinogreEntity.class, "zinogre", 3.2, 2.0, "sprint", 18.6, 0.5, 9.0);
         // MHEF and Dinosauria (added/mhef): their own walk and run, the generated trot, turns, steps and idles (prefix "")
         // GROID 0.252: its own IK walk and run on the re-rigged model (tools/anjanath_anims.py measures them: walk 2.5, run 7.25 blocks a second)
-        GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 2.5, 2.4, "run", 7.25, 0.95, "death", 9.0, ""));
+        GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 2.5, 2.4, "run", 13.0, 0.75, "death", 23.5, ""));
+        // ^ run: its 13 b/s sprint (players at 1.5x speed sprint ~8.4 b/s). chase 23.5: chase() over-reads the ground physics; measured in game
+        //   (2026-11-14) a requested 13 gave 7.2 b/s (0.55x), so 23.5 asks for a real 13. TODO: recalibrate GROUND for every beast and test them all.
         GAITS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new Gait("idle_normal", "walk_normal", 3.1, 3.0, "charge_running", 11.6, 1.5, "death", 6.0, ""));
         FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new String[] {"idle_aggro", "walk_aggro"});
         GAITS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new Gait("misc.idle", "move.walk", 4.6, 2.0, "move.run", 14.6, 0.75, "death", 8.0, ""));

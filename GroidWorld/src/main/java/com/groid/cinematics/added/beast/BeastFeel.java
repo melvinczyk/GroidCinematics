@@ -30,7 +30,7 @@ public final class BeastFeel {
     public static void tick(LivingEvent.LivingTickEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide() || !(e.level() instanceof ServerLevel level) || !e.isAlive()) return;
-        if (!e.getClass().getName().contains(".unnamed.")) return;
+        if (!e.getClass().getName().contains(".unnamed.") && !e.getClass().getName().contains(".mhef.")) return;   // GROID 0.254: the MHEF beasts shake the ground too
         BeastBody.Profile p = BeastBody.of(e);
         if (p == null) return;
         // what it walked since its last tick, from its own last position (xo is reset to the current one just before each tick: x - xo is 0 here)
@@ -47,13 +47,15 @@ public final class BeastFeel {
         if (st[0] >= stride) {
             st[0] -= stride;
             st[1] = st[1] == 0 ? 1 : 0;
-            footfall(level, e, p, st[1] == 0);
+            footfall(level, e, p, st[1] == 0, sp * 20.0);
         }
     }
 
-    private static void footfall(ServerLevel level, LivingEntity e, BeastBody.Profile p, boolean left) {
+    private static void footfall(ServerLevel level, LivingEntity e, BeastBody.Profile p, boolean left, double bps) {
         Vec3 f = BeastBody.forward(e), side = new Vec3(-f.z, 0, f.x);
-        Vec3 foot = e.position().add(f.scale(p.front() * 0.2)).add(side.scale((left ? 1 : -1) * p.radius() * 0.55));
+        // a theropod's feet are under its hips, behind its middle (MHEF Anjanath: 2 blocks back); the others' a little ahead
+        double along = e.getClass().getName().contains(".mhef.") ? -p.back() * 0.22 : p.front() * 0.2;
+        Vec3 foot = e.position().add(f.scale(along)).add(side.scale((left ? 1 : -1) * p.radius() * 0.55));
         BlockPos under = BlockPos.containing(foot.x, e.getY() - 0.2, foot.z);
         BlockState ground = level.getBlockState(under);
         double s = p.radius();
@@ -62,7 +64,8 @@ public final class BeastFeel {
         level.sendParticles(ParticleTypes.POOF, foot.x, e.getY() + 0.2, foot.z, 4, s * 0.3, 0.05, s * 0.3, 0.02);
         level.playSound(null, BlockPos.containing(foot), SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 3.0F, 0.45F);
         level.playSound(null, BlockPos.containing(foot), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.35F, 0.5F);
-        com.groid.cinematics.added.kotm.fx.KotmFx.shake(level, foot, 28F, (float) Math.min(0.5, 0.1 + s * 0.08), 6);
+        // the ground shakes, harder the faster it comes (a sprinting Anjanath: 0.35)
+        com.groid.cinematics.added.kotm.fx.KotmFx.shake(level, foot, 32F, (float) Math.min(0.5, 0.1 + s * 0.08 + Math.min(0.15, bps * 0.012)), 6);
         double r = s * 0.8;
         for (net.minecraft.world.entity.player.Player v : level.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class,
                 new net.minecraft.world.phys.AABB(foot.x - r, e.getY() - 1, foot.z - r, foot.x + r, e.getY() + 2, foot.z + r), q -> q.isAlive() && !q.isSpectator())) {
