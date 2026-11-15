@@ -2084,7 +2084,7 @@
 2	AimD
 2	AimY
 3	Air
-2	Air Fireball
+3	Air Fireball
 1	Air. Some more air. You wanted more than air?
 5	AirClock
 2	AirborneTicks
@@ -3333,7 +3333,7 @@
 1	FireFallMega2
 2	Fire_ball
 4	Fireball
-2	Fireball Barrage
+3	Fireball Barrage
 3	Fireball Spit
 1	Fireball incoming! Hit it back or hide!
 1	Fireball speed in blocks per tick. 2.5 is 50 blocks per second.
@@ -9288,6 +9288,7 @@
 1	anjanath.geo.json
 1	anjanath_no_nostril
 2	anka.
+1	ankle
 2	ankleleft
 2	ankleright
 2	annihilate
@@ -9523,7 +9524,7 @@
 1	arkane_domains:curse_of_the_pharaoh
 1	arkane_domains:mummy_cat_entity
 1	arkane_domains:reanimated
-3	arm
+5	arm
 1	arm or
 6	arm-1
 12	arm1
@@ -11763,7 +11764,7 @@
 2	clash_detonation
 4	class_
 2	classes
-9	claw
+10	claw
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
 2	claw_lunge
@@ -14311,7 +14312,7 @@
 1	feel_
 1	feeling
 7	feelings
-3	feet
+4	feet
 3	feetleft
 3	feetright
 6	feint
@@ -14608,7 +14609,7 @@
 12	food
 1	food's
 2	fool
-3	foot
+4	foot
 3	foot says: 
 10	for
 1	for 
@@ -16546,7 +16547,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-983	head
+984	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16864,6 +16865,7 @@
 1	hm
 4	hmm
 1	hnad
+1	hock
 3	hoe
 1	hoedown
 1	hog_hurt
@@ -16911,7 +16913,7 @@
 1	honey_cell
 2	honey_hollow
 1	honeycomb
-1	hoof
+2	hoof
 1	hoof_strike
 5	hook
 5	hop
@@ -17653,7 +17655,7 @@
 1	jade_barroth_snowball
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
-395	jaw
+396	jaw
 2	jaw0
 2	jaw1
 2	jaw2
@@ -18024,6 +18026,7 @@
 1	kiryu
 1	kit
 3	kk
+1	knee
 8	kneel
 1	kneel_broken
 3	kneeleft
@@ -18456,7 +18459,7 @@
 1	leftwingmembrane5
 1	leftwingmembrane7
 1	leftwingtalon
-3	leg
+4	leg
 13	leg-1
 13	leg1
 6	legF
@@ -20424,7 +20427,7 @@
 5	nearest
 1	nearly
 1	nearly all
-442	neck
+443	neck
 279	neck1
 109	neck2
 101	neck3
@@ -21271,6 +21274,7 @@
 1	pause healing
 1	pause pickup
 4	pause_all_as_root.mcfunction
+1	paw
 1	paw_swipe
 1	pawn
 1	paws
@@ -22992,6 +22996,7 @@
 3	shieldwall
 1	shiftTimeOnSummon
 1	shiled
+1	shin
 2	shine
 1	shit
 1	shitty
@@ -24469,7 +24474,7 @@
 1	tag that
 1	tagging
 5	tags
-433	tail
+434	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -24556,7 +24561,7 @@
 1	take note of this
 1	take out
 1	taken_mult
-12	takeoff
+13	takeoff
 1	takes off
 1	takes to the sky
 1	taking the goal sends the hunter to the noise (mode 
@@ -25447,6 +25452,7 @@
 1	these drops
 1	they
 1	thief
+1	thigh
 3	thin
 2	thin2
 10	thing
@@ -25671,6 +25677,7 @@
 1	today has been really hard
 1	today was a really good day
 1	toddy
+1	toe
 71	toe_1
 71	toe_2
 71	toe_3
@@ -26950,7 +26957,7 @@
 1	windswept
 6	windup
 1	wine
-4	wing
+5	wing
 1	wing2
 9	wing_action
 8	wing_buffet

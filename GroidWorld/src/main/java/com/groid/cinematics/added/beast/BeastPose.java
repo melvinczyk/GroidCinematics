@@ -54,6 +54,28 @@ public final class BeastPose {
         final Map<String, List<Keyframe<?>>[]> rot = new HashMap<>(), pos = new HashMap<>(), scl = new HashMap<>();   // scl: GROID 0.255 (hidden trail bones)
         double foot = 0;   // phase (0-1) of its sync marker
         boolean marked;
+        Boolean upper;   // GROID 0.259: the clip keeps its legs near their pose (a bite, a fireball): it may play over the legs' locomotion
+
+        /** An upper-body clip: no leg bone swings more than ~35 degrees through it, so the legs can keep walking, strafing or flapping under it. */
+        boolean upperOnly() {
+            if (this.upper == null) {
+                boolean ok = true;
+                for (Map.Entry<String, List<Keyframe<?>>[]> e : this.rot.entrySet()) {
+                    if (!lowerBone(e.getKey())) continue;
+                    for (int a = 0; a < 3; a++) {
+                        double lo = 1e9, hi = -1e9;
+                        for (int i = 0; i <= 24; i++) {
+                            double v = value(e.getValue()[a], this.len * i / 24.0, true, a);
+                            lo = Math.min(lo, v);
+                            hi = Math.max(hi, v);
+                        }
+                        if (hi - lo > 0.6) ok = false;
+                    }
+                }
+                this.upper = ok;
+            }
+            return this.upper;
+        }
 
         @SuppressWarnings("unchecked")
         Clip(Animation a) {
@@ -72,6 +94,14 @@ public final class BeastPose {
         boolean keys(String bone) {
             return this.rot.containsKey(bone) || this.pos.containsKey(bone) || this.scl.containsKey(bone);
         }
+    }
+
+    /** Legs, feet and toes (the bones a locomotion layer keeps under an upper-body action). */
+    static boolean lowerBone(String name) {
+        String n = name.toLowerCase(java.util.Locale.ROOT);
+        if (n.contains("wing") || n.contains("arm") || n.contains("tail") || n.contains("head") || n.contains("neck") || n.contains("jaw")) return false;
+        return n.contains("leg") || n.contains("knee") || n.contains("ankle") || n.contains("feet") || n.contains("foot") || n.contains("toe") || n.contains("thigh")
+                || n.contains("shin") || n.contains("paw") || n.contains("claw") && !n.contains("arm") || n.contains("hoof") || n.contains("hock");
     }
 
     /** One keyframe channel at {@code tick}, as GeckoLib's controller evaluates it (rotations: radians, its signs). */
@@ -250,7 +280,7 @@ public final class BeastPose {
         final Map<String, float[]> out = new HashMap<>();      // this frame's result, to reapply on a second render in the frame
         final Map<String, float[]> prev = new HashMap<>();
         String jumpAt = "";
-        double f, s, turn, dt;
+        double f, s, turn, dt, moveAmt;   // moveAmt: 0 standing, 1 travelling (the layer that lets locomotion run under an action)
         int frames, flat;
         boolean wasAir;
         double fallV, landAt = -1e9;
@@ -329,6 +359,7 @@ public final class BeastPose {
 
         // ---- 3. per bone: locomotion, the action over it, the look on top
         st.out.clear();
+        boolean layer = acting && ac != null && ac.upperOnly() && !mob.isDeadOrDying() && st.moveAmt > 0.02;
         float[] tmp = new float[9];
         Clip idleC = lib.get(g.idle());   // a bone's scale when a clip does not say: as its idle has it (the source's trail bones: 0, hidden)
         for (GeoBone b : bones.all.values()) {
@@ -354,8 +385,11 @@ public final class BeastPose {
             }
             if (!keyed) continue;   // no movement clip keys it: GeckoLib's own value (the action, or its eased reset) stands
             float[] act = st.action.get(n);
-            if (act != null && st.actionW > 1e-3)
-                for (int a = 0; a < Math.min(tmp.length, act.length); a++) tmp[a] = Mth.lerp((float) st.actionW, tmp[a], act[a]);
+            if (act != null && st.actionW > 1e-3) {
+                double aw = st.actionW;
+                if (layer && lowerBone(n)) aw *= 1 - 0.92 * st.moveAmt;   // the legs keep their locomotion under an upper-body action
+                for (int a = 0; a < Math.min(tmp.length, act.length); a++) tmp[a] = Mth.lerp((float) aw, tmp[a], act[a]);
+            }
             st.out.put(n, tmp.clone());
         }
         // the look, added along the neck
@@ -439,6 +473,7 @@ public final class BeastPose {
         st.s = ease(st.s, mv[1] * 20, st.dt, 5);   // follows them jitters the legs
         st.turn = ease(st.turn, mv[2], st.dt, 5);
         double f = st.f, s = st.s, turn = st.turn, v = Math.hypot(f, s), walk = Math.max(0.5, g.walkSpeed());
+        st.moveAmt = Mth.clamp((v - 0.3) / Math.max(0.6, walk * 0.35), 0, 1);
         String p = g.pre() == null ? "" : g.pre();
         boolean gen = g.pre() != null, fight = mob.isAggressive() || mob.getTarget() != null;
         // GROID 0.254, its body in the world: falling (the fall loop takes it), a heavy landing (a one-shot laid over what follows), wading
