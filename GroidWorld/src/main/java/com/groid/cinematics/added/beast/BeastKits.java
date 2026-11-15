@@ -357,31 +357,37 @@ public final class BeastKits {
                 move("Charging Bite", STRIKE, "bite_right", 0, 12, 160, 0.229).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(0.9).arc(7, 50).front().turn(14).n(13).weight(12).run(com.groid.cinematics.added.mhef.RathalosMoves::rush),
                 move("Wing Rake", STRIKE, "wing_rake", 0, 9, 110, 0.412).dmg(BeastDamage.Move.CLAW).zones("left_wing").a(1.2).arc(8, 110).n(6).knock(1.6, 0.5).weight(14).then("Bite", 0.3),
                 move("Hip Check", STRIKE, "hip_check", 0, 5, 100, 0.40).dmg(BeastDamage.Move.SLAM).zones("body", "right_leg", "left_leg", "right_wing").a(1.2).arc(5, 180).trunk().n(4).knock(1.8, 0.4).weight(12).then("Tail Lash", 0.35),
-                move("Tail Spin", SPIN, "tailspin_first", 0, 10.8, 160, 0.425).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(5)).weight(12).then("Tail Spin II", 0.5),
+                move("Tail Spin", SPIN, "tailspin_first", 0, 10.8, 160, 0.425).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(5)).weight(16).then("Tail Spin II", 0.55),
                 move("Tail Spin II", SPIN, "tailspin_first2", 0, 10.8, 160, 0.425).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(5)).weight(1),
-                move("Tail Lash", STRIKE, "tail_whip", 0, 11, 100, 0.444).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.2).arc(11, 120).behind().n(7).hits(poison(5)).knock(1.7, 0.45).weight(14),
+                move("Tail Lash", STRIKE, "tail_whip", 0, 11, 100, 0.444).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.2).arc(11, 120).behind().n(7).hits(poison(5)).knock(1.7, 0.45).weight(18).then("Tail Spin", 0.35),
+                move("Tail Slam", STRIKE, "tail_slam", 0, 11, 140, 0.50).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.4).arc(10, 140).n(6).hits(poison(6)).knock(1.0, 0.9).shake(1.1F).weight(16).run(com.groid.cinematics.added.mhef.RathalosMoves::tailSlam),
                 move("Stomp", SHOCK, "stomp", 0, 4, 70, 0.469).dmg(BeastDamage.Move.WAVE).a(4.5).n(5).from(BODY).trunk().knock(1.4, 0.6).hits(poison(3)).weight(30).shake(0.8F),
                 move("Wing Slam", SHOCK, "wing_slam", 0, 7, 180, 0.50).dmg(BeastDamage.Move.SLAM).a(6.5).n(6).from(BODY).trunk().knock(1.6, 0.8).weight(16).shake(1.2F).run(com.groid.cinematics.added.mhef.RathalosMoves::wingSlam),
-                move("Fireball", CUSTOM, "Fire_ball", 8, 30, 120, 0.474).front().turn(10).weight(12).run(com.groid.cinematics.added.mhef.RathalosMoves::fireball),
-                move("Fire Breath", STRIKE, "breath", 0, 10, 240, 0.345).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.5).arc(9, 75).front().turn(6).n(11).fx(FLAME).hits(burn(5)).weight(12).run(com.groid.cinematics.added.mhef.RathalosMoves::breath),
+                move("Fireball", CUSTOM, "Fire_ball", 7, 30, 110, 0.474).front().turn(10).weight(16).run(com.groid.cinematics.added.mhef.RathalosMoves::fireball),
+                move("Fire Breath", STRIKE, "breath", 0, 10, 240, 0.345).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.5).arc(9, 75).front().turn(6).n(11).hits(burn(5)).weight(16).run(com.groid.cinematics.added.mhef.RathalosMoves::breath),
                 move("Wing Gale", SHOCK, "gale", 0, 11, 260, 0.425).dmg(BeastDamage.Move.WAVE).a(9).n(4).from(BODY).knock(2.8, 0.9).weight(8).run(com.groid.cinematics.added.mhef.RathalosMoves::gale),
                 move("Backstep Fireball", CUSTOM, "backstep_fireball", 0, 12, 200, 0.50).front().turn(10).weight(10).start(com.groid.cinematics.added.mhef.RathalosMoves::backstep).run(com.groid.cinematics.added.mhef.RathalosMoves::fireball),
                 move("Talon Pounce", LEAP, "pounce", 8, 22, 220, 0.295).dmg(BeastDamage.Move.POUNCE).b(2.8).fx(FLAME).hits(poison(6)).weight(10).run(com.groid.cinematics.added.mhef.RathalosMoves::pounce),
                 move("Charge", DASH, "charge_running", 9, 28, 240, 0.444).dmg(BeastDamage.Move.CHARGE).a(1.0).n(20).b(2.4).fx(FLAME).runClip("run").weight(10),
                 move("Roar", SHOCK, "roar", 0, 8, 500, 0.367).dmg(BeastDamage.Move.ROAR).a(12).n(6).from(BODY).fx(CLOUD).knock(2.0, 0.4).weight(4),
                 // its signature, MH's somersault: the poison club comes up through the space in front of it, three fireballs as it lands
-                move("Flame Backflip", STRIKE, "backflip", 0, 10, 300, 0.40).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.6).arc(9, 60).front().turn(8).n(6).hits(poison(8)).knock(1.2, 1.4).shake(1.0F).weight(12).run(com.groid.cinematics.added.mhef.RathalosMoves::backflip),
+                move("Flame Backflip", STRIKE, "backflip", 0, 10, 300, 0.40).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.6).arc(9, 60).front().turn(8).n(6).hits(poison(8)).knock(1.2, 1.4).shake(1.0F).weight(16).run(com.groid.cinematics.added.mhef.RathalosMoves::backflip),
                 // ultras (enraged)
                 move("Sky Dive", SHOCK, "sky_dive", 6, 30, 600, 0.772).dmg(BeastDamage.Move.SLAM).a(7).n(6).from(BODY).knock(2.2, 1.0).shake(1.6F).weight(12).when(BeastParts::enraged)
                         .start(com.groid.cinematics.added.mhef.RathalosMoves::skyStart).run(com.groid.cinematics.added.mhef.RathalosMoves::skyImpact),
-                move("Inferno Breath", STRIKE, "inferno_breath", 0, 12, 500, 0.30).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.8).arc(11, 90).front().turn(5).n(19).fx(FLAME).hits(blight).weight(12)
+                move("Inferno Breath", STRIKE, "inferno_breath", 0, 12, 500, 0.30).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.8).arc(11, 90).front().turn(5).n(19).hits(blight).weight(14)
                         .when(BeastParts::enraged).run(com.groid.cinematics.added.mhef.RathalosMoves::inferno),
                 move("Crown Inferno", CUSTOM, "crown_inferno", 6, 30, 500, 0.452).front().turn(8).weight(10).when(BeastParts::enraged).run(com.groid.cinematics.added.mhef.RathalosMoves::crown),
-                // the air's moves: only ever started by its flight (MhefRathalos, BeastKit.force); no range picks them on the ground. The source's own flying clips.
-                move("Air Fireballs", VOLLEY, "Fire_ball_src", 500, 600, 0, 0.25).dmg(BeastDamage.Move.SHOT).n(3).a(1.4).b(12).fx(FLAME).hits(burn(5)),
-                move("Blaze Sweep", BREATH, "flying_blaze_around", 500, 600, 0, 0.40).dmg(BeastDamage.Move.BREATH).n(26).a(18).b(3.0).fx(FLAME).hits(blight),
-                move("Backwing Shot", VOLLEY, "fly_backwards", 500, 600, 0, 0.51).dmg(BeastDamage.Move.SHOT).n(1).a(1.5).fx(FLAME).hits(burn(5)),
-                move("Talon Dive", SHOCK, "fly_stomp", 500, 600, 0, 0.32).dmg(BeastDamage.Move.SLAM).a(6).n(7).from(BODY).fx(CLOUD).hits(poison(6)).shake(1.2F));
+                // the air's moves: only ever started by its flight (MhefRathalos, BeastKit.force); no range picks them on the ground. Its own flying clips.
+                move("Air Fireball", CUSTOM, "fly_fire", 500, 600, 0, 0.417).run(com.groid.cinematics.added.mhef.RathalosMoves::airFireball),
+                move("Fireball Barrage", CUSTOM, "fly_barrage", 500, 600, 0, 0.269).run(com.groid.cinematics.added.mhef.RathalosMoves::barrage),
+                move("Hellfire Rain", CUSTOM, "fly_hellfire", 500, 600, 0, 0.25).run(com.groid.cinematics.added.mhef.RathalosMoves::hellfire),
+                move("Hover Gale", CUSTOM, "fly_gale", 500, 600, 0, 0.455).run(com.groid.cinematics.added.mhef.RathalosMoves::airGale),
+                move("Blaze Down", CUSTOM, "fly_blaze", 500, 600, 0, 0.15).run(com.groid.cinematics.added.mhef.RathalosMoves::blaze),
+                move("Sky Grab", CUSTOM, "fly_grab", 500, 600, 0, 0.203).run(com.groid.cinematics.added.mhef.RathalosMoves::grab),
+                move("Sky Scorch", CUSTOM, "fly_scorch", 500, 600, 0, 0.15).run(com.groid.cinematics.added.mhef.RathalosMoves::scorch),
+                move("Tail Swoop", STRIKE, "fly_tail", 500, 600, 0, 0.421).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(2.0).arc(8, 180).n(8).hits(poison(8)).knock(2.0, 0.6).shake(0.8F),
+                move("Talon Dive", SHOCK, "fly_dive", 500, 600, 0, 0.437).dmg(BeastDamage.Move.SLAM).a(6).n(7).from(BODY).hits(poison(6)).knock(2.0, 0.8).shake(1.4F).run(com.groid.cinematics.added.mhef.RathalosMoves::diveImpact));
         BeastKit.pace(rath, 18, 46);
         kit(torvo,
                 move("Bite", STRIKE, "attack.bite", 0, 6.5, 70, 0.41).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6, 45).front().turn(12).n(4).weight(16).then("Jaw Grab", 0.25),

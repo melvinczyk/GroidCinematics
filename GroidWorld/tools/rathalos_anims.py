@@ -53,7 +53,7 @@ HITS = {}
 
 FOLD = {'arm': (69, -65, -20), 'eibow': (0, 110, 0), 'wingfinger': (0, -127, 0), 'wingtalon': (0, -60, 0), 'wingmembrane7': (-95, 0, 0),
         'wingmembrane2': (0, 22, 0), 'wingmembrane3': (0, 27, 0), 'wingmembrane4': (0, 22, 0), 'wingmembrane5': (0, 17, 0), 'wingmembrane6': (0, 28, 0)}
-AGGRO = {'arm': (1, -64, -42), 'eibow': (0, 108, 0), 'wingfinger': (0, -122, 0), 'wingtalon': (0, -60, 0), 'wingmembrane7': (-45, 0, 0),
+AGGRO = {'arm': (1, -64, -42), 'eibow': (0, 108, 0), 'wingfinger': (0, -122, 0), 'wingtalon': (0, -60, 0), 'wingmembrane7': (0, 0, 0),
          'wingmembrane2': (0, 18, 0), 'wingmembrane3': (0, 27, 0), 'wingmembrane4': (0, 22, 0), 'wingmembrane5': (0, 17, 0), 'wingmembrane6': (0, 28, 0)}
 WSIDES = (('l', 'left', 1), ('r', 'right', -1))   # (its side, the source's bone prefix, mirror sign)
 WCTL = ('wo', 'wa', 'wx', 'wy', 'wz', 'we', 'wh', 'wm')
@@ -71,8 +71,8 @@ def wing_bones(open_, agg, x=0.0, y=0.0, z=0.0, e=0.0, h=0.0, m=0.0):
     out['arm'] = [out['arm'][0] + x, out['arm'][1] + y, out['arm'][2] - z]
     out['eibow'][1] += e
     out['wingfinger'][1] -= h
-    for i in range(2, 7):
-        out['wingmembrane%d' % i][1] -= m * (0.5 + 0.1 * i)
+    for i in range(2, 7):   # the fan closes (m < 0) but never opens past the drawn spread: past it the panels leave the finger and the arm
+        out['wingmembrane%d' % i][1] += max(0.0, -m) * (0.5 + 0.1 * i)
     return out
 
 
@@ -1026,6 +1026,172 @@ def crown_inferno(L, H):
             'tailp': B((0, 0), (H - 0.9, -16), (end, 24), (L - 0.15, 0)), 'tail': B((0, 0), *[(h, 16 * (-1, 0, 1)[i]) for i, h in enumerate(shots)], (L, 0))}
 
 
+# ------------------------------------------------------------------------------------------------------------------------ flight
+# The source flew on one hover loop with a flap laid over it (owner: "it just stands in the same place and is very awkward"). Now: a hover with
+# real wingbeats (down fast and forward, up slow with the elbow and finger folding: a figure eight), a glide for its passes (wings wide, a beat now
+# and then, banking), and its air moves. The body is pitched by Fly_ctrl_chest (the legs ride it: no planting in the air), the legs tucked or
+# dangling with lag, the tail a rudder.
+
+FLY = 'b:Fly_ctrl_chest:x'
+
+
+def wingbeats(t0, t1, period, amp=44, base=10, stroke=1.0):
+    """Beats for a flapping wing (wz, wy, we, wh) from t0 to t1: downstroke in 35% of the cycle, swept forward, the wing straight; the
+    upstroke slower, swept back, the elbow and finger folding."""
+    wz, wy, we, wh = [(t0, base + amp)], [(t0, -10)], [(t0, 26)], [(t0, 22)]
+    t = t0
+    while t + period <= t1 + 1e-6:
+        d = t + period * 0.35
+        wz += [(d, base - amp * stroke), (t + period, base + amp)]
+        wy += [(d, 16 * stroke), (t + period, -10)]
+        we += [(d, -6), (t + period * 0.7, 30), (t + period, 26)]
+        wh += [(d, -4), (t + period * 0.75, 26), (t + period, 22)]
+        t += period
+    return {'wz': wz, 'wy': wy, 'we': we, 'wh': wh}
+
+
+def hover_body(L, period, pitch=-28, bob=4.0):
+    """The body under the beats: pitched up, rising on each downstroke and sinking on the upstroke; legs dangling a beat late; the tail
+    hanging and steering; the neck curled down to watch the ground."""
+    n = int(round(L / period))
+    rise = [(i * period + period * 0.4, bob) for i in range(n)] + [(i * period + period * 0.95, -bob * 0.5) for i in range(n)]
+    rise = sorted(rise)
+    legs = [(i * period + period * 0.6, 14) for i in range(n)] + [(i * period + period * 0.1, 6) for i in range(n)]
+    legs = sorted(legs)
+    return {FLY: B((0, pitch), (L, pitch)), 'p:Fly_ctrl_chest:y': B((0, 0), *rise, (L, 0)),
+            'l_y': B((0, 8), *legs, (L, 8)), 'r_y': B((0, 8), *[(t + 0.05, v) for t, v in legs], (L, 8)),
+            'l_z': B((0, 10), (L, 10)), 'r_z': B((0, 12), (L, 12)), 'l_r': B((0, -30), (L, -30)), 'r_r': B((0, -30), (L, -30)),
+            'neck': B((0, 34), (L, 34)), 'head': B((0, -18), (L, -18)),
+            'tailp': B((0, -22), *[(i * period + period * 0.5, -14 if i % 2 else -26) for i in range(n)], (L, -22)),
+            'tail': B((0, 0), *[(i * L / 4, 8 if i % 2 else -8) for i in range(5)])}
+
+
+def flight():
+    a = {}
+    P1 = 0.9
+    hover = hover_body(1.8, P1) | wingbeats(0, 1.8, P1) | {'wo': B((0, 1.0)), 'jaw': B((0, 4), (0.9, 10), (1.8, 4))}
+    mk(a, 'fly_hover', 1.8, None, hover, loop=True)
+    # the glide: body near level and banking, wings wide and flexing, one beat in the cycle, legs tucked back, tail streaming
+    glide = {FLY: B((0, -6), (1.2, -2), (2.4, -6)), 'b:Fly_ctrl_chest:z': B((0, -8), (1.2, 8), (2.4, -8)), 'p:Fly_ctrl_chest:y': B((0, 0), (1.0, 3), (1.4, -2), (2.4, 0)),
+             'wo': B((0, 1.0)), 'wz': B((0, 6), (0.9, 8), (1.1, 34), (1.35, -24), (1.8, 6), (2.4, 6)), 'wy': B((0, -6), (1.1, -10), (1.35, 14), (1.8, -6), (2.4, -6)),
+             'we': B((0, 4), (1.1, 20), (1.35, -4), (2.4, 4)), 'wz_l': B((0, -6), (1.2, 6), (2.4, -6)), 'wz_r': B((0, 6), (1.2, -6), (2.4, 6)),
+             'l_y': B((0, 24), (2.4, 24)), 'r_y': B((0, 24), (2.4, 24)), 'l_z': B((0, 30), (2.4, 30)), 'r_z': B((0, 30), (2.4, 30)),
+             'l_r': B((0, -50), (2.4, -50)), 'r_r': B((0, -50), (2.4, -50)), 'neck': B((0, 6), (2.4, 6)), 'yaw': B((0, -10), (1.2, 10), (2.4, -10)),
+             'tailp': B((0, 4), (2.4, 4)), 'tail': B((0, 6), (1.2, -6), (2.4, 6))}
+    mk(a, 'fly_glide', 2.4, None, glide, loop=True)
+    # Air Fireball: it rears back in the air with a great backbeat, then throws its head down and spits a fireball at the ground
+    H = 0.75
+    fire = hover_body(1.8, P1) | wingbeats(0, 1.8, P1)
+    fire.update({FLY: B((0, -28), (H - 0.35, -50), (H, -14), (H + 0.4, -24), (1.8, -28)), 'neck': B((0, 34), (H - 0.35, -40), (H, 60), (H + 0.4, 40), (1.8, 34)),
+                 'head': B((0, -18), (H - 0.35, -30), (H, 20), (1.8, -18)), 'jaw': B((0, 4), (H - 0.35, 40), (H - 0.05, 72), (H + 0.4, 20), (1.8, 4)),
+                 'wo': B((0, 1.0)), 'wz': B((0, 54), (H - 0.35, 60), (H, -40), (H + 0.45, 50), (1.35, -30), (1.8, 54)), 'wy': B((0, -10), (H - 0.35, -20), (H, 22), (1.8, -10)),
+                 'arch': B((0, 0), (H - 0.35, -20), (H, 14), (1.6, 0))})
+    mk(a, 'fly_fire', 1.8, H, fire)
+    # Sky Scorch: the strafing run: nose down, jaws wide, it pours fire on the ground beneath as it sweeps over, then pulls up with big beats
+    L = 3.0
+    sc = {FLY: B((0, -6), (0.4, 22), (2.2, 18), (2.6, -24), (L, -10)), 'neck': B((0, 10), (0.4, 50), (2.2, 46), (2.6, 10), (L, 10)),
+          'head': B((0, 0), (0.4, 14), (2.2, 14), (2.6, -6), (L, 0)), 'jaw': B((0, 0), (0.3, 50), (0.45, 70), (2.2, 66), (2.5, 6), (L, 0)),
+          'hroll': B((0, 0), *[(0.45 + i * 0.07, 4 if i % 2 else -4) for i in range(25)], (2.3, 0)),
+          'yaw': B((0, 0), (0.45, 20), (1.3, -20), (2.2, 16), (2.5, 0)),
+          'wo': B((0, 1.0)), 'wz': B((0, 10), (0.4, 0), (2.2, 2), (2.35, 50), (2.55, -36), (2.8, 46), (L, 10)), 'wy': B((0, -6), (0.4, -16), (2.2, -14), (2.55, 16), (L, -6)),
+          'we': B((0, 4), (2.35, 24), (2.55, -6), (L, 4)), 'wx': B((0, 0), *[(0.45 + i * 0.12, 3 if i % 2 else -3) for i in range(15)], (2.3, 0)),
+          'l_y': B((0, 24), (L, 24)), 'r_y': B((0, 24), (L, 24)), 'l_z': B((0, 30), (L, 30)), 'r_z': B((0, 30), (L, 30)), 'l_r': B((0, -50), (L, -50)), 'r_r': B((0, -50), (L, -50)),
+          'tailp': B((0, 4), (0.4, 16), (2.2, 14), (2.6, -6), (L, 4)), 'tail': B((0, 0), (0.45, -16), (1.3, 16), (2.2, -12), (2.5, 0))}
+    mk(a, 'fly_scorch', L, 0.45, sc)
+    # Tail Swoop: it swings in close in the air and whips its poison club through a full arc under it, the body twisting after it
+    H = 0.8
+    tl = hover_body(1.9, 0.6) | wingbeats(0, 1.9, 0.6, amp=40)
+    tl.update({'b:Fly_ctrl_chest:y': B((0, 0), (H - 0.35, 50), (H + 0.15, -70), (H + 0.6, -40), (1.9, 0)), 'b:Fly_ctrl_chest:z': B((0, 0), (H - 0.35, -14), (H + 0.15, 22), (1.9, 0)),
+               FLY: B((0, -28), (H - 0.35, -20), (H, -6), (H + 0.6, -24), (1.9, -28)),
+               'tail': B((0, 0), (H - 0.35, 70), (H - 0.05, 0), (H + 0.15, -80), (H + 0.5, -50), (1.9, 0)), 'tailp': B((0, -22), (H - 0.35, 10), (H, -40), (H + 0.5, -20), (1.9, -22)),
+               'bend': B((0, 0), (H - 0.35, 26), (H + 0.15, -30), (1.9, 0)), 'yaw': B((0, 0), (H - 0.35, -40), (H + 0.15, 40), (1.9, 0)),
+               'jaw': B((0, 0), (H - 0.2, 40), (H + 0.3, 10), (1.9, 0))})
+    mk(a, 'fly_tail', 1.9, H, tl)
+    # Talon Dive: wings swept back, it plunges talons first, the wings snap open at the impact, it lands crouched and rises
+    H = 0.7
+    dv = {FLY: B((0, -20), (0.3, 30), (H - 0.1, 50), (H, 6), (H + 0.3, 0)), 'wo': B((0, 1.0), (0.3, 0.45), (H - 0.1, 0.35), (H, 1.0), (H + 0.5, 0.8), (1.6, 0)),
+          'wy': B((0, 0), (0.3, -40), (H - 0.1, -46), (H, 20), (H + 0.5, 6), (1.6, 0)), 'wz': B((0, 30), (0.3, 20), (H - 0.1, 10), (H, 44), (H + 0.15, -20), (H + 0.5, 20), (1.6, 0)),
+          'l_y': B((0, 20), (0.3, 14), (H - 0.1, 30), (H, 0)), 'r_y': B((0, 20), (0.3, 14), (H - 0.1, 30), (H, 0)), 'l_z': B((0, 20), (0.3, -10), (H - 0.1, -28), (H, -8), (1.6, 0)),
+          'r_z': B((0, 20), (0.3, -10), (H - 0.1, -26), (H, -4), (1.6, 0)), 'l_r': B((0, -40), (H - 0.15, -50), (H, 0)), 'r_r': B((0, -40), (H - 0.15, -50), (H, 0)),
+          'crouch': B((0, 0), (H - 0.05, 0), (H + 0.05, 24), (H + 0.4, 12), (1.6, 0)), 'neck': B((0, 20), (0.3, 30), (H, 50), (H + 0.3, -20), (1.6, 0)),
+          'jaw': B((0, 0), (0.3, 40), (H, 70), (H + 0.5, 10), (1.6, 0)), 'tailp': B((0, -20), (0.3, 20), (H, 30), (H + 0.3, -8), (1.6, 0)),
+          'arch': B((0, 0), (H, 24), (H + 0.4, 6), (1.6, 0))}
+    mk(a, 'fly_dive', 1.6, H, dv)
+    # Landing: back-beats to brake, the body upright, legs reaching down; it touches down, the knees take it, the wings fold low
+    T = 0.9
+    ld = wingbeats(0, T, 0.45, amp=40, base=14)
+    ld.update({FLY: B((0, -30), (T - 0.1, -40), (T + 0.1, 0)), 'wo': B((0, 1.0), (T, 1.0), (1.5, 0)), 'wy': B((0, 10), (T - 0.3, 26), (T, 6), (1.5, 0)),
+               'l_y': B((0, 12), (T - 0.3, 4), (T, 0)), 'r_y': B((0, 12), (T - 0.25, 6), (T + 0.05, 0)), 'l_z': B((0, 4), (T - 0.3, -12), (T, 0)), 'r_z': B((0, 4), (T - 0.3, -10), (T, 0)),
+               'crouch': B((0, 0), (T, 0), (T + 0.1, 20), (T + 0.35, 10), (1.5, 0)), 'neck': B((0, 20), (T, 10), (T + 0.1, 30), (1.5, 0)), 'tailp': B((0, -16), (T + 0.1, 16), (1.5, 0))})
+    ld['wz'] = ld['wz'] + [(T + 0.1, -20), (1.5, 0)]
+    mk(a, 'fly_land', 1.5, T, ld)
+    # Fireball Barrage: three fireballs in quick succession, a backbeat and a head throw for each, the body twisting to fan them
+    shots = (0.7, 1.25, 1.8)
+    L = 2.6
+    br_ = hover_body(L, 0.55) | wingbeats(0, L, 0.55, amp=40)
+    neck, jaw, fly, yaw, wz = [(0, 34)], [(0, 4)], [(0, -28)], [(0, 0)], []
+    for i, h in enumerate(shots):
+        d = (-1, 0, 1)[i]
+        neck += [(h - 0.25, -30), (h, 56), (h + 0.15, 40)]
+        jaw += [(h - 0.25, 40), (h - 0.03, 72), (h + 0.15, 30)]
+        fly += [(h - 0.25, -46), (h, -16)]
+        yaw += [(h - 0.25, 22 * d), (h, 28 * d)]
+    br_.update({'neck': B(*neck, (L, 34)), 'jaw': B(*jaw, (L, 4)), FLY: B(*fly, (L - 0.3, -28), (L, -28)), 'yaw': B(*yaw, (L - 0.3, 0)),
+                'b:Fly_ctrl_chest:y': B((0, 0), *[(h, 14 * (-1, 0, 1)[i]) for i, h in enumerate(shots)], (L, 0)), 'arch': B((0, 0), (0.45, -16), (2.0, 10), (L, 0))})
+    mk(a, 'fly_barrage', L, shots[0], br_)
+    # Hellfire Rain (enraged): high over its prey it rears right up and hurls fire down in every direction, five throws
+    L = 3.2
+    shots = (0.8, 1.2, 1.6, 2.0, 2.4)
+    hr = hover_body(L, 0.4, pitch=-40) | wingbeats(0, L, 0.4, amp=46)
+    hr.update({'neck': B((0, 34), *sum([[(h - 0.15, -20), (h, 64)] for h in shots], []), (L, 34)),
+               'jaw': B((0, 4), *sum([[(h - 0.15, 50), (h, 72)] for h in shots], []), (L, 4)),
+               'b:Fly_ctrl_chest:y': B((0, 0), *[(h, 72 * (i - 2)) for i, h in enumerate(shots)], (L, 0)), 'arch': B((0, 0), (0.6, -20), (2.6, -10), (L, 0))})
+    mk(a, 'fly_hellfire', L, shots[0], hr)
+    # Hover Gale: it rears back with wings raised high and forward, then beats down in one enormous stroke that flattens the ground beneath
+    H = 1.0
+    gl = hover_body(2.2, 0.7) | {'wo': B((0, 1.0)),
+                                  'wz': B((0, 30), (H - 0.5, 64), (H - 0.05, 66), (H + 0.12, -50), (H + 0.5, -40), (H + 0.9, 40), (2.2, 30)),
+                                  'wy': B((0, 0), (H - 0.5, 34), (H, 36), (H + 0.15, -30), (2.2, 0)), 'we': B((0, 10), (H - 0.5, -10), (H + 0.15, -10), (H + 0.7, 30), (2.2, 10)),
+                                  'wx': B((0, 0), (H - 0.5, -18), (H + 0.1, 24), (2.2, 0))}
+    gl.update({FLY: B((0, -28), (H - 0.5, -55), (H, -50), (H + 0.15, -10), (H + 0.6, -24), (2.2, -28)), 'neck': B((0, 34), (H - 0.5, -30), (H, -10), (H + 0.2, 40), (2.2, 34)),
+               'jaw': B((0, 4), (H - 0.5, 50), (H + 0.3, 10), (2.2, 4)), 'p:Fly_ctrl_chest:y': B((0, 0), (H - 0.5, -6), (H + 0.2, 14), (2.2, 0))})
+    mk(a, 'fly_gale', 2.2, H, gl)
+    # Blaze Down: hovering, it bends its neck straight down and pours fire on the ground beneath, wheeling round so the fire draws a circle
+    L = 3.0
+    bz = hover_body(L, 0.7) | wingbeats(0, L, 0.7, amp=36)
+    bz.update({'neck': B((0, 34), (0.4, 80), (2.5, 80), (L, 34)), 'head': B((0, -18), (0.4, 20), (2.5, 20), (L, -18)),
+               'jaw': B((0, 4), (0.35, 60), (0.45, 72), (2.5, 68), (2.7, 6), (L, 4)), FLY: B((0, -28), (0.4, -6), (2.5, -6), (L, -28)),
+               'b:Fly_ctrl_chest:y': B((0, 0), (0.45, -60), (2.5, 300), (L, 360)), 'hroll': B((0, 0), *[(0.45 + i * 0.08, 4 if i % 2 else -4) for i in range(25)], (2.5, 0))})
+    mk(a, 'fly_blaze', L, 0.45, bz)
+    # Sky Grab: a low, fast pass, talons thrown forward and spread; they clutch its prey, and it climbs with heavy beats, the legs clutched up
+    # under it, and lets go high above the ground
+    H = 0.65
+    L = 3.2
+    gb = {FLY: B((0, -4), (H - 0.2, 12), (H, -10), (H + 0.4, -36), (2.6, -30), (L, -20)), 'wo': B((0, 1.0)),
+          'wz': B((0, 6), (H - 0.2, 2), *wingbeats(H, L, 0.5, amp=48)['wz'][1:]), 'wy': B((0, -10), (H - 0.2, -20), *wingbeats(H, L, 0.5)['wy'][1:]),
+          'we': B((0, 4), *wingbeats(H, L, 0.5)['we']), 'wh': B((0, 0), *wingbeats(H, L, 0.5)['wh']),
+          'l_y': B((0, 24), (H - 0.25, 4), (H, 10), (H + 0.3, 20), (2.6, 20), (2.75, 8), (L, 14)), 'r_y': B((0, 24), (H - 0.25, 4), (H, 10), (H + 0.3, 20), (2.6, 20), (2.75, 8), (L, 14)),
+          'l_z': B((0, 30), (H - 0.25, -30), (H, -14), (H + 0.3, 4), (2.6, 4), (2.75, -10), (L, 10)), 'r_z': B((0, 30), (H - 0.25, -30), (H, -12), (H + 0.3, 6), (2.6, 6), (2.75, -10), (L, 10)),
+          'l_r': B((0, -50), (H - 0.25, 30), (H, -60), (2.6, -60), (2.75, 20), (L, -30)), 'r_r': B((0, -50), (H - 0.25, 30), (H, -60), (2.6, -60), (2.75, 20), (L, -30)),
+          'neck': B((0, 6), (H - 0.2, 40), (H + 0.3, 50), (2.6, 46), (L, 30)), 'jaw': B((0, 0), (H - 0.2, 40), (H + 0.3, 20), (2.6, 60), (2.9, 10), (L, 0)),
+          'tailp': B((0, 4), (H, -10), (H + 0.4, -24), (L, -16))}
+    mk(a, 'fly_grab', L, H, gb)
+    return a
+
+
+def tail_slam(H, L, d=1):
+    """Tail Slam (MH: its tail brought down like a flail): it turns its hip toward its prey, raises the whole tail high over its back in a
+    curve, holds, and brings the spiked club down in a vertical arc beside and behind it; the body hunches into the blow, wings out for balance."""
+    return {'tailp': B((0, 0), (H - 0.5, 50), (H - 0.12, 56), (H, -30), (H + 0.3, -20), (L - 0.15, 0)),
+            'tail': B((0, 0), (H - 0.5, 30 * d), (H - 0.12, 34 * d), (H, 20 * d), (L - 0.1, 0)),
+            'rootyaw': B((0, 0), (H - 0.5, -40 * d), (H, -50 * d), (L - 0.05, 0)), 'arch': B((0, 0), (H - 0.5, -14), (H, 22), (L - 0.15, 0)),
+            'yaw': B((0, 0), (H - 0.5, 60 * d), (H, 50 * d), (L - 0.15, 0)), 'bend': B((0, 0), (H - 0.5, 20 * d), (H, -10 * d), (L - 0.15, 0)),
+            'crouch': B((0, 0), (H - 0.5, 6), (H, 18), (H + 0.3, 12), (L - 0.15, 0)), 'lean': B((0, 0), (H - 0.5, -10), (H, 14), (L - 0.15, 0)),
+            'neck': B((0, 0), (H - 0.5, -20), (H, 30), (L - 0.15, 0)), 'jaw': B((0, 0), (H - 0.3, 40), (H, 60), (H + 0.3, 10), (L - 0.15, 0)),
+            'wo': B((0, 0), (H - 0.5, 0.4), (H, 0.6), (L - 0.2, 0)), 'wz': B((0, 0), (H - 0.5, 36), (H, -10), (H + 0.3, 14), (L - 0.2, 0)),
+            'l_y': B((0, 0), (H - 0.6, 10), (H - 0.45, 0)), 'r_y': B((0, 0), (H - 0.5, 10), (H - 0.35, 0))}
+
+
 def attacks():
     a = {}
     mk(a, 'bite_left', 1.5, 0.62, bite(0.62, 1.5))                                      # Bite (the source's slot)
@@ -1035,6 +1201,7 @@ def attacks():
     mk(a, 'wing_rake', 1.7, 0.7, wing_rake(0.7, 1.7))
     mk(a, 'hip_check', 1.5, 0.6, hip_check(0.6, 1.5, 1))
     mk(a, 'tail_whip', 1.8, 0.8, tail_whip(0.8, 1.8, 1))
+    mk(a, 'tail_slam', 2.0, 1.0, tail_slam(1.0, 2.0, 1))
     mk(a, 'stomp', 1.6, 0.75, stomp(0.75, 1.6))
     mk(a, 'wing_slam', 2.3, 1.15, wing_slam(1.15, 2.3))
     mk(a, 'Fire_ball', 1.9, 0.9, fireball(0.9, 1.9))                                    # Fireball (the source's slot)
@@ -1053,7 +1220,7 @@ def attacks():
     return a
 
 
-GROUPS = ['movement', 'idles', 'environment', 'reactions', 'hunt', 'hurt2', 'world2', 'attacks']
+GROUPS = ['movement', 'idles', 'environment', 'reactions', 'hunt', 'hurt2', 'world2', 'attacks', 'flight']
 
 
 def _group(name):

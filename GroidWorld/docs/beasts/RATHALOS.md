@@ -52,10 +52,45 @@ The source's ranges are the floor for the body too: rear-ups to 75-88 degrees (r
 | Far | Talon Pounce (a wingbeat launch, talons first), Charge (on its 12 b/s run), Backstep Fireball (a wingbeat back, a fireball down), Wing Gale (the great downstroke: everyone thrown) |
 | Signature | Flame Backflip (MH's somersault: the poison club comes up through the front; three fireballs as it lands) |
 | Ultras (enraged) | Sky Dive (a leap ~22 blocks up, a glide over its prey, a burning talon dive: crater and fire pillars), Inferno Breath (the long sweep), Crown Inferno (rears to full height, three fireballs fanned) |
-| Air (its flight, `MhefRathalos`) | the source's own clips: Air Fireballs (`Fire_ball_src`), Blaze Sweep, Backwing Shot, Talon Dive; its own `takeoff` |
+| Tail (round 2: "use its tail more") | Tail Lash (into the Tail Spin), Tail Slam (the club raised high over its back and brought down: the ground breaks and burns), Tail Spin and its reverse, the backflip, the Tail Swoop from the air; tail moves weigh more in its kit |
 
-Fire is real: every fireball is a cluster of burning magma lumps (`BlockProp.ember`) that bursts into a fire pillar where it lands; landings
-throw up the real ground (`BlockProp.debris`). No particle-only attacks.
+## Fire (round 2, owner: "make its fire breath not just particles, it needs to be an actual attack")
+
+All of its fire is made of things (`BlockProp`, two modes added in 0.258):
+- **JET**: a mass of fire (the game's fire block round a magma core) flying on an arc. It strikes whoever it passes through (BREATH share, set
+  burning, pushed) and where it lands the ground burns. Size over 1.5 is a **fireball**: it bursts (SHOT share all round, a wide patch of
+  burning ground ringed with five smaller ones).
+- **FLAME**: **burning ground**: a patch of the game's own fire (a cluster of fire block models, flickering, dying down), 1-2 blocks round,
+  for 4-6 s; whoever stands in it burns and is struck every half second.
+
+So the breath is a stream of jets (two a tick) poured from its jaws along the clip's sweep, 5 to 10 blocks out (Inferno Breath: 5 to 14, a wider
+arc): the ground it sweeps is left burning. The kit's STRIKE on the head and neck zones still hits whoever the jaws pass through. No cone of
+particles is left in any of its moves.
+
+## Flight (round 2, owner: "very awkward when flying... just stands in the same place"; then "way too slow... it should prefer flying to walking")
+
+**Clips** (`flight()` in the generator; the source's single hover loop with a flap overlay is gone): `fly_hover` (real wingbeats: down fast
+and forward, up slow with the elbow and finger folding, a figure eight; the body pitched up 28 degrees, rising on each downstroke; legs dangling
+a beat late; the tail hanging and steering; the neck curled down to watch), `fly_glide` (wings wide and flexing, one beat a cycle, banking,
+legs tucked back, the tail streaming), and its air moves. The body is pitched by `Fly_ctrl_chest` (the legs ride it: nothing is planted in the
+air). `MhefRathalos.airClip` picks the glide when it moves faster than 0.35 blocks a tick, the hover otherwise.
+
+**AI** (`MhefRathalos`): it prefers the air. On the ground it stays 6-11 s (a fight starts with it taking off within 3 s), and takes off at
+once when its prey is more than 14 blocks off (it does not run after it). In the air for 22-35 s, never parked, a new manoeuvre each time:
+
+| Manoeuvre | What it does | Speed |
+|---|---|---|
+| Circle | round its prey 16 out, 9-12 up, gliding and banking, facing where it flies | 1.35 b/t (27 b/s) |
+| Hover | off to one side, drifting round; two or three of: Air Fireball, Fireball Barrage (three fanned), Hellfire Rain (enraged: five down all round its prey); right over its prey: Hover Gale or Blaze Down | 0.6 b/t |
+| Strafing run | climbs off 20 blocks past its prey, turns, and comes in low (4.5 up) and fast straight across it: **Sky Scorch** pours fire on the ground ahead and under it; it pulls up beyond | 1.4-1.5 b/t |
+| Grab pass | low and fast at its prey: **Sky Grab** (talons thrown forward); if they close, it carries its prey up, poisoned and struck, and drops it high above the ground | 1.45 b/t |
+| Swoop | in close beside and above its prey: **Tail Swoop** (the poison club whipped through a full arc under it) | 1.2 b/t |
+
+Then a **Talon Dive** (`fly_dive`: wings swept back, talons first; the ground breaks and burns round it) or a **landing** (`fly_land`: back-beats,
+legs reaching down, the knees taking it). Struck for 12% of its health in one flight it falls (`g_knockdown`).
+
+Air moves (forced by the AI; BeastKits): Air Fireball, Fireball Barrage, Hellfire Rain, Hover Gale, Blaze Down, Sky Scorch, Sky Grab, Tail Swoop,
+Talon Dive. Measured (2026-11-15, 60 s fight): 56 s in the air, passes at 10-35 blocks a second, eight different air moves.
 
 ## Beyond attacks
 

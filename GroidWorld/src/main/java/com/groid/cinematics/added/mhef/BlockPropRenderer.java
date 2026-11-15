@@ -60,6 +60,38 @@ public class BlockPropRenderer extends EntityRenderer<BlockProp> {
             pose.popPose();
             return;
         }
+        if (e.mode() == BlockProp.FLAME) {   // GROID 0.258: burning ground: a cluster of the game's own fire, flickering, dying down at the end
+            RandomSource r = RandomSource.create(e.getId() * 7919L);
+            float fade = Math.min(1F, Math.min(age / 4F, (e.life() - age) / 15F));
+            int n = 2 + (int) (s * 3);
+            for (int i = 0; i < n; i++) {
+                float a = r.nextFloat() * 6.283F, d = r.nextFloat() * s * 0.85F;
+                float fs = Math.max(0.05F, fade * (0.7F + r.nextFloat() * 0.6F) * (1F + 0.12F * (float) Math.sin(age * 0.7F + i)));
+                pose.pushPose();
+                pose.translate(Math.cos(a) * d, 0, Math.sin(a) * d);
+                pose.scale(fs, fs * (1.1F + r.nextFloat() * 0.5F), fs);
+                pose.translate(-0.5, 0, -0.5);
+                this.blocks.renderSingleBlock(Blocks.FIRE.defaultBlockState(), pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+                pose.popPose();
+            }
+            return;
+        }
+        if (e.mode() == BlockProp.JET) {   // a mass of fire: a magma core inside fire, turning as it flies
+            pose.pushPose();
+            pose.translate(0, s * 0.5, 0);
+            pose.mulPose(Axis.YP.rotationDegrees(age * 40F + e.getId() * 37));
+            for (int i = 0; i < 2; i++) {
+                float k = i == 0 ? s * 0.55F : s * 1.15F;
+                pose.pushPose();
+                pose.scale(k, k, k);
+                pose.translate(-0.5, -0.5, -0.5);
+                this.blocks.renderSingleBlock(i == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState() : Blocks.FIRE.defaultBlockState(), pose, buffers, LightTexture.FULL_BRIGHT,
+                        OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+                pose.popPose();
+            }
+            pose.popPose();
+            return;
+        }
         BlockState st = e.block();
         pose.pushPose();
         pose.translate(0, s * 0.5, 0);

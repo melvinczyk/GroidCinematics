@@ -272,6 +272,10 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     spread flat. Fix: profile every source clip's wing tracks first (Molang included: idle_normal breathes the shoulder +-6 with the elbow and finger
     lagging), build the folds from them (`rathalos_anims.FOLD`, `AGGRO`), default every clip to a fold, open only inside moves, lag each joint behind
     the last and keep a breath under them. Check: no sheet shows a flat wing outside a move that spreads it (docs/beasts/RATHALOS.md, "The wings").
+30. **A bone named like another beast's hidden part vanishes in game.** Rathalos 0.258 (owner: "the body isn't rendered, just the legs"): the re-rig
+    added a bone `chest`; `MhefBoot.Model` hid every bone named `chest` (Torvosaurus' saddle chest) on every MHEF beast, so the neck, head and wings
+    on it disappeared, while Blockbench showed them. Fix: hiding lists apply to the beast they were written for (`instanceof DinoTorvosaurus`).
+    Check: after any re-rig, look at the beast in game from three sides before anything else; grep the renderer for bone names you add.
 
 ## Repainting a host (wave 3, 2026-11-13/14: what the owner accepted after three rejected rounds)
 

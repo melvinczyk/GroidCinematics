@@ -29,7 +29,8 @@ run at the speed its feet move (`tools/beast_gait.py`), turns, side-steps, back-
   whoever stands behind, the full tail sweep, the body slam (a leap), fire breath (fireblight), ember sneeze (a line of fire bursts), nose blast (its
   nose flares first: the tell), scorching roar, roar. Calm, its sails lie folded ("sails_hidden" as a looping overlay); enraged, they stand, its nose
   smoulders and it roars.
-- **Rathalos**: on the ground, bites L/R, the tail spin into its second spin (poison), the charge, a fireball, the roar. **Flight**
+- **Rathalos**: **rebuilt in 0.258: see `RATHALOS.md`** (its own clips, real fire, a flight AI that prefers the air). What follows is the 0.211 port.
+  On the ground, bites L/R, the tail spin into its second spin (poison), the charge, a fireball, the roar. **Flight**
   (`MhefRathalos`): every 18-25 s of a fight, or at once when its quarry keeps out of reach, a wingbeat that throws back whoever is close and a climb of 9
   blocks; it circles 11 out and 9 up on "fly_idle" with the flap overlay, and every 2.5-3.5 s fires three fireballs, sweeps fire over the ground under
   it ("flying_blaze_around") or beats back and spits one; then the talon dive ("fly_stomp", poison) onto the spot its quarry stood on. Struck for 12%

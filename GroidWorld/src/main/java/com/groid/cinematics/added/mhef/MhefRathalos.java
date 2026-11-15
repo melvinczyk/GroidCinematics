@@ -1,5 +1,6 @@
 package com.groid.cinematics.added.mhef;
 
+import com.groid.cinematics.added.beast.BeastBody;
 import com.groid.cinematics.added.beast.BeastKit;
 import com.groid.cinematics.added.beast.BeastParts;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,38 +24,35 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
 
 /**
- * GROID: Rathalos, MHEF's model and its 22 hand-made clips (CC0), with our beast engine's fight and a flight of its own.
+ * GROID: Rathalos, MHEF's model (CC0) re-rigged, with its own clips (tools/rathalos_anims.py) and a flight of its own (docs/beasts/RATHALOS.md).
  * <p>
- * On the ground (its kit, {@code BeastKits} "MHEF Rathalos"): bites left and right, the charge, a tail spin into a second spin, a fireball, the roar.
- * In the air ({@link BeastKit.Phased}: the engine picks nothing while it flies; this class starts its air moves):
+ * On the ground its kit ({@code BeastKits} "MHEF Rathalos"). In the air ({@link BeastKit.Phased}: the engine picks nothing; this class flies it and
+ * starts its air moves):
  * <ol>
- * <li><b>Takeoff</b>, every 18-25 s of a fight (sooner enraged), or at once if its quarry keeps out of reach: a wingbeat that throws back whoever is close,
- * and it climbs 9 blocks.</li>
- * <li><b>Air</b>, 10-14 s: it circles its quarry 11 blocks out and 9 up on the "fly_idle" loop with the wings' flap over it, and every 2.5-3.5 s
- * fires: three fireballs ("Fire_ball"), a sweep of fire over the ground under it ("flying_blaze_around"), or it beats back away and spits one
- * ("fly_backwards").</li>
- * <li><b>Talon dive</b> ("fly_stomp"): it drops onto the spot its quarry stood on as the dive began; the talons poison and the landing throws everyone
- * near. Sidestep it, and it lands in the open: its <i>opening</i>, 2 s on the ground with its head low (the tail flinch of the parts system).</li>
+ * <li><b>Takeoff</b>, every 16-24 s of a fight (sooner enraged), or at once if its quarry keeps out of reach: a downstroke that throws back whoever is
+ * close, and it climbs away.</li>
+ * <li><b>Air</b>, 14-22 s of manoeuvres, never parked: it <i>circles</i> its quarry at speed, gliding and banking; it <i>hovers</i> off to one side
+ * and spits fireballs that burst into burning ground; it makes a <i>strafing fire run</i> (it climbs off, turns, dives low across its quarry pouring
+ * fire on the ground under it, and pulls up beyond); it <i>swoops</i> in close and whips its poison tail under it.</li>
+ * <li>Then a <b>talon dive</b> onto its quarry, or a <b>landing</b> beside it.</li>
  * </ol>
- * Struck hard in the air (a wing broken, or 12% of its health in one flight), it falls out of the sky and is stunned.
+ * It faces where it flies, and its quarry while it attacks. Struck hard in the air (12% of its health in one flight), it falls out of the sky.
  */
 public class MhefRathalos extends MhBeast implements BeastKit.Phased {
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(MhefRathalos.class, EntityDataSerializers.BOOLEAN);
-    private static final RawAnimation FLAP = RawAnimation.begin().thenLoop("flap(fly_overlay)");
 
-    private enum Phase { GROUND, TAKEOFF, AIR, DIVE }
+    private enum Phase { GROUND, TAKEOFF, AIR, DIVE, LANDING }
+
+    private enum Air { CIRCLE, HOVER, RUN_OUT, RUN_IN, SWOOP, GRAB, CARRY }
 
     private Phase phase = Phase.GROUND;
-    private int phaseTicks, airClock = 200, nextShot;
-    private double orbit, groundY;
+    private Air air = Air.CIRCLE;
+    private int phaseTicks, airTicks, airClock = 60, airLeft, shots, airLength = 560;
+    private double orbit, groundY, side = 1;
     private float hurtInFlight;
-    private Vec3 diveTo;
+    private Vec3 diveTo, runFrom, runTo, landAt;
 
     public MhefRathalos(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -63,7 +61,7 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
 
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1100.0D).add(Attributes.ARMOR, 18.0D).add(Attributes.ATTACK_DAMAGE, 22.0D)
+                .add(Attributes.MAX_HEALTH, 1100.0D).add(Attributes.ARMOR, 18.0D).add(Attributes.ATTACK_DAMAGE, 26.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.FOLLOW_RANGE, 64.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
                 .add(Attributes.ATTACK_KNOCKBACK, 0.9D).add(Attributes.FLYING_SPEED, 0.6D);
     }
@@ -88,14 +86,12 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
         return this.phase == Phase.GROUND;
     }
 
+    /** Its flight loop (client): a glide when it is moving fast, the hovering beats when it is not. */
     @Override
     protected String airClip() {
-        return this.flying() ? "fly_idle" : null;
-    }
-
-    @Override
-    protected void extraControllers(AnimatableManager.ControllerRegistrar data) {
-        data.add(new AnimationController<>(this, "wings", 6, e -> this.flying() && !this.isDeadOrDying() ? e.setAndContinue(FLAP) : PlayState.STOP));
+        if (!this.flying()) return null;
+        double dx = this.getX() - this.xo, dz = this.getZ() - this.zo;
+        return dx * dx + dz * dz > 0.12 ? "fly_glide" : "fly_hover";
     }
 
     // ---------------------------------------------------------------------------------------------------------------- flight
@@ -113,42 +109,203 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
                     return;
                 }
                 this.airClock -= BeastParts.enraged(this) ? 2 : 1;
-                boolean far = this.distanceTo(t) > 26 || Math.abs(t.getY() - this.getY()) > 7;   // out of its reach on foot: it takes to the air
-                if ((this.airClock <= 0 || far && this.airClock < 300) && this.onGround() && !BeastKit.active(this) && !this.busy()) this.takeoff(sl);
+                boolean far = this.distanceTo(t) > 14 || Math.abs(t.getY() - this.getY()) > 5;   // a flier: it does not run after its prey, it takes to the air
+                if ((this.airClock <= 0 || far && this.airClock < 400) && this.onGround() && !BeastKit.active(this) && !this.busy()) this.takeoff(sl, t);
             }
             case TAKEOFF -> {
-                Vec3 v = this.getDeltaMovement();
-                this.setDeltaMovement(v.x * 0.8, 0.32, v.z * 0.8);
+                if (this.phaseTicks < 8) return;   // the crouch and the downstroke (its takeoff clip)
+                Vec3 away = t != null ? this.position().subtract(t.position()).multiply(1, 0, 1) : Vec3.ZERO;
+                away = away.lengthSqr() < 0.01 ? Vec3.ZERO : away.normalize();
+                this.steer(this.position().add(away.scale(8)).add(0, 12, 0), 0.9, 0.18);
+                this.faceVelocity(8F);
                 if (this.phaseTicks % 4 == 0) this.dust(sl, 1.0);
-                if (this.getY() > this.groundY + 9 || this.phaseTicks > 40) this.enter(Phase.AIR);
+                if (this.getY() > this.groundY + 9 || this.phaseTicks > 50) this.enter(Phase.AIR);
             }
             case AIR -> {
                 if (t == null) {
-                    this.land();
+                    this.beginLanding(this.position());
                     return;
                 }
-                this.hover(t);
-                if (!BeastKit.active(this) && this.phaseTicks >= this.nextShot) {
-                    String[] air = {"Air Fireballs", "Blaze Sweep", "Backwing Shot"};
-                    BeastKit.force(this, air[this.random.nextInt(air.length)]);
-                    this.nextShot = this.phaseTicks + 50 + this.random.nextInt(20);
-                }
-                if (this.phaseTicks > 200 + this.random.nextInt(80) && !BeastKit.active(this) && BeastKit.force(this, "Talon Dive")) {
-                    this.diveTo = t.position();
-                    this.enter(Phase.DIVE);
-                }
+                this.airTicks++;
+                this.fly(t);
             }
             case DIVE -> {
-                // the talons come down on the hit tick of "fly_stomp" (a third of it): it covers the way in about 14 ticks
+                // the talons come down on the hit of "fly_dive" (0.7 s authored: ~8 ticks); it covers the way in that time
                 Vec3 to = this.diveTo.subtract(this.position());
-                double k = Math.max(1, 14 - this.phaseTicks);
-                this.setDeltaMovement(to.x / k, Math.min(-0.25, to.y / k), to.z / k);
-                if (this.onGround() || this.phaseTicks > 40) {
+                double k = Math.max(1, 9 - this.phaseTicks);
+                this.setDeltaMovement(to.x / k, Math.min(-0.3, to.y / k), to.z / k);
+                this.face(this.diveTo, 20F);
+                if (this.onGround() || this.phaseTicks > 30) {
                     this.dust(sl, 1.6);
-                    this.land();
+                    this.landNow();
+                }
+            }
+            case LANDING -> {
+                Vec3 to = this.landAt.subtract(this.position());
+                double h = Math.max(0, this.getY() - this.floorUnder());
+                this.setDeltaMovement(this.getDeltaMovement().scale(0.7).add(to.x * 0.03, -Math.min(0.35, 0.05 + h * 0.04), to.z * 0.03));
+                if (t != null) this.face(t.position(), 8F);
+                if (this.phaseTicks == 2) BeastKit.play(this, "fly_land");
+                if (this.onGround() || this.phaseTicks > 60) {
+                    this.dust(sl, 1.2);
+                    this.landNow();
                 }
             }
         }
+    }
+
+    /** One tick of its manoeuvres in the air. */
+    private void fly(LivingEntity t) {
+        boolean acting = BeastKit.active(this);
+        Vec3 tp = t.position();
+        double alt = Math.max(tp.y, this.floorUnder());
+        switch (this.air) {
+            case CIRCLE -> {   // round its quarry at speed, gliding and banking, facing where it flies
+                this.orbit += 4.5 * this.side;
+                double a = Math.toRadians(this.orbit);
+                this.steer(new Vec3(tp.x + Math.cos(a) * 16, alt + 9 + 3 * Math.sin(a * 2), tp.z + Math.sin(a) * 16), 1.35, 0.14);
+                this.faceVelocity(16F);
+                if (this.airLeft-- <= 0) this.nextAir(t);
+            }
+            case HOVER -> {   // off to one side, beating its wings, drifting; it turns on its quarry and spits fireballs
+                this.orbit += 1.6 * this.side;
+                double a = Math.toRadians(this.orbit);
+                this.steer(new Vec3(tp.x + Math.cos(a) * 11, alt + 8, tp.z + Math.sin(a) * 11), acting ? 0.12 : 0.6, 0.1);
+                this.face(tp, 12F);
+                if (!acting && this.airLeft % 22 == 0 && this.shots > 0) {
+                    this.shots--;
+                    BeastKit.force(this, this.hoverMove(t));
+                }
+                if (this.airLeft-- <= 0 && !acting) this.nextAir(t);
+            }
+            case RUN_OUT -> {   // the strafing run: it climbs off to its start, out beyond its quarry, and turns
+                this.steer(this.runFrom, 1.4, 0.16);
+                this.faceVelocity(16F);
+                if (this.position().distanceTo(this.runFrom) < 5 || this.airLeft-- <= 0) {
+                    this.air = Air.RUN_IN;
+                    this.airLeft = 70;
+                    BeastKit.force(this, "Sky Scorch");
+                }
+            }
+            case RUN_IN -> {   // low and fast straight across its quarry, pouring fire under it, and up beyond
+                Vec3 span = this.runTo.subtract(this.runFrom).multiply(1, 0, 1);
+                Vec3 d = span.normalize();
+                double s = this.position().subtract(this.runFrom).multiply(1, 0, 1).dot(d), total = span.length();
+                double low = alt + 4.5 + Math.max(0, (s / total - 0.75) * 30);   // low over its quarry, climbing at the end
+                this.steer(new Vec3(this.getX() + d.x * 8, low, this.getZ() + d.z * 8), 1.5, 0.22);
+                this.faceVelocity(14F);
+                if (s > total || this.airLeft-- <= 0) this.nextAir(t);
+            }
+            case SWOOP -> {   // in close beside and above its quarry, the tail whipped under it, then away
+                Vec3 off = this.position().subtract(tp).multiply(1, 0, 1);
+                off = off.lengthSqr() < 0.01 ? BeastBody.forward(this) : off.normalize();
+                Vec3 at = tp.add(off.scale(4)).add(0, 4.5, 0);
+                this.steer(at, acting ? 0.2 : 1.2, 0.16);
+                this.face(tp, 12F);
+                if (!acting && this.position().distanceTo(at) < 3.5 && this.shots > 0) {
+                    BeastKit.force(this, "Tail Swoop");
+                    this.shots = 0;
+                }
+                if (this.airLeft-- <= 0 && !acting) this.nextAir(t);
+            }
+            case GRAB -> {   // a low, fast pass straight at its prey, talons first: if they close, it is carried up and dropped
+                Vec3 d = tp.subtract(this.position()).multiply(1, 0, 1);
+                double hd = d.length();
+                Vec3 aim = hd < 0.5 ? this.position().add(BeastBody.forward(this).scale(6)) : tp.add(d.normalize().scale(6));
+                this.steer(new Vec3(aim.x, tp.y + (hd < 10 ? 2.6 : 5), aim.z), 1.45, 0.2);
+                this.faceVelocity(16F);
+                if (!acting && hd < 9 && this.shots > 0) {
+                    BeastKit.force(this, "Sky Grab");
+                    this.shots = 0;
+                }
+                if (this.airLeft-- <= 0 && !acting) this.nextAir(t);
+            }
+            case CARRY -> {   // its prey in its talons: it climbs hard, wheeling, until it lets go
+                Vec3 f = BeastBody.forward(this);
+                this.steer(this.position().add(f.scale(4)).add(0, 3, 0), 0.9, 0.15);
+                this.faceVelocity(6F);
+                if (this.airLeft-- <= 0) this.nextAir(t);
+            }
+        }
+        if (this.airTicks > this.airLength && !acting && this.air != Air.RUN_IN && this.air != Air.CARRY) {
+            if (this.random.nextFloat() < 0.6F && BeastKit.force(this, "Talon Dive")) {
+                this.diveTo = t.position();
+                this.enter(Phase.DIVE);
+            } else {
+                Vec3 off = this.position().subtract(tp).multiply(1, 0, 1);
+                this.beginLanding(tp.add(off.lengthSqr() < 0.01 ? Vec3.ZERO : off.normalize().scale(8)));
+            }
+        }
+    }
+
+    /** Its next manoeuvre: never the same twice in a row. */
+    private void nextAir(LivingEntity t) {
+        Air prev = this.air, next;
+        do {
+            float r = this.random.nextFloat();
+            next = r < 0.14F ? Air.CIRCLE : r < 0.44F ? Air.HOVER : r < 0.64F ? Air.RUN_OUT : r < 0.82F ? Air.GRAB : Air.SWOOP;
+        } while (next == prev);
+        this.air = next;
+        this.side = this.random.nextBoolean() ? 1 : -1;
+        switch (next) {
+            case CIRCLE -> this.airLeft = 50 + this.random.nextInt(40);
+            case HOVER -> {
+                this.airLeft = 100;
+                this.shots = 2 + this.random.nextInt(2);
+                this.orbit = Math.toDegrees(Math.atan2(this.getZ() - t.getZ(), this.getX() - t.getX()));
+            }
+            case RUN_OUT -> {
+                Vec3 across = t.position().subtract(this.position()).multiply(1, 0, 1);
+                across = across.lengthSqr() < 0.01 ? BeastBody.forward(this) : across.normalize();
+                Vec3 sideV = new Vec3(-across.z, 0, across.x).scale(this.side * 6);
+                this.runFrom = t.position().subtract(across.scale(20)).add(sideV).add(0, 9, 0);
+                this.runTo = t.position().add(across.scale(16)).subtract(sideV);
+                this.airLeft = 80;
+            }
+            case SWOOP -> {
+                this.airLeft = 70;
+                this.shots = 1;
+            }
+            case GRAB -> {
+                this.airLeft = 90;
+                this.shots = 1;
+            }
+            default -> {}
+        }
+    }
+
+    /** What it does from a hover: right over its prey, a gale or fire poured straight down; further off, fireballs (enraged, the hellfire rain). */
+    private String hoverMove(LivingEntity t) {
+        double hd = Math.hypot(t.getX() - this.getX(), t.getZ() - this.getZ());
+        float r = this.random.nextFloat();
+        if (hd < 8) return r < 0.5F ? "Hover Gale" : "Blaze Down";
+        if (BeastParts.enraged(this) && r < 0.3F) return "Hellfire Rain";
+        return r < 0.5F ? "Fireball Barrage" : "Air Fireball";
+    }
+
+    /** Sky Grab closed on its prey ({@link RathalosMoves#grab}): it carries it up for {@code ticks}. */
+    void carrying(int ticks) {
+        this.air = Air.CARRY;
+        this.airLeft = ticks;
+    }
+
+    /** Accelerates toward {@code to}, at most {@code max} blocks a tick, turning its velocity by {@code k} a tick. */
+    private void steer(Vec3 to, double max, double k) {
+        Vec3 d = to.subtract(this.position());
+        Vec3 want = d.length() > max ? d.normalize().scale(max) : d;
+        this.setDeltaMovement(this.getDeltaMovement().scale(1 - k).add(want.scale(k)));
+    }
+
+    private void face(Vec3 at, float rate) {
+        float yaw = (float) (Mth.atan2(at.z - this.getZ(), at.x - this.getX()) * Mth.RAD_TO_DEG) - 90F;
+        this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, rate));
+        this.yBodyRot = this.getYRot();
+        this.yHeadRot = this.getYRot();
+    }
+
+    private void faceVelocity(float rate) {
+        Vec3 v = this.getDeltaMovement();
+        if (v.x * v.x + v.z * v.z > 0.01) this.face(this.position().add(v), rate);
     }
 
     private boolean busy() {
@@ -156,54 +313,48 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
         return slow != null && slow.getAmplifier() >= 10;
     }
 
-    private void takeoff(ServerLevel sl) {
+    private void takeoff(ServerLevel sl, LivingEntity t) {
         this.groundY = this.getY();
         this.hurtInFlight = 0;
         this.setNoGravity(true);
         this.entityData.set(FLYING, true);
         this.getNavigation().stop();
         this.voice(sound("airborne"), 1.0F);
-        BeastKit.play(this, "takeoff");   // GROID 0.258: its own takeoff: a crouch, a downstroke that throws it up, the legs tucking as it climbs
+        BeastKit.play(this, "takeoff");   // its own takeoff: a crouch, a downstroke that throws it up, the legs tucking as it climbs
         for (Player p : sl.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(9, 3, 9))) {   // the wingbeat
             Vec3 out = p.position().subtract(this.position()).multiply(1, 0, 1).normalize();
             p.push(out.x * 1.6, 0.5, out.z * 1.6);
             p.hurtMarked = true;
         }
         this.dust(sl, 2.0);
+        this.airTicks = 0;
+        this.airLength = 440 + this.random.nextInt(260);
+        this.air = Air.CIRCLE;
+        this.airLeft = 30;
+        this.side = this.random.nextBoolean() ? 1 : -1;
+        this.orbit = Math.toDegrees(Math.atan2(this.getZ() - t.getZ(), this.getX() - t.getX()));
         this.enter(Phase.TAKEOFF);
     }
 
-    /** Circles the quarry, 11 out and 9 up, facing it; holds still while a move plays. */
-    private void hover(LivingEntity t) {
-        this.orbit += 1.4;
-        double a = Math.toRadians(this.orbit);
-        Vec3 want = new Vec3(t.getX() + Math.cos(a) * 11, Math.max(t.getY(), this.floorUnder()) + 9, t.getZ() + Math.sin(a) * 11);
-        Vec3 to = want.subtract(this.position());
-        double max = BeastKit.active(this) ? 0.05 : 0.38;
-        Vec3 v = to.length() > max ? to.normalize().scale(max) : to;
-        this.setDeltaMovement(this.getDeltaMovement().scale(0.6).add(v.scale(0.4)));
-        double dx = t.getX() - this.getX(), dz = t.getZ() - this.getZ();
-        float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90F;
-        this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, 8F));
-        this.yBodyRot = this.getYRot();
-        this.yHeadRot = this.getYRot();
+    private void beginLanding(Vec3 at) {
+        this.landAt = at;
+        this.enter(Phase.LANDING);
     }
 
     private double floorUnder() {
         return this.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, this.getBlockX(), this.getBlockZ());
     }
 
-    private void land() {
+    private void landNow() {
         this.setNoGravity(false);
         this.entityData.set(FLYING, false);
-        this.airClock = 360 + this.random.nextInt(140);
+        this.airClock = 120 + this.random.nextInt(100);   // a flier: a short spell on the ground, then up again
         this.enter(Phase.GROUND);
     }
 
     private void enter(Phase p) {
         this.phase = p;
         this.phaseTicks = 0;
-        if (p == Phase.AIR) this.nextShot = 30;
     }
 
     private void dust(ServerLevel sl, double k) {
@@ -214,10 +365,11 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(DamageTypes.IN_FIRE) || source.is(DamageTypes.ON_FIRE)) return false;
         boolean hit = super.hurt(source, amount);
-        if (hit && this.phase == Phase.AIR || hit && this.phase == Phase.TAKEOFF) {
+        if (hit && (this.phase == Phase.AIR || this.phase == Phase.TAKEOFF || this.phase == Phase.LANDING)) {
             this.hurtInFlight += amount;
             if (this.hurtInFlight > this.getMaxHealth() * 0.12F) {   // knocked out of the sky: it falls and lies stunned
-                this.land();
+                this.landNow();
+                BeastKit.play(this, "g_knockdown");
                 this.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 12, false, false));
                 this.voice(sound("hurt"), 0.7F);
             }
@@ -249,10 +401,10 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
     protected void onClip(String clip) {
         switch (clip) {
             case "roar" -> this.voice(sound("roar"), 1.0F);
-            case "Fire_ball", "Fire_ball_src", "backstep_fireball", "crown_inferno", "breath", "inferno_breath", "flying_blaze_around", "fly_backwards" -> this.voice(sound("fireball"), 1.0F);
+            case "Fire_ball", "backstep_fireball", "crown_inferno", "breath", "inferno_breath", "fly_fire", "fly_scorch", "fly_barrage", "fly_hellfire", "fly_blaze" -> this.voice(sound("fireball"), 1.0F);
             case "bite_left", "bite_right", "g_idle_hiss", "g_idle_sway" -> this.voice(sound("hiss"), 1.1F);
-            case "backflip", "sky_dive", "gale", "takeoff" -> this.voice(sound("airborne"), 1.0F);
-            case "fly_stomp", "charge_running", "g_enrage_roar", "g_last_stand" -> this.voice(sound("roar"), 1.25F);
+            case "backflip", "sky_dive", "gale", "takeoff", "fly_tail", "fly_land", "fly_gale", "fly_grab" -> this.voice(sound("airborne"), 1.0F);
+            case "fly_dive", "charge_running", "g_enrage_roar", "g_last_stand", "tail_slam" -> this.voice(sound("roar"), 1.25F);
             default -> {}
         }
     }
