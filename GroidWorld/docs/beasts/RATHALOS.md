@@ -109,3 +109,13 @@ Talon Dive. Measured (2026-11-15, 60 s fight): 56 s in the air, passes at 10-35 
 
 `python tools/rathalos_anims.py --check` (planted feet, exact speeds), `--hits` (hit fractions for `BeastKits`),
 `python tools/beast_range_audit.py rathalos_anims <the attack clips>` (all 20 pass), `python tools/bb_ground_fix.py mhef/rathalos`.
+
+## Round 3 (0.259, owner: "just floats in the sky with wings out... faster, deadlier")
+
+- **Layered animation** (`BeastPose`, all beasts): an action that keeps the legs near their pose (no leg bone swings more than ~35 degrees: bites, fireballs,
+  breath, head work; `Clip.upperOnly`) plays over the locomotion instead of replacing it. Every leg, foot and toe bone keeps its walk, strafe or flap by
+  `1 - 0.92 * moveAmt` (how fast the body travels), the rest of the body follows the action. So a beast strafing and biting does both.
+  Whole-body moves (leaps, spins, rear-ups) swing the legs and stay full-body.
+- **Flight AI**: circle 1.8 b/t (36 b/s, was 27) with fireballs thrown on the wing, hover drifts and fires every 0.7 s instead of parking, strafing runs
+  and grab passes 2.0 b/t, fewer circle and hover turns (a run or grab is 50% of the picks), flights 18-28 s, and a **talon dive that does not land**
+  60% of the time: a downstroke throws it back up for another strafing run. Measured: in the air all fight, 8 move types in 100 s, within 2-25 blocks of its prey.

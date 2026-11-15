@@ -137,7 +137,21 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
                 this.face(this.diveTo, 20F);
                 if (this.onGround() || this.phaseTicks > 30) {
                     this.dust(sl, 1.6);
-                    this.landNow();
+                    if (this.random.nextFloat() < 0.6F && this.phaseTicks <= 30) {   // it does not land: a downstroke throws it back up for another pass
+                        this.setDeltaMovement(this.getDeltaMovement().x * 0.3, 0.9, this.getDeltaMovement().z * 0.3);
+                        this.airTicks = this.airLength / 2;
+                        this.hurtInFlight = 0;
+                        BeastKit.play(this, "takeoff");
+                        this.air = Air.RUN_OUT;
+                        this.airLeft = 60;
+                        Vec3 tp = t != null ? t.position() : this.position();
+                        Vec3 across = tp.subtract(this.position()).multiply(1, 0, 1);
+                        across = across.lengthSqr() < 0.01 ? BeastBody.forward(this) : across.normalize();
+                        this.runFrom = tp.subtract(across.scale(18)).add(0, 9, 0);
+                        this.runTo = tp.add(across.scale(16));
+                        this.enter(Phase.TAKEOFF);
+                        this.phaseTicks = 6;
+                    } else this.landNow();
                 }
             }
             case LANDING -> {
@@ -161,25 +175,29 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
         double alt = Math.max(tp.y, this.floorUnder());
         switch (this.air) {
             case CIRCLE -> {   // round its quarry at speed, gliding and banking, facing where it flies
-                this.orbit += 4.5 * this.side;
+                this.orbit += 6.5 * this.side;
                 double a = Math.toRadians(this.orbit);
-                this.steer(new Vec3(tp.x + Math.cos(a) * 16, alt + 9 + 3 * Math.sin(a * 2), tp.z + Math.sin(a) * 16), 1.35, 0.14);
-                this.faceVelocity(16F);
+                this.steer(new Vec3(tp.x + Math.cos(a) * 16, alt + 9 + 3 * Math.sin(a * 2), tp.z + Math.sin(a) * 15), 1.8, 0.2);
+                this.faceVelocity(22F);
+                if (!acting && this.airLeft % 30 == 0 && this.shots > 0 && this.random.nextFloat() < 0.5F) {   // it fires on the wing while it circles
+                    this.shots--;
+                    BeastKit.force(this, this.random.nextBoolean() ? "Air Fireball" : "Fireball Barrage");
+                }
                 if (this.airLeft-- <= 0) this.nextAir(t);
             }
             case HOVER -> {   // off to one side, beating its wings, drifting; it turns on its quarry and spits fireballs
-                this.orbit += 1.6 * this.side;
+                this.orbit += 3.4 * this.side;
                 double a = Math.toRadians(this.orbit);
-                this.steer(new Vec3(tp.x + Math.cos(a) * 11, alt + 8, tp.z + Math.sin(a) * 11), acting ? 0.12 : 0.6, 0.1);
+                this.steer(new Vec3(tp.x + Math.cos(a) * 11, alt + 8, tp.z + Math.sin(a) * 11), acting ? 0.7 : 1.0, 0.14);
                 this.face(tp, 12F);
-                if (!acting && this.airLeft % 22 == 0 && this.shots > 0) {
+                if (!acting && this.airLeft % 14 == 0 && this.shots > 0) {
                     this.shots--;
                     BeastKit.force(this, this.hoverMove(t));
                 }
                 if (this.airLeft-- <= 0 && !acting) this.nextAir(t);
             }
             case RUN_OUT -> {   // the strafing run: it climbs off to its start, out beyond its quarry, and turns
-                this.steer(this.runFrom, 1.4, 0.16);
+                this.steer(this.runFrom, 1.9, 0.22);
                 this.faceVelocity(16F);
                 if (this.position().distanceTo(this.runFrom) < 5 || this.airLeft-- <= 0) {
                     this.air = Air.RUN_IN;
@@ -192,7 +210,7 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
                 Vec3 d = span.normalize();
                 double s = this.position().subtract(this.runFrom).multiply(1, 0, 1).dot(d), total = span.length();
                 double low = alt + 4.5 + Math.max(0, (s / total - 0.75) * 30);   // low over its quarry, climbing at the end
-                this.steer(new Vec3(this.getX() + d.x * 8, low, this.getZ() + d.z * 8), 1.5, 0.22);
+                this.steer(new Vec3(this.getX() + d.x * 8, low, this.getZ() + d.z * 8), 2.0, 0.3);
                 this.faceVelocity(14F);
                 if (s > total || this.airLeft-- <= 0) this.nextAir(t);
             }
@@ -200,7 +218,7 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
                 Vec3 off = this.position().subtract(tp).multiply(1, 0, 1);
                 off = off.lengthSqr() < 0.01 ? BeastBody.forward(this) : off.normalize();
                 Vec3 at = tp.add(off.scale(4)).add(0, 4.5, 0);
-                this.steer(at, acting ? 0.2 : 1.2, 0.16);
+                this.steer(at, acting ? 0.9 : 1.7, 0.22);
                 this.face(tp, 12F);
                 if (!acting && this.position().distanceTo(at) < 3.5 && this.shots > 0) {
                     BeastKit.force(this, "Tail Swoop");
@@ -212,9 +230,9 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
                 Vec3 d = tp.subtract(this.position()).multiply(1, 0, 1);
                 double hd = d.length();
                 Vec3 aim = hd < 0.5 ? this.position().add(BeastBody.forward(this).scale(6)) : tp.add(d.normalize().scale(6));
-                this.steer(new Vec3(aim.x, tp.y + (hd < 10 ? 2.6 : 5), aim.z), 1.45, 0.2);
-                this.faceVelocity(16F);
-                if (!acting && hd < 9 && this.shots > 0) {
+                this.steer(new Vec3(aim.x, tp.y + (hd < 10 ? 2.6 : 5), aim.z), 2.0, 0.28);
+                this.faceVelocity(22F);
+                if (!acting && hd < 11 && this.shots > 0) {
                     BeastKit.force(this, "Sky Grab");
                     this.shots = 0;
                 }
@@ -243,15 +261,18 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
         Air prev = this.air, next;
         do {
             float r = this.random.nextFloat();
-            next = r < 0.14F ? Air.CIRCLE : r < 0.44F ? Air.HOVER : r < 0.64F ? Air.RUN_OUT : r < 0.82F ? Air.GRAB : Air.SWOOP;
+            next = r < 0.08F ? Air.CIRCLE : r < 0.28F ? Air.HOVER : r < 0.55F ? Air.RUN_OUT : r < 0.78F ? Air.GRAB : Air.SWOOP;
         } while (next == prev);
         this.air = next;
         this.side = this.random.nextBoolean() ? 1 : -1;
         switch (next) {
-            case CIRCLE -> this.airLeft = 50 + this.random.nextInt(40);
+            case CIRCLE -> {
+                this.airLeft = 40 + this.random.nextInt(30);
+                this.shots = 1 + this.random.nextInt(2);
+            }
             case HOVER -> {
-                this.airLeft = 100;
-                this.shots = 2 + this.random.nextInt(2);
+                this.airLeft = 90;
+                this.shots = 3 + this.random.nextInt(2);
                 this.orbit = Math.toDegrees(Math.atan2(this.getZ() - t.getZ(), this.getX() - t.getX()));
             }
             case RUN_OUT -> {
@@ -328,7 +349,7 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
         }
         this.dust(sl, 2.0);
         this.airTicks = 0;
-        this.airLength = 440 + this.random.nextInt(260);
+        this.airLength = 360 + this.random.nextInt(200);
         this.air = Air.CIRCLE;
         this.airLeft = 30;
         this.side = this.random.nextBoolean() ? 1 : -1;
