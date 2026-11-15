@@ -74,6 +74,7 @@ public final class ConstructRenderer<T extends Construct> extends GeoEntityRende
         e.registerEntityRenderer(DwemerConstructs.SPHERE_PRIME.get(), c -> new ConstructRenderer<>(c, "sphere_prime", 1.0f, 0.6f));
         e.registerEntityRenderer(DwemerConstructs.SPIDER_QUEEN.get(), c -> new ConstructRenderer<>(c, "spider_queen", 1.0f, 1.0f));
         e.registerEntityRenderer(DwemerConstructs.STEAM_BALLISTA.get(), c -> new ConstructRenderer<>(c, "steam_ballista", 1.3f, 0.8f));
+        e.registerEntityRenderer(DwemerConstructs.BOLT_THROWER.get(), c -> new ConstructRenderer<>(c, "bolt_thrower", 0.8f, 0.6f));
         e.registerEntityRenderer(DwemerConstructs.ARBITER.get(), c -> new ConstructRenderer<>(c, "arbiter", 0.68f, 0.8f));
         e.registerEntityRenderer(DwemerConstructs.BRASS_ROLLER.get(), c -> new ConstructRenderer<>(c, "brass_roller", 1.0f, 0.5f));
     }

@@ -25,6 +25,8 @@ public final class DwemerConstructs {
             () -> EntityType.Builder.of(SpiderQueen::new, MobCategory.MONSTER).sized(1.8f, 1.9f).clientTrackingRange(10).build("spider_queen"));
     public static final RegistryObject<EntityType<SteamBallista>> STEAM_BALLISTA = TYPES.register("steam_ballista",
             () -> EntityType.Builder.of(SteamBallista::new, MobCategory.MONSTER).sized(1.3f, 1.4f).clientTrackingRange(10).build("steam_ballista"));
+    public static final RegistryObject<EntityType<BoltThrower>> BOLT_THROWER = TYPES.register("bolt_thrower",
+            () -> EntityType.Builder.of(BoltThrower::new, MobCategory.MONSTER).sized(0.95f, 1.0f).clientTrackingRange(10).build("bolt_thrower"));
     public static final RegistryObject<EntityType<Arbiter>> ARBITER = TYPES.register("arbiter",
             () -> EntityType.Builder.of(Arbiter::new, MobCategory.MONSTER).sized(1.2f, 2.8f).clientTrackingRange(10).build("arbiter"));
     public static final RegistryObject<EntityType<BrassRoller>> BRASS_ROLLER = TYPES.register("brass_roller",
@@ -42,6 +44,7 @@ public final class DwemerConstructs {
         e.put(SPHERE_PRIME.get(), SpherePrime.attributes().build());
         e.put(SPIDER_QUEEN.get(), SpiderQueen.attributes().build());
         e.put(STEAM_BALLISTA.get(), SteamBallista.attributes().build());
+        e.put(BOLT_THROWER.get(), BoltThrower.attributes().build());
         e.put(ARBITER.get(), Arbiter.attributes().build());
         e.put(BRASS_ROLLER.get(), BrassRoller.attributes().build());
     }
