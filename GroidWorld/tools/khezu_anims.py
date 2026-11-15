@@ -494,7 +494,6 @@ def reactions():
                              'tail': B((0, 0), (df, -16), (df + 0.25, 8), (3.4, 4)), 'chest': B((0, 0), (2.5, 0), (2.8, -5), (3.1, 1), (3.4, 0)),
                              'lh_j0': B((0, 0), (df, -30)), 'rh_j0': B((0, 0), (df + 0.1, -40)),
                              'w_open': B((0, 0), (0.4, 1), (3.4, 1)), 'w_raise': B((0, 0), (0.4, 40), (df, 14), (3.4, -6))})
-    r['death'] = r['g_death']
     return r
 
 
@@ -1006,7 +1005,7 @@ def attacks():
     mk(a, 'tail_whip', 2.0, 0.95, tail_whip(0.95, 2.0))
     mk(a, 'stamp', 2.0, 0.8, stamp(0.8, 2.0))
     mk(a, 'belly_flop', 2.8, 1.35, belly_flop(1.35, 2.8))
-    mk(a, 'leap', 2.6, 0.85, leap(0.85, 2.6))
+    mk(a, 'arc_leap', 2.6, 0.85, leap(0.85, 2.6))   # ours; the mod's own 'leap' (Static Leap) stays
     mk(a, 'rush', 1.4, 1.0, rush(1.0, 1.4))
     mk(a, 'spit', 2.2, 0.95, spit(0.95, 2.2))
     for nm, d in (('g_hop_l', -1), ('g_hop_r', 1), ('g_hop_b', 0)):
@@ -1014,20 +1013,6 @@ def attacks():
     mk(a, 'nova', 4.0, 2.9, nova(2.9, 4.0))
     mk(a, 'shield', 3.2, 1.9, shield(1.9, 3.2))
     mk(a, 'cyclone', 3.4, 1.4, cyclone(1.4, 3.4))
-    wa = act(5.5, wild_assault(5.5))
-    wa.bones['khezuremaster'] = wa.bones.get('khezuremaster', {})
-    for k in list(wa.bones['khezuremaster'].get('scale', {})):
-        pass
-    wa.key('khezuremaster', 'scale', 0.0, [1, 1, 1])
-    for t, v in ((1.0, 1), (1.04, 0), (1.25, 1), (4.0, 1)):
-        wa.key('khezuremaster', 'scale', t, [v, v, v])
-    src = json.load(open(ANIM))['animations']
-    srcwa = src.get('khezuwildassault_src', src.get('khezuwildassault', {}))
-    for b in FX:   # the source's own shadow ring, falling bolts and crash column
-        if b in srcwa.get('bones', {}):
-            wa.bones[b] = srcwa['bones'][b]
-    a['khezuwildassault'] = wa
-    HITS[P + 'khezuwildassault'] = 4.75 / 5.5
     # the dash's own run: low, the neck stretched ahead, the wings swept back like an arrow
     def rr(c, t, p):
         stretch(c, t, 0.55)
@@ -1051,13 +1036,25 @@ def build(groups=GROUPS):
     return out
 
 
+REPLACED = ['idle', 'walk']   # only the stand and the gait (planted IK): the originals are kept beside as <name>_src
+SRC_GEO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs/rig_src/khezuremaster.geo.json')        # the model before tools/rerig.py
+SRC_ANIM = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs/rig_src/khezuremaster.animation.json')   # the mod's own clips
+RETARGET = ['body', 'neck', 'head', 'rightarm', 'leftarm', 'rightleg', 'leftleg', 'tail', 'tail2', 'tail3']   # reparented or re-pivoted by the re-rig
+KEEP = ['khezuattack1', 'khezuattack2', 'khezuattack3', 'khezuattack4', 'khezuprojectile', 'khezuwildassault', 'leap', 'death', 'khezuroar', 'sleep', 'spawn']   # the mod's own, kept
+OLD = ['g_claw_l', 'g_claw_r', 'g_bite_low', 'g_headbutt', 'g_kick_l', 'g_kick_r', 'g_tail_l', 'g_tail_r', 'g_hip_l', 'g_hip_r', 'g_stomp', 'g_rear_slam', 'g_spin', 'g_pounce',
+       'g_hop_slam', 'g_double_slam', 'g_tail_slam']   # our older generic generated set (not the mod's), replaced by its own
+
 if __name__ == '__main__':
     clips = build()
-    if '--check' in sys.argv:
+    if '--names' in sys.argv:
+        print(' '.join(k for k in clips if k not in KEEP))
+    elif '--check' in sys.argv:
         br.check(N, clips, [k for k in ('walk', 'g_prowl', 'g_trot', 'g_gallop', 'run', 'g_back') if k in clips])
     elif '--hits' in sys.argv:
         for k, v in sorted(HITS.items()):
             print('%-40s %.3f' % (k, v))
     else:
-        n = br.write(ANIM, clips, hidden=FX)
-        print('wrote', n, 'clips')
+        br.start_from_source(SRC_ANIM, ANIM, OLD)
+        n = br.write(ANIM, clips, keep_names=REPLACED, hidden=FX)
+        k = br.write_originals(ANIM, SRC_ANIM, SRC_GEO, GEO, RETARGET, KEEP)
+        print('wrote', n, 'clips (+%d of the mod\'s own, retargeted)' % k)

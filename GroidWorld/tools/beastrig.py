@@ -1076,3 +1076,25 @@ def shift_tracks(src_clip, bones, shift, length):
                         nk['%.4f' % max(0.0, t)] = v
             out[b][ch] = nk
     return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------ keeping the mod's own clips
+# Owner rule (2026-11-15): the originals are never replaced; ours are added beside them. A generator starts from the mod's own animation file and puts
+# the originals back onto the re-rigged model (retarget), then writes its own clips. docs/beasts/BEAST_PLAYBOOK.md "The two owner rules".
+
+def start_from_source(src_anim, anim, drop=()):
+    """The output file starts as the mod's own (every original back), minus the names in `drop` (our own older generated clips)."""
+    import shutil
+    shutil.copy(src_anim, anim)
+    data = json.load(open(anim))
+    for k in [k for k in data['animations'] if k in drop or k.startswith('zz_')]:
+        del data['animations'][k]
+    json.dump(data, open(anim, 'w'), separators=(',', ':'))
+
+
+def write_originals(anim, src_anim, src_geo, dst_geo, retarget_bones, keep, fps=40):
+    """The mod's own clips in `keep`, made to look the same on the re-rigged model, written under their own names."""
+    src = json.load(open(src_anim))['animations']
+    kept = {k: retarget(src_geo, dst_geo, src[k], retarget_bones, fps=fps) for k in keep if k in src}
+    write(anim, kept, keep_names=[], hidden=())
+    return len(kept)
