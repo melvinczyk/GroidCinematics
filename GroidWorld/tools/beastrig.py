@@ -22,7 +22,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
-FPS = 12          # loops: keys a second
+FPS = 30          # loops: keys a second (12 until 0.265: a 0.8 s walk had 10 keys a cycle and the limbs stepped 90 degrees between them)
 FPS_ACT = 20      # one-shots: keys a second (they play at the move tempo)
 
 
@@ -222,13 +222,16 @@ class Beast:
         end = target
         for i in range(len(bs) - 1, 1, -1):
             a = ang(segs[i]) + (meta if i == len(bs) - 1 else 0.0)   # the paw stays as the ground has it, whatever the body does
+            f = getattr(leg, '_free', 0.0)
+            if f > 0 and i == len(bs) - 1:   # GROID 0.265: a paw LIFTED off the ground (a swipe, a kick) does not hold itself flat against the swinging limb (it spun 150 degrees):
+                a = a + wrap((ang(segs[i]) + (acc_parent - rest_parent)) - a) * f   # it rides the body's own turn instead
             want[i] = a
             end = sub(end, (length(segs[i]) * math.cos(a), length(segs[i]) * math.sin(a)))
         if len(bs) == 1:
             return {}
         L1, L2 = length(segs[0]), length(segs[1])
         d = sub(end, hip)
-        dist = max(abs(L1 - L2) + 1e-3, min(length(d), L1 + L2 - 1e-3))
+        dist = max(abs(L1 - L2) + 0.3 * min(L1, L2), min(length(d), L1 + L2 - 1e-3))   # GROID 0.265: a knee cannot fold flat (the swing folded Blangonga's leg through 190 degrees)
         a_ = (L1 ** 2 - L2 ** 2 + dist ** 2) / (2 * dist)
         h = math.sqrt(max(0.0, L1 ** 2 - a_ ** 2))
         u = (d[0] / max(1e-6, length(d)), d[1] / max(1e-6, length(d)))
@@ -240,6 +243,13 @@ class Beast:
             knee = min(cands, key=lambda k: length(sub(k, rk)))
         else:
             knee = min(cands, key=lambda k: k[1] * (1 if leg.bend == 'fwd' else -1) * self.facing * -1)
+        # GROID 0.265 (owner: the limbs spaz): near a straight leg the two knee solutions are close and the choice can flip from key to key (the shin through
+        # -169 degrees and back in 0.06 s). Hysteresis: once a clip has started, the solution nearest the PREVIOUS knee (relative to the hip) wins.
+        pk = getattr(leg, '_pk', None)
+        if pk is not None:
+            rel = lambda k: (k[0] - hip[0], k[1] - hip[1])
+            knee = min(cands, key=lambda k: length(sub(rel(k), pk)))
+        leg._pk = (knee[0] - hip[0], knee[1] - hip[1])
         want[0] = ang(sub(knee, hip))
         want[1] = ang(sub(end, knee))
         # absolute angles to per-bone deltas (each bone turns its segment; its child inherits)
@@ -478,6 +488,49 @@ class Clip:
         k = self.bones.setdefault(bone, {}).setdefault(ch, {}).setdefault('%.4f' % t, [0.0, 0.0, 0.0])
         k[axis] = round(k[axis] + val, 3)
 
+    def unwrap(self):
+        """Rotation keys continuous in time: an IK solve returns an angle in (-180, 180], so a limb passing 180 degrees jumped from -155 to 169 between two
+        keys and GeckoLib turned it 324 degrees the long way round (owner, 2026-11-15: the limbs spaz). Every axis of every rotation channel is shifted by
+        whole turns so no step between keys exceeds 180 degrees (our clips are dense: an intended spin is many small steps)."""
+        for chs in self.bones.values():
+            rot = chs.get('rotation')
+            if not isinstance(rot, dict):
+                continue
+            ts = sorted(rot, key=float)
+            for a in range(3):
+                off = 0.0
+                prev = None
+                for t in ts:
+                    v = rot[t][a] + off
+                    if prev is not None:
+                        d = v - prev
+                        if abs(d) > 180:
+                            shift = -360.0 * round(d / 360.0)
+                            v += shift
+                            off += shift
+                    rot[t][a] = round(v, 3)
+                    prev = v
+
+    LIMB_KEYS = ('arm', 'leg', 'hand', 'foot', 'toe', 'wing', 'finger', 'claw')
+
+    def limit_limbs(self, rate=1400.0):
+        """A limb bone never turns faster than `rate` degrees a second between two keys (0.265): what an IK branch flip leaves (a shin through 170 degrees in one key) becomes a quick
+        swing over a few keys instead of a whip. Forward pass per channel; real swings (a walk's thigh turns ~300 degrees a second, a blow's snap ~1,200) are untouched."""
+        for bone, chs in self.bones.items():
+            if not any(k in bone.lower() for k in self.LIMB_KEYS) or bone.startswith('specialfx'):
+                continue
+            rot = chs.get('rotation')
+            if not isinstance(rot, dict):
+                continue
+            ts = sorted(rot, key=float)
+            for a in range(3):
+                for i in range(1, len(ts)):
+                    dt = max(1e-3, float(ts[i]) - float(ts[i - 1]))
+                    lim = rate * dt
+                    d = rot[ts[i]][a] - rot[ts[i - 1]][a]
+                    if abs(d) > lim:
+                        rot[ts[i]][a] = round(rot[ts[i - 1]][a] + (lim if d > 0 else -lim), 3)
+
     def json(self):
         return {'loop': True if self.loop else False, 'animation_length': round(self.length, 4),
                 'bones': {b: {ch: (_sorted_keys(keys) if isinstance(keys, dict) else keys) for ch, keys in chs.items()} for b, chs in self.bones.items()}}
@@ -549,11 +602,31 @@ def stride_for(beast, bps, length, duty):
     return bps * duty * length * 16.0 / beast.draw
 
 
+def _stride_check(beast, length, bps, duty, lift):
+    """A stance that slides the foot further back than the leg can reach makes the solver swing the thigh through 150 degrees and flip the knee (the limbs spaz:
+    Blangonga's 1-block legs on a 2.3-block stride). Warn when the stance travel (px) is over 1.25 x the leg's own length, or the lift over 45% of it."""
+    import sys as _s
+    try:
+        leg = beast.legs[0]
+        seg = [beast.piv(b) for b in leg.bones]
+        reach = sum(math.hypot(seg[i + 1][0] - seg[i][0], seg[i + 1][1] - seg[i][1]) for i in range(len(seg) - 1)) or 16.0
+    except Exception:
+        return
+    stride = bps * duty * length * 16.0 / max(1e-6, beast.draw)
+    if stride > 1.25 * reach or lift > 0.45 * reach:
+        _s.stderr.write('WARNING gait: stance travel %.0f px / lift %.0f px on a leg %.0f px long (cycle %.2f s at %.1f b/s): shorten the cycle to <= %.2f s, lift <= %.0f\n'
+                        % (stride, lift, reach, length, bps, 1.25 * reach * beast.draw / (16.0 * bps * duty), 0.45 * reach))
+
+
 def gait(beast, length, bps, duty, lift, offsets, *, back=False, drop=0.0, lean=0.0, bob=1.4, roll=4.0, head_low=0.0, tail_amp=5.0,
          tail_lift=0.0, flex=0.0, jaw=0.0, limp=None, extra=None, fore_duty=1.0, spine=0.0):
     """A stepping loop. offsets: {leg name: phase} (a lateral walk: LH 0, LF .25, RH .5, RF .75; a trot: LH+RF 0, RH+LF .5; a gallop: rotary).
     flex: the spine's flex at a gallop (chest and hips pitching against each other, degrees). limp: a leg's name: it spares it."""
     c = Clip(length)
+    for _lg in beast.legs:
+        _lg._pk = None   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._free = 0.0
+    _stride_check(beast, length, bps, duty, lift)
     stride = stride_for(beast, bps, length, duty)
     n = max(24, int(round(length * FPS)))   # at least 24 keys a cycle: a fast gait's short stance must fall on keys (a 0.36 s sprint had 4)
     for i in range(n + 1):
@@ -625,7 +698,7 @@ def stand(beast, c, t, crouch=0.0, shift=0.0, breathe=1.0, rate=1.0, lean=0.0, f
     1 its right); the spine arched (+ up) and bent (+ to its right) where it has a pelvis; breathing (the ribs swell: the back rises).
     Returns the breath (-1..1)."""
     br = math.sin(2 * math.pi * rate * t / 3.2)
-    hb = -crouch + 0.5 * br * breathe
+    hb = -crouch - getattr(beast, 'base_crouch', 0.0) + 0.5 * br * breathe
     a = arch + (0.8 * br * breathe if beast.pelvis else 0.0)
     chest3 = (1.2 * br * breathe + (a if beast.pelvis else 0.0), bend if beast.pelvis else 0.0, 0.0)
     pel3 = (-a, -bend, 0.0) if beast.pelvis else (0, 0, 0)
@@ -669,6 +742,8 @@ def tail_sway(beast, c, t, amp=4.0, rate=0.18, lift=0.0, lag=0.12):
 
 def idle(beast, length, fn):
     c = Clip(length)
+    for _lg in beast.legs:
+        _lg._pk = None   # the knee choice starts fresh each clip (hysteresis inside it)
     n = max(2, int(round(length * FPS)))
     for i in range(n + 1):
         t = length * i / n
@@ -686,6 +761,8 @@ def act(beast, length, beats, loop=False, extra=None):
     tail tailp; per leg '<leg>_y' '<leg>_z' (paw offset px) '<leg>_r' (heel/hand roll, deg) '<leg>_j0' '<leg>_j1'.. (extra bend, deg);
     'b:<bone>:x|y|z' (any bone, degrees) and 'p:<bone>:x|y|z' (any bone's position, px); 'rootroll' 'rootpitch' 'rootx' 'rooty'."""
     c = Clip(length, loop=loop)
+    for _lg in beast.legs:
+        _lg._pk = None   # the knee choice starts fresh each clip (hysteresis inside it)
 
     def v(name, t):
         return ease_keys(beats.get(name, ()), t)
@@ -695,7 +772,7 @@ def act(beast, length, beats, loop=False, extra=None):
     anchors = {}
     for i in range(n + 1):
         t = length * i / n
-        hb, hz, shift, lean = -v('crouch', t), v('hipz', t), v('shift', t), v('lean', t)
+        hb, hz, shift, lean = -v('crouch', t) - getattr(beast, 'base_crouch', 0.0), v('hipz', t), v('shift', t), v('lean', t)   # base_crouch (px): legs never fully straight, off the IK singularity
         arch, bend, curl = v('arch', t), v('bend', t), v('curl', t)   # the spine (a pelvis): + arched up, + bent to its right, + curled to its right
         if beast.pelvis:   # a twist or a roll goes through the whole spine, not the trunk as one block
             bend += 0.6 * v('twist', t)
@@ -763,7 +840,17 @@ def act(beast, length, beats, loop=False, extra=None):
             if air > 0.6:
                 anchors[leg.name] = hip[1] + off[1]
             base = (max(ground[0], ground[0] + (hang[0] - ground[0]) * air), ground[1] + (hang[1] - ground[1]) * air)
-            tgt = (base[0] + v(leg.name + '_y', t), base[1] + v(leg.name + '_z', t))
+            oy, oz = v(leg.name + '_y', t), v(leg.name + '_z', t)
+            if not hasattr(leg, '_reach'):
+                pv = [beast.piv(b) for b in leg.bones]
+                leg._reach = sum(math.hypot(pv[i + 1][0] - pv[i][0], pv[i + 1][1] - pv[i][1]) for i in range(len(pv) - 1)) or 16.0
+            ft = max(0.0, min(1.0, (oy - 2.0) / 6.0))   # lifted more than 2 px: the paw stops holding itself flat, eased in and out (at most 0.2 a key: no pop)
+            pf = getattr(leg, '_free', 0.0)
+            leg._free = pf + max(-0.2, min(0.2, ft - pf))
+            mag = math.hypot(oy, oz)
+            if mag > 0.3 * leg._reach:   # GROID 0.265: a paw lifted or thrown further than the limb can fold or stretch makes the solver flip (the arms and legs spin): its offset is capped at 60% of the limb's own length
+                oy, oz = oy * 0.3 * leg._reach / mag, oz * 0.3 * leg._reach / mag
+            tgt = (base[0] + oy, base[1] + oz)
             d = beast.ik(leg, tgt, car, -math.radians(v(leg.name + '_r', t)) * 0.8, r3)
             key_leg(beast, c, leg, t, d)
             for j, b in enumerate(leg.bones):
@@ -855,6 +942,9 @@ def write(anim_path, clips, keep='_src', keep_names=None, hidden=()):
                 if hb not in c.bones:
                     c.key(hb, 'scale', 0.0, [0, 0, 0])
                     c.key(hb, 'scale', c.length, [0, 0, 0])
+        if isinstance(c, Clip):
+            c.unwrap()
+            c.limit_limbs()
         j = c.json() if isinstance(c, Clip) else c
         if name in A and name + keep not in A and (keep_names is None or name in keep_names) and not name.startswith('g_'):
             A[name + keep] = A[name]

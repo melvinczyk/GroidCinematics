@@ -136,6 +136,28 @@ have to keep them in a V position the entire time... you didn't bend the legs mo
 - **Aggression** is `BeastKit.pace(class, min, max)` (ticks between moves, a quarter of it is used) and each move's weight: a heavy beast still presses (Basarios 14-40).
 - Procedures that hit the player check `BeastDamage.reaches` from the beast's middle: radius + 2.6 for claws and slams, +3.2 for charges.
 
+## The limb spaz: five causes, all fixed in `beastrig.py` (0.265; owner: "arms spin like crazy in hip_check, back_kick, frost_hook")
+
+The planted-foot `--check` only judges the STANCE; the swing and every blow were never audited, and five different bugs hid there. **`tools/beast_jerk_audit.py`
+(the largest limb-bone step between two keys; `--gen <generator>` audits in memory, `<fam>/<model>` a written file; FAIL over 85 degrees) is now a gate for every
+beast: nothing ships with a FAIL.** What it found, in the order found:
+1. **Angle wraps.** The IK returns angles in (-180, 180]: -155 then 169 in two keys made GeckoLib turn the limb 324 degrees the long way. `Clip.unwrap` (in `write`)
+   and `tools/unwrap_anims.py` make every rotation channel continuous and put every clip of one bone and axis on the same branch (BeastPose mixes clips linearly).
+2. **Knee branch flips.** Near a straight leg the two knee solutions are close and the choice flipped key to key. `Beast.ik` keeps the solution nearest the previous
+   key's (hysteresis, reset per clip).
+3. **A stride longer than the leg.** Khezu's walk numbers on Blangonga's 16 px legs: 40 px of stance travel. The thigh swung 150 degrees to hold the planted foot.
+   `gait()` now warns (`stance travel X px on a leg Y px`); rule: cycle length <= 20 px / (16 x speed x duty) and lift <= 45% of the leg (`_g` in a generator).
+4. **Folding the leg flat and standing it straight.** The swing brought the ankle closer to the hip than the knee can fold (the shin went to 190 degrees): the IK now keeps
+   a minimum ankle distance (`|L1-L2| + 0.3 min(L1, L2)`). A fully straight leg is a singularity (a 2 px lift swings a short thigh 45 degrees): `Beast.base_crouch` (px) keeps
+   every `act` and `stand` pose slightly bent (Blangonga 4); paw offsets are capped at 60% of the limb's length; a LIFTED paw (a swipe, a kick) stops holding itself flat
+   against the swinging limb (it spun 150 degrees): it rides the body's turn, eased in and out.
+5. **Whatever is left: a rate limit.** `Clip.limit_limbs` (and `unwrap_anims.py`): a limb bone never turns faster than 1,400 degrees a second between keys, so a flip becomes a quick
+   swing. Loop clips are keyed at 30 a second now (`FPS`, was 12).
+*Order after every generation:* generator -> `unwrap_anims.py` -> `beast_paw_scan` -> `bb_ground_fix.py` (our names) -> `unwrap_anims.py` -> `beast_jerk_audit.py <model>` ->
+`--check` -> sheets. `unwrap_anims.py` touches only beast files (other mobs' wings flap faster than the limit). **Beasts generated before this (Arzuros, Barioth, Khezu,
+Basarios, Nargacuga) had their files repaired by `unwrap_anims.py` but were not regenerated: regenerate each with the fixed library (set `N.base_crouch`, fit the
+gaits to the leg length: see Blangonga) when time allows.**
+
 ## The 20 fps look: a GeckoLib bug, found and fixed in 0.260 (owner: "all the beasts look like they are on 20 fps")
 
 Not the keyframe count. `GeoRenderer.render` (GeckoLib 4.8.4) calls `preApplyRenderLayers(..., packedLight, packedLight, packedOverlay)`: **the layer's
@@ -171,7 +193,7 @@ Arzuros (0.259) went wrong in ways this file, ANIMATION_STYLE and MOB_ART alread
 4. Copy the closest sibling generator; delete every control for a part this beast lacks; **retune speed, drop and spine to this body**; remove duplicated helper defs.
 5. `--check` until every gait plants at its speed with nothing under; set `BeastGait` to the measured speeds.
 6. Additions with `pp()`; stand-ups from the source's poses (`raw_clip`); a counterweight tail; real things (`BlockProp`, `M3hFx`) for effects; 2+ signature attacks.
-7. Generator -> `beast_paw_scan` -> `bb_ground_fix --passes 5` on OUR clip names only (`--names`) -> `--check` -> `beast_range_audit` -> sheets (side, front).
+7. Generator -> `unwrap_anims.py` -> `beast_paw_scan` -> `bb_ground_fix --passes 5` on OUR clip names only (`--names`) -> `unwrap_anims.py` -> `--check` -> `beast_range_audit` -> sheets (side, front).
 8. Wire: kit keeps the original moves and adds ours under new names, procedures keep running (`OWNS_FIGHT = false` or no stand-down), zones to the new bones,
    no `extend(brawl(...))` (its clips are gone), drop the old Hunt `moves(...)`.
 9. Test on the bridge: respawn, resistance 3, force every move, then a 60 s free fight counting hp drops; `grep Exception`.

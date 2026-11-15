@@ -3412,10 +3412,12 @@
 3	Frost Claws
 2	Frost Hook
 3	Frost Hook L
+1	Frost Pin
 3	Frost Pounce
 1	Frost Slam
 3	Frost Spike Line
 1	Frost Stomp
+1	Frostbite Flurry
 1	Frostvein attack slow
 1	Frostvein movement slow
 1	Full bar
@@ -3453,6 +3455,7 @@
 1	Give me a moment. Looking far makes me flicker.
 1	Give me some room.
 1	Giving to friends
+1	Glacier Cage
 1	Glacier Line
 1	Glacier Roll
 1	Glad I amuse you.
@@ -6162,6 +6165,7 @@
 1	Snow Fling
 1	Snow Pounce
 2	Snowball Fling
+1	Snowball Roll
 1	So many villagers. If one says 'hrm' at me again I'll flicker.
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
@@ -14806,6 +14810,7 @@
 1	frost_hook
 1	frost_hook_l
 1	frost_mote_particle
+1	frost_pin
 2	frost_seer
 2	frost_sentinel
 5	frost_shard
@@ -14819,6 +14824,7 @@
 1	frost_ward
 1	frost_wolf
 8	frostbite
+1	frostbite_flurry
 1	frostbite_projectile
 1	frostbitten_golem
 1	frostling
@@ -15408,6 +15414,7 @@
 1	givve
 1	glacial
 1	glacial_anvil
+1	glacier_cage
 1	glacier_hall
 1	glacier_line
 1	glacier_roll
@@ -18371,7 +18378,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-477	left_arm
+478	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -22289,7 +22296,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-489	right_arm
+491	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -23585,6 +23592,7 @@
 2	snow_queen
 1	snow_spotters
 1	snowball
+1	snowball_roll
 1	snowflake_hand_particle
 1	snowflake_particle
 2	snowflake_spider

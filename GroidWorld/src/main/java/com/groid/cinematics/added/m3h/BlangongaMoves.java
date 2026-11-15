@@ -55,6 +55,43 @@ public final class BlangongaMoves {
         }
     }
 
+    /** Snowball Roll: the lump it rolled is hurled: one big packed-snow mass along a lead on its prey, bursting into snow where it lands. */
+    public static void snowball(Mob mob) {
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        LivingEntity t = mob.getTarget();
+        Vec3 from = BeastKit.zone(mob, "right_arm");
+        if (t == null || from == null) return;
+        Vec3 to = t.position().add(t.getDeltaMovement().scale(12)).add(0, 0.8, 0).subtract(from);
+        Vec3 v = new Vec3(to.x / 16.0, 0.32 + to.y / 16.0, to.z / 16.0);
+        BlockProp.debris(level, mob, Blocks.SNOW_BLOCK.defaultBlockState(), from, v, 2.6F);
+        level.playSound(null, mob.blockPosition(), SoundEvents.SNOW_BREAK, SoundSource.HOSTILE, 2.0F, 0.5F);
+    }
+
+    /** Glacier Cage: a ring of ice spears rises round its prey, then a tighter one: standing still is a freeze, running through one is a hit. */
+    public static void cage(Mob mob) {
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        LivingEntity t = mob.getTarget();
+        if (t == null) return;
+        Vec3 c = t.position();
+        thud(level, mob.position(), 1.1F);
+        double[] radius = {5.5, 3.2};
+        int[] count = {12, 8};
+        for (int ring = 0; ring < 2; ring++) {
+            final int k = ring;
+            BeastKit.later(level, 2 + ring * 10, () -> {
+                if (!mob.isAlive()) return;
+                double off = level.random.nextDouble() * Math.PI;
+                for (int i = 0; i < count[k]; i++) {
+                    double a = (i + off) * Math.PI * 2 / count[k];
+                    Vec3 p = c.add(Math.cos(a) * radius[k], 0, Math.sin(a) * radius[k]);
+                    BlockPos g = ground(level, p.x, c.y, p.z);
+                    if (g != null) BlockProp.icePillar(level, mob, new Vec3(p.x, g.getY() + 1, p.z), 0.9F, 30);
+                }
+                hurtNear(level, mob, c, radius[k], BeastDamage.Move.SPIKE, 0.3, 0.4);
+            });
+        }
+    }
+
     /** Blizzard Spin: three rings of shattered ice thrown out of the spin, each wider. */
     public static void blizzard(Mob mob) {
         if (!(mob.level() instanceof ServerLevel level)) return;

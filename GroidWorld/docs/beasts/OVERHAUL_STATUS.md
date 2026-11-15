@@ -45,6 +45,8 @@ Written 2026-11-15 at the end of the first overhaul session (0.258-0.264). Read 
 
 ## Known open problems (found, not fixed)
 
+- **Regenerate Arzuros, Barioth, Khezu, Basarios, Nargacuga with the fixed `beastrig` (0.265 limb-spaz causes: playbook "The limb spaz"):** their files were repaired in place (angle wraps unwrapped, limb rate limit 1,400 deg/s) but their gaits/blows were generated with legs that stand straight and strides longer than the leg. Run `beast_jerk_audit.py <model>` on each; set `N.base_crouch`; fit gait lengths to the leg (`gait()` warns).
+- **Not yet seen in game after the angle-wrap repair (0.265):** every generated file was rewritten by `unwrap_anims.py`; confirm walks, runs and attacks look right on each beast (a 360-degree limb whip should be gone).
 - Leaps not yet measured for `.air(...)`: Nargacuga pounce, Tetsucabra, Zamtrios, Uragaan, Rhenokaika, Blangonga (the clip flips the root, no y track), Plesioth. The roar procedures' own leaps (`M3hCombat.leap(mob, 0.8)`) are untouched.
 - Idle and reaction clips measure 2-9 px under at a foot or forearm corner in `bb_ground_fix --check` (a front sheet looks fine: judged foot tilt, not proven). Barioth's roll loops graze 18 px.
 - ~15-20% of fight ticks "glide" (clip cannot keep up) after hops and leaps (`/groid beast gaitlog`, `GLIDE`).
