@@ -1,4 +1,4 @@
-1054	
+1051	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2084,7 +2084,7 @@
 2	AimD
 2	AimY
 3	Air
-2	Air Fireballs
+2	Air Fireball
 1	Air. Some more air. You wanted more than air?
 5	AirClock
 2	AirborneTicks
@@ -2284,7 +2284,7 @@
 2	BORED
 1	BREATHE
 1	Back
-1	Back Hop
+3	Back Hop
 1	Back Kick L
 1	Back Kick R
 3	Back Press
@@ -2301,8 +2301,8 @@
 1	Back-hop Quills
 1	Back. That was the void's idea, not mine.
 1	Back. What did I miss?
+1	Backstep Fireball
 30	Backupperleg
-2	Backwing Shot
 1	Bad lore tooltip file in {}
 1	Badly. Ask me about the insult count.
 2	Bank
@@ -2351,7 +2351,7 @@
 3	Belly Charge
 2	Belly Crush
 1	Belly Drop
-4	Belly Flop
+5	Belly Flop
 1	Belly Roll
 3	Belly Slam
 1	Below 1 makes him tankier without changing his health bar, which is
@@ -2371,9 +2371,9 @@
 1	Big, loud, and lethal. I'll hover at the back, glowing in encouragement.
 1	Binder. Paper cuts are very effective on those.
 1	Bing! That's my laugh. Bing.
-9	Bite
-3	Bite L
-4	Bite R
+11	Bite
+2	Bite L
+2	Bite R
 2	BiteCooldown
 2	BiteDamageApplied
 2	BiteSoundPlayed
@@ -2389,6 +2389,7 @@
 1	Blacksmith
 1	Blacksmith: up to 
 1	Blade Cyclone
+1	Blade Spin
 1	BlangongAttackTimer
 2	Blangonga
 8	BlangongaAttackTimer
@@ -2396,7 +2397,7 @@
 7	BlangongaLeapTimer
 5	BlangongaLeapTimerATK
 7	BlangongaWATimer
-2	Blaze Sweep
+2	Blaze Down
 1	Blazing Edict
 1	Blazing. Past the point where a plain rider comes. If he sends one now, it's the Pale Rider.
 1	BlazingEdictHandler
@@ -2555,6 +2556,7 @@
 3	Charged
 1	Charger
 1	Charges down a line it marks on the floor.
+2	Charging Bite
 1	Chatting again, then. Idle talk is back.
 1	Chest
 1	Chests and your stuff
@@ -2697,6 +2699,7 @@
 1	Crops are great. They never talk back.
 1	Crossing worlds won't lose it. It's following.
 2	Crown Breaker
+1	Crown Inferno
 1	Crownwheel Pursuit
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
 2	CrushingGravityCooldownTicks
@@ -3275,6 +3278,7 @@
 1	Family? Not that I know. You're the nearest thing.
 1	Fancy. I'm proud. I think. It's the warm feeling.
 1	Fancy. {me} wears whatever's on the floor.
+1	Fang Charge
 5	Fang Rush
 1	Farming! Peaceful. Suspiciously peaceful.
 1	Farron Greatsword Damage
@@ -3322,13 +3326,14 @@
 1	Fine. You could say sorry, you know.
 3	Fingers
 1	Finish what is left
-5	Fire Breath
+6	Fire Breath
 1	Fire falls across the room; watch the rings.
 1	Fire! Out of it. I've put a ward on you.
 1	FireFall2
 1	FireFallMega2
-3	Fire_ball
+2	Fire_ball
 4	Fireball
+2	Fireball Barrage
 3	Fireball Spit
 1	Fireball incoming! Hit it back or hide!
 1	Fireball speed in blocks per tick. 2.5 is 50 blocks per second.
@@ -3345,6 +3350,7 @@
 1	First blood: 
 1	Fishing is just waiting with extra steps.
 1	Fishing. The one hobby where waiting is winning.
+1	Flame Backflip
 1	Flame waves and fire pillars cast with the spear never hurt players.
 2	Flames
 2	FlashProgress
@@ -3392,6 +3398,7 @@
 2	From
 1	From your armory
 30	Frontupperleg
+3	Frost Claws
 2	Frost Pounce
 1	Frost Slam
 3	Frost Spike Line
@@ -3432,6 +3439,7 @@
 1	Give me a moment. Looking far makes me flicker.
 1	Give me some room.
 1	Giving to friends
+1	Glacier Roll
 1	Glad I amuse you.
 1	Glass
 28	GlimmerEcho
@@ -3968,6 +3976,7 @@
 1	Heh. I thought that was funny, too.
 1	Heh. What's funny? ...I was listening. Mostly.
 2	Held
+2	Hellfire Rain
 1	Hello again! I'm glad.
 1	Hello again.
 1	Hello again. Miss me? ...No? Okay.
@@ -4069,7 +4078,7 @@
 1	Hind Kick
 1	Hind Kick L
 1	Hind Kick R
-3	Hip Check
+5	Hip Check
 2	Hip Check L
 2	Hip Check R
 1	His army is 
@@ -4122,8 +4131,8 @@
 1	Honestly? Best human I've had. Don't let it go to your head.
 1	Honestly? I can barely look at you.
 1	Hoofbeats. Far off. Heading for you and nobody else. Keep moving.
-1	Hop L
-1	Hop R
+3	Hop L
+3	Hop R
 1	Horn Ram
 2	Horn Rush
 1	Horns to the %s. His army is up and walking.
@@ -4134,6 +4143,7 @@
 1	Hot. Fewer of his, please, if you can spare them.
 1	Hot. Watch the ceilings, the lava and the ghasts. In that order.
 1	Hounds! They have your scent. Put your back to a wall.
+2	Hover Gale
 1	Hover.
 2	HoverY
 1	How deeply Devoured Vitality bites, 1 to 5.
@@ -4395,10 +4405,12 @@
 3	IV
 1	IX
 1	Ice Colossus
-2	Ice Pounce
+3	Ice Pounce
+1	Ice Roll
 1	Ice Sentinel
 1	Ice Sentinel,Fire Gargoyle,Herobrine,Notch,Null,Entity 303,Naeus,BlackBone
 3	Ice Shard Barrage
+1	Ice Shards
 3	Ice Wave
 2	IceSpike
 7	Id
@@ -4444,6 +4456,7 @@
 1	Infernal Dragon armor
 1	Infernal Dragon armor (burnt)
 3	InfernalCooldown
+1	Inferno Breath
 1	Inferno Ring
 1	Initial data exceeds buffer
 1	Input range min cannot equal max
@@ -5090,6 +5103,7 @@
 1	Nearly. Finish it before it re-forms around you.
 1	Nearly. Then there's what it was locking.
 26	Neck
+1	Neck Snap
 25	Neck2
 27	Neck3
 8	Need 
@@ -5551,6 +5565,7 @@
 1	Pale Rider, felled. Whatever he sends next, it'll have heard about that.
 1	Pale Rider. Bigger, meaner, and it brings hounds. Find open ground and don't ever stand still.
 1	Pale Rider: it tears more with everything, roars sooner, and the world goes dark when it's sent. It lifts again; don't panic.
+1	Pale Stamp
 2	Palette
 1	Panic
 3	PartHealths
@@ -5589,6 +5604,7 @@
 1	Percent of the weapon's own hit (its damage with every buff, from the holder's last few swings with it) that every blow of this move deals: 
 1	Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.
 2	PeriodSeconds
+1	Permafrost Quake
 3	Permafrost Slam
 4	Persecution
 1	Phantom Procession
@@ -5609,7 +5625,7 @@
 1	Pillar height must be 1..27
 3	Pillars
 2	Pin Bite
-1	Pin and Maul
+2	Pin and Maul
 1	Pipeline state
 2	Pitch
 1	Pixels around the crosshair kept clear of the radar trace. 0 turns it off.
@@ -5738,6 +5754,7 @@
 1	Rain for %s more. Fun fact: I don't get wet.
 1	Rain. The torches don't like it, and neither do I.
 1	Raise it if you have remodelled him with longer segments, lower it for a denser
+3	Rake Combo
 3	Rake L
 3	Rake R
 10	Rakoth
@@ -5762,6 +5779,7 @@
 1	Realm Warden armor
 1	Realm blow x1 (RealmFight.strike)
 1	Reanimation. Watch for what he raises.
+1	Rear Crash
 1	Rear Slam
 2	Rec
 1	Recommended: view-distance 12+.
@@ -5930,6 +5948,7 @@
 1	SUBJECT .......... 
 1	SW
 1	SWIFT
+2	Sabre Stab
 2	Saddled
 2	Said
 1	Said some things. I remember them all.
@@ -6044,6 +6063,7 @@
 1	Shiny! Keep it. No, really. It's yours.
 1	Shiny. I'm shinier, but fine.
 2	Shock Rush
+1	Shock Shield
 6	ShokWave
 1	Shoot
 1	Shop
@@ -6083,6 +6103,9 @@
 1	Skipped.
 1	Skipping laser pattern {}: {}
 5	Skrythe
+1	Sky Dive
+2	Sky Grab
+2	Sky Scorch
 2	SkyFire
 1	SlainDevourerBefore
 2	Slam Quake
@@ -6109,6 +6132,7 @@
 1	Sneak-use: difficulty
 1	Sneaking. Who from?
 1	Snipers: find them.
+1	Snow Fling
 2	Snowball Fling
 1	So many villagers. If one says 'hrm' at me again I'll flicker.
 1	Soft landings. Remember who did that.
@@ -6232,7 +6256,7 @@
 1	Still thinking about what you said.
 2	StoleWeather
 1	Stomach's rumbling. 
-12	Stomp
+13	Stomp
 1	Stomp L
 2	Stomp1
 2	Stomp2
@@ -6326,10 +6350,10 @@
 23	Tail
 4	Tail Cyclone
 2	Tail Flip
-3	Tail Hammer
+4	Tail Hammer
 1	Tail Impale
-4	Tail Lash
-8	Tail Slam
+6	Tail Lash
+9	Tail Slam
 3	Tail Spike Fan
 4	Tail Spin
 2	Tail Spin II
@@ -6338,7 +6362,8 @@
 1	Tail Swing
 2	Tail Swipe L
 1	Tail Swipe R
-4	Tail Whip
+2	Tail Swoop
+5	Tail Whip
 2	Tail Whip L
 2	Tail Whip R
 2	Tail Whirl
@@ -6355,6 +6380,7 @@
 1	Talk to the wall. It has better manners.
 2	Talking to me
 2	Talon Dive
+1	Talon Pounce
 1	Target dimensions/attachments
 1	Target entity is not an Abyssal Corrupter.
 1	Target range min cannot equal max
@@ -6842,7 +6868,7 @@
 1	Throne's Grasp
 1	Through! Portals make me fizz.
 1	ThrownItemEntity.getStack() failed for entityType={} entityId={} err={}
-2	Thunder Bolts
+3	Thunder Bolts
 2	Thunder Flip
 3	Thunder Nova
 2	Thunder Orbs
@@ -7165,6 +7191,7 @@
 1	Which item? Say 'how do I craft an iron pickaxe'.
 1	Which of the great beasts' lairs the world makes. Off, no new one is made in land not yet made;
 1	While you were away you lost: 
+1	Whip Bite
 1	Whisper
 2	Whisper (
 1	Whisper (%s) took %.1f s for %.1f s of speech.%s
@@ -7182,6 +7209,7 @@
 1	WhisperSamplingStrategy
 1	White. Clean. A bit ghosty. Fine.
 1	White. I look like a wisp from a storybook.
+1	Whiteout Pounce
 4	Who
 1	Whoa, hold still. Patching.
 1	Whoa, whoa. Take this. Then be careful.
@@ -7197,7 +7225,11 @@
 1	Why, do you want to ask them yourself? They have a mouth.
 1	Wide water. I don't swim, I hover. Differently.
 29	Wing
-3	Wing Slam
+1	Wing Clap
+1	Wing Cyclone
+1	Wing Gale
+1	Wing Rake
+4	Wing Slam
 19	Wing2
 19	Wing3
 29	Wing4
@@ -8700,7 +8732,7 @@
 6	air_topple_start
 3	air_wing_break_left
 3	air_wing_break_right
-1	airborne
+2	airborne
 3	airflow
 1	aisle
 2	aj.lothran_boss_test_1.disable_command_keyframes
@@ -9256,8 +9288,8 @@
 1	anjanath.geo.json
 1	anjanath_no_nostril
 2	anka.
-1	ankleleft
-1	ankleright
+2	ankleleft
+2	ankleright
 2	annihilate
 1	annihilating
 1	annihilation pursuer
@@ -10171,12 +10203,13 @@
 1	back_step
 2	back_step_1
 2	back_step_2
-2	backflip
+4	backflip
 4	background
 1	background_core_lasers
 2	backhand
 1	backhop_quills
 3	backslash
+2	backstep_fireball
 1	backstory
 1	backup
 3	backups
@@ -10251,9 +10284,9 @@
 1	bariothattack1,bariothattack2,bariothattack3,bariothattack4,bariothattack5,bariothattack6,bariothprojectile,bariothroar,bariothwildassault,leap
 2	bariothattack2
 2	bariothattack3
-3	bariothattack4
+2	bariothattack4
 2	bariothattack5
-3	bariothattack6
+2	bariothattack6
 2	bariothprojectile
 1	bariothrageremastertexture
 1	bariothremaster.animation.json
@@ -10479,6 +10512,7 @@
 1	bellows_forge
 3	belly
 1	belly_drop
+1	belly_flop
 3	belly_flop_end
 3	belly_flop_mega_crash
 3	belly_flop_mega_leap
@@ -10634,6 +10668,7 @@
 9	blade
 1	blade_cyclone
 3	blade_draw
+1	blade_spin
 2	blade_whirl
 9	blades
 1	blango_wa_hitbox
@@ -10784,10 +10819,10 @@
 1	boar_hurt
 1	bob
 23	bod
-404	body
+411	body
 1	body 
 1	body.
-6	body2
+7	body2
 1	bodyDetailDistanceScale
 1	bodyGlow
 1	bodyGlow in the common config turns the outline off entirely.
@@ -10976,7 +11011,7 @@
 1	breakdanc
 4	breakdance
 1	breaking progression. When true, any sufficiently strong entity whose
-17	breath
+19	breath
 4	breathEnd
 1	breath_azazel
 3	breath_forward
@@ -11480,8 +11515,8 @@
 2	chargeHit
 3	chargeLeft
 6	charge_end
-1	charge_run
-4	charge_running
+2	charge_run
+3	charge_running
 7	charge_start
 1	charge_stop
 1	charge_up
@@ -11531,7 +11566,7 @@
 1	ches
 1	chesed
 2	chess
-44	chest
+46	chest
 2	chest_beat
 1	chest_r1
 2	chestplate
@@ -12095,6 +12130,7 @@
 1	crown_creak
 1	crown_death
 1	crown_hurt
+2	crown_inferno
 1	crown_lash
 1	crown_moss
 2	crown_pulse
@@ -12355,6 +12391,7 @@
 1	cya
 7	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
+1	cyclone
 1	d27a6b94-1e03-48c5-b9d8-6a4f0e3c1a77
 1	da
 1	dagger
@@ -14194,6 +14231,7 @@
 2	fan
 1	fancy_smoke_%d
 1	fang_cave
+1	fang_charge
 5	far
 1	far out: 
 1	far view: viewing 
@@ -14481,7 +14519,6 @@
 4	flame_wave
 1	flamed_upgrade_smithing_template
 1	flank_boost
-1	flap(fly_overlay)
 3	flapping
 3	flare
 1	flarevein
@@ -14523,18 +14560,25 @@
 1	fly_P2
 1	fly_angry
 1	fly_attack
-2	fly_backwards
+2	fly_barrage
 3	fly_bite
-1	fly_idle
-3	fly_land
+2	fly_blaze
+2	fly_dive
+2	fly_fire
+2	fly_gale
+1	fly_glide
+2	fly_grab
+2	fly_hellfire
+1	fly_hover
+5	fly_land
+2	fly_scorch
 3	fly_start
-2	fly_stomp
+2	fly_tail
 1	flyattack
 5	flying
 1	flying-buzz-saw
 1	flying2
 1	flying_attack
-2	flying_blaze_around
 1	flying_charge_controller
 1	flying_saw
 1	flying_squirrel_nuts
@@ -14714,6 +14758,7 @@
 3	frost
 2	frost_bolt
 1	frost_charge
+1	frost_claws
 1	frost_mote_particle
 2	frost_seer
 2	frost_sentinel
@@ -14821,7 +14866,7 @@
 1	g_circle_r
 1	g_claw_combo
 1	g_claw_combo=Bear Swipes
-2	g_claw_combo=Frost Claws
+1	g_claw_combo=Frost Claws
 1	g_claw_combo=Ice Claws
 1	g_claw_combo=Pincer Pair
 1	g_claw_combo=Twin Rake
@@ -14835,7 +14880,7 @@
 4	g_down_struggle
 2	g_drink
 1	g_eat
-14	g_enrage_roar
+15	g_enrage_roar
 3	g_exhausted
 2	g_fall
 2	g_fist
@@ -14843,9 +14888,8 @@
 2	g_flinch
 1	g_flinch_
 1	g_flip_slam
-2	g_flip_slam=Backflip Tail
+1	g_flip_slam=Backflip Tail
 1	g_flip_slam=Barrel Roll
-1	g_flip_slam=Ice Roll
 1	g_flip_slam=Shadow Backflip
 7	g_gallop
 1	g_get_up
@@ -14855,8 +14899,9 @@
 1	g_headbutt
 1	g_hip_l
 1	g_hip_r
-1	g_hop_l
-1	g_hop_r
+1	g_hop_b
+2	g_hop_l
+2	g_hop_r
 1	g_hop_slam
 1	g_hop_slam=Belly Drop
 1	g_hop_slam=Belly Flop
@@ -14872,24 +14917,25 @@
 2	g_idle_breathe
 1	g_idle_coil
 1	g_idle_groom_tail
-1	g_idle_hiss
+2	g_idle_hiss
 1	g_idle_howl
 2	g_idle_lash
 1	g_idle_listen
 2	g_idle_look
 2	g_idle_paw
+1	g_idle_preen
 3	g_idle_rain
 2	g_idle_shake
 1	g_idle_sit
 2	g_idle_sniff
 1	g_idle_stretch
-1	g_idle_sway
+2	g_idle_sway
 1	g_idle_yawn
 1	g_kick_l
 1	g_kick_r
-7	g_knockdown
+8	g_knockdown
 3	g_land
-1	g_last_stand
+2	g_last_stand
 3	g_limp
 1	g_limp_
 1	g_limp_fore_l
@@ -14908,9 +14954,7 @@
 1	g_lunge_bite=Horn Snap
 2	g_lunge_bite=Jaw Lunge
 1	g_lunge_bite=Mud Snap
-1	g_lunge_bite=Neck Snap
 1	g_lunge_bite=Night Lunge
-1	g_lunge_bite=Sabre Lunge
 1	g_lunge_bite=Shark Lunge
 1	g_lunge_bite=Tusk Lunge
 2	g_lunge_bite=Water Snap
@@ -14939,13 +14983,11 @@
 1	g_tail_slam=Fin Slam
 1	g_tail_slam=Lava Tail
 1	g_tail_slam=Rock Tail
-1	g_tail_slam=Tail Crack
 2	g_tail_slam=Tail Crash
 1	g_tail_slam=Tail Guillotine
 1	g_tail_slam=Tail Smash
 2	g_tail_slam=Tail Splash
 1	g_tail_slam=Tail Swat
-1	g_tail_slam=Tail Sweep Down
 1	g_tail_slam=Tail Whack
 7	g_toward
 2	g_trip
@@ -14982,7 +15024,7 @@
 1	gait_lift
 1	gait_swing
 1	gaitlog
-8	gale
+10	gale
 1	gallery
 2	gallop
 1	galloping
@@ -15328,6 +15370,8 @@
 1	glacial
 1	glacial_anvil
 1	glacier_hall
+1	glacier_line
+1	glacier_roll
 1	glacier_slide
 1	glacier_warden
 1	glad (?:youre|you are|i have you|i met you|youre here|youre with me)
@@ -16502,7 +16546,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-974	head
+983	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16787,10 +16831,10 @@
 3	hint
 1	hints
 158	hip
-3	hip_check
+5	hip_check
 1	hip_r1
 1	hip_r2
-14	hips
+17	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
@@ -16871,9 +16915,9 @@
 1	hoof_strike
 5	hook
 5	hop
-5	hop_back
-2	hop_l
-2	hop_r
+6	hop_back
+3	hop_l
+3	hop_r
 1	horizon
 3	horizon_dive
 2	horizon_impact
@@ -17188,9 +17232,11 @@
 1	ice_crack
 1	ice_cream
 1	ice_key2
+1	ice_roll
 3	ice_sentinel
 4	ice_shard
 1	ice_shard_particle
+1	ice_shards
 7	ice_spike
 1	ice_spike_marker
 2	ice_spikes
@@ -17357,6 +17403,7 @@
 1	infernal_draugr
 1	infernal_overlord
 5	inferno
+2	inferno_breath
 1	inferno_ring
 1	infernum_energy
 4	infinity
@@ -17606,7 +17653,7 @@
 1	jade_barroth_snowball
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
-394	jaw
+395	jaw
 2	jaw0
 2	jaw1
 2	jaw2
@@ -17869,9 +17916,9 @@
 1	khezu_wa_hitbox
 2	khezuattack1
 2	khezuattack2
-3	khezuattack3
-3	khezuattack4
-3	khezuprojectile
+2	khezuattack3
+2	khezuattack4
+2	khezuprojectile
 1	khezurageremastertexture
 1	khezuremaster.animation.json
 1	khezuremaster.geo.json
@@ -18280,7 +18327,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-455	left_arm
+465	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -18327,7 +18374,7 @@
 2	left_horn2
 8	left_item
 345	left_knee
-429	left_leg
+433	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -18373,7 +18420,7 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-192	left_wing
+200	left_wing
 193	left_wing1
 114	left_wing2
 2	left_wing3
@@ -18406,6 +18453,9 @@
 1	leftwingfinger
 1	leftwingmembrane1
 1	leftwingmembrane3
+1	leftwingmembrane5
+1	leftwingmembrane7
+1	leftwingtalon
 3	leg
 13	leg-1
 13	leg1
@@ -18534,6 +18584,8 @@
 1	leviathan_wake
 1	leviathan_wake_short
 1	lewd
+1	lfttoeleft
+1	lfttoeright
 2	lg
 2	lib
 1	libvosk.dll
@@ -19602,6 +19654,8 @@
 3	middle3
 4	middle_breath
 1	mide
+1	midtoeleft
+1	midtoeleft2
 1	might
 1	mimic_spring
 9	min
@@ -20370,15 +20424,16 @@
 5	nearest
 1	nearly
 1	nearly all
-437	neck
+442	neck
 279	neck1
-107	neck2
+109	neck2
 101	neck3
 1	neck4
 1	neck_1
 1	neck_2
 1	neck_3
 2	neck_down
+1	neck_snap
 1	neckdown
 3	nectra
 1	nectra_ability
@@ -20774,7 +20829,7 @@
 1	notifyOnOutdatedDefaults
 1	notifying
 2	notyet
-15	nova
+16	nova
 12	now
 1	now reset themselves
 1	nth_fire
@@ -21230,7 +21285,7 @@
 1	pearls
 1	peckish
 2	peel
-34	pelvis
+35	pelvis
 6	pendingDay
 4	penitent
 1	peony
@@ -21242,6 +21297,7 @@
 1	perform
 1	performs the Eagle Drop
 1	peril
+1	permafrost_quake
 2	permanent
 1	permanenteffects.txt
 2	permanently
@@ -21356,7 +21412,7 @@
 1	pin this
 1	pin this spot
 1	pin_bite
-1	pin_maul
+2	pin_maul
 11	pincer
 2	pinch
 10	ping
@@ -21525,7 +21581,7 @@
 11	potion
 1	potion's
 1	potions
-18	pounce
+19	pounce
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
@@ -21784,6 +21840,7 @@
 3	raise_shield
 2	raised
 6	rake
+1	rake_combo
 1	rake_dive
 5	rakoth
 2	rakoth_enrage
@@ -21883,6 +21940,7 @@
 4	reap_right
 1	reaper_descent
 7	rear
+1	rear_crash
 2	rear_slam
 1	rebirth
 2	rebuild
@@ -22120,6 +22178,8 @@
 4	rhenokaikaroar
 2	rhenokaikawildassault
 5	rhenotheme
+1	rhttoeleft
+1	rhttoeright
 5	rhyza
 2	rhyza_backslash
 2	rhyza_claw
@@ -22179,7 +22239,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-466	right_arm
+476	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -22228,7 +22288,7 @@
 2	right_horn2
 49	right_item
 345	right_knee
-417	right_leg
+421	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3
@@ -22278,7 +22338,7 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-193	right_wing
+201	right_wing
 192	right_wing1
 113	right_wing2
 2	right_wing3
@@ -22311,6 +22371,9 @@
 1	rightwingfinger
 1	rightwingmembrane1
 1	rightwingmembrane3
+1	rightwingmembrane5
+1	rightwingmembrane7
+1	rightwingtalon
 1	rigs/skarrn.json
 1	rim_
 1	rime_cloak
@@ -22454,6 +22517,7 @@
 12	roll
 1	roll,quill_call,lure,burrow
 3	roll_end
+1	roll_loop
 3	roll_start
 6	rolledDay
 1	roller_wall
@@ -22525,7 +22589,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-41	run
+43	run
 1	run along
 2	run charge attack
 1	run_end
@@ -22566,9 +22630,10 @@
 9	running_to_thrust
 3	runs
 1	rupture
-17	rush
+18	rush
 1	rush_charge
 1	rush_dust
+1	rush_run
 2	rx
 2	ry
 2	rz
@@ -22593,6 +22658,7 @@
 1	saber_boomerang
 1	saber_dash
 1	sabre
+1	sabre_stab
 1	sack
 1	sacraphague_attack
 1	sacraphague_idle
@@ -22915,7 +22981,7 @@
 1	shelterer
 1	sheltervenom
 1	shes
-12	shield
+13	shield
 2	shield_bash
 2	shield_cast
 2	shield_idle
@@ -23158,6 +23224,7 @@
 12	sky
 2	skyWheel
 1	sky_crush
+2	sky_dive
 1	sky_flash
 7	sky_lance
 1	sky_lightning
@@ -23456,6 +23523,7 @@
 2	snort
 3	snow
 1	snow_carry
+1	snow_fling
 2	snow_queen
 1	snow_spotters
 1	snowball
@@ -23859,7 +23927,7 @@
 1	spinning_trail_rotation
 1	spirit
 1	spiritcaller
-9	spit
+10	spit
 3	spit_bug
 1	spit_bug_disrespect
 1	spit_bug_hurt
@@ -23931,7 +23999,7 @@
 1	stalhrim
 4	stall
 1	stalwart
-1	stamp
+2	stamp
 1	stampede_pack
 3	stance
 1	stanch
@@ -24047,7 +24115,7 @@
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
-61	stomp
+62	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
@@ -24401,20 +24469,21 @@
 1	tag that
 1	tagging
 5	tags
-425	tail
+433	tail
 14	tail*
 4	tail0
 1	tail0_r1
 395	tail1
 10	tail1_anchor
 1	tail1_r1
+1	tail1b
 1	tail1horizontal
 1	tail1rot
-1	tail1vertical
 412	tail2
 10	tail2_anchor
-2	tail2_b
+4	tail2_b
 1	tail2_r1
+1	tail2b
 1	tail2rot
 398	tail3
 10	tail3_anchor
@@ -24441,18 +24510,18 @@
 1	tail_4
 1	tail_5
 6	tail_anchor
-2	tail_b
+4	tail_b
 1	tail_base
 6	tail_cut
 6	tail_flail_l
 6	tail_flail_r
-11	tail_hammer
+12	tail_hammer
 2	tail_impale
 1	tail_lash_back
 4	tail_left
-6	tail_mid
+8	tail_mid
 4	tail_right
-6	tail_slam
+8	tail_slam
 1	tail_slap
 4	tail_spike
 1	tail_spike_fan
@@ -24464,8 +24533,8 @@
 10	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-36	tail_tip
-2	tail_whip
+44	tail_tip
+5	tail_whip
 1	tailfin1
 1	tailfin2
 11	tails
@@ -24487,7 +24556,7 @@
 1	take note of this
 1	take out
 1	taken_mult
-10	takeoff
+12	takeoff
 1	takes off
 1	takes to the sky
 1	taking the goal sends the hunter to the noise (mode 
@@ -26801,6 +26870,7 @@
 1	which way is north
 3	while
 1	whip
+1	whip_bite
 1	whips
 4	whirl
 1	whisk
@@ -26816,6 +26886,7 @@
 1	whispy
 6	white
 1	white_tulip
+1	whiteout
 10	who
 1	who am i
 1	who are you
@@ -26883,15 +26954,17 @@
 1	wing2
 9	wing_action
 8	wing_buffet
+1	wing_clap
 12	wing_flap
 1	wing_grab
 15	wing_gust
 1	wing_left2
 1	wing_left3
+1	wing_rake
 1	wing_right2
 1	wing_right3
 11	wing_shear
-1	wing_slam
+2	wing_slam
 3	wing_slap
 3	wing_stretch
 1	wing_sweep
@@ -26904,7 +26977,7 @@
 1	winged.animation.spawn
 2	winged_attack
 1	winged_attack2
-2	wings
+1	wings
 1	winning_raid_1
 6	wins
 4	wip
