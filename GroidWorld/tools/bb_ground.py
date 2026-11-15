@@ -24,6 +24,8 @@ def low():
 
 def main():
     model, clips = sys.argv[1], [bb_beast.full(sys.argv[1], c) for c in sys.argv[2:]]
+    have = json.load(open(bb_kotm.paths(model)[1]))['animations']
+    clips = [c for c in clips if c in have]   # a beast has only its own hunt moves
     bb_kotm.open_model(model, anims=clips)
     bb_kotm.pose('__rest__', 0)
     rest = low()

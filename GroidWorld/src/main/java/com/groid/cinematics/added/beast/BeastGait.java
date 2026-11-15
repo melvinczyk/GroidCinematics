@@ -171,6 +171,7 @@ public final class BeastGait {
     private static final Map<Entity, String> CLIP = new WeakHashMap<>();
     /** Dev: log each movement clip change on the client ({@code /groid beast gaitlog}). */
     public static volatile boolean LOG;
+    private static final Map<Entity, String> VIS = new WeakHashMap<>();
 
     /**
      * GROID (the Hunt): the movement clip it is on and how far into it (seconds, as a string), on either side, so the hit zones step with the legs:
@@ -223,11 +224,19 @@ public final class BeastGait {
                 st[10] = 0;
             }
             st[10] += rate(e) / 20.0;
+            if (LOG && e.level().isClientSide()) {   // dev: what is on screen (the move if one plays, else the gait), each change
+                String vis = "empty".equals(BeastParts.playing(e)) ? c : BeastParts.playing(e);
+                if (!vis.equals(VIS.get(e))) {
+                    VIS.put(e, vis);
+                    org.apache.logging.log4j.LogManager.getLogger("gait").info("[visclip] " + e.getId() + " t" + e.tickCount + " " + vis.substring(vis.lastIndexOf('.') + 1));
+                }
+            }
             if (LOG && e.level().isClientSide() && "empty".equals(BeastParts.playing(e))) {   // dev: every tick the legs show, and whether they keep up
                 double bps = Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0, r = rate(e);
                 boolean glide = bps > 0.8 && (r >= 2.39 || r <= 0.41 || c.endsWith("idle") || c.contains("g_idle"));
-                org.apache.logging.log4j.LogManager.getLogger("gait").info(String.format(java.util.Locale.ROOT, "[gaittick] %d %s %.1f %.2f%s", e.getId(),
-                        c.substring(c.lastIndexOf('.') + 1), bps, r, glide ? " GLIDE" : ""));
+                double mv = Math.toDegrees(Math.atan2(-(e.getX() - st[4] + 1e-9), e.getZ() - st[5] + 1e-9));
+                org.apache.logging.log4j.LogManager.getLogger("gait").info(String.format(java.util.Locale.ROOT, "[gaittick] %d %s %.1f %.2f%s yRot %.0f body %.0f head %.0f st0 %.3f st1 %.3f", e.getId(),
+                        c.substring(c.lastIndexOf('.') + 1), bps, r, glide ? " GLIDE" : "", Mth.wrapDegrees(e.getYRot()), Mth.wrapDegrees(e.yBodyRot), Mth.wrapDegrees(e.getYHeadRot()), st[0], st[1]));
             }
         }
     }
@@ -288,7 +297,7 @@ public final class BeastGait {
     public static PlayState gait(Mob e, AnimationState<?> event) {
         Gait g = of(e);
         if (g == null) return PlayState.STOP;
-        String hd = e.isDeadOrDying() ? Hunt.death(e) : null;   // GROID: the Hunt's death, held
+        String hd = e.isDeadOrDying() && g.death() == null ? Hunt.death(e) : null;   // GROID: the Hunt's death, held (a beast with its own keeps it)
         if (hd != null) return event.setAndContinue(RawAnimation.begin().thenPlayAndHold(hd));
         if (e.isDeadOrDying() && g.death() != null) return event.setAndContinue(RawAnimation.begin().thenPlay(g.death()));
         return loop(event, clipName(e, g, state(e)));

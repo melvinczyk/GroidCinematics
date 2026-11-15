@@ -35,8 +35,12 @@ public class BeastMoveControl extends MoveControl {
         double len = p == null ? this.mob.getBbWidth() * 2 : p.front() + p.back();
         float turn = (float) Mth.clamp(70.0 / len, 2.5, 8.0);
         float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+        float off = Math.abs(Mth.wrapDegrees(yaw - this.mob.getYRot()));
         this.mob.setYRot(this.rotlerp(this.mob.getYRot(), yaw, turn));
-        this.mob.setSpeed((float) (this.speedModifier * this.mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
+        // GROID (the Hunt): a big body slows to come round: past 40 degrees off its nose it eases toward a walk-in-place turn (its turning clips),
+        // instead of orbiting its goal at full speed with its turn capped (it circled a player 14 blocks off and never closed)
+        double k = !Hunt.enabled(this.mob) || off < 40 ? 1.0 : Math.max(0.2, Math.cos(Math.toRadians(Math.min(85, off))) * 1.3);
+        this.mob.setSpeed((float) (this.speedModifier * k * this.mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
         BlockPos pos = this.mob.blockPosition();
         BlockState state = this.mob.level().getBlockState(pos);
         VoxelShape shape = state.getCollisionShape(this.mob.level(), pos);

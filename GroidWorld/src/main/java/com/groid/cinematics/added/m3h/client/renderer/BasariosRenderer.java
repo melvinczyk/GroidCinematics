@@ -14,6 +14,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class BasariosRenderer extends GeoEntityRenderer<BasariosEntity> {
    public BasariosRenderer(EntityRendererProvider.Context renderManager) {
       super(renderManager, new BasariosModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 2.8F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 

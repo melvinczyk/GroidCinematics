@@ -37,8 +37,11 @@ def paws(r):
 
 
 def torso(r):
-    """The bone that carries body, neck and head but not the legs (a crouch sinks it between them), else the body."""
-    return r.get('torso') or r.get('body')
+    """The bone that carries body, neck and head but not the legs (a crouch sinks it between them), else the body. None where the legs hang off
+    the body itself (the M3H rigs): lowering it would sink the feet into the ground, so a crouch there bends the knees only."""
+    if r.get('torso'):
+        return r['torso']
+    return None if r.get('legs_under') else r.get('body')
 
 
 def trunk(r):
@@ -505,44 +508,76 @@ def h_gallop(r, L):
 # ------------------------------------------------------------------------------------------------------------------- the hunt's attacks (quadrupeds)
 # hit fractions (of the clip's length) are in ATTACK_HITS: the kit's moves use them
 
-FLIP = 1
-TUCK = 40
-
-
-def h_flip_slam(r, L=2.0):
-    """The flip: it crouches, springs up and over in a forward flip, and slams down back-first on the spot ahead (hit 0.62)."""
+def h_flip_slam(r, L=1.25, axis='x', way=1, height=1.0):
+    """The flip (hit 0.62): a crouch, a spring, one whole turn in the air and a crash down on the spot. {@code axis} 'x' head over tail ({@code way} 1
+    forward, -1 a backflip), 'z' a barrel roll to one side; {@code height} of the spring. Keys are fractions of L, so the hit stays at 0.62."""
     a = A(L)
     S = r['S']
-    crouch = lambda t: env(t, [(0, 0), (0.4, 1), (0.55, 0), (L, 0)])
-    rise = lambda t: env(t, [(0, 0), (0.5, 0), (0.85, 1), (1.12, 0.95), (1.25, 0), (L, 0)])
-    flip = lambda t: env(t, [(0, 0), (0.55, 0), (1.25, 1), (L, 1)])
-    land = lambda t: env(t, [(0, 0), (1.2, 0), (1.25, 1), (1.6, 0.6), (L, 0)])
-    cy = r.get('cy', 20 * S)   # the body's middle above the root's pivot (model px): the flip turns about it, not about the feet
+    f = lambda x: x * L
+    crouch = lambda t: env(t, [(0, 0), (f(0.2), 1), (f(0.28), 0), (L, 0)])
+    rise = lambda t: env(t, [(0, 0), (f(0.26), 0), (f(0.42), 1), (f(0.56), 0.95), (f(0.62), 0), (L, 0)])
+    flip = lambda t: env(t, [(0, 0), (f(0.27), 0), (f(0.62), 1), (L, 1)])
+    land = lambda t: env(t, [(0, 0), (f(0.6), 0), (f(0.62), 1), (f(0.8), 0.6), (L, 0)])
+    cy = r.get('cy', 20 * S)
     th = lambda t: math.radians(360 * flip(t))
-    a.pos(trunk(r), lambda t: R(0, -2.0 * S * crouch(t) + 14 * S * rise(t) + cy * (1 - math.cos(th(t))), -3 * S * flip(t) + FLIP * cy * math.sin(th(t))))
-    a.rot(trunk(r), lambda t: R(360 * flip(t) * (1 if flip(t) < 0.999 else 0) + 0, 0, 0))
+    lift = lambda t: -2.0 * S * crouch(t) + 14 * S * height * rise(t) + cy * (1 - math.cos(th(t)))
+    if axis == 'z':
+        a.pos(trunk(r), lambda t: R(way * cy * math.sin(th(t)), lift(t), 0))
+        a.rot(trunk(r), lambda t: R(0, 0, way * 360 * flip(t) * (1 if flip(t) < 0.999 else 0)))
+    else:
+        a.pos(trunk(r), lambda t: R(0, lift(t), -3 * S * way * flip(t) + way * cy * math.sin(th(t))))
+        a.rot(trunk(r), lambda t: R(way * 360 * flip(t) * (1 if flip(t) < 0.999 else 0), 0, 0))
     for bone, low, s, front in legs(r):
-        a.rot(bone, lambda t, f=front: R((-30 if f else 30) * rise(t) + 10 * land(t), 0, 0))
+        a.rot(bone, lambda t, fr=front: R((-30 if fr else 30) * rise(t) + 10 * land(t), 0, 0))
         a.rot(low, lambda t: R(40 * crouch(t) + 30 * rise(t)))
     a.rot(r.get('neck'), lambda t: R(20 * crouch(t) - 20 * rise(t) + 18 * land(t), 0, 0))
     a.rot(r.get('jaw'), lambda t: R(36 * land(t)))
+    tuck = lambda t: env(t, [(0, 0), (f(0.3), 0), (f(0.47), -1), (f(0.54), -1), (f(0.58), 1), (f(0.72), 1), (f(0.85), 0), (L, 0)])
     for i, tb in enumerate(r['tail']):
-        a.rot(tb, lambda t, i=i: R(-20 * rise(t) + TUCK * env(t, [(0, 0), (0.6, 0), (0.95, -1), (1.08, -1), (1.16, 1), (1.45, 1), (1.7, 0), (L, 0)]) + 14 * land(t), 0, 0))   # tucked through the flip
+        a.rot(tb, lambda t, i=i: R(-20 * rise(t) + 40 * tuck(t) + 14 * land(t), 0, 0))
     return flat_paws(a, r)
 
 
-def h_double_slam(r, L=2.2):
-    """Rears up on its hind legs and brings both forepaws down, twice, the second harder (hits 0.45 and 0.78)."""
+def h_hop_slam(r, L=1.4, height=1.0, belly=True):
+    """A leap straight up and a crash down flat on the belly (or the chest, {@code belly} False), limbs splayed (hit 0.58): the heavy beasts' drop."""
     a = A(L)
     S = r['S']
-    rear = lambda t: env(t, [(0, 0), (0.6, 1), (0.95, -0.4), (1.25, 0.9), (1.68, -0.6), (1.9, -0.4), (L, 0)])
-    a.rot(torso(r) if r.get('torso') else r.get('body'), lambda t: R(-28 * UP(rear(t)) + 6 * DN(rear(t)), 0, 0))
-    a.pos(torso(r), lambda t: R(0, 6 * S * UP(rear(t)) - 1.0 * S * DN(rear(t)), 1.5 * S * UP(rear(t))))
+    f = lambda x: x * L
+    crouch = lambda t: env(t, [(0, 0), (f(0.22), 1), (f(0.3), 0), (L, 0)])
+    rise = lambda t: env(t, [(0, 0), (f(0.28), 0), (f(0.42), 1), (f(0.56), 0.4), (f(0.58), 0), (L, 0)])
+    flat = lambda t: env(t, [(0, 0), (f(0.4), 0), (f(0.58), 1), (f(0.8), 1), (L, 0)])
+    a.pos(trunk(r), lambda t: R(0, -2 * S * crouch(t) + 12 * S * height * rise(t) - 4 * S * flat(t), 0))
+    a.rot(trunk(r), lambda t: R((6 if belly else -10) * flat(t) - 8 * rise(t), 0, 0))
+    for bone, low, s, front in legs(r):
+        a.rot(bone, lambda t, s=s, fr=front: R((-40 if fr else 40) * flat(t), 0, s * 30 * flat(t)))
+        a.rot(low, lambda t: R(36 * crouch(t) - 10 * flat(t)))
+    a.rot(r.get('neck'), lambda t: R(-20 * rise(t) + 14 * flat(t), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(30 * flat(t)))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-16 * rise(t) + 10 * flat(t), 0, 0))
+    return flat_paws(a, r)
+
+
+def h_double_slam(r, L=2.2, hits=2, alternate=False, height=1.0):
+    """Rears and brings its forepaws down {@code hits} times, the last the hardest; {@code alternate}: one paw then the other (a pummel)."""
+    a = A(L)
+    S = r['S']
+    keys = [(0, 0)]
+    span = 0.8 / hits
+    for h in range(hits):
+        t0 = 0.1 + h * span
+        keys += [(L * (t0 + span * 0.5), 1 if h == 0 else 0.8), (L * (t0 + span * 0.85), -0.4 - 0.2 * (h == hits - 1))]
+    keys += [(L * 0.95, -0.2), (L, 0)]
+    rear = lambda t: env(t, keys)
+    tor = torso(r) or r.get('body')
+    a.rot(tor, lambda t: R(-28 * height * UP(rear(t)) + 6 * DN(rear(t)), 0, 0))
+    a.pos(torso(r), lambda t: R(0, 6 * S * height * UP(rear(t)) - 1.0 * S * DN(rear(t)), 1.5 * S * UP(rear(t))))
     for bone, low, s, front in legs(r):
         if front:
-            a.rot(bone, lambda t: R(-80 * UP(rear(t)) + 20 * DN(rear(t)), 0, 0))
+            k = (lambda t, s=s: 1.0) if not alternate else (lambda t, s=s: 1.0 if (int(t / (L * span)) % 2 == 0) == (s < 0) else 0.35)
+            a.rot(bone, lambda t, k=k: R((-80 * UP(rear(t)) + 20 * DN(rear(t))) * k(t), 0, 0))
             a.rot(low, lambda t: R(-30 * UP(rear(t))))
-            a.pos(bone, lambda t: R(0, 6 * S * UP(rear(t)), 1.5 * S * UP(rear(t))))
+            a.pos(bone, lambda t: R(0, 6 * S * height * UP(rear(t)), 1.5 * S * UP(rear(t))))
         else:
             a.rot(bone, lambda t: R(18 * UP(rear(t)), 0, 0))
             a.rot(low, lambda t: R(16 * UP(rear(t))))
@@ -553,54 +588,67 @@ def h_double_slam(r, L=2.2):
     return flat_paws(a, r)
 
 
-def h_tail_slam(r, L=1.9):
-    """Turns its back, raises its tail high over itself and hammers it straight down behind (hit 0.62)."""
+def h_tail_slam(r, L=1.9, height=1.0, side=0):
+    """Raises its tail high over itself and hammers it down behind (hit 0.55); {@code side} -1/1 brings it down across one flank instead."""
     a = A(L)
     S = r['S']
-    lift = lambda t: env(t, [(0, 0), (0.85, 1), (1.05, -0.8), (1.4, -0.5), (L, 0)])
-    a.rot(torso(r), lambda t: R(10 * UP(lift(t)) - 6 * DN(lift(t)), 0, 0))
+    f = lambda x: x * L
+    lift = lambda t: env(t, [(0, 0), (f(0.45), 1), (f(0.55), -0.8), (f(0.74), -0.5), (L, 0)])
+    tor = torso(r) or r.get('body')
+    a.rot(tor, lambda t: R(10 * UP(lift(t)) - 6 * DN(lift(t)), side * 10 * UP(lift(t)), 0))
     a.pos(torso(r), lambda t: R(0, -1.4 * S * UP(lift(t)), 0))
     for i, tb in enumerate(r['tail']):
-        a.rot(tb, lambda t, i=i: R((55 + 20 * i) * UP(lift(t)) - (30 + 12 * i) * DN(lift(t)), 0, 0))
+        a.rot(tb, lambda t, i=i: R(((55 + 20 * i) * UP(lift(t)) - (30 + 12 * i) * DN(lift(t))) * height, side * (20 + 10 * i) * DN(lift(t)), 0))
     a.rot(r.get('hips'), lambda t: R(-12 * UP(lift(t)) + 8 * DN(lift(t)), 0, 0))
     for bone, low, s, front in legs(r):
         if not front:
             a.rot(low, lambda t: R(24 * UP(lift(t))))
-    a.rot(r.get('neck'), lambda t: R(16 * UP(lift(t)), 0, 0))
+    a.rot(r.get('neck'), lambda t: R(16 * UP(lift(t)), -side * 20 * UP(lift(t)), 0))
     a.rot(r.get('head'), lambda t: R(-8 * UP(lift(t)), 0, 0))
     return flat_paws(a, r)
 
 
-def h_lunge_bite(r, L=1.3):
-    """Gathers itself and lunges, jaws wide, snapping at the end of the reach (hit 0.48)."""
+def h_lunge_bite(r, L=1.3, reach=1.0):
+    """Gathers itself and lunges, jaws wide, snapping at the end of the reach (hit 0.48); {@code reach} how far the body throws itself."""
     a = A(L)
     S = r['S']
-    c = lambda t: env(t, [(0, 0), (0.4, -1), (0.62, 1), (0.95, 0.5), (L, 0)])
-    a.pos(trunk(r), lambda t: R(0, -1.4 * S * DN(c(t)) + 1.0 * S * UP(c(t)), -6 * S * UP(c(t))))
+    f = lambda x: x * L
+    c = lambda t: env(t, [(0, 0), (f(0.31), -1), (f(0.48), 1), (f(0.73), 0.5), (L, 0)])
+    a.pos(trunk(r), lambda t: R(0, -1.4 * S * DN(c(t)) + 1.0 * S * UP(c(t)), -6 * S * reach * UP(c(t))))
     for bone, low, s, front in legs(r):
-        a.rot(bone, lambda t, f=front: R(((-40 if f else 30) * UP(c(t))) + (8 if f else -8) * DN(c(t)), 0, 0))
+        a.rot(bone, lambda t, fr=front: (R(((-40 if fr else 30) * UP(c(t))) * reach + (8 if fr else -8) * DN(c(t)), 0, 0)))
         a.rot(low, lambda t: R(30 * DN(c(t))))
     a.rot(r.get('neck'), lambda t: R(10 * DN(c(t)) + 14 * UP(c(t)), 0, 0))
     a.rot(r.get('head'), lambda t: R(-10 * UP(c(t)), 0, 0))
-    a.rot(r.get('jaw'), lambda t: R(48 * env(t, [(0, 0), (0.4, 1), (0.6, 1), (0.66, 0), (L, 0)])))
+    a.rot(r.get('jaw'), lambda t: R(48 * env(t, [(0, 0), (f(0.31), 1), (f(0.46), 1), (f(0.5), 0), (L, 0)])))
     for i, tb in enumerate(r['tail']):
         a.rot(tb, lambda t, i=i: R(10 * UP(c(t)), 0, 0))
     return flat_paws(a, r)
 
 
-def h_claw_combo(r, L=1.9):
-    """Three rakes: left, right, then a heavy left from high (hits 0.32, 0.62, 0.95)."""
+def h_claw_combo(r, L=1.9, hits=3, heavy=1.0):
+    """Rakes, alternating forelimbs, {@code hits} of them (the last at 0.62 of the clip's middle third: the kit window covers them all); {@code heavy}
+    how far each is wound up."""
     a = A(L)
     S = r['S']
-    for s, keys in ((-1, [(0, 0), (0.18, 1), (0.32, -1), (0.45, 0), (0.75, 1.2), (0.95, -1.2), (1.2, -0.4), (L, 0)]),
-                    (1, [(0, 0), (0.35, 0), (0.48, 1), (0.62, -1), (0.8, 0), (L, 0)])):
+    step = 0.85 / hits
+    for s in (-1, 1):
+        keys = [(0, 0)]
+        for h in range(hits):
+            if (h % 2 == 0) != (s < 0):
+                continue
+            t0 = 0.05 + h * step
+            keys += [(L * (t0 + step * 0.45), 1.0 * heavy), (L * (t0 + step * 0.85), -1.0 * heavy), (L * (t0 + step * 1.2), 0)]
+        keys = sorted(set((round(t, 4), v) for t, v in keys))
+        keys.append((L, 0))
         arm, fore, leg, knee, arm2, leg2 = side_bones(r, s)
         e = lambda t, k=keys: env(t, k)
         a.rot(arm, lambda t, e=e, s=s: R(-75 * UP(e(t)) + 30 * DN(e(t)), s * 18 * DN(e(t)), -s * 20 * UP(e(t))))
         a.rot(fore, lambda t, e=e: R(-40 * UP(e(t)) + 8 * DN(e(t))))
         a.pos(arm, lambda t, e=e: R(0, 1.5 * S * UP(e(t)), 0))
-    sway = lambda t: env(t, [(0, 0), (0.3, -1), (0.6, 1), (0.95, -1.3), (L, 0)])
-    a.rot(torso(r), lambda t: R(6 * abs(sway(t)), 8 * sway(t), 5 * sway(t)))
+    sway = lambda t: math.sin(math.pi * hits * t / L) * env(t, [(0, 0), (L * 0.1, 1), (L * 0.9, 1), (L, 0)])
+    tor = torso(r) or r.get('body')
+    a.rot(tor, lambda t: R(6 * abs(sway(t)), 8 * sway(t), 5 * sway(t)))
     a.rot(r.get('neck'), lambda t: R(8 * abs(sway(t)), 10 * sway(t), 0))
     a.rot(r.get('jaw'), lambda t: R(20 * abs(sway(t))))
     for i, tb in enumerate(r['tail']):
@@ -608,14 +656,37 @@ def h_claw_combo(r, L=1.9):
     return flat_paws(a, r)
 
 
+# Each beast's own versions of the hunt moves (gen_beast_anims passes STYLE[model]): which it has, and how it does them. Missing: it has none.
+# Java (HuntBeasts) names and gives a move for each clip a beast has; the hit fractions are the templates' (ATTACK_HITS).
+STYLE = {
+    'um/zinogre': {'g_flip_slam': dict(L=1.15), 'g_double_slam': dict(), 'g_tail_slam': dict(), 'g_lunge_bite': dict(), 'g_claw_combo': dict()},
+    'um/anjanath': {'g_lunge_bite': dict(L=1.6, reach=1.4), 'g_tail_slam': dict(L=2.3, height=0.7, side=1)},
+    'um/barroth': {'g_hop_slam': dict(L=1.6, height=0.7, belly=False), 'g_double_slam': dict(L=1.8, hits=1, height=0.8), 'g_tail_slam': dict(L=2.0, side=-1)},
+    'um/great_girros': {'g_lunge_bite': dict(L=0.95, reach=1.3), 'g_claw_combo': dict(L=1.3, hits=2), 'g_flip_slam': dict(L=1.1, axis='z', way=1, height=0.7)},
+    'um/great_jagras': {'g_hop_slam': dict(L=1.5, height=0.8), 'g_tail_slam': dict(L=1.7, side=1), 'g_lunge_bite': dict(L=1.2, reach=1.2)},
+    'um/jyuratodus': {'g_tail_slam': dict(L=1.7, height=1.2), 'g_lunge_bite': dict(L=1.4, reach=0.8)},
+    'um/rathalos': {'g_flip_slam': dict(L=1.3, way=-1, height=1.2), 'g_lunge_bite': dict(L=1.3)},
+    'm3h/arzurosremaster': {'g_double_slam': dict(L=2.0, hits=3, alternate=True, height=0.7), 'g_claw_combo': dict(L=2.2, hits=3, heavy=1.25), 'g_hop_slam': dict(L=1.5, height=0.6)},
+    'm3h/bariothremaster': {'g_flip_slam': dict(L=1.0, axis='z', way=-1, height=0.9), 'g_lunge_bite': dict(L=1.1, reach=1.6), 'g_claw_combo': dict(L=1.4, hits=2)},
+    'm3h/basariosremaster': {'g_hop_slam': dict(L=1.9, height=0.5), 'g_tail_slam': dict(L=2.2, height=0.8)},
+    'm3h/nargacugaremaster': {'g_tail_slam': dict(L=1.3, height=1.4), 'g_flip_slam': dict(L=1.0, way=-1, height=1.3), 'g_lunge_bite': dict(L=1.0, reach=1.5)},
+    'm3h/rhenokaikaremaster': {'g_claw_combo': dict(L=1.7, hits=2, heavy=1.2), 'g_tail_slam': dict(L=1.8, side=1), 'g_lunge_bite': dict(L=1.4)},
+    'm3h/tetsucabraremaster': {'g_hop_slam': dict(L=1.3, height=1.3), 'g_lunge_bite': dict(L=1.2, reach=1.3)},
+    'm3h/uragaanremaster': {'g_hop_slam': dict(L=1.8, height=0.6, belly=False), 'g_tail_slam': dict(L=2.0, height=0.7, side=-1)},
+    'm3h/zamtriosremaster': {'g_hop_slam': dict(L=1.5, height=0.9), 'g_lunge_bite': dict(L=1.3, reach=1.4), 'g_claw_combo': dict(L=1.6, hits=2)},
+    'm3h/plesiothremaster': {'g_tail_slam': dict(L=1.8, side=1), 'g_lunge_bite': dict(L=1.5, reach=1.1)},
+    'mhef/anjanath': {'g_lunge_bite': dict(L=1.5, reach=1.5), 'g_tail_slam': dict(L=2.1, side=-1)},
+    'mhef/rathalos': {'g_flip_slam': dict(L=1.4, way=-1, height=1.1), 'g_tail_slam': dict(L=1.8, side=1)},
+    'dino/torvosaurus': {'g_lunge_bite': dict(L=1.2, reach=1.6), 'g_tail_slam': dict(L=1.9, side=1, height=0.8)},
+}
+
 GALLOP_K = 2.9   # the gallop's ground speed as a share of the walk (BeastGait.GALLOP_K)
 
-ATTACKS = {'g_flip_slam': h_flip_slam, 'g_double_slam': h_double_slam, 'g_tail_slam': h_tail_slam, 'g_lunge_bite': h_lunge_bite, 'g_claw_combo': h_claw_combo}
-ATTACK_HITS = {'g_flip_slam': 0.62, 'g_double_slam': 0.78, 'g_tail_slam': 0.55, 'g_lunge_bite': 0.48, 'g_claw_combo': 0.62}
+ATTACKS = {'g_flip_slam': h_flip_slam, 'g_hop_slam': h_hop_slam, 'g_double_slam': h_double_slam, 'g_tail_slam': h_tail_slam, 'g_lunge_bite': h_lunge_bite, 'g_claw_combo': h_claw_combo}
+ATTACK_HITS = {'g_flip_slam': 0.62, 'g_hop_slam': 0.58, 'g_double_slam': 0.78, 'g_tail_slam': 0.55, 'g_lunge_bite': 0.48, 'g_claw_combo': 0.3}
 
 LOOPS.update({
     'g_prowl': lambda r: h_prowl(r, r['WL'] * 1.4),
     'g_circle_l': lambda r: h_circle(r, r['WL'] * 1.1, -1), 'g_circle_r': lambda r: h_circle(r, r['WL'] * 1.1, 1),
     'g_gallop': lambda r: h_gallop(r, r['WL'] * 0.42),
 })
-CLIPS.update(ATTACKS)

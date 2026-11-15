@@ -431,6 +431,7 @@ public final class BeastKit {
             default -> 1;
         };
         int free = Math.max(r.hitTick + follow, Math.round(r.total * 0.78F));
+        if (Hunt.enabled(mob)) free = Math.max(free, r.total - 1);   // GROID (the Hunt): a move plays out its recovery: the opening, and no clip cut into the next
         if (r.t >= free && !airborne) {
             s.run = null;
             // GROID: a move that carried the body (a dash, a landing, a hop) ends with it planted: what is left of its speed would slide it on its
@@ -442,6 +443,11 @@ public final class BeastKit {
             if (slow != null && slow.getAmplifier() == 10) mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);   // (a flinch, 12, is kept)
             int[] pc = PACE.get(mob.getClass());
             s.gcd = pc != null ? pc[0] + mob.getRandom().nextInt(pc[1] - pc[0] + 1) : 4 + mob.getRandom().nextInt(10);
+            if (Hunt.enabled(mob)) {   // GROID (the Hunt): a breath between moves, where it circles and prowls: shorter enraged or powered up
+                Hunt.State hs = Hunt.state(mob);
+                float k = (BeastParts.enraged(mob) ? 0.65F : 1F) * (hs.themeOn ? 0.75F : 1F);
+                s.gcd = Math.round((18 + mob.getRandom().nextInt(22)) * k);
+            }
             if (d.then != null && mob.getRandom().nextDouble() < d.thenChance && mob.getTarget() != null)
                 for (Def nx : kitOf(mob)) if (nx.id.equals(d.then)) { begin(mob, s, nx); s.gcd = 0; break; }
         }

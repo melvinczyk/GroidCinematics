@@ -148,6 +148,7 @@ public final class MhefBoot {
 
         Renderer(EntityRendererProvider.Context c, String path, float scale, float shadow) {
             super(c, new Model<>(path, path.endsWith("anjanath") ? "Head_Main" : "head"));
+            this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
             this.scale = scale * com.groid.cinematics.added.beast.BeastScale.K;
             this.shadowRadius = shadow * com.groid.cinematics.added.beast.BeastScale.K;
         }
