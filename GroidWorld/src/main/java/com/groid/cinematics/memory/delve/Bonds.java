@@ -41,7 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Bonds {
     private Bonds() {}
 
-    public enum Verb { SCREEN, COAT, CHARGE, CARRY }
+    public enum Verb { SCREEN, COAT, CHARGE, CARRY, TETHER, SPOT, RAISE, PACK, SHELTER, BATTERY, ANVIL, FUSE }
 
     /**
      * {@code guards}: the foe that does the verb (the screen, the coater, the charge source, the carrier); {@code wards}: the foe it acts on (the shot-behind,
@@ -76,7 +76,52 @@ public final class Bonds {
             new Def("wick", "toxic", Verb.CARRY, List.of("groidcinematics:blistered_brute"), List.of("alexscaves:nucleeper"), "", "", 0x6ad23c),
             new Def("diver", "archaion", Verb.CARRY, List.of("groidcinematics:brave"), List.of("groidcinematics:sm_darkcreeper"), "", "", 0x4aa8a0),
             new Def("snow_carry", "frozen", Verb.CARRY, List.of("cataclysm:aptrgangr"), List.of("groidcinematics:sm_snowcreeper"), "", "", 0x9ad8f0),
-            new Def("barrel_roll", "toxic", Verb.CARRY, List.of("more_critters:amalgam"), List.of("dungeonsdelight:rotten_zombie"), "", "", 0x6ad23c));
+            new Def("barrel_roll", "toxic", Verb.CARRY, List.of("more_critters:amalgam"), List.of("dungeonsdelight:rotten_zombie"), "", "", 0x6ad23c),
+            // the rest of docs/delve/BONDS.md (0.248.0)
+            new Def("shriek_spotters", "archaion", Verb.SPOT, List.of("groidcinematics:shriekwing"), List.of("groidcinematics:wight"), "", "", 0x4aa8a0),
+            new Def("watchers_lamp", "archaion", Verb.SPOT, List.of("alexscaves:watcher"), List.of("alexscaves:underzealot"), "", "", 0xe8e0a0),
+            new Def("the_rite", "archaion", Verb.TETHER, List.of("groidcinematics:resonant_custodian"), List.of("alexscaves:corrodent"), "", "", 0x4aa8a0),
+            new Def("the_song", "asterion", Verb.COAT, List.of("groidcinematics:bronze_cicada"), List.of("eeeabsmobs:immortal_knight"), "minecraft:gold_block", "minecraft:weakness:3", 0xc8943a),
+            new Def("herd", "asterion", Verb.PACK, List.of("twilightforest:minotaur"), List.of("twilightforest:maze_slime"), "", "", 0xc8943a),
+            new Def("sting_line", "asterion", Verb.FUSE, List.of("twilightforest:fire_beetle"), List.of("groidcinematics:maze_scorpion"), "", "", 0xff7a2a),
+            new Def("harpy_battery", "asterion", Verb.BATTERY, List.of("groidcinematics:stymphalian_harpy"), List.of("eeeabsmobs:immortal_shaman"), "", "", 0xc8943a),
+            new Def("executioners_table", "asterion", Verb.ANVIL, List.of("groidcinematics:antarchy_spit_bug"), List.of("eeeabsmobs:immortal_executioner"), "", "", 0x6ad23c),
+            new Def("fume_gunners", "toxic", Verb.SHELTER, List.of("groidcinematics:sulfur_shellback"), List.of("groidcinematics:hazmat_trooper"), "", "", 0xc8d23c),
+            new Def("contagion", "toxic", Verb.RAISE, List.of("skarrier_mobs:viruleon"), List.of("groidcinematics:nuclear_slime"), "", "", 0x6ad23c),
+            new Def("fallout_swarm", "toxic", Verb.SPOT, List.of("groidcinematics:fallout_fly"), List.of("skarrier_mobs:gadlisk"), "", "", 0x6ad23c),
+            new Def("sun_spotters", "tomb", Verb.SPOT, List.of("groidcinematics:antarchy_manticore"), List.of("cataclysm:koboleton"), "", "", 0xe0b84a),
+            new Def("kobolediators_court", "tomb", Verb.PACK, List.of("cataclysm:kobolediator"), List.of("enemyexpansion:scorpion"), "", "", 0xe0b84a),
+            new Def("gust_and_dust", "tomb", Verb.ANVIL, List.of("alexsmobs:guster"), List.of("groidcinematics:sm_desertspider"), "", "", 0xe0b84a),
+            new Def("bombers_bearer", "tomb", Verb.FUSE, List.of("legendary_monsters:bomber"), List.of("groidcinematics:sarcophagus_bearer"), "", "", 0xe0b84a),
+            new Def("battery_line", "copper", Verb.BATTERY, List.of("illageandspillage:chagrin_sentry"), List.of("groidcinematics:rod_sentry"), "", "", 0xd08a4a),
+            new Def("fuse_train", "copper", Verb.FUSE, List.of("illageandspillage:beeper"), List.of("illageandspillage:poker"), "", "", 0xff9a4a),
+            new Def("factory_line", "copper", Verb.RAISE, List.of("illageandspillage:factory"), List.of("groidcinematics:verdigris_mite"), "", "", 0x4ad0a0),
+            new Def("oil_fire", "copper", Verb.FUSE, List.of("groidcinematics:mb_oil_engineer"), List.of("ydtwo:flame_construct"), "", "", 0xff6a2a),
+            new Def("wolf_pack", "frozen", Verb.PACK, List.of("groidcinematics:sm_icyenderman"), List.of("twilightforest:winter_wolf"), "", "", 0x9ad8f0),
+            new Def("frozen_chains", "frozen", Verb.TETHER, List.of("groidcinematics:shackled"), List.of("aquamirae:tortured_soul"), "", "", 0x9ad8f0),
+            new Def("snow_spotters", "frozen", Verb.SPOT, List.of("groidcinematics:snowflake_spider"), List.of("cataclysm:elite_draugr"), "", "", 0x9ad8f0),
+            new Def("moss_coat", "stone_labyrinth", Verb.COAT, List.of("skarrier_mobs:carniflore"), List.of("dungeonnowloading:garhold"), "minecraft:moss_block", "minecraft:poison:3", 0x8a9a7a),
+            new Def("spawner_raise", "stone_labyrinth", Verb.RAISE, List.of("dungeonnowloading:spawner_carrier"), List.of("dungeonnowloading:scuttle"), "", "", 0x8a9a7a),
+            new Def("gravel_anvil", "stone_labyrinth", Verb.ANVIL, List.of("groidcinematics:sm_gravelcreeper"), List.of("dungeonnowloading:garhold"), "", "", 0x8a9a7a),
+            new Def("druids_roots", "stone_labyrinth", Verb.TETHER, List.of("twilightforest:skeleton_druid"), List.of("skarrier_mobs:zombiflore"), "", "", 0x4a9a3a),
+            new Def("chaos_seal", "stone_labyrinth", Verb.BATTERY, List.of("dungeonnowloading:sealed_chaos"), List.of("dungeonnowloading:whimper"), "", "", 0x8a6ad8),
+            new Def("polarity", "magnetic", Verb.ANVIL, List.of("groidcinematics:repulsor"), List.of("alexscaves:magnetron"), "", "", 0xb06a8a),
+            new Def("lodestone_battery", "magnetic", Verb.BATTERY, List.of("groidcinematics:lodestone_shulker"), List.of("opposing_force:volt"), "", "", 0x6ad8ff),
+            new Def("observer_spot", "magnetic", Verb.SPOT, List.of("eeeabsmobs:relic_observer"), List.of("opposing_force:dicer"), "", "", 0xff4a4a),
+            new Def("imploder", "magnetic", Verb.FUSE, List.of("groidcinematics:sm_implodingcreeper"), List.of("alexscaves:magnetron"), "", "", 0xb06a8a),
+            new Def("stampede_pack", "sanctum", Verb.PACK, List.of("netherexp:stampede"), List.of("netherexp:carcass"), "", "", 0x59c9d8),
+            new Def("wex_chorus", "sanctum", Verb.BATTERY, List.of("bygonenether:wex"), List.of("netherexp:banshee"), "", "", 0x59c9d8),
+            new Def("wraither_raise", "sanctum", Verb.RAISE, List.of("bygonenether:wraither"), List.of("netherexp:ecto_slab"), "", "", 0x59c9d8),
+            new Def("wisper_spot", "sanctum", Verb.SPOT, List.of("skarrier_mobs:wisper"), List.of("netherexp:vessel"), "", "", 0x59c9d8),
+            new Def("bellows_forge", "dwemer", Verb.COAT, List.of("groidcinematics:dwarven_bellows"), List.of("groidcinematics:crucible_guardian"), "minecraft:magma_block", "minecraft:mining_fatigue:3", 0xd4a43c),
+            new Def("arc_line", "dwemer", Verb.TETHER, List.of("groidcinematics:arc_spider"), List.of("groidcinematics:arc_spider"), "", "", 0x6ad8ff),
+            new Def("mimic_spring", "dwemer", Verb.CARRY, List.of("groidcinematics:brass_roller"), List.of("groidcinematics:coffer_mimic"), "", "", 0xd4a43c),
+            new Def("steam_anvil", "dwemer", Verb.FUSE, List.of("groidcinematics:magma_watcher"), List.of("groidcinematics:pressure_junction"), "", "", 0xe8e8e8),
+            new Def("spider_pack", "dwemer", Verb.PACK, List.of("groidcinematics:mb_dwarven_spider_guardian"), List.of("groidcinematics:mb_dwarven_spider"), "", "", 0xd4a43c),
+            new Def("cairn_rite", "draugr", Verb.RAISE, List.of("groidcinematics:cairnbearer"), List.of("groidcinematics:mb_draugr"), "", "", 0x7a8a9a),
+            new Def("scourge_pack", "draugr", Verb.PACK, List.of("groidcinematics:mb_draugr_scourge"), List.of("groidcinematics:mb_draugr"), "", "", 0x7a8a9a),
+            new Def("wraith_spot", "draugr", Verb.SPOT, List.of("graveyard:wraith"), List.of("groidcinematics:mb_skeleton_warrior"), "", "", 0x7a8a9a),
+            new Def("carried_dead", "draugr", Verb.CARRY, List.of("groidcinematics:mb_draugr_wight"), List.of("groidcinematics:mb_draugr"), "", "", 0x7a8a9a));
 
     static List<Def> of(String theme) {
         List<Def> out = new ArrayList<>();
@@ -131,17 +176,20 @@ public final class Bonds {
 
     // ---- running: the links in one fight ----
 
-    private static final String COAT = "bond_coat", CHARGE = "bond_charge", EXPOSED = "bond_exposed";
+    private static final String LEAN = "bond_lean", MARK = "bond_mark", COAT = "bond_coat", CHARGE = "bond_charge", EXPOSED = "bond_exposed";
     private static final Map<UUID, Link> LINKS = new ConcurrentHashMap<>();
 
     /** One live pair. */
     private static final class Link {
         final Def def;
-        final Mob guard, ward;
+        final Mob guard;
+        Mob ward;
         int cool = 60, phase, until;
-        boolean done;
+        boolean done, raised;
+        @Nullable ServerPlayer p;
+        @Nullable Vec3 corpse;
         @Nullable Display.BlockDisplay shell;
-        @Nullable BondGoal goal;
+        final List<Goal> goals = new ArrayList<>();
 
         Link(Def def, Mob guard, Mob ward) {
             this.def = def;
@@ -154,11 +202,14 @@ public final class Bonds {
     static final class Run {
         private final ServerLevel level;
         private final Theme theme;
+        private final java.util.function.Consumer<Mob> adopt;
         private final List<Link> links = new ArrayList<>();
 
-        Run(ServerLevel level, Theme theme) {
+        /** {@code adopt}: what the fight does with a mob a bond made (a raised foe joins the fight's count). */
+        Run(ServerLevel level, Theme theme, java.util.function.Consumer<Mob> adopt) {
             this.level = level;
             this.theme = theme;
+            this.adopt = adopt;
         }
 
         /** Each four ticks: link what is unlinked (every second), then run the verbs. {@code foes}: the mobs standing in the fight. */
@@ -166,7 +217,9 @@ public final class Bonds {
             if (t % 20 == 0) link(foes);
             for (var it = links.iterator(); it.hasNext(); ) {
                 Link l = it.next();
-                if (!l.guard.isAlive() || !l.ward.isAlive() || l.done) {
+                l.p = p;
+                boolean wardLost = !l.ward.isAlive() && !(l.def.verb() == Verb.RAISE && !l.raised && l.guard.isAlive());
+                if (!l.guard.isAlive() || wardLost || l.done) {
                     breakUp(l);
                     it.remove();
                     continue;
@@ -176,6 +229,14 @@ public final class Bonds {
                     case COAT -> coat(l, p, t);
                     case CHARGE -> charge(l, p, t);
                     case CARRY -> carry(l, p, t);
+                    case TETHER -> tether(l, p, t);
+                    case SPOT -> spot(l, p, t);
+                    case RAISE -> raise(l, p, t);
+                    case PACK -> pack(l, p, t);
+                    case SHELTER -> shelter(l, p, t);
+                    case BATTERY -> battery(l, p, t);
+                    case ANVIL -> anvil(l, p, t);
+                    case FUSE -> fuse(l, p, t);
                 }
             }
         }
@@ -188,20 +249,75 @@ public final class Bonds {
 
         /** Links one named pair now (dev: {@link #devSpawn}). */
         void pair(Def d, Mob g, Mob w) {
-            Link l = new Link(d, g, w);
-            links.add(l);
-            LINKS.put(g.getUUID(), l);
-            LINKS.put(w.getUUID(), l);
-            if (d.verb() == Verb.SCREEN) {
-                l.goal = new BondGoal(l);
-                g.goalSelector.addGoal(0, l.goal);
-            }
-            if (d.verb() == Verb.CARRY) w.startRiding(g, true);
-            l.cool = 0;
+            add(d, g, w);
+            links.get(links.size() - 1).cool = 0;
         }
 
         boolean live() {
             return !links.isEmpty();
+        }
+
+        private void add(Def d, Mob g, Mob w) {
+            Link l = new Link(d, g, w);
+            links.add(l);
+            LINKS.put(g.getUUID(), l);
+            LINKS.put(w.getUUID(), l);
+            switch (d.verb()) {
+                case SCREEN -> steer(l, g, x -> hold(x, 2.5, 3));
+                case SHELTER -> {
+                    steer(l, g, x -> hold(x, 2.5, 3));
+                    steer(l, w, x -> x.phase == 0 ? behind(x) : null);
+                }
+                case TETHER -> steer(l, g, x -> beyond(x));
+                case SPOT, ANVIL -> steer(l, g, x -> kite(x, x.guard, d.verb() == Verb.SPOT ? 15 : 12));
+                case CARRY -> w.startRiding(g, true);
+                default -> { }
+            }
+            log("linked {} : {} + {}", d.id(), g.getType().toShortString(), w.getType().toShortString());
+            level.playSound(null, g.blockPosition(), SoundEvents.ANVIL_PLACE, SoundSource.HOSTILE, 0.5f, 1.6f);
+        }
+
+        private void steer(Link l, Mob self, java.util.function.Function<Link, Vec3> where) {
+            Steer s = new Steer(l, self, where);
+            l.goals.add(s);
+            self.goalSelector.addGoal(0, s);
+        }
+
+        // where a steered foe goes
+        private static Vec3 flatDir(Vec3 from, Vec3 to) {
+            Vec3 d = new Vec3(to.x - from.x, 0, to.z - from.z);
+            return d.lengthSqr() < 1e-4 ? null : d.normalize();
+        }
+
+        /** Ahead of the ward on the line to you; null when you are within {@code engage} of the guard (it fights then). */
+        private static Vec3 hold(Link l, double ahead, double engage) {
+            if (l.p == null || l.guard.distanceToSqr(l.p) < engage * engage) return null;
+            Vec3 d = flatDir(l.ward.position(), l.p.position());
+            return d == null ? null : l.ward.position().add(d.scale(ahead));
+        }
+
+        /** Behind its guard, away from you: where a sheltered ward hides. */
+        private static Vec3 behind(Link l) {
+            if (l.p == null) return null;
+            Vec3 d = flatDir(l.p.position(), l.guard.position());
+            return d == null ? null : l.guard.position().add(d.scale(1.8));
+        }
+
+        /** Beyond you from the ward, so the line between them crosses you. */
+        private static Vec3 beyond(Link l) {
+            if (l.p == null) return null;
+            Vec3 d = flatDir(l.ward.position(), l.p.position());
+            if (d == null) return null;
+            double len = Math.min(11, l.ward.position().distanceTo(l.p.position()) + 4);
+            return l.ward.position().add(d.scale(len));
+        }
+
+        /** {@code r} blocks from you on the far side of {@code self}: a spotter or a puller keeps its distance. */
+        private static Vec3 kite(Link l, Mob self, double r) {
+            if (l.p == null) return null;
+            Vec3 d = flatDir(l.p.position(), self.position());
+            if (d == null || self.distanceToSqr(l.p) >= (r - 2) * (r - 2)) return null;
+            return l.p.position().add(d.scale(r));
         }
 
         private void link(List<Mob> foes) {
@@ -213,18 +329,7 @@ public final class Bonds {
                         if (w == g || !isOf(w, d.wards()) || bonded(w)) continue;
                         if (best == null || w.distanceToSqr(g) < best.distanceToSqr(g)) best = w;
                     }
-                    if (best == null) continue;
-                    Link l = new Link(d, g, best);
-                    links.add(l);
-                    log("linked {} : {} + {}", d.id(), g.getType().toShortString(), best.getType().toShortString());
-                    LINKS.put(g.getUUID(), l);
-                    LINKS.put(best.getUUID(), l);
-                    if (d.verb() == Verb.SCREEN) {
-                        l.goal = new BondGoal(l);
-                        g.goalSelector.addGoal(0, l.goal);
-                    }
-                    if (d.verb() == Verb.CARRY) best.startRiding(g, true);                          // the ward is carried from the start
-                    level.playSound(null, g.blockPosition(), SoundEvents.ANVIL_PLACE, SoundSource.HOSTILE, 0.5f, 1.6f);
+                    if (best != null) add(d, g, best);
                 }
             }
         }
@@ -242,7 +347,12 @@ public final class Bonds {
         private void breakUp(Link l) {
             LINKS.remove(l.guard.getUUID());
             LINKS.remove(l.ward.getUUID());
-            if (l.goal != null) l.guard.goalSelector.removeGoal(l.goal);
+            for (Goal g : l.goals) {
+                l.guard.goalSelector.removeGoal(g);
+                l.ward.goalSelector.removeGoal(g);
+            }
+            l.goals.clear();
+            l.ward.getPersistentData().remove(LEAN);
             unshell(l);
             l.ward.getPersistentData().remove(COAT);
             l.ward.getPersistentData().remove(CHARGE);
@@ -352,6 +462,201 @@ public final class Bonds {
             }
         }
 
+        // ---- tether ----
+
+        /** A beam of current between the pair: it crosses you (the guard stands beyond you), hurts and slows when you stand in it, and snaps past fifteen blocks. */
+        private void tether(Link l, ServerPlayer p, int t) {
+            Vec3 a = l.guard.position().add(0, l.guard.getBbHeight() * 0.6, 0), b = l.ward.position().add(0, l.ward.getBbHeight() * 0.6, 0);
+            if (a.distanceTo(b) > 15) {
+                level.playSound(null, l.ward.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 1f, 0.7f);
+                l.done = true;
+                return;
+            }
+            line(l, a, b);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, a.x, a.y, a.z, 2, 0.2, 0.2, 0.2, 0.1);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 2, 0.2, 0.2, 0.2, 0.1);
+            if (t < l.cool) return;
+            Vec3 c = p.position().add(0, 1, 0), ab = b.subtract(a);
+            double k = Math.max(0, Math.min(1, c.subtract(a).dot(ab) / Math.max(1e-6, ab.lengthSqr())));
+            if (a.add(ab.scale(k)).distanceTo(c) < 0.9) {
+                p.hurt(level.damageSources().magic(), 3);
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 1));
+                level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_HIT, SoundSource.HOSTILE, 1f, 1.4f);
+                l.cool = t + 12;
+            }
+        }
+
+        // ---- spot ----
+
+        /** The spotter marks you while it can see you (a glow, a beam); marked, the ward's blows land a quarter harder. The mark outlasts the sight by four seconds. */
+        private void spot(Link l, ServerPlayer p, int t) {
+            if (l.guard.distanceToSqr(p) < 28 * 28 && l.guard.hasLineOfSight(p)) {
+                p.getPersistentData().putLong(MARK, level.getGameTime() + 80);
+                p.addEffect(new MobEffectInstance(MobEffects.GLOWING, 90, 0, false, false));
+                line(l, l.guard.position().add(0, l.guard.getBbHeight() * 0.8, 0), p.position().add(0, 1, 0));
+                l.guard.getLookControl().setLookAt(p, 60, 60);
+                if (!l.ward.isPassenger() && l.ward.getTarget() == null) l.ward.setTarget(p);
+            }
+        }
+
+        // ---- raise ----
+
+        /** When the ward falls its raiser stoops over it for three seconds (soul fire on the body) and raises it again at half health, once. */
+        private void raise(Link l, ServerPlayer p, int t) {
+            if (l.ward.isAlive()) {
+                l.corpse = l.ward.position();
+                return;
+            }
+            if (l.raised || l.corpse == null) return;
+            if (l.until == 0) {
+                l.until = t + 60;
+                l.guard.getNavigation().moveTo(l.corpse.x, l.corpse.y, l.corpse.z, 1.3);
+            }
+            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, l.corpse.x, l.corpse.y + 0.3, l.corpse.z, 4, 0.3, 0.2, 0.3, 0.02);
+            line(l, l.guard.position().add(0, 1, 0), l.corpse.add(0, 0.5, 0));
+            if (t < l.until) return;
+            l.raised = true;
+            Mob m = (Mob) l.ward.getType().create(level);
+            if (m == null) {
+                l.done = true;
+                return;
+            }
+            net.minecraft.nbt.CompoundTag tag = l.ward.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            tag.remove("UUID");
+            tag.putShort("DeathTime", (short) 0);
+            tag.putShort("HurtTime", (short) 0);
+            m.load(tag);
+            m.setUUID(UUID.randomUUID());
+            m.setHealth(Math.max(1f, m.getMaxHealth() * 0.5f));
+            m.moveTo(l.corpse.x, l.corpse.y, l.corpse.z, l.ward.getYRot(), 0);
+            level.addFreshEntity(m);
+            m.setTarget(p);
+            level.sendParticles(ParticleTypes.SOUL, l.corpse.x, l.corpse.y + 1, l.corpse.z, 24, 0.4, 0.8, 0.4, 0.05);
+            level.playSound(null, m.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 1f, 0.6f);
+            l.ward = m;
+            LINKS.put(m.getUUID(), l);
+            adopt.accept(m);
+        }
+
+        // ---- pack ----
+
+        /** The follower runs with its alpha (fast and hard while it lives and is near) and takes its alpha's target; the alpha's fall scatters it (breakUp). */
+        private void pack(Link l, ServerPlayer p, int t) {
+            if (l.guard.distanceToSqr(l.ward) < 26 * 26) {
+                l.ward.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 30, 0, false, false));
+                l.ward.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 30, 0, false, false));
+                if (l.guard.getTarget() != null && t % 20 == 0) l.ward.setTarget(l.guard.getTarget());
+            }
+            if (t % 20 == 0) line(l, l.guard.position().add(0, 1, 0), l.ward.position().add(0, 1, 0));
+        }
+
+        // ---- shelter ----
+
+        /** The ward hides behind its guard, unable to fire (its target cleared), for three seconds; then leans out for a second (glowing, a blow on it counts half again) and fires. */
+        private void shelter(Link l, ServerPlayer p, int t) {
+            if (l.until == 0) l.until = t + 60;
+            if (l.phase == 0) {
+                l.ward.setTarget(null);
+                if (t >= l.until) {
+                    l.phase = 1;
+                    l.until = t + 24;
+                    l.ward.getPersistentData().putBoolean(LEAN, true);
+                    l.ward.addEffect(new MobEffectInstance(MobEffects.GLOWING, 26, 0, false, false));
+                    l.ward.setTarget(p);
+                    level.playSound(null, l.ward.blockPosition(), SoundEvents.CROSSBOW_LOADING_END, SoundSource.HOSTILE, 1f, 1f);
+                }
+            } else if (t >= l.until) {
+                l.phase = 0;
+                l.until = t + 60;
+                l.ward.getPersistentData().remove(LEAN);
+            }
+        }
+
+        // ---- battery ----
+
+        /** Two shooters in rhythm: each is live for a second and a half while the other holds its fire; a note and a halo of its colour say whose turn it is. */
+        private void battery(Link l, ServerPlayer p, int t) {
+            boolean guardLive = (t / 30) % 2 == 0;
+            Mob live = guardLive ? l.guard : l.ward, held = guardLive ? l.ward : l.guard;
+            held.setTarget(null);
+            if (live.getTarget() == null) live.setTarget(p);
+            if (t % 30 < 4) level.playSound(null, live.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.HOSTILE, 1f, guardLive ? 0.8f : 1.2f);
+            DustParticleOptions dust = new DustParticleOptions(new Vector3f(((l.def.rgb() >> 16) & 255) / 255f, ((l.def.rgb() >> 8) & 255) / 255f, (l.def.rgb() & 255) / 255f), 1.2f);
+            level.sendParticles(dust, live.getX(), live.getY() + live.getBbHeight() + 0.4, live.getZ(), 5, 0.3, 0.1, 0.3, 0);
+        }
+
+        // ---- anvil ----
+
+        /** The puller winds up for 1.2 s (a beam on you) and drags you to its brute (who is hastened); break its line of sight and the pull fails, brace behind a shield and it halves. */
+        private void anvil(Link l, ServerPlayer p, int t) {
+            double d2 = l.guard.distanceToSqr(p);
+            if (l.phase == 0) {
+                if (t >= l.cool && d2 > 6 * 6 && d2 < 26 * 26 && l.guard.hasLineOfSight(p) && l.ward.isAlive()) {
+                    l.phase = 1;
+                    l.until = t + 24;
+                    level.playSound(null, l.guard.blockPosition(), SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.HOSTILE, 1f, 1.2f);
+                }
+                return;
+            }
+            line(l, l.guard.position().add(0, l.guard.getBbHeight() * 0.7, 0), p.position().add(0, 1, 0));
+            if (t < l.until) return;
+            l.phase = 0;
+            if (!l.guard.hasLineOfSight(p)) {
+                l.cool = t + 60;
+                return;
+            }
+            Vec3 dir = l.ward.position().subtract(p.position()).multiply(1, 0, 1).normalize();
+            double force = p.isBlocking() ? 0.55 : 1.25;
+            p.setDeltaMovement(dir.x * force, 0.3, dir.z * force);
+            p.hurtMarked = true;
+            l.ward.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1, false, false));
+            l.ward.setTarget(p);
+            level.playSound(null, p.blockPosition(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.HOSTILE, 1.2f, 0.7f);
+            l.cool = t + 160;
+        }
+
+        // ---- fuse ----
+
+        /** The guard runs to its ward and clamps on (both glow, a ring shrinks on the floor); a second and a half later they burst: the ring is a blast, the ward is fed (absorption, strength), the guard is spent. */
+        private void fuse(Link l, ServerPlayer p, int t) {
+            if (l.phase == 0) {
+                if (l.ward.distanceToSqr(p) > 22 * 22) return;
+                l.guard.getNavigation().moveTo(l.ward, 1.4);
+                if (l.guard.distanceToSqr(l.ward) < 2.5 * 2.5) {
+                    l.phase = 1;
+                    l.until = t + 30;
+                    l.guard.startRiding(l.ward, true);
+                    l.guard.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false));
+                    l.ward.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false));
+                    level.playSound(null, l.ward.blockPosition(), SoundEvents.TNT_PRIMED, SoundSource.HOSTILE, 1f, 1.2f);
+                }
+                return;
+            }
+            l.ward.getNavigation().stop();
+            double frac = Math.max(0.15, (l.until - t) / 30.0), r = 4.5;
+            DustParticleOptions dust = new DustParticleOptions(new Vector3f(((l.def.rgb() >> 16) & 255) / 255f, ((l.def.rgb() >> 8) & 255) / 255f, (l.def.rgb() & 255) / 255f), 1.2f);
+            for (int i = 0; i < 24; i++) {
+                double a = i * Math.PI / 12;
+                level.sendParticles(dust, l.ward.getX() + Math.cos(a) * r, l.ward.getY() + 0.15, l.ward.getZ() + Math.sin(a) * r, 1, 0, 0, 0, 0);
+                level.sendParticles(dust, l.ward.getX() + Math.cos(a) * r * frac, l.ward.getY() + 0.15, l.ward.getZ() + Math.sin(a) * r * frac, 1, 0, 0, 0, 0);
+            }
+            if (t < l.until) return;
+            l.guard.stopRiding();
+            Vec3 c = l.ward.position();
+            level.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 1, c.z, 3, 1, 0.5, 1, 0);
+            level.playSound(null, l.ward.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.2f, 1.1f);
+            if (p.position().distanceToSqr(c) < r * r) {
+                p.hurt(level.damageSources().magic(), 7);
+                Vec3 away = p.position().subtract(c).multiply(1, 0, 1).normalize();
+                p.setDeltaMovement(away.x * 0.9, 0.45, away.z * 0.9);
+                p.hurtMarked = true;
+            }
+            l.ward.setAbsorptionAmount(l.ward.getAbsorptionAmount() + 12);
+            l.ward.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 160, 0, false, false));
+            l.guard.kill();
+            l.done = true;
+        }
+
         // ---- shared ----
 
         private void shell(Link l, float grow) {
@@ -411,22 +716,28 @@ public final class Bonds {
         }
     }
 
-    // ---- the guard's steer ----
+    // ---- the steer ----
 
-    /** The guard keeps the line: it walks to the point 2.5 blocks from its ward toward you, and lets its own goals fight once you are within three of it. */
-    private static final class BondGoal extends Goal {
+    /** A foe walks to a point its bond names (re-asked every five ticks); when the bond names none, its own goals act. */
+    private static final class Steer extends Goal {
         private final Link l;
+        private final Mob self;
+        private final java.util.function.Function<Link, Vec3> where;
         private int repath;
+        @Nullable private Vec3 at;
 
-        BondGoal(Link l) {
+        Steer(Link l, Mob self, java.util.function.Function<Link, Vec3> where) {
             this.l = l;
+            this.self = self;
+            this.where = where;
             setFlags(EnumSet.of(Flag.MOVE));
         }
 
         @Override
         public boolean canUse() {
-            LivingEntity t = l.guard.getTarget();
-            return !l.done && l.ward.isAlive() && t != null && l.guard.distanceToSqr(t) > 3 * 3;
+            if (l.done || !l.ward.isAlive() || !self.isAlive()) return false;
+            at = where.apply(l);
+            return at != null;
         }
 
         @Override
@@ -436,17 +747,11 @@ public final class Bonds {
 
         @Override
         public void tick() {
-            LivingEntity t = l.guard.getTarget();
-            if (t == null || --repath > 0) return;
+            if (--repath > 0 || at == null) return;
             repath = 5;
-            Vec3 w = l.ward.position(), me = t.position();
-            Vec3 dir = new Vec3(me.x - w.x, 0, me.z - w.z);
-            if (dir.lengthSqr() < 1) return;
-            dir = dir.normalize();
-            Vec3 at = w.add(dir.scale(2.5));
-            if (l.guard.position().distanceToSqr(at) > 1.5) l.guard.getNavigation().moveTo(at.x, at.y, at.z, 1.15);
-            else l.guard.getNavigation().stop();
-            l.guard.getLookControl().setLookAt(t, 40, 40);
+            if (self.position().distanceToSqr(at) > 1.5) self.getNavigation().moveTo(at.x, at.y, at.z, 1.15);
+            else self.getNavigation().stop();
+            if (l.p != null) self.getLookControl().setLookAt(l.p, 40, 40);
         }
     }
 
@@ -494,7 +799,7 @@ public final class Bonds {
             made.add(m);
             if (i == 0) g = m; else w = m;
         }
-        Run run = new Run(lv, new Theme(d.theme(), d.theme(), List.of(), "", "", 0, List.of(), List.of(), null, new ResourceLocation("minecraft:stone"), null, null, null, null));
+        Run run = new Run(lv, new Theme(d.theme(), d.theme(), List.of(), "", "", 0, List.of(), List.of(), null, new ResourceLocation("minecraft:stone"), null, null, null, null), m -> made.add(m));
         run.pair(d, g, w);
         DEV.add(new Dev(run, p, made));
         return "spawned " + d.id() + " (" + d.verb() + "): " + g.getType().toShortString() + " + " + w.getType().toShortString();
@@ -530,7 +835,12 @@ public final class Bonds {
             Vec3 to = by.position().subtract(v.position()).multiply(1, 0, 1);
             if (face.lengthSqr() > 0.01 && to.lengthSqr() > 0.01 && face.normalize().dot(to.normalize()) > 0.4) e.setAmount(e.getAmount() * 0.67f);
         }
-        if (v.getPersistentData().getBoolean(EXPOSED)) e.setAmount(e.getAmount() * 2f);                // a charge source mid-wrap: exposed
+        if (v.getPersistentData().getBoolean(EXPOSED)) e.setAmount(e.getAmount() * 2f);
+        if (v.getPersistentData().getBoolean(LEAN)) e.setAmount(e.getAmount() * 1.5f);                  // a sheltered ward leaning out
+        if (v instanceof ServerPlayer sp && sp.getPersistentData().getLong(MARK) > sp.level().getGameTime() && e.getSource().getEntity() instanceof Mob am) {   // marked: the spotter's shooters hit a quarter harder
+            Link la = LINKS.get(am.getUUID());
+            if (la != null && la.def.verb() == Verb.SPOT && am == la.ward) e.setAmount(e.getAmount() * 1.25f);
+        }                // a charge source mid-wrap: exposed
         String coat = v.getPersistentData().getString(COAT);
         if (!coat.isEmpty() && e.getSource().getEntity() instanceof LivingEntity by && by != v && e.getSource().getDirectEntity() == by) {   // a coat gives back to melee
             String[] f = coat.split(":");

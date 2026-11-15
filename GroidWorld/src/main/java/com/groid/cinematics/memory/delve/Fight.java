@@ -209,7 +209,7 @@ final class Fight {
 
     Fight(ServerLevel level, Floor.Chamber c, Goal goal, Theme theme, Director director, int depth, boolean unquiet, RoomKind kind, int delay, RandomSource r, Host host, ServerPlayer p) {
         this.level = level;
-        this.bonds = new Bonds.Run(level, theme);
+        this.bonds = new Bonds.Run(level, theme, this::adopt);
         this.c = c;
         this.theme = theme;
         this.director = director;
@@ -269,6 +269,14 @@ final class Fight {
             waves.add(all);
         }
         // the squad and its leader show themselves: no line over the hotbar (docs/delve/GRAND_ROOMS.md, "Text")
+    }
+
+    /** A foe a bond made (a raised one) joins the fight's count, so the room is not won while it stands. */
+    private void adopt(Mob m) {
+        Director.Spawn s = new Director.Spawn(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()), Theme.Role.MELEE, Director.Variant.NONE, List.of(), false, false, false);
+        Foe made = new Foe(m, s, From.WAVE, -1);
+        made.idleSince = t;
+        foes.put(m.getUUID(), made);
     }
 
     /** Chooses and stages the room's set piece (see {@link Piece}). */
