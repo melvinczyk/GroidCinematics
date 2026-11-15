@@ -131,7 +131,6 @@ public final class HuntBeasts {
         Hunt.enable(BariothEntity.class, "", 0x2A2A4A, new SignatureTheme("barioth", "").fx(SNOW, 0xCFF0FF).burst(Burst.FROST, 3.0, FREEZE)
                 .build("g_enrage_roar", 50, SoundEvents.POLAR_BEAR_WARNING).parts("head", "right_wing", 0.05F).power(750, 0.2F, 2.4, SoundEvents.GLASS_BREAK)
                 .gated("Frost Spike Line").reads("Tail Lash", "Tail Lash", "Ice Pounce", "Frost Spike Line"), m3);
-        moves(BariothEntity.class, "", SNOW, "g_flip_slam=Ice Roll", "g_lunge_bite=Sabre Lunge", "g_claw_combo=Frost Claws");
         Hunt.enable(BasariosEntity.class, "", 0x4A3A2A, new SignatureTheme("basarios", "").fx(ROCK, 0x9A8A7A).burst(Burst.ROCK, 3.2, eff(MobEffects.POISON, 4, 1))
                 .build("g_rest_down", 50, SoundEvents.STONE_BREAK).regrow("back").parts("head", "back", 0.07F).power(800, -0.05F, 2.6, SoundEvents.DEEPSLATE_BREAK)
                 .gated("Quake Cry").reads("Wing Slam", "Wing Slam", "Rolling Crush", "Quake Cry"), m3);
@@ -164,7 +163,6 @@ public final class HuntBeasts {
         Hunt.enable(KhezuEntity.class, "", 0x3A3A5A, new SignatureTheme("khezu", "").fx(SPARK, 0xE8E060).burst(Burst.SHADOW, 2.6, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 2))
                 .build("g_enrage_roar", 40, SoundEvents.LIGHTNING_BOLT_THUNDER).parts("head", "tail_tip", 0.05F).power(600, 0.15F, 0, SoundEvents.LIGHTNING_BOLT_IMPACT)
                 .gated("Thunder Nova").reads("Static Leap", "Shock Rush", "Thunder Bolts", "Thunder Nova"), m3);
-        moves(KhezuEntity.class, "", SPARK, "g_lunge_bite=Neck Snap", "g_tail_slam=Tail Crack");
         Hunt.enable(DeepSeaSomnacanthEntity.class, "", 0x1A2A4A, new SignatureTheme("somnacanth", "").fx(SPLASH, 0x5A8AFF).burst(Burst.WATER, 3.0, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 1))
                 .build("g_enrage_roar", 45, SoundEvents.GUARDIAN_AMBIENT).parts("head", "head", 0.06F).power(700, 0.1F, 0, SoundEvents.GENERIC_SPLASH)
                 .gated("Tidal Slam").reads("Tail Cyclone", "Belly Flop", null, "Tidal Slam"), m3);
@@ -180,7 +178,7 @@ public final class HuntBeasts {
         moves(com.groid.cinematics.added.mhef.MhefAnjanath.class, "", FLAME, "g_lunge_bite=Jaw Lunge", "g_tail_slam=Tail Crash");
         Hunt.enable(com.groid.cinematics.added.mhef.MhefRathalos.class, "", 0x7A1010, new SignatureTheme("mhef_rathalos", "").fx(FLAME, 0xFF5A1A).burst(Burst.FLAME, 3.0, BURN)
                 .build("g_enrage_roar", 50, SoundEvents.ENDER_DRAGON_GROWL).parts("head", "tail_tip", 0.05F).power(700, 0.12F, 2.0, SoundEvents.BLAZE_SHOOT), m3);
-        moves(com.groid.cinematics.added.mhef.MhefRathalos.class, "", FLAME, "g_flip_slam=Backflip Tail", "g_tail_slam=Tail Sweep Down");
+        // GROID 0.258: its own set has the backflip and the tail moves (BeastKits); no generated extras
         Hunt.enable(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, "", 0x6A0A0A, new SignatureTheme("torvosaurus", "").fx(ParticleTypes.DAMAGE_INDICATOR, 0xAA2020)
                 .burst(Burst.ROCK, 2.8, eff(MobEffects.WEAKNESS, 5, 1)).build("g_enrage_roar", 40, SoundEvents.RAVAGER_ROAR).gains(8, 0.5F).parts("head", "head", 0.05F)
                 .power(600, 0.2F, 0, SoundEvents.RAVAGER_ROAR), m3);

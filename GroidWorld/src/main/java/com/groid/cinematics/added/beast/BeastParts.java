@@ -83,11 +83,11 @@ public final class BeastParts {
                 p("right_arm", W, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", W, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"));
         put(BariothEntity.class, "geo/" + m + "bariothremaster.geo.json", "animations/" + m + "bariothremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body", "chest"), p("hips", N, 0, "lowerbody"),
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest"), p("hips", N, 0, "lowerbody"),
                 p("right_wing", A, 0.08F, "rightwing", "rightwing2"), p("left_wing", A, 0.08F, "leftwing", "leftwing2"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", N, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
-                p("tail", W, 0, "tail"), p("tail_tip", W, 0, "tail2"));
+                p("tail", W, 0, "tail", "tail_b"), p("tail_tip", W, 0, "tail2", "tail2_b"));
         put(BasariosEntity.class, "geo/" + m + "basariosremaster.geo.json", "animations/" + m + "basariosremaster.animation.json", 1F,
                 p("head", N, 0, "head", "mouth"), p("neck", N, 0, "neck"), p("back", A, 0.12F, "body"),
                 p("right_wing", A, 0.08F, "rightwing", "rightarm", "rightarm2"), p("left_wing", A, 0.08F, "leftwing", "leftarm", "leftarm2"),
@@ -109,11 +109,11 @@ public final class BeastParts {
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", W, 0, "tail", "tail2"));
         put(KhezuEntity.class, "geo/" + m + "khezuremaster.geo.json", "animations/" + m + "khezuremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw", "innerjaw", "innermouth"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body"),
+                p("head", W, 0.10F, "head", "jaw", "innerjaw", "innermouth"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest", "body2"),
                 p("right_wing", A, 0.08F, "rightwing"), p("left_wing", A, 0.08F, "leftwing"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm"), p("left_arm", N, 0, "leftarm", "lowerleftarm"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
-                p("tail", N, 0, "tail", "tail2"), p("tail_tip", W, 0, "tail3"));
+                p("tail", N, 0, "tail", "tail_b"), p("tail_mid", N, 0, "tail2", "tail2_b"), p("tail_tip", W, 0, "tail3"));
         put(DeepSeaSomnacanthEntity.class, "geo/" + m + "somnacanthremaster.geo.json", "animations/" + m + "somnacanthremaster.animation.json", 1F,
                 p("head", W, 0.10F, "head", "jaw", "ear1", "ear2", "fins1", "fins2", "fins3", "antennas"), p("neck", N, 0, "neck"), p("body", N, 0, "body"),
                 p("right_arm", A, 0.08F, "rightarm", "lowerrightarm"), p("left_arm", A, 0.08F, "leftarm", "lowerleftarm"),
@@ -185,11 +185,12 @@ public final class BeastParts {
                 p("left_leg", N, 0, "LegLeft", "leftleg", "kneeleft", "leftleg2", "ankleleft", "feetright", "toe_mid_l", "toe_out_l", "toe_in_l"),
                 p("tail", N, 0, "Tail1", "tail", "Tail_2", "Tail2"), p("tail_tip", W, 0.06F, "Tail_3", "tail3"));
         put(com.groid.cinematics.added.mhef.MhefRathalos.class, "geo/mhef/rathalos.geo.json", "animations/mhef/rathalos.animation.json", 0.85F,
-                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "Neck"), p("body", N, 0, "body"),
-                p("right_wing", N, 0.08F, "rightarm", "righteibow", "rightwingfinger", "rightwingmembrane1", "rightwingmembrane3"),
-                p("left_wing", N, 0.08F, "leftarm", "lefteibow", "leftwingfinger", "leftwingmembrane1", "leftwingmembrane3"),
-                p("right_leg", N, 0, "legright", "kneeright", "feetright"), p("left_leg", N, 0, "legleft", "kneeleft", "feetleft"),
-                p("tail", N, 0, "tail1vertical", "tail1horizontal"), p("tail_tip", W, 0.06F, "tail2", "tail3"));
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "Neck", "neck2"), p("body", N, 0, "body", "chest", "pelvis"),   // GROID 0.258: the re-rig's bones
+                p("right_wing", N, 0.08F, "rightarm", "righteibow", "rightwingfinger", "rightwingtalon", "rightwingmembrane1", "rightwingmembrane3", "rightwingmembrane5", "rightwingmembrane7"),
+                p("left_wing", N, 0.08F, "leftarm", "lefteibow", "leftwingfinger", "leftwingtalon", "leftwingmembrane1", "leftwingmembrane3", "leftwingmembrane5", "leftwingmembrane7"),
+                p("right_leg", N, 0, "legright", "kneeright", "ankleright", "feetright", "lfttoeright", "rhttoeright", "midtoeleft2"),
+                p("left_leg", N, 0, "legleft", "kneeleft", "ankleleft", "feetleft", "lfttoeleft", "rhttoeleft", "midtoeleft"),
+                p("tail", N, 0, "tail1horizontal", "tail1b", "tail2"), p("tail_tip", W, 0.06F, "tail2b", "tail3"));
         put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, "geo/dino/torvosaurus.geo.json", "animations/dino/torvosaurus.animation.json", 1.1F,
                 p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body"),
                 p("right_arm", N, 0, "armright", "elbowright"), p("left_arm", N, 0, "armleft", "elbowleft"),

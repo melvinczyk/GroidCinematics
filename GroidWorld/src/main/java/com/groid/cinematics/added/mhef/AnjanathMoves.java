@@ -28,7 +28,7 @@ public final class AnjanathMoves {
     private AnjanathMoves() {}
 
     /** The ground's top block at x, z near y (null over a drop or in the air). */
-    private static BlockPos ground(ServerLevel level, double x, double y, double z) {
+    static BlockPos ground(ServerLevel level, double x, double y, double z) {
         BlockPos.MutableBlockPos p = BlockPos.containing(x, y + 2, z).mutable();
         for (int i = 0; i < 7; i++, p.move(0, -1, 0)) {
             BlockState s = level.getBlockState(p);
@@ -37,18 +37,18 @@ public final class AnjanathMoves {
         return null;
     }
 
-    private static Vec3 feet(Mob mob) {
+    static Vec3 feet(Mob mob) {
         BeastBody.Profile p = BeastBody.of(mob);
         return mob.position().add(BeastBody.forward(mob).scale(-(p == null ? 2 : p.back() * 0.22)));
     }
 
-    private static Vec3 mouth(Mob mob) {
+    static Vec3 mouth(Mob mob) {
         Vec3 h = BeastKit.zone(mob, "head");
         return h != null ? h : mob.position().add(BeastBody.forward(mob).scale(5));
     }
 
     /** A chunk of the real ground at (x, z), flung with {@code vel}. */
-    private static void fling(ServerLevel level, Mob mob, double x, double z, Vec3 vel, float size) {
+    static void fling(ServerLevel level, Mob mob, double x, double z, Vec3 vel, float size) {
         BlockPos g = ground(level, x, mob.getY(), z);
         if (g == null) return;
         BlockProp.debris(level, mob, level.getBlockState(g), new Vec3(x, g.getY() + 1.05, z), vel, size);

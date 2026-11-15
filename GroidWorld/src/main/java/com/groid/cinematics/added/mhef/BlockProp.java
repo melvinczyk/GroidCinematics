@@ -36,6 +36,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public class BlockProp extends Entity {
     public static final int DEBRIS = 0, PILLAR = 1, EMBER = 2;
+    /** GROID 0.258 (Rathalos): burning ground (the game's fire, a patch {@code size} blocks round that burns whoever stands in it) and a flying mass of
+     * fire (its breath and fireballs: it strikes whoever it passes through and leaves burning ground where it lands; size over 1.5: a fireball that bursts). */
+    public static final int FLAME = 3, JET = 4;
 
     private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(BlockProp.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<BlockState> BLOCK = SynchedEntityData.defineId(BlockProp.class, EntityDataSerializers.BLOCK_STATE);
@@ -72,8 +75,23 @@ public class BlockProp extends Entity {
         return spawn(level, owner, PILLAR, Blocks.MAGMA_BLOCK.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
     }
 
+    /** GROID 0.258: a pillar of ice (Barioth's Permafrost Quake, Whiteout Pounce): the same prop, snow instead of flame, a freeze instead of a burn. */
+    public static BlockProp icePillar(ServerLevel level, Entity owner, Vec3 at, float size, int stand) {
+        return spawn(level, owner, PILLAR, Blocks.PACKED_ICE.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
+    }
+
     public static BlockProp ember(ServerLevel level, Entity owner, Vec3 at, Vec3 vel) {
         return spawn(level, owner, EMBER, Blocks.MAGMA_BLOCK.defaultBlockState(), at, vel, 0.7F, 100);
+    }
+
+    /** Burning ground: a patch of fire {@code radius} round, burning for {@code life} ticks. */
+    public static BlockProp flame(ServerLevel level, Entity owner, Vec3 at, float radius, int life) {
+        return spawn(level, owner, FLAME, Blocks.FIRE.defaultBlockState(), at, Vec3.ZERO, radius, life);
+    }
+
+    /** A mass of fire flying with {@code vel}; {@code size} 0.6-1 a gout of its breath, 2+ a fireball. */
+    public static BlockProp jet(ServerLevel level, Entity owner, Vec3 at, Vec3 vel, float size) {
+        return spawn(level, owner, JET, Blocks.FIRE.defaultBlockState(), at, vel, size, 60);
     }
 
     private static BlockProp spawn(ServerLevel level, Entity owner, int mode, BlockState state, Vec3 at, Vec3 vel, float size, int life) {
@@ -114,6 +132,13 @@ public class BlockProp extends Entity {
     public void tick() {
         super.tick();
         int mode = mode();
+        if (mode == FLAME) {
+            if (!this.level().isClientSide()) flameTick();
+            else if (this.random.nextInt(3) == 0)
+                this.level().addParticle(ParticleTypes.SMOKE, this.getX() + (this.random.nextDouble() - 0.5) * size() * 2, this.getY() + 0.8, this.getZ() + (this.random.nextDouble() - 0.5) * size() * 2, 0, 0.04, 0);
+            if (this.tickCount >= life()) this.discard();
+            return;
+        }
         if (mode == PILLAR) {
             if (!this.level().isClientSide()) pillarTick();
             if (this.tickCount >= life()) this.discard();
@@ -121,7 +146,7 @@ public class BlockProp extends Entity {
         }
         // debris and embers fly
         Vec3 v = this.getDeltaMovement();
-        this.setDeltaMovement(v.x * 0.99, v.y - (mode == EMBER ? 0.045 : 0.06), v.z * 0.99);
+        this.setDeltaMovement(v.x * 0.99, v.y - (mode == JET ? 0.02 : mode == EMBER ? 0.045 : 0.06), v.z * 0.99);
         this.move(MoverType.SELF, this.getDeltaMovement());
         if (this.level().isClientSide()) {
             if (mode == EMBER) this.level().addParticle(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 0, 0.02, 0);
@@ -129,10 +154,62 @@ public class BlockProp extends Entity {
         }
         ServerLevel level = (ServerLevel) this.level();
         if (mode == DEBRIS && !this.struck && this.getDeltaMovement().y < 0) hitUnder(level, 0.9F, BeastDamage.Move.FOOT, 0.5, 0.35, false);
+        if (mode == JET) jetTick(level);
         if (this.onGround() || this.horizontalCollision || this.tickCount >= life()) land(level);
     }
 
+    private final java.util.Set<UUID> burnt = new java.util.HashSet<>();
+
+    /** A mass of fire in flight: whoever it passes through is struck and set burning (once each). */
+    private void jetTick(ServerLevel level) {
+        Entity o = owner();
+        float r = 0.6F + size() * 0.5F;
+        for (Player v : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(r), q -> q.isAlive() && !q.isSpectator() && !q.isCreative())) {
+            if (!this.burnt.add(v.getUUID())) continue;
+            if (o instanceof LivingEntity lo && BeastDamage.hurtDirect(v, level.damageSources().mobAttack(lo), lo, size() > 1.5F ? BeastDamage.Move.SHOT : BeastDamage.Move.BREATH)) {
+                v.setSecondsOnFire(6);
+                Vec3 d = this.getDeltaMovement().normalize();
+                v.setDeltaMovement(d.x * 0.6, 0.3, d.z * 0.6);
+                v.hurtMarked = true;
+            }
+        }
+        if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 2 + (int) size(), 0.2 * size(), 0.2 * size(), 0.2 * size(), 0.01);
+    }
+
+    /** Burning ground: whoever stands in it burns, and is struck every half second. */
+    private void flameTick() {
+        ServerLevel level = (ServerLevel) this.level();
+        if (this.tickCount % 10 != 5) return;
+        Entity o = owner();
+        float r = size();
+        AABB box = new AABB(this.getX() - r, this.getY() - 0.5, this.getZ() - r, this.getX() + r, this.getY() + 2.0, this.getZ() + r);
+        for (Player v : level.getEntitiesOfClass(Player.class, box, q -> q.isAlive() && !q.isSpectator() && !q.isCreative())) {
+            v.setSecondsOnFire(4);
+            if (o instanceof LivingEntity lo) BeastDamage.hurtDirect(v, level.damageSources().inFire(), lo, BeastDamage.Move.FOOT);
+        }
+    }
+
     private void land(ServerLevel level) {
+        if (mode() == JET) {
+            float s = size();
+            Vec3 at = new Vec3(this.getX(), Math.floor(this.getY() + 0.01), this.getZ());
+            level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.4, at.z, (int) (12 * s), 0.6 * s, 0.3, 0.6 * s, 0.06);
+            level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.3, at.z, (int) (3 * s), 0.4 * s, 0.2, 0.4 * s, 0);
+            if (s > 1.5F) {   // a fireball bursts: it strikes all round and leaves a wide burning patch ringed with smaller fires
+                level.playSound(null, this.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 2.0F, 0.8F);
+                hitUnder(level, 1.4F * s, BeastDamage.Move.SHOT, 1.2, 0.6, true);
+                flame(level, owner(), at, 0.9F * s, 120);
+                for (int i = 0; i < 5; i++) {
+                    double a = i * Math.PI * 2 / 5 + this.random.nextDouble();
+                    flame(level, owner(), at.add(Math.cos(a) * 1.6 * s, 0, Math.sin(a) * 1.6 * s), 0.6F, 70 + this.random.nextInt(40));
+                }
+            } else {
+                level.playSound(null, this.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 0.8F, 0.8F);
+                flame(level, owner(), at, 1.1F, 90 + this.random.nextInt(30));
+            }
+            this.discard();
+            return;
+        }
         if (mode() == EMBER) {
             level.sendParticles(ParticleTypes.LAVA, this.getX(), this.getY() + 0.2, this.getZ(), 10, 0.5, 0.2, 0.5, 0);
             level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 24, 0.8, 0.3, 0.8, 0.05);
@@ -158,12 +235,15 @@ public class BlockProp extends Entity {
         }
         if (this.tickCount == RISE - 1) hitUnder(level, 1.2F * s + 0.4F, BeastDamage.Move.SPIKE, 0.5, 1.05, true);   // the eruption throws up
         if (this.tickCount > RISE && this.tickCount < life() - SINK) {
+            boolean fire = block().is(Blocks.MAGMA_BLOCK);
             if (this.tickCount % 3 == 0)
-                level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 3.5 * s * this.random.nextFloat(), this.getZ(), 3, 0.5 * s, 0.2, 0.5 * s, 0.01);
-            if (this.tickCount % 10 == 0) {   // it burns to stand against
+                level.sendParticles(fire ? ParticleTypes.FLAME : ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + 3.5 * s * this.random.nextFloat(), this.getZ(), 3, 0.5 * s, 0.2, 0.5 * s, 0.01);
+            if (this.tickCount % 10 == 0) {   // it burns (or freezes) to stand against
                 AABB box = new AABB(this.getX() - 0.9 * s, this.getY(), this.getZ() - 0.9 * s, this.getX() + 0.9 * s, this.getY() + 4 * s, this.getZ() + 0.9 * s);
-                for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Player && e.isAlive()))
-                    v.setSecondsOnFire(3);
+                for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Player && e.isAlive())) {
+                    if (fire) v.setSecondsOnFire(3);
+                    else v.setTicksFrozen(Math.min(v.getTicksRequiredToFreeze() + 40, v.getTicksFrozen() + 60));
+                }
             }
         }
     }
@@ -178,7 +258,8 @@ public class BlockProp extends Entity {
                 out = out.lengthSqr() < 1e-4 ? Vec3.ZERO : out.normalize();
                 v.setDeltaMovement(out.x * knock, up, out.z * knock);
                 v.hurtMarked = true;
-                if (burn) v.setSecondsOnFire(4);
+                if (burn && block().is(Blocks.MAGMA_BLOCK)) v.setSecondsOnFire(4);
+                else if (burn) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
                 this.struck = true;
             }
         }

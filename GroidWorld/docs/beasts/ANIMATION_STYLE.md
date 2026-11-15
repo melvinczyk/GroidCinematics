@@ -255,7 +255,10 @@ The principles do not change; the leg tables and phase relationships do.
   a little against the steps.
 - **Serpents and swimmers**: no feet: a travelling body wave (phase lag per segment, amplitude growing to the tail), the head steady.
 - **Fliers** (Rathalos in the air): wing beats with a down-stroke faster than the up-stroke, the body bobbing against the beat, the legs
-  tucked, the tail as a rudder.
+  tucked, the tail as a rudder. Done on Rathalos (0.258, `rathalos_anims.wingbeats`, `hover_body`): the downstroke in 35% of the cycle swept
+  forward with the wing straight, the upstroke swept back with the elbow and finger folding (a figure eight); pitch the body with the bone
+  above the hips and legs (`Fly_ctrl_chest`), never the root, so `act` plants nothing in the air; give the beast a hover and a glide and let
+  its class pick by speed. Folded wings are the default everywhere else (MOB_ART pitfall 29).
 
 When a beast lacks joints for this (a one-piece leg, a stiff neck), re-rig it first (section 4). The owner approved re-rigging, keeping the
 paint and the silhouette.

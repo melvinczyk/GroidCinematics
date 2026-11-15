@@ -104,9 +104,34 @@ public final class BeastKits {
                 move("Ground Pound", SHOCK, "arzurosattack3", 0, 6, 260, 0.69).dmg(BeastDamage.Move.WAVE).a(6.5*0.55).from(TARGET).fx(ROCK),
                 move("Rend Combo", COMBO, "arzurosattack1", 0, 5.5, 200, 0.50).dmg(BeastDamage.Move.COMBO).n(3).b(2.4).weight(14));
         kit(BariothEntity.class,
-                move("Ice Pounce", LEAP, "leap", 8.5, 20, 300, 0.38).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)),
-                move("Frost Spike Line", ERUPT, "bariothattack6", 6.5, 18, 280, 0.30).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(SNOWROCK).hits(freeze(2)),
-                move("Tail Lash", SPIN, "bariothattack4", 0, 8, 220, 0.40).dmg(BeastDamage.Move.TAIL).a(9).n(14).fx(FROST).hits(slow(2, 1)));
+                // GROID 0.258 (tools/barioth_anims.py, docs/beasts/BARIOTH.md): its own clips on the re-rigged model, one move per idea, every blow its
+                // body or a real thing (the ground's blocks, pillars of ice: BariothMoves); the ultras only enraged or on long clocks
+                move("Sabre Stab", STRIKE, "sabre_stab", 0, 7, 70, 0.4105).dmg(BeastDamage.Move.BITE).zones("head", "jaw").a(0.9).arc(7, 45).front().turn(12).n(3).b(1.2).knock(0.6, 0.5).weight(16),
+                move("Frost Claws", STRIKE, "frost_claws", 0, 6.5, 120, 0.2583).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm", "right_wing", "left_wing").a(1.1).arc(6, 60).front().turn(8).n(22).weight(14).hits(slow(2, 1)),
+                move("Blade Spin", STRIKE, "blade_spin", 0, 8, 220, 0.413).dmg(BeastDamage.Move.CLAW).zones("right_wing", "left_wing", "right_arm", "left_arm").a(1.3).arc(8, 180).n(18).knock(1.8, 0.5).weight(11),
+                move("Tail Lash", STRIKE, "tail_whip", 0, 10, 110, 0.3647).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.1).arc(10, 120).n(5).knock(1.8, 0.5).fx(FROST).hits(slow(2, 1)).weight(13),
+                move("Tail Hammer", STRIKE, "tail_hammer", 0, 10, 130, 0.353).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail").a(1.2).arc(10, 100).behind().n(4).knock(1.6, 0.6).shake(0.9F).weight(14),
+                move("Hip Check", STRIKE, "hip_check", 0, 5, 90, 0.40).dmg(BeastDamage.Move.SLAM).zones("body", "hips", "right_leg", "left_leg").a(1.4).arc(4.5, 120).trunk().n(4).knock(1.8, 0.4).weight(12),
+                move("Rear Crash", STRIKE, "rear_crash", 0, 5.5, 200, 0.4615).dmg(BeastDamage.Move.SLAM).zones("body", "hips", "neck", "right_arm", "left_arm").a(1.5).arc(5.5, 180).trunk().n(8).shake(1.2F).weight(14)
+                        .run(com.groid.cinematics.added.m3h.BariothMoves::rearCrash),
+                move("Ice Roll", DASH, "ice_roll", 6, 20, 260, 0.667).dmg(BeastDamage.Move.CHARGE).a(1.2).n(18).b(2.0).fx(SNOWROCK).hits(slow(2, 1)).runClip("roll_loop").weight(10),
+                move("Fang Charge", DASH, "fang_charge", 8, 24, 240, 0.70).dmg(BeastDamage.Move.CHARGE).a(1.1).n(16).b(2.0).fx(FROST).hits(freeze(2)).runClip("charge_run").weight(10),
+                move("Ice Pounce", LEAP, "leap", 8.5, 20, 300, 0.38).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(FROST).hits(freeze(3)).weight(12).then("Sabre Stab", 0.35),
+                move("Snow Fling", CUSTOM, "snow_fling", 5, 22, 240, 0.4348).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.BariothMoves::snowFling),
+                move("Ice Shards", VOLLEY, "ice_shards", 7, 24, 230, 0.4167).dmg(BeastDamage.Move.SHOT).n(3).a(1.2).b(12).from(MOUTH).fx(SNOWROCK).hits(freeze(2)).weight(10),
+                move("Frost Spike Line", ERUPT, "glacier_line", 6.5, 18, 280, 0.40).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(SNOWROCK).hits(freeze(2)).weight(10)
+                        .run(com.groid.cinematics.added.m3h.BariothMoves::glacierLine),
+                move("Hop L", HOP, "hop_l", 0, 9, 80, 0.25).a(1.4).n(-1).weight(7).then("Frost Claws", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 9, 80, 0.25).a(1.4).n(1).weight(7).then("Frost Claws", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 10, 100, 0.25).a(1.5).n(0).weight(6).then("Ice Pounce", 0.3),
+                // ultras: Glacier Roll and Pin and Maul on long clocks, Whiteout Pounce and Permafrost Quake only when enraged
+                move("Whiteout Pounce", CUSTOM, "whiteout", 6, 24, 600, 0.5556).weight(6).when(BeastParts::enraged)
+                        .start(com.groid.cinematics.added.m3h.BariothMoves::whiteoutStart).run(com.groid.cinematics.added.m3h.BariothMoves::whiteoutLand),
+                move("Glacier Roll", CUSTOM, "glacier_roll", 4, 20, 500, 0.152).front().turn(8).weight(7).start(com.groid.cinematics.added.m3h.BariothMoves::glacierRoll),
+                move("Pin and Maul", CUSTOM, "pin_maul", 5, 16, 420, 0.28125).front().turn(8).weight(7)
+                        .start(com.groid.cinematics.added.m3h.BariothMoves::leapIn).run(com.groid.cinematics.added.m3h.BariothMoves::pinMaul),
+                move("Permafrost Quake", CUSTOM, "permafrost_quake", 0, 14, 650, 0.38).front().turn(8).weight(6).when(BeastParts::enraged)
+                        .start(com.groid.cinematics.added.m3h.BariothMoves::quake));
         kit(BasariosEntity.class,
                 move("Rolling Crush", DASH, "basariosattack2", 7, 18, 300, 0.30).dmg(BeastDamage.Move.CHARGE).a(0.7).n(20).b(2.8).fx(ROCK).hits(slow(2, 1)),
                 move("Quake Cry", RAIN, "basariosroar", 4, 22, 340, 0.28).dmg(BeastDamage.Move.STRIKE).n(7).a(6.5).b(2.6).fx(ROCK),
@@ -151,11 +176,31 @@ public final class BeastKits {
                 move("Frost Pounce", LEAP, "leap", 8, 20, 300, 0.31).dmg(BeastDamage.Move.POUNCE).b(3.5).fx(FROST).hits(freeze(2)),
                 move("Fang Rush", DASH, "blangongaattack2", 6, 16, 260, 0.73).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(2.0).fx(FROST).hits(slow(2, 1)),
                 move("Permafrost Slam", SHOCK, "blangongaattack4", 0, 7, 240, 0.79).dmg(BeastDamage.Move.WAVE).a(7*0.55).from(TARGET).fx(SNOWROCK).hits(freeze(2)));
+        // GROID 0.258 (tools/khezu_anims.py, docs/beasts/KHEZU.md): its own clips on the re-rigged model, one move per idea, every blow its body or a
+        // real thing (the ground's blocks, the mod's own thunderbolt and Shock Shield: KhezuMoves)
         kit(KhezuEntity.class,
-                move("Static Leap", LEAP, "leap", 7, 18, 280, 0.45).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)),
-                move("Shock Rush", DASH, "khezuattack3", 6, 16, 260, 0.56).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(1.8).fx(SPARK).hits(shock(2)),
-                move("Thunder Bolts", VOLLEY, "khezuprojectile", 6, 24, 240, 0.84).dmg(BeastDamage.Move.SHOT).n(3).a(1.0).b(12).fx(SPARK).hits(shock(3)),
-                move("Thunder Nova", SHOCK, "khezuattack4", 0, 8, 260, 0.78).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(BODY).fx(SPARK).hits(shock(3)));
+                // in front
+                move("Neck Snap", STRIKE, "neck_snap", 0, 10, 100, 0.524).dmg(BeastDamage.Move.BITE).zones("head").a(1.3).arc(9, 38).front().turn(10).n(6).b(1.0).weight(14).fx(SPARK).hits(shock(2)),
+                move("Rake Combo", STRIKE, "rake_combo", 0, 8, 150, 0.339).dmg(BeastDamage.Move.CLAW).zones("right_arm", "right_wing", "left_arm", "left_wing").a(1.2).arc(7, 60).front().turn(8).n(16).weight(12).fx(SPARK),
+                move("Wing Clap", STRIKE, "wing_clap", 0, 8, 170, 0.5).dmg(BeastDamage.Move.SLAM).zones("right_arm", "right_wing", "left_arm", "left_wing").a(1.4).arc(6, 100).front().turn(8).n(5).knock(1.6, 0.45).shake(0.8F).weight(10).run(com.groid.cinematics.added.m3h.KhezuMoves::clap).hits(shock(2)),
+                // the flanks and behind
+                move("Whip Bite", STRIKE, "whip_bite", 0, 8, 140, 0.525).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.4).arc(7, 95).turn(8).n(10).weight(10).fx(SPARK).hits(shock(2)),
+                move("Tail Whip", STRIKE, "tail_whip", 0, 9, 160, 0.475).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail_mid", "tail").a(1.3).arc(8, 55).behind().turn(12).n(8).knock(1.2, 0.5).weight(12),
+                // under it
+                move("Pale Stamp", STRIKE, "stamp", 0, 5, 200, 0.4).dmg(BeastDamage.Move.SLAM).zones("right_leg", "left_leg", "body").a(2.0).arc(5, 180).n(14).trunk().knock(1.0, 0.5).shake(1.0F).weight(8).run(com.groid.cinematics.added.m3h.KhezuMoves::stamp).hits(shock(2)),
+                move("Belly Flop", STRIKE, "belly_flop", 0, 8, 260, 0.482).dmg(BeastDamage.Move.SLAM).zones("body", "right_arm", "left_arm", "right_wing", "left_wing", "head").a(1.6).arc(7, 70).front().n(6).trunk().knock(2.0, 0.7).shake(1.3F).weight(8).run(com.groid.cinematics.added.m3h.KhezuMoves::flop).hits(shock(3)),
+                // far
+                move("Static Leap", LEAP, "leap", 7, 18, 280, 0.327).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)),
+                move("Shock Rush", DASH, "rush", 6, 16, 260, 0.714).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(1.8).runClip("rush_run").fx(SPARK).hits(shock(2)),
+                move("Thunder Bolts", CUSTOM, "spit", 6, 24, 240, 0.432).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.KhezuMoves::spit),
+                // repositioning
+                move("Hop L", HOP, "g_hop_l", 0, 9, 90, 0.333).a(1.3).n(-1).weight(7).then("Rake Combo", 0.4),
+                move("Hop R", HOP, "g_hop_r", 0, 9, 90, 0.333).a(1.3).n(1).weight(7).then("Rake Combo", 0.4),
+                move("Back Hop", HOP, "g_hop_b", 0, 7, 120, 0.333).a(1.2).n(0).weight(7).then("Thunder Bolts", 0.5),
+                // ultras
+                move("Thunder Nova", SHOCK, "nova", 0, 8, 260, 0.725).dmg(BeastDamage.Move.WAVE).a(8 * 0.55).from(BODY).fx(SPARK).hits(shock(3)).shake(1.4F).run(com.groid.cinematics.added.m3h.KhezuMoves::nova),
+                move("Shock Shield", CUSTOM, "shield", 0, 10, 420, 0.594).weight(6).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.KhezuMoves::shield),
+                move("Wing Cyclone", STRIKE, "cyclone", 0, 8, 460, 0.412).dmg(BeastDamage.Move.CLAW).zones("right_arm", "right_wing", "left_arm", "left_wing", "head").a(1.4).arc(9, 180).n(28).knock(2.0, 0.6).shake(0.8F).weight(6).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.KhezuMoves::cyclone));
         kit(DeepSeaSomnacanthEntity.class,
                 move("Belly Flop", LEAP, "leap", 10, 22, 320, 0.37).dmg(BeastDamage.Move.POUNCE).b(5).fx(WATER),
                 move("Tail Cyclone", SPIN, "somnaattack2", 0, 11, 220, 0.56).dmg(BeastDamage.Move.TAIL).a(11).n(16).fx(WATER),
@@ -252,7 +297,7 @@ public final class BeastKits {
         kit(StygianZinogreEntity.class, zinogre(SOUL, um(UmMobEffects.DRAGONBLIGHT, 15), "Wraith Leap", "Soul Orbs"));
         // ---- 0.199: everyone's close fighting (brawl), 13-15 moves more each
         BeastKit.pace(ArzurosEntity.class, 24, 60);
-        BeastKit.pace(BariothEntity.class, 24, 60);
+        BeastKit.pace(BariothEntity.class, 16, 50);
         BeastKit.pace(BasariosEntity.class, 30, 70);
         BeastKit.pace(NargacugaEntity.class, 16, 50);
         BeastKit.pace(PlesiothEntity.class, 30, 70);
@@ -264,7 +309,6 @@ public final class BeastKits {
         BeastKit.pace(KhezuEntity.class, 24, 60);
         BeastKit.pace(DeepSeaSomnacanthEntity.class, 30, 70);
         BeastKit.extend(ArzurosEntity.class, brawl(ArzurosEntity.class, null, false, false, ROCK));
-        BeastKit.extend(BariothEntity.class, brawl(BariothEntity.class, null, false, true, FROST));
         BeastKit.extend(BasariosEntity.class, brawl(BasariosEntity.class, null, false, true, ROCK));
         BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));
         BeastKit.extend(PlesiothEntity.class, brawl(PlesiothEntity.class, null, true, true, WATER));
@@ -273,7 +317,6 @@ public final class BeastKits {
         BeastKit.extend(UragaanEntity.class, brawl(UragaanEntity.class, null, false, true, ROCK));
         BeastKit.extend(ZamtriosEntity.class, brawl(ZamtriosEntity.class, null, false, true, FROST));
         BeastKit.extend(BlangongaEntity.class, brawl(BlangongaEntity.class, null, false, true, FROST));
-        BeastKit.extend(KhezuEntity.class, brawl(KhezuEntity.class, null, false, true, SPARK));
         BeastKit.extend(DeepSeaSomnacanthEntity.class, brawl(DeepSeaSomnacanthEntity.class, null, false, true, WATER));
         BeastKit.extend(AnjanathEntity.class, brawl(AnjanathEntity.class, "anjanath", true, true, FLAME));
         BeastKit.extend(BarrothEntity.class, brawl(BarrothEntity.class, "barroth", false, true, MUD));
@@ -348,20 +391,47 @@ public final class BeastKits {
                 move("Scorching Roar", SHOCK, "enraged_roar", 0, 6, 400, 0.34).dmg(BeastDamage.Move.WAVE).a(10).n(8).from(BODY).fx(FLAME).hits(burn(3)).weight(6).shake(1.0F),
                 move("Roar", SHOCK, "roar", 0, 8, 500, 0.51).dmg(BeastDamage.Move.ROAR).a(12).n(6).from(BODY).fx(CLOUD).knock(2.0, 0.4).weight(4));
         BeastKit.pace(anj, 20, 50);
+        // GROID 0.258: its own set (tools/rathalos_anims.py, docs/beasts/RATHALOS.md): every move a blow of its body or a real thing (burning lumps of
+        // magma for fire, the ground thrown up by its landings); the wings in every move. In front: Bite, Charging Bite, Wing Rake, Fireball, Fire
+        // Breath; flanks: Hip Check, Tail Spin; behind: Tail Lash; under it: Stomp, Wing Slam; far: Talon Pounce, Charge, Backstep Fireball, Gale;
+        // its signature: Flame Backflip; enraged: Sky Dive, Inferno Breath, Crown Inferno.
         kit(rath,
-                move("Bite L", STRIKE, "bite_left", 0, 6.6, 90, 0.32).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6, 50).front().turn(10).n(5).weight(16).then("Bite R", 0.4),
-                move("Bite R", STRIKE, "bite_right", 0, 6.6, 90, 0.32).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6, 50).front().turn(10).n(5).weight(16).then("Tail Spin", 0.3),
-                move("Tail Spin", SPIN, "tailspin_first", 0, 10.8, 160, 0.50).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(4)).weight(12).then("Tail Spin II", 0.6),
-                move("Tail Spin II", SPIN, "tailspin_first2", 0, 10.8, 160, 0.50).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(4)).weight(1),
-                move("Fireball", VOLLEY, "Fire_ball", 9, 30, 120, 0.25).dmg(BeastDamage.Move.SHOT).n(1).a(1.3).fx(FLAME).hits(burn(5)).weight(7),
-                move("Charge", DASH, "charge_running", 9, 28, 240, 0.20).dmg(BeastDamage.Move.CHARGE).a(1.0).n(20).b(2.4).fx(FLAME).weight(10),
-                move("Roar", SHOCK, "roar", 0, 8, 500, 0.33).dmg(BeastDamage.Move.ROAR).a(12).n(6).from(BODY).fx(CLOUD).knock(2.0, 0.4).weight(4),
-                // the air's moves: only ever started by its flight (MhefRathalos, BeastKit.force); no range picks them on the ground
-                move("Air Fireballs", VOLLEY, "Fire_ball", 500, 600, 0, 0.25).dmg(BeastDamage.Move.SHOT).n(3).a(1.4).b(12).fx(FLAME).hits(burn(5)),
-                move("Blaze Sweep", BREATH, "flying_blaze_around", 500, 600, 0, 0.40).dmg(BeastDamage.Move.BREATH).n(26).a(18).b(3.0).fx(FLAME).hits(blight),
-                move("Backwing Shot", VOLLEY, "fly_backwards", 500, 600, 0, 0.51).dmg(BeastDamage.Move.SHOT).n(1).a(1.5).fx(FLAME).hits(burn(5)),
-                move("Talon Dive", SHOCK, "fly_stomp", 500, 600, 0, 0.32).dmg(BeastDamage.Move.SLAM).a(6).n(7).from(BODY).fx(CLOUD).hits(poison(6)).shake(1.2F));
-        BeastKit.pace(rath, 24, 60);
+                move("Bite", STRIKE, "bite_left", 0, 7, 90, 0.413).dmg(BeastDamage.Move.BITE).zones("head").a(0.8).arc(6.5, 50).front().turn(10).n(5).weight(16).shake(0.4F).then("Charging Bite", 0.3),
+                move("Charging Bite", STRIKE, "bite_right", 0, 12, 160, 0.229).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(0.9).arc(7, 50).front().turn(14).n(13).weight(12).run(com.groid.cinematics.added.mhef.RathalosMoves::rush),
+                move("Wing Rake", STRIKE, "wing_rake", 0, 9, 110, 0.412).dmg(BeastDamage.Move.CLAW).zones("left_wing").a(1.2).arc(8, 110).n(6).knock(1.6, 0.5).weight(14).then("Bite", 0.3),
+                move("Hip Check", STRIKE, "hip_check", 0, 5, 100, 0.40).dmg(BeastDamage.Move.SLAM).zones("body", "right_leg", "left_leg", "right_wing").a(1.2).arc(5, 180).trunk().n(4).knock(1.8, 0.4).weight(12).then("Tail Lash", 0.35),
+                move("Tail Spin", SPIN, "tailspin_first", 0, 10.8, 160, 0.425).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(5)).weight(16).then("Tail Spin II", 0.55),
+                move("Tail Spin II", SPIN, "tailspin_first2", 0, 10.8, 160, 0.425).dmg(BeastDamage.Move.TAIL).a(10.8).n(12).fx(FLAME).hits(poison(5)).weight(1),
+                move("Tail Lash", STRIKE, "tail_whip", 0, 11, 100, 0.444).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.2).arc(11, 120).behind().n(7).hits(poison(5)).knock(1.7, 0.45).weight(18).then("Tail Spin", 0.35),
+                move("Tail Slam", STRIKE, "tail_slam", 0, 11, 140, 0.50).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.4).arc(10, 140).n(6).hits(poison(6)).knock(1.0, 0.9).shake(1.1F).weight(16).run(com.groid.cinematics.added.mhef.RathalosMoves::tailSlam),
+                move("Stomp", SHOCK, "stomp", 0, 4, 70, 0.469).dmg(BeastDamage.Move.WAVE).a(4.5).n(5).from(BODY).trunk().knock(1.4, 0.6).hits(poison(3)).weight(30).shake(0.8F),
+                move("Wing Slam", SHOCK, "wing_slam", 0, 7, 180, 0.50).dmg(BeastDamage.Move.SLAM).a(6.5).n(6).from(BODY).trunk().knock(1.6, 0.8).weight(16).shake(1.2F).run(com.groid.cinematics.added.mhef.RathalosMoves::wingSlam),
+                move("Fireball", CUSTOM, "Fire_ball", 7, 30, 110, 0.474).front().turn(10).weight(16).run(com.groid.cinematics.added.mhef.RathalosMoves::fireball),
+                move("Fire Breath", STRIKE, "breath", 0, 10, 240, 0.345).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.5).arc(9, 75).front().turn(6).n(11).hits(burn(5)).weight(16).run(com.groid.cinematics.added.mhef.RathalosMoves::breath),
+                move("Wing Gale", SHOCK, "gale", 0, 11, 260, 0.425).dmg(BeastDamage.Move.WAVE).a(9).n(4).from(BODY).knock(2.8, 0.9).weight(8).run(com.groid.cinematics.added.mhef.RathalosMoves::gale),
+                move("Backstep Fireball", CUSTOM, "backstep_fireball", 0, 12, 200, 0.50).front().turn(10).weight(10).start(com.groid.cinematics.added.mhef.RathalosMoves::backstep).run(com.groid.cinematics.added.mhef.RathalosMoves::fireball),
+                move("Talon Pounce", LEAP, "pounce", 8, 22, 220, 0.295).dmg(BeastDamage.Move.POUNCE).b(2.8).fx(FLAME).hits(poison(6)).weight(10).run(com.groid.cinematics.added.mhef.RathalosMoves::pounce),
+                move("Charge", DASH, "charge_running", 9, 28, 240, 0.444).dmg(BeastDamage.Move.CHARGE).a(1.0).n(20).b(2.4).fx(FLAME).runClip("run").weight(10),
+                move("Roar", SHOCK, "roar", 0, 8, 500, 0.367).dmg(BeastDamage.Move.ROAR).a(12).n(6).from(BODY).fx(CLOUD).knock(2.0, 0.4).weight(4),
+                // its signature, MH's somersault: the poison club comes up through the space in front of it, three fireballs as it lands
+                move("Flame Backflip", STRIKE, "backflip", 0, 10, 300, 0.40).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.6).arc(9, 60).front().turn(8).n(6).hits(poison(8)).knock(1.2, 1.4).shake(1.0F).weight(16).run(com.groid.cinematics.added.mhef.RathalosMoves::backflip),
+                // ultras (enraged)
+                move("Sky Dive", SHOCK, "sky_dive", 6, 30, 600, 0.772).dmg(BeastDamage.Move.SLAM).a(7).n(6).from(BODY).knock(2.2, 1.0).shake(1.6F).weight(12).when(BeastParts::enraged)
+                        .start(com.groid.cinematics.added.mhef.RathalosMoves::skyStart).run(com.groid.cinematics.added.mhef.RathalosMoves::skyImpact),
+                move("Inferno Breath", STRIKE, "inferno_breath", 0, 12, 500, 0.30).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.8).arc(11, 90).front().turn(5).n(19).hits(blight).weight(14)
+                        .when(BeastParts::enraged).run(com.groid.cinematics.added.mhef.RathalosMoves::inferno),
+                move("Crown Inferno", CUSTOM, "crown_inferno", 6, 30, 500, 0.452).front().turn(8).weight(10).when(BeastParts::enraged).run(com.groid.cinematics.added.mhef.RathalosMoves::crown),
+                // the air's moves: only ever started by its flight (MhefRathalos, BeastKit.force); no range picks them on the ground. Its own flying clips.
+                move("Air Fireball", CUSTOM, "fly_fire", 500, 600, 0, 0.417).run(com.groid.cinematics.added.mhef.RathalosMoves::airFireball),
+                move("Fireball Barrage", CUSTOM, "fly_barrage", 500, 600, 0, 0.269).run(com.groid.cinematics.added.mhef.RathalosMoves::barrage),
+                move("Hellfire Rain", CUSTOM, "fly_hellfire", 500, 600, 0, 0.25).run(com.groid.cinematics.added.mhef.RathalosMoves::hellfire),
+                move("Hover Gale", CUSTOM, "fly_gale", 500, 600, 0, 0.455).run(com.groid.cinematics.added.mhef.RathalosMoves::airGale),
+                move("Blaze Down", CUSTOM, "fly_blaze", 500, 600, 0, 0.15).run(com.groid.cinematics.added.mhef.RathalosMoves::blaze),
+                move("Sky Grab", CUSTOM, "fly_grab", 500, 600, 0, 0.203).run(com.groid.cinematics.added.mhef.RathalosMoves::grab),
+                move("Sky Scorch", CUSTOM, "fly_scorch", 500, 600, 0, 0.15).run(com.groid.cinematics.added.mhef.RathalosMoves::scorch),
+                move("Tail Swoop", STRIKE, "fly_tail", 500, 600, 0, 0.421).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(2.0).arc(8, 180).n(8).hits(poison(8)).knock(2.0, 0.6).shake(0.8F),
+                move("Talon Dive", SHOCK, "fly_dive", 500, 600, 0, 0.437).dmg(BeastDamage.Move.SLAM).a(6).n(7).from(BODY).hits(poison(6)).knock(2.0, 0.8).shake(1.4F).run(com.groid.cinematics.added.mhef.RathalosMoves::diveImpact));
+        BeastKit.pace(rath, 18, 46);
         kit(torvo,
                 move("Bite", STRIKE, "attack.bite", 0, 6.5, 70, 0.41).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6, 45).front().turn(12).n(4).weight(16).then("Jaw Grab", 0.25),
                 move("Jaw Grab", CUSTOM, "misc.grab_mouth", 0, 7, 220, 0.55).front().turn(12).weight(10).run(com.groid.cinematics.added.mhef.DinoTorvosaurus::bite),

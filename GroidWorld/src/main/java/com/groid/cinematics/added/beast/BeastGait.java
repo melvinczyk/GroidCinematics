@@ -61,7 +61,8 @@ public final class BeastGait {
     static {
         // measured at 1.75x (tools/beast_gait.py), divided by 1.75 for BeastScale.K 1.0 (0.255; re-measure each beast as it is redone; the M3H gallops are noisy, the value is the hind and fore feet's agreement)
         m3h(ArzurosEntity.class, 0.63, 3.0, 2.86, 1.46, 5.0, true);
-        m3h(BariothEntity.class, 0.86, 2.5, 2.57, 1.0, 6.5, true);
+        // GROID 0.258: its own IK set (tools/barioth_anims.py): walk 3.0 over 1.5 s, a 13 b/s bounding sprint over 0.40 s; chase 23.5 as Nargacuga's (reads ~0.55x low)
+        m3h(BariothEntity.class, 3.0, 1.5, 13.0, 0.40, 23.5, true);
         m3h(BasariosEntity.class, 0.74, 4.0, 2.86, 1.5, 4.0, true);
         m3h(BulldromeEntity.class, 2.51, 0.83, 0, 0, 6.0, false);
         m3h(BullfangoEntity.class, 1.66, 0.83, 0, 0, 5.5, false);
@@ -73,7 +74,8 @@ public final class BeastGait {
         m3h(UragaanEntity.class, 0.8, 4.0, 1.6, 2.0, 3.8, true);
         m3h(ZamtriosEntity.class, 1.43, 1.67, 2.86, 1.0, 5.0, true);
         m3h(BlangongaEntity.class, 0.74, 2.0, 3.43, 0.83, 6.0, true);   // 0.255: measured at 1.75x, divided by 1.75 for BeastScale.K 1.0 (hind feet 1.3 walking, 6.0 running)
-        m3h(KhezuEntity.class, 1.69, 2.58, 0, 0, 5.0, true);   // no run clip of its own: the Hunt's generated gaits carry its chase
+        // GROID 0.258: its own IK set (tools/khezu_anims.py): walk 2.0 over 1.8 s, an 11 b/s run over 0.56 s; chase 20 asks chase() for a real ~11 (ANIMATION_STYLE 10.4)
+        m3h(KhezuEntity.class, 2.0, 1.8, 11.0, 0.56, 20.0, true);
         GAITS.put(DeepSeaSomnacanthEntity.class, new Gait("idle", "swim", 0, 1.5, null, 0, 0, "death", 0, null));   // a swimmer like the Plesioth
         GAITS.put(PlesiothEntity.class, new Gait("idle", "swim", 0, 3.0, null, 0, 0, "death", 0, null));   // a swimmer: its own predicate and move control
         um(AnjanathEntity.class, "anjanath", 1.8, 2.0, "sprint", 4.91, 1.0, 6.0);
@@ -92,7 +94,9 @@ public final class BeastGait {
         GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 1.43, 2.4, "run", 7.43, 0.75, "death", 23.5, ""));
         // ^ run: its 13 b/s sprint (players at 1.5x speed sprint ~8.4 b/s). chase 23.5: chase() over-reads the ground physics; measured in game
         //   (2026-11-14) a requested 13 gave 7.2 b/s (0.55x), so 23.5 asks for a real 13. TODO: recalibrate GROUND for every beast and test them all.
-        GAITS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new Gait("idle_normal", "walk_normal", 1.77, 3.0, "charge_running", 6.63, 1.5, "death", 6.0, ""));
+        // GROID 0.258: its own IK set (tools/rathalos_anims.py): walk 2.4 b/s over 1.9 s, a 12 b/s sprint over 0.62 s; chase 21.7 asks chase() for a real
+        // ~12 (it reads 0.55x low: ANIMATION_STYLE 10.4). In a fight its own aggro idle and walk (FIGHT_LOOKS): the wings carried low and wide
+        GAITS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new Gait("idle_normal", "walk_normal", 2.4, 1.9, "run", 12.0, 0.62, "death", 21.7, ""));
         FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new String[] {"idle_aggro", "walk_aggro"});
         GAITS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new Gait("misc.idle", "move.walk", 2.63, 2.0, "move.run", 8.34, 0.75, "death", 8.0, ""));
         FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new String[] {"misc.idle.alt", null});

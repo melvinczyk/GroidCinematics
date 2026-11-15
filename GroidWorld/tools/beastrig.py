@@ -145,7 +145,25 @@ class Beast:
         """The paw's ground point: the lowest corner of the last bone's cubes (rest pose), kept in that bone's frame."""
         last = leg.bones[-1]
         low = None
-        for c in self.bones[last].get('cubes', []):
+        if any(c.get('rotation') and any(c['rotation']) for c in self.bones[last].get('cubes', [])):
+            # a paw drawn from rotated cubes (Barioth's flat foot pads): turn every corner about its cube's pivot (verified against Blockbench's
+            # own bounds) and take the middle of the sole: the lowest corners' z range
+            pts = []
+            for c in self.bones[last].get('cubes', []):
+                o, sz = c['origin'], c['size']
+                r = c.get('rotation') or [0, 0, 0]
+                pv = c.get('pivot') or [0, 0, 0]
+                M = _mul(_mul(_rz(-math.radians(r[2])), _ry(math.radians(r[1]))), _rx(-math.radians(r[0])))
+                for dx in (0, 1):
+                    for dy in (0, 1):
+                        for dz in (0, 1):
+                            q = (o[0] + dx * sz[0] - pv[0], o[1] + dy * sz[1] - pv[1], o[2] + dz * sz[2] - pv[2])
+                            w = _apply(M, q)
+                            pts.append((pv[1] + w[1], pv[2] + w[2]))
+            y0 = min(p[0] for p in pts)
+            zs = [p[1] for p in pts if p[0] < y0 + 0.8]
+            low = (y0, (min(zs) + max(zs)) / 2)
+        for c in ([] if low else self.bones[last].get('cubes', [])):
             o, s = c['origin'], c['size']
             for y in (o[1],):
                 for z in (o[2], o[2] + s[2]):

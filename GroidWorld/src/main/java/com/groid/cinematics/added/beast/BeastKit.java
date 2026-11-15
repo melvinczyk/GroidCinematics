@@ -210,7 +210,8 @@ public final class BeastKit {
     public static volatile boolean PICK = true;
 
     /** GROID 0.254: brutes that barely pause between moves (owner: Anjanath "isn't aggressive enough"): a third of the Hunt's breath between blows. */
-    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class, com.groid.cinematics.added.m3h.entity.NargacugaEntity.class);
+    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class, com.groid.cinematics.added.m3h.entity.NargacugaEntity.class,
+            com.groid.cinematics.added.mhef.MhefRathalos.class, com.groid.cinematics.added.m3h.entity.BariothEntity.class);
 
     /** A beast that runs phases of its own (Rathalos in the air): while {@link #kitPaused} the engine picks nothing for it; it starts its moves with {@link #force}. */
     public interface Phased {
@@ -297,7 +298,7 @@ public final class BeastKit {
 
     private static final Map<Class<?>, Def> ALERT = new java.util.concurrent.ConcurrentHashMap<>();
 
-    static void play(Entity e, String clip) {
+    public static void play(Entity e, String clip) {
         if (!e.level().isClientSide()) {   // GROID 0.250: the state machine (BeastAnim) owns the action, start to end
             BeastAnim.action(e, clip);
             return;

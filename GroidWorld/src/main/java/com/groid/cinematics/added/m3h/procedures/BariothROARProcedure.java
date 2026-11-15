@@ -320,7 +320,7 @@ public class BariothROARProcedure {
                      }
                   }
 
-                  if (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("BariothLeapTimerATK") == 0.0D) {
+                  if (!com.groid.cinematics.added.m3h.BariothMoves.OWNS_FIGHT && (Math.random() < 0.6D || sourceentity.getPersistentData().getDouble("BariothLeapTimerATK") == 0.0D)) {   // GROID 0.258: its own leap (Ice Pounce) replaces this one
                      sourceentity.getPersistentData().putDouble("BariothAttackTimer", 27.0D /* GROID: was 60.0 */);
                      /* GROID: BariothProjectileTimer is no longer put back here */
                      /* GROID: BariothWATimer is no longer put back here */
