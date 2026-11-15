@@ -28,6 +28,7 @@ import beastrig as br  # noqa: E402
 TOL = 2.0
 STEPPING = ('walk', 'run', 'g_trot', 'g_gallop', 'g_prowl', 'g_back', 'g_wade')
 STEPPING_PRE = ('g_limp', 'g_strafe', 'g_turn', 'g_circle')   # stepping loops: their generator's IK check owns them
+LYING = ('g_down_struggle', 'g_knockdown', 'g_get_up', 'g_rest_down', 'g_wake', 'g_sleep', 'g_death', 'g_stagger', 'g_break_reel')   # --float: a body lying or falling rests ON the ground
 PLANTED = ('idle', 'g_bleed_idle', 'g_exhausted')            # standing on planted feet: only the head and tail are corrected
 PLANTED_PRE = ('g_idle_',)
 SKIP_BONES = ('specialfx',)
@@ -97,6 +98,7 @@ def main():
     args = sys.argv[2:]
     check = '--check' in args
     passes = int(args[args.index('--passes') + 1]) if '--passes' in args else 3
+    floating = '--float' in args
     only = [a for a in args if not a.startswith('--') and not a.isdigit()]
     geo, anim, _ = bb_kotm.paths(model)
     g = json.load(open(geo))['minecraft:geometry'][0]
@@ -146,11 +148,13 @@ def main():
             n = max(2, int(round(L * 20)))
             times = [L * i / n for i in range(n + 1)]
             dh, dt, db = [], [], []
+            lows = []
             worst = (0.0, '')
             for t in times:
                 bb_kotm.pose(name, t)
                 low = json.loads(json.loads(bb_kotm.ev(PARTS)))
                 d = {'head': 0.0, 'tail': 0.0, 'body': 0.0}
+                lows.append(min((y for b, y in low.items() if group(b, head_bones)), default=ground))
                 for b, y in low.items():
                     gname = group(b, head_bones)
                     if gname and y < ground - TOL:
@@ -160,6 +164,19 @@ def main():
                 dh.append(d['head'])
                 dt.append(d['tail'])
                 db.append(d['body'])
+            if floating:   # GROID 0.265 (owner: g_down_struggle hangs in the sky): the lowest part of a lying or falling body is on the ground, not above it
+                if short(name) not in LYING:
+                    continue
+                fl = [max(0.0, y - ground - 1.0) for y in lows]
+                if max(fl) <= 3.0:
+                    continue
+                print('%s%-24s %6.1f px in the air (lowest part %.1f over the feet)' % ('' if check else 'float  ', name, max(fl), max(lows) - ground), flush=True)
+                if check:
+                    continue
+                avg = [sum(fl[max(0, i - 1):i + 2]) / len(fl[max(0, i - 1):i + 2]) for i in range(len(fl))]
+                add_track(clip, root, 'position', 1, [-x for x in avg], times)
+                changed += 1
+                continue
             if worst[0] <= 0:
                 continue
             print('%s%-24s %6.1f px under (%s)' % ('' if check else 'pass %d  ' % (it + 1), name, worst[0], worst[1]), flush=True)
