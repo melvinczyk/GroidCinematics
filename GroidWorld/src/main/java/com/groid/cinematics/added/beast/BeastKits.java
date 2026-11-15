@@ -271,6 +271,8 @@ public final class BeastKits {
                 move("Bite L", STRIKE, "left_bite", 0, 7, 90, 0.42).dmg(BeastDamage.Move.BITE).zones("head").a(0.7).arc(6.5, 50).front().turn(10).n(5).weight(16).shake(0.5F).then("Headbutt R", 0.3),
                 move("Headbutt L", STRIKE, "headbutt_left", 0, 7.5, 140, 0.27).dmg(BeastDamage.Move.CHARGE).zones("head", "neck").a(0.8).b(0.6).arc(7, 45).front().n(5).weight(10).knock(1.6, 0.55),
                 move("Headbutt R", STRIKE, "headbutt_right", 0, 7.5, 140, 0.27).dmg(BeastDamage.Move.CHARGE).zones("head", "neck").a(0.8).b(0.6).arc(7, 45).front().n(5).weight(10).knock(1.6, 0.55),
+                // GROID 0.253: a player under its feet is stamped on (its own clip: it looks straight down between its legs and stamps)
+                move("Stomp", SHOCK, "stomp", 0, 3.5, 60, 0.47).dmg(BeastDamage.Move.WAVE).a(4.5).n(5).from(BODY).fx(FLAME).knock(1.4, 0.6).weight(30).shake(0.8F),
                 move("Hip Check", STRIKE, "hip_check", 0, 4.5, 100, 0.46).dmg(BeastDamage.Move.WAVE).zones("body", "hips").a(1.0).arc(4.0, 180).trunk().n(4).weight(12).knock(1.4, 0.5).then("Tail Swipe L", 0.35),
                 move("Back Kick L", STRIKE, "left_back_kick", 0, 9, 100, 0.33).dmg(BeastDamage.Move.CLAW).zones("left_leg").a(0.8).arc(9, 80).behind().n(4).weight(12).knock(1.6, 0.5),
                 move("Back Kick R", STRIKE, "right_back_kick", 0, 9, 100, 0.34).dmg(BeastDamage.Move.CLAW).zones("right_leg").a(0.8).arc(9, 80).behind().n(4).weight(12).knock(1.6, 0.5),
