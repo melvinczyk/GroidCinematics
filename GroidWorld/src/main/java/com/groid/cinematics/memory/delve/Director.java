@@ -72,6 +72,8 @@ final class Director {
     /** The authored squad last drawn (docs/delve/ENCOUNTERS.md), or null; and the room it is for: SMALL, MEDIUM, LARGE or VERTICAL ({@link #sizeOf}). */
     @Nullable Encounters.Squad named;
     String room = "MEDIUM";
+    /** The room's open floor: a great hall holds a great fight (docs/delve/BONDS.md section 2). */
+    int cells = 0;
 
     /** A room's size class from its open floor: under 120 cells small, under 350 medium, else large; vertical when a third of it is up high. */
     static String sizeOf(int low, int high) {
@@ -86,6 +88,11 @@ final class Director {
      */
     static double budget(int depth, boolean unquiet) {
         return (24 + depth * 2.8) * (unquiet ? 1.3 : 1.0);
+    }
+
+    /** Past a large room's floor the fight keeps growing: +1 per 600 open cells, up to three times a plain fight in all (it multiplies {@link #sizeMult}'s 1.45, so this is the extra). */
+    static double hall(int cells) {
+        return cells <= Plan.ARENA ? 1 : Math.min(3.0 / 1.45, 1 + (cells - Plan.ARENA) / 600.0 / 1.45);
     }
 
     /** More foes for more floor: a small room a little over half, a great hall nearly half again. */
@@ -114,11 +121,12 @@ final class Director {
      */
     List<List<Spawn>> purge(Theme t, int depth, boolean elite, boolean guardian, boolean unquiet, double scale, RandomSource r) {
         squad = squad(depth, r);
-        double budget = budget(depth, unquiet) * scale * 1.15 * budgetMult * (1 + dread) * (squad == Squad.SWARM ? 1.2 : 1) * sizeMult(room);                                  // waves overlap: a little more in all than one wave held
+        double budget = budget(depth, unquiet) * scale * 1.15 * budgetMult * (1 + dread) * (squad == Squad.SWARM ? 1.2 : 1) * sizeMult(room) * hall(cells);                                  // waves overlap: a little more in all than one wave held
         named = null;
         List<Spawn> escorts = r.nextInt(10) < 6 ? authored(t, depth, elite || guardian ? budget * 0.55 : budget, elite, r) : null;
         if (escorts == null) escorts = fresh(t, depth, elite || guardian ? budget * 0.55 : budget, r);
         else squad = Squad.MIXED;
+        List<Spawn> bonded = guardian ? List.of() : Bonds.pairs(t, depth, cells, r);                    // bonds (docs/delve/BONDS.md): pairs that fight as one machine, on top of the squad
         List<List<Spawn>> out = new ArrayList<>();
         if (guardian) {
             out.addAll(split(escorts, escorts.size() >= 6 ? 2 : 1));
@@ -130,6 +138,10 @@ final class Director {
             for (List<Spawn> l : w) if (!l.isEmpty()) out.add(l);
         } else {
             out.addAll(split(escorts, escorts.size() >= 13 ? 4 : escorts.size() >= 8 ? 3 : escorts.size() >= 4 ? 2 : 1));
+        }
+        if (!bonded.isEmpty()) {                                                                      // both of a pair spring in the same wave, the first: the fight's backbone
+            if (out.isEmpty()) out.add(new ArrayList<>());
+            out.get(0).addAll(bonded);
         }
         return out;
     }

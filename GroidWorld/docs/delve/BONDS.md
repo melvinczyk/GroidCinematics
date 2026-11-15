@@ -1,4 +1,4 @@
-# Bonds: foes that fight as teams (design, 2026-11-14, not built)
+# Bonds: foes that fight as teams (2026-11-14; 0.247.0 builds the engine, four verbs and 21 bonds)
 
 The owner's call after the Cell/Ambush test: rooms are too thin (four mobs in a huge ambush room), foes fight side by side but not *together*,
 and the encounters do not feel alive. A **bond** is two or three foes of a set that are *spawned together and behave as one machine*: one
@@ -196,3 +196,13 @@ entity that follows the ally. Never a flat effect.
 3. The engine and four verbs: **Screen, Coat, Charge, Carry**, with Dwemer Sphere Wall, Toxic Slime Coat, Magnetic Shock Wrap and a Carry as the pilots.
 4. Art for the pilots in Blockbench (sheets shown first).
 5. The rest of the verbs, then the other bonds set by set, one test per bond (`BondsTest`, a bridge fight per set).
+
+## 6. Built in 0.247.0 (`memory/delve/Bonds.java`)
+
+- **Room scale:** `Director.hall` grows a fight with the room (up to 3x a plain fight), the trickle cap grows with open cells.
+- **Engine:** bond defs in `Bonds.DEFS` (the same shape as the planned json); the Director adds the pairs to a purge's first wave (a third of fights at depth 0, all by depth 6; one unit per 150 open cells, five at most); any guard and ward that stand in a room also link by themselves.
+- **Verbs built:** Screen (a `BondGoal` holds the point 2.5 blocks ahead of the ward on the line to you; a third less from the front), Coat (absorption, a block-display shell riding the ward, a thorn effect on melee; a pop strips it; it recasts after 18 s), Charge (the source runs to its ward, is exposed x2 for 1.2 s, then the ward carries three arcing blows in an iron-bars cage), Carry (the ward rides the carrier; near you it winds up for a second and throws it).
+- **Bonds built (21):** Screen: bulwark_line, shield_wall, sphere_wall, barrow_line, wither_wall, sand_wall, ferrous_wall, ice_wall, ballista_nest. Coat: slime_coat, rime_cloak, wrapped, tuning, soul_shroud, weld. Charge: shock_wrap, coil_charge, flame_rite. Carry: wick, diver, snow_carry, barrel_roll. A bond whose mob is missing in a dev client (the `sm_*` ports) just does not spawn there.
+- **Shells are stand-ins:** a scaled block (slime, ice, wool, waxed copper, iron bars) until the Blockbench shells of section 4 are modelled.
+- **Test it without a fight:** `/groid memory delve bond <id>` spawns the pair ten blocks ahead, links them and runs them against you (`bond list` names every id). Env `GROID_BOND=<id>` forces a bond into every fight of its set (stop the Gradle daemon between values).
+- **Not built yet:** Tether, Spot, Raise, Pack, Shelter, Battery, Anvil, Fuse; the Dwemer Bolt-Thrower; the shell models.

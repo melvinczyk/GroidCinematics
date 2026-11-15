@@ -209,6 +209,7 @@ final class Fight {
 
     Fight(ServerLevel level, Floor.Chamber c, Goal goal, Theme theme, Director director, int depth, boolean unquiet, RoomKind kind, int delay, RandomSource r, Host host, ServerPlayer p) {
         this.level = level;
+        this.bonds = new Bonds.Run(level, theme);
         this.c = c;
         this.theme = theme;
         this.director = director;
@@ -223,6 +224,7 @@ final class Fight {
         this.goal = g;
         events = c.events.isEmpty() ? null : new RoomEvents(level, c, r);
         director.room = Director.sizeOf(c.low.size(), c.high.size());
+        director.cells = c.low.size() + c.high.size();
         fx = Encounters.element(Encounters.roster(theme.id()).element());
         if ((kind == RoomKind.COMBAT || kind == RoomKind.ELITE || kind == RoomKind.AMBUSH) && (g == Goal.PURGE || g == Goal.HUNT || g == Goal.HOLD || g == Goal.NEST) && r.nextInt(10) < (depth >= 6 ? 6 : 3))
             twist = Twist.values()[1 + r.nextInt(3)];
@@ -571,6 +573,7 @@ final class Fight {
 
     /** The fight is over or the floor is going: the room's events put back, the nests gone, the burning ground cold. */
     void end() {
+        bonds.end();
         if (kit != null) kit.end();
         if (events != null) events.end();
         events = null;
@@ -617,6 +620,7 @@ final class Fight {
     }
 
     private int rageUntil, peak;
+    private final Bonds.Run bonds;
 
     /** The wave's foes rage for {@code ticks}: quick, hard-hitting, an angry fume over them and a roar to tell it (twists() carries it to foes still arriving). */
     private void rage(int ticks) {
@@ -627,6 +631,9 @@ final class Fight {
     /** The twists that watch the fight as it runs. */
     private void twists(ServerPlayer p) {
         peak = Math.max(peak, foes.size());
+        List<Mob> standing = new ArrayList<>();
+        for (Foe f : foes.values()) if (f.mob.isAlive()) standing.add(f.mob);
+        bonds.tick(standing, p, t);
         if (twist == Twist.BLOODLUST && !twisted && peak >= 4 && foes.size() >= 2 && foes.size() * 2 <= peak) {   // half the room has fallen: the rest rage
             twisted = true;
             rage(240);
@@ -907,7 +914,7 @@ final class Fight {
     private void press(ServerPlayer p, int gap) {
         if (t < nextPress || !waves.isEmpty()) return;
         nextPress = t + gap;
-        if (alive() >= 6 + depth / 3) return;
+        if (alive() >= 6 + depth / 3 + (c.low.size() + c.high.size()) / 200) return;
         Set<BlockPos> taken = new HashSet<>();
         int saved = waveNo;
         waveNo = Math.max(2, waveNo);
