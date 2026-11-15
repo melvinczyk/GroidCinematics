@@ -721,6 +721,26 @@ def act(beast, length, beats, loop=False, extra=None):
             ground = (r[0], az)
             dist = math.hypot(ground[0] - hip[0], ground[1] - hip[1])
             air = smooth((dist - 0.9 * reach) / (0.22 * reach)) if root_car else 0.0
+            # 'plant' (0..1; on a beast with plant_auto, 1 for the fore legs while the root is near the ground): the paw never leaves the ground
+            # for being outrun or out-reached: it slides along the ground after the body (a skid, a spin, a lunge) and reaches straight down
+            # when the chest rises (a rear-up, a sit). Without it the paw tucked up under the chest (owner, 2026-11-15, Zinogre's g_trip,
+            # g_break_tail_tip: "the front legs up too high")
+            if 'plant' in beats:
+                plant = v('plant', t)
+            elif getattr(beast, 'plant_auto', False) and leg.end == 'fore':
+                plant = 1.0 - smooth((v('rooty', t) - 6.0) / 12.0)
+            else:
+                plant = 0.0
+            if plant > 0:
+                air *= 1.0 - plant
+                lim = 0.92 * reach
+                if dist > lim:
+                    dy = ground[0] - hip[0]
+                    sgn = 1.0 if ground[1] >= hip[1] else -1.0
+                    nz = hip[1] + sgn * math.sqrt(max(0.0, lim * lim - dy * dy))
+                    az = az + (nz - az) * plant
+                    anchors[leg.name] = az
+                    ground = (r[0], az)
             hang = add(hip, rot((off[0] * 0.62 + 6.0, off[1] * 0.75), turn))
             if air > 0.6:
                 anchors[leg.name] = hip[1] + off[1]

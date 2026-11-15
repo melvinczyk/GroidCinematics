@@ -32,7 +32,7 @@ import net.minecraft.world.phys.Vec3;
  * <li><b>Charge</b> (the meter, 0-100): each blow it lands adds a little; when its quarry keeps its distance, after it is knocked about, or when it is
  * hurt, it stops to <b>charge up</b> (its own howl: sparks stream into its back) for a big share. A hard hit to its <b>head</b> while it charges
  * breaks the charge-up and staggers it: the answer to a beast standing still.</li>
- * <li>Uncharged it is a brawler: its lightning (Thunder Orbs, Lightning Strike) needs 40 charge and spends 20.</li>
+ * <li>Uncharged it is a brawler: its lightning (Thunder Orbs) needs 40 charge, its four ultras a full charge or rage, and spends 20.</li>
  * <li><b>Supercharged</b> (100, for 40 s): its back crackles, every blow it lands calls a bolt where it lands, it zaps whoever crowds its flanks
  * (a spark warning first), it moves faster and comes again sooner, and its lightning costs nothing.</li>
  * <li>But its armored <b>back</b> opens while charged: hits there land as on a weak point and fill its stance twice over, and enough of them
@@ -43,7 +43,7 @@ import net.minecraft.world.phys.Vec3;
 public final class ZinogreTheme implements Hunt.Theme {
     private static final UUID FAST = UUID.fromString("0c9f8a52-3c4b-4b8e-9f0d-5d1c2a7b9e11");
     private static final int SUPER = 800, WARN = 12;
-    private static final String CHARGE_CLIP = "roar";   // its own howl (animation.zinogre.roar)
+    private static final String CHARGE_CLIP = "charge";   // its own charge-up (animation.zinogre.charge: tools/zinogre_anims.py)
 
     private final String pre;
 
@@ -81,6 +81,14 @@ public final class ZinogreTheme implements Hunt.Theme {
         Vec3 back = back(mob);
         if (now % 2 == 0) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, back.x, back.y, back.z, 4, mob.getBbWidth() * 0.35, 0.5, mob.getBbWidth() * 0.35, 0.05);
         if (now % 5 == 0) Cfx.spawn(level, Cfx.Kind.BOLT, back.add(0, 0.6, 0), 0x9FE8FF, 2.2F, mob.getRandom().nextFloat() * 360F);
+        if (now % 3 == 0) {   // GROID 0.256: the aura crackles over its whole body (head, paws, tail club), arcs jumping off it
+            String[] at = {"head", "front_left_leg", "front_right_leg", "tail_tip", "hind_left_leg", "hind_right_leg", "tail"};
+            Vec3 z = com.groid.cinematics.added.beast.BeastKit.zone(mob, at[mob.getRandom().nextInt(at.length)]);
+            if (z != null) {
+                Cfx.spawn(level, Cfx.Kind.BOLT, z, 0x9FE8FF, 1.6F + mob.getRandom().nextFloat(), mob.getRandom().nextFloat() * 360F);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, z.x, z.y, z.z, 6, 0.6, 0.6, 0.6, 0.15);
+            }
+        }
         boolean fighting = s.act == Hunt.Act.FIGHT;
         if (fighting && now % 40 == 40 - WARN) aura(level, mob, false);   // the warning: sparks round its feet
         if (fighting && now % 40 == 0) aura(level, mob, true);
@@ -112,15 +120,17 @@ public final class ZinogreTheme implements Hunt.Theme {
         if (BeastKit.active(mob)) return false;
         Vec3 f = BeastBody.forward(mob), to = t.position().subtract(mob.position()).multiply(1, 0, 1).normalize();
         double dot = f.dot(to);
-        if (BeastBody.under(mob, t) && mob.getRandom().nextInt(2) == 0) return BeastKit.start(mob, "Ground Smash");
-        if (dot < -0.4 && d < 8 && mob.getRandom().nextInt(2) == 0) return BeastKit.start(mob, "Tail Thrash");
-        if (s.themeOn && d > 9 && d < 20 && mob.getRandom().nextInt(3) == 0) return BeastKit.start(mob, mob.getRandom().nextBoolean() ? "Static Leap" : "Shoulder Dash");
+        if (BeastBody.under(mob, t) && mob.getRandom().nextInt(2) == 0) return BeastKit.start(mob, mob.getRandom().nextBoolean() ? "Back Press" : "Ground Smash");
+        if (dot < -0.4 && d < 9 && mob.getRandom().nextInt(2) == 0) return BeastKit.start(mob, mob.getRandom().nextBoolean() ? "Tail Hammer" : "Tail Spin");
+        if (s.themeOn && d > 9 && d < 20 && mob.getRandom().nextInt(3) == 0) return BeastKit.start(mob, mob.getRandom().nextBoolean() ? "Static Leap" : "Shoulder Charge");
         return false;
     }
 
     @Override
     public boolean allows(Mob mob, Hunt.State s, BeastKit.Def def) {
-        if (lightning(def)) return s.themeOn || s.meter >= 40;
+        if (def.id().equals("Thunderbomb")) return s.themeOn;   // its finisher: only supercharged (MH)
+        if (ULTRAS.contains(def.id())) return s.themeOn || BeastParts.enraged(mob);   // GROID 0.256: its signature, only charged or in rage
+        if (lightning(def)) return s.themeOn || s.meter >= 40 || BeastParts.enraged(mob);
         return true;
     }
 
@@ -185,9 +195,10 @@ public final class ZinogreTheme implements Hunt.Theme {
 
     // ----------------------------------------------------------------------------------------------------------------------------------------------
 
+    private static final java.util.Set<String> ULTRAS = java.util.Set.of("Thunderfall Somersault", "Triple Thunder Slam", "Thunder Storm", "Lightning Zigzag", "Thunderbomb");
+
     private static boolean lightning(BeastKit.Def d) {
-        String id = d.id();
-        return id.equals("Thunder Orbs") || id.equals("Lightning Strike");
+        return d.id().equals("Thunder Orbs") || d.id().equals("Soul Orbs") || d.id().equals("Rising Claw");
     }
 
     private void supercharge(ServerLevel level, Mob mob, Hunt.State s) {
@@ -228,7 +239,7 @@ public final class ZinogreTheme implements Hunt.Theme {
     }
 
     /** A bolt at {@code at} (a look only: the beast is immune), hurting anyone within {@code r} of it. */
-    static void bolt(ServerLevel level, Mob mob, Vec3 at, double r) {
+    public static void bolt(ServerLevel level, Mob mob, Vec3 at, double r) {
         BlockPos ground = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, BlockPos.containing(at));
         LightningBolt b = EntityType.LIGHTNING_BOLT.create(level);
         if (b != null) {

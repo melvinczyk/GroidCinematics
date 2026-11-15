@@ -36,12 +36,15 @@ PARTS = """Animator.preview(); scene.updateMatrixWorld(true); var r = {}; Cube.a
  var b = new THREE.Box3().setFromObject(c.mesh); if (!(n in r) || b.min.y < r[n]) r[n] = b.min.y; }); JSON.stringify(r)"""
 
 
+TAIL_BONES = set()   # every bone carried by the tail (its decorations: Zinogre's club blades), filled by main()
+
+
 def group(bone, head_bones):
     if bone.startswith(SKIP_BONES):
         return None
     if bone in head_bones:
         return 'head'
-    if bone.startswith('tail') or bone.startswith('spikes'):
+    if bone.startswith('tail') or bone.startswith('spikes') or bone in TAIL_BONES:
         return 'tail'
     return 'body'
 
@@ -99,9 +102,18 @@ def main():
     g = json.load(open(geo))['minecraft:geometry'][0]
     bones = {b['name']: b for b in g['bones']}
     root = [b['name'] for b in g['bones'] if not b.get('parent') and not b['name'].startswith(SKIP_BONES)][0]
-    head_bones = {n for n in bones if 'neck' in n.lower() or 'head' in n.lower() or 'jaw' in n.lower()}
     neck = sorted([n for n in bones if 'neck' in n.lower()], key=lambda n: len(n))[0]
     tail0 = [n for n in bones if n.startswith('tail')][0]
+
+    def under(n, top):   # n is top or carried by it
+        while n is not None:
+            if n == top:
+                return True
+            n = bones[n].get('parent')
+        return False
+    # the head: named so, or carried by the neck (Zinogre's teeth, ears, horns); the tail: carried by its first bone
+    head_bones = {n for n in bones if 'neck' in n.lower() or 'head' in n.lower() or 'jaw' in n.lower() or under(n, neck)}
+    TAIL_BONES.update(n for n in bones if under(n, tail0))
 
     def lever(top, tips):   # px from a bone's pivot to the farthest cube corner of its chain's tip bones
         p = bones[top]['pivot']
@@ -119,7 +131,9 @@ def main():
     for it in range(1 if check else passes):
         data = json.load(open(anim))
         A = data['animations']
-        names = only or [n for n in A if not n.endswith('_src') and n not in STEPPING and not n.startswith(STEPPING_PRE)]
+        short = lambda n: n.rsplit('.', 1)[-1]   # the Unnamed beasts' clips are named animation.<beast>.<clip>
+        names = only or [n for n in A if not n.endswith('_src') and short(n) not in STEPPING and not short(n).startswith(STEPPING_PRE)
+                         and short(n) not in ('sprint', 'charge_run')]
         bb_kotm.open_model(model)
         bb_kotm.pose('__rest__', 0)
         rest = json.loads(json.loads(bb_kotm.ev(PARTS)))
@@ -151,7 +165,7 @@ def main():
             if check:
                 continue
             changed += 1
-            if name in PLANTED or name.startswith(PLANTED_PRE):
+            if short(name) in PLANTED or short(name).startswith(PLANTED_PRE):
                 db = [0.0] * len(db)
             if any(db):   # the body first: lifting it lifts the head and tail with it
                 lift = smooth(db)

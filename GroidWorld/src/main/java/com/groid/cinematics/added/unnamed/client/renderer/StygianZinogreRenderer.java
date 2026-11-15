@@ -16,6 +16,7 @@ public class StygianZinogreRenderer extends GeoEntityRenderer<StygianZinogreEnti
       super(renderManager, new StygianZinogreModel());
       this.addRenderLayer(new com.groid.cinematics.added.beast.BeastPose.Layer<>(this));   // GROID 0.250: its pose (movement blend space, action, look), first
       this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
+      this.addRenderLayer(new ZinogreAuraLayer<>(this, null, 0xFF3A4A));   // GROID 0.256: its (dragon) aura, charging and supercharged
       this.shadowRadius = 0.5F * com.groid.cinematics.added.beast.BeastScale.K;
    }
 

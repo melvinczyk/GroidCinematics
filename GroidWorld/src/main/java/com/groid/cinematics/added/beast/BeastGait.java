@@ -80,8 +80,10 @@ public final class BeastGait {
         um(GreatJagrasEntity.class, "great_jagras", 2.46, 1.25, "run", 4.11, 0.75, 5.5);
         um(JyuratodusEntity.class, "jyuratodus", 1.09, 1.5, "sprint", 2.17, 0.75, 4.5);
         um(RathalosEntity.class, "rathalos", 2.46, 2.0, "sprint", 4.91, 1.0, 6.0);
-        um(ZinogreEntity.class, "zinogre", 1.77, 2.0, "sprint", 10.29, 0.5, 8.5);
-        um(StygianZinogreEntity.class, "zinogre", 1.83, 2.0, "sprint", 10.63, 0.5, 9.0);
+        // GROID 0.256: its own IK set (tools/zinogre_anims.py) at its drawn 1.4: walk 2.2 over 1.4 s, a 13 b/s rotary gallop over 0.42 s; chase
+        // 23.5 asks chase() for a real ~13 (it reads 0.55x low: ANIMATION_STYLE 10.4). Stygian is drawn 1.45: the same clips cover 1.036x the ground
+        um(ZinogreEntity.class, "zinogre", 2.2, 1.4, "run", 13.0, 0.42, 23.5);
+        um(StygianZinogreEntity.class, "zinogre", 2.28, 1.4, "run", 13.46, 0.42, 24.0);
         // MHEF and Dinosauria (added/mhef): their own walk and run, the generated trot, turns, steps and idles (prefix "")
         // GROID 0.252: its own IK walk and run on the re-rigged model (tools/anjanath_anims.py measures them: walk 2.5, run 7.25 blocks a second)
         GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 1.43, 2.4, "run", 7.43, 0.75, "death", 23.5, ""));

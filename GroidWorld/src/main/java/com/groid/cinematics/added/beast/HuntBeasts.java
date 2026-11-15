@@ -79,11 +79,9 @@ public final class HuntBeasts {
         // ---- Unnamed Monster
         String z = "animation.zinogre.";
         Hunt.enable(ZinogreEntity.class, z, 0x7A1414, new ZinogreTheme(z), um);
-        moves(ZinogreEntity.class, z, SPARK, "g_flip_slam=Thunder Flip", "g_double_slam=Double Slam", "g_tail_slam=Tail Hammer", "g_lunge_bite=Lunge Bite", "g_claw_combo=Rake Flurry");
         Hunt.enable(StygianZinogreEntity.class, z, 0x3A0F2E, new SignatureTheme("stygian", z).fx(SOUL, 0x7FE0FF).burst(Burst.DRAGON, 2.8, eff(MobEffects.WITHER, 3, 1))
                 .build("roar", 50, SoundEvents.WITHER_AMBIENT).parts("head", "back", 0.06F).power(800, 0.15F, 2.5, SoundEvents.WITHER_SPAWN)
-                .gated("Soul Orbs", "Cursed Strike").reads("Tail Thrash", "Ground Smash", "Wraith Leap", "Shoulder Dash"), um);
-        moves(StygianZinogreEntity.class, z, SOUL, "g_flip_slam=Wraith Flip", "g_double_slam=Grave Slam", "g_tail_slam=Tail Hammer", "g_lunge_bite=Lunge Bite", "g_claw_combo=Soul Rakes");
+                .gated("Soul Orbs", "Thunderfall Somersault", "Triple Thunder Slam", "Thunder Storm", "Lightning Zigzag").reads("Tail Hammer", "Back Press", "Wraith Leap", "Shoulder Charge"), um);   // its kit: BeastKits.zinogre
 
         String a = "animation.anjanath.";   // the nose sail: hot, it breathes fire; a broken nose (head) puts it out
         Hunt.enable(AnjanathEntity.class, a, 0x7A1A0A, new SignatureTheme("anjanath", a).fx(FLAME, 0xFF7A2A).burst(Burst.FLAME, 2.6, BURN)
