@@ -90,7 +90,11 @@ have to keep them in a V position the entire time... you didn't bend the legs mo
    start the generator's output file from the mod's own animation file (`tools/refs/rig_src/<model>.animation.json`, saved from git before the first
    re-rig, with `refs/rig_src/<model>.geo.json`); retarget every original onto the re-rig (`br.retarget`, `KEEP` list, `RETARGET` = the reparented or
    re-pivoted bones); keep the original kit moves and their procedures (`OWNS_FIGHT = false`); ours get NEW names (Arzuros: Bull Rush, Double Hammer, Rend Trio).
-   Barioth, Khezu, Rathalos, Nargacuga, Zinogre and Anjanath were done before this rule: audit each for replaced originals and restore them (TODO).
+   Audit (0.261): **Barioth** and **Khezu** had replaced `leap`, `death`, the roar, sleep and (Khezu) the wild assault with ours, left their attack clips
+   un-retargeted on the new rig, switched the mod's procedures off (Barioth) and renamed its original kit moves away; all restored (`br.start_from_source`,
+   `br.write_originals`, `KEEP`, `RETARGET`; originals under their own kit names, ours renamed: Barioth Snow Pounce, Glacier Line, Tail Whip; Khezu Arc
+   Leap, Shock Charge, Spark Spit, Nova Burst). **Nargacuga** already retargeted every original and runs its procedures: nothing to restore. Rathalos and
+   Anjanath are a different cause (MHEF models with their own AI) and were not changed. Zinogre (Unnamed) was not asked for: unaudited.
 2. **Copy the originals' style, especially standing on the hind legs.** Read how the mod's own clip does it and build from its poses. The source's
    slam: body pitched -62, both hind legs counter-rotated +64 (vertical, flat), root back 50 px and up 27, arms thrown up (-130) then slammed. An
    IK `rear` (feet solved under a pitched body) looked like a seesaw. `arzuros_anims.raw_clip` blends the source's own retargeted poses (rest, R, S)

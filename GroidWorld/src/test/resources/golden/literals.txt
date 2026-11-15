@@ -2182,6 +2182,7 @@
 1	Applies to ON_BITE and ANY_DAMAGE; INTERVAL uses its own timer.
 1	Applies to every wave regardless of its element - the element only decides
 2	ApproachSide
+1	Arc Leap
 3	AreaCooldown
 3	Arena
 1	Arena 
@@ -3445,6 +3446,7 @@
 1	Give me a moment. Looking far makes me flicker.
 1	Give me some room.
 1	Giving to friends
+1	Glacier Line
 1	Glacier Roll
 1	Glad I amuse you.
 1	Glass
@@ -5331,6 +5333,7 @@
 1	Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.
 1	Nothing. No %s that I can feel.
 1	Nova
+1	Nova Burst
 1	Nu
 2	NucleusDeathReported
 3	NucleusEncounter
@@ -6075,6 +6078,7 @@
 1	Shimmers; blows struck then come back at half.
 1	Shiny! Keep it. No, really. It's yours.
 1	Shiny. I'm shinier, but fine.
+1	Shock Charge
 2	Shock Rush
 1	Shock Shield
 6	ShokWave
@@ -6146,6 +6150,7 @@
 1	Sneaking. Who from?
 1	Snipers: find them.
 1	Snow Fling
+1	Snow Pounce
 2	Snowball Fling
 1	So many villagers. If one says 'hrm' at me again I'll flicker.
 1	Soft landings. Remember who did that.
@@ -6195,6 +6200,7 @@
 1	Souls: Spectral Lance
 1	Sound ids stopped on nearby clients while the Devourer eats the
 1	SourceBlock
+1	Spark Spit
 1	SpawnCount
 1	SpawnData
 1	SpawnPotentials
@@ -6377,7 +6383,7 @@
 2	Tail Swipe L
 1	Tail Swipe R
 2	Tail Swoop
-5	Tail Whip
+6	Tail Whip
 2	Tail Whip L
 2	Tail Whip R
 2	Tail Whirl
@@ -9478,6 +9484,7 @@
 4	arbiter
 1	arbitrary
 2	arc
+1	arc_leap
 1	arc_line
 2	arc_spider
 1	arch_brave
@@ -10300,9 +10307,9 @@
 1	bariothattack1,bariothattack2,bariothattack3,bariothattack4,bariothattack5,bariothattack6,bariothprojectile,bariothroar,bariothwildassault,leap
 2	bariothattack2
 2	bariothattack3
-2	bariothattack4
+3	bariothattack4
 2	bariothattack5
-2	bariothattack6
+3	bariothattack6
 2	bariothprojectile
 1	bariothrageremastertexture
 1	bariothremaster.animation.json
@@ -17935,9 +17942,9 @@
 1	khezu_wa_hitbox
 2	khezuattack1
 2	khezuattack2
-2	khezuattack3
-2	khezuattack4
-2	khezuprojectile
+3	khezuattack3
+3	khezuattack4
+3	khezuprojectile
 1	khezurageremastertexture
 1	khezuremaster.animation.json
 1	khezuremaster.geo.json
@@ -23551,6 +23558,7 @@
 3	snow
 1	snow_carry
 1	snow_fling
+1	snow_pounce
 2	snow_queen
 1	snow_spotters
 1	snowball

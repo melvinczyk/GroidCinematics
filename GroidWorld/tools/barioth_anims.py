@@ -371,7 +371,6 @@ def reactions():
                                    'rootx': B((0, 0), (df - 0.3, -8), (df, sx)), 'rooty': B((0, 0), (df, sy)),
                                    'tail': B((0, 0), (df, -16), (df + 0.25, 8), (3.4, 4)), 'chest': B((0, 0), (2.5, 0), (2.8, -5), (3.1, 1), (3.4, 0)),
                                    'lh_j0': B((0, 0), (df, -30)), 'rh_j0': B((0, 0), (df + 0.1, -40))})
-    r['death'] = r['g_death']
     return r
 
 
@@ -1021,15 +1020,13 @@ def attacks():
     a['roll_loop'] = roll_loop()
     mk(a, 'fang_charge', 1.0, 0.7, charge_windup(0.7, 1.0))
     a['charge_run'] = charge_run()
-    mk(a, 'leap', 2.5, 0.95, pounce(0.95, 2.5, 1.5))
+    mk(a, 'snow_pounce', 2.5, 0.95, pounce(0.95, 2.5, 1.5))   # ours; the mod's own 'leap' (Ice Pounce) stays
     mk(a, 'snow_fling', 2.3, 1.0, snow_fling(1.0, 2.3))
     mk(a, 'ice_shards', 2.4, 1.0, ice_shards(1.0, 2.4))
     mk(a, 'glacier_line', 2.5, 1.0, glacier_line(1.0, 2.5))
     for nm, d in (('hop_l', -1), ('hop_r', 1)):
         mk(a, nm, 1.2, 0.3, hop(1.2, d))
     mk(a, 'hop_back', 1.2, 0.3, hop(1.2, 0, back=True))
-    a['bariothroar'] = br.act(N, 3.4, roar(1.25, 3.4))
-    HITS['bariothroar'] = 1.25 / 3.4
     # ultras
     mk(a, 'whiteout', 5.4, 3.0, whiteout(5.4))
     mk(a, 'glacier_roll', 4.6, 0.7, glacier_roll(4.6))
@@ -1055,23 +1052,26 @@ def build(groups=GROUPS):
         for out, hits in ex.map(_group, groups):
             clips.update(out)
             HITS.update(hits)
-    if 'g_sleep' in clips:
-        clips['sleep'] = clips['g_sleep']
-    clips['death'] = clips['g_death'] if 'g_death' in clips else None
-    if clips['death'] is None:
-        del clips['death']
-    return clips
+    return clips   # the mod's own sleep, death, roar, leap and attacks are kept (write_originals), never replaced
 
 
 GONE = ['g_hop_slam']
 OLD = ['g_claw_l', 'g_claw_r', 'g_bite_low', 'g_headbutt', 'g_kick_l', 'g_kick_r', 'g_tail_l', 'g_tail_r', 'g_hip_l', 'g_hip_r', 'g_stomp',
        'g_rear_slam', 'g_spin', 'g_pounce', 'g_hop_l', 'g_hop_r', 'g_double_slam', 'g_tail_slam']   # the generic generated set, replaced by its own
-REPLACED = ['idle', 'walk', 'run', 'leap', 'death', 'bariothroar', 'sleep']   # source clips we replace: the original kept beside as <name>_src
+REPLACED = ['idle', 'walk', 'run']   # only the stand and the gait (planted IK): the originals are kept beside as <name>_src
+SRC_GEO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs/rig_src/bariothremaster.geo.json')        # the model before tools/rerig.py
+SRC_ANIM = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs/rig_src/bariothremaster.animation.json')   # the mod's own clips
+RETARGET = ['body', 'neck', 'head', 'rightarm', 'leftarm', 'tail', 'tail2', 'rightleg', 'leftleg', 'lowerrightleg', 'lowerleftleg', 'rightfoot', 'leftfoot']   # reparented or re-pivoted
+KEEP = ['bariothattack1', 'bariothattack2', 'bariothattack3', 'bariothattack4', 'bariothattack5', 'bariothattack6', 'bariothprojectile', 'bariothwildassault',
+        'leap', 'death', 'bariothroar', 'sleep', 'spawn', 'fly']   # the mod's own, kept
 
 if __name__ == '__main__':
     groups = [a[8:] for a in sys.argv[1:] if a.startswith('--group=')]
     only = [a for a in sys.argv[1:] if not a.startswith('--')]
     clips = build(groups or GROUPS)
+    if '--names' in sys.argv:
+        print(' '.join(k for k in clips if k not in KEEP))   # the clips this generator owns
+        sys.exit(0)
     if '--hits' in sys.argv:
         for k, v in sorted(HITS.items()):
             print('%-24s L=%.2f hit=%.3f' % (k, clips[k].length, v))
@@ -1079,11 +1079,9 @@ if __name__ == '__main__':
     br.check(N, clips, [n for n in ('walk', 'g_trot', 'g_gallop', 'run', 'g_prowl', 'g_circle_l', 'g_limp_heavy', 'g_limp_hind_r', 'g_strafe_l', 'charge_run') if n in clips])
     if '--check' in sys.argv:
         sys.exit(0)
-    data = json.load(open(ANIM))
-    for k in [k for k in data['animations'] if k in GONE + OLD or k.startswith('zz_')]:
-        del data['animations'][k]
-    json.dump(data, open(ANIM, 'w'), separators=(',', ':'))
+    br.start_from_source(SRC_ANIM, ANIM, GONE + OLD)
     if only:
         clips = {k: v for k, v in clips.items() if k in only}
     n = br.write(ANIM, clips, keep_names=REPLACED, hidden=FX)
-    print('wrote %d clips to %s' % (n, ANIM))
+    k = br.write_originals(ANIM, SRC_ANIM, SRC_GEO, GEO, RETARGET, KEEP)
+    print('wrote %d clips (+%d of the mod\'s own, retargeted) to %s' % (n, k, ANIM))

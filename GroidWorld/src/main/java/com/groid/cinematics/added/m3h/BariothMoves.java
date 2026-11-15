@@ -24,8 +24,8 @@ import net.minecraft.world.phys.Vec3;
 public final class BariothMoves {
     private BariothMoves() {}
 
-    /** True: the original attack, wild assault and projectile procedures (and its roar's leap) stand down; the kit is the whole fight. */
-    public static final boolean OWNS_FIGHT = true;
+    /** False (owner, 2026-11-15: keep the originals): the mod's own attack, wild-assault and projectile procedures (and its roar's leap) run; the kit only ADDS. */
+    public static final boolean OWNS_FIGHT = false;
 
     /** Authored seconds to game ticks (moves play at the M3H tempo). */
     private static int at(double secs) {
