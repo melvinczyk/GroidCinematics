@@ -140,7 +140,8 @@ public final class M3hCombat {
     /** Launches {@code mob} at its target with upward speed {@code vy}, to land touching it; with no target, a short hop the way it faces. */
     public static void leap(Entity mob, double vy) {
         // airborne ~22 ticks at vy 0.8, ~26 at 1.0; horizontal drag (0.91 a tick) sums that to ~9.7 and ~10.2 ticks of the launch speed
-        double reach = vy >= 1.0 ? 10.2 : 9.7;
+        double ticks = vy * 25.5;   // in the air (gravity 0.08, drag 0.98); the horizontal speed's drag (0.91 a tick) sums that to (1 - 0.91^t) / 0.09 ticks of the launch speed
+        double reach = (1 - Math.pow(0.91, ticks)) / 0.09;
         LivingEntity t = mob instanceof Mob m ? m.getTarget() : null;
         Vec3 d;
         if (t != null) {

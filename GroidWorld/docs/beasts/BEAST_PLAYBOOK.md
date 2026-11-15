@@ -124,9 +124,13 @@ have to keep them in a V position the entire time... you didn't bend the legs mo
   assault (11 call sites).
 - **A dash faster than its legs glides.** `DASH` moves `.a(0.7)x1.3` (18 b/s) on a gait clip that carries 5: *Fix:* the dash's speed is capped at 2.3x the run clip's
   speed for M3H beasts and runs on the `run` clip (`.runClip("run")`); hops `.a(1.4)` are a cat's, a heavy beast gets 0.9.
-- **A leap's clip lands before the body does.** The mod's own `leap` clip (3 s) is authored to land at 1.2 s real; the kit's flight takes ~1.1 s from a launch
-  at the hit fraction, so the beast hangs in its landing pose in the air. Not fixed (the flight time is set by the LEAP kind); choose the hit fraction so the
-  clip's landing and the body's meet, or give the kit move its own clip.
+- **A leap's clip lands before the body does (fixed 0.263).** The kit's LEAP launched with a fixed vy 0.9 (about 24 ticks in the air) whatever the clip, so a clip that
+  lands at 1.2 s left the beast hanging in its landing pose. Now `move(...).air(launch, land)` gives the clip's launch and landing as fractions of its length
+  (read from the root bone's y track: first and last time above 15% of the peak); the flight lasts exactly that (`vy = flight / 25.5`, floor 0.62 so a short
+  clip is not a teleport) and the horizontal reach follows (`(1 - 0.91^t) / 0.09`). **Every new LEAP move needs `.air(...)`:** measure it with the script in
+  git history of this section (sample the root's `position` y at 200 points). Table: Barioth leap .35/.65, snow_pounce .38/.73; Khezu leap .33/.68, arc_leap
+  .327/.91; Basarios leap .38/.60; Arzuros leap_slam .317/.78. Not yet measured (still the old flight): Nargacuga pounce, Tetsucabra, Zamtrios, Uragaan, Rhenokaika.
+  The roar procedures' own leaps (`M3hCombat.leap(mob, 0.8/1.0)`) are untouched.
 - **Aggression** is `BeastKit.pace(class, min, max)` (ticks between moves, a quarter of it is used) and each move's weight: a heavy beast still presses (Basarios 14-40).
 - Procedures that hit the player check `BeastDamage.reaches` from the beast's middle: radius + 2.6 for claws and slams, +3.2 for charges.
 
