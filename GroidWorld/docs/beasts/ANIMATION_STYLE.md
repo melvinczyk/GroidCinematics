@@ -261,7 +261,50 @@ When a beast lacks joints for this (a one-piece leg, a stiff neck), re-rig it fi
 paint and the silhouette.
 
 ## 10. Actions (attacks and reactions) in the same style
-The same principles hold for one-shots: **anticipation** (the body loads: hips sink, head draws back, weight onto the back leg), **the
-blow** (fast, the whole body behind it: legs drive, chest twists, tail swings the other way), **follow-through and recovery** (overshoot,
-settle, back to stance so the blend out is short). Feet stay planted unless the move steps; a stepping move uses the foot-path IK with its own
-keyed foot targets. The strike frame must match the tick the code deals damage (MOB_ART 18; read the move's timing in `BeastKits`).
+
+The same principles hold for one-shots: **anticipation** (the body loads: hips sink, head draws back, weight onto the back leg), **the blow**
+(fast, the whole body behind it: legs drive, chest twists, tail swings the other way), **follow-through and recovery** (overshoot, settle,
+back to stance so the blend out is short). The strike frame must match the tick the code deals damage (the move's hit fraction x the clip's
+length; MOB_ART 18).
+
+### 10.1 The action rig (`act_clip` in `tools/anjanath_anims.py`)
+A move is not keyed per bone. It is a dict of **controls**, each a list of eased beats `(t, value)`: `crouch`, `hipz` (weight back or a
+lunge), `shift` (which leg carries it), `lean`, `twist`, `roll`, `chest`, `neck`, `yaw`, `head`, `hroll`, `jaw`, `tail`, `tailp`, `arms`, the
+per-arm `arml`/`armr` (+`z`, `e` for the elbow), `nose`, per-foot `fl_z fl_y fr_z fr_y fl_r fr_r`, extra joint bends `fl_hip fl_knee...`, and
+`rootroll rootx rooty rootpitch` (the whole body: falling over, lying on its side). The rig maps them onto the bones with **lag down every
+chain** (neck -> neck2 35 ms -> head 70 ms; each tail segment 55 ms behind the last): overlapping action and follow-through come for free.
+Feet stay planted through the leg IK unless a foot control moves them. `mirror()` makes the other side's version of any move.
+
+Reading Anjanath's moves (`bite`, `headbutt`, `tail_swipe`, `stamps`, `searing_sweep`, `grapple_drag`...) is the fastest way to learn the
+timing: wind-up beats 0.25-0.6 s before the hit, the blow on the hit, overshoot 0.1-0.25 s after, settle by the end.
+
+### 10.2 Moves that hit and things that are real (owner, 2026-11-14)
+- **No particle-only attacks.** Fire is a burning blow of the body (the Searing Sweep drags the jaws along the ground: a STRIKE on the head
+  zone for 16 ticks, with a flame trail), or it makes a thing: `BlockProp` (added/mhef) draws the game's own block models: chunks of the
+  real ground flung by a stomp or a plow (the world keeps its blocks), magma-rock pillars that erupt, throw up, burn and sink, spat magma
+  lumps that burst into a small pillar. Particles only ever decorate a body or a thing.
+- **STRIKE with the posed zones is the default blow** (`zones(...)`, a window `n` of ticks after the hit): the clip is the hitbox, so a head
+  that sweeps, a rake, a run of stamps hits where it really goes. Mark rear moves `.behind()` (the reach cone points backward); a move with
+  no bearing has its cone in front.
+- **Players hug the legs**: give every big beast body moves (`trunk()`, SPIN, SHOCK from BODY); the kit picks only those, four times as
+  often, when its target is under it (`BeastBody.under`).
+- **Engine hooks** (BeastKit, 0.254): `.run(m -> ...)` at the impact of any move kind (debris, pillars, a buff); `.when(pred)` (an enraged-only
+  move); `.runClip(name)` (a dash's own run clip); `BeastKit.later(level, ticks, task)` (a pillar line marching out); `BeastKit.push(mob, v,
+  ticks)` (a body moved during a move: a plow, steps into bites, a drag: velocity set from a level task does not hold); `BeastKit.zone(mob,
+  name)` (a zone's posed middle); dev `/groid beast move <name>` and `/groid beast pick off|on`.
+
+### 10.3 Testing moves in game (traps that cost this round time)
+- `execute as @e[type=<beast>]` can pick one of its **part entities** (they share its type): tag the beast on summon (`{Tags:["x"]}`) and
+  select by tag.
+- Place a test player with `execute as @e[tag=x] at @s rotated ~ 0 run tp @p ^ ^ ^<d>`: without `rotated ~ 0` the beast's head pitch tilts the
+  offset and the player lands underground (11 blocks down for a 12-block offset: "fell out of the world").
+- Measure damage with `health_boost` (no resistance), `/groid beast pick off` so it does nothing but the forced move, and wait out the last
+  move's scheduled tasks (marching pillars) before the next.
+- **Check every lying, sitting or belly pose for the ground**: measure the lowest point per pose in Blockbench (`bb_kotm.extent()`, or per
+  bone) and lift or fold until it is within ~2 px of the rest feet. Anjanath's first side-lying poses sank 15 px; its folded arms and lifted
+  heels went through the floor.
+
+### 10.4 Speed
+`BeastGait.chase` over-reads the ground physics: a requested 13 blocks a second gave 7.2 in game (measured with `[engage]` lines, `v ahead`).
+Measure a beast's real chase speed before tuning; Anjanath's entry asks 23.5 for a real 13 (TODO: recalibrate the constant for every beast).
+Plan for players at 1.5x speed (owner): a sprinting player makes ~8.4 b/s, so a hunter needs ~13.

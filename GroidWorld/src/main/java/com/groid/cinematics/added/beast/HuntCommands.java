@@ -44,6 +44,12 @@ public final class HuntCommands {
             var ce = cl == null ? null : cl.getEntity(m.getId());
             return ce instanceof Mob cm ? "pose " + BeastPose.describe(cm) + " action " + BeastAnim.current(cm) : "no client copy";
         })));
+        // dev: the nearest beast starts one of its kit's moves by name now (testing a move without waiting for it to choose it)
+        h.then(Commands.literal("move").then(Commands.argument("id", StringArgumentType.greedyString()).executes(c -> say(c, m -> {
+            String id = StringArgumentType.getString(c, "id");
+            return BeastKit.force(m, id) ? "started " + id : "could not start " + id + " (busy, or no such move)";
+        }))));
+        h.then(Commands.literal("pick").then(Commands.literal("on").executes(c -> { BeastKit.PICK = true; return 1; })).then(Commands.literal("off").executes(c -> { BeastKit.PICK = false; return 1; })));
         h.then(Commands.literal("gaitlog").executes(c -> {
             BeastGait.LOG = !BeastGait.LOG;
             c.getSource().sendSuccess(() -> Component.literal("gait log " + BeastGait.LOG), false);

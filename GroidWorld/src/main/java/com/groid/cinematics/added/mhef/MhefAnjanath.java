@@ -43,7 +43,7 @@ public class MhefAnjanath extends MhBeast {
 
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1000.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 24.0D)
+                .add(Attributes.MAX_HEALTH, 1000.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 34.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.FOLLOW_RANGE, 48.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
                 .add(Attributes.ATTACK_KNOCKBACK, 0.9D);
     }
@@ -107,7 +107,12 @@ public class MhefAnjanath extends MhBeast {
 
     @Override
     protected String deathClip() {
-        return "death";
+        return "g_death";   // GROID 0.254: its own death (tools/anjanath_anims.py): a choked roar, the legs fold, it crashes onto its side
+    }
+
+    @Override
+    protected int corpseTicks() {
+        return 100;          // the 3.4 s fall, then it lies still a moment
     }
 
     @Override
