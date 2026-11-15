@@ -151,11 +151,31 @@ public final class BeastKits {
                 move("Frost Pounce", LEAP, "leap", 8, 20, 300, 0.31).dmg(BeastDamage.Move.POUNCE).b(3.5).fx(FROST).hits(freeze(2)),
                 move("Fang Rush", DASH, "blangongaattack2", 6, 16, 260, 0.73).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(2.0).fx(FROST).hits(slow(2, 1)),
                 move("Permafrost Slam", SHOCK, "blangongaattack4", 0, 7, 240, 0.79).dmg(BeastDamage.Move.WAVE).a(7*0.55).from(TARGET).fx(SNOWROCK).hits(freeze(2)));
+        // GROID 0.258 (tools/khezu_anims.py, docs/beasts/KHEZU.md): its own clips on the re-rigged model, one move per idea, every blow its body or a
+        // real thing (the ground's blocks, the mod's own thunderbolt and Shock Shield: KhezuMoves)
         kit(KhezuEntity.class,
-                move("Static Leap", LEAP, "leap", 7, 18, 280, 0.45).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)),
-                move("Shock Rush", DASH, "khezuattack3", 6, 16, 260, 0.56).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(1.8).fx(SPARK).hits(shock(2)),
-                move("Thunder Bolts", VOLLEY, "khezuprojectile", 6, 24, 240, 0.84).dmg(BeastDamage.Move.SHOT).n(3).a(1.0).b(12).fx(SPARK).hits(shock(3)),
-                move("Thunder Nova", SHOCK, "khezuattack4", 0, 8, 260, 0.78).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(BODY).fx(SPARK).hits(shock(3)));
+                // in front
+                move("Neck Snap", STRIKE, "neck_snap", 0, 10, 100, 0.524).dmg(BeastDamage.Move.BITE).zones("head").a(1.3).arc(9, 38).front().turn(10).n(6).b(1.0).weight(14).fx(SPARK).hits(shock(2)),
+                move("Rake Combo", STRIKE, "rake_combo", 0, 8, 150, 0.339).dmg(BeastDamage.Move.CLAW).zones("right_arm", "right_wing", "left_arm", "left_wing").a(1.2).arc(7, 60).front().turn(8).n(16).weight(12).fx(SPARK),
+                move("Wing Clap", STRIKE, "wing_clap", 0, 8, 170, 0.5).dmg(BeastDamage.Move.SLAM).zones("right_arm", "right_wing", "left_arm", "left_wing").a(1.4).arc(6, 100).front().turn(8).n(5).knock(1.6, 0.45).shake(0.8F).weight(10).run(com.groid.cinematics.added.m3h.KhezuMoves::clap).hits(shock(2)),
+                // the flanks and behind
+                move("Whip Bite", STRIKE, "whip_bite", 0, 8, 140, 0.525).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.4).arc(7, 95).turn(8).n(10).weight(10).fx(SPARK).hits(shock(2)),
+                move("Tail Whip", STRIKE, "tail_whip", 0, 9, 160, 0.475).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail_mid", "tail").a(1.3).arc(8, 55).behind().turn(12).n(8).knock(1.2, 0.5).weight(12),
+                // under it
+                move("Pale Stamp", STRIKE, "stamp", 0, 5, 200, 0.4).dmg(BeastDamage.Move.SLAM).zones("right_leg", "left_leg", "body").a(2.0).arc(5, 180).n(14).trunk().knock(1.0, 0.5).shake(1.0F).weight(8).run(com.groid.cinematics.added.m3h.KhezuMoves::stamp).hits(shock(2)),
+                move("Belly Flop", STRIKE, "belly_flop", 0, 8, 260, 0.482).dmg(BeastDamage.Move.SLAM).zones("body", "right_arm", "left_arm", "right_wing", "left_wing", "head").a(1.6).arc(7, 70).front().n(6).trunk().knock(2.0, 0.7).shake(1.3F).weight(8).run(com.groid.cinematics.added.m3h.KhezuMoves::flop).hits(shock(3)),
+                // far
+                move("Static Leap", LEAP, "leap", 7, 18, 280, 0.327).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(SPARK).hits(shock(3)),
+                move("Shock Rush", DASH, "rush", 6, 16, 260, 0.714).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(1.8).runClip("rush_run").fx(SPARK).hits(shock(2)),
+                move("Thunder Bolts", CUSTOM, "spit", 6, 24, 240, 0.432).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.KhezuMoves::spit),
+                // repositioning
+                move("Hop L", HOP, "g_hop_l", 0, 9, 90, 0.333).a(1.3).n(-1).weight(7).then("Rake Combo", 0.4),
+                move("Hop R", HOP, "g_hop_r", 0, 9, 90, 0.333).a(1.3).n(1).weight(7).then("Rake Combo", 0.4),
+                move("Back Hop", HOP, "g_hop_b", 0, 7, 120, 0.333).a(1.2).n(0).weight(7).then("Thunder Bolts", 0.5),
+                // ultras
+                move("Thunder Nova", SHOCK, "nova", 0, 8, 260, 0.725).dmg(BeastDamage.Move.WAVE).a(8 * 0.55).from(BODY).fx(SPARK).hits(shock(3)).shake(1.4F).run(com.groid.cinematics.added.m3h.KhezuMoves::nova),
+                move("Shock Shield", CUSTOM, "shield", 0, 10, 420, 0.594).weight(6).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.KhezuMoves::shield),
+                move("Wing Cyclone", STRIKE, "cyclone", 0, 8, 460, 0.412).dmg(BeastDamage.Move.CLAW).zones("right_arm", "right_wing", "left_arm", "left_wing", "head").a(1.4).arc(9, 180).n(28).knock(2.0, 0.6).shake(0.8F).weight(6).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.KhezuMoves::cyclone));
         kit(DeepSeaSomnacanthEntity.class,
                 move("Belly Flop", LEAP, "leap", 10, 22, 320, 0.37).dmg(BeastDamage.Move.POUNCE).b(5).fx(WATER),
                 move("Tail Cyclone", SPIN, "somnaattack2", 0, 11, 220, 0.56).dmg(BeastDamage.Move.TAIL).a(11).n(16).fx(WATER),
@@ -273,7 +293,6 @@ public final class BeastKits {
         BeastKit.extend(UragaanEntity.class, brawl(UragaanEntity.class, null, false, true, ROCK));
         BeastKit.extend(ZamtriosEntity.class, brawl(ZamtriosEntity.class, null, false, true, FROST));
         BeastKit.extend(BlangongaEntity.class, brawl(BlangongaEntity.class, null, false, true, FROST));
-        BeastKit.extend(KhezuEntity.class, brawl(KhezuEntity.class, null, false, true, SPARK));
         BeastKit.extend(DeepSeaSomnacanthEntity.class, brawl(DeepSeaSomnacanthEntity.class, null, false, true, WATER));
         BeastKit.extend(AnjanathEntity.class, brawl(AnjanathEntity.class, "anjanath", true, true, FLAME));
         BeastKit.extend(BarrothEntity.class, brawl(BarrothEntity.class, "barroth", false, true, MUD));

@@ -109,11 +109,11 @@ public final class BeastParts {
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", W, 0, "tail", "tail2"));
         put(KhezuEntity.class, "geo/" + m + "khezuremaster.geo.json", "animations/" + m + "khezuremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw", "innerjaw", "innermouth"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body"),
+                p("head", W, 0.10F, "head", "jaw", "innerjaw", "innermouth"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest", "body2"),
                 p("right_wing", A, 0.08F, "rightwing"), p("left_wing", A, 0.08F, "leftwing"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm"), p("left_arm", N, 0, "leftarm", "lowerleftarm"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
-                p("tail", N, 0, "tail", "tail2"), p("tail_tip", W, 0, "tail3"));
+                p("tail", N, 0, "tail", "tail_b"), p("tail_mid", N, 0, "tail2", "tail2_b"), p("tail_tip", W, 0, "tail3"));
         put(DeepSeaSomnacanthEntity.class, "geo/" + m + "somnacanthremaster.geo.json", "animations/" + m + "somnacanthremaster.animation.json", 1F,
                 p("head", W, 0.10F, "head", "jaw", "ear1", "ear2", "fins1", "fins2", "fins3", "antennas"), p("neck", N, 0, "neck"), p("body", N, 0, "body"),
                 p("right_arm", A, 0.08F, "rightarm", "lowerrightarm"), p("left_arm", A, 0.08F, "leftarm", "lowerleftarm"),

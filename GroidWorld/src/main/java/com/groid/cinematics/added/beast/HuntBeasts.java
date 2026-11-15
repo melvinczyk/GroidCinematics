@@ -164,7 +164,6 @@ public final class HuntBeasts {
         Hunt.enable(KhezuEntity.class, "", 0x3A3A5A, new SignatureTheme("khezu", "").fx(SPARK, 0xE8E060).burst(Burst.SHADOW, 2.6, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 2))
                 .build("g_enrage_roar", 40, SoundEvents.LIGHTNING_BOLT_THUNDER).parts("head", "tail_tip", 0.05F).power(600, 0.15F, 0, SoundEvents.LIGHTNING_BOLT_IMPACT)
                 .gated("Thunder Nova").reads("Static Leap", "Shock Rush", "Thunder Bolts", "Thunder Nova"), m3);
-        moves(KhezuEntity.class, "", SPARK, "g_lunge_bite=Neck Snap", "g_tail_slam=Tail Crack");
         Hunt.enable(DeepSeaSomnacanthEntity.class, "", 0x1A2A4A, new SignatureTheme("somnacanth", "").fx(SPLASH, 0x5A8AFF).burst(Burst.WATER, 3.0, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 1))
                 .build("g_enrage_roar", 45, SoundEvents.GUARDIAN_AMBIENT).parts("head", "head", 0.06F).power(700, 0.1F, 0, SoundEvents.GENERIC_SPLASH)
                 .gated("Tidal Slam").reads("Tail Cyclone", "Belly Flop", null, "Tidal Slam"), m3);
