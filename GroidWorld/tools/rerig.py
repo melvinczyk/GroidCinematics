@@ -221,8 +221,71 @@ def nargacuga(check):
         print('saved', g.path)
 
 
+def nargacuga2(check):
+    """Nargacuga, round 2 (owner, 2026-11-14: "never bend the body or the head"): a three-piece spine (chest, body, hips: it arches, curls
+    and bends side to side; the hind legs and tail ride the hips) and a two-piece neck (neck, neck2: the head curls down and round). Cubes are
+    cut in their own frame, so the halves keep their pivot and rotation and the rest pose is unchanged."""
+    g = Geo(os.path.join(RES, 'geo/m3h/nargacugaremaster.geo.json'))
+    if g.has('hips'):
+        print('already re-rigged')
+        return
+    # the spine: the long belly cube cut where the chest bends; the hip block, legs and tail onto a new hips bone
+    g.set_pivot('chest', [0, 31, -12])
+    g.split_cube('body', 0, 'z', -12, low_to='chest')
+    g.add('hips', 'body', [0, 30, 6])
+    hip = next(i for i, c in enumerate(g.bone('body')['cubes']) if c['origin'][2] == -3)
+    g.move_cube('body', hip, 'hips')
+    for b in ('rightleg', 'leftleg', 'tail'):
+        g.reparent(b, 'hips')
+    # the neck: cut at its middle, the front half and the head on neck2
+    g.add('neck2', 'neck', [0, 28, -52])
+    g.split_cube('neck', 0, 'z', -52, low_to='neck2')
+    g.reparent('head', 'neck2')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
+def zinogre(check):
+    """Zinogre (Unnamed Monster; Stygian shares the model): a three-piece spine (chest / waist on body / hips: it arches, bends and curls),
+    the fore legs and the neck carried by the chest and the hind legs and tail by the hips (all four legs and the neck hung off the root or a
+    sibling pivot, so no body motion reached them), a two-piece neck, a four-piece tail (its hammer). Rotated cubes are never cut."""
+    g = Geo(os.path.join(RES, 'geo/um/zinogre.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    # the spine: "bone" (the back, z -17..9) cut at z -4; the front half on a new chest that turns about its waist
+    g.add('chest', 'body', [0, 32, -4], after='body')
+    for i in range(4):
+        g.split_cube('bone', i, 'z', -4, low_to='chest')   # the low z part (toward the head) to the chest
+    for b in ('front_left_leg', 'front_right_leg', 'neck'):
+        g.reparent(b, 'chest')
+    for b in ('back_left_leg', 'back_right_leg'):
+        g.reparent(b, 'body2')                             # body2 (the hips, pivot z 9) carries the hind legs (and the tail already)
+    # the neck in two: the short neck block and its crest cut at z -20.5, the front half and the head on neck2
+    g.add('neck2', 'neck', [0, 28.75, -20.5])
+    for i in range(3):
+        g.split_cube('neck', i, 'z', -20.5, low_to='neck2')
+    g.reparent('head', 'neck2')
+    # the tail in four: tail cut at z 33 (tail_b), tail2 at z 62 (tail2_b, with the blade tips: decorationtail2)
+    g.add('tail_b', 'tail', [0, 34.5, 33])
+    for i in range(4):
+        g.split_cube('tail', i, 'z', 33, high_to='tail_b')
+    g.reparent('tail2', 'tail_b')
+    g.add('tail2_b', 'tail2', [0, 34, 62])
+    g.split_cube('tail2', 0, 'z', 62, high_to='tail2_b')
+    g.add('decorationtail2', 'tail2_b', [0, 34, 62])
+    for idx in (9, 8, 7, 6, 4, 3, 2, 1):                    # the hook and the tip blades (z 65-88); the long side fins (z 43-70) stay
+        g.move_cube('decorationtail', idx, 'decorationtail2')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

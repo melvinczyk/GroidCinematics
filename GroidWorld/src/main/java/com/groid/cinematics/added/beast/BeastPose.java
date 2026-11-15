@@ -412,6 +412,20 @@ public final class BeastPose {
 
     private static final double TROT_K = 1.8, STRAFE_K = 0.6, BACK_K = 0.7, PROWL_K = 0.6, GALLOP_K = 2.9;
     private static final String[] CALM = {null, "g_idle_look", "g_idle_sniff", "g_idle_shake"}, FIGHT = {null, "g_idle_breathe", "g_idle_paw", "g_idle_lash"};
+    /** GROID 0.255: a beast's own further idles, used where it has them (Nargacuga's stretch, sit, tail groom...); rain: its shake in the rain. */
+    private static final String[] CALM_MORE = {"g_idle_stretch", "g_idle_sit", "g_idle_groom_tail", "g_idle_listen", "g_idle_yawn", "g_idle_howl"},
+            FIGHT_MORE = {"g_idle_sway", "g_idle_hiss", "g_idle_coil"};
+
+    /** The idles this beast has for this mood (its base idle as null), the rain shake added in the rain. */
+    private static java.util.List<String> idles(Mob mob, Library lib, String p, boolean fight) {
+        java.util.List<String> out = new java.util.ArrayList<>(java.util.Arrays.asList(fight ? FIGHT : CALM));
+        for (String c : fight ? FIGHT_MORE : CALM_MORE) if (lib.get(p + c) != null) out.add(c);
+        if (!fight && lib.get(p + "g_idle_rain") != null && mob.level().isRainingAt(mob.blockPosition().above(2))) {
+            out.add("g_idle_rain");
+            out.add("g_idle_rain");
+        }
+        return out;
+    }
 
     /** A clip this beast has, or null. */
     private static String has(Library lib, Bones bones, String clip) {
@@ -456,7 +470,7 @@ public final class BeastPose {
             set(st, lib, bones, own, 1, false, 1);
             return;
         }
-        if (hunt != null && lib.get(hunt) != null && (hunt.endsWith("g_down_struggle") || hunt.endsWith("g_sleep") || hunt.endsWith("g_bleed_idle") && v < 0.5)) {
+        if (hunt != null && lib.get(hunt) != null && (hunt.endsWith("g_down_struggle") || hunt.endsWith("g_sleep") || (hunt.endsWith("g_bleed_idle") || hunt.endsWith("g_exhausted")) && v < 0.5)) {
             set(st, lib, bones, hunt, 1, false, 1);
             return;
         }
@@ -474,7 +488,7 @@ public final class BeastPose {
         if (wading && (hunt == null || !hunt.contains("g_limp"))) {
             ladder.add(new Object[] {p + "g_wade", walk * 0.7});
         } else if (hunt != null && lib.get(hunt) != null && hunt.contains("g_limp")) {
-            ladder.add(new Object[] {hunt, walk * (hunt.endsWith("g_limp_run") ? 1.6 : 0.8)});
+            ladder.add(new Object[] {hunt, walk * (hunt.endsWith("g_limp_run") ? 1.6 : hunt.endsWith("g_limp_heavy") ? 0.6 : 0.8)});
         } else {
             if (gen && fight && has(lib, bones, p + "g_prowl") != null) ladder.add(new Object[] {p + "g_prowl", walk * PROWL_K});
             String w = BeastGait.fightLook(mob, g.walk(), 1);
@@ -509,11 +523,12 @@ public final class BeastPose {
             set(st, lib, bones, turn > 0 ? tr : tl, still * turnK, true, r);
         }
         if ((int) now >= st.idleUntil || st.idleVariant < 0) {
-            st.idleVariant = mob.getRandom().nextInt(4);
+            st.idleVariant = mob.getRandom().nextInt(64);
             st.idleUntil = (int) now + 60 + mob.getRandom().nextInt(80);
         }
-        String[] set = fight ? FIGHT : CALM;
-        String idle = set[st.idleVariant % set.length] == null || !gen ? null : has(lib, bones, p + set[st.idleVariant % set.length]);
+        java.util.List<String> set = idles(mob, lib, p, fight);
+        String pick = set.get(st.idleVariant % set.size());
+        String idle = pick == null || !gen ? null : has(lib, bones, p + pick);
         if (idle == null) idle = BeastGait.fightLook(mob, g.idle(), 0);
         if (lib.get(idle) == null) idle = g.idle();
         if (hunt != null && hunt.endsWith("g_bleed_idle") && lib.get(hunt) != null) idle = hunt;

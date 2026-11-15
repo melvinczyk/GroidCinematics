@@ -150,7 +150,7 @@ speed (run -5°) and on breaths.
 | run / g_gallop | 0.95 | 0.36 | from speed | 14 | 2 | 8 | 10 | 2.9 x walk |
 | g_back | 2.6 | 0.65 | from speed | 7 | 2 | -2 | 4 | 0.7 x walk |
 
-Speed (blocks a second) = stride / 16 x drawn scale / (duty x cycle); the drawn scale is the renderer's scale x `BeastScale.K` (1.75).
+Speed (blocks a second) = stride / 16 x drawn scale / (duty x cycle); the drawn scale is the renderer's scale x `BeastScale.K` (1.0 since 0.255, owner: "too much for now"; it was 1.75, and the Anjanath speeds in this file are at 1.75: divide by 1.75).
 For the slower and faster gaits, choose cycle and duty, and **derive the stride from the required speed** (the generator does). Duty
 falls with speed (walk above 0.6, trot 0.5, run below 0.4: a flight phase). Heavier beasts: longer cycles, higher duty, smaller lift.
 
@@ -284,6 +284,23 @@ root hundreds of pixels (leaps inside the clip), stood the body vertical, spun i
 1b). Action-rig controls for it: `rear` (degrees: the body pitched up about its hind feet, which stay put; 60-90 stands it up), `rootz`
 (px, the body lunges in the clip; negative is forward on a -Z model), `rooty` (a leap), `rootyaw` (a whole-body turn), `rootpitch` with
 `rooty` (a flip about its middle). Wind-ups and follow-throughs at full joint range, not a few degrees.
+
+### 10.1c The body and the limbs must articulate (owner, 2026-11-14, Nargacuga round 2)
+"You keep the arms in this weird awkward position all the time and never bend the body or the head." What fixed it, for every beast:
+- **A spine of three pieces** (chest / body / pelvis: `Beast(pelvis=...)`), driven by `arch`, `bend`, `curl`; twists and rolls run through
+  it automatically. Every move should use it: coil away before a blow and uncoil into it, hump on landing, stretch in a leap, curl in a flip.
+- **A neck of two pieces** at least (cut the neck cube in its own frame: the halves keep its pivot and rotation, so even a rotated cube cuts
+  exactly).
+- **Limbs solved, not spun.** A strike is a paw arc (`<leg>_x/_y/_z`); the IK folds the elbow. Spinning a forearm bone through 100+ degrees
+  on top of the IK is what looked stuck and awkward. A limb drawn in a sprawl gets the 3D solver (`kind='fore3'`) and a designed home stance.
+- **A flip is a curl**: the spine balled, the head tucked, all four paws drawn in, then opening out to land.
+
+### 10.1d Traps found on Nargacuga
+- **`rear` sank the hind feet** (0.55 px a degree): the root's effective pivot in Blockbench is not the 2D model's. Measure it (pose a pure
+  30 degree pitch, read the paw) and set `beast.rear_lever` (Nargacuga: (-23.6, 53.6)); check a 30 and a 60 degree rear keep the paw at 0.
+- **Low heads and long tails go into the floor**: a 20 degree nod or a 40 degree rear put Nargacuga's jaw or tail tip a block under in 70
+  clips. Run `tools/bb_ground_fix.py <model>` after every generation: it measures every frame in Blockbench and lifts the neck, tail or body
+  by just enough.
 
 ### 10.2 Moves that hit and things that are real (owner, 2026-11-14)
 - **No particle-only attacks.** Fire is a burning blow of the body (the Searing Sweep drags the jaws along the ground: a STRIKE on the head

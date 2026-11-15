@@ -44,7 +44,7 @@ import org.joml.Vector3f;
  * Great Jagras  ranged, wide            Belly Charge       Gunk Spit (lob)                   Tail Cyclone (sweep)
  * Jyuratodus    ranged mud              Mud Dive           Mud Ball Barrage, Mud Wave Line
  * Rathalos      ranged fire, area       Wingbeat Gale      Fire Breath (cone), Meteor Rain
- * Zinogre       ranged, mobility        Static Leap        Thunder Orbs (volley), Lightning Strike (rain)
+ * Zinogre       its own kit (BeastKits.zinogre, 0.256): paw slams, the Thunder Flip, thunder ultras
  * Stygian       as Zinogre, in soulfire
  * </pre>
  * Damage is each move's share of the beast's attack (see {@link BeastDamage.Move}); distances are blocks from the beast's middle (see
@@ -112,27 +112,40 @@ public final class BeastKits {
                 move("Quake Cry", RAIN, "basariosroar", 4, 22, 340, 0.28).dmg(BeastDamage.Move.STRIKE).n(7).a(6.5).b(2.6).fx(ROCK),
                 move("Wing Slam", SHOCK, "basariosattack3", 0, 7.5, 240, 0.66).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(TARGET).fx(ROCK));
         kit(NargacugaEntity.class,
+                // GROID 0.255 (tools/nargacuga_anims.py, docs/beasts/NARGACUGA.md): one move per idea (owner: no near-copies), every move a blow of
+                // its body or a real thing (its own spikes, the ground's blocks), the specials in the Wild Assault's idiom
                 move("Shadow Dash", DASH, "nargaattack5", 7, 18, 260, 0.50).dmg(BeastDamage.Move.CHARGE).a(1.25).n(16).b(1.8).fx(ParticleTypes.LARGE_SMOKE),
-                // GROID 0.255 (tools/nargacuga_anims.py, docs/beasts/NARGACUGA.md): its spikes are its own projectiles, every move a blow of its
-                // body at the source's range (rear-ups, in-clip lunges, spins), five ultras
-                move("Tail Spike Fan", CUSTOM, "tail_spike_fan", 6, 26, 160, 0.46).front().turn(10).weight(12).run(com.groid.cinematics.added.m3h.NargacugaMoves::spikeFan),
-                move("Blade Slash R", STRIKE, "blade_slash_r", 0, 9, 90, 0.444).dmg(BeastDamage.Move.CLAW).zones("right_blade", "right_arm").a(1.0).arc(8, 60).front().turn(10).n(3).weight(16).then("Blade Slash L", 0.35),
-                move("Blade Slash L", STRIKE, "blade_slash_l", 0, 9, 90, 0.444).dmg(BeastDamage.Move.CLAW).zones("left_blade", "left_arm").a(1.0).arc(8, 60).front().turn(10).n(3).weight(16).then("Blade Slash R", 0.35),
-                move("Double Blade", STRIKE, "double_blade", 0, 10, 120, 0.3125).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade").a(1.1).arc(9, 60).front().turn(10).n(6).weight(14),
-                move("Side Hop L", HOP, "hop_l", 0, 9, 80, 0.30).a(1.0).n(-1).weight(8).then("Blade Slash R", 0.6),
-                move("Side Hop R", HOP, "hop_r", 0, 9, 80, 0.30).a(1.0).n(1).weight(8).then("Blade Slash L", 0.6),
-                move("Tail Stab", STRIKE, "tail_stab", 0, 12, 110, 0.425).dmg(BeastDamage.Move.SPIKE).zones("tail_tip", "tail_mid").a(1.0).arc(11, 45).front().turn(8).n(3).weight(14),
+                move("Razor Flurry", COMBO, "nargaattack1", 0, 7.5, 180, 0.48).dmg(BeastDamage.Move.COMBO).n(4).b(2.6).weight(12),
+                move("Tail Sweep", SPIN, "nargaattack4", 0, 9, 200, 0.50).dmg(BeastDamage.Move.TAIL).a(9).n(14).fx(ParticleTypes.LARGE_SMOKE).weight(10),
+                move("Quick Bite", STRIKE, "quick_bite", 0, 7, 70, 0.423).dmg(BeastDamage.Move.BITE).zones("head").a(0.9).arc(7, 45).front().turn(12).n(3).b(1.2).weight(16),
+                move("Cutwing Barrage", STRIKE, "cutwing_barrage", 2, 12, 160, 0.30).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade", "right_arm", "left_arm").a(1.1).arc(8, 55).front().turn(8).n(16).weight(14).run(com.groid.cinematics.added.m3h.NargacugaMoves::frenzy),
+                move("Leaping Cutwing", STRIKE, "leaping_cutwing", 3, 14, 200, 0.54).dmg(BeastDamage.Move.CLAW).zones("right_blade", "right_arm").a(1.2).arc(8, 55).front().turn(6).n(4).weight(10).start(com.groid.cinematics.added.m3h.NargacugaMoves::leapingCutwing),
+                move("Rising Cut", STRIKE, "rising_cut", 0, 7, 130, 0.447).dmg(BeastDamage.Move.CLAW).zones("right_blade", "right_arm").a(1.0).arc(6, 45).front().turn(10).n(4).knock(0.6, 1.3).weight(11),
+                move("Paw Swipe", STRIKE, "paw_swipe", 0, 5, 50, 0.417).dmg(BeastDamage.Move.CLAW).zones("right_arm").a(0.9).arc(5, 60).front().turn(14).n(3).knock(1.0, 0.3).weight(12),
+                move("Pounce", LEAP, "pounce", 7, 20, 200, 0.417).dmg(BeastDamage.Move.POUNCE).b(2.6).fx(ParticleTypes.LARGE_SMOKE).weight(12).then("Quick Bite", 0.4),
+                move("Side Hop L", HOP, "hop_l", 0, 9, 80, 0.30).a(1.4).n(-1).weight(8).then("Cutwing Barrage", 0.4),
+                move("Side Hop R", HOP, "hop_r", 0, 9, 80, 0.30).a(1.4).n(1).weight(8).then("Cutwing Barrage", 0.4),
+                move("Tail Whip", STRIKE, "tail_whip", 0, 10, 110, 0.447).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_mid", "tail_tip").a(1.1).arc(10, 120).n(5).knock(1.8, 0.5).weight(13),
                 move("Tail Lash", STRIKE, "tail_lash_back", 0, 10, 100, 0.417).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_mid", "tail_tip").a(1.1).arc(10, 100).behind().n(4).knock(1.8, 0.5).weight(14),
-                move("Pounce", LEAP, "pounce", 7, 20, 200, 0.417).dmg(BeastDamage.Move.POUNCE).b(2.6).fx(ParticleTypes.LARGE_SMOKE).weight(12).then("Double Blade", 0.5),
-                move("Paw Stomp", SHOCK, "stomp_paws", 0, 4, 70, 0.474).dmg(BeastDamage.Move.SLAM).a(4.5).n(5).from(BODY).knock(1.4, 0.6).weight(26).shake(0.8F),
-                move("Belly Roll", STRIKE, "belly_roll", 0, 4.5, 160, 0.346).dmg(BeastDamage.Move.SLAM).zones("body", "left_leg", "right_leg").a(1.2).arc(4.5, 180).trunk().n(12).weight(18),
-                move("Shadow Spiral", STRIKE, "shadow_spiral", 0, 10, 400, 0.206).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade").a(1.2).arc(8, 90).n(20).fx(ParticleTypes.LARGE_SMOKE).weight(10).run(com.groid.cinematics.added.m3h.NargacugaMoves::spiral),
-                move("Guillotine Barrage", STRIKE, "guillotine_barrage", 0, 12, 360, 0.278).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail_mid").a(1.3).arc(11, 50).front().turn(8).n(20).shake(1.0F).weight(9).run(com.groid.cinematics.added.m3h.NargacugaMoves::barrage),
-                move("Spike Rain", CUSTOM, "spike_rain", 4, 28, 400, 0.464).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.NargacugaMoves::spikeRain),
-                move("Silent Ambush", CUSTOM, "silent_ambush", 6, 24, 500, 0.222).weight(7).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.NargacugaMoves::ambush),
-                move("Blade Cyclone", STRIKE, "blade_cyclone", 0, 8, 500, 0.25).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade", "right_arm", "left_arm").a(1.4).arc(8, 180).n(28).knock(2.0, 0.6).shake(0.8F).weight(7).when(BeastParts::enraged),
-                move("Razor Flurry", COMBO, "nargaattack1", 0, 7.5, 180, 0.48).dmg(BeastDamage.Move.COMBO).n(4).b(2.6).weight(14),
-                move("Tail Sweep", SPIN, "nargaattack4", 0, 9, 200, 0.50).dmg(BeastDamage.Move.TAIL).a(9).n(14).fx(ParticleTypes.LARGE_SMOKE).weight(10));
+                move("Tail Stab", STRIKE, "tail_stab", 0, 12, 110, 0.425).dmg(BeastDamage.Move.SPIKE).zones("tail_tip", "tail_mid").a(1.0).arc(11, 45).front().turn(8).n(3).weight(12),
+                move("Furious Tail Slam", STRIKE, "furious_slam", 4, 12, 280, 0.472).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail_mid").a(1.5).arc(11, 45).front().turn(8).n(10).shake(1.0F).weight(9).when(BeastParts::enraged).start(com.groid.cinematics.added.m3h.NargacugaMoves::sideStalk).run(com.groid.cinematics.added.m3h.NargacugaMoves::furious),
+                move("Tail Spike Fan", CUSTOM, "tail_spike_fan", 6, 26, 160, 0.46).front().turn(10).weight(11).run(com.groid.cinematics.added.m3h.NargacugaMoves::spikeFan),
+                move("Back-hop Quills", CUSTOM, "backhop_quills", 0, 10, 200, 0.548).front().turn(10).weight(10).start(com.groid.cinematics.added.m3h.NargacugaMoves::hopBack).run(com.groid.cinematics.added.m3h.NargacugaMoves::spikeFan),
+                move("Hind Kick", STRIKE, "hind_kick", 0, 7, 100, 0.437).dmg(BeastDamage.Move.SLAM).zones("right_leg", "left_leg").a(1.2).arc(7, 70).behind().n(4).knock(2.0, 0.6).weight(14),
+                move("Hip Check", STRIKE, "hip_check", 0, 5, 90, 0.40).dmg(BeastDamage.Move.SLAM).zones("body", "right_leg", "right_arm").a(1.4).arc(4, 120).trunk().n(4).knock(1.8, 0.4).weight(12),
+                move("Paw Stomp", SHOCK, "stomp_paws", 0, 4, 70, 0.474).dmg(BeastDamage.Move.SLAM).a(4.5).n(5).from(BODY).knock(1.4, 0.6).weight(24).shake(0.8F),
+                move("Belly Roll", STRIKE, "belly_roll", 0, 4.5, 160, 0.346).dmg(BeastDamage.Move.SLAM).zones("body", "left_leg", "right_leg").a(1.2).arc(4.5, 180).trunk().n(12).weight(16),
+                // specials
+                move("Pin and Maul", STRIKE, "pin_maul", 6, 16, 360, 0.279).dmg(BeastDamage.Move.POUNCE).zones("right_arm", "left_arm", "head").a(1.2).arc(6, 50).front().turn(8).n(4).weight(8).start(com.groid.cinematics.added.m3h.NargacugaMoves::leapIn).run(com.groid.cinematics.added.m3h.NargacugaMoves::pinMaul),
+                move("Tail Impale", STRIKE, "tail_impale", 0, 12, 300, 0.317).dmg(BeastDamage.Move.SPIKE).zones("tail_tip").a(1.2).arc(11, 35).front().turn(8).n(3).shake(0.8F).weight(9).run(com.groid.cinematics.added.m3h.NargacugaMoves::impale),
+                move("Ground Rake", STRIKE, "ground_rake", 0, 10, 300, 0.346).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade").a(1.0).arc(5, 40).front().turn(8).n(2).weight(9).run(com.groid.cinematics.added.m3h.NargacugaMoves::rake),
+                move("Wall Leap", STRIKE, "wall_leap", 4, 20, 420, 0.733).dmg(BeastDamage.Move.POUNCE).zones("right_blade", "left_blade", "head").a(1.3).arc(6, 70).n(5).knock(1.8, 0.7).weight(8).start(com.groid.cinematics.added.m3h.NargacugaMoves::wallLeap),
+                move("Spike Field", CUSTOM, "spike_field", 5, 22, 420, 0.462).front().turn(10).weight(8).run(com.groid.cinematics.added.m3h.NargacugaMoves::spikeField),
+                // ultras
+                move("Shadow Spiral", STRIKE, "shadow_spiral", 0, 10, 400, 0.2125).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade").a(1.2).arc(8, 90).n(20).fx(ParticleTypes.LARGE_SMOKE).weight(8).run(com.groid.cinematics.added.m3h.NargacugaMoves::spiral),
+                move("Silent Ambush", CUSTOM, "silent_ambush", 6, 24, 500, 0.21).weight(7).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.NargacugaMoves::ambush),
+                move("Eclipse Slam", STRIKE, "eclipse_slam", 6, 22, 600, 0.658).dmg(BeastDamage.Move.SLAM).zones("tail_tip", "tail_mid", "body").a(1.5).arc(6, 180).n(4).shake(1.2F).weight(6).when(BeastParts::enraged).start(com.groid.cinematics.added.m3h.NargacugaMoves::eclipseLaunch).run(com.groid.cinematics.added.m3h.NargacugaMoves::eclipseImpact),
+                move("Blade Cyclone", STRIKE, "blade_cyclone", 0, 8, 500, 0.25).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade", "right_arm", "left_arm").a(1.4).arc(8, 180).n(28).knock(2.0, 0.6).shake(0.8F).weight(6).when(BeastParts::enraged));
         // 0.255: the second batch, each on its own source clips at the hit the original's procedure lands (queueServerWork / clip length)
         kit(BlangongaEntity.class,
                 move("Frost Pounce", LEAP, "leap", 8, 20, 300, 0.31).dmg(BeastDamage.Move.POUNCE).b(3.5).fx(FROST).hits(freeze(2)),
@@ -231,26 +244,12 @@ public final class BeastKits {
                 move("Meteor Rain", RAIN, "animation.rathalos.hit4", 5, 26, 340, 0.48).dmg(BeastDamage.Move.STRIKE).n(6).a(7).b(2.8).fx(FLAME).hits(burn(4)),
                 move("Wingbeat Gale", SHOCK, "animation.rathalos.hit3", 0, 6, 250, 0.34).dmg(BeastDamage.Move.WAVE).a(11).n(7).from(BODY).fx(CLOUD).weight(8),
                 move("Dive Charge", DASH, "animation.rathalos.hit4", 9, 28, 280, 0.30).dmg(BeastDamage.Move.CHARGE).a(1.0).n(20).b(2.4).fx(FLAME).hits(um(UmMobEffects.FIREBLIGHT, 12)));
+        // GROID 0.256 (tools/zinogre_anims.py, docs/beasts/ZINOGRE.md): its own clips on the re-rigged model, one move per idea, every blow its body or
+        // a real thing (the ground's blocks, the game's bolts: ZinogreMoves); the ultras only when supercharged or enraged (ZinogreTheme.allows)
         BeastKit.pace(ZinogreEntity.class, 8, 22);
-        kit(ZinogreEntity.class,
-                move("Bite", STRIKE, "animation.zinogre.hit2", 0, 5.4, 80, 0.50).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.8, 55).front().turn(12).n(5).weight(16).hits(um(UmMobEffects.THUNDERBLIGHT, 15)),
-                move("Claw Slash", STRIKE, "animation.zinogre.hit5", 0, 5.2, 70, 0.45).dmg(BeastDamage.Move.CLAW).zones("front").a(0.7).arc(4.6, 60).front().turn(12).n(5).weight(16).knock(1.1, 0.4).then("Bite", 0.4),
-                move("Ground Smash", SHOCK, "animation.zinogre.hit1", 0, 7.5, 210, 0.30).dmg(BeastDamage.Move.SLAM).a(5).from(TARGET).fx(SPARK).hits(um(UmMobEffects.THUNDERBLIGHT, 15)).front().weight(12),
-                move("Tail Thrash", STRIKE, "animation.zinogre.hit4", 0, 8, 160, 0.80).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(7.5, 70).behind().n(7).weight(14).knock(1.6, 0.4),
-                move("Shoulder Dash", DASH, "animation.zinogre.hit3", 8, 24, 220, 0.30).dmg(BeastDamage.Move.CHARGE).a(1.1).n(18).b(2.0).fx(SPARK).hits(um(UmMobEffects.THUNDERBLIGHT, 10)),
-                move("Static Leap", LEAP, "animation.zinogre.hit1", 8, 20, 280, 0.30).dmg(BeastDamage.Move.POUNCE).b(4.2).fx(SPARK).hits(shock(3)),
-                move("Thunder Orbs", VOLLEY, "animation.zinogre.hit2", 7.5, 24, 230, 0.62).dmg(BeastDamage.Move.SHOT).n(3).a(1.0).b(12).fx(SPARK).hits(shock(3)),
-                move("Lightning Strike", RAIN, "animation.zinogre.hit4", 4, 22, 330, 0.45).dmg(BeastDamage.Move.STRIKE).n(5).a(6).b(2.4).fx(SPARK).hits(shock(2)));
+        kit(ZinogreEntity.class, zinogre(SPARK, um(UmMobEffects.THUNDERBLIGHT, 15), "Static Leap", "Thunder Orbs"));
         BeastKit.pace(StygianZinogreEntity.class, 6, 18);
-        kit(StygianZinogreEntity.class,
-                move("Bite", STRIKE, "animation.zinogre.hit2", 0, 5.6, 70, 0.50).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(5, 55).front().turn(12).n(5).weight(16).hits(um(UmMobEffects.DRAGONBLIGHT, 15)),
-                move("Claw Slash", STRIKE, "animation.zinogre.hit5", 0, 5.4, 60, 0.45).dmg(BeastDamage.Move.CLAW).zones("front").a(0.7).arc(4.8, 60).front().turn(12).n(5).weight(16).knock(1.1, 0.4).then("Bite", 0.45),
-                move("Ground Smash", SHOCK, "animation.zinogre.hit1", 0, 7.5, 200, 0.30).dmg(BeastDamage.Move.SLAM).a(5.2).from(TARGET).fx(SOUL).hits(um(UmMobEffects.DRAGONBLIGHT, 15)).front().weight(12),
-                move("Tail Thrash", STRIKE, "animation.zinogre.hit4", 0, 8, 150, 0.80).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(7.5, 70).behind().n(7).weight(14).knock(1.6, 0.4),
-                move("Shoulder Dash", DASH, "animation.zinogre.hit3", 8, 24, 210, 0.30).dmg(BeastDamage.Move.CHARGE).a(1.15).n(18).b(2.0).fx(SOUL).hits(um(UmMobEffects.DRAGONBLIGHT, 10)),
-                move("Wraith Leap", LEAP, "animation.zinogre.hit1", 8, 20, 270, 0.30).dmg(BeastDamage.Move.POUNCE).b(4.5).fx(SOUL).hits(weak(4)),
-                move("Soul Orbs", VOLLEY, "animation.zinogre.hit2", 7.5, 24, 220, 0.62).dmg(BeastDamage.Move.SHOT).n(4).a(1.0).b(16).fx(SOUL).hits(weak(4)),
-                move("Cursed Strike", RAIN, "animation.zinogre.hit4", 4, 22, 320, 0.45).dmg(BeastDamage.Move.STRIKE).n(6).a(7).b(2.6).fx(SOUL).hits(daze(2)));
+        kit(StygianZinogreEntity.class, zinogre(SOUL, um(UmMobEffects.DRAGONBLIGHT, 15), "Wraith Leap", "Soul Orbs"));
         // ---- 0.199: everyone's close fighting (brawl), 13-15 moves more each
         BeastKit.pace(ArzurosEntity.class, 24, 60);
         BeastKit.pace(BariothEntity.class, 24, 60);
@@ -283,8 +282,6 @@ public final class BeastKits {
         BeastKit.extend(GreatJagrasEntity.class, brawl(GreatJagrasEntity.class, "great_jagras", false, true, CLOUD));
         BeastKit.extend(JyuratodusEntity.class, brawl(JyuratodusEntity.class, "jyuratodus", true, true, MUD));
         BeastKit.extend(RathalosEntity.class, brawl(RathalosEntity.class, "rathalos", false, true, FLAME));
-        BeastKit.extend(ZinogreEntity.class, brawl(ZinogreEntity.class, "zinogre", false, true, SPARK));
-        BeastKit.extend(StygianZinogreEntity.class, brawl(StygianZinogreEntity.class, "zinogre", false, true, SOUL));
         mhef();
     }
 
@@ -393,6 +390,43 @@ public final class BeastKits {
      * from range, and sidesteps. Blows chain (a rake into the other, a bite into a headbutt, a hip check into a tail whip). Distances are blocks at the
      * original size (the kit scales them); close blows are fitted to the part that strikes ({@code Def.fit}).
      */
+    /**
+     * Zinogre's whole moveset (and Stygian's, in its own element): docs/beasts/ZINOGRE.md. In front: Bite, Paw Slam, Horn Ram, Thunder Flip; at the
+     * flanks: Hip Check, Tail Spin; behind: Tail Hammer; under it: Back Press, Ground Smash; far: the leap, Shoulder Charge, the orbs; its boxer's hops;
+     * ultras: Thunderfall Somersault, Triple Thunder Slam, Thunder Storm, Lightning Zigzag.
+     */
+    private static BeastKit.Def[] zinogre(ParticleOptions fx, Consumer<LivingEntity> blight, String leap, String orbs) {
+        String p = "animation.zinogre.";
+        return new BeastKit.Def[] {
+                move("Bite", STRIKE, p + "hit2", 0, 6, 70, 0.423).dmg(BeastDamage.Move.BITE).zones("head").a(0.9).arc(6, 45).front().turn(12).n(3).b(1.0).weight(16).hits(blight),
+                move("Paw Slam", STRIKE, p + "hit5", 0, 6.5, 90, 0.472).dmg(BeastDamage.Move.CLAW).zones("front_right_leg").a(1.2).arc(6, 50).front().turn(10).n(3).shake(0.8F).weight(16)
+                        .run(com.groid.cinematics.added.unnamed.ZinogreMoves::pawSlam).then("Bite", 0.3),
+                move("Horn Ram", STRIKE, p + "headbutt", 0, 6.5, 100, 0.40).dmg(BeastDamage.Move.CHARGE).zones("head", "neck").a(1.0).arc(6, 40).front().turn(12).n(4).knock(1.0, 1.2).weight(12),
+                move("Hip Check", STRIKE, p + "hip_check", 0, 5, 90, 0.40).dmg(BeastDamage.Move.SLAM).zones("back", "hips", "front_right_leg", "hind_right_leg").a(1.3).arc(4.5, 120).trunk().n(4).knock(1.8, 0.4).weight(12),
+                move("Thunder Flip", STRIKE, p + "flip_slam", 3, 10, 220, 0.569).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail").a(1.5).arc(9, 40).front().turn(8).n(4).shake(1.2F).weight(12)
+                        .start(com.groid.cinematics.added.unnamed.ZinogreMoves::flipLaunch).run(com.groid.cinematics.added.unnamed.ZinogreMoves::flipImpact),
+                move("Tail Spin", STRIKE, p + "hit4", 0, 9, 160, 0.375).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.2).arc(9, 180).n(12).knock(1.8, 0.5).weight(13),
+                move("Tail Hammer", STRIKE, p + "tail_hammer", 0, 9, 120, 0.447).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail").a(1.3).arc(9, 70).behind().n(4).shake(0.9F).weight(14)
+                        .run(com.groid.cinematics.added.unnamed.ZinogreMoves::hammer),
+                move("Back Press", STRIKE, p + "back_press", 0, 5, 200, 0.357).dmg(BeastDamage.Move.SLAM).zones("back", "hips", "neck").a(1.4).arc(5, 180).trunk().n(8).shake(1.2F).weight(14)
+                        .run(com.groid.cinematics.added.unnamed.ZinogreMoves::press),
+                move("Ground Smash", SHOCK, p + "hit1", 0, 7, 180, 0.432).dmg(BeastDamage.Move.SLAM).a(5.5).n(6).from(BODY).fx(fx).hits(blight).trunk().shake(1.2F).weight(12)
+                        .run(com.groid.cinematics.added.unnamed.ZinogreMoves::smash),
+                move(leap, LEAP, p + "pounce", 6, 20, 220, 0.288).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(fx).hits(blight).weight(12).then("Bite", 0.3),
+                move("Shoulder Charge", DASH, p + "hit3", 8, 24, 220, 0.40).dmg(BeastDamage.Move.CHARGE).a(1.15).n(18).b(2.0).fx(fx).hits(blight).runClip(p + "charge_run").weight(10),
+                move(orbs, CUSTOM, p + "orbs", 7, 24, 230, 0.50).front().turn(10).weight(10).run(com.groid.cinematics.added.unnamed.ZinogreMoves::orbs),
+                move("Hop L", HOP, p + "hop_l", 0, 9, 90, 0.25).a(1.3).n(-1).weight(7).then("Paw Slam", 0.4),
+                move("Hop R", HOP, p + "hop_r", 0, 9, 90, 0.25).a(1.3).n(1).weight(7).then("Paw Slam", 0.4),
+                move("Back Hop", HOP, p + "hop_back", 0, 7, 120, 0.25).a(1.2).n(0).weight(7).then("Thunder Flip", 0.5),
+                // ultras (ZinogreTheme.allows: supercharged or enraged)
+                move("Thunderfall Somersault", STRIKE, p + "thunderfall", 6, 22, 600, 0.6125).dmg(BeastDamage.Move.SLAM).zones("tail_tip", "tail", "back").a(1.5).arc(6, 180).n(4).shake(1.4F).weight(7)
+                        .start(com.groid.cinematics.added.unnamed.ZinogreMoves::thunderfallLaunch).run(com.groid.cinematics.added.unnamed.ZinogreMoves::thunderfall),
+                move("Triple Thunder Slam", STRIKE, p + "triple_slam", 0, 8, 500, 0.236).dmg(BeastDamage.Move.CLAW).zones("front_right_leg").a(1.2).arc(6, 50).front().turn(8).n(3).shake(0.9F).weight(8)
+                        .run(com.groid.cinematics.added.unnamed.ZinogreMoves::tripleSlam),
+                move("Thunder Storm", CUSTOM, p + "thunder_storm", 4, 26, 700, 0.217).weight(6).run(com.groid.cinematics.added.unnamed.ZinogreMoves::storm),
+                move("Lightning Zigzag", CUSTOM, p + "zigzag", 6, 22, 600, 0.158).weight(7).run(com.groid.cinematics.added.unnamed.ZinogreMoves::zigzag)};
+    }
+
     private static List<BeastKit.Def> brawl(Class<?> c, String um, boolean stubArms, boolean tail, ParticleOptions fx) {
         String p = um == null ? "" : "animation." + um + ".";
         BeastBody.Profile pr = BeastBody.ofClass(c);

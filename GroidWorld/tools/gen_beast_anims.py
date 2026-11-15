@@ -118,7 +118,7 @@ ROLES = {
                         foreL='left_wing2', foreR='right_wing2', legL='left_leg', legR='right_leg', kneeL='left_leg2', kneeR='right_leg2', tail=['tail', 'tail2', 'tail3']),
     'um/zinogre': dict(kind='quad', body='body', hips='body2', neck='neck', head='head', jaw='lowerjaw', armL='front_left_leg', armR='front_right_leg',
                        foreL='front_left_leg2', foreR='front_right_leg2', legL='back_left_leg', legR='back_right_leg', kneeL='back_left_leg2',
-                       kneeR='back_right_leg2', tail=['tail', 'tail2'], root='zinogre', torso='bone2', draw=1.4 * 1.75, walk=3.1, pawFL='front_left_foot', pawFR='front_right_foot', pawHL='back_left_foot', pawHR='back_right_foot', hunt=True),
+                       kneeR='back_right_leg2', tail=['tail', 'tail2'], root='zinogre', torso='bone2', draw=1.4 * 1.0, walk=3.1, pawFL='front_left_foot', pawFR='front_right_foot', pawHL='back_left_foot', pawHR='back_right_foot', hunt=True),
     'm3h/arzurosremaster': dict(kind='quad', body='body', head='head', jaw='jaw', armL='leftarm', armR='rightarm', foreL='lowerleftarm', foreR='lowerrightarm',
                                 legL='leftleg', legR='rightleg', kneeL='lowerleftleg', kneeR='lowerrightleg', tail=[]),
     'm3h/bariothremaster': dict(kind='quad', body='body', hips='lowerbody', neck='neck', head='head', jaw='jaw', armL='leftarm', armR='rightarm',
@@ -153,7 +153,7 @@ HUNT = {
     'm3h/arzurosremaster': (1.0, 1.1), 'm3h/bariothremaster': (1.0, 1.5), 'm3h/basariosremaster': (1.0, 1.3), 'm3h/nargacugaremaster': (1.0, 2.3),
     'm3h/rhenokaikaremaster': (1.0, 1.4), 'm3h/tetsucabraremaster': (1.0, 3.0), 'm3h/uragaanremaster': (1.0, 1.4), 'm3h/zamtriosremaster': (1.0, 2.5),
     'm3h/plesiothremaster': (1.0, 0.0),
-    'm3h/blangongaremaster': (1.0, 1.3), 'm3h/khezuremaster': (1.0, 2.95), 'm3h/somnacanthremaster': (1.0, 0.0),   # 0.255: the second batch
+    'm3h/blangongaremaster': (1 / 1.75, 0.74), 'm3h/khezuremaster': (1 / 1.75, 1.69), 'm3h/somnacanthremaster': (1.0, 0.0),   # 0.255: the second batch, drawn at BeastScale.K 1.0 (the x1.75 below cancels)
     'mhef/anjanath': (1.0, 6.3), 'mhef/rathalos': (0.85, 3.1), 'dino/torvosaurus': (1.1, 4.6),
 }
 
@@ -718,7 +718,7 @@ def generate(model):
     only = r.pop('only', None)
     hunt = r.pop('hunt', False) or model in HUNT
     if model in HUNT and 'draw' not in r and HUNT[model][1] > 0:
-        r['draw'], r['walk'] = HUNT[model][0] * 1.75, HUNT[model][1]
+        r['draw'], r['walk'] = HUNT[model][0] * 1.0, HUNT[model][1]
     if 'draw' not in r:
         r.pop('walk', None)   # planted gaits need the drawn scale and the walk's speed
     tempo = r.pop('tempo', 1.7 if model.startswith(('um/', 'm3h/', 'mhef/', 'dino/')) else 1.0)

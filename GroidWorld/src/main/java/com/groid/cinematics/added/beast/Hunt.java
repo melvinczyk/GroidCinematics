@@ -285,7 +285,11 @@ public final class Hunt {
         p.theme().broke(level, mob, s, spec);
         if (s.act == Act.FIGHT || s.act == Act.REACT) {
             BeastKit.cancel(mob);
-            act(level, mob, s, Act.REACT, "g_break_reel");
+            // GROID 0.255: a part's own break where it has one (a blade snapping, the tail cut), a trip when a leg goes at speed
+            String own = "g_break_" + spec.name();
+            boolean fast = mob.getDeltaMovement().horizontalDistance() > 0.35;
+            String clip = (k == Kind.LEG_FORE || k == Kind.LEG_HIND) && fast && has(mob, "g_trip") ? "g_trip" : has(mob, own) ? own : "g_break_reel";
+            act(level, mob, s, Act.REACT, clip);
         }
         dirty(mob);
     }
@@ -361,6 +365,12 @@ public final class Hunt {
         s.clip = clip;
         s.clipStart = mob.tickCount;
         BeastAnim.action(mob, p.pre() + clip);   // the state machine: the client plays it, the zones follow it
+    }
+
+    /** Whether this beast has this clip of its own (its prefix added). */
+    public static boolean has(Entity mob, String clip) {
+        Profile p = profile(mob);
+        return p != null && BeastParts.clipSeconds(mob, p.pre() + clip) > 0;
     }
 
     private static String p0(Mob mob) {
@@ -643,7 +653,10 @@ public final class Hunt {
                 case 3 -> "g_limp_hind_l";
                 default -> "g_limp_hind_r";
             };
+        if (c != null && c.startsWith("g_limp_") && !c.equals("g_limp_run") && mob.getHealth() < mob.getMaxHealth() * 0.15F && has(mob, "g_limp_heavy")) c = "g_limp_heavy";
         if (c == null && !moving && s.limp != 0 && mob.getHealth() < mob.getMaxHealth() * 0.35F && s.act == Act.FIGHT) c = "g_bleed_idle";
+        // GROID 0.255: spent (badly hurt, no limp): it stands panting, head hanging, where it has the clip
+        if (c == null && !moving && s.limp == 0 && mob.getHealth() < mob.getMaxHealth() * 0.2F && s.act == Act.FIGHT && has(mob, "g_exhausted")) c = "g_exhausted";
         return c == null ? null : p.pre() + c;
     }
 

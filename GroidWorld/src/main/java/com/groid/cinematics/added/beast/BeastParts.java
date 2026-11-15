@@ -97,7 +97,7 @@ public final class BeastParts {
                 p("head", A, 0.15F, "head"), p("body", N, 0, "body"),
                 p("front_legs", N, 0, "rightarm", "lowerrightarm", "leftarm", "lowerleftarm"), p("hind_legs", W, 0, "rightleg", "lowerrightleg", "leftleg", "lowerleftleg"));
         put(NargacugaEntity.class, "geo/" + m + "nargacugaremaster.geo.json", "animations/" + m + "nargacugaremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body"),
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest", "hips"),
                 p("right_blade", A, 0.08F, "rightwingblade1", "rightwingblade2"), p("left_blade", A, 0.08F, "leftwingblade1", "leftwingblade2"),
                 p("right_arm", W, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", W, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
@@ -197,13 +197,13 @@ public final class BeastParts {
                 p("tail", N, 0, "tail1"), p("tail_tip", W, 0.06F, "tail2"));
         FLINCH_CLIP.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, "knockout");   // their own stagger, hand-made, over the generated one
         FLINCH_CLIP.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, "knockout");
-        Spec[] zinogre = {p("head", W, 0.10F, "head", "upperjaw", "lowerjaw", "ear", "ear2"), p("neck", N, 0, "neck"),
-                p("back", A, 0.10F, "bone"), p("hips", N, 0, "body2"),   // "body" is an empty pivot: the back's cubes hang off "bone"
+        Spec[] zinogre = {p("head", W, 0.10F, "head", "upperjaw", "lowerjaw", "ear", "ear2"), p("neck", N, 0, "neck", "neck2"),   // 0.256: the re-rig's bones
+                p("back", A, 0.10F, "bone", "chest"), p("hips", N, 0, "body2"),
                 p("front_right_leg", W, 0, "front_right_leg", "front_right_leg2", "front_right_foot"),
                 p("front_left_leg", W, 0, "front_left_leg", "front_left_leg2", "front_left_foot"),
                 p("hind_right_leg", N, 0, "back_right_leg", "back_right_leg2", "back_right_foot"),
                 p("hind_left_leg", N, 0, "back_left_leg", "back_left_leg2", "back_left_foot"),
-                p("tail", N, 0, "tail"), p("tail_tip", N, 0.06F, "tail2", "decorationtail")};
+                p("tail", N, 0, "tail", "tail_b"), p("tail_tip", N, 0.06F, "tail2", "tail2_b", "decorationtail", "decorationtail2")};
         put(ZinogreEntity.class, "geo/" + u + "zinogre.geo.json", "animations/" + u + "zinogre.animation.json", 1.4F, zinogre);
         put(StygianZinogreEntity.class, "geo/" + u + "zinogre.geo.json", "animations/" + u + "zinogre.animation.json", 1.45F, zinogre);
     }

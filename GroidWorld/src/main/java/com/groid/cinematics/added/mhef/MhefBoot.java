@@ -47,11 +47,11 @@ public final class MhefBoot {
     public static final RegistryObject<EntityType<BlockProp>> BLOCK_PROP = ENTITIES.register("block_prop", () -> EntityType.Builder
             .<BlockProp>of(BlockProp::new, MobCategory.MISC).sized(0.9F, 0.9F).clientTrackingRange(10).updateInterval(1).fireImmune().build("groidcinematics:block_prop"));
     public static final RegistryObject<EntityType<MhefAnjanath>> ANJANATH = ENTITIES.register("mhef_anjanath", () -> EntityType.Builder
-            .<MhefAnjanath>of(MhefAnjanath::new, MobCategory.MONSTER).sized(3.5F, 7.0F).fireImmune().clientTrackingRange(12).updateInterval(2).build("groidcinematics:mhef_anjanath"));
+            .<MhefAnjanath>of(MhefAnjanath::new, MobCategory.MONSTER).sized(2.0F, 4.0F).fireImmune().clientTrackingRange(12).updateInterval(2).build("groidcinematics:mhef_anjanath"));
     public static final RegistryObject<EntityType<MhefRathalos>> RATHALOS = ENTITIES.register("mhef_rathalos", () -> EntityType.Builder
-            .<MhefRathalos>of(MhefRathalos::new, MobCategory.MONSTER).sized(4.0F, 6.0F).fireImmune().clientTrackingRange(14).updateInterval(2).build("groidcinematics:mhef_rathalos"));
+            .<MhefRathalos>of(MhefRathalos::new, MobCategory.MONSTER).sized(2.3F, 3.4F).fireImmune().clientTrackingRange(14).updateInterval(2).build("groidcinematics:mhef_rathalos"));
     public static final RegistryObject<EntityType<DinoTorvosaurus>> TORVOSAURUS = ENTITIES.register("dino_torvosaurus", () -> EntityType.Builder
-            .<DinoTorvosaurus>of(DinoTorvosaurus::new, MobCategory.MONSTER).sized(3.0F, 6.0F).clientTrackingRange(12).updateInterval(2).build("groidcinematics:dino_torvosaurus"));
+            .<DinoTorvosaurus>of(DinoTorvosaurus::new, MobCategory.MONSTER).sized(1.7F, 3.4F).clientTrackingRange(12).updateInterval(2).build("groidcinematics:dino_torvosaurus"));
 
     /** Drawn size before {@code BeastScale.K}: matched to the other giants (Anjanath 28 blocks long, Rathalos 27, Torvosaurus 24). */
     public static final float ANJANATH_SCALE = 1.0F, RATHALOS_SCALE = 0.85F, TORVO_SCALE = 1.1F;
