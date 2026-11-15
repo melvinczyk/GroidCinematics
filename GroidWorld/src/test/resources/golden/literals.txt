@@ -1,4 +1,4 @@
-1049	
+1048	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2285,8 +2285,8 @@
 2	BORED
 1	BREATHE
 1	Back
-5	Back Hop
-1	Back Kick
+6	Back Hop
+2	Back Kick
 1	Back Kick L
 1	Back Kick R
 3	Back Press
@@ -2408,6 +2408,7 @@
 1	Blend attachment 0..7
 1	Blend color
 1	Blink
+1	Blizzard Spin
 2	BlockEntityTag
 4	BlockState
 1	Blocks above the terrain he tries to stay. He can still dip below it
@@ -3289,6 +3290,7 @@
 1	Fancy. {me} wears whatever's on the floor.
 1	Fang Charge
 5	Fang Rush
+1	Fang Snap
 1	Farming! Peaceful. Suspiciously peaceful.
 1	Farron Greatsword Damage
 1	Farron Greatsword Durability
@@ -3408,9 +3410,12 @@
 1	From your armory
 30	Frontupperleg
 3	Frost Claws
-2	Frost Pounce
+2	Frost Hook
+3	Frost Hook L
+3	Frost Pounce
 1	Frost Slam
 3	Frost Spike Line
+1	Frost Stomp
 1	Frostvein attack slow
 1	Frostvein movement slow
 1	Full bar
@@ -4088,7 +4093,7 @@
 1	Hind Kick
 1	Hind Kick L
 1	Hind Kick R
-6	Hip Check
+7	Hip Check
 2	Hip Check L
 2	Hip Check R
 1	His army is 
@@ -4141,8 +4146,8 @@
 1	Honestly? Best human I've had. Don't let it go to your head.
 1	Honestly? I can barely look at you.
 1	Hoofbeats. Far off. Heading for you and nobody else. Keep moving.
-5	Hop L
-5	Hop R
+6	Hop L
+6	Hop R
 1	Horn Ram
 2	Horn Rush
 1	Horns to the %s. His army is up and walking.
@@ -4414,6 +4419,7 @@
 1	ISATKIcebeamloop
 3	IV
 1	IX
+1	Ice Chunk Barrage
 1	Ice Colossus
 3	Ice Pounce
 1	Ice Roll
@@ -10220,7 +10226,7 @@
 1	back_days
 1	back_head
 1	back_hours
-1	back_kick
+2	back_kick
 1	back_left_foot
 7	back_left_leg
 3	back_left_leg2
@@ -10739,6 +10745,7 @@
 3	blink_out
 10	blink_strike
 2	blistered_brute
+1	blizzard_spin
 1	bloat_toad
 11	block
 1	block.
@@ -10850,7 +10857,7 @@
 1	boar_hurt
 1	bob
 23	bod
-413	body
+414	body
 1	body 
 1	body.
 7	body2
@@ -11599,7 +11606,7 @@
 1	ches
 1	chesed
 2	chess
-48	chest
+49	chest
 2	chest_beat
 1	chest_r1
 2	chestplate
@@ -14268,6 +14275,7 @@
 1	fancy_smoke_%d
 1	fang_cave
 1	fang_charge
+1	fang_snap
 5	far
 1	far out: 
 1	far view: viewing 
@@ -14795,6 +14803,8 @@
 2	frost_bolt
 1	frost_charge
 1	frost_claws
+1	frost_hook
+1	frost_hook_l
 1	frost_mote_particle
 2	frost_seer
 2	frost_sentinel
@@ -14803,6 +14813,7 @@
 1	frost_spike
 1	frost_spike_break
 1	frost_spike_projectile
+1	frost_stomp
 4	frost_volva
 1	frost_walker
 1	frost_ward
@@ -14901,7 +14912,6 @@
 1	g_circle_l
 1	g_circle_r
 1	g_claw_combo
-1	g_claw_combo=Frost Claws
 1	g_claw_combo=Ice Claws
 1	g_claw_combo=Pincer Pair
 1	g_claw_combo=Twin Rake
@@ -14943,7 +14953,6 @@
 1	g_hop_slam=Frog Leap
 1	g_hop_slam=Frost Drop
 1	g_hop_slam=Gut Drop
-1	g_hop_slam=Snow Drop
 1	g_hot_hop
 1	g_idle
 2	g_idle_breathe
@@ -14981,7 +14990,6 @@
 1	g_lunge_bite=Bite Lunge
 1	g_lunge_bite=Crushing Lunge
 1	g_lunge_bite=Fang Lunge
-1	g_lunge_bite=Fang Snap
 1	g_lunge_bite=Gulp Lunge
 1	g_lunge_bite=Horn Snap
 2	g_lunge_bite=Jaw Lunge
@@ -16578,7 +16586,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-987	head
+988	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16863,10 +16871,10 @@
 3	hint
 1	hints
 158	hip
-6	hip_check
+7	hip_check
 1	hip_r1
 1	hip_r2
-20	hips
+23	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
@@ -16948,9 +16956,9 @@
 1	hoof_strike
 5	hook
 5	hop
-8	hop_back
-5	hop_l
-5	hop_r
+9	hop_back
+6	hop_l
+6	hop_r
 1	horizon
 3	horizon_dive
 2	horizon_impact
@@ -17260,6 +17268,7 @@
 2	iam
 8	ice
 3	ice_ball
+1	ice_barrage
 14	ice_colossus
 1	ice_colossus_hall
 1	ice_crack
@@ -17686,7 +17695,7 @@
 1	jade_barroth_snowball
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
-397	jaw
+398	jaw
 2	jaw0
 2	jaw1
 2	jaw2
@@ -18362,7 +18371,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-473	left_arm
+477	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -18409,7 +18418,7 @@
 2	left_horn2
 8	left_item
 345	left_knee
-435	left_leg
+437	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -20462,9 +20471,9 @@
 5	nearest
 1	nearly
 1	nearly all
-446	neck
+448	neck
 279	neck1
-111	neck2
+112	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -21324,7 +21333,7 @@
 1	pearls
 1	peckish
 2	peel
-37	pelvis
+38	pelvis
 6	pendingDay
 4	penitent
 1	peony
@@ -22280,7 +22289,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-485	right_arm
+489	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -22329,7 +22338,7 @@
 2	right_horn2
 49	right_item
 345	right_knee
-423	right_leg
+425	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3

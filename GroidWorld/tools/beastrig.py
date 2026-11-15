@@ -1098,3 +1098,49 @@ def write_originals(anim, src_anim, src_geo, dst_geo, retarget_bones, keep, fps=
     kept = {k: retarget(src_geo, dst_geo, src[k], retarget_bones, fps=fps) for k in keep if k in src}
     write(anim, kept, keep_names=[], hidden=())
     return len(kept)
+
+
+def source_poses(src_anim, src_geo, dst_geo, retarget_bones, specs, fps=40):
+    """Poses of the mod's own clips on the re-rigged model: specs {name: (clip, seconds)} -> {name: {(bone, channel): [x, y, z]}}. Each clip is retargeted once.
+    The way to build a stand-up, a slam or a leap from what the source already does (BEAST_PLAYBOOK: copy the originals' style)."""
+    src = json.load(open(src_anim))['animations']
+    cache, out = {}, {}
+    for name, (clip, t) in specs.items():
+        if clip not in cache:
+            cache[clip] = retarget(src_geo, dst_geo, src[clip], retarget_bones, fps=fps)
+        P = {}
+        for bone, chs in cache[clip]['bones'].items():
+            if bone.startswith('specialfx'):
+                continue
+            for ch in ('rotation', 'position'):
+                if ch in chs:
+                    P[(bone, ch)] = _sample_channel(chs[ch], t)
+        out[name] = P
+    return out
+
+
+def raw_clip(poses, length, timeline, extra=(), loop=False, fps=40):
+    """A clip of blends of source poses (see source_poses). timeline: [(t, {pose: weight})], weights ease (smoothstep) between keys, 'rest' is zero.
+    extra: [(bone, 'rotation'|'position', axis, [(t, delta)])] beats added on top (a jaw, a head turn, an arm's squeeze). No IK: it is the source's rig and look."""
+    keys = sorted(timeline)
+    c = Clip(length, loop=loop)
+    bones = sorted({k for P in poses.values() for k in P} | {(b, ch) for b, ch, a, v in extra})
+    n = max(2, int(round(length * fps)))
+    for i in range(n + 1):
+        t = length * i / n
+        for (bone, ch) in bones:
+            v = [0.0, 0.0, 0.0]
+            for (t0, w0), (t1, w1) in zip(keys, keys[1:]):
+                if t0 <= t <= t1:
+                    k = smooth((t - t0) / max(1e-6, t1 - t0))
+                    for nm in set(w0) | set(w1):
+                        w = w0.get(nm, 0.0) + (w1.get(nm, 0.0) - w0.get(nm, 0.0)) * k
+                        P = poses.get(nm)
+                        if P and (bone, ch) in P:
+                            v = [v[a] + P[(bone, ch)][a] * w for a in range(3)]
+                    break
+            for b2, ch2, ax, beats in extra:
+                if (b2, ch2) == (bone, ch):
+                    v[ax] += ease_keys(beats, t)
+            c.key(bone, ch, t, v)
+    return c

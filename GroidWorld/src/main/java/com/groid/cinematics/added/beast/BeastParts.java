@@ -105,7 +105,7 @@ public final class BeastParts {
                 p("tail", N, 0, "tail", "tail_b"), p("tail_mid", N, 0, "tail2", "tail2_b"), p("tail_tip", A, 0.08F, "tail3", "spikes1", "spikes2", "spikes3", "spikes4"));
         // 0.255: the second batch
         put(BlangongaEntity.class, "geo/" + m + "blangongaremaster.geo.json", "animations/" + m + "blangongaremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw"), p("mane", A, 0.08F, "mane"), p("body", N, 0, "body"),
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("mane", A, 0.08F, "mane"), p("body", N, 0, "body", "chest"), p("hips", N, 0, "pelvis"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", N, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", W, 0, "tail", "tail2"));

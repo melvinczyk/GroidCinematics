@@ -159,7 +159,7 @@ public final class HuntBeasts {
         Hunt.enable(BlangongaEntity.class, "", 0x2A3A5A, new SignatureTheme("blangonga", "").fx(SNOW, 0xCFE8FF).burst(Burst.FROST, 3.0, FREEZE)
                 .build("g_rest_down", 45, SoundEvents.POWDER_SNOW_STEP).regrow("mane").parts("head", "mane", 0.07F).power(700, 0.12F, 0, SoundEvents.POLAR_BEAR_WARNING)
                 .gated("Permafrost Slam").reads("Fang Rush", "Frost Pounce", "Fang Rush", "Permafrost Slam"), m3);
-        moves(BlangongaEntity.class, "", SNOW, "g_claw_combo=Frost Claws", "g_lunge_bite=Fang Snap", "g_hop_slam=Snow Drop");
+        // GROID 0.264: Blangonga's own kit carries its theme moves
         Hunt.enable(KhezuEntity.class, "", 0x3A3A5A, new SignatureTheme("khezu", "").fx(SPARK, 0xE8E060).burst(Burst.SHADOW, 2.6, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 2))
                 .build("g_enrage_roar", 40, SoundEvents.LIGHTNING_BOLT_THUNDER).parts("head", "tail_tip", 0.05F).power(600, 0.15F, 0, SoundEvents.LIGHTNING_BOLT_IMPACT)
                 .gated("Thunder Nova").reads("Static Leap", "Shock Rush", "Thunder Bolts", "Thunder Nova"), m3);
