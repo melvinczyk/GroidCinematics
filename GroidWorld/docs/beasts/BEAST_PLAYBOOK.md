@@ -49,7 +49,30 @@ these checks **before** showing anything.
    `hidden=FX`, render them with a sheet) before regenerating everything. Without `hidden=FX` the source's trail planes show as a white cage.
 7. **Retarget only source bones.** `RETARGET` (the kept source clips) may list only bones the source model has; new bones rest at 0.
 
+### Do / don't (kept up to date as rounds are judged; newest first)
+
+**Round 4 (2026-11-15), what changed in answer:** every kept move rewritten in Anjanath's full-body manner (`round4()` in
+`tools/nargacuga_anims.py`, helpers `arm()` and `leg()` for limb phrases, `shake()` for secondary action): the Blade Cyclone now coils low
+with its arms folded, springs up, and through the spin its leading arm cuts while the trailing arm sweeps back (swapping every half turn),
+the hind feet stamp the pivot, the spine bends into the turn, the head leads, and it drops and compresses. All 30 attack clips pass
+`tools/beast_range_audit.py` (before: 21 of 33 failed). How the gate is fooled: the IK moves a paw while it stays in the same visual pose
+relative to the body (the V), so the audit measures each paw in the body's own frame, and you still look at the sheets.
+
+**Round 3 verdict (2026-11-15): "awful... like blade cyclone you didn't even bother bending the body or the head or the arms, you don't
+have to keep them in a V position the entire time... you didn't bend the legs more".**
+
+| Don't | Do |
+|---|---|
+| Hold a limb in one pose for the whole move (both arms out in a V through a spin) | Give each limb its own phrase: fold in on the wind-up, fling out, the leading arm cuts while the trailing arm sweeps back, swap every half turn, gather in on the landing |
+| Animate a subset of controls and leave the rest at 0 | Every control moves in every move, with 3-6 beats each (read `anjanath_anims.py` `bite`, `headbutt`, `grapple_drag`: crouch, hipz, lean, chest, neck 40, head, yaw, twist, roll, hroll, jaw, shift, feet, tail, tailp, arms all move) |
+| A straight back and a still head | The spine coils away before the blow and uncoils into it (`bend`, `arch`, `curl`), the head leads turns and chases blows (neck chain 45+ degrees), secondary action in the recovery (a head shake, a snarl) |
+| Shallow crouches (4-8 px) and planted, unmoving feet | Deep loads (12-18 px crouch: the legs visibly fold), push-off extension, steps during the blow (`<leg>_y` lift + `<leg>_z` reach), pivot stamps in a spin, a compression on every landing |
+| Lift the body on the root with the legs riding along | Let `act` plant the feet: the body rises over them, they push, then tuck in the air and reach down to land |
+| Count moves | One move per idea; quality of each over the number |
+| Trust a number | Run `tools/beast_range_audit.py` (a FAIL never ships) **and** look at side and front sheets: the audit cannot tell a designed arm arc from IK drift |
+
 ### Before you show the owner anything (the checklist that would have saved three rounds)
+- [ ] `python tools/beast_range_audit.py <beast>_anims`: no FAIL (paws, neck, spine, tail ranges; no limb held still).
 - [ ] Sheet from the **side** at the wind-up, the peak and the landing of every move that leaves the ground: are the legs pushing, tucked,
       reaching? Is anything floating?
 - [ ] Sheet from the **front** of every arm move: does the paw travel in an arc with the elbow folding, or does a bone just spin?
