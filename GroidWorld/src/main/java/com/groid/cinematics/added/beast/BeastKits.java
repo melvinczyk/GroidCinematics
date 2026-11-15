@@ -391,7 +391,9 @@ public final class BeastKits {
                         .run(com.groid.cinematics.added.unnamed.ZinogreMoves::smash),
                 move(leap, LEAP, p + "pounce", 6, 20, 220, 0.288).dmg(BeastDamage.Move.POUNCE).b(3.0).fx(fx).hits(blight).weight(12).then("Bite", 0.3),
                 move("Shoulder Charge", DASH, p + "hit3", 8, 24, 220, 0.40).dmg(BeastDamage.Move.CHARGE).a(1.15).n(18).b(2.0).fx(fx).hits(blight).runClip(p + "charge_run").weight(10),
-                move(orbs, CUSTOM, p + "orbs", 7, 24, 230, 0.50).front().turn(10).weight(10).run(com.groid.cinematics.added.unnamed.ZinogreMoves::orbs),
+                move(orbs, CUSTOM, p + "orbs", 5, 24, 230, 0.315).front().turn(10).weight(10).run(com.groid.cinematics.added.unnamed.ZinogreMoves::orbs),
+                move("Rising Claw", STRIKE, p + "rising_claw", 0, 11, 260, 0.536).dmg(BeastDamage.Move.CLAW).zones("front_right_leg", "head").a(1.3).arc(7, 50).front().turn(10).n(3).knock(0.8, 1.2).shake(1.0F).weight(10).hits(blight)
+                        .run(com.groid.cinematics.added.unnamed.ZinogreMoves::risingClaw),
                 move("Hop L", HOP, p + "hop_l", 0, 9, 90, 0.25).a(1.3).n(-1).weight(7).then("Paw Slam", 0.4),
                 move("Hop R", HOP, p + "hop_r", 0, 9, 90, 0.25).a(1.3).n(1).weight(7).then("Paw Slam", 0.4),
                 move("Back Hop", HOP, p + "hop_back", 0, 7, 120, 0.25).a(1.2).n(0).weight(7).then("Thunder Flip", 0.5),
@@ -401,7 +403,8 @@ public final class BeastKits {
                 move("Triple Thunder Slam", STRIKE, p + "triple_slam", 0, 8, 500, 0.236).dmg(BeastDamage.Move.CLAW).zones("front_right_leg").a(1.2).arc(6, 50).front().turn(8).n(3).shake(0.9F).weight(8)
                         .run(com.groid.cinematics.added.unnamed.ZinogreMoves::tripleSlam),
                 move("Thunder Storm", CUSTOM, p + "thunder_storm", 4, 26, 700, 0.217).weight(6).run(com.groid.cinematics.added.unnamed.ZinogreMoves::storm),
-                move("Lightning Zigzag", CUSTOM, p + "zigzag", 6, 22, 600, 0.158).weight(7).run(com.groid.cinematics.added.unnamed.ZinogreMoves::zigzag)};
+                move("Lightning Zigzag", CUSTOM, p + "zigzag", 5, 22, 600, 0.128).weight(7).run(com.groid.cinematics.added.unnamed.ZinogreMoves::zigzag),
+                move("Thunderbomb", CUSTOM, p + "thunderbomb", 5, 26, 900, 0.643).weight(6).start(com.groid.cinematics.added.unnamed.ZinogreMoves::thunderbombStart).run(com.groid.cinematics.added.unnamed.ZinogreMoves::thunderbomb)};
     }
 
     private static List<BeastKit.Def> brawl(Class<?> c, String um, boolean stubArms, boolean tail, ParticleOptions fx) {

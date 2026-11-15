@@ -260,6 +260,13 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     value (that is our own last frame: the head added its look onto itself, -16 rad); (b) the synced head yaw flips on the server (the move
     engine snaps it to the body, the look control turns it to the target), so the look picks its own target on the client and wraps the angle.
     *Check:* `/groid beast gaitlog` on, fight 30 s: `[pose]` lines show `frozen 0/n`, and every `jump` over 0.6 is inside an action (`act 1.00`).
+28. **Planted fore paws tucked up whenever the body moved over them.** `beastrig.act` plants paws in the world under root motion and, past
+    their reach, tucks them up under the chest (right for a leap). But a rear-up, a sit, a skid (`rootz`), a spin or a lean also outruns or
+    out-reaches the fore paws, so they hung 15-60 px in the air in 25 of Zinogre's clips with the hind feet on the ground (owner, 2026-11-15:
+    "you put the front legs up too high", `g_trip`, `g_break_tail_tip`). *Fix:* the `plant` control (`beast.plant_auto`: on for the fore legs
+    while `rooty` is under ~6 px): a paw that is outrun slides along the ground after the body, and one that is out-reached reaches straight
+    down; a sit lowers the body (`rooty` -7) so its straight fore legs touch. *Check:* `python tools/beast_paw_scan.py <beast>_anims`: a fore
+    paw over 12 px while both hind paws stand ('held') should be a deliberate raised paw (a slam's tell, a claw), nothing else.
 
 ## Repainting a host (wave 3, 2026-11-13/14: what the owner accepted after three rejected rounds)
 
