@@ -196,6 +196,9 @@ public final class BeastKit {
         return new Def(id, kind, clip, min, max, cooldownTicks, hit);
     }
 
+    /** GROID 0.254: brutes that barely pause between moves (owner: Anjanath "isn't aggressive enough"): a third of the Hunt's breath between blows. */
+    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class);
+
     /** A beast that runs phases of its own (Rathalos in the air): while {@link #kitPaused} the engine picks nothing for it; it starts its moves with {@link #force}. */
     public interface Phased {
         boolean kitPaused();
@@ -449,7 +452,7 @@ public final class BeastKit {
             if (Hunt.enabled(mob)) {   // GROID (the Hunt): a breath between moves, where it circles and prowls: shorter enraged or powered up
                 Hunt.State hs = Hunt.state(mob);
                 float k = (BeastParts.enraged(mob) ? 0.65F : 1F) * (hs.themeOn ? 0.75F : 1F);
-                s.gcd = Math.round((18 + mob.getRandom().nextInt(22)) * k);
+                s.gcd = Math.round((18 + mob.getRandom().nextInt(22)) * k * (RELENTLESS.contains(mob.getClass()) ? 0.3F : 1F));
             }
             if (d.then != null && mob.getRandom().nextDouble() < d.thenChance && mob.getTarget() != null)
                 for (Def nx : kitOf(mob)) if (nx.id.equals(d.then)) { begin(mob, s, nx); s.gcd = 0; break; }
@@ -613,6 +616,21 @@ public final class BeastKit {
         }
     }
 
+    /** GROID 0.254: the move's particle at each of its striking zones this tick (the flame dragged along the ground by a Searing Sweep). */
+    private static void trail(ServerLevel level, Mob mob, Run r) {
+        BeastParts bp = BeastParts.get(mob);
+        if (bp == null) return;
+        for (var p : bp.parts()) {
+            if (!(p instanceof BeastPart bpart)) continue;
+            for (String z : r.d.zones)
+                if (bpart.partName().contains(z)) {
+                    Vec3 c = bpart.getBoundingBox().getCenter();
+                    level.sendParticles(r.d.fx, c.x, bpart.getBoundingBox().minY + 0.3, c.z, 8, 0.6, 0.25, 0.6, 0.03);
+                    break;
+                }
+        }
+    }
+
     /** A box round each of the move's zones (as the rig poses them this tick); each target once per move. */
     private static void zoneHits(ServerLevel level, Mob mob, Run r) {
         BeastParts bp = BeastParts.get(mob);
@@ -725,7 +743,10 @@ public final class BeastKit {
                 }
             }
             case STRIKE -> {
-                if (k <= d.n) zoneHits(level, mob, r);
+                if (k <= d.n) {
+                    zoneHits(level, mob, r);
+                    if (d.n >= 8 && d.fx != null) trail(level, mob, r);   // GROID 0.254: a sustained blow (a burning sweep) leaves its trail
+                }
             }
             case SHOCK, ERUPT, RAIN, CUSTOM -> {}
         }

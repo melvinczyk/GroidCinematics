@@ -230,7 +230,7 @@ public final class BeastPose {
     /** One slot of the blend space: a clip, its weight (eased) and the speed at which it plays at 1x (blocks a second; 0: not a stepping clip). */
     static final class Slot {
         final String clip;
-        double w, target, rate = 1;
+        double w, target, rate = 1, fixed = Double.NaN;   // fixed: sampled at this time (ticks) instead of by the stride or the clock (a one-shot overlay)
         final boolean steps;
 
         Slot(String clip, boolean steps) {
@@ -250,6 +250,8 @@ public final class BeastPose {
         String jumpAt = "";
         double f, s, turn, dt;
         int frames, flat;
+        boolean wasAir;
+        double fallV, landAt = -1e9;
         float rawYaw;
         int idleVariant = -1, idleUntil;
 
@@ -333,7 +335,7 @@ public final class BeastPose {
                 Clip c = lib.get(s.clip);
                 if (c == null || !c.keys(n)) continue;
                 keyed = true;
-                double t = s.steps ? ((st.phase + c.foot) % 1.0) * c.len : (now % c.len);
+                double t = !Double.isNaN(s.fixed) ? Math.min(s.fixed, c.len) : s.steps ? ((st.phase + c.foot) % 1.0) * c.len : (now % c.len);
                 double k = s.w / norm;
                 List<Keyframe<?>>[] r = c.rot.get(n), p = c.pos.get(n);
                 if (r != null) for (int a = 0; a < 3; a++) tmp[a] += (float) (k * value(r[a], t, true, a));
@@ -409,6 +411,28 @@ public final class BeastPose {
         double f = st.f, s = st.s, turn = st.turn, v = Math.hypot(f, s), walk = Math.max(0.5, g.walkSpeed());
         String p = g.pre() == null ? "" : g.pre();
         boolean gen = g.pre() != null, fight = mob.isAggressive() || mob.getTarget() != null;
+        // GROID 0.254, its body in the world: falling (the fall loop takes it), a heavy landing (a one-shot laid over what follows), wading
+        double vy = mob.getY() - mob.yo;
+        boolean falling = !mob.onGround() && !mob.isInWater() && vy < -0.15;
+        if (falling) st.fallV = Math.max(st.fallV, -vy);
+        if (falling && lib.get(p + "g_fall") != null && (st.wasAir || vy < -0.3)) {
+            st.wasAir = true;
+            set(st, lib, bones, p + "g_fall", 1, false, 1);
+            return;
+        }
+        if (st.wasAir && mob.onGround()) {
+            if (st.fallV > 0.3) st.landAt = now;
+            st.wasAir = false;
+            st.fallV = 0;
+        }
+        Clip landClip = lib.get(p + "g_land");
+        if (landClip != null && now - st.landAt < landClip.len) {
+            double x = (now - st.landAt) / landClip.len;
+            set(st, lib, bones, p + "g_land", 1.6 * (1 - x), false, 1);
+            st.slot(p + "g_land", false).fixed = now - st.landAt;
+        }
+        boolean wading = mob.isInWater() && mob.getFluidHeight(net.minecraft.tags.FluidTags.WATER) > 0.8 && lib.get(p + "g_wade") != null;
+
         // an override loop: flying, swimming, lying on its side, asleep (it is the whole body)
         String own = BeastGait.ownLoop(mob);
         String hunt = Hunt.loop(mob, v > 0.5, v > walk * 1.4);
@@ -431,7 +455,9 @@ public final class BeastPose {
 
         // ahead: the speed ladder, each clip at the speed it carries (limping: its limps)
         List<Object[]> ladder = new ArrayList<>();
-        if (hunt != null && lib.get(hunt) != null && hunt.contains("g_limp")) {
+        if (wading && (hunt == null || !hunt.contains("g_limp"))) {
+            ladder.add(new Object[] {p + "g_wade", walk * 0.7});
+        } else if (hunt != null && lib.get(hunt) != null && hunt.contains("g_limp")) {
             ladder.add(new Object[] {hunt, walk * (hunt.endsWith("g_limp_run") ? 1.6 : 0.8)});
         } else {
             if (gen && fight && has(lib, bones, p + "g_prowl") != null) ladder.add(new Object[] {p + "g_prowl", walk * PROWL_K});

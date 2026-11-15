@@ -280,9 +280,19 @@ public final class BeastKits {
                 move("Tail Swipe R", STRIKE, "right_tail_swipe", 0, 10, 90, 0.56).dmg(BeastDamage.Move.TAIL).zones("tail").a(1.0).arc(10, 115).behind().n(6).weight(14).knock(1.7, 0.45),
                 move("Tail Sweep", SPIN, "tail_sweep", 0, 10, 200, 0.62).dmg(BeastDamage.Move.TAIL).a(10).n(14).fx(FLAME).weight(10),
                 move("Body Slam", LEAP, "jump_attack", 8, 22, 260, 0.45).dmg(BeastDamage.Move.POUNCE).b(2.6).fx(FLAME).weight(10),
-                move("Fire Breath", BREATH, "fire", 5, 18, 280, 0.52).dmg(BeastDamage.Move.BREATH).n(30).a(14).b(2.6).fx(FLAME).hits(blight).weight(12),
-                move("Ember Sneeze", ERUPT, "sneeze", 6, 17, 240, 0.30).dmg(BeastDamage.Move.SPIKE).a(15).n(6).b(2.2).fx(FLAME).hits(burn(4)).weight(10),
-                move("Nose Blast", SHOCK, "slime_sneeze", 0, 9, 200, 0.80).dmg(BeastDamage.Move.WAVE).a(6).n(7).from(MOUTH).fx(FLAME).hits(burn(4)).weight(8),
+                // GROID 0.254 (owner: no particle-only attacks): its fire moves are blows of its own body, burning. The Searing Sweep drags its open
+                // jaws along the ground from its left to its right (the head and neck zones strike for the whole 16-tick sweep, a flame trail behind them)
+                move("Searing Sweep", STRIKE, "fire", 0, 9, 260, 0.42).dmg(BeastDamage.Move.BITE).zones("head", "neck").a(1.4).arc(8.5, 75).front().turn(6).n(16).fx(FLAME).hits(blight).weight(12).shake(0.4F),
+                move("Ember Sneeze", STRIKE, "sneeze", 0, 7.5, 200, 0.30).dmg(BeastDamage.Move.BITE).zones("head").a(1.0).arc(7, 40).front().n(3).fx(FLAME).hits(burn(4)).weight(9).knock(1.2, 0.4),
+                move("Nose Ram", STRIKE, "slime_sneeze", 0, 8, 200, 0.80).dmg(BeastDamage.Move.CHARGE).zones("head").a(1.0).arc(8, 35).front().b(0.8).n(4).fx(FLAME).hits(burn(5)).weight(9).knock(2.2, 0.6).shake(0.7F),
+                // its arms: a rake into a bite, a pin and thrash
+                move("Claw Rake", STRIKE, "claw_rake", 0, 5.5, 90, 0.40).dmg(BeastDamage.Move.CLAW).zones("left_arm", "right_arm", "head").a(0.9).arc(5, 60).front().turn(8).n(6).weight(16).knock(1.0, 0.3).then("Bite R", 0.4),
+                move("Pin Bite", STRIKE, "pin_bite", 0, 6.5, 180, 0.33).dmg(BeastDamage.Move.BITE).zones("head", "left_arm", "right_arm").a(0.9).arc(6, 45).front().turn(8).b(0.8).n(14).weight(12).knock(0.6, 0.2).shake(0.5F),
+                // whoever hugs its legs: stamped on, both feet, trampled, crushed under its belly
+                move("Stomp L", SHOCK, "stomp_l", 0, 3.5, 60, 0.47).dmg(BeastDamage.Move.WAVE).a(4.5).n(5).from(BODY).fx(FLAME).knock(1.4, 0.6).weight(30).shake(0.8F),
+                move("Double Stomp", STRIKE, "double_stomp", 0, 4.5, 90, 0.36).dmg(BeastDamage.Move.SLAM).zones("left_leg", "right_leg").a(1.3).arc(4.5, 180).trunk().n(7).fx(FLAME).knock(1.2, 0.5).weight(24).shake(0.7F),
+                move("Trample", STRIKE, "trample", 0, 4, 140, 0.27).dmg(BeastDamage.Move.SLAM).zones("left_leg", "right_leg").a(1.3).arc(4, 180).trunk().n(12).knock(1.0, 0.4).weight(20).shake(0.5F),
+                move("Belly Drop", SHOCK, "belly_drop", 0, 4, 180, 0.42).dmg(BeastDamage.Move.SLAM).a(5.5).n(6).from(BODY).knock(1.6, 0.7).weight(16).shake(1.2F),
                 move("Scorching Roar", SHOCK, "enraged_roar", 0, 6, 400, 0.34).dmg(BeastDamage.Move.WAVE).a(10).n(8).from(BODY).fx(FLAME).hits(burn(3)).weight(6).shake(1.0F),
                 move("Roar", SHOCK, "roar", 0, 8, 500, 0.51).dmg(BeastDamage.Move.ROAR).a(12).n(6).from(BODY).fx(CLOUD).knock(2.0, 0.4).weight(4));
         BeastKit.pace(anj, 20, 50);
