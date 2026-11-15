@@ -56,6 +56,10 @@ public final class UmBoot {
         com.groid.cinematics.added.beast.HuntCommands.init();   // /groid beast (testing the Hunt)   // the Hunt: which beasts fight as bodies, and each one's theme
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.Hunt::tick);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.Hunt::damaged);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastReact::tick);   // GROID 0.255: reactions to the world
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastReact::explosion);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastReact::damaged);
+        MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastReact::death);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::tick);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastKit::levelTick);
         MinecraftForge.EVENT_BUS.addListener(com.groid.cinematics.added.beast.BeastFeel::tick);

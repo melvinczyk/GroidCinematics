@@ -16,7 +16,7 @@ public class NargacugaRenderer extends GeoEntityRenderer<NargacugaEntity> {
       super(renderManager, new NargacugaModel());
       this.addRenderLayer(new com.groid.cinematics.added.beast.BeastPose.Layer<>(this));   // GROID 0.250: its pose (movement blend space, action, look), first
       this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
-      this.shadowRadius = 2.3F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: its trunk's width (was the whole wingspan and tail)
+      this.shadowRadius = 2.3F * com.groid.cinematics.added.beast.BeastScale.of(com.groid.cinematics.added.m3h.entity.NargacugaEntity.class);   // GROID: its trunk's width (was the whole wingspan and tail)
    }
 
    public RenderType getRenderType(NargacugaEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
@@ -24,7 +24,7 @@ public class NargacugaRenderer extends GeoEntityRenderer<NargacugaEntity> {
    }
 
    public void preRender(PoseStack poseStack, NargacugaEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-      float scale = 1.0F * com.groid.cinematics.added.beast.BeastScale.K;   // GROID: BeastScale
+      float scale = 1.0F * com.groid.cinematics.added.beast.BeastScale.of(entity);   // GROID: BeastScale (its original size, 0.255)
       this.scaleHeight = scale;
       this.scaleWidth = scale;
       super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);

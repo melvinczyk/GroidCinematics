@@ -2296,6 +2296,7 @@
 1	Back to picking up after your kills.
 1	Back to the quiet.
 1	Back under a sky. I missed it. Mostly the light.
+1	Back-hop Quills
 1	Back. That was the void's idea, not mine.
 1	Back. What did I miss?
 30	Backupperleg
@@ -2338,6 +2339,10 @@
 6	BeastBroken
 5	BeastPivot
 7	BeastRage
+1	BeastReactAt
+1	BeastReactDrink
+1	BeastReactTurf
+1	BeastReactWet
 1	Beds are brilliant. I never get one.
 1	Begin with a relic pick. More relic rooms. No boon shrines.
 1	Behind
@@ -2345,6 +2350,7 @@
 2	Belly Crush
 1	Belly Drop
 2	Belly Flop
+1	Belly Roll
 3	Belly Slam
 1	Below 1 makes him tankier without changing his health bar, which is
 1	Below a tenth of its health it goes berserk.
@@ -2380,6 +2386,7 @@
 1	BlackSunCollapseHandler
 1	Blacksmith
 1	Blacksmith: up to 
+1	Blade Cyclone
 2	Blaze Sweep
 1	Blazing Edict
 1	Blazing. Past the point where a plain rider comes. If he sends one now, it's the Pale Rider.
@@ -2704,6 +2711,7 @@
 2	CustomTargeting
 3	Cut
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
+3	Cutwing Barrage
 1	Cyan again. It always felt right.
 5	D
 1	DATA_
@@ -3091,6 +3099,7 @@
 1	Easy. Give me 
 2	Easy. I've got you.
 1	Eat something. I'd offer, but I can't hold things. Not even a spoon.
+1	Eclipse Slam
 2	Edge
 1	Edict on the Undead Army
 1	Effect ids that never apply to him, from any source. Defaults to his
@@ -3350,6 +3359,7 @@
 1	Full rest\\n
 1	Fun fact: I'm mostly glow.
 1	Funny how the quiet ones are always the loudest when they blow up.
+1	Furious Tail Slam
 1	G
 1	GATE
 1	GIFT 
@@ -3750,6 +3760,7 @@
 1	GroidWispVoiceDebug
 1	Ground Plow
 2	Ground Pound
+1	Ground Rake
 4	Ground Smash
 1	Guardian
 1	Guardian 
@@ -4012,9 +4023,10 @@
 1	Hierophant blow x1 (Hierophant.dmg)
 1	Higher Prices
 1	Highlighting is back on. Ordinary mobs near you only; never bosses.
+1	Hind Kick
 1	Hind Kick L
 1	Hind Kick R
-1	Hip Check
+2	Hip Check
 2	Hip Check L
 2	Hip Check R
 1	His army is 
@@ -4604,6 +4616,7 @@
 4	Leap Cheque Attack (Start)
 2	LeapTimer
 1	LeapTimerATK
+1	Leaping Cutwing
 2	LeapingTicks
 1	Learns a new trait at each threshold.
 2	LeashReturning
@@ -5505,6 +5518,8 @@
 75	Patience
 2	Patina
 1	Paused during the entrance, the phase 2 transition, the death and the departure.
+1	Paw Stomp
+1	Paw Swipe
 1	Pebblez
 1	Pebblez took The Warden   -16
 3	PendingBreakParts
@@ -5539,6 +5554,7 @@
 1	Pillar height must be 1..27
 3	Pillars
 2	Pin Bite
+1	Pin and Maul
 1	Pipeline state
 2	Pitch
 1	Pixels around the crosshair kept clear of the radar trace. 0 turns it off.
@@ -5582,7 +5598,7 @@
 6	PostY
 6	PostZ
 3	PotionType
-2	Pounce
+3	Pounce
 2	PounceCooldown
 2	PounceTicks
 2	Powered
@@ -5631,6 +5647,7 @@
 3	QueuedQueenFollowUp
 2	QueuedQueenFollowUpTicks
 2	QueuedQueenLandingRetryTicks
+2	Quick Bite
 1	Quiet night. I don't trust it.
 1	Quiet room
 1	Quiet. Only urgent things. Tell me 'come back' if that changes.
@@ -5779,6 +5796,7 @@
 1	RightWingEdge
 1	Rings and tears thrown off by his charge.
 1	Rise and shine. I'm already shining.
+1	Rising Cut
 2	RitualTotalTicks
 9	Roar
 1	Roar clip does not reach frame 66
@@ -5954,6 +5972,7 @@
 2	Severing Steps
 1	Shader define
 2	Shadow Dash
+1	Shadow Spiral
 1	Shall we go somewhere? Anywhere. I'm not picky. I'm a light.
 2	Shardfall
 5	Shatter
@@ -5981,6 +6000,8 @@
 1	Show the memory orbs in the creative menu. Off: only /groid memory orb gives one.
 1	Showing
 1	Shrine
+1	Side Hop L
+1	Side Hop R
 1	Side Swipe L
 1	Side Swipe R
 1	Sidestep L
@@ -5988,6 +6009,7 @@
 1	Sigil-marked
 1	Sigma
 1	Signature weapon
+1	Silent Ambush
 1	Silent. On purpose.
 2	Simple Voice Chat isn't installed on this server, so there is nothing to hear.
 1	Simply Swords' entity API was not found
@@ -6107,6 +6129,7 @@
 1	Speed multiplier applied during a locked-on charge.
 1	SphereCount
 1	SphereDataSampler
+1	Spike Field
 2	SpikeDamage
 1	Spikes are most of the body's rendering cost, and most of a 340 block
 1	Spin Kick
@@ -6246,17 +6269,19 @@
 23	Tail
 2	Tail Cyclone
 2	Tail Flip
-3	Tail Lash
+1	Tail Impale
+4	Tail Lash
 8	Tail Slam
 3	Tail Spike Fan
 2	Tail Spin
 2	Tail Spin II
+1	Tail Stab
 6	Tail Sweep
 1	Tail Swing
 2	Tail Swipe L
 1	Tail Swipe R
 4	Tail Thrash
-3	Tail Whip
+4	Tail Whip
 2	Tail Whip L
 2	Tail Whip R
 2	Tail Whirl
@@ -6967,6 +6992,7 @@
 4	Walk
 2	Walking
 2	Wall
+1	Wall Leap
 1	Wander
 1	Wander somewhere you haven't been. I'll come.
 1	Want me to 
@@ -10080,6 +10106,7 @@
 4	background
 1	background_core_lasers
 2	backhand
+1	backhop_quills
 3	backslash
 1	backstory
 1	backup
@@ -10390,6 +10417,7 @@
 3	belly_flop_second
 3	belly_flop_start
 3	belly_flop_turn
+1	belly_roll
 4	belly_slam
 3	below
 1	below.
@@ -10535,6 +10563,7 @@
 2	blackstone
 1	blackstone_pillar
 9	blade
+1	blade_cyclone
 3	blade_draw
 2	blade_whirl
 9	blades
@@ -10670,7 +10699,7 @@
 1	boar_hurt
 1	bob
 23	bod
-395	body
+398	body
 1	body 
 1	body.
 6	body2
@@ -11416,7 +11445,7 @@
 1	ches
 1	chesed
 2	chess
-41	chest
+43	chest
 2	chest_beat
 1	chest_r1
 2	chestplate
@@ -12235,6 +12264,7 @@
 3	cutscene_part3/leaf_33_effects_0
 3	cutscene_swing_attack
 63	cutscene_timer
+1	cutwing_barrage
 1	cuz
 1	cya
 7	cyan
@@ -13171,6 +13201,7 @@
 3	echo_volley
 13	echoes
 5	eclipse
+1	eclipse_slam
 1	ecsort
 1	ecto
 1	edge
@@ -14632,6 +14663,7 @@
 1	funeral_constellation
 1	fungal_reserve
 2	funny
+1	furious_slam
 1	furthest
 1	fury
 1	fuse_train
@@ -14686,6 +14718,7 @@
 3	g_back
 1	g_bite_low
 3	g_bleed_idle
+1	g_break_
 1	g_break_reel
 1	g_circle
 1	g_circle_l
@@ -14708,7 +14741,10 @@
 1	g_double_slam=Grave Slam
 1	g_double_slam=Paw Pummel
 4	g_down_struggle
+2	g_drink
+1	g_eat
 12	g_enrage_roar
+3	g_exhausted
 2	g_fall
 2	g_fist
 4	g_flee_start
@@ -14740,24 +14776,36 @@
 1	g_hop_slam=Frog Leap
 1	g_hop_slam=Frost Drop
 1	g_hop_slam=Gut Drop
+1	g_hot_hop
 1	g_idle
 2	g_idle_breathe
+1	g_idle_coil
+1	g_idle_groom_tail
+1	g_idle_hiss
 2	g_idle_lash
+1	g_idle_listen
 2	g_idle_look
 2	g_idle_paw
+3	g_idle_rain
 2	g_idle_shake
+1	g_idle_sit
 2	g_idle_sniff
+1	g_idle_stretch
+1	g_idle_sway
+1	g_idle_yawn
 1	g_kick_l
 1	g_kick_r
 7	g_knockdown
 3	g_land
 1	g_last_stand
 3	g_limp
+1	g_limp_
 1	g_limp_fore_l
 1	g_limp_fore_r
+3	g_limp_heavy
 1	g_limp_hind_l
 1	g_limp_hind_r
-2	g_limp_run
+3	g_limp_run
 3	g_lookup
 1	g_lunge_bite
 1	g_lunge_bite=Bite Lunge
@@ -14781,9 +14829,12 @@
 6	g_read
 1	g_rear_slam
 10	g_rest_down
+1	g_shake_water
 4	g_sleep
+1	g_sonic_reel
 1	g_spin
 3	g_stagger
+1	g_startle
 1	g_stomp
 1	g_strafe
 2	g_strafe_l
@@ -14804,10 +14855,13 @@
 1	g_tail_slam=Tail Sweep Down
 1	g_tail_slam=Tail Whack
 7	g_toward
+2	g_trip
 4	g_trot
+1	g_turf_threat
 1	g_turn
 2	g_turn_l
 2	g_turn_r
+1	g_victory
 2	g_wade
 1	g_wake
 49	gael
@@ -16052,6 +16106,7 @@
 3	ground_orb
 1	ground_plow
 2	ground_punch
+1	ground_rake
 3	ground_right_wing_break
 7	ground_stagger
 6	ground_tail_cut
@@ -16343,7 +16398,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-954	head
+959	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16614,6 +16669,7 @@
 1	hind
 1	hind_cannon_l
 1	hind_cannon_r
+1	hind_kick
 1	hind_left
 1	hind_left_leg
 5	hind_legs
@@ -16626,10 +16682,10 @@
 3	hint
 1	hints
 158	hip
-1	hip_check
+2	hip_check
 1	hip_r1
 1	hip_r2
-11	hips
+12	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
@@ -16706,6 +16762,8 @@
 5	hook
 5	hop
 4	hop_back
+1	hop_l
+1	hop_r
 1	horizon
 3	horizon_dive
 2	horizon_impact
@@ -18050,6 +18108,7 @@
 44	leap
 1	leap_land
 2	leap_marker
+1	leaping_cutwing
 1	leaping_to_ceiling
 2	learn
 1	learnSkill
@@ -18094,7 +18153,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-447	left_arm
+452	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -18106,7 +18165,7 @@
 1	left_back_kick
 2	left_big_guantlet
 2	left_bite
-2	left_blade
+9	left_blade
 3	left_breath
 118	left_claw
 6	left_claw_break
@@ -18141,7 +18200,7 @@
 2	left_horn2
 8	left_item
 345	left_knee
-424	left_leg
+426	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -20148,7 +20207,7 @@
 1	nargaattack1,nargaattack2,nargaattack3,nargaattack4,nargaattack5,nargaroar,nargawildassault,leap
 2	nargaattack2
 2	nargaattack3
-4	nargaattack4
+3	nargaattack4
 3	nargaattack5
 4	nargacuga
 1	nargacuga_bullet
@@ -20178,7 +20237,7 @@
 1	nearly all
 431	neck
 279	neck1
-104	neck2
+105	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -21021,6 +21080,7 @@
 1	pause healing
 1	pause pickup
 4	pause_all_as_root.mcfunction
+1	paw_swipe
 1	pawn
 1	paws
 3	pays
@@ -21160,6 +21220,7 @@
 1	pin this
 1	pin this spot
 1	pin_bite
+1	pin_maul
 11	pincer
 2	pinch
 10	ping
@@ -21328,7 +21389,7 @@
 11	potion
 1	potion's
 1	potions
-16	pounce
+17	pounce
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
@@ -21491,6 +21552,7 @@
 1	queued
 1	queued 
 7	quick
+1	quick_bite
 1	quick_charge
 3	quick_slash
 5	quickly
@@ -21981,7 +22043,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-454	right_arm
+463	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -21993,7 +22055,7 @@
 1	right_beam
 2	right_bite
 1	right_bite,left_bite,headbutt_left,headbutt_right,hip_check,left_back_kick,right_back_kick,left_tail_swipe,right_tail_swipe,tail_sweep,jump_attack,fire,sneeze,slime_sneeze,roar
-2	right_blade
+13	right_blade
 3	right_breath
 121	right_claw
 6	right_claw_break
@@ -22030,7 +22092,7 @@
 2	right_horn2
 49	right_item
 345	right_knee
-411	right_leg
+414	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3
@@ -22132,6 +22194,7 @@
 1	rise>~roll
 4	rise>~turn
 2	riseAt
+1	rising_cut
 4	rising_dragon
 2	rising_slash
 1	risp
@@ -22679,6 +22742,7 @@
 1	shadowRadius
 1	shadow_hollow
 1	shadow_radius
+1	shadow_spiral
 1	shadow_step
 1	shadow_strength
 1	shake
@@ -22815,6 +22879,7 @@
 1	sign
 4	silence
 1	silent
+1	silent_ambush
 1	silent_start
 1	silent_still
 1	silk_touch
@@ -23604,6 +23669,7 @@
 1	spider_pack
 4	spider_queen
 7	spike
+1	spike_field
 1	spike_four
 1	spike_line
 1	spike_main
@@ -23837,6 +23903,7 @@
 2	stomp_attack
 3	stomp_end
 1	stomp_l
+1	stomp_paws
 3	stomp_start
 4	stone
 2	stone_axe
@@ -24184,7 +24251,7 @@
 1	tag that
 1	tagging
 5	tags
-414	tail
+416	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -24196,6 +24263,7 @@
 1	tail1vertical
 409	tail2
 10	tail2_anchor
+1	tail2_b
 1	tail2_r1
 1	tail2rot
 396	tail3
@@ -24223,27 +24291,31 @@
 1	tail_4
 1	tail_5
 6	tail_anchor
+1	tail_b
 1	tail_base
 6	tail_cut
 6	tail_flail_l
 6	tail_flail_r
 10	tail_hammer
-1	tail_impale
+2	tail_impale
+1	tail_lash_back
 4	tail_left
-1	tail_mid
+6	tail_mid
 4	tail_right
 6	tail_slam
 1	tail_slap
 4	tail_spike
+1	tail_spike_fan
 6	tail_spike_l
 6	tail_spike_r
 6	tail_spin
 1	tail_spines
+1	tail_stab
 10	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-17	tail_tip
-1	tail_whip
+24	tail_tip
+2	tail_whip
 11	tails
 1	tailspin_first
 1	tailspin_first2
@@ -26232,6 +26304,7 @@
 3	wall_form
 1	wall_frost
 3	wall_hold
+1	wall_leap
 2	wall_shove
 1	wall_sink
 2	wall_walk

@@ -81,6 +81,8 @@ public final class BeastKit {
         String then;
         double thenChance;
         java.util.function.Consumer<Mob> run = m -> {};
+        /** GROID 0.255: what the move does as it begins (a leap away before the blow, a vanish): null for nothing. */
+        java.util.function.Consumer<Mob> start;
         /** GROID 0.254: only picked while this holds (an enraged-only move); null: always. */
         java.util.function.Predicate<Mob> when;
         /** GROID 0.254: the clip a DASH runs on after its windup (null: the beast's gallop). */
@@ -147,6 +149,7 @@ public final class BeastKit {
         public Def then(String id, double chance) { this.then = id; this.thenChance = chance; return this; }
         /** At the impact: a CUSTOM move's whole effect, or (GROID 0.254) anything a move adds to its blow (debris, pillars, a buff). */
         public Def run(java.util.function.Consumer<Mob> r) { this.run = r; return this; }
+        public Def start(java.util.function.Consumer<Mob> r) { this.start = r; return this; }
         public Def when(java.util.function.Predicate<Mob> w) { this.when = w; return this; }
         public Def runClip(String c) { this.runClip = c; return this; }
         public Def shake(float s) { this.shake = s; return this; }
@@ -162,7 +165,7 @@ public final class BeastKit {
     static void kit(Class<?> c, Def... defs) {
         BeastBody.Profile p = BeastBody.ofClass(c);
         for (Def d : defs) {
-            d.scale(BeastScale.K);
+            d.scale(BeastScale.of(c));
             if (p != null) d.fit(p);
         }
         KITS.put(c, List.of(defs));
@@ -173,7 +176,7 @@ public final class BeastKit {
         BeastBody.Profile p = BeastBody.ofClass(c);
         List<Def> all = new ArrayList<>(KITS.getOrDefault(c, List.of()));
         for (Def d : more) {
-            d.scale(BeastScale.K);
+            d.scale(BeastScale.of(c));
             if (p != null) d.fit(p);
             all.add(d);
         }
@@ -207,7 +210,7 @@ public final class BeastKit {
     public static volatile boolean PICK = true;
 
     /** GROID 0.254: brutes that barely pause between moves (owner: Anjanath "isn't aggressive enough"): a third of the Hunt's breath between blows. */
-    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class);
+    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class, com.groid.cinematics.added.m3h.entity.NargacugaEntity.class);
 
     /** A beast that runs phases of its own (Rathalos in the air): while {@link #kitPaused} the engine picks nothing for it; it starts its moves with {@link #force}. */
     public interface Phased {
@@ -418,6 +421,7 @@ public final class BeastKit {
         s.last = def;
         s.ready.put(def, mob.tickCount + def.cooldown);
         play(mob, def.clip);
+        if (def.start != null) def.start.accept(mob);
         if (LOG) org.apache.logging.log4j.LogManager.getLogger("beastkit").info("[beastkit] {} {} total={} hit={} target={}", mob.getType().builtInRegistryHolder().key().location().getPath(), def.id, r.total, r.hitTick, mob.getTarget() == null ? "-" : String.format("%.1f", Math.sqrt(mob.distanceToSqr(mob.getTarget()))));
         mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, r.total, 10, false, false));   // held like the originals' moves (no longer)
         mob.getNavigation().stop();

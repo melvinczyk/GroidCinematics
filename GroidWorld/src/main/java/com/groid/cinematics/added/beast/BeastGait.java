@@ -59,35 +59,37 @@ public final class BeastGait {
     }
 
     static {
-        // measured at BeastScale.K (tools/beast_gait.py; the M3H gallops are noisy, the value is the hind and fore feet's agreement)
-        m3h(ArzurosEntity.class, 1.1, 3.0, 5.0, 1.46, 5.0, true);
-        m3h(BariothEntity.class, 1.5, 2.5, 4.5, 1.0, 6.5, true);
-        m3h(BasariosEntity.class, 1.3, 4.0, 5.0, 1.5, 4.0, true);
-        m3h(BulldromeEntity.class, 4.4, 0.83, 0, 0, 6.0, false);
-        m3h(BullfangoEntity.class, 2.9, 0.83, 0, 0, 5.5, false);
-        m3h(NargacugaEntity.class, 2.3, 3.0, 10.0, 0.79, 7.5, true);
-        m3h(RhenokaikaEntity.class, 1.4, 3.0, 5.5, 1.46, 5.0, true);
-        m3h(TetsucabraEntity.class, 3.0, 2.0, 5.5, 1.17, 5.5, true);
-        m3h(UragaanEntity.class, 1.4, 4.0, 2.8, 2.0, 3.8, true);
-        m3h(ZamtriosEntity.class, 2.5, 1.67, 5.0, 1.0, 5.0, true);
+        // measured at 1.75x (tools/beast_gait.py), divided by 1.75 for BeastScale.K 1.0 (0.255; re-measure each beast as it is redone; the M3H gallops are noisy, the value is the hind and fore feet's agreement)
+        m3h(ArzurosEntity.class, 0.63, 3.0, 2.86, 1.46, 5.0, true);
+        m3h(BariothEntity.class, 0.86, 2.5, 2.57, 1.0, 6.5, true);
+        m3h(BasariosEntity.class, 0.74, 4.0, 2.86, 1.5, 4.0, true);
+        m3h(BulldromeEntity.class, 2.51, 0.83, 0, 0, 6.0, false);
+        m3h(BullfangoEntity.class, 1.66, 0.83, 0, 0, 5.5, false);
+        // GROID 0.255: its own IK set (tools/nargacuga_anims.py), at its original size: walk 3.0 over 1.5 s, a 13 b/s bounding sprint over
+        // 0.36 s (13: the stride its legs reach at this size); chase 23.5 asks chase() for a real ~13 (it reads 0.55x low: ANIMATION_STYLE 10.4)
+        m3h(NargacugaEntity.class, 3.0, 1.5, 13.0, 0.36, 23.5, true);
+        m3h(RhenokaikaEntity.class, 0.8, 3.0, 3.14, 1.46, 5.0, true);
+        m3h(TetsucabraEntity.class, 1.71, 2.0, 3.14, 1.17, 5.5, true);
+        m3h(UragaanEntity.class, 0.8, 4.0, 1.6, 2.0, 3.8, true);
+        m3h(ZamtriosEntity.class, 1.43, 1.67, 2.86, 1.0, 5.0, true);
         GAITS.put(PlesiothEntity.class, new Gait("idle", "swim", 0, 3.0, null, 0, 0, "death", 0, null));   // a swimmer: its own predicate and move control
-        um(AnjanathEntity.class, "anjanath", 3.15, 2.0, "sprint", 8.6, 1.0, 6.0);
-        um(BarrothEntity.class, "barroth", 3.7, 2.0, "run", 7.8, 1.25, 5.5);
-        um(JadeBarrothEntity.class, "barroth", 4.0, 2.0, "run", 8.45, 1.25, 5.5);   // the same clips, drawn 1.3 not 1.2
-        um(GreatGirrosEntity.class, "great_girros", 2.3, 1.25, null, 0, 0, 5.0);
-        um(GreatJagrasEntity.class, "great_jagras", 4.3, 1.25, "run", 7.2, 0.75, 5.5);
-        um(JyuratodusEntity.class, "jyuratodus", 1.9, 1.5, "sprint", 3.8, 0.75, 4.5);
-        um(RathalosEntity.class, "rathalos", 4.3, 2.0, "sprint", 8.6, 1.0, 6.0);
-        um(ZinogreEntity.class, "zinogre", 3.1, 2.0, "sprint", 18.0, 0.5, 8.5);
-        um(StygianZinogreEntity.class, "zinogre", 3.2, 2.0, "sprint", 18.6, 0.5, 9.0);
+        um(AnjanathEntity.class, "anjanath", 1.8, 2.0, "sprint", 4.91, 1.0, 6.0);
+        um(BarrothEntity.class, "barroth", 2.11, 2.0, "run", 4.46, 1.25, 5.5);
+        um(JadeBarrothEntity.class, "barroth", 2.29, 2.0, "run", 4.83, 1.25, 5.5);   // the same clips, drawn 1.3 not 1.2
+        um(GreatGirrosEntity.class, "great_girros", 1.31, 1.25, null, 0, 0, 5.0);
+        um(GreatJagrasEntity.class, "great_jagras", 2.46, 1.25, "run", 4.11, 0.75, 5.5);
+        um(JyuratodusEntity.class, "jyuratodus", 1.09, 1.5, "sprint", 2.17, 0.75, 4.5);
+        um(RathalosEntity.class, "rathalos", 2.46, 2.0, "sprint", 4.91, 1.0, 6.0);
+        um(ZinogreEntity.class, "zinogre", 1.77, 2.0, "sprint", 10.29, 0.5, 8.5);
+        um(StygianZinogreEntity.class, "zinogre", 1.83, 2.0, "sprint", 10.63, 0.5, 9.0);
         // MHEF and Dinosauria (added/mhef): their own walk and run, the generated trot, turns, steps and idles (prefix "")
         // GROID 0.252: its own IK walk and run on the re-rigged model (tools/anjanath_anims.py measures them: walk 2.5, run 7.25 blocks a second)
-        GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 2.5, 2.4, "run", 13.0, 0.75, "death", 23.5, ""));
+        GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 1.43, 2.4, "run", 7.43, 0.75, "death", 23.5, ""));
         // ^ run: its 13 b/s sprint (players at 1.5x speed sprint ~8.4 b/s). chase 23.5: chase() over-reads the ground physics; measured in game
         //   (2026-11-14) a requested 13 gave 7.2 b/s (0.55x), so 23.5 asks for a real 13. TODO: recalibrate GROUND for every beast and test them all.
-        GAITS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new Gait("idle_normal", "walk_normal", 3.1, 3.0, "charge_running", 11.6, 1.5, "death", 6.0, ""));
+        GAITS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new Gait("idle_normal", "walk_normal", 1.77, 3.0, "charge_running", 6.63, 1.5, "death", 6.0, ""));
         FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new String[] {"idle_aggro", "walk_aggro"});
-        GAITS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new Gait("misc.idle", "move.walk", 4.6, 2.0, "move.run", 14.6, 0.75, "death", 8.0, ""));
+        GAITS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new Gait("misc.idle", "move.walk", 2.63, 2.0, "move.run", 8.34, 0.75, "death", 8.0, ""));
         FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new String[] {"misc.idle.alt", null});
         // KOTM (added/kotm): their own walk, played at the body's speed (the originals glided at 2-4x their feet), and the generated trot, turns,
         // steps and idles (tools/gen_beast_anims.py; KotmBeast.movement)
