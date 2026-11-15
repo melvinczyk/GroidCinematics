@@ -205,12 +205,9 @@ public final class BeastGait {
         st[0] += (ahead - st[0]) * 0.35;
         st[1] += (right - st[1]) * 0.35;
         st[2] += (dyaw - st[2]) * 0.35;
-        int was = (int) st[3], gear = choose(g, st, was);
-        // GROID: a clip held at least 8 ticks: a gear flipping every few ticks restarted its loop each time (legs frozen in the blend: a glide and a
-        // stutter). Stopping dead, or setting off from a stand, still changes at once.
-        if (gear != was && e.tickCount - st[11] < 8 && gear != IDLE && was != IDLE) gear = was;
-        if (gear != was) st[11] = e.tickCount;
-        st[3] = gear;
+        // GROID: no hold on a gear: one stepping clip to the next carries its stride with no blend (Controller), so it changes the tick the body
+        // does; a hold kept a clip the body had already left (a back-step clip on a body going forward: its rate pinned, a glide)
+        st[3] = choose(g, st, (int) st[3]);
         if (e instanceof Mob hm) st[12] = huntCode(hm, g, st, (int) st[12]);
         if ((int) st[3] == IDLE && e.tickCount >= st[9]) {   // a new idle now and then: it never stands like a statue
             st[8] = e.getRandom().nextInt(4);
@@ -226,6 +223,12 @@ public final class BeastGait {
                 st[10] = 0;
             }
             st[10] += rate(e) / 20.0;
+            if (LOG && e.level().isClientSide() && "empty".equals(BeastParts.playing(e))) {   // dev: every tick the legs show, and whether they keep up
+                double bps = Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0, r = rate(e);
+                boolean glide = bps > 0.8 && (r >= 2.39 || r <= 0.41 || c.endsWith("idle") || c.contains("g_idle"));
+                org.apache.logging.log4j.LogManager.getLogger("gait").info(String.format(java.util.Locale.ROOT, "[gaittick] %d %s %.1f %.2f%s", e.getId(),
+                        c.substring(c.lastIndexOf('.') + 1), bps, r, glide ? " GLIDE" : ""));
+            }
         }
     }
 
@@ -354,9 +357,7 @@ public final class BeastGait {
         else if (gear == WALK && fight && Math.abs(turn) > (now == 2 || now == 3 ? 0.6 : 1.4)) want = turn > 0 ? 3 : 2;
         else if (gear == WALK && fight && bps < walk * (now == 1 ? 0.95 : 0.75)) want = 1;
         else want = 0;
-        if (want != now && e.tickCount - st[13] < 10 && gear != IDLE) return now;
-        if (want != now) st[13] = e.tickCount;
-        return want;
+        return want;   // (thresholds with room either side; no hold, as above)
     }
 
     /** The movement clip's play rate: body speed over the clip's own. */

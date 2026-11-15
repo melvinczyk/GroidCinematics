@@ -433,6 +433,10 @@ public final class BeastKit {
         int free = Math.max(r.hitTick + follow, Math.round(r.total * 0.78F));
         if (r.t >= free && !airborne) {
             s.run = null;
+            // GROID: a move that carried the body (a dash, a landing, a hop) ends with it planted: what is left of its speed would slide it on its
+            // walking clips for a few ticks (5-9 blocks a second sideways, measured)
+            Vec3 left = mob.getDeltaMovement();
+            if (mob.onGround()) mob.setDeltaMovement(left.x * 0.15, left.y, left.z * 0.15);
             clearAnim(mob);
             var slow = mob.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
             if (slow != null && slow.getAmplifier() == 10) mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);   // (a flinch, 12, is kept)

@@ -218,10 +218,13 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     equal the clip's played speed (Zinogre: walk 3.0, trot 5.5, prowl 1.8, circle 3.1, gallop 9.0, limp 2.5 blocks a second); a 0.0 is this bug.
 19. **A gait clip that flips every few ticks is a stutter and a glide.** Each change of the movement controller's clip blended 4 ticks (legs
     frozen) and restarted the new loop at frame 0. *Hit:* Zinogre, 2026-11-14 (prowl/walk/circle/strafe chosen fresh each tick with no
-    hysteresis). *Fix:* `BeastGait`: a gear is held at least 8 ticks (10 for the Hunt's fight gaits), each threshold has room either side, the
-    turn rate is read from the synced yaw (`getYRot`, not the client's easing `yBodyRot`), and `BeastGait.Controller` carries the stride's phase
-    from one stepping clip to the next with no blend (all are built on one stride). *Check:* `/groid beast gaitlog`, then grep `[gait]` in
-    latest.log: changes while `proc empty` should be seconds apart, not ticks.
+    hysteresis). *Fix:* `BeastGait.Controller` carries the stride's phase from one stepping clip to the next with no blend (all are built on
+    one stride), each threshold has room either side, and the turn rate is read from the synced yaw (`getYRot`, not the client's easing
+    `yBodyRot`). Do **not** add a minimum hold on a gear: tried, and it kept clips the body had left (a back-step clip on a body going forward,
+    its rate pinned at 0.4: 18 glide ticks in 68). A move that carried the body ends with its leftover speed damped (`BeastKit.run`), or it slid
+    5-9 blocks a second for a few ticks after a leap. *Check:* `/groid beast gaitlog` on, fight it 30 s, off; in latest.log `[gaittick]` is every
+    tick the legs show and `GLIDE` marks one whose clip cannot keep up (rate pinned at 0.4/2.4, or an idle while moving). Zinogre after the fix:
+    1 GLIDE in 64.
 20. **A giant must not strafe.** `MoveControl.strafe` pushed Zinogre sideways at 6 blocks a second on a sidestep clip that carries 1.9: the clip
     plays at its 2.4x cap and the body slides. *Fix:* the Hunt beasts circle by walking an arc (`BeastEngageGoal`: a wanted position round the
     target at walking speed, the body turned along it) on `g_circle_l/r`. *Check:* `/groid beast client` while it circles: `walk`/`circle` at
