@@ -16,7 +16,7 @@ import bb_kotm  # noqa: E402
 
 RES = bb_kotm.RES
 TEX = {'um/zinogre': 'zinogre', 'm3h/arzurosremaster': 'arzurosremastertexture', 'm3h/bariothremaster': 'bariothremastertexture',
-       'm3h/basariosremaster': 'basariosremastertexture', 'm3h/nargacugaremaster': 'nargacugatextureremaster', 'm3h/plesiothremaster': 'plesiothremastertexture',
+       'm3h/basariosremaster': 'basariosremastertexture', 'm3h/nargacugaremaster': 'nargacugatextureremaster', 'm3h/khezuremaster': 'khezuremastertexture', 'm3h/plesiothremaster': 'plesiothremastertexture',
        'm3h/rhenokaikaremaster': 'rhenokaikaremastertexture', 'm3h/tetsucabraremaster': 'tetsucabraremastertexture', 'm3h/uragaanremaster': 'uragaanremastertexture',
        'm3h/zamtriosremaster': 'zamtriosremastertexture'}
 # template: (wind-up, hit) in authored seconds

@@ -328,8 +328,40 @@ def rathalos(check):
         print('saved', g.path)
 
 
+def khezu(check):
+    """Khezu (M3H): the head hung off the root and the neck beside the body, so no body motion reached them: a three-piece spine (chest on
+    `chest`, the waist on `body`, hips on `body2`: it arches, bends, curls; the neck and wing-arms ride the chest, the legs and tail the hips),
+    the head on the neck's second piece, a five-piece tail (the cuts are plain cubes). Rotated cubes are never cut."""
+    g = Geo(os.path.join(RES, 'geo/m3h/khezuremaster.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    g.set_pivot('body', [0, 28, 2])                                     # it turned about its shoulders: now about its waist
+    g.add('chest', 'body', [0, 28, -4])
+    g.add('body2', 'body', [0, 28, 9], after='chest')
+    for i in (1, 0):                                                    # the belly block and the spine ridge: front to the chest, rear to the hips
+        g.split_cube('body', i, 'z', -4, low_to='chest')
+    for i, c in enumerate(g.bone('body')['cubes']):
+        g.split_cube('body', i, 'z', 9, high_to='body2')
+    for b in ('rightarm', 'leftarm', 'neck'):
+        g.reparent(b, 'chest')
+    for b in ('rightleg', 'leftleg', 'tail'):
+        g.reparent(b, 'body2')
+    g.reparent('head', 'neck2')                                         # the head was a sibling of the body under the root
+    g.add('tail_b', 'tail', [0, 29, 22.5])
+    g.split_cube('tail', 0, 'z', 22.5, high_to='tail_b')
+    g.reparent('tail2', 'tail_b')
+    g.add('tail2_b', 'tail2', [0, 29, 35.5])
+    g.split_cube('tail2', 0, 'z', 35.5, high_to='tail2_b')
+    g.reparent('tail3', 'tail2_b')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)
