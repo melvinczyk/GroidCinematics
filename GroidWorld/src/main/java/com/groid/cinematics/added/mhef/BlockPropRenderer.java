@@ -23,6 +23,11 @@ import net.minecraftforge.client.model.data.ModelData;
 public class BlockPropRenderer extends EntityRenderer<BlockProp> {
     private static final BlockState[] ROCK = {Blocks.MAGMA_BLOCK.defaultBlockState(), Blocks.BASALT.defaultBlockState(), Blocks.BLACKSTONE.defaultBlockState(),
             Blocks.MAGMA_BLOCK.defaultBlockState(), Blocks.POLISHED_BASALT.defaultBlockState(), Blocks.MAGMA_BLOCK.defaultBlockState()};
+    /** GROID 0.265 (owner: "why are the spikes volcano themed... think of a completely new spike"): ice crystals and rock stalagmites, not a magma column. */
+    private static final BlockState[] ICE = {Blocks.BLUE_ICE.defaultBlockState(), Blocks.PACKED_ICE.defaultBlockState(), Blocks.BLUE_ICE.defaultBlockState(),
+            Blocks.PACKED_ICE.defaultBlockState(), Blocks.BLUE_ICE.defaultBlockState(), Blocks.ICE.defaultBlockState(), Blocks.ICE.defaultBlockState()};
+    private static final BlockState[] STONE = {Blocks.DEEPSLATE.defaultBlockState(), Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Blocks.TUFF.defaultBlockState(),
+            Blocks.DEEPSLATE.defaultBlockState(), Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Blocks.DEEPSLATE.defaultBlockState(), Blocks.TUFF.defaultBlockState()};
     private final BlockRenderDispatcher blocks;
 
     public BlockPropRenderer(EntityRendererProvider.Context ctx) {
@@ -35,6 +40,28 @@ public class BlockPropRenderer extends EntityRenderer<BlockProp> {
     public void render(BlockProp e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         float age = e.tickCount + partial;
         float s = e.size();
+        if (e.mode() == BlockProp.PILLAR && !e.block().is(Blocks.MAGMA_BLOCK)) {   // ice crystals or rock stalagmites: a tall tapering spike with leaning satellites
+            boolean ice = e.block().is(Blocks.PACKED_ICE);
+            RandomSource r = RandomSource.create(e.getId() * 7919L);
+            float up = e.risen(age);
+            pose.pushPose();
+            pose.translate(0, -(1 - up) * (ice ? 6.2 : 4.4) * s, 0);   // out of the ground
+            BlockState[] mats = ice ? ICE : STONE;
+            this.spike(pose, buffers, light, mats, s * (ice ? 0.95F : 1.25F), s * (ice ? 5.2F : 3.6F), (r.nextFloat() - 0.5F) * 10F, (r.nextFloat() - 0.5F) * 10F, r);
+            int sat = ice ? 3 : 2;
+            for (int i = 0; i < sat; i++) {   // the cluster: smaller spikes round the base, leaning out
+                float a = (i + r.nextFloat() * 0.6F) * 6.2832F / sat;
+                float k = 0.42F + r.nextFloat() * 0.25F;
+                pose.pushPose();
+                pose.translate(Math.cos(a) * s * 0.62F, -0.05F, Math.sin(a) * s * 0.62F);
+                pose.mulPose(Axis.YP.rotationDegrees(-a * 57.2958F));
+                pose.mulPose(Axis.ZP.rotationDegrees(-(ice ? 24F : 16F) - r.nextFloat() * 10F));
+                this.spike(pose, buffers, light, mats, s * (ice ? 0.95F : 1.25F) * k, s * (ice ? 5.2F : 3.6F) * (k + 0.1F), 0, 0, r);
+                pose.popPose();
+            }
+            pose.popPose();
+            return;
+        }
         if (e.mode() == BlockProp.PILLAR) {
             RandomSource r = RandomSource.create(e.getId() * 7919L);
             float up = e.risen(age);
@@ -101,6 +128,29 @@ public class BlockPropRenderer extends EntityRenderer<BlockProp> {
         pose.translate(-0.5, -0.5, -0.5);
         int lt = st.is(Blocks.MAGMA_BLOCK) ? LightTexture.FULL_BRIGHT : light;
         this.blocks.renderSingleBlock(st, pose, buffers, lt, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+        pose.popPose();
+    }
+
+    /** One spike: layers of the block, each narrower than the one below and a quarter turn off, so the stack reads as one pointed crystal or stalagmite, leaning by (lx, lz) degrees. */
+    private void spike(PoseStack pose, MultiBufferSource buffers, int light, BlockState[] mats, float base, float height, float lx, float lz, RandomSource r) {
+        int n = 8;
+        pose.pushPose();
+        pose.mulPose(Axis.XP.rotationDegrees(lx));
+        pose.mulPose(Axis.ZP.rotationDegrees(lz));
+        float y = 0;
+        for (int i = 0; i < n; i++) {
+            float t = i / (float) (n - 1);
+            float w = base * (1F - t * 0.9F);   // a point at the top
+            float ch = height / n * (1.35F - 0.6F * t);
+            pose.pushPose();
+            pose.translate(0, y, 0);
+            pose.mulPose(Axis.YP.rotationDegrees(i * 31F + 12F));
+            pose.scale(w, ch, w);
+            pose.translate(-0.5, 0, -0.5);
+            this.blocks.renderSingleBlock(mats[i % mats.length], pose, buffers, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
+            pose.popPose();
+            y += ch * 0.86F;
+        }
         pose.popPose();
     }
 

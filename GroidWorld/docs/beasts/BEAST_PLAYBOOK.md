@@ -136,6 +136,18 @@ have to keep them in a V position the entire time... you didn't bend the legs mo
 - **Aggression** is `BeastKit.pace(class, min, max)` (ticks between moves, a quarter of it is used) and each move's weight: a heavy beast still presses (Basarios 14-40).
 - Procedures that hit the player check `BeastDamage.reaches` from the beast's middle: radius + 2.6 for claws and slams, +3.2 for charges.
 
+## Lying poses float, and spikes must look like what they are (owner, 2026-11-15, Blangonga)
+
+- **`g_down_struggle`, `g_knockdown`, `g_get_up`, `g_death` hung ~1 block (16-21 px) above the ground** ("why are they just in the sky"). The ground fix only lifts parts that are UNDER
+  the floor; a lying body also lifted to clear a paw or a wing stayed lifted. `bb_ground_fix.py <model> --float` (LYING list: down_struggle, knockdown, get_up, rest_down, wake,
+  sleep, death, stagger, break_reel) lowers the root so the lowest part of the pose touches the ground. It was run on every beast file (0.266). *Run it after every generation, after the
+  ordinary pass:* generator -> unwrap -> ground fix -> `--float` -> unwrap -> jerk audit. *Check:* `--float --check` lists nothing.
+- **Ground-attack spikes were volcanic whatever the block.** `BlockPropRenderer` drew every PILLAR as magma/basalt/blackstone and ignored the prop's block, so Barioth's and Blangonga's ice and
+  Basarios's rock looked like lava columns. Now by block: magma -> the volcanic column (Anjanath, Rathalos); packed ice -> **blue-ice crystal clusters** (one tall tapering spike with three
+  leaning satellites, leaves of BLUE_ICE and glassy ICE at the point); deepslate -> **stalagmites** (a tapering spike of deepslate, tuff and cobbled deepslate with two leaning satellites).
+  A new element needs a new shape in this renderer and a `BlockProp` factory (`icePillar`, `stonePillar`): never reuse the magma column. *Check:* `move <Name>` then `shot`
+  from a camera pitched down over the ring.
+
 ## The limb spaz: five causes, all fixed in `beastrig.py` (0.265; owner: "arms spin like crazy in hip_check, back_kick, frost_hook")
 
 The planted-foot `--check` only judges the STANCE; the swing and every blow were never audited, and five different bugs hid there. **`tools/beast_jerk_audit.py`
