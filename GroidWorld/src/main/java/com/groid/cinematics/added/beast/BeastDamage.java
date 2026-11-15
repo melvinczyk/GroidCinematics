@@ -175,6 +175,9 @@ public final class BeastDamage {
      */
     public static boolean hurt(Entity victim, DamageSource source, Entity mob, Move move, double strength) {
         if (mob == null) return victim.hurt(source, 0F);
+        // GROID 0.262 (owner: "some damage Basarios itself"): the procedures hurt everything in their box, which now reaches the beast's own parts and its
+        // wild-assault hitbox; a beast never hurts itself, its parts, or another beast (the originals tagged the last out by entity type)
+        if (victim == mob || victim instanceof net.minecraftforge.entity.PartEntity<?> pe && pe.getParent() == mob || BeastParts.isBeast(victim)) return false;
         Move m = move != null ? move : playing(mob);
         if (m == null) m = Move.CLAW;
         if (!reaches(victim, mob, m)) return false;

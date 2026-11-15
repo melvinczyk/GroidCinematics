@@ -64,7 +64,8 @@ public final class BeastGait {
         m3h(ArzurosEntity.class, 2.2, 1.5, 8.0, 0.55, 14.5, true);
         // GROID 0.258: its own IK set (tools/barioth_anims.py): walk 3.0 over 1.5 s, a 13 b/s bounding sprint over 0.40 s; chase 23.5 as Nargacuga's (reads ~0.55x low)
         m3h(BariothEntity.class, 3.0, 1.5, 13.0, 0.40, 23.5, true);
-        m3h(BasariosEntity.class, 0.74, 4.0, 2.86, 1.5, 4.0, true);
+        // GROID 0.262 (tools/basarios_anims.py): a heavy rock wyvern: walk 1.47 over 1.4 s, a lumbering 6.5 b/s run over 0.75 s; chase 11.7 (reads ~0.55x low)
+        m3h(BasariosEntity.class, 1.47, 1.4, 6.5, 0.75, 11.7, true);
         m3h(BulldromeEntity.class, 2.51, 0.83, 0, 0, 6.0, false);
         m3h(BullfangoEntity.class, 1.66, 0.83, 0, 0, 5.5, false);
         // GROID 0.255: its own IK set (tools/nargacuga_anims.py), at its original size: walk 3.0 over 1.5 s, a 13 b/s bounding sprint over

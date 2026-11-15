@@ -141,6 +141,19 @@ Arzuros (0.259) went wrong in ways this file, ANIMATION_STYLE and MOB_ART alread
    pelvis pieces separate and the rump floats. Scale them down for the body (`SPINE_K`, `clamp_spine` in `arzuros_anims.py`), and sheet a rear-up,
    a startle and an idle from the side.
 
+### The checklist, as one list (Arzuros, Barioth, Khezu, Basarios taught every line)
+1. Branch from master; save the mod's own geo and animation file to `tools/refs/rig_src/` BEFORE the re-rig.
+2. Profile the source clips (bones, ranges, rear-ups) and render its best attacks: they are the style bar and they all stay.
+3. Re-rig with `Geo.carve`; sheet the rest pose (`ZOOM` per model); check `Beast(...)` bone names (jaw may be `mouth`).
+4. Copy the closest sibling generator; delete every control for a part this beast lacks; **retune speed, drop and spine to this body**; remove duplicated helper defs.
+5. `--check` until every gait plants at its speed with nothing under; set `BeastGait` to the measured speeds.
+6. Additions with `pp()`; stand-ups from the source's poses (`raw_clip`); a counterweight tail; real things (`BlockProp`, `M3hFx`) for effects; 2+ signature attacks.
+7. Generator -> `beast_paw_scan` -> `bb_ground_fix --passes 5` on OUR clip names only (`--names`) -> `--check` -> `beast_range_audit` -> sheets (side, front).
+8. Wire: kit keeps the original moves and adds ours under new names, procedures keep running (`OWNS_FIGHT = false` or no stand-down), zones to the new bones,
+   no `extend(brawl(...))` (its clips are gone), drop the old Hunt `moves(...)`.
+9. Test on the bridge: respawn, resistance 3, force every move, then a 60 s free fight counting hp drops; `grep Exception`.
+10. Document findings here; save feedback to memory; build, bump, golden, merge, tag.
+
 ## The seamless path for the next beast (what to do, in order, with the time each step really took on Arzuros)
 
 | Step | How | Notes |

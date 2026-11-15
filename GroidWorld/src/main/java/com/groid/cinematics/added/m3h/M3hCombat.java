@@ -121,6 +121,22 @@ public final class M3hCombat {
         mob.setYRot((float) (Math.atan2(-d.z, -d.x) * 180.0 / Math.PI) - 90.0F);
     }
 
+    /**
+     * The wild assault's pounce, and again {@code hitDelay} - 14 ticks later (owner: the attacks that leave and come back never damaged the player: the
+     * hitbox was round where the player stood when the beast LEFT). It re-lands on where the player is then, leaving 14 ticks (0.4 s at the tempo) to react.
+     */
+    public static void pounce(Entity mob, Entity target, int hitDelay) {
+        pounce(mob, target);
+        if (hitDelay < 24 || !(mob instanceof Mob m)) return;
+        M3hBoot.queueServerWork(hitDelay - 14, () -> {
+            if (!mob.isAlive() || !target.isAlive() || mob.level() != target.level()) return;
+            LivingEntity t = m.getTarget() != null ? m.getTarget() : target instanceof LivingEntity l ? l : null;
+            if (t == null) return;
+            pounce(mob, t);
+            if (t instanceof net.minecraft.server.level.ServerPlayer sp) sp.connection.teleport(sp.getX(), sp.getY(), sp.getZ(), sp.getYRot(), sp.getXRot());
+        });
+    }
+
     /** Launches {@code mob} at its target with upward speed {@code vy}, to land touching it; with no target, a short hop the way it faces. */
     public static void leap(Entity mob, double vy) {
         // airborne ~22 ticks at vy 0.8, ~26 at 1.0; horizontal drag (0.91 a tick) sums that to ~9.7 and ~10.2 ticks of the launch speed
