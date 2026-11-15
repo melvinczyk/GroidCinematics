@@ -162,7 +162,7 @@ public final class BeastKit {
     static void kit(Class<?> c, Def... defs) {
         BeastBody.Profile p = BeastBody.ofClass(c);
         for (Def d : defs) {
-            d.scale(BeastScale.K);
+            d.scale(BeastScale.of(c));
             if (p != null) d.fit(p);
         }
         KITS.put(c, List.of(defs));
@@ -173,7 +173,7 @@ public final class BeastKit {
         BeastBody.Profile p = BeastBody.ofClass(c);
         List<Def> all = new ArrayList<>(KITS.getOrDefault(c, List.of()));
         for (Def d : more) {
-            d.scale(BeastScale.K);
+            d.scale(BeastScale.of(c));
             if (p != null) d.fit(p);
             all.add(d);
         }
@@ -207,7 +207,7 @@ public final class BeastKit {
     public static volatile boolean PICK = true;
 
     /** GROID 0.254: brutes that barely pause between moves (owner: Anjanath "isn't aggressive enough"): a third of the Hunt's breath between blows. */
-    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class);
+    static final java.util.Set<Class<?>> RELENTLESS = java.util.Set.of(com.groid.cinematics.added.mhef.MhefAnjanath.class, com.groid.cinematics.added.m3h.entity.NargacugaEntity.class);
 
     /** A beast that runs phases of its own (Rathalos in the air): while {@link #kitPaused} the engine picks nothing for it; it starts its moves with {@link #force}. */
     public interface Phased {

@@ -77,7 +77,8 @@ public final class BeastBody {
     }
 
     private static void put(Class<?> c, double front, double back, double radius, Style style) {
-        PROFILES.put(c, new Profile(front * BeastScale.K, back * BeastScale.K, radius * BeastScale.K, style));
+        float k = BeastScale.of(c);
+        PROFILES.put(c, new Profile(front * k, back * k, radius * k, style));
     }
 
     public static Profile of(Entity e) {

@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'src/main/resources/assets/groidcinematics')
 GEO = os.path.join(RES, 'geo/mhef/anjanath.geo.json')
 ANIM = os.path.join(RES, 'animations/mhef/anjanath.animation.json')
-DRAW = 1.0 * 1.75            # MhefBoot.ANJANATH_SCALE x BeastScale.K: model pixels to blocks is DRAW / 16
+DRAW = 1.0 * 1.0             # MhefBoot.ANJANATH_SCALE x BeastScale.K (1.0 since 0.255; was 1.75): model pixels to blocks is DRAW / 16
 FPS = 12                     # keys a second: dense keys, linear between, read smooth at any play rate
 
 geo = json.load(open(GEO))['minecraft:geometry'][0]

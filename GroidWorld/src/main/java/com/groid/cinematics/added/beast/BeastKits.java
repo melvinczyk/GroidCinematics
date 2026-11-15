@@ -110,7 +110,24 @@ public final class BeastKits {
                 move("Wing Slam", SHOCK, "basariosattack3", 0, 7.5, 240, 0.66).dmg(BeastDamage.Move.WAVE).a(8*0.55).from(TARGET).fx(ROCK));
         kit(NargacugaEntity.class,
                 move("Shadow Dash", DASH, "nargaattack5", 7, 18, 260, 0.50).dmg(BeastDamage.Move.CHARGE).a(1.25).n(16).b(1.8).fx(ParticleTypes.LARGE_SMOKE),
-                move("Tail Spike Fan", VOLLEY, "nargaattack4", 7.5, 24, 220, 0.50).dmg(BeastDamage.Move.SHOT).n(7).a(1.6).b(26).from(TAIL).fx(BONE),
+                // GROID 0.255 (tools/nargacuga_anims.py, docs/beasts/NARGACUGA.md): its spikes are its own projectiles, every move a blow of its
+                // body at the source's range (rear-ups, in-clip lunges, spins), five ultras
+                move("Tail Spike Fan", CUSTOM, "tail_spike_fan", 6, 26, 160, 0.46).front().turn(10).weight(12).run(com.groid.cinematics.added.m3h.NargacugaMoves::spikeFan),
+                move("Blade Slash R", STRIKE, "blade_slash_r", 0, 9, 90, 0.444).dmg(BeastDamage.Move.CLAW).zones("right_blade", "right_arm").a(1.0).arc(8, 60).front().turn(10).n(3).weight(16).then("Blade Slash L", 0.35),
+                move("Blade Slash L", STRIKE, "blade_slash_l", 0, 9, 90, 0.444).dmg(BeastDamage.Move.CLAW).zones("left_blade", "left_arm").a(1.0).arc(8, 60).front().turn(10).n(3).weight(16).then("Blade Slash R", 0.35),
+                move("Double Blade", STRIKE, "double_blade", 0, 10, 120, 0.3125).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade").a(1.1).arc(9, 60).front().turn(10).n(6).weight(14),
+                move("Side Hop L", HOP, "hop_l", 0, 9, 80, 0.30).a(1.0).n(-1).weight(8).then("Blade Slash R", 0.6),
+                move("Side Hop R", HOP, "hop_r", 0, 9, 80, 0.30).a(1.0).n(1).weight(8).then("Blade Slash L", 0.6),
+                move("Tail Stab", STRIKE, "tail_stab", 0, 12, 110, 0.425).dmg(BeastDamage.Move.SPIKE).zones("tail_tip", "tail_mid").a(1.0).arc(11, 45).front().turn(8).n(3).weight(14),
+                move("Tail Lash", STRIKE, "tail_lash_back", 0, 10, 100, 0.417).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_mid", "tail_tip").a(1.1).arc(10, 100).behind().n(4).knock(1.8, 0.5).weight(14),
+                move("Pounce", LEAP, "pounce", 7, 20, 200, 0.417).dmg(BeastDamage.Move.POUNCE).b(2.6).fx(ParticleTypes.LARGE_SMOKE).weight(12).then("Double Blade", 0.5),
+                move("Paw Stomp", SHOCK, "stomp_paws", 0, 4, 70, 0.474).dmg(BeastDamage.Move.SLAM).a(4.5).n(5).from(BODY).knock(1.4, 0.6).weight(26).shake(0.8F),
+                move("Belly Roll", STRIKE, "belly_roll", 0, 4.5, 160, 0.346).dmg(BeastDamage.Move.SLAM).zones("body", "left_leg", "right_leg").a(1.2).arc(4.5, 180).trunk().n(12).weight(18),
+                move("Shadow Spiral", STRIKE, "shadow_spiral", 0, 10, 400, 0.206).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade").a(1.2).arc(8, 90).n(20).fx(ParticleTypes.LARGE_SMOKE).weight(10).run(com.groid.cinematics.added.m3h.NargacugaMoves::spiral),
+                move("Guillotine Barrage", STRIKE, "guillotine_barrage", 0, 12, 360, 0.278).dmg(BeastDamage.Move.TAIL).zones("tail_tip", "tail_mid").a(1.3).arc(11, 50).front().turn(8).n(20).shake(1.0F).weight(9).run(com.groid.cinematics.added.m3h.NargacugaMoves::barrage),
+                move("Spike Rain", CUSTOM, "spike_rain", 4, 28, 400, 0.464).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.NargacugaMoves::spikeRain),
+                move("Silent Ambush", CUSTOM, "silent_ambush", 6, 24, 500, 0.222).weight(7).when(BeastParts::enraged).run(com.groid.cinematics.added.m3h.NargacugaMoves::ambush),
+                move("Blade Cyclone", STRIKE, "blade_cyclone", 0, 8, 500, 0.25).dmg(BeastDamage.Move.CLAW).zones("right_blade", "left_blade", "right_arm", "left_arm").a(1.4).arc(8, 180).n(28).knock(2.0, 0.6).shake(0.8F).weight(7).when(BeastParts::enraged),
                 move("Razor Flurry", COMBO, "nargaattack1", 0, 7.5, 180, 0.48).dmg(BeastDamage.Move.COMBO).n(4).b(2.6).weight(14),
                 move("Tail Sweep", SPIN, "nargaattack4", 0, 9, 200, 0.50).dmg(BeastDamage.Move.TAIL).a(9).n(14).fx(ParticleTypes.LARGE_SMOKE).weight(10));
         kit(PlesiothEntity.class,
@@ -356,7 +373,7 @@ public final class BeastKits {
     private static List<BeastKit.Def> brawl(Class<?> c, String um, boolean stubArms, boolean tail, ParticleOptions fx) {
         String p = um == null ? "" : "animation." + um + ".";
         BeastBody.Profile pr = BeastBody.ofClass(c);
-        double k = BeastScale.K, front = pr.front() / k, back = pr.back() / k, rad = pr.radius() / k;
+        double k = BeastScale.of(c), front = pr.front() / k, back = pr.back() / k, rad = pr.radius() / k;
         String[] clawR = stubArms ? new String[] {"right_leg", "right_fin"} : new String[] {"right_arm", "right_claw", "right_blade", "right_fin", "right_wing", "front_right", "front_legs"};
         String[] clawL = stubArms ? new String[] {"left_leg", "left_fin"} : new String[] {"left_arm", "left_claw", "left_blade", "left_fin", "left_wing", "front_left", "front_legs"};
         String[] trunk = {"body", "hips", "back", "belly", "shell", "mud_body", "body_ice"};

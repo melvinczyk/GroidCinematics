@@ -51,7 +51,7 @@ public final class BeastPose {
     static final class Clip {
         final String name;
         final double len;
-        final Map<String, List<Keyframe<?>>[]> rot = new HashMap<>(), pos = new HashMap<>();
+        final Map<String, List<Keyframe<?>>[]> rot = new HashMap<>(), pos = new HashMap<>(), scl = new HashMap<>();   // scl: GROID 0.255 (hidden trail bones)
         double foot = 0;   // phase (0-1) of its sync marker
         boolean marked;
 
@@ -64,11 +64,13 @@ public final class BeastPose {
                     this.rot.put(b.boneName(), new List[] {b.rotationKeyFrames().xKeyframes(), b.rotationKeyFrames().yKeyframes(), b.rotationKeyFrames().zKeyframes()});
                 if (b.positionKeyFrames() != null && !b.positionKeyFrames().xKeyframes().isEmpty())
                     this.pos.put(b.boneName(), new List[] {b.positionKeyFrames().xKeyframes(), b.positionKeyFrames().yKeyframes(), b.positionKeyFrames().zKeyframes()});
+                if (b.scaleKeyFrames() != null && !b.scaleKeyFrames().xKeyframes().isEmpty())
+                    this.scl.put(b.boneName(), new List[] {b.scaleKeyFrames().xKeyframes(), b.scaleKeyFrames().yKeyframes(), b.scaleKeyFrames().zKeyframes()});
             }
         }
 
         boolean keys(String bone) {
-            return this.rot.containsKey(bone) || this.pos.containsKey(bone);
+            return this.rot.containsKey(bone) || this.pos.containsKey(bone) || this.scl.containsKey(bone);
         }
     }
 
@@ -299,11 +301,13 @@ public final class BeastPose {
         if (acting && ac != null)
             for (GeoBone b : bones.all.values()) {
                 if (!ac.keys(b.getName())) {   // the clip leaves it alone: its bind pose (reading the bone back would read our own last frame)
-                    st.action.put(b.getName(), new float[6]);
+                    float hs = lib.get(g.idle()) != null && lib.get(g.idle()).scl.containsKey(b.getName()) ? (float) value(lib.get(g.idle()).scl.get(b.getName())[0], 0, false, 0) : 1F;
+                    st.action.put(b.getName(), new float[] {0, 0, 0, 0, 0, 0, hs, hs, hs});
                     continue;
                 }
                 var init = b.getInitialSnapshot();
-                st.action.put(b.getName(), new float[] {b.getRotX() - init.getRotX(), b.getRotY() - init.getRotY(), b.getRotZ() - init.getRotZ(), b.getPosX(), b.getPosY(), b.getPosZ()});
+                st.action.put(b.getName(), new float[] {b.getRotX() - init.getRotX(), b.getRotY() - init.getRotY(), b.getRotZ() - init.getRotZ(), b.getPosX(), b.getPosY(), b.getPosZ(),
+                        b.getScaleX(), b.getScaleY(), b.getScaleZ()});
             }
         st.actionW = ease(st.actionW, acting ? 1 : 0, dt, acting ? 1.6 : 2.8);
 
@@ -325,26 +329,33 @@ public final class BeastPose {
 
         // ---- 3. per bone: locomotion, the action over it, the look on top
         st.out.clear();
-        float[] tmp = new float[6];
+        float[] tmp = new float[9];
+        Clip idleC = lib.get(g.idle());   // a bone's scale when a clip does not say: as its idle has it (the source's trail bones: 0, hidden)
         for (GeoBone b : bones.all.values()) {
             String n = b.getName();
-            boolean keyed = false;
+            float ds = idleC != null && idleC.scl.containsKey(n) ? (float) value(idleC.scl.get(n)[0], 0, false, 0) : 1F;
+            boolean keyed = ds != 1F;
             java.util.Arrays.fill(tmp, 0);
             for (Slot s : st.slots.values()) {
                 if (s.w <= 1e-3) continue;
                 Clip c = lib.get(s.clip);
-                if (c == null || !c.keys(n)) continue;
+                if (c == null) continue;
+                double k0 = s.w / norm;
+                List<Keyframe<?>>[] sc0 = c.scl.get(n);
+                if (sc0 == null) for (int a = 0; a < 3; a++) tmp[6 + a] += (float) k0 * ds;   // a slot that does not scale it: its idle's scale
+                if (!c.keys(n)) continue;
                 keyed = true;
                 double t = !Double.isNaN(s.fixed) ? Math.min(s.fixed, c.len) : s.steps ? ((st.phase + c.foot) % 1.0) * c.len : (now % c.len);
                 double k = s.w / norm;
                 List<Keyframe<?>>[] r = c.rot.get(n), p = c.pos.get(n);
                 if (r != null) for (int a = 0; a < 3; a++) tmp[a] += (float) (k * value(r[a], t, true, a));
                 if (p != null) for (int a = 0; a < 3; a++) tmp[3 + a] += (float) (k * value(p[a], t, false, a));
+                if (sc0 != null) for (int a = 0; a < 3; a++) tmp[6 + a] += (float) (k * value(sc0[a], t, false, a));
             }
             if (!keyed) continue;   // no movement clip keys it: GeckoLib's own value (the action, or its eased reset) stands
             float[] act = st.action.get(n);
             if (act != null && st.actionW > 1e-3)
-                for (int a = 0; a < 6; a++) tmp[a] = Mth.lerp((float) st.actionW, tmp[a], act[a]);
+                for (int a = 0; a < Math.min(tmp.length, act.length); a++) tmp[a] = Mth.lerp((float) st.actionW, tmp[a], act[a]);
             st.out.put(n, tmp.clone());
         }
         // the look, added along the neck
@@ -384,6 +395,11 @@ public final class BeastPose {
             b.setPosX(v[3]);
             b.setPosY(v[4]);
             b.setPosZ(v[5]);
+            if (v.length > 8) {   // GROID 0.255: scale (the source's trail bones are hidden by a scale of 0 in its idles and walks)
+                b.setScaleX(v[6]);
+                b.setScaleY(v[7]);
+                b.setScaleZ(v[8]);
+            }
         }
     }
 
@@ -550,8 +566,8 @@ public final class BeastPose {
         for (int i = 0; i < bones.neck.size(); i++) {
             GeoBone b = bones.neck.get(i);
             float[] v = st.out.computeIfAbsent(b.getName(), key -> {   // no movement clip keys it: the action's pose as far as it is in, else its bind pose
-                float[] act = st.action.get(key), base = new float[6];
-                if (act != null) for (int a = 0; a < 6; a++) base[a] = act[a] * (float) st.actionW;
+                float[] act = st.action.get(key), base = new float[] {0, 0, 0, 0, 0, 0, 1, 1, 1};
+                if (act != null) for (int a = 0; a < Math.min(9, act.length); a++) base[a] = a < 6 ? act[a] * (float) st.actionW : Mth.lerp((float) st.actionW, 1F, act[a]);
                 return base;
             });
             float w = (float) (bones.share[i] * st.lookW) * Mth.DEG_TO_RAD;

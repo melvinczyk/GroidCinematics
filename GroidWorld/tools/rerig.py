@@ -139,6 +139,13 @@ class Geo:
             self.bone(dst).setdefault('cubes', []).append(other)
         self.log.append('split %s[%d] at %s=%s, %s part -> %s' % (bone, index, axis, at, 'high' if low_to is None else 'low', dst or bone))
 
+    def set_pivot(self, name, pivot):
+        """A new pivot for a bone with no bind rotation (its rest pose does not change; only what it turns about)."""
+        b = self.bone(name)
+        assert not b.get('rotation') or not any(b['rotation']), name
+        b['pivot'] = [round(x, 5) for x in pivot]
+        self.log.append('pivot %s -> %s' % (name, b['pivot']))
+
     def save(self):
         json.dump(self.data, open(self.path, 'w'), indent=1)
 
@@ -187,8 +194,35 @@ def anjanath(check):
         print('saved', g.path)
 
 
+def nargacuga(check):
+    """Nargacuga (M3H): the head carried by the neck and the neck by a chest that flexes against the hips (its gallop, its pounces), the body
+    turning about its middle, a five-piece tail (its signature weapon). No cube with its own rotation is cut (only plain tail cubes are)."""
+    g = Geo(os.path.join(RES, 'geo/m3h/nargacugaremaster.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    g.set_pivot('body', [0, 30, -8])                          # it turned about its shoulders: now about its middle
+    g.add('chest', 'body', [0, 32, -28])
+    for _ in range(4):                                        # the shoulder hump (the body's first four cubes) rides the chest
+        g.move_cube('body', 0, 'chest')
+    for b in ('rightarm', 'leftarm', 'neck'):
+        g.reparent(b, 'chest')
+    g.reparent('head', 'neck')                                # the head was a sibling of the body under the root
+    g.add('tail_b', 'tail', [0, 39, 41.5])
+    g.split_cube('tail', 0, 'z', 41.5, high_to='tail_b')
+    g.reparent('tail2', 'tail_b')
+    g.add('tail2_b', 'tail2', [0, 38, 77])
+    g.split_cube('tail2', 0, 'z', 77, high_to='tail2_b')
+    for b in ('spikes1', 'spikes2', 'spikes3', 'spikes4', 'tail3'):
+        g.reparent(b, 'tail2_b')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath',):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

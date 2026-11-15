@@ -150,7 +150,7 @@ speed (run -5°) and on breaths.
 | run / g_gallop | 0.95 | 0.36 | from speed | 14 | 2 | 8 | 10 | 2.9 x walk |
 | g_back | 2.6 | 0.65 | from speed | 7 | 2 | -2 | 4 | 0.7 x walk |
 
-Speed (blocks a second) = stride / 16 x drawn scale / (duty x cycle); the drawn scale is the renderer's scale x `BeastScale.K` (1.75).
+Speed (blocks a second) = stride / 16 x drawn scale / (duty x cycle); the drawn scale is the renderer's scale x `BeastScale.K` (1.0 since 0.255, owner: "too much for now"; it was 1.75, and the Anjanath speeds in this file are at 1.75: divide by 1.75).
 For the slower and faster gaits, choose cycle and duty, and **derive the stride from the required speed** (the generator does). Duty
 falls with speed (walk above 0.6, trot 0.5, run below 0.4: a flight phase). Heavier beasts: longer cycles, higher duty, smaller lift.
 
@@ -277,6 +277,13 @@ Feet stay planted through the leg IK unless a foot control moves them. `mirror()
 
 Reading Anjanath's moves (`bite`, `headbutt`, `tail_swipe`, `stamps`, `searing_sweep`, `grapple_drag`...) is the fastest way to learn the
 timing: wind-up beats 0.25-0.6 s before the hit, the blow on the hit, overshoot 0.1-0.25 s after, settle by the end.
+
+### 10.1b Range: use the whole model (owner, 2026-11-14, Nargacuga)
+Attacks are not walking. My first Nargacuga moves kept its feet planted and its joints within 10-40 degrees; the source's own moved the
+root hundreds of pixels (leaps inside the clip), stood the body vertical, spun it 360, windmilled limbs. That range is the bar (BEAST_PLAYBOOK
+1b). Action-rig controls for it: `rear` (degrees: the body pitched up about its hind feet, which stay put; 60-90 stands it up), `rootz`
+(px, the body lunges in the clip; negative is forward on a -Z model), `rooty` (a leap), `rootyaw` (a whole-body turn), `rootpitch` with
+`rooty` (a flip about its middle). Wind-ups and follow-throughs at full joint range, not a few degrees.
 
 ### 10.2 Moves that hit and things that are real (owner, 2026-11-14)
 - **No particle-only attacks.** Fire is a burning blow of the body (the Searing Sweep drags the jaws along the ground: a STRIKE on the head

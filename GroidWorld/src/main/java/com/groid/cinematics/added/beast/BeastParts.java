@@ -69,7 +69,7 @@ public final class BeastParts {
     }
 
     private static void put(Class<?> c, String geo, String anim, float scale0, Spec... specs) {
-        float scale = scale0 * BeastScale.K;
+        float scale = scale0 * BeastScale.of(c);
         LAYOUTS.put(c, new Layout(geo, anim, scale, List.of(specs)));
     }
 
@@ -83,7 +83,7 @@ public final class BeastParts {
                 p("right_arm", W, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", W, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"));
         put(BariothEntity.class, "geo/" + m + "bariothremaster.geo.json", "animations/" + m + "bariothremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body"), p("hips", N, 0, "lowerbody"),
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body", "chest"), p("hips", N, 0, "lowerbody"),
                 p("right_wing", A, 0.08F, "rightwing", "rightwing2"), p("left_wing", A, 0.08F, "leftwing", "leftwing2"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", N, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
@@ -101,7 +101,7 @@ public final class BeastParts {
                 p("right_blade", A, 0.08F, "rightwingblade1", "rightwingblade2"), p("left_blade", A, 0.08F, "leftwingblade1", "leftwingblade2"),
                 p("right_arm", W, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", W, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
-                p("tail", N, 0, "tail"), p("tail_mid", N, 0, "tail2"), p("tail_tip", A, 0.08F, "tail3", "spikes1", "spikes2", "spikes3", "spikes4"));
+                p("tail", N, 0, "tail", "tail_b"), p("tail_mid", N, 0, "tail2", "tail2_b"), p("tail_tip", A, 0.08F, "tail3", "spikes1", "spikes2", "spikes3", "spikes4"));
         put(PlesiothEntity.class, "geo/" + m + "plesiothremaster.geo.json", "animations/" + m + "plesiothremaster.animation.json", 1F,
                 p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body"),
                 p("right_fin", A, 0.08F, "rightfin", "lowerrightfin", "lowerrightfin2"), p("left_fin", A, 0.08F, "leftfin", "lowerleftfin", "lowerleftfin2"),
