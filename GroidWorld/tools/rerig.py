@@ -284,8 +284,52 @@ def zinogre(check):
         print('saved', g.path)
 
 
+def rathalos(check):
+    """Rathalos (MHEF): the spine in three (chest / waist on body / pelvis: it arches, bends and curls; the wings and the neck ride the chest, the
+    hind legs and the tail the pelvis: the source hung the legs off a sibling pivot, so no body motion reached them), a two-piece neck, a
+    five-piece tail (its poisoned spikes ride the last piece), an ankle on each leg (tibia above, metatarsus below). Cubes with their own
+    rotation are never cut. The body's 2.5 degree bind is carried by the pelvis, so legcore takes -2.5 to keep the legs where they stood."""
+    g = Geo(os.path.join(RES, 'geo/mhef/rathalos.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    # the spine: the barrel (body, z -36..39) and its dorsal fin cut at z -8 (chest) and z 14 (pelvis)
+    g.add('chest', 'body', [0, 62, -8], after='body')
+    for i in range(2):
+        g.split_cube('body', i, 'z', -8, low_to='chest')
+    g.add('pelvis', 'body', [0, 62, 14], after='chest')
+    for i in range(2):
+        g.split_cube('body', i, 'z', 14, high_to='pelvis')
+    for b in ('Neck', 'armcore'):
+        g.reparent(b, 'chest')
+    for b in ('legcore', 'tail1vertical'):
+        g.reparent(b, 'pelvis')
+    g.bone('legcore')['rotation'] = [-2.5, 0, 0]
+    # the neck in two: cut at z -54, the front half and the head on neck2
+    g.add('neck2', 'Neck', [0, 67.25, -54.0])
+    for i in range(2):
+        g.split_cube('Neck', i, 'z', -54.0, low_to='neck2')
+    g.reparent('head', 'neck2')
+    # the tail in five: tail1 cut at z 58 (tail1b), tail2 at z 95 (tail2b); the spiked tip stays on tail3
+    g.add('tail1b', 'tail1horizontal', [0, 72, 58.0])
+    g.split_cube('tail1horizontal', 0, 'z', 58.0, high_to='tail1b')
+    g.reparent('tail2', 'tail1b')
+    g.add('tail2b', 'tail2', [-0.25, 71.5, 95.0])
+    g.split_cube('tail2', 0, 'z', 95.0, high_to='tail2b')
+    g.reparent('tail3', 'tail2b')
+    # an ankle on each leg: the 42-tall shin cut at y 14, the foot under the ankle
+    for knee, foot, ankle, x in (('kneeleft', 'feetleft', 'ankleleft', 20.0), ('kneeright', 'feetright', 'ankleright', -20.0)):
+        g.add(ankle, knee, [x, 14.0, 30.8])
+        g.split_cube(knee, 0, 'y', 14.0, low_to=ankle)
+        g.reparent(foot, ankle)
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

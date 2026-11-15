@@ -128,9 +128,11 @@ public final class MhefBoot {
         @Override
         public void setCustomAnimations(T e, long id, AnimationState<T> state) {
             super.setCustomAnimations(e, id, state);
-            for (String b : TACK) {
-                CoreGeoBone bone = this.getAnimationProcessor().getBone(b);
-                if (bone != null) bone.setHidden(true);
+            if (e instanceof DinoTorvosaurus) {   // GROID 0.258: only its own tack (Rathalos' re-rig has a real "chest": it hid its neck, head and wings)
+                for (String b : TACK) {
+                    CoreGeoBone bone = this.getAnimationProcessor().getBone(b);
+                    if (bone != null) bone.setHidden(true);
+                }
             }
             CoreGeoBone angry = this.getAnimationProcessor().getBone("angry"), calm = this.getAnimationProcessor().getBone("normal");
             if (angry != null && calm != null) {   // Torvosaurus' pouch: swollen while it spits

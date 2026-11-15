@@ -413,7 +413,7 @@ public final class BeastPose {
     private static final double TROT_K = 1.8, STRAFE_K = 0.6, BACK_K = 0.7, PROWL_K = 0.6, GALLOP_K = 2.9;
     private static final String[] CALM = {null, "g_idle_look", "g_idle_sniff", "g_idle_shake"}, FIGHT = {null, "g_idle_breathe", "g_idle_paw", "g_idle_lash"};
     /** GROID 0.255: a beast's own further idles, used where it has them (Nargacuga's stretch, sit, tail groom...); rain: its shake in the rain. */
-    private static final String[] CALM_MORE = {"g_idle_stretch", "g_idle_sit", "g_idle_groom_tail", "g_idle_listen", "g_idle_yawn", "g_idle_howl"},
+    private static final String[] CALM_MORE = {"g_idle_preen", "g_idle_stretch", "g_idle_sit", "g_idle_groom_tail", "g_idle_listen", "g_idle_yawn", "g_idle_howl"},
             FIGHT_MORE = {"g_idle_sway", "g_idle_hiss", "g_idle_coil"};
 
     /** The idles this beast has for this mood (its base idle as null), the rain shake added in the rain. */

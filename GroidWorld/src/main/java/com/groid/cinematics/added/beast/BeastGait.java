@@ -92,7 +92,9 @@ public final class BeastGait {
         GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 1.43, 2.4, "run", 7.43, 0.75, "death", 23.5, ""));
         // ^ run: its 13 b/s sprint (players at 1.5x speed sprint ~8.4 b/s). chase 23.5: chase() over-reads the ground physics; measured in game
         //   (2026-11-14) a requested 13 gave 7.2 b/s (0.55x), so 23.5 asks for a real 13. TODO: recalibrate GROUND for every beast and test them all.
-        GAITS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new Gait("idle_normal", "walk_normal", 1.77, 3.0, "charge_running", 6.63, 1.5, "death", 6.0, ""));
+        // GROID 0.258: its own IK set (tools/rathalos_anims.py): walk 2.4 b/s over 1.9 s, a 12 b/s sprint over 0.62 s; chase 21.7 asks chase() for a real
+        // ~12 (it reads 0.55x low: ANIMATION_STYLE 10.4). In a fight its own aggro idle and walk (FIGHT_LOOKS): the wings carried low and wide
+        GAITS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new Gait("idle_normal", "walk_normal", 2.4, 1.9, "run", 12.0, 0.62, "death", 21.7, ""));
         FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.MhefRathalos.class, new String[] {"idle_aggro", "walk_aggro"});
         GAITS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new Gait("misc.idle", "move.walk", 2.63, 2.0, "move.run", 8.34, 0.75, "death", 8.0, ""));
         FIGHT_LOOKS.put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, new String[] {"misc.idle.alt", null});

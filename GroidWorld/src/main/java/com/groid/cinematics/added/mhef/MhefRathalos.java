@@ -163,6 +163,7 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
         this.entityData.set(FLYING, true);
         this.getNavigation().stop();
         this.voice(sound("airborne"), 1.0F);
+        BeastKit.play(this, "takeoff");   // GROID 0.258: its own takeoff: a crouch, a downstroke that throws it up, the legs tucking as it climbs
         for (Player p : sl.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(9, 3, 9))) {   // the wingbeat
             Vec3 out = p.position().subtract(this.position()).multiply(1, 0, 1).normalize();
             p.push(out.x * 1.6, 0.5, out.z * 1.6);
@@ -248,9 +249,10 @@ public class MhefRathalos extends MhBeast implements BeastKit.Phased {
     protected void onClip(String clip) {
         switch (clip) {
             case "roar" -> this.voice(sound("roar"), 1.0F);
-            case "Fire_ball", "flying_blaze_around", "fly_backwards" -> this.voice(sound("fireball"), 1.0F);
-            case "bite_left", "bite_right" -> this.voice(sound("hiss"), 1.1F);
-            case "fly_stomp", "charge_running" -> this.voice(sound("roar"), 1.25F);
+            case "Fire_ball", "Fire_ball_src", "backstep_fireball", "crown_inferno", "breath", "inferno_breath", "flying_blaze_around", "fly_backwards" -> this.voice(sound("fireball"), 1.0F);
+            case "bite_left", "bite_right", "g_idle_hiss", "g_idle_sway" -> this.voice(sound("hiss"), 1.1F);
+            case "backflip", "sky_dive", "gale", "takeoff" -> this.voice(sound("airborne"), 1.0F);
+            case "fly_stomp", "charge_running", "g_enrage_roar", "g_last_stand" -> this.voice(sound("roar"), 1.25F);
             default -> {}
         }
     }

@@ -180,7 +180,7 @@ public final class HuntBeasts {
         moves(com.groid.cinematics.added.mhef.MhefAnjanath.class, "", FLAME, "g_lunge_bite=Jaw Lunge", "g_tail_slam=Tail Crash");
         Hunt.enable(com.groid.cinematics.added.mhef.MhefRathalos.class, "", 0x7A1010, new SignatureTheme("mhef_rathalos", "").fx(FLAME, 0xFF5A1A).burst(Burst.FLAME, 3.0, BURN)
                 .build("g_enrage_roar", 50, SoundEvents.ENDER_DRAGON_GROWL).parts("head", "tail_tip", 0.05F).power(700, 0.12F, 2.0, SoundEvents.BLAZE_SHOOT), m3);
-        moves(com.groid.cinematics.added.mhef.MhefRathalos.class, "", FLAME, "g_flip_slam=Backflip Tail", "g_tail_slam=Tail Sweep Down");
+        // GROID 0.258: its own set has the backflip and the tail moves (BeastKits); no generated extras
         Hunt.enable(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, "", 0x6A0A0A, new SignatureTheme("torvosaurus", "").fx(ParticleTypes.DAMAGE_INDICATOR, 0xAA2020)
                 .burst(Burst.ROCK, 2.8, eff(MobEffects.WEAKNESS, 5, 1)).build("g_enrage_roar", 40, SoundEvents.RAVAGER_ROAR).gains(8, 0.5F).parts("head", "head", 0.05F)
                 .power(600, 0.2F, 0, SoundEvents.RAVAGER_ROAR), m3);

@@ -267,6 +267,11 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     while `rooty` is under ~6 px): a paw that is outrun slides along the ground after the body, and one that is out-reached reaches straight
     down; a sit lowers the body (`rooty` -7) so its straight fore legs touch. *Check:* `python tools/beast_paw_scan.py <beast>_anims`: a fore
     paw over 12 px while both hind paws stand ('held') should be a deliberate raised paw (a slam's tell, a claw), nothing else.
+29. **A winged beast's rest pose is its wings spread (a T-pose); every source clip folds them.** Rathalos round 1 (2026-11-15, owner: "way too
+    stiff and doesn't take into account its wings... they are not always stretched out"). Cause: anything that leaves a wing bone at 0 shows it
+    spread flat. Fix: profile every source clip's wing tracks first (Molang included: idle_normal breathes the shoulder +-6 with the elbow and finger
+    lagging), build the folds from them (`rathalos_anims.FOLD`, `AGGRO`), default every clip to a fold, open only inside moves, lag each joint behind
+    the last and keep a breath under them. Check: no sheet shows a flat wing outside a move that spreads it (docs/beasts/RATHALOS.md, "The wings").
 
 ## Repainting a host (wave 3, 2026-11-13/14: what the owner accepted after three rejected rounds)
 

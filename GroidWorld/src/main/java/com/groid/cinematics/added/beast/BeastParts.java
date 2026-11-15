@@ -185,11 +185,12 @@ public final class BeastParts {
                 p("left_leg", N, 0, "LegLeft", "leftleg", "kneeleft", "leftleg2", "ankleleft", "feetright", "toe_mid_l", "toe_out_l", "toe_in_l"),
                 p("tail", N, 0, "Tail1", "tail", "Tail_2", "Tail2"), p("tail_tip", W, 0.06F, "Tail_3", "tail3"));
         put(com.groid.cinematics.added.mhef.MhefRathalos.class, "geo/mhef/rathalos.geo.json", "animations/mhef/rathalos.animation.json", 0.85F,
-                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "Neck"), p("body", N, 0, "body"),
-                p("right_wing", N, 0.08F, "rightarm", "righteibow", "rightwingfinger", "rightwingmembrane1", "rightwingmembrane3"),
-                p("left_wing", N, 0.08F, "leftarm", "lefteibow", "leftwingfinger", "leftwingmembrane1", "leftwingmembrane3"),
-                p("right_leg", N, 0, "legright", "kneeright", "feetright"), p("left_leg", N, 0, "legleft", "kneeleft", "feetleft"),
-                p("tail", N, 0, "tail1vertical", "tail1horizontal"), p("tail_tip", W, 0.06F, "tail2", "tail3"));
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "Neck", "neck2"), p("body", N, 0, "body", "chest", "pelvis"),   // GROID 0.258: the re-rig's bones
+                p("right_wing", N, 0.08F, "rightarm", "righteibow", "rightwingfinger", "rightwingtalon", "rightwingmembrane1", "rightwingmembrane3", "rightwingmembrane5", "rightwingmembrane7"),
+                p("left_wing", N, 0.08F, "leftarm", "lefteibow", "leftwingfinger", "leftwingtalon", "leftwingmembrane1", "leftwingmembrane3", "leftwingmembrane5", "leftwingmembrane7"),
+                p("right_leg", N, 0, "legright", "kneeright", "ankleright", "feetright", "lfttoeright", "rhttoeright", "midtoeleft2"),
+                p("left_leg", N, 0, "legleft", "kneeleft", "ankleleft", "feetleft", "lfttoeleft", "rhttoeleft", "midtoeleft"),
+                p("tail", N, 0, "tail1horizontal", "tail1b", "tail2"), p("tail_tip", W, 0.06F, "tail2b", "tail3"));
         put(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, "geo/dino/torvosaurus.geo.json", "animations/dino/torvosaurus.animation.json", 1.1F,
                 p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body"),
                 p("right_arm", N, 0, "armright", "elbowright"), p("left_arm", N, 0, "armleft", "elbowleft"),
