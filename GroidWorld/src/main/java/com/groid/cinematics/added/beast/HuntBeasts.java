@@ -146,7 +146,7 @@ public final class HuntBeasts {
         Hunt.enable(TetsucabraEntity.class, "", 0x5A3A1A, new SignatureTheme("tetsucabra", "").fx(MUD, 0x7A5A3A).burst(Burst.ROCK, 3.2, eff(MobEffects.MOVEMENT_SLOWDOWN, 3, 2))
                 .build("g_rest_down", 45, SoundEvents.ROOTED_DIRT_BREAK).regrow("tusks").parts("tusks", "tusks", 0.06F).power(700, 0.1F, 0, SoundEvents.RAVAGER_STEP)
                 .gated("Mud Spit").reads(null, "Slam Quake", "Tusk Charge", "Mud Spit"), m3);
-        moves(TetsucabraEntity.class, "", MUD, "g_hop_slam=Frog Leap", "g_lunge_bite=Tusk Lunge");
+        // GROID 0.267: Tetsucabra's own kit carries its theme moves
         Hunt.enable(UragaanEntity.class, "", 0x5A1A0A, new SignatureTheme("uragaan", "").fx(LAVA, 0xFF6A1A).burst(Burst.FLAME, 3.4, BURN)
                 .build("g_rest_down", 50, SoundEvents.LAVA_AMBIENT).regrow("chin").parts("chin", "chin", 0.07F).power(800, 0.05F, 2.6, SoundEvents.GENERIC_EXPLODE)
                 .gated("Boulder Toss").reads(null, "Rock Bash", "Chin Quake", "Boulder Toss"), m3);

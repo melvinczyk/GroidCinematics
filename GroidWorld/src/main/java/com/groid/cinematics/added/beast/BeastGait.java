@@ -72,7 +72,8 @@ public final class BeastGait {
         // 0.36 s (13: the stride its legs reach at this size); chase 23.5 asks chase() for a real ~13 (it reads 0.55x low: ANIMATION_STYLE 10.4)
         m3h(NargacugaEntity.class, 3.0, 1.5, 13.0, 0.36, 23.5, true);
         m3h(RhenokaikaEntity.class, 0.8, 3.0, 3.14, 1.46, 5.0, true);
-        m3h(TetsucabraEntity.class, 1.71, 2.0, 3.14, 1.17, 5.5, true);
+        // GROID 0.267 (tools/tetsucabraremaster_anims.py): a heavy toad: walk 1.8 over 1.38 s, a 6.8 b/s lope over 0.5 s; chase 12.2 (reads ~0.55x low)
+        m3h(TetsucabraEntity.class, 1.8, 1.38, 6.8, 0.5, 12.2, true);
         m3h(UragaanEntity.class, 0.8, 4.0, 1.6, 2.0, 3.8, true);
         m3h(ZamtriosEntity.class, 1.43, 1.67, 2.86, 1.0, 5.0, true);
         // GROID 0.264 (tools/blangongaremaster_anims.py): walk 2.6 over 1.4 s, a 10 b/s run over 0.5 s; chase 18 (reads ~0.55x low)

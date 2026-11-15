@@ -281,7 +281,20 @@ public final class BeastKits {
         kit(TetsucabraEntity.class,
                 move("Tusk Charge", DASH, "tetsucabraattack3", 7, 18, 260, 0.58).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(2.0).fx(ROCK),
                 move("Mud Spit", VOLLEY, "tetsucabraattack4", 7, 22, 230, 0.30).dmg(BeastDamage.Move.SHOT).n(4).a(1.1).b(8).flag().fx(MUD).hits(slow(3, 1)),
-                move("Slam Quake", SHOCK, "tetsucabraattack2", 0, 7, 240, 0.54).dmg(BeastDamage.Move.WAVE).a(7*0.55).from(TARGET).fx(MUD));
+                move("Slam Quake", SHOCK, "tetsucabraattack2", 0, 7, 240, 0.54).dmg(BeastDamage.Move.WAVE).a(7*0.55).from(TARGET).fx(MUD),
+                // GROID 0.267 (tools/tetsucabraremaster_anims.py, docs/beasts/TETSUCABRA.md): ADDITIONS beside the mod's own three (its attack, wild-assault and
+                // mud-spit procedures run too); the leaps and slams are blended from its own leap and quake poses
+                move("Tusk Gore", STRIKE, "tusk_gore", 0, 8, 80, 0.350).dmg(BeastDamage.Move.CHARGE).zones("tusks", "neck").a(1.2).arc(8, 50).front().turn(12).n(14).knock(0.6, 1.0).weight(16),
+                move("Mud Slap", STRIKE, "mud_slap", 0, 8, 100, 0.324).dmg(BeastDamage.Move.CLAW).zones("right_arm", "left_arm").a(1.3).arc(8, 100).turn(8).n(10).knock(1.0, 0.4).weight(13),
+                move("Hop L", HOP, "hop_l", 0, 9, 80, 0.25).a(1.0).n(-1).weight(6).then("Tusk Gore", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 9, 80, 0.25).a(1.0).n(1).weight(6).then("Tusk Gore", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 10, 100, 0.25).a(1.1).n(0).weight(5).then("Mud Barrage", 0.3),
+                // signatures
+                move("Mud Barrage", CUSTOM, "mud_barrage", 5, 24, 300, 0.324).front().turn(10).weight(10).run(com.groid.cinematics.added.m3h.TetsucabraMoves::barrage),
+                move("Triple Hop Quake", CUSTOM, "triple_hop", 5, 22, 420, 0.216).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.TetsucabraMoves::tripleHop),
+                move("Belly Flop Crash", CUSTOM, "belly_flop", 6, 22, 440, 0.406).front().turn(8).weight(7)
+                        .start(com.groid.cinematics.added.m3h.TetsucabraMoves::bellyFlopStart).run(com.groid.cinematics.added.m3h.TetsucabraMoves::bellyFlopLand),
+                move("Bog Geyser", CUSTOM, "bog_geyser", 3, 20, 400, 0.441).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.TetsucabraMoves::geysers));
         kit(UragaanEntity.class,
                 move("Chin Quake", ERUPT, "uragaanattack1", 7, 18, 260, 0.53).dmg(BeastDamage.Move.SPIKE).a(15).n(7).b(2.4).fx(ROCK),
                 move("Rock Bash", SHOCK, "uragaanattack4", 0, 8.5, 240, 0.60).dmg(BeastDamage.Move.WAVE).a(9*0.55).from(TARGET).fx(ROCK),
@@ -367,7 +380,7 @@ public final class BeastKits {
         BeastKit.pace(NargacugaEntity.class, 16, 50);
         BeastKit.pace(PlesiothEntity.class, 30, 70);
         BeastKit.pace(RhenokaikaEntity.class, 24, 60);
-        BeastKit.pace(TetsucabraEntity.class, 24, 60);
+        BeastKit.pace(TetsucabraEntity.class, 10, 30);   // GROID 0.267: it presses
         BeastKit.pace(UragaanEntity.class, 30, 70);
         BeastKit.pace(ZamtriosEntity.class, 24, 60);
         BeastKit.pace(BlangongaEntity.class, 8, 26);   // GROID 0.265: it never stops pressing (owner: more aggressive)
@@ -376,7 +389,6 @@ public final class BeastKits {
         BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));
         BeastKit.extend(PlesiothEntity.class, brawl(PlesiothEntity.class, null, true, true, WATER));
         BeastKit.extend(RhenokaikaEntity.class, brawl(RhenokaikaEntity.class, null, false, true, ParticleTypes.CRIT));
-        BeastKit.extend(TetsucabraEntity.class, brawl(TetsucabraEntity.class, null, false, true, MUD));
         BeastKit.extend(UragaanEntity.class, brawl(UragaanEntity.class, null, false, true, ROCK));
         BeastKit.extend(ZamtriosEntity.class, brawl(ZamtriosEntity.class, null, false, true, FROST));
         BeastKit.extend(DeepSeaSomnacanthEntity.class, brawl(DeepSeaSomnacanthEntity.class, null, false, true, WATER));

@@ -85,6 +85,11 @@ public class BlockProp extends Entity {
         return spawn(level, owner, PILLAR, Blocks.DEEPSLATE.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
     }
 
+    /** GROID 0.267: a geyser of mud (Tetsucabra's Bog Geyser): the same prop, mud, a slow instead of a burn or a freeze; drawn as a bulging mud mound, not a spike. */
+    public static BlockProp mudGeyser(ServerLevel level, Entity owner, Vec3 at, float size, int stand) {
+        return spawn(level, owner, PILLAR, Blocks.MUD.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
+    }
+
     public static BlockProp ember(ServerLevel level, Entity owner, Vec3 at, Vec3 vel) {
         return spawn(level, owner, EMBER, Blocks.MAGMA_BLOCK.defaultBlockState(), at, vel, 0.7F, 100);
     }

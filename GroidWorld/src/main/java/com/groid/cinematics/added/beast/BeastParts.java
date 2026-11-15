@@ -131,7 +131,7 @@ public final class BeastParts {
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", N, 0, "tail", "tail2"));
         put(TetsucabraEntity.class, "geo/" + m + "tetsucabraremaster.geo.json", "animations/" + m + "tetsucabraremaster.animation.json", 1F,
-                p("tusks", A, 0.10F, "head", "jaw"), p("body", N, 0, "body"),
+                p("tusks", A, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest"), p("hips", N, 0, "pelvis"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", N, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", W, 0, "tail", "tail2"));

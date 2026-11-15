@@ -28,6 +28,8 @@ public class BlockPropRenderer extends EntityRenderer<BlockProp> {
             Blocks.PACKED_ICE.defaultBlockState(), Blocks.BLUE_ICE.defaultBlockState(), Blocks.ICE.defaultBlockState(), Blocks.ICE.defaultBlockState()};
     private static final BlockState[] STONE = {Blocks.DEEPSLATE.defaultBlockState(), Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Blocks.TUFF.defaultBlockState(),
             Blocks.DEEPSLATE.defaultBlockState(), Blocks.COBBLED_DEEPSLATE.defaultBlockState(), Blocks.DEEPSLATE.defaultBlockState(), Blocks.TUFF.defaultBlockState()};
+    private static final BlockState[] MUD = {Blocks.MUD.defaultBlockState(), Blocks.PACKED_MUD.defaultBlockState(), Blocks.MUD.defaultBlockState(), Blocks.MUD.defaultBlockState(),
+            Blocks.PACKED_MUD.defaultBlockState(), Blocks.MUD.defaultBlockState(), Blocks.MUD.defaultBlockState()};
     private final BlockRenderDispatcher blocks;
 
     public BlockPropRenderer(EntityRendererProvider.Context ctx) {
@@ -41,14 +43,14 @@ public class BlockPropRenderer extends EntityRenderer<BlockProp> {
         float age = e.tickCount + partial;
         float s = e.size();
         if (e.mode() == BlockProp.PILLAR && !e.block().is(Blocks.MAGMA_BLOCK)) {   // ice crystals or rock stalagmites: a tall tapering spike with leaning satellites
-            boolean ice = e.block().is(Blocks.PACKED_ICE);
+            boolean ice = e.block().is(Blocks.PACKED_ICE), mud = e.block().is(Blocks.MUD);
             RandomSource r = RandomSource.create(e.getId() * 7919L);
             float up = e.risen(age);
             pose.pushPose();
-            pose.translate(0, -(1 - up) * (ice ? 6.2 : 4.4) * s, 0);   // out of the ground
-            BlockState[] mats = ice ? ICE : STONE;
-            this.spike(pose, buffers, light, mats, s * (ice ? 0.95F : 1.25F), s * (ice ? 5.2F : 3.6F), (r.nextFloat() - 0.5F) * 10F, (r.nextFloat() - 0.5F) * 10F, r);
-            int sat = ice ? 3 : 2;
+            pose.translate(0, -(1 - up) * (ice ? 6.2 : mud ? 3.4 : 4.4) * s, 0);   // out of the ground
+            BlockState[] mats = ice ? ICE : mud ? MUD : STONE;
+            this.spike(pose, buffers, light, mats, s * (ice ? 0.95F : mud ? 1.7F : 1.25F), s * (ice ? 5.2F : mud ? 3.0F : 3.6F), (r.nextFloat() - 0.5F) * 10F, (r.nextFloat() - 0.5F) * 10F, r);
+            int sat = ice ? 3 : mud ? 4 : 2;
             for (int i = 0; i < sat; i++) {   // the cluster: smaller spikes round the base, leaning out
                 float a = (i + r.nextFloat() * 0.6F) * 6.2832F / sat;
                 float k = 0.42F + r.nextFloat() * 0.25F;
@@ -56,7 +58,7 @@ public class BlockPropRenderer extends EntityRenderer<BlockProp> {
                 pose.translate(Math.cos(a) * s * 0.62F, -0.05F, Math.sin(a) * s * 0.62F);
                 pose.mulPose(Axis.YP.rotationDegrees(-a * 57.2958F));
                 pose.mulPose(Axis.ZP.rotationDegrees(-(ice ? 24F : 16F) - r.nextFloat() * 10F));
-                this.spike(pose, buffers, light, mats, s * (ice ? 0.95F : 1.25F) * k, s * (ice ? 5.2F : 3.6F) * (k + 0.1F), 0, 0, r);
+                this.spike(pose, buffers, light, mats, s * (ice ? 0.95F : mud ? 1.7F : 1.25F) * k, s * (ice ? 5.2F : mud ? 3.0F : 3.6F) * (k + 0.1F), 0, 0, r);
                 pose.popPose();
             }
             pose.popPose();
