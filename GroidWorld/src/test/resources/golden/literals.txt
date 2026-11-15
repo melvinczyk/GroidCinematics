@@ -1,4 +1,4 @@
-1045	
+1054	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -1405,7 +1405,7 @@
 1	.part
 4	.passive
 1	.pdb
-188	.png
+192	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -1603,7 +1603,7 @@
 1	26
 15	26000
 1	260e8172-4da2-3777-82a2-395195fefbb2
-6	27
+8	27
 1	2D image dimensions
 1	2beam
 1	2f0fb8c7-b219-38e8-af98-93036921d2d2
@@ -1740,7 +1740,7 @@
 1	8sky
 1	8tesla_red
 2	9
-2	90
+3	90
 1	90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)
 1	9000
 1	9513569b-57b6-41f5-814e-bdc49b81799f
@@ -2284,8 +2284,10 @@
 2	BORED
 1	BREATHE
 1	Back
+1	Back Hop
 1	Back Kick L
 1	Back Kick R
+3	Back Press
 1	Back again. What do you need?
 1	Back in the chests it goes.
 1	Back in your body
@@ -2349,7 +2351,7 @@
 3	Belly Charge
 2	Belly Crush
 1	Belly Drop
-2	Belly Flop
+4	Belly Flop
 1	Belly Roll
 3	Belly Slam
 1	Below 1 makes him tankier without changing his health bar, which is
@@ -2369,7 +2371,7 @@
 1	Big, loud, and lethal. I'll hover at the back, glowing in encouragement.
 1	Binder. Paper cuts are very effective on those.
 1	Bing! That's my laugh. Bing.
-10	Bite
+9	Bite
 3	Bite L
 4	Bite R
 2	BiteCooldown
@@ -2387,6 +2389,13 @@
 1	Blacksmith
 1	Blacksmith: up to 
 1	Blade Cyclone
+1	BlangongAttackTimer
+2	Blangonga
+8	BlangongaAttackTimer
+1	BlangongaEntity
+7	BlangongaLeapTimer
+5	BlangongaLeapTimerATK
+7	BlangongaWATimer
 2	Blaze Sweep
 1	Blazing Edict
 1	Blazing. Past the point where a plain rider comes. If he sends one now, it's the Pale Rider.
@@ -2574,7 +2583,6 @@
 4	Class
 1	Claw Clutch
 2	Claw Rake
-2	Claw Slash
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
 1	Cleaning you up. Brace.
@@ -2698,7 +2706,6 @@
 1	Curio
 2	Curse
 1	Curse of 
-2	Cursed Strike
 1	Cursed: 
 1	Curses are left alone. What he takes comes back when he is dead or gone.
 2	CustomFreezeTicks
@@ -2729,6 +2736,14 @@
 1	DISTORTION_PARTICLE
 1	DON'T YOU DARE, 
 2	DORMANT
+1	DSS
+8	DSSAttackTimer
+2	DSSLeapTimer
+1	DSSLeapTimerATK
+8	DSSWATimer
+5	DSSomnaLeapTimer
+4	DSSomnaLeapTimerATK
+3	DSsomnaroar
 3	DX
 3	DY
 3	DZ
@@ -2852,6 +2867,14 @@
 3	Databasariosstrength
 3	Databasaroarparticles
 3	Databasartheme
+3	DatablangoWA
+3	Datablangoattack
+3	Datablangorage
+3	Datablangorageroar
+3	Datablangoroar
+3	Datablangoroarparticles
+3	Datablangstrength
+3	Datablangtheme
 27	DatachooseSkill
 3	DatachooseSkillMuddy
 6	DataenragedDuration
@@ -2868,6 +2891,15 @@
 3	DataisMuddy
 9	DataisTempered
 3	DatajawEat
+3	DatakhezuWA
+3	Datakhezuattack
+3	Datakhezuprojectiletimer
+3	Datakhezurage
+3	Datakhezurageroar
+3	Datakhezuroar
+3	Datakhezuroarparticles
+3	Datakhezustrength
+3	Datakhezutheme
 3	DatalifeTime
 3	DatamaxLifeTime
 9	DatamidSkill
@@ -2893,7 +2925,7 @@
 3	Dataplesrage
 3	Dataplesrageroar
 3	Dataplesroar
-24	Dataquestvariant
+33	Dataquestvariant
 3	Dataquiestvariant
 3	DatarhenoWA
 3	Datarhenoattack
@@ -2904,6 +2936,14 @@
 3	Datarhenostrength
 3	Datarhenotheme
 27	Datasleep
+3	DatasomnaWA
+3	Datasomnaattacks
+3	Datasomnarage
+3	Datasomnarageroar
+3	Datasomnaroar
+3	Datasomnaroarparticles
+3	Datasomnastrength
+3	Datasomnatheme
 3	DatatetsuWA
 3	Datatetsuattack
 3	Datatetsurage
@@ -2912,7 +2952,7 @@
 3	Datatetsuroarparticles
 3	Datatetsustrength
 3	Datatetsutheme
-27	Datathemeless
+36	Datathemeless
 3	DatauragaanWA
 3	Datauragaanattack
 3	Datauragaanrage
@@ -2942,8 +2982,10 @@
 2	DebrisCycloneCooldownTicks
 3	DeceasedCombatParticipants
 1	Decline
+1	Deep Sea Somnacanth
 1	Deep breath. Mine, this time.
 1	Deep-veined
+1	DeepSeaSomnacanthEntity
 1	Deepslate. Quiet, and a long way from the sun.
 3	DefeatCenterX
 2	DefeatCenterY
@@ -3233,7 +3275,7 @@
 1	Family? Not that I know. You're the nearest thing.
 1	Fancy. I'm proud. I think. It's the warm feeling.
 1	Fancy. {me} wears whatever's on the floor.
-2	Fang Rush
+5	Fang Rush
 1	Farming! Peaceful. Suspiciously peaceful.
 1	Farron Greatsword Damage
 1	Farron Greatsword Durability
@@ -3350,6 +3392,7 @@
 2	From
 1	From your armory
 30	Frontupperleg
+2	Frost Pounce
 1	Frost Slam
 3	Frost Spike Line
 1	Frostvein attack slow
@@ -3761,7 +3804,7 @@
 1	Ground Plow
 2	Ground Pound
 1	Ground Rake
-4	Ground Smash
+2	Ground Smash
 1	Guardian
 1	Guardian 
 2	GumEagleDrop
@@ -4026,7 +4069,7 @@
 1	Hind Kick
 1	Hind Kick L
 1	Hind Kick R
-2	Hip Check
+3	Hip Check
 2	Hip Check L
 2	Hip Check R
 1	His army is 
@@ -4079,6 +4122,9 @@
 1	Honestly? Best human I've had. Don't let it go to your head.
 1	Honestly? I can barely look at you.
 1	Hoofbeats. Far off. Heading for you and nobody else. Keep moving.
+1	Hop L
+1	Hop R
+1	Horn Ram
 2	Horn Rush
 1	Horns to the %s. His army is up and walking.
 1	Hostile.
@@ -4541,6 +4587,13 @@
 1	Kept with each world (serverconfig/); put a copy in defaultconfigs/ for every new world. A server sends
 2	Key
 1	Keyed
+2	Khezu
+9	KhezuAttackTimer
+1	KhezuEntity
+7	KhezuLeapTimer
+5	KhezuLeapTimerATK
+7	KhezuProjectileTimer
+7	KhezuWATimer
 1	Kill count: %d. I try not to look.
 1	Kill him and the host falters.
 1	Kill the champion
@@ -4655,7 +4708,7 @@
 2	LightPosY
 2	LightPosZ
 1	Light_attack_1_idle_1
-2	Lightning Strike
+3	Lightning Zigzag
 1	Lightning is just the sky yelling. Ignore it. Don't ignore it.
 2	LightningAmbientCooldown
 2	LightningStrikeCooldown
@@ -5518,6 +5571,7 @@
 75	Patience
 2	Patina
 1	Paused during the entrance, the phase 2 transition, the death and the departure.
+3	Paw Slam
 1	Paw Stomp
 1	Paw Swipe
 1	Pebblez
@@ -5535,6 +5589,7 @@
 1	Percent of the weapon's own hit (its damage with every buff, from the holder's last few swings with it) that every blow of this move deals: 
 1	Percent of the wearer's real hit that every blow of this move deals; -1 leaves the move's own written numbers.
 2	PeriodSeconds
+3	Permafrost Slam
 4	Persecution
 1	Phantom Procession
 12	Phase
@@ -5987,13 +6042,14 @@
 1	Shimmers; blows struck then come back at half.
 1	Shiny! Keep it. No, really. It's yours.
 1	Shiny. I'm shinier, but fine.
+2	Shock Rush
 6	ShokWave
 1	Shoot
 1	Shop
 2	Short
 1	Short invulnerable entrance time applied after altar summoning.
 1	Short version: I wasn't entered. I'd like to keep it that way. Longer version: I'm a nervous light.
-4	Shoulder Dash
+3	Shoulder Charge
 1	Shout if it gets bad.
 1	Show a spectrum along the top of the screen while his record
 1	Show off.
@@ -6152,7 +6208,7 @@
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 5	Stasis
 104	State
-2	Static Leap
+4	Static Leap
 1	Statistically? No.
 3	StatueScale
 1	Stay alive until the time is up.
@@ -6267,20 +6323,20 @@
 2	Tableau: 
 5	Tags
 23	Tail
-2	Tail Cyclone
+4	Tail Cyclone
 2	Tail Flip
+3	Tail Hammer
 1	Tail Impale
 4	Tail Lash
 8	Tail Slam
 3	Tail Spike Fan
-2	Tail Spin
+4	Tail Spin
 2	Tail Spin II
 1	Tail Stab
 6	Tail Sweep
 1	Tail Swing
 2	Tail Swipe L
 1	Tail Swipe R
-4	Tail Thrash
 4	Tail Whip
 2	Tail Whip L
 2	Tail Whip R
@@ -6334,7 +6390,7 @@
 5	TetsucabraLeapTimerATK
 7	TetsucabraWATimer
 3	Text
-141	Texture
+153	Texture
 3	TextureVariant
 1	Thank you for saying it. I mean that.
 1	Thank you, really. Keep the 
@@ -6785,11 +6841,16 @@
 1	Throne's Grasp
 1	Through! Portals make me fizz.
 1	ThrownItemEntity.getStack() failed for entityType={} entityId={} err={}
+2	Thunder Bolts
+2	Thunder Flip
+3	Thunder Nova
 2	Thunder Orbs
+3	Thunder Storm
 1	Thunder for %s yet. I'd stay low.
 1	Thunder! Stay low, or at least stay under something.
 1	Thunder, right now. %s more of it.
 1	Thunder. Remember: be less tall.
+3	Thunderfall Somersault
 7	Tick
 5	Ticks
 1	Ticks between Cosmic Flame damage ticks. 20 is once per second.
@@ -6799,6 +6860,7 @@
 1	Ticks between regeneration attempts. 20 is once a second.
 1	Ticks between uses. 400 is twenty seconds.
 2	TicksExisted
+3	Tidal Slam
 1	Tide Sourcer
 1	Tidying you out. Books with books, ores with ores.
 1	Tiers: artifact, heirloom, esoteric
@@ -6859,6 +6921,7 @@
 1	Tricks
 1	Triggered skill '
 1	Triggered state 
+3	Triple Thunder Slam
 2	TruePaimon
 1	Try it with a 'please' and we'll see.
 1	Try not to die. It's a lot of paperwork, and I'd miss you.
@@ -9040,14 +9103,13 @@
 1	animation.vaska.fly_item
 1	animation.vaska.idle
 3	animation.walk
-1	animation.zinogre.
-6	animation.zinogre.hit1
+2	animation.zinogre.
+2	animation.zinogre.hit1
 1	animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit3,animation.zinogre.roar
 1	animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit5,animation.zinogre.roar
-6	animation.zinogre.hit2
-3	animation.zinogre.hit3
-4	animation.zinogre.hit4
-3	animation.zinogre.hit5
+2	animation.zinogre.hit2
+1	animation.zinogre.hit3
+1	animation.zinogre.hit5
 2	animation.zinogre.roar
 2	animation.zinogre.sleep
 4	animation2
@@ -9056,7 +9118,7 @@
 1	animation_timer
 3	animationprocedure
 8	animations
-21	animations/
+24	animations/
 1	animations/abyssal/abyssal_corrupter.animation.json
 2	animations/antarchy/
 2	animations/antarchy/basilisk.animation.json
@@ -9143,12 +9205,16 @@
 1	animations/m3h/arzurosremaster.animation.json
 1	animations/m3h/bariothremaster.animation.json
 1	animations/m3h/basariosremaster.animation.json
+1	animations/m3h/blangongaremaster.animation.json
 1	animations/m3h/bulldrome.animation.json
 1	animations/m3h/bullfangoremaster.animation.json
+1	animations/m3h/khezuremaster.animation.json
+1	animations/m3h/khezushockshield.animation.json
 1	animations/m3h/nargacugaremaster.animation.json
 1	animations/m3h/plesiothremaster.animation.json
 1	animations/m3h/poporemaster.animation.json
 1	animations/m3h/rhenokaikaremaster.animation.json
+1	animations/m3h/somnacanthremaster.animation.json
 1	animations/m3h/tetsucabraremaster.animation.json
 1	animations/m3h/tornado.animation.json
 1	animations/m3h/uragaanremaster.animation.json
@@ -9268,7 +9334,7 @@
 1	antarchy_stratoshark
 1	antbasilisk
 1	antemperor_scorpion
-6	antennas
+7	antennas
 1	anthercules_beetle
 1	anthology_beam
 1	antidote
@@ -10083,7 +10149,7 @@
 1	babble
 1	babbling
 2	baby
-24	back
+28	back
 1	back off
 1	back on
 1	back to normal
@@ -10095,6 +10161,7 @@
 7	back_left_leg
 3	back_left_leg2
 1	back_long
+1	back_press
 1	back_right_foot
 7	back_right_leg
 3	back_right_leg2
@@ -10567,6 +10634,20 @@
 3	blade_draw
 2	blade_whirl
 9	blades
+1	blango_wa_hitbox
+3	blangonga
+2	blangongaattack1
+3	blangongaattack2
+2	blangongaattack3
+3	blangongaattack4
+1	blangongarageremastertexture
+1	blangongaremaster.animation.json
+1	blangongaremaster.geo.json
+1	blangongaremastertexture
+3	blangongaroar
+2	blangongawildassault
+1	blangoroar
+5	blangtheme
 2	blank
 34	blast
 1	blast_protection
@@ -10598,17 +10679,19 @@
 1	block.azalea.step
 3	block.azalea_leaves.step
 2	block.basalt.break
+4	block.bubble_column.whirlpool_inside
 2	block.campfire.crackle
-3	block.dripstone_block.step
+4	block.dripstone_block.step
 2	block.end_portal.spawn
 2	block.fire.ambient
 4	block.fire.extinguish
 12	block.glass.break
 1	block.glass.step
 1	block.grass.step
-1	block.gravel.step
+2	block.gravel.step
 7	block.iron_door.close
 2	block.iron_trapdoor.close
+1	block.snow.step
 2	block.soul_sand.step
 1	block.thin_black_ice.cracking
 1	block.wool.step
@@ -10699,7 +10782,7 @@
 1	boar_hurt
 1	bob
 23	bod
-398	body
+404	body
 1	body 
 1	body.
 6	body2
@@ -11388,13 +11471,14 @@
 1	chaos_seal
 4	chaos_spawner
 1	charcoal_block
-45	charge
+46	charge
 1	charge surge multiplier is applied.
 1	charge>~spin
 1	chargeEffectsEnabled
 2	chargeHit
 3	chargeLeft
 6	charge_end
+1	charge_run
 4	charge_running
 7	charge_start
 1	charge_stop
@@ -11445,7 +11529,7 @@
 1	ches
 1	chesed
 2	chess
-43	chest
+44	chest
 2	chest_beat
 1	chest_r1
 2	chestplate
@@ -12386,7 +12470,7 @@
 3	deadgargo
 1	deal
 1	dear
-137	death
+140	death
 1	death count
 1	death.attack.mob
 1	death.sub
@@ -12434,6 +12518,7 @@
 2	decoration
 1	decoration2
 1	decorationtail
+1	decorationtail2
 1	decree
 2	decree.antarchy.close_quarters
 1	decree.antarchy.come_no_closer
@@ -12469,6 +12554,7 @@
 12	deep_mother
 1	deep_mother_temple
 2	deep_no
+2	deep_sea_somnacanth
 1	deep_slam
 1	deep_spit
 1	deep_wave
@@ -13040,6 +13126,8 @@
 1	drumRange
 17	drummer
 4	dry
+1	dssroar
+5	dstheme
 1	duct_tape_blacklist
 1	duct_tape_stick_blacklist
 2	dud
@@ -13175,7 +13263,8 @@
 1	eagle_release
 3	eagledrop
 1	ear
-1	ear2
+1	ear1
+2	ear2
 17	earth
 1	earth_slab
 1	earthsplitter
@@ -13420,7 +13509,7 @@
 1	emperor_scorpion_hurt
 1	emperor_scorpion_roar
 1	emperor_scorpion_sting
-462	empty
+498	empty
 17	empty_hand
 1	en
 1	enabel
@@ -13587,7 +13676,7 @@
 3	entity.bestiary.
 1	entity.bestiary.sand_maw
 2	entity.blaze.hurt
-5	entity.blaze.shoot
+7	entity.blaze.shoot
 1	entity.cod.death
 1	entity.cod.hurt
 1	entity.cow.ambient
@@ -13599,14 +13688,14 @@
 1	entity.dragon.tailswipe
 2	entity.dragon.wing
 55	entity.dragon_fireball.explode
-12	entity.ender_dragon.death
+13	entity.ender_dragon.death
 1	entity.evoker.prepare_summon
-9	entity.evoker_fangs.attack
+21	entity.evoker_fangs.attack
 1	entity.exo_mech.hologram
 4	entity.firework_rocket.shoot
-12	entity.generic.death
-26	entity.generic.explode
-12	entity.generic.hurt
+13	entity.generic.death
+30	entity.generic.explode
+13	entity.generic.hurt
 1	entity.great_girros.aggressive_roar
 1	entity.great_girros.die
 1	entity.great_girros.hurt
@@ -13660,7 +13749,7 @@
 1	entity.knight.summon_blade
 1	entity.knight.summoning_loop
 1	entity.legendarybosses.
-1	entity.lightning_bolt.thunder
+2	entity.lightning_bolt.thunder
 1	entity.minecraft.
 3	entity.nameless_guardian.accumulating
 3	entity.nameless_guardian.accumulating_end
@@ -13670,12 +13759,13 @@
 2	entity.nameless_guardian.pre_pounce
 2	entity.nameless_guardian.step
 2	entity.nameless_guardian.whoosh
+2	entity.phantom.bite
 4	entity.player.attack.crit
 2	entity.player.attack.knockback
 2	entity.player.attack.strong
 1	entity.player.attack.sweep
-18	entity.player.splash.high_speed
-1	entity.polar_bear.death
+24	entity.player.splash.high_speed
+2	entity.polar_bear.death
 2	entity.polar_bear.warning
 1	entity.rathalos.airborne
 1	entity.rathalos.die
@@ -13702,11 +13792,11 @@
 2	entity.warden.death
 2	entity.warden.emerge
 1	entity.warden.heartbeat
-53	entity.warden.sonic_boom
+59	entity.warden.sonic_boom
 7	entity.warden.sonic_charge
 2	entity.warden.step
 6	entity.wither.break_block
-2	entity.wither.death
+3	entity.wither.death
 1	entity.zinogre.attack
 1	entity.zinogre.die
 1	entity.zinogre.fulgurhowl
@@ -14294,6 +14384,9 @@
 93	finger_6
 1	finisher
 1	finisherWeapon
+1	fins1
+1	fins2
+1	fins3
 32	fire
 1	fire king
 1	fireToNextGapTicks
@@ -14407,6 +14500,7 @@
 3	fling
 1	flint
 5	flip
+1	flip_slam
 3	floating
 1	floe_hole
 3	flood
@@ -14592,7 +14686,7 @@
 13	from
 1	from moving them. Ignored when musicReactiveVfx is false.
 2	fromMs
-10	front
+8	front
 3	front_bite
 1	front_bite_end
 2	front_cloth1
@@ -14602,14 +14696,14 @@
 1	front_hoof_r
 1	front_left
 1	front_left_foot
-9	front_left_leg
+14	front_left_leg
 2	front_left_leg2
 5	front_legs
 1	front_lower_l
 1	front_lower_r
 1	front_right
 1	front_right_foot
-9	front_right_leg
+18	front_right_leg
 2	front_right_leg2
 3	front_slam
 1	front_upper_l
@@ -14725,11 +14819,9 @@
 1	g_circle_r
 1	g_claw_combo
 1	g_claw_combo=Bear Swipes
-1	g_claw_combo=Frost Claws
+2	g_claw_combo=Frost Claws
 1	g_claw_combo=Ice Claws
 1	g_claw_combo=Pincer Pair
-1	g_claw_combo=Rake Flurry
-1	g_claw_combo=Soul Rakes
 1	g_claw_combo=Twin Rake
 1	g_claw_l
 1	g_claw_r
@@ -14737,13 +14829,11 @@
 1	g_done
 1	g_double_slam
 2	g_double_slam=Crown Slam
-1	g_double_slam=Double Slam
-1	g_double_slam=Grave Slam
 1	g_double_slam=Paw Pummel
 4	g_down_struggle
 2	g_drink
 1	g_eat
-12	g_enrage_roar
+14	g_enrage_roar
 3	g_exhausted
 2	g_fall
 2	g_fist
@@ -14755,8 +14845,6 @@
 1	g_flip_slam=Barrel Roll
 1	g_flip_slam=Ice Roll
 1	g_flip_slam=Shadow Backflip
-1	g_flip_slam=Thunder Flip
-1	g_flip_slam=Wraith Flip
 7	g_gallop
 1	g_get_up
 1	g_god
@@ -14776,12 +14864,14 @@
 1	g_hop_slam=Frog Leap
 1	g_hop_slam=Frost Drop
 1	g_hop_slam=Gut Drop
+1	g_hop_slam=Snow Drop
 1	g_hot_hop
 1	g_idle
 2	g_idle_breathe
 1	g_idle_coil
 1	g_idle_groom_tail
 1	g_idle_hiss
+1	g_idle_howl
 2	g_idle_lash
 1	g_idle_listen
 2	g_idle_look
@@ -14811,16 +14901,17 @@
 1	g_lunge_bite=Bite Lunge
 1	g_lunge_bite=Crushing Lunge
 1	g_lunge_bite=Fang Lunge
+1	g_lunge_bite=Fang Snap
 1	g_lunge_bite=Gulp Lunge
 1	g_lunge_bite=Horn Snap
 2	g_lunge_bite=Jaw Lunge
-2	g_lunge_bite=Lunge Bite
 1	g_lunge_bite=Mud Snap
+1	g_lunge_bite=Neck Snap
 1	g_lunge_bite=Night Lunge
 1	g_lunge_bite=Sabre Lunge
 1	g_lunge_bite=Shark Lunge
 1	g_lunge_bite=Tusk Lunge
-1	g_lunge_bite=Water Snap
+2	g_lunge_bite=Water Snap
 1	g_near
 1	g_o_t
 1	g_pounce
@@ -14828,7 +14919,7 @@
 5	g_prowl
 6	g_read
 1	g_rear_slam
-10	g_rest_down
+11	g_rest_down
 1	g_shake_water
 4	g_sleep
 1	g_sonic_reel
@@ -14846,11 +14937,11 @@
 1	g_tail_slam=Fin Slam
 1	g_tail_slam=Lava Tail
 1	g_tail_slam=Rock Tail
+1	g_tail_slam=Tail Crack
 2	g_tail_slam=Tail Crash
 1	g_tail_slam=Tail Guillotine
-2	g_tail_slam=Tail Hammer
 1	g_tail_slam=Tail Smash
-1	g_tail_slam=Tail Splash
+2	g_tail_slam=Tail Splash
 1	g_tail_slam=Tail Swat
 1	g_tail_slam=Tail Sweep Down
 1	g_tail_slam=Tail Whack
@@ -14975,7 +15066,7 @@
 1	genius
 1	genuine multi-hit weapons with it.
 1	geo
-22	geo/
+25	geo/
 1	geo/abyssal/abyssal_corrupter.geo.json
 2	geo/antarchy/
 2	geo/antarchy/basilisk.geo.json
@@ -15067,12 +15158,16 @@
 1	geo/m3h/arzurosremaster.geo.json
 1	geo/m3h/bariothremaster.geo.json
 1	geo/m3h/basariosremaster.geo.json
+1	geo/m3h/blangongaremaster.geo.json
 1	geo/m3h/bulldrome.geo.json
 1	geo/m3h/bullfangoremaster.geo.json
+1	geo/m3h/khezuremaster.geo.json
+1	geo/m3h/khezushockshield.geo.json
 1	geo/m3h/nargacugaremaster.geo.json
 1	geo/m3h/plesiothremaster.geo.json
 1	geo/m3h/poporemaster.geo.json
 1	geo/m3h/rhenokaikaremaster.geo.json
+1	geo/m3h/somnacanthremaster.geo.json
 1	geo/m3h/tetsucabraremaster.geo.json
 1	geo/m3h/tornado.geo.json
 1	geo/m3h/uragaanremaster.geo.json
@@ -15667,7 +15762,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-761	groidcinematics
+774	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -15845,7 +15940,7 @@
 1	groidcinematics:lodestone_shulker
 1	groidcinematics:lord_of_gehinnom
 1	groidcinematics:lothric
-6	groidcinematics:m3h_amphibianambient
+8	groidcinematics:m3h_amphibianambient
 6	groidcinematics:m3h_arzu_damage
 6	groidcinematics:m3h_arzuroar
 1	groidcinematics:m3h_arzuros
@@ -15854,12 +15949,17 @@
 15	groidcinematics:m3h_basar_damage
 1	groidcinematics:m3h_basarios
 4	groidcinematics:m3h_basaroar
+5	groidcinematics:m3h_blang_damage
+6	groidcinematics:m3h_blangoroar
 6	groidcinematics:m3h_boulderroll
 2	groidcinematics:m3h_chargebiped
 4	groidcinematics:m3h_chargequad
-172	groidcinematics:m3h_fwoosh
-10	groidcinematics:m3h_heavymonsterambient
+4	groidcinematics:m3h_dssroar
+200	groidcinematics:m3h_fwoosh
+14	groidcinematics:m3h_heavymonsterambient
 2	groidcinematics:m3h_heavyshot
+4	groidcinematics:m3h_khezu_damage
+4	groidcinematics:m3h_khezuroar
 8	groidcinematics:m3h_narga_damage
 2	groidcinematics:m3h_nargaambient
 4	groidcinematics:m3h_nargaroar
@@ -15867,13 +15967,15 @@
 4	groidcinematics:m3h_plesiroar
 12	groidcinematics:m3h_rhenokaika_damage
 4	groidcinematics:m3h_rhenokaikaroar
-74	groidcinematics:m3h_scratch
-230	groidcinematics:m3h_smash
+76	groidcinematics:m3h_scratch
+270	groidcinematics:m3h_smash
+4	groidcinematics:m3h_somna_damage
 9	groidcinematics:m3h_tetsu_damage
 4	groidcinematics:m3h_tetsuroar
+2	groidcinematics:m3h_thundershot
 11	groidcinematics:m3h_uragaan_damage
 4	groidcinematics:m3h_uragroar
-77	groidcinematics:m3h_wildmhmonstersnatural
+87	groidcinematics:m3h_wildmhmonstersnatural
 2	groidcinematics:m3h_wind
 8	groidcinematics:m3h_zam_damage
 6	groidcinematics:m3h_zamroar
@@ -15999,7 +16101,7 @@
 3	groidcinematics:textures/ck/entities/invisible.png
 1	groidcinematics:textures/ei/entities/isicespiketexture.png
 2	groidcinematics:textures/entity/infinitygolem/nothing.png
-9	groidcinematics:textures/m3h/entities/wildassault.png
+12	groidcinematics:textures/m3h/entities/wildassault.png
 1	groidcinematics:textures/mb/entities/wind_burst.png
 1	groidcinematics:textures/mechmonstrosity/entities/mba03.png
 1	groidcinematics:time_eraser
@@ -16398,7 +16500,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-959	head
+972	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16424,6 +16526,7 @@
 9	head_sweep
 3	head_swipe
 1	head_yaw
+1	headbutt
 2	headbutt_left
 2	headbutt_right
 1	heading out
@@ -16674,7 +16777,7 @@
 1	hind_left_leg
 5	hind_legs
 1	hind_right
-1	hind_right_leg
+2	hind_right_leg
 1	hind_shank_l
 1	hind_shank_r
 1	hind_thigh_l
@@ -16682,10 +16785,10 @@
 3	hint
 1	hints
 158	hip
-2	hip_check
+3	hip_check
 1	hip_r1
 1	hip_r2
-12	hips
+14	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
@@ -16695,6 +16798,11 @@
 21	hit
 2	hit 
 1	hit, so changes apply immediately.
+1	hit1
+1	hit2
+1	hit3
+1	hit4
+1	hit5
 1	hit_confirm
 1	hit_effect
 1	hit_fire
@@ -16761,9 +16869,9 @@
 1	hoof_strike
 5	hook
 5	hop
-4	hop_back
-1	hop_l
-1	hop_r
+5	hop_back
+2	hop_l
+2	hop_r
 1	horizon
 3	horizon_dive
 2	horizon_impact
@@ -17108,7 +17216,7 @@
 1	identify this item
 3	idiot
 1	idk
-215	idle
+218	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -17281,12 +17389,15 @@
 1	inner
 1	inner.png
 2	inner_shell
+1	innerjaw
+1	innermouth
 1	input_ids
 1	inspect this
 1	inspect this item
 5	instant_lightning
 1	instead
 1	instructions
+2	intentionally_empty
 1	interesting
 1	interpolation
 5	interpolation_duration
@@ -17493,7 +17604,7 @@
 1	jade_barroth_snowball
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
-391	jaw
+394	jaw
 2	jaw0
 2	jaw1
 2	jaw2
@@ -17752,6 +17863,20 @@
 2	keyframes
 1	kfx_
 1	khHk............
+3	khezu
+1	khezu_wa_hitbox
+2	khezuattack1
+2	khezuattack2
+3	khezuattack3
+3	khezuattack4
+3	khezuprojectile
+1	khezurageremastertexture
+1	khezuremaster.animation.json
+1	khezuremaster.geo.json
+1	khezuremastertexture
+4	khezuroar
+5	khezutheme
+2	khezuwildassault
 15	kick
 1	kick,flurry,launch,punch,battle_cry
 1	kick_end
@@ -18105,7 +18230,7 @@
 3	lean
 2	lean_in
 2	lean_out
-44	leap
+50	leap
 1	leap_land
 2	leap_marker
 1	leaping_cutwing
@@ -18153,7 +18278,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-452	left_arm
+455	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -18200,7 +18325,7 @@
 2	left_horn2
 8	left_item
 345	left_knee
-426	left_leg
+429	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -18246,7 +18371,7 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-191	left_wing
+192	left_wing
 193	left_wing1
 114	left_wing2
 2	left_wing3
@@ -18263,16 +18388,16 @@
 115	left_wing_part4
 9	left_wing_stagger
 1	left_wrist
-11	leftarm
+14	leftarm
 2	leftarm2
 1	lefteibow
 1	leftfin
-9	leftfoot
-6	lefthand
-13	leftleg
+12	leftfoot
+7	lefthand
+16	leftleg
 1	leftleg2
 1	leftshoulder
-2	leftwing
+3	leftwing
 1	leftwing2
 1	leftwingblade1
 1	leftwingblade2
@@ -18861,16 +18986,16 @@
 5	lowerarm2
 3	lowerbody
 1	lowerjaw
-7	lowerleftarm
+10	lowerleftarm
 1	lowerleftfin
 1	lowerleftfin2
-10	lowerleftleg
+13	lowerleftleg
 1	lowerleg
 1	lowerlegright
-7	lowerrightarm
+10	lowerrightarm
 1	lowerrightfin
 1	lowerrightfin2
-10	lowerrightleg
+13	lowerrightleg
 1	lowkey
 1	loyalty
 1	lucid_anchor_base_blocks
@@ -18922,12 +19047,16 @@
 1	m3h_arzuros
 1	m3h_barioth
 1	m3h_basarios
+1	m3h_blangonga
 1	m3h_bleeding
 1	m3h_bulldrome
 1	m3h_bullfango
+1	m3h_deep_sea_somnacanth
 1	m3h_guard_crush
 1	m3h_infuriated
+1	m3h_khezu
 1	m3h_nargacuga
+1	m3h_paralyzed
 1	m3h_plesioth
 2	m3h_popo
 1	m3h_rhenokaika
@@ -19056,6 +19185,7 @@
 1	malkuth
 5	man
 1	mana_ray
+4	mane
 1	maneater
 1	manners
 1	mans
@@ -19586,8 +19716,11 @@
 7	minecraft:dark_forest
 1	minecraft:darkness:3
 4	minecraft:decorated_pot
+1	minecraft:deep_cold_ocean
 1	minecraft:deep_dark
-1	minecraft:deep_frozen_ocean
+2	minecraft:deep_frozen_ocean
+1	minecraft:deep_lukewarm_ocean
+1	minecraft:deep_ocean
 10	minecraft:desert
 3	minecraft:dripstone_caves
 1	minecraft:elder_guardian
@@ -19689,7 +19822,7 @@
 3	minecraft:flower_forest
 6	minecraft:forest
 1	minecraft:frozen_ocean
-2	minecraft:frozen_peaks
+4	minecraft:frozen_peaks
 1	minecraft:frozen_river
 1	minecraft:generic.max_health
 40	minecraft:generic_
@@ -19700,11 +19833,11 @@
 6	minecraft:glitter_4
 7	minecraft:glow
 3	minecraft:gold_block
-3	minecraft:grove
+4	minecraft:grove
 1	minecraft:hopper
 1	minecraft:hunger:4
 6	minecraft:husk
-3	minecraft:ice_spikes
+4	minecraft:ice_spikes
 2	minecraft:interaction
 3	minecraft:iron_bars
 1	minecraft:iron_block
@@ -19766,9 +19899,9 @@
 1	minecraft:slime_block
 1	minecraft:slowness:3
 1	minecraft:snowy_beach
-3	minecraft:snowy_plains
-2	minecraft:snowy_slopes
-2	minecraft:snowy_taiga
+4	minecraft:snowy_plains
+4	minecraft:snowy_slopes
+3	minecraft:snowy_taiga
 5	minecraft:soul
 12	minecraft:soul_
 44	minecraft:soul_fire_flame
@@ -19991,7 +20124,7 @@
 1	move.walk
 4	move_forward
 2	movehornattack
-59	movement
+61	movement
 1322	movement_active
 341	movement_mode
 3	moves
@@ -20235,9 +20368,9 @@
 5	nearest
 1	nearly
 1	nearly all
-431	neck
+437	neck
 279	neck1
-105	neck2
+107	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -20882,6 +21015,7 @@
 5	orbit
 3	orbit_cast
 1	orbit_radius
+1	orbs
 1	ore_gnawings
 1	organ eyes
 2	organise
@@ -21389,7 +21523,7 @@
 11	potion
 1	potion's
 1	potions
-17	pounce
+18	pounce
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
@@ -21449,7 +21583,7 @@
 1	privacy
 1	pro
 1	proc
-35	procedure
+37	procedure
 2	processors
 2	progress
 1	progression
@@ -22043,7 +22177,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-463	right_arm
+466	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -22092,7 +22226,7 @@
 2	right_horn2
 49	right_item
 345	right_knee
-414	right_leg
+417	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3
@@ -22142,7 +22276,7 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-192	right_wing
+193	right_wing
 192	right_wing1
 113	right_wing2
 2	right_wing3
@@ -22159,16 +22293,16 @@
 117	right_wing_part4
 9	right_wing_stagger
 3	right_wrist
-11	rightarm
+14	rightarm
 2	rightarm2
 1	righteibow
 1	rightfin
-9	rightfoot
-6	righthand
-13	rightleg
+12	rightfoot
+7	righthand
+16	rightleg
 1	rightleg2
 1	rightshoulder
-2	rightwing
+3	rightwing
 1	rightwing2
 1	rightwingblade1
 1	rightwingblade2
@@ -22208,7 +22342,7 @@
 1	roam
 1	roamer 
 1	roamers in the world: 
-119	roar
+118	roar
 1	roar wave (TremorBoss)
 1	roarCooldown
 3	roar_P2
@@ -22388,7 +22522,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-39	run
+41	run
 1	run along
 2	run charge attack
 1	run_end
@@ -22795,8 +22929,10 @@
 1	shiver
 7	shock
 2	shock_cube
+1	shock_shield
 1	shock_wrap
 1	shocked
+1	shockshieldtexture
 11	shockwave
 1	shockwave_ring_particle
 1	shoes
@@ -23207,7 +23343,7 @@
 1	slb_te_fire_wave
 26	slb_te_lightning
 2	slb_te_lightning_spear
-29	sleep
+35	sleep
 1	sleep 
 1	sleep tired bed night
 1	sleep well
@@ -23467,6 +23603,17 @@
 1	something great happened
 1	sometimes
 4	somewhere
+1	somna_wa_hitbox
+2	somnaattack1
+3	somnaattack2
+2	somnaattack3
+3	somnaattack4
+1	somnacanth
+1	somnacanthrageremastertexture
+1	somnacanthremaster.animation.json
+1	somnacanthremaster.geo.json
+1	somnacanthremastertexture
+2	somnawildassault
 1	sonarblast
 1	song
 1	sonic
@@ -23573,7 +23720,7 @@
 1	spared
 3	spark
 1	spark_fawn
-49	spawn
+50	spawn
 1	spawn must be \\"target\\" or \\"caster\\"
 1	spawn's
 1	spawn/te/fog_wall_end
@@ -23750,7 +23897,7 @@
 1	springbug_hurt
 1	springbug_idle
 2	springbug_jump
-11	sprint
+9	sprint
 1	spruce_sapling
 1	spun
 1	spurn
@@ -24150,7 +24297,7 @@
 7	swift
 1	swift_sneak
 1	swiftcall
-11	swim
+14	swim
 1	swim bite
 3	swim_idle
 2	swiming
@@ -24251,7 +24398,7 @@
 1	tag that
 1	tagging
 5	tags
-416	tail
+424	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -24261,12 +24408,12 @@
 1	tail1horizontal
 1	tail1rot
 1	tail1vertical
-409	tail2
+412	tail2
 10	tail2_anchor
-1	tail2_b
+2	tail2_b
 1	tail2_r1
 1	tail2rot
-396	tail3
+398	tail3
 10	tail3_anchor
 1	tail3_r1
 1	tail3rot
@@ -24291,12 +24438,12 @@
 1	tail_4
 1	tail_5
 6	tail_anchor
-1	tail_b
+2	tail_b
 1	tail_base
 6	tail_cut
 6	tail_flail_l
 6	tail_flail_r
-10	tail_hammer
+11	tail_hammer
 2	tail_impale
 1	tail_lash_back
 4	tail_left
@@ -24314,8 +24461,10 @@
 10	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-24	tail_tip
+34	tail_tip
 2	tail_whip
+1	tailfin1
+1	tailfin2
 11	tails
 1	tailspin_first
 1	tailspin_first2
@@ -24965,7 +25114,8 @@
 2	textures/lb/entity/statue/
 1	textures/lb/environment/corrupted_sky.png
 1	textures/lb/fx/herobrine_fx.png
-13	textures/m3h/entities/
+17	textures/m3h/entities/
+1	textures/m3h/entities/shockshieldtexture.png
 1	textures/m3h/entities/tornadotexture.png
 2	textures/mb/entities/
 5	textures/mechmonstrosity/entities/
@@ -25284,7 +25434,10 @@
 7	thrust_windup
 2	thunder
 1	thunder: kind {} near {} far {} -> heard after {} ticks, volume {}, pitch {}
+1	thunder_storm
+1	thunderfall
 1	thunderhead_spire
+1	thundershot
 1	thunderstruck
 4	thx
 4	tick
@@ -25748,6 +25901,7 @@
 2	trigger
 3	triggered_enemy_spawn
 1	triple
+1	triple_slam
 6	triune_sweep
 1	trophies
 1	trophies_all.png
@@ -25971,7 +26125,7 @@
 45	unchecked
 4	uncommon
 1	uncommon_material
-80	undefined
+84	undefined
 1	under a minute
 1	under_roost
 1	underside
@@ -26279,7 +26433,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-90	walk
+91	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -26393,6 +26547,7 @@
 1	we made it
 1	we're
 2	weak
+1	weak_thunderbolt
 7	weakness
 5	weapon
 3	weapon.
@@ -27134,8 +27289,9 @@
 2	zamtrioswildassault
 3	zap
 4	zealot
+1	zigzag
 1	zilla
-9	zinogre
+7	zinogre
 2	zinogre.animation.json
 2	zinogre.geo.json
 1	zinogre_enraged
