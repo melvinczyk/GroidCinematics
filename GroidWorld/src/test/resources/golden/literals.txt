@@ -1,4 +1,4 @@
-921	
+1003	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2896,7 +2896,7 @@
 1	Dead Horn
 8	Death
 3	DeathBudget
-3	DeathTime
+4	DeathTime
 2	DebrisCycloneCooldownTicks
 3	DeceasedCombatParticipants
 1	Decline
@@ -4082,7 +4082,7 @@
 1	Hurt, and still here. That's the hard part.
 1	Hurt. And I'm good at holding it. It's the glow, it traps heat.
 1	HurtByTimestamp
-1	HurtTime
+2	HurtTime
 3	I
 1	I admire the commitment.
 1	I already brought 
@@ -6810,7 +6810,7 @@
 1	UNMEASURED
 2	UNREACHED
 1	UNWIRED
-2	UUID
+3	UUID
 1	Ultimate move
 1	Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).
 2	Un-Doozy
@@ -8569,6 +8569,7 @@
 1	alexscaves:
 1	alexscaves:acid
 1	alexscaves:boundroid
+1	alexscaves:corrodent
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:ferrouslime
 1	alexscaves:fissile_core|minecraft:magma_cream
@@ -8582,6 +8583,7 @@
 1	alexscaves:luxtructosaurus_roar
 1	alexscaves:luxtructosaurus_stomp
 2	alexscaves:luxtructosaurus_summon
+2	alexscaves:magnetron
 2	alexscaves:metal_barrel
 1	alexscaves:mine_guardian_scan
 1	alexscaves:nuclear_explosion_ringing
@@ -8608,8 +8610,11 @@
 3	alexscaves:tremorzilla_stomp
 1	alexscaves:tremorzilla_stomp_attack
 1	alexscaves:tremorzilla_tail_attack
+1	alexscaves:underzealot
 1	alexscaves:waste_drum
+1	alexscaves:watcher
 1	alexsmobs
+1	alexsmobs:guster
 1	alexsmobs:rocky_roller
 2	alexsmobs:void_worm
 6	alive
@@ -9255,10 +9260,12 @@
 3	aqua
 1	aqua_affinity
 1	aquamirae:
+1	aquamirae:tortured_soul
 2	arachne
 4	arbiter
 1	arbitrary
 2	arc
+1	arc_line
 2	arc_spider
 1	arch_brave
 1	arch_grimoray
@@ -9270,7 +9277,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-10	archaion
+13	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -9502,7 +9509,7 @@
 2	asshole
 2	assists
 1	assume
-7	asterion
+12	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -10158,6 +10165,7 @@
 2	batle
 2	battel
 2	battery
+1	battery_line
 1	battl
 7	battle
 1	battle mode: turned down 
@@ -10300,6 +10308,7 @@
 3	believer
 3	bell_ringer
 4	bellow
+1	bellows_forge
 2	belly
 3	belly_flop_end
 3	belly_flop_mega_crash
@@ -10610,6 +10619,7 @@
 3	bolt
 1	bolt_fast
 1	bombardier
+1	bombers_bearer
 1	bond
 1	bond_
 1	bond_adores
@@ -10617,6 +10627,8 @@
 1	bond_coat
 1	bond_exposed
 1	bond_friendly
+1	bond_lean
+1	bond_mark
 30	bone
 1	bone 
 2	bone2
@@ -10924,7 +10936,9 @@
 2	bye bye
 1	byebye
 1	bygonenether:corpor
+1	bygonenether:wex
 1	bygonenether:wither_skeleton_knight
+1	bygonenether:wraither
 1	bypasses_bloodglass
 1	bypasses_hurt_time
 2	c
@@ -10954,6 +10968,7 @@
 1	cage
 2	cairn_chest
 1	cairn_pack
+1	cairn_rite
 4	cairnbearer
 2	cake
 1	calcite
@@ -11066,6 +11081,7 @@
 1	carol
 1	carrie
 5	carried
+1	carried_dead
 7	carry
 1	carry on
 1	carry's
@@ -11093,6 +11109,7 @@
 1	cataclysm:blast_dust_
 1	cataclysm:blood_clot
 2	cataclysm:death_laser
+1	cataclysm:elite_draugr
 4	cataclysm:emp_activated
 5	cataclysm:flame_burst
 1	cataclysm:harbinger_charge
@@ -11109,7 +11126,8 @@
 4	cataclysm:ignis_earthquake
 1	cataclysm:ignis_hurt
 1	cataclysm:ignis_shield_break
-5	cataclysm:kobolediator
+6	cataclysm:kobolediator
+1	cataclysm:koboleton
 1	cataclysm:laser_gatling|cataclysm:the_incinerator|minecraft:end_rod
 1	cataclysm:leviathan_defeat
 1	cataclysm:leviathan_hurt
@@ -11258,6 +11276,7 @@
 26	channel
 1	channeling
 1	chaos
+1	chaos_seal
 4	chaos_spawner
 1	charcoal_block
 45	charge
@@ -11687,6 +11706,7 @@
 1	contact, fireballs and lasers. 1.0 means phase 2 deals the same
 1	contactDamageEnabled
 1	contactKnockback
+1	contagion
 2	container
 2	containment_prowler
 1	continue
@@ -11712,7 +11732,7 @@
 1	coopScaling
 2	coordinates
 1	coords
-9	copper
+13	copper
 3	copper_monstrosity
 2	copper_reanimate
 2	coppersmith
@@ -12844,7 +12864,7 @@
 1	drake_shatter
 1	drake_sting
 1	drake_stream
-7	draugr
+11	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -12901,6 +12921,7 @@
 7	drown
 1	drowned_summoner_scroll
 4	drowning
+1	druids_roots
 1	drum
 1	drumRange
 17	drummer
@@ -12941,8 +12962,13 @@
 1	dungeonnowloading:fairkeeper_ouros_cannon_shoot
 1	dungeonnowloading:fairkeeper_ouros_shoot_vertex_domain
 1	dungeonnowloading:fairkeeper_serpent_caller|minecraft:fire_charge
+2	dungeonnowloading:garhold
 1	dungeonnowloading:hollow
+1	dungeonnowloading:scuttle
+1	dungeonnowloading:sealed_chaos
+1	dungeonnowloading:spawner_carrier
 1	dungeonnowloading:vertex_bow|minecraft:spectral_arrow
+1	dungeonnowloading:whimper
 1	dungeonsdelight:rotten_zombie
 1	dunk
 1	dunno
@@ -13007,7 +13033,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-6	dwemer
+11	dwemer
 1	dwemer_
 1	dwemer_axe
 1	dwemer_dagger
@@ -13096,13 +13122,15 @@
 1	eeeabsmobs:guardian_laser.shoot
 1	eeeabsmobs:immortal
 2	eeeabsmobs:immortal_archer
-4	eeeabsmobs:immortal_executioner
-1	eeeabsmobs:immortal_knight
+5	eeeabsmobs:immortal_executioner
+2	eeeabsmobs:immortal_knight
 1	eeeabsmobs:immortal_mage
+1	eeeabsmobs:immortal_shaman
 1	eeeabsmobs:immortal_warrior
 1	eeeabsmobs:infrared_ray.target_lock
 3	eeeabsmobs:nameless_guardian
 3	eeeabsmobs:realm_warden
+1	eeeabsmobs:relic_observer
 1	eeeabsmobs:skyfall_hammer|minecraft:anvil
 1	eel
 3	effect
@@ -13347,6 +13375,7 @@
 1	enemie
 2	enemies
 2	enemy
+1	enemyexpansion:scorpion
 13	enforcer
 2	enforcer_
 1	enforcer_barrage
@@ -13784,6 +13813,7 @@
 1	executing
 2	execution
 1	executionerhurt
+1	executioners_table
 2	exile_wing_animation
 1	exist are ignored, so entries for other overhauls are harmless. The
 2	exit
@@ -13903,6 +13933,7 @@
 47	facing_target
 10	fact
 2	fact2
+1	factory_line
 1	facts
 1	fade_1
 1	fade_2
@@ -13946,6 +13977,7 @@
 1	fallingstar
 2	fallout_fly
 2	fallout_incarnation
+1	fallout_swarm
 1	fallow
 7	false
 2	fam
@@ -14493,7 +14525,8 @@
 1	frostmaw
 1	frostvein
 1	froze
-7	frozen
+10	frozen
+1	frozen_chains
 1	fuck
 1	fuck off
 1	fuckin
@@ -14504,6 +14537,7 @@
 1	fullNSegments
 5	fullscreen.vert
 4	fume
+1	fume_gunners
 1	fumes
 1	fun
 1	fun fact
@@ -14513,6 +14547,7 @@
 2	funny
 1	furthest
 1	fury
+1	fuse_train
 1	fw_caligan
 1	fwoosh
 10	fx
@@ -15121,8 +15156,10 @@
 2	grave_chill
 4	grave_construct
 2	gravel
+1	gravel_anvil
 2	graves
 1	graveyard
+1	graveyard:wraith
 15	gravitic_upheaval
 1	gravity
 1	gravityAuraEnabled
@@ -15423,21 +15460,25 @@
 1	groidcinematics:antarchy_kraken_phase_two_damage
 1	groidcinematics:antarchy_kraken_phase_two_flying_speed
 1	groidcinematics:antarchy_kraken_phase_two_speed
-1	groidcinematics:antarchy_manticore
+2	groidcinematics:antarchy_manticore
 1	groidcinematics:antarchy_mantis
 1	groidcinematics:antarchy_nightmare
 1	groidcinematics:antarchy_queen
-1	groidcinematics:antarchy_spit_bug
+2	groidcinematics:antarchy_spit_bug
 1	groidcinematics:antarchy_springbug
 1	groidcinematics:antarchy_stratoshark
 1	groidcinematics:antarchy_thoraxis
+2	groidcinematics:arc_spider
 1	groidcinematics:aspis_twin_shield
 3	groidcinematics:asterion_minotaur
 1	groidcinematics:azazel_fx
 1	groidcinematics:battleview
 1	groidcinematics:bell_ringer
 1	groidcinematics:blistered_brute
+1	groidcinematics:brass_roller
 3	groidcinematics:brave
+1	groidcinematics:bronze_cicada
+1	groidcinematics:cairnbearer
 1	groidcinematics:called_thing
 1	groidcinematics:caravan_chariot
 6	groidcinematics:cf_agony_flames
@@ -15502,19 +15543,23 @@
 2	groidcinematics:ck_light_locator_locate1
 2	groidcinematics:ck_light_locator_locate2
 1	groidcinematics:ck_pale_deeps
+1	groidcinematics:coffer_mimic
 1	groidcinematics:coil_wisp
 1	groidcinematics:copper_reanimate
 1	groidcinematics:coppersmith
 1	groidcinematics:cosmic_flame
+1	groidcinematics:crucible_guardian
 3	groidcinematics:deepslate_sentinel
 1	groidcinematics:devourer_head
 2	groidcinematics:dino_torvosaurus
 3	groidcinematics:dirge_drummer
 1	groidcinematics:distortion_orb
+1	groidcinematics:dwarven_bellows
 1	groidcinematics:exo_geometry_effect
 1	groidcinematics:exo_hologram
 1	groidcinematics:exo_projectile
 1	groidcinematics:exo_stellar_mech
+1	groidcinematics:fallout_fly
 1	groidcinematics:ferrous_hound
 1	groidcinematics:frost_seer
 1	groidcinematics:gem_copy
@@ -15522,6 +15567,7 @@
 2	groidcinematics:grimoray
 1	groidcinematics:groidcinematics_paimon_trophy[facing=south]
 3	groidcinematics:haunter
+1	groidcinematics:hazmat_trooper
 1	groidcinematics:heaving_ground_effect
 4	groidcinematics:hierophant
 1	groidcinematics:ice_spike_marker
@@ -15557,6 +15603,7 @@
 2	groidcinematics:leivekilth
 1	groidcinematics:leivekilth_part
 1	groidcinematics:leivekilth_tail
+1	groidcinematics:lodestone_shulker
 1	groidcinematics:lord_of_gehinnom
 1	groidcinematics:lothric
 6	groidcinematics:m3h_amphibianambient
@@ -15591,12 +15638,20 @@
 2	groidcinematics:m3h_wind
 8	groidcinematics:m3h_zam_damage
 6	groidcinematics:m3h_zamroar
-1	groidcinematics:magma_watcher
+2	groidcinematics:magma_watcher
+1	groidcinematics:maze_scorpion
 1	groidcinematics:mb_copper_monstrosity
+3	groidcinematics:mb_draugr
 1	groidcinematics:mb_draugr_archer
+1	groidcinematics:mb_draugr_scourge
+1	groidcinematics:mb_draugr_wight
 1	groidcinematics:mb_dwarven_sphere
+1	groidcinematics:mb_dwarven_spider
+1	groidcinematics:mb_dwarven_spider_guardian
 1	groidcinematics:mb_flame_atronach
 1	groidcinematics:mb_infernal_draugr
+1	groidcinematics:mb_oil_engineer
+1	groidcinematics:mb_skeleton_warrior
 2	groidcinematics:mech_a01fire
 2	groidcinematics:mech_a01hit
 2	groidcinematics:mech_a01hit02
@@ -15623,6 +15678,7 @@
 3	groidcinematics:mutant_soul_skeleton
 3	groidcinematics:mutant_soul_zombie
 1	groidcinematics:nightlord
+1	groidcinematics:nuclear_slime
 2	groidcinematics:occultore
 8	groidcinematics:paimon
 1	groidcinematics:paimon.beam
@@ -15644,22 +15700,27 @@
 1	groidcinematics:pale_soul_rider
 1	groidcinematics:pale_soul_rider_knight
 1	groidcinematics:penitent
-1	groidcinematics:pressure_junction
+2	groidcinematics:pressure_junction
 2	groidcinematics:rakoth
 1	groidcinematics:rakoth_part
 1	groidcinematics:rakoth_tail
+1	groidcinematics:repulsor
+1	groidcinematics:resonant_custodian
 2	groidcinematics:rhyza
 1	groidcinematics:rhyza_part
 1	groidcinematics:rhyza_tail
+1	groidcinematics:rod_sentry
 2	groidcinematics:rune_
-1	groidcinematics:sarcophagus_bearer
+2	groidcinematics:sarcophagus_bearer
 1	groidcinematics:scroll_binder
 1	groidcinematics:seeping
 1	groidcinematics:seraph
+1	groidcinematics:shackled
 1	groidcinematics:shaders/entropy/
 1	groidcinematics:shock_cube
 1	groidcinematics:shock_cube$
 1	groidcinematics:shockwave
+1	groidcinematics:shriekwing
 1	groidcinematics:shy_guy
 2	groidcinematics:skrythe
 1	groidcinematics:skrythe_part
@@ -15670,10 +15731,15 @@
 1	groidcinematics:slb.te.music.
 1	groidcinematics:slopstrocity
 1	groidcinematics:sm_darkcreeper
+1	groidcinematics:sm_desertspider
+1	groidcinematics:sm_gravelcreeper
 1	groidcinematics:sm_icewitch
+1	groidcinematics:sm_icyenderman
+1	groidcinematics:sm_implodingcreeper
 1	groidcinematics:sm_potionslime
 1	groidcinematics:sm_snowcreeper
 1	groidcinematics:smashed_ground_effect
+1	groidcinematics:snowflake_spider
 1	groidcinematics:soul_clerk
 1	groidcinematics:soul_clone
 1	groidcinematics:soul_fx
@@ -15686,6 +15752,8 @@
 1	groidcinematics:sound_mine
 1	groidcinematics:sound_shere
 3	groidcinematics:standard_bearer
+1	groidcinematics:stymphalian_harpy
+1	groidcinematics:sulfur_shellback
 1	groidcinematics:supercooled_orb
 1	groidcinematics:tar_slug_marker
 1	groidcinematics:textures/ck/entities/creaking_eyes.png
@@ -15746,13 +15814,14 @@
 8	groidcinematics:um_entity.zinogre.idle
 1	groidcinematics:um_great_jagras
 1	groidcinematics:veilkeeper
+1	groidcinematics:verdigris_mite
 2	groidcinematics:viewdummy
 1	groidcinematics:voice.azazel.blip
 1	groidcinematics:volatile_glob
 1	groidcinematics:war_banner
 1	groidcinematics:weaver
 2	groidcinematics:whettled
-3	groidcinematics:wight
+4	groidcinematics:wight
 2	groidcinematics:winged
 1	groidcinematics:wisp
 1	groidcinematics:yellow_lightning_marker
@@ -15907,6 +15976,7 @@
 1	gun_damage
 1	gunpowder
 2	gust
+1	gust_and_dust
 2	guy
 1	gve
 1	gvie
@@ -16039,6 +16109,7 @@
 2	harm
 2	harmless
 1	harmless, mostly
+1	harpy_battery
 1	harsher run without changing the per-player figure.
 1	harvest
 6	has
@@ -16307,6 +16378,7 @@
 1	hercules_beetle_obliteration
 1	hercules_fracture
 1	hercules_gale
+1	herd
 12	here
 2	hermano
 2	herobrine
@@ -16837,7 +16909,11 @@
 1	ill pick it up myself
 1	ill pick up
 1	illageandspillage
+1	illageandspillage:beeper
+1	illageandspillage:chagrin_sentry
 1	illageandspillage:entity.engineer.beeper.beep
+1	illageandspillage:factory
+1	illageandspillage:poker
 1	illuminate
 2	ily
 1	ily bro
@@ -16882,6 +16958,7 @@
 1	impaling
 1	imperial_halo_barrage
 1	impersonate
+1	imploder
 2	impression
 80	in
 1	in 
@@ -17569,6 +17646,7 @@
 1	known
 1	kobold
 1	kobolediator
+1	kobolediators_court
 24	kom
 1	kombat
 1	kotm
@@ -17977,6 +18055,7 @@
 14	legendary_monsters:annihilation_laser_charge
 7	legendary_monsters:annihilation_pursuer
 2	legendary_monsters:beheaded_knight
+1	legendary_monsters:bomber
 1	legendary_monsters:corrupted_soul|minecraft:redstone_torch
 1	legendary_monsters:dagger_throw
 1	legendary_monsters:dune_sentinel
@@ -18267,6 +18346,7 @@
 1	lod_spin
 1	lod_step
 1	lod_warn_archaics
+1	lodestone_battery
 2	lodestone_gladiator
 2	lodestone_shulker
 1	log
@@ -18659,7 +18739,7 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-6	magnetic
+10	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
 1	magnetic_caves_ambience_mood
@@ -19136,6 +19216,7 @@
 4	middle_breath
 1	mide
 1	might
+1	mimic_spring
 9	min
 1	minGroup
 3	minPact
@@ -19363,7 +19444,7 @@
 5	minecraft:glitter_
 6	minecraft:glitter_4
 7	minecraft:glow
-2	minecraft:gold_block
+3	minecraft:gold_block
 3	minecraft:grove
 1	minecraft:hopper
 1	minecraft:hunger:4
@@ -19402,9 +19483,12 @@
 14	minecraft:lava
 1	minecraft:lukewarm_ocean
 2	minecraft:lush_caves
+1	minecraft:magma_block
 6	minecraft:mangrove_swamp
 3	minecraft:meadow
+1	minecraft:mining_fatigue:3
 1	minecraft:mob_spawner
+1	minecraft:moss_block
 1	minecraft:nautilus
 3	minecraft:nether_wastes
 2	minecraft:oak_stairs[facing=east,half=top]
@@ -19414,6 +19498,7 @@
 21	minecraft:overworld
 27	minecraft:particle.soul_escape
 1	minecraft:plains
+1	minecraft:poison:3
 1	minecraft:poison:4
 2	minecraft:ravager
 2	minecraft:redstone_block
@@ -19450,6 +19535,7 @@
 2	minecraft:warden
 1	minecraft:warm_ocean
 1	minecraft:waxed_copper_block
+1	minecraft:weakness:3
 1	minecraft:weakness:4
 1	minecraft:weather.rain
 1	minecraft:white_ash
@@ -19623,6 +19709,7 @@
 1	mortar_shell
 1	moss
 1	moss_block
+1	moss_coat
 1	moss_python
 2	mossbound_aptrgangr
 1	mossiness
@@ -19959,13 +20046,17 @@
 4	netherexp
 1	netherexp:
 1	netherexp:apparition
+1	netherexp:banshee
 1	netherexp:banshee=2
+1	netherexp:carcass
+1	netherexp:ecto_slab
 2	netherexp:gold_glimmer
 1	netherexp:red_smoke
 3	netherexp:small_soul_fire_flame
 1	netherexp:soul_ember
 1	netherexp:stacked_bones
-1	netherexp:vessel
+1	netherexp:stampede
+2	netherexp:vessel
 1	netherfused_gem
 5	netherite
 1	netherite monstrosity
@@ -20339,6 +20430,7 @@
 1	obliterator_wake
 1	obliterator_wake_short
 2	observer_array
+1	observer_spot
 1	obsidian
 218	obstacle_detection
 10	occultore
@@ -20380,6 +20472,7 @@
 1	oi oi
 2	oil_drop
 2	oil_engineer
+1	oil_fire
 20	ok
 1	ok  
 10	okay
@@ -20493,8 +20586,9 @@
 1	opens 
 1	operation
 1	opinion
+1	opposing_force:dicer
 1	opposing_force:slug
-1	opposing_force:volt
+2	opposing_force:volt
 2	options
 3	opus
 2	or
@@ -20959,6 +21053,7 @@
 2	poisoned
 1	poisonous_potato
 2	poke
+1	polarity
 2	polarized_prowler
 1	polished_mazesteel
 1	polished_mazesteel_slab
@@ -22108,7 +22203,7 @@
 3	salvo
 1	sample
 1	samurai
-11	sanctum
+15	sanctum
 2	sanctumEnvoyChanceMultiplier
 2	sanctumEnvoyCooldownMinutes
 1	sanctums
@@ -22193,6 +22288,7 @@
 1	scorpion_venom_pool
 1	scorpion_whip_blacklist
 1	scorpion_whip_immune
+1	scourge_pack
 1	scout_back
 1	scout_door
 1	scout_front30
@@ -22467,6 +22563,7 @@
 2	shownNight
 1	shred
 8	shriek
+1	shriek_spotters
 2	shriekwing
 2	shrine
 1	shrines
@@ -22538,6 +22635,11 @@
 1	sizeLife
 1	size_changing_immune
 4	skarrier_mobs
+1	skarrier_mobs:carniflore
+1	skarrier_mobs:gadlisk
+1	skarrier_mobs:viruleon
+1	skarrier_mobs:wisper
+1	skarrier_mobs:zombiflore
 4	skarrn
 1	skarrn-mobs.toml
 1	skarrn.configuration.lairs
@@ -22934,6 +23036,7 @@
 3	snow
 1	snow_carry
 2	snow_queen
+1	snow_spotters
 1	snowball
 1	snowflake_hand_particle
 1	snowflake_particle
@@ -23222,6 +23325,7 @@
 3	spawned
 1	spawned 
 1	spawned boss: one already in the world keeps its current health and
+1	spawner_raise
 1	spawnfx_ambient
 1	spawnfx_angry2
 1	spawnfx_angry3
@@ -23280,6 +23384,7 @@
 1	sphere_wall
 1	spider
 1	spider_eye
+1	spider_pack
 4	spider_queen
 7	spike
 1	spike_four
@@ -23393,6 +23498,7 @@
 4	stall
 1	stalwart
 1	stamp
+1	stampede_pack
 3	stance
 1	stanch
 8	stand
@@ -23475,6 +23581,7 @@
 1	stay with me
 1	stay with me forever
 4	steal
+1	steam_anvil
 4	steam_ballista
 2	steam_breath
 1	steam_particle
@@ -23499,6 +23606,7 @@
 1	still>slump
 16	sting
 2	sting_dive
+1	sting_line
 4	stinger
 1	stinger_dive
 1	stinky_repelled_hostiles
@@ -23516,7 +23624,7 @@
 2	stone_bricks
 4	stone_crack
 2	stone_hoe
-4	stone_labyrinth
+9	stone_labyrinth
 1	stone_pickaxe
 1	stone_shovel
 2	stone_sword
@@ -23704,6 +23812,7 @@
 1	sumthin
 6	sun
 1	sun_spirit
+1	sun_spotters
 1	sunbird
 1	sundae
 1	sunder
@@ -24797,6 +24906,8 @@
 1	the_nether/inferno
 4	the_obliterator
 1	the_prowler
+1	the_rite
+1	the_song
 1	the_twilight
 1	the_wither_origin
 1	thedragan
@@ -25051,7 +25162,7 @@
 2	token_type_ids
 3	told
 2	toll
-6	tomb
+10	tomb
 1	tomb_guard
 1	tomb_mummy
 2	tomorrow
@@ -25147,7 +25258,7 @@
 6	tower
 2	tower_attack
 1	town
-7	toxic
+10	toxic
 1	toxic_caves_ambience
 1	toxic_caves_ambience_additions
 1	toxic_caves_ambience_mood
@@ -25407,8 +25518,13 @@
 3	twenty
 2	twilight
 2	twilightforest
+1	twilightforest:fire_beetle
+1	twilightforest:maze_slime
+1	twilightforest:minotaur
 1	twilightforest:naga_trophy[rotation=8]
+1	twilightforest:skeleton_druid
 1	twilightforest:twilight_forest
+1	twilightforest:winter_wolf
 2	twin
 2	twin_cross
 1	twin_crush
@@ -25939,6 +26055,7 @@
 1	watcha
 2	watcher
 1	watcher_enforcer
+1	watchers_lamp
 9	water
 1	water breathing
 3	water bucket
@@ -26032,6 +26149,7 @@
 1	west_to_southwest
 2	wet
 1	wether
+1	wex_chorus
 1	wh
 1	whaddup
 22	what
@@ -26383,6 +26501,7 @@
 1	wispe
 1	wisped
 2	wisper
+1	wisper_spot
 1	wispi
 1	wispie
 1	wispo
@@ -26422,6 +26541,7 @@
 2	wolf_growl
 2	wolf_howl
 2	wolf_hurt
+1	wolf_pack
 1	wolf_play
 1	wolf_sigh
 1	wolf_step
@@ -26486,6 +26606,8 @@
 2	wraith_mace
 1	wraith_slash_trail
 5	wraith_smoke
+1	wraith_spot
+1	wraither_raise
 1	wrapped
 1	wrath
 1	write
@@ -26532,7 +26654,7 @@
 2	yaw_steps
 1	yay
 8	ydtwo
-1	ydtwo:flame_construct
+2	ydtwo:flame_construct
 4	ydtwo:twisted_warden
 4	ydtwo:twisted_warden.mouth_open
 6	ydtwo:twisted_warden.soul_echoes
