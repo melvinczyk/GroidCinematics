@@ -85,6 +85,7 @@ public final class Temper {
     }
 
     private static void think(Mob m) {
+        if (com.groid.cinematics.added.beast.Hunt.away(m)) return;   // fleeing to its den or asleep there: the Hunt has it
         BlockPos home = m.getPersistentData().contains(HOME) ? BlockPos.of(m.getPersistentData().getLong(HOME)) : null;
         if (unstick(m, home)) return;
         if (progress(m, home)) return;

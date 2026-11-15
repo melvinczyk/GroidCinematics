@@ -4,7 +4,9 @@
 Templates over a beast's bone roles (tools/gen_beast_anims.py ROLES; a role `root` is the model's top bone, so a whole beast can lie on its side even where
 its legs hang off the root and not the body). Written into the beast's own animation file by gen_beast_anims.py for every role marked `hunt=True`.
 
-Unlike the attack templates these are authored in **real seconds** (no FLOW): the Hunt layer plays them at speed 1, not at the procedure TEMPO.
+Unlike the attack templates these are authored in **real seconds** (no FLOW). One-shots play on the beast's procedure controller at its TEMPO (role
+`tempo`, 1.7 for M3H and Unnamed), so their files are stretched by it and play in game at the authored length; loops play on the movement controller
+at 1 (or a limp at its walking pace), unstretched.
 
 One-shots: g_flinch_front, g_flinch_left, g_flinch_right, g_flinch_rear, g_head_toss, g_break_reel, g_stagger, g_knockdown (ends lying, held),
 g_get_up (from lying), g_enrage_roar, g_flee_start, g_rest_down (ends resting, held), g_wake (from resting), g_last_stand, g_death (ends dead, held).
@@ -16,7 +18,7 @@ Left bones sit at +x in these models.
 import math
 
 from gen_kotm_anims import A, R  # noqa: F401
-from gen_beast_anims import env, UP, DN, side_bones
+from gen_beast_anims import env, UP, DN, side_bones, g_gait
 
 
 def legs(r):
@@ -354,6 +356,13 @@ def h_death(r, L=2.2):
 
 def h_limp(r, L, hurt_front, hurt_side, amp=1.0):
     """A walk that spares one leg: it barely touches down, the step is short and quick, the body drops onto the good legs and the head bobs on it."""
+    if r.get('walk'):   # planted feet (gen_beast_anims.g_gait): the good legs carry it, the bad one dabs
+        spare = r.get(('arm' if hurt_front else 'leg') + ('L' if hurt_side < 0 else 'R')) if r['kind'] == 'quad' or not hurt_front else None
+        a = g_gait(r, L, fwd=1.0, speed=r['walk'] * (1.6 if amp > 1 else 0.8), beta=0.5 if amp > 1 else 0.62, spare=spare)
+        S = r['S']
+        a.rot(trunk(r), lambda t: R((3 if hurt_front else -3) * amp, 0, -hurt_side * 5 * amp))
+        a.rot(r.get('neck'), lambda t: R(10 * amp + 8 * amp * max(0.0, math.sin(4 * math.pi * t / L + 0.4)), 0, 0))
+        return flat_paws(a, r)
     a = A(L, loop=True)
     S = r['S']
     w = lambda t: 2 * math.pi * t / L
@@ -404,7 +413,7 @@ CLIPS = {
     'g_knockdown': h_knockdown, 'g_get_up': h_get_up, 'g_enrage_roar': h_enrage_roar, 'g_flee_start': h_flee_start,
     'g_rest_down': h_rest_down, 'g_wake': h_wake, 'g_last_stand': h_last_stand, 'g_death': h_death,
 }
-HELD = {'g_knockdown', 'g_rest_down', 'g_death'}   # end posed: hold_on_last_frame
+HELD = {'g_death'}   # end posed: hold_on_last_frame (knockdown and rest hand over to their loops on the movement controller)
 
 LOOPS = {
     'g_down_struggle': h_down_struggle, 'g_sleep': h_sleep, 'g_bleed_idle': h_bleed_idle,
@@ -412,3 +421,201 @@ LOOPS = {
     'g_limp_hind_l': lambda r: h_limp(r, r['WL'] * 1.15, False, -1), 'g_limp_hind_r': lambda r: h_limp(r, r['WL'] * 1.15, False, 1),
     'g_limp_run': lambda r: h_limp(r, r['WL'] * 0.75, False, -1, amp=1.35),
 }
+
+
+# ------------------------------------------------------------------------------------------------------------------- the hunt's ways of moving
+
+def h_prowl(r, L):
+    """Stalking its quarry in a fight: low, shoulders rolling, head level and forward, a slow deliberate stride (loop)."""
+    if r.get('walk'):
+        return flat_paws(g_gait(r, L, fwd=1.0, speed=r['walk'] * 0.6, beta=0.68, lift=0.8, crouch=1.0), r)
+    a = A(L, loop=True)
+    S = r['S']
+    w = lambda t: 2 * math.pi * t / L
+    for bone, low, s, front in legs(r):
+        ph = (0.0 if (front == (s < 0)) else math.pi) if r['kind'] == 'quad' else (0.0 if s < 0 else math.pi)
+        a.rot(bone, lambda t, ph=ph: R(-20 * math.sin(w(t) + ph), 0, 0))
+        a.rot(low, lambda t, ph=ph: R(18 + 24 * max(0.0, math.sin(w(t) + ph)) ** 1.2))
+        a.pos(bone, lambda t, ph=ph: R(0, 0.8 * S * max(0.0, math.sin(w(t) + ph)) ** 1.5, 0))
+    a.pos(torso(r), lambda t: R(0, -1.6 * S - 0.3 * S * math.cos(2 * w(t)), 0))
+    a.rot(torso(r), lambda t: R(0, 0, 2.5 * math.sin(w(t))))
+    a.rot(r.get('neck'), lambda t: R(12, 3 * math.sin(w(t)), 0))
+    a.rot(r.get('head'), lambda t: R(-10 - 1.5 * math.sin(2 * w(t)), 0, 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-4, 7 * math.sin(w(t) - 0.8 - i * 0.6), 0))
+    return flat_paws(a, r)
+
+
+def h_circle(r, L, s):
+    """Walking an arc round its quarry (s 1: turning right): the spine bent into the turn, the head turned in on the quarry, the inside legs short (loop)."""
+    if r.get('walk'):
+        a = g_gait(r, L, fwd=1.0, turn=0.35 * s, speed=r['walk'], beta=0.62)
+        a.rot(r.get('body'), lambda t: R(0, -s * 10, -s * 4))
+        a.rot(r.get('neck'), lambda t: R(6, -s * 26, 0))
+        a.rot(r.get('head'), lambda t: R(-4, -s * 14, 0))
+        return flat_paws(a, r)
+    a = A(L, loop=True)
+    S = r['S']
+    w = lambda t: 2 * math.pi * t / L
+    for bone, low, ls, front in legs(r):
+        ph = (0.0 if (front == (ls < 0)) else math.pi) if r['kind'] == 'quad' else (0.0 if ls < 0 else math.pi)
+        inside = ls == s
+        k = 0.7 if inside else 1.15
+        a.rot(bone, lambda t, ph=ph, k=k: R(-22 * k * math.sin(w(t) + ph), s * 6 * math.sin(w(t) + ph), 0))
+        a.rot(low, lambda t, ph=ph: R(26 * max(0.0, math.sin(w(t) + ph)) ** 1.2))
+        a.pos(bone, lambda t, ph=ph: R(0, 1.0 * S * max(0.0, math.sin(w(t) + ph)) ** 1.5, 0))
+    a.pos(torso(r), lambda t: R(0, -0.6 * S - 0.4 * S * math.cos(2 * w(t)), 0))
+    a.rot(r.get('body'), lambda t: R(0, -s * 10, -s * 4))
+    a.rot(r.get('hips'), lambda t: R(0, s * 8, 0))
+    a.rot(r.get('neck'), lambda t: R(6, -s * 26, 0))
+    a.rot(r.get('head'), lambda t: R(-4, -s * 14, 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-2, s * (10 + 6 * i) + 5 * math.sin(w(t) - 0.8 - i * 0.6), 0))
+    return flat_paws(a, r)
+
+
+def h_gallop(r, L):
+    """A bounding run: both forelegs reach together, then both hind legs drive, the back flexes and stretches, the head low and steady (loop)."""
+    if r.get('walk'):
+        a = g_gait(r, L, fwd=1.0, speed=r['walk'] * GALLOP_K, beta=0.38, lift=1.4, bound=True)
+        S = r['S']
+        w = lambda t: 2 * math.pi * t / L
+        a.pos(trunk(r), lambda t: R(0, 1.2 * S * max(0.0, math.sin(w(t) - 0.6)), 0))
+        a.rot(r.get('body'), lambda t: R(6 * math.sin(w(t)), 0, 0))
+        a.rot(r.get('hips'), lambda t: R(-8 * math.sin(w(t)), 0, 0))
+        return flat_paws(a, r)
+    a = A(L, loop=True)
+    S = r['S']
+    w = lambda t: 2 * math.pi * t / L
+    for bone, low, s, front in legs(r):
+        ph = (0.0 if front else math.pi * 0.9) + (0.25 if s > 0 else 0.0)
+        a.rot(bone, lambda t, ph=ph, f=front: R(-(38 if f else 34) * math.sin(w(t) + ph), 0, 0))
+        a.rot(low, lambda t, ph=ph, f=front: R((40 if f else 30) * max(0.0, math.sin(w(t) + ph + 0.6)) ** 1.1))
+        a.pos(bone, lambda t, ph=ph: R(0, 1.6 * S * max(0.0, math.sin(w(t) + ph)) ** 1.3, 0))
+    a.pos(trunk(r), lambda t: R(0, 1.4 * S * max(0.0, math.sin(w(t) - 0.6)), 0))
+    a.rot(r.get('body'), lambda t: R(6 * math.sin(w(t)), 0, 0))
+    a.rot(r.get('hips'), lambda t: R(-8 * math.sin(w(t)), 0, 0))
+    a.rot(r.get('neck'), lambda t: R(10 - 6 * math.sin(w(t)), 0, 0))
+    a.rot(r.get('head'), lambda t: R(-6 + 5 * math.sin(w(t)), 0, 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-8 + 8 * math.sin(w(t) - 1.0 - i * 0.5), 0, 0))
+    return flat_paws(a, r)
+
+
+# ------------------------------------------------------------------------------------------------------------------- the hunt's attacks (quadrupeds)
+# hit fractions (of the clip's length) are in ATTACK_HITS: the kit's moves use them
+
+FLIP = 1
+TUCK = 40
+
+
+def h_flip_slam(r, L=2.0):
+    """The flip: it crouches, springs up and over in a forward flip, and slams down back-first on the spot ahead (hit 0.62)."""
+    a = A(L)
+    S = r['S']
+    crouch = lambda t: env(t, [(0, 0), (0.4, 1), (0.55, 0), (L, 0)])
+    rise = lambda t: env(t, [(0, 0), (0.5, 0), (0.85, 1), (1.12, 0.95), (1.25, 0), (L, 0)])
+    flip = lambda t: env(t, [(0, 0), (0.55, 0), (1.25, 1), (L, 1)])
+    land = lambda t: env(t, [(0, 0), (1.2, 0), (1.25, 1), (1.6, 0.6), (L, 0)])
+    cy = r.get('cy', 20 * S)   # the body's middle above the root's pivot (model px): the flip turns about it, not about the feet
+    th = lambda t: math.radians(360 * flip(t))
+    a.pos(trunk(r), lambda t: R(0, -2.0 * S * crouch(t) + 14 * S * rise(t) + cy * (1 - math.cos(th(t))), -3 * S * flip(t) + FLIP * cy * math.sin(th(t))))
+    a.rot(trunk(r), lambda t: R(360 * flip(t) * (1 if flip(t) < 0.999 else 0) + 0, 0, 0))
+    for bone, low, s, front in legs(r):
+        a.rot(bone, lambda t, f=front: R((-30 if f else 30) * rise(t) + 10 * land(t), 0, 0))
+        a.rot(low, lambda t: R(40 * crouch(t) + 30 * rise(t)))
+    a.rot(r.get('neck'), lambda t: R(20 * crouch(t) - 20 * rise(t) + 18 * land(t), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(36 * land(t)))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-20 * rise(t) + TUCK * env(t, [(0, 0), (0.6, 0), (0.95, -1), (1.08, -1), (1.16, 1), (1.45, 1), (1.7, 0), (L, 0)]) + 14 * land(t), 0, 0))   # tucked through the flip
+    return flat_paws(a, r)
+
+
+def h_double_slam(r, L=2.2):
+    """Rears up on its hind legs and brings both forepaws down, twice, the second harder (hits 0.45 and 0.78)."""
+    a = A(L)
+    S = r['S']
+    rear = lambda t: env(t, [(0, 0), (0.6, 1), (0.95, -0.4), (1.25, 0.9), (1.68, -0.6), (1.9, -0.4), (L, 0)])
+    a.rot(torso(r) if r.get('torso') else r.get('body'), lambda t: R(-28 * UP(rear(t)) + 6 * DN(rear(t)), 0, 0))
+    a.pos(torso(r), lambda t: R(0, 6 * S * UP(rear(t)) - 1.0 * S * DN(rear(t)), 1.5 * S * UP(rear(t))))
+    for bone, low, s, front in legs(r):
+        if front:
+            a.rot(bone, lambda t: R(-80 * UP(rear(t)) + 20 * DN(rear(t)), 0, 0))
+            a.rot(low, lambda t: R(-30 * UP(rear(t))))
+            a.pos(bone, lambda t: R(0, 6 * S * UP(rear(t)), 1.5 * S * UP(rear(t))))
+        else:
+            a.rot(bone, lambda t: R(18 * UP(rear(t)), 0, 0))
+            a.rot(low, lambda t: R(16 * UP(rear(t))))
+    a.rot(r.get('neck'), lambda t: R(-24 * UP(rear(t)) + 26 * DN(rear(t)), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(30 * DN(rear(t))))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(-10 * UP(rear(t)) + 12 * DN(rear(t)), 0, 0))
+    return flat_paws(a, r)
+
+
+def h_tail_slam(r, L=1.9):
+    """Turns its back, raises its tail high over itself and hammers it straight down behind (hit 0.62)."""
+    a = A(L)
+    S = r['S']
+    lift = lambda t: env(t, [(0, 0), (0.85, 1), (1.05, -0.8), (1.4, -0.5), (L, 0)])
+    a.rot(torso(r), lambda t: R(10 * UP(lift(t)) - 6 * DN(lift(t)), 0, 0))
+    a.pos(torso(r), lambda t: R(0, -1.4 * S * UP(lift(t)), 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R((55 + 20 * i) * UP(lift(t)) - (30 + 12 * i) * DN(lift(t)), 0, 0))
+    a.rot(r.get('hips'), lambda t: R(-12 * UP(lift(t)) + 8 * DN(lift(t)), 0, 0))
+    for bone, low, s, front in legs(r):
+        if not front:
+            a.rot(low, lambda t: R(24 * UP(lift(t))))
+    a.rot(r.get('neck'), lambda t: R(16 * UP(lift(t)), 0, 0))
+    a.rot(r.get('head'), lambda t: R(-8 * UP(lift(t)), 0, 0))
+    return flat_paws(a, r)
+
+
+def h_lunge_bite(r, L=1.3):
+    """Gathers itself and lunges, jaws wide, snapping at the end of the reach (hit 0.48)."""
+    a = A(L)
+    S = r['S']
+    c = lambda t: env(t, [(0, 0), (0.4, -1), (0.62, 1), (0.95, 0.5), (L, 0)])
+    a.pos(trunk(r), lambda t: R(0, -1.4 * S * DN(c(t)) + 1.0 * S * UP(c(t)), -6 * S * UP(c(t))))
+    for bone, low, s, front in legs(r):
+        a.rot(bone, lambda t, f=front: R(((-40 if f else 30) * UP(c(t))) + (8 if f else -8) * DN(c(t)), 0, 0))
+        a.rot(low, lambda t: R(30 * DN(c(t))))
+    a.rot(r.get('neck'), lambda t: R(10 * DN(c(t)) + 14 * UP(c(t)), 0, 0))
+    a.rot(r.get('head'), lambda t: R(-10 * UP(c(t)), 0, 0))
+    a.rot(r.get('jaw'), lambda t: R(48 * env(t, [(0, 0), (0.4, 1), (0.6, 1), (0.66, 0), (L, 0)])))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(10 * UP(c(t)), 0, 0))
+    return flat_paws(a, r)
+
+
+def h_claw_combo(r, L=1.9):
+    """Three rakes: left, right, then a heavy left from high (hits 0.32, 0.62, 0.95)."""
+    a = A(L)
+    S = r['S']
+    for s, keys in ((-1, [(0, 0), (0.18, 1), (0.32, -1), (0.45, 0), (0.75, 1.2), (0.95, -1.2), (1.2, -0.4), (L, 0)]),
+                    (1, [(0, 0), (0.35, 0), (0.48, 1), (0.62, -1), (0.8, 0), (L, 0)])):
+        arm, fore, leg, knee, arm2, leg2 = side_bones(r, s)
+        e = lambda t, k=keys: env(t, k)
+        a.rot(arm, lambda t, e=e, s=s: R(-75 * UP(e(t)) + 30 * DN(e(t)), s * 18 * DN(e(t)), -s * 20 * UP(e(t))))
+        a.rot(fore, lambda t, e=e: R(-40 * UP(e(t)) + 8 * DN(e(t))))
+        a.pos(arm, lambda t, e=e: R(0, 1.5 * S * UP(e(t)), 0))
+    sway = lambda t: env(t, [(0, 0), (0.3, -1), (0.6, 1), (0.95, -1.3), (L, 0)])
+    a.rot(torso(r), lambda t: R(6 * abs(sway(t)), 8 * sway(t), 5 * sway(t)))
+    a.rot(r.get('neck'), lambda t: R(8 * abs(sway(t)), 10 * sway(t), 0))
+    a.rot(r.get('jaw'), lambda t: R(20 * abs(sway(t))))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(0, -12 * sway(t), 0))
+    return flat_paws(a, r)
+
+
+GALLOP_K = 2.9   # the gallop's ground speed as a share of the walk (BeastGait.GALLOP_K)
+
+ATTACKS = {'g_flip_slam': h_flip_slam, 'g_double_slam': h_double_slam, 'g_tail_slam': h_tail_slam, 'g_lunge_bite': h_lunge_bite, 'g_claw_combo': h_claw_combo}
+ATTACK_HITS = {'g_flip_slam': 0.62, 'g_double_slam': 0.78, 'g_tail_slam': 0.55, 'g_lunge_bite': 0.48, 'g_claw_combo': 0.62}
+
+LOOPS.update({
+    'g_prowl': lambda r: h_prowl(r, r['WL'] * 1.4),
+    'g_circle_l': lambda r: h_circle(r, r['WL'] * 1.1, -1), 'g_circle_r': lambda r: h_circle(r, r['WL'] * 1.1, 1),
+    'g_gallop': lambda r: h_gallop(r, r['WL'] * 0.42),
+})
+CLIPS.update(ATTACKS)

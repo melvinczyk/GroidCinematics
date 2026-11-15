@@ -125,6 +125,7 @@ public final class BeastKit {
             }
         }
 
+        public String id() { return this.id; }
         public Def dmg(BeastDamage.Move v) { this.m = v; return this; }
         public Def a(double v) { this.a = v; return this; }
         public Def b(double v) { this.b = v; return this; }
@@ -246,6 +247,22 @@ public final class BeastKit {
         PACE.put(c, new int[] {Math.max(1, min / 4), Math.max(3, max / 4)});   // GROID 0.199: a quarter of 0.198's waits: it presses, move after move
     }
 
+    /** GROID: the Hunt interrupts the move playing (a flinch, a stagger): its blow never lands, the beast is free at once. */
+    public static void cancel(Mob mob) {
+        State s = STATES.get(mob);
+        if (s == null || s.run == null) return;
+        s.run = null;
+        clearAnim(mob);
+        var slow = mob.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if (slow != null && slow.getAmplifier() == 10) mob.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        s.gcd = 10;
+    }
+
+    /** GROID: starts one of its kit's moves by id now, for a theme (a charged follow-up); false if one is playing or there is none. */
+    public static boolean start(Mob mob, String id) {
+        return force(mob, id);
+    }
+
     /** True while one of this engine's moves is playing: the fight goal then leaves its facing and feet alone. */
     public static boolean active(Entity e) {
         State s = STATES.get(e);
@@ -291,6 +308,7 @@ public final class BeastKit {
             return;
         }
         if (e instanceof Phased ph && ph.kitPaused()) return;   // it runs a phase of its own (Rathalos in the air): it starts its moves itself (force)
+        if (Hunt.holds(e)) return;   // GROID: reeling, down, fleeing, asleep: the Hunt has it
         LivingEntity t = mob.getTarget();
         if (t == null || !t.isAlive()) return;
         if (s.seen != t) {   // GROID 0.199: a new quarry: it snaps round to it with a snarl (g_alert, half a second), then comes on
@@ -319,6 +337,7 @@ public final class BeastKit {
         int sum = 0;
         for (Def def : kit) {
             if (d < def.min || d > def.max || Math.abs(off.y) > 6 || (def.ranged && !sight)) continue;
+            if (!Hunt.allows(mob, def)) continue;   // a broken part takes its moves away; the theme has its say
             if (!desperate && ((def == s.last || def == s.last2) && kit.size() > 3 || s.ready.getOrDefault(def, 0) > e.tickCount)) continue;
             boolean body = under && def.body();
             if (under && !body && (!desperate || def.kind == Kind.DASH || def.kind == Kind.LEAP || def.ranged)) continue;
@@ -529,6 +548,7 @@ public final class BeastKit {
 
     private static void impact(ServerLevel level, Mob mob, Run r) {
         Def d = r.d;
+        Hunt.impact(level, mob, d, r.spot);
         switch (d.kind) {
             case SHOCK -> {
                 shake(level, d.origin == Origin.TARGET ? r.spot : mob.position(), Math.max(d.shake, 0.9F));
@@ -570,7 +590,10 @@ public final class BeastKit {
                 zoneHits(level, mob, r);
             }
             case CUSTOM -> d.run.accept(mob);
-            case DASH -> play(mob, "empty");
+            case DASH -> {   // GROID (the Hunt): it runs its dash on its gallop, not on no clip at all (it glided 20 blocks a second in its idle)
+                Hunt.Profile hp = Hunt.profile(mob);
+                play(mob, hp != null && BeastParts.clipSeconds(mob, hp.pre() + "g_gallop") > 0 ? hp.pre() + "g_gallop" : "empty");
+            }
             case HOP -> {
                 Vec3 f = BeastBody.forward(mob);
                 Vec3 dir = d.n == 0 ? f.scale(-1) : new Vec3(-f.z * d.n, 0, f.x * d.n);

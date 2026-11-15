@@ -248,11 +248,31 @@ public final class BeastParts {
         for (int i = 0; i < this.parts.length; i++) this.parts[i].setId(id + i + 1);
     }
 
+    // GROID: the Hunt reads the layout by index
+    int size() {
+        return this.parts.length;
+    }
+
+    Spec spec(int i) {
+        return this.parts[i].spec;
+    }
+
+    /** The middle of the part named {@code name} where it is posed now, or null. */
+    public Vec3 at(String name) {
+        for (BeastPart p : this.parts) if (p.spec.name().equals(name)) return p.getBoundingBox().getCenter();
+        return null;
+    }
+
+    int index(Spec s) {
+        for (int i = 0; i < this.parts.length; i++) if (this.parts[i].spec == s) return i;
+        return -1;
+    }
+
     Zone zone(Spec s) {
         return s.zone() == Zone.ARMORED && broken(s) ? Zone.NORMAL : s.zone();
     }
 
-    private boolean broken(Spec s) {
+    boolean broken(Spec s) {
         return this.mob.getPersistentData().getCompound("BeastBroken").getBoolean(s.name());
     }
 
@@ -324,14 +344,23 @@ public final class BeastParts {
         String use;
         float time;
         float tempo = (float) com.groid.cinematics.added.m3h.M3hCombat.TEMPO;   // both families' moves play at 1.3
-        if (this.rig.has(a) && (this.mob.tickCount - this.animStart) * tempo / 20F <= this.rig.length(a)) {
+        String hunt = Hunt.zoneClip(this.mob);   // GROID: the Hunt's reaction, or its lying, sleeping loop
+        if (hunt != null && this.rig.has(hunt) && Hunt.zoneLoop(this.mob)) {
+            use = hunt;
+            time = (this.mob.tickCount / 20F) % Math.max(0.05F, this.rig.length(hunt));
+        } else if (hunt != null && this.rig.has(hunt) && (this.mob.tickCount - Hunt.zoneClipStart(this.mob)) * tempo / 20F <= this.rig.length(hunt)) {
+            use = hunt;
+            time = (this.mob.tickCount - Hunt.zoneClipStart(this.mob)) * tempo / 20F;
+        } else if (this.rig.has(a) && (this.mob.tickCount - this.animStart) * tempo / 20F <= this.rig.length(a)) {
             use = a;
             time = (this.mob.tickCount - this.animStart) * tempo / 20F;
         } else {
-            use = this.mob.walkAnimation.isMoving() ? loop("walk") : loop("idle");
+            // GROID: the clip its gait plays (trot, strafe, turn, limp, the idles), tracked on the server too, so the zones step with the legs
+            String[] g = BeastGait.current(this.mob);
+            use = g != null && this.rig.has(g[0]) ? g[0] : this.mob.walkAnimation.isMoving() ? loop("walk") : loop("idle");
             if (use == null) use = loop("idle");
             float len = use == null ? 1F : Math.max(0.05F, this.rig.length(use));
-            time = (this.mob.tickCount / 20F) % len;
+            time = g != null && use != null && use.equals(g[0]) ? (float) (Double.parseDouble(g[1]) % len) : (this.mob.tickCount / 20F) % len;
         }
         Map<String, Matrix4f> memo = new HashMap<>();
         float yaw = this.mob.yBodyRot;
@@ -358,8 +387,14 @@ public final class BeastParts {
     boolean hit(BeastPart part, DamageSource source, float amount) {
         if (this.mob.level().isClientSide()) return false;
         Zone z = this.zone(part.spec);
-        float dealt = amount * z.mult;
-        boolean landed = this.mob.hurt(source, dealt);
+        float dealt = amount * z.mult * Hunt.incoming(this.mob, part);   // the Hunt: an ambush, an opening, the beast's theme
+        Hunt.PART.set(part);   // the Hunt counts the blow to this part (Hunt.damaged, after armor)
+        boolean landed;
+        try {
+            landed = this.mob.hurt(source, dealt);
+        } finally {
+            Hunt.PART.remove();
+        }
         if (!landed) return false;
         ServerLevel level = (ServerLevel) this.mob.level();
         Vec3 at = part.getBoundingBox().getCenter();
@@ -384,6 +419,16 @@ public final class BeastParts {
         return true;
     }
 
+    /** GROID (the Hunt): breaks a part whose wounds have run out (a leg, a wing, the tail: parts with no break share of their own). */
+    void forceBreak(Spec s) {
+        if (!(this.mob.level() instanceof ServerLevel level) || this.broken(s)) return;
+        for (BeastPart p : this.parts)
+            if (p.spec == s) {
+                this.breakPart(p, level, p.getBoundingBox().getCenter());
+                return;
+            }
+    }
+
     private void breakPart(BeastPart part, ServerLevel level, Vec3 at) {
         var tag = this.mob.getPersistentData().getCompound("BeastBroken");
         tag.putBoolean(part.spec.name(), true);
@@ -393,6 +438,11 @@ public final class BeastParts {
         com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.CLASH, at, 0xFFE8B0, 5F, 0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_BREAK, SoundSource.HOSTILE, 1.2F, 0.6F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 0.7F);
+        if (Hunt.enabled(this.mob)) {   // the Hunt reels it, limps it, takes the part's moves away
+            this.mob.getPersistentData().putInt("BeastRage", RAGE);
+            Hunt.broke(this.mob, part.spec);
+            return;
+        }
         // the flinch: held still, its next move put off (both families' clocks wait while it is held)
         this.mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, FLINCH, 12, false, false));
         this.mob.getPersistentData().putInt("BeastRage", RAGE);

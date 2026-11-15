@@ -133,6 +133,17 @@ public final class BeastGait {
         return Math.sqrt(g.chase() / 20.0 / GROUND) / attr;
     }
 
+    /** GROID: the speed modifier that carries {@code mob} at {@code bps} blocks a second on flat ground. */
+    public static double speedFor(Mob mob, double bps) {
+        double attr = mob.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        return attr <= 0 ? 1.0 : Math.sqrt(bps / 20.0 / GROUND) / attr;
+    }
+
+    public static double walkSpeed(Entity e) {
+        Gait g = of(e);
+        return g == null ? 3.0 : g.walkSpeed();
+    }
+
     /** Blocks walked between two footfalls on the clip that fits {@code bps} blocks a second; 0 with no gait. */
     public static double stride(Entity e, double bps) {
         Gait g = of(e);
@@ -153,13 +164,28 @@ public final class BeastGait {
     private static final Map<Entity, double[]> STATE = new WeakHashMap<>();
 
     private static double[] state(Entity e) {
-        return STATE.computeIfAbsent(e, k -> new double[10]);
+        return STATE.computeIfAbsent(e, k -> new double[14]);
     }
 
-    /** Each tick, client side: how its body moves, and the clip that fits. */
+    /** Last clip named by {@link #current}, per entity (server and client each their own), to restart its clock on a change. */
+    private static final Map<Entity, String> CLIP = new WeakHashMap<>();
+    /** Dev: log each movement clip change on the client ({@code /groid beast gaitlog}). */
+    public static volatile boolean LOG;
+
+    /**
+     * GROID (the Hunt): the movement clip it is on and how far into it (seconds, as a string), on either side, so the hit zones step with the legs:
+     * the gait's clip (walk, trot, strafe, turn, the idles) or the Hunt's loop (limping, lying on its side, asleep). Null with no gait.
+     */
+    public static String[] current(Mob e) {
+        Gait g = of(e);
+        if (g == null) return null;
+        double[] st = state(e);
+        return new String[] {clipName(e, g, st), Double.toString(st[10])};
+    }
+
+    /** Each tick, both sides: how its body moves, and the clip that fits (the client plays it; the server's copy places the zones). */
     public static void tick(LivingEvent.LivingTickEvent event) {
         LivingEntity e = event.getEntity();
-        if (!e.level().isClientSide()) return;
         Gait g = of(e);
         if (g == null) return;
         double[] st = state(e);
@@ -167,22 +193,39 @@ public final class BeastGait {
         if (st[7] != 0) {
             dx = e.getX() - st[4];
             dz = e.getZ() - st[5];
-            dyaw = Mth.wrapDegrees(e.yBodyRot - st[6]);
+            dyaw = Mth.wrapDegrees(e.getYRot() - st[6]);   // GROID: the synced yaw (the client's own body yaw wobbles as it eases toward it)
         }
         if (dx * dx + dz * dz > 16) dx = dz = 0;   // a teleport
         st[4] = e.getX();
         st[5] = e.getZ();
-        st[6] = e.yBodyRot;
+        st[6] = e.getYRot();
         st[7] = 1;
         Vec3 f = BeastBody.forward(e);
         double ahead = dx * f.x + dz * f.z, right = dx * -f.z + dz * f.x;   // (-z, x) of the facing is its right hand in Minecraft's frame
         st[0] += (ahead - st[0]) * 0.35;
         st[1] += (right - st[1]) * 0.35;
         st[2] += (dyaw - st[2]) * 0.35;
-        st[3] = choose(g, st, (int) st[3]);
+        int was = (int) st[3], gear = choose(g, st, was);
+        // GROID: a clip held at least 8 ticks: a gear flipping every few ticks restarted its loop each time (legs frozen in the blend: a glide and a
+        // stutter). Stopping dead, or setting off from a stand, still changes at once.
+        if (gear != was && e.tickCount - st[11] < 8 && gear != IDLE && was != IDLE) gear = was;
+        if (gear != was) st[11] = e.tickCount;
+        st[3] = gear;
+        if (e instanceof Mob hm) st[12] = huntCode(hm, g, st, (int) st[12]);
         if ((int) st[3] == IDLE && e.tickCount >= st[9]) {   // a new idle now and then: it never stands like a statue
             st[8] = e.getRandom().nextInt(4);
             st[9] = e.tickCount + 50 + e.getRandom().nextInt(70);
+        }
+        if (e instanceof Mob m) {   // the clip's own clock (zones): restarted on a new clip, advanced at its play rate
+            String c = clipName(m, g, st);
+            if (!c.equals(CLIP.get(e))) {
+                if (LOG && e.level().isClientSide())
+                    org.apache.logging.log4j.LogManager.getLogger("gait").info(String.format(java.util.Locale.ROOT, "[gait] %d t%d %s -> %s %.1fb/s turn %.1f rate %.2f proc %s",
+                            e.getId(), e.tickCount, CLIP.get(e), c.substring(c.lastIndexOf('.') + 1), Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0, st[2], rate(e), BeastParts.playing(e)));
+                CLIP.put(e, c);
+                st[10] = 0;
+            }
+            st[10] += rate(e) / 20.0;
         }
     }
 
@@ -242,10 +285,20 @@ public final class BeastGait {
     public static PlayState gait(Mob e, AnimationState<?> event) {
         Gait g = of(e);
         if (g == null) return PlayState.STOP;
+        String hd = e.isDeadOrDying() ? Hunt.death(e) : null;   // GROID: the Hunt's death, held
+        if (hd != null) return event.setAndContinue(RawAnimation.begin().thenPlayAndHold(hd));
         if (e.isDeadOrDying() && g.death() != null) return event.setAndContinue(RawAnimation.begin().thenPlay(g.death()));
-        double[] st = state(e);
+        return loop(event, clipName(e, g, state(e)));
+    }
+
+    private static String clipName(Mob e, Gait g, double[] st) {
+        int gear = (int) st[3];
+        String h = Hunt.loop(e, gear == WALK || gear == TROT || gear == RUN || gear == STRAFE_L || gear == STRAFE_R || gear == BACKSTEP, gear == RUN || gear == TROT);
+        if (h != null) return h;   // GROID: limping, lying on its side, asleep, hurt
+        String hg = huntGait(e, g, st);
+        if (hg != null) return hg;   // GROID: prowling, circling, galloping
         String p = g.pre();
-        return loop(event, switch ((int) st[3]) {
+        return switch ((int) st[3]) {
             case RUN -> g.run() != null ? g.run() : g.walk();
             case TROT -> p + "g_trot";
             case STRAFE_L -> p + "g_strafe_l";
@@ -259,7 +312,7 @@ public final class BeastGait {
                 String v = p == null ? null : set[(int) st[8] % set.length];
                 yield v == null ? look(e, g.idle(), 0) : p + v;
             }
-        });
+        };
     }
 
     /** For the test log, client side: the clip it is on, its rate, its smoothed speed in blocks a second. */
@@ -271,15 +324,66 @@ public final class BeastGait {
         return String.format(java.util.Locale.ROOT, "%s@%.2f(%.1fb/s %.1fdeg/t)", names[(int) st[3]], rate(e), Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0, st[2]);
     }
 
+    /** GROID (the Hunt): its fight gaits' natural speeds as a share of its walk (tools/hunt_anims.py builds them to these; tools/beast_gait.py measures). */
+    static final double PROWL_K = 0.6, CIRCLE_K = 1.0, GALLOP_K = 2.9;
+
+    /**
+     * A Hunt beast's fight gaits, both sides: stalking its quarry at a walk (prowl), walking an arc round it (circle, by how fast it turns as it walks),
+     * running flat out (gallop, past its trot). Null: the gait's own clip.
+     */
+    private static String huntGait(Mob e, Gait g, double[] st) {
+        if (!Hunt.enabled(e) || g.pre() == null) return null;
+        return switch ((int) st[12]) {
+            case 1 -> g.pre() + "g_prowl";
+            case 2 -> g.pre() + "g_circle_l";
+            case 3 -> g.pre() + "g_circle_r";
+            case 4 -> g.pre() + "g_gallop";
+            default -> null;
+        };
+    }
+
+    /** Which fight gait (0 none, 1 prowl, 2 circle left, 3 circle right, 4 gallop), with room either side of each threshold and a 10-tick hold. */
+    private static int huntCode(Mob e, Gait g, double[] st, int now) {
+        if (!Hunt.enabled(e) || g.pre() == null) return 0;
+        int gear = (int) st[3];
+        double bps = Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0, walk = g.walkSpeed(), turn = st[2];
+        boolean fight = e.isAggressive() || e.getTarget() != null;
+        double gallopAt = walk * (TROT_K + GALLOP_K) / 2;
+        int want;
+        if ((gear == RUN || gear == TROT) && bps > gallopAt * (now == 4 ? 0.85 : 1.1)) want = 4;
+        else if (gear == WALK && fight && Math.abs(turn) > (now == 2 || now == 3 ? 0.6 : 1.4)) want = turn > 0 ? 3 : 2;
+        else if (gear == WALK && fight && bps < walk * (now == 1 ? 0.95 : 0.75)) want = 1;
+        else want = 0;
+        if (want != now && e.tickCount - st[13] < 10 && gear != IDLE) return now;
+        if (want != now) st[13] = e.tickCount;
+        return want;
+    }
+
     /** The movement clip's play rate: body speed over the clip's own. */
     public static double rate(Object animatable) {
         if (!(animatable instanceof Entity e)) return 1.0;
         Gait g = of(e);
         if (g == null || g.walkSpeed() <= 0) return 1.0;
+        if (e instanceof Mob hm && Hunt.enabled(hm)) {   // GROID: the fight gaits play at body speed over their own
+            String hg = huntGait(hm, g, state(e));
+            if (hg != null) {
+                double[] s = state(e);
+                double bps = Math.sqrt(s[0] * s[0] + s[1] * s[1]) * 20.0;
+                double k = hg.endsWith("g_gallop") ? GALLOP_K : hg.endsWith("g_prowl") ? PROWL_K : CIRCLE_K;
+                return Mth.clamp(bps / (g.walkSpeed() * k), 0.4, 2.4);
+            }
+        }
         if (e instanceof OwnLoop o && o.ownLoop() != null) return 1.0;
         if (e instanceof com.groid.cinematics.added.kotm.KotmBeast kb && kb.ownLoopPlaying() != null) return 1.0;
         double[] st = state(e);
         double walk = g.walkSpeed(), r;
+        Hunt.State hs = Hunt.peek(e);
+        if (hs != null && e instanceof Mob m && Hunt.loop(m, true, false) != null) {   // GROID: a Hunt loop: a limp steps at its own pace, lying and sleeping at 1
+            int gear = (int) st[3];
+            boolean moving = gear == WALK || gear == TROT || gear == RUN || gear == STRAFE_L || gear == STRAFE_R || gear == BACKSTEP;
+            if (hs.act == Hunt.Act.DOWN || hs.act == Hunt.Act.SLEEP || hs.act == Hunt.Act.BED || !moving || hs.limp == 0) return 1.0;
+            return Mth.clamp(Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0 / (walk * (gear == RUN || gear == TROT ? 1.6 : 0.8)), 0.4, 2.4);
+        }
         switch ((int) st[3]) {
             case WALK -> r = st[0] * 20.0 / walk;
             case TROT -> r = st[0] * 20.0 / (walk * TROT_K);
@@ -302,10 +406,42 @@ public final class BeastGait {
      */
     public static final class Controller<T extends GeoAnimatable> extends AnimationController<T> {
         private double last = Double.NaN, acc;
+        private final int baseTransition;
+        /** GROID: how far through its stride the current loop is (0-1), and the stride to carry into the next clip (-1: none). */
+        private double phase, carry = -1;
+        private String playing, carryTo;
 
         public Controller(T animatable, String name, int transition, AnimationStateHandler<T> handler) {
             super(animatable, name, transition, handler);
+            this.baseTransition = transition;
             this.setAnimationSpeedHandler(BeastGait::rate);
+        }
+
+        /**
+         * GROID: from one stepping loop to another (walk-family clips of the generated set: trot, strafe, back, turn, prowl, circle, gallop, the
+         * limps) the feet carry on where they were: no blend (the legs froze through it) and the new clip starts at the same point of the stride
+         * (all are built on one stride, tools/gen_beast_anims.g_gait). Any other change blends as before.
+         */
+        @Override
+        public void setAnimation(RawAnimation raw) {
+            String next = raw == null || raw.getAnimationStages().isEmpty() ? null : raw.getAnimationStages().get(0).animationName();
+            if (next != null && !next.equals(this.playing)) {
+                boolean stride = stride(this.playing) && stride(next);
+                this.transitionLength = stride ? 0 : this.baseTransition;
+                this.carry = stride ? this.phase : -1;
+                this.carryTo = stride ? next : null;
+                this.playing = next;
+            }
+            super.setAnimation(raw);
+        }
+
+        static boolean stride(String n) {
+            if (n == null) return false;
+            int i = n.lastIndexOf("g_");
+            if (i < 0) return false;
+            String c = n.substring(i);
+            return c.equals("g_trot") || c.startsWith("g_strafe") || c.equals("g_back") || c.startsWith("g_turn") || c.equals("g_prowl")
+                    || c.startsWith("g_circle") || c.equals("g_gallop") || c.startsWith("g_limp");
         }
 
         @Override
@@ -315,11 +451,19 @@ public final class BeastGait {
                 this.shouldResetTick = false;
                 this.last = tick;
                 this.acc = 0;
-                return 0;
+                if (this.carry >= 0 && this.currentAnimation != null && this.currentAnimation.animation().name().equals(this.carryTo)) {
+                    this.acc = this.carry * this.currentAnimation.animation().length();   // the stride carried on
+                    this.carry = -1;
+                }
+                return this.acc;
             }
             double dt = Double.isNaN(this.last) ? 0 : Math.max(0, tick - this.last);
             this.last = tick;
             this.acc += dt * this.animationSpeedModifier.apply(this.animatable);
+            if (this.currentAnimation != null && this.getAnimationState() == State.RUNNING) {
+                double len = this.currentAnimation.animation().length();
+                if (len > 0) this.phase = (this.acc / len) % 1.0;
+            }
             return this.acc;
         }
     }

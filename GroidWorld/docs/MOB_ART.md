@@ -209,6 +209,32 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
     crossing stacks under 4 px each; use a big lens only where a framed window is meant (a gauge, a visor). A lens picks its light from a host
     face: on a busy host (the Dwemer pipe block) it reads as a patchwork, so a dial is a calm face (`steel/still`) with a needle, not a lens.
 
+18. **A generated walk must plant its feet.** A stepping loop built from a plain sine swing (`leg = -A sin(wt)`) moves the foot back during
+    half the cycle and forward again during the other half while it is "down": the median stance speed is 0, so the body glides over legs that
+    paddle in place. *Hit:* every `g_trot`, `g_strafe_*`, `g_back`, `g_turn_*` up to 0.246 (owner, 2026-11-14: "it slides"). *Fix:*
+    `gen_beast_anims.g_gait`: each foot is planted for a share of the cycle and sweeps back at an even speed, the swing sized from the leg's
+    drawn length so the planted foot moves at exactly the speed `BeastGait` plays the clip for (role `draw` = renderer scale x `BeastScale.K`,
+    `walk` = the gait table's walk speed). *Check:* `python tools/beast_gait.py <model> <clip> <drawn scale>`: every foot's planted speed must
+    equal the clip's played speed (Zinogre: walk 3.0, trot 5.5, prowl 1.8, circle 3.1, gallop 9.0, limp 2.5 blocks a second); a 0.0 is this bug.
+19. **A gait clip that flips every few ticks is a stutter and a glide.** Each change of the movement controller's clip blended 4 ticks (legs
+    frozen) and restarted the new loop at frame 0. *Hit:* Zinogre, 2026-11-14 (prowl/walk/circle/strafe chosen fresh each tick with no
+    hysteresis). *Fix:* `BeastGait`: a gear is held at least 8 ticks (10 for the Hunt's fight gaits), each threshold has room either side, the
+    turn rate is read from the synced yaw (`getYRot`, not the client's easing `yBodyRot`), and `BeastGait.Controller` carries the stride's phase
+    from one stepping clip to the next with no blend (all are built on one stride). *Check:* `/groid beast gaitlog`, then grep `[gait]` in
+    latest.log: changes while `proc empty` should be seconds apart, not ticks.
+20. **A giant must not strafe.** `MoveControl.strafe` pushed Zinogre sideways at 6 blocks a second on a sidestep clip that carries 1.9: the clip
+    plays at its 2.4x cap and the body slides. *Fix:* the Hunt beasts circle by walking an arc (`BeastEngageGoal`: a wanted position round the
+    target at walking speed, the body turned along it) on `g_circle_l/r`. *Check:* `/groid beast client` while it circles: `walk`/`circle` at
+    rate ~1, never `strafe` at 2.4.
+21. **A move that carries the body needs a clip that runs.** `BeastKit`'s DASH played `empty` and the beast glided 20 blocks a second on its
+    idle. *Fix:* the dash plays the beast's `g_gallop`. Any new move that moves the body (a dash, a charge) names a clip whose feet travel.
+22. **A flip or roll about the root turns about the feet.** The root bone's pivot is at the ground: a 360 about it swings the body through the
+    floor (Zinogre's flip went 50 px under). *Fix:* add the matching offset so it turns about the body's middle (`hunt_anims.h_flip_slam`, `cy`),
+    lift it clear, tuck the tail. *Check:* `python tools/bb_ground.py <model> <clip>` (lowest posed cube per sample; within ~2 px of the rest
+    feet is ground, more below is a clip into the floor).
+23. **Hunt one-shots are authored in real seconds.** The procedure controller plays at the family TEMPO (1.7): the generator stretches one-shots
+    by it (role `tempo`), never loops (they play on the movement controller). Server-side timing uses `Hunt.ticks` (file seconds / tempo).
+
 ## Repainting a host (wave 3, 2026-11-13/14: what the owner accepted after three rejected rounds)
 
 Rejected: a host left in its own paint ("lazy"), a host re-hued into one set colour ("washed out", "muddy"), props of plain boxes and

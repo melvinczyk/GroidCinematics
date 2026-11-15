@@ -118,7 +118,7 @@ ROLES = {
                         foreL='left_wing2', foreR='right_wing2', legL='left_leg', legR='right_leg', kneeL='left_leg2', kneeR='right_leg2', tail=['tail', 'tail2', 'tail3']),
     'um/zinogre': dict(kind='quad', body='body', hips='body2', neck='neck', head='head', jaw='lowerjaw', armL='front_left_leg', armR='front_right_leg',
                        foreL='front_left_leg2', foreR='front_right_leg2', legL='back_left_leg', legR='back_right_leg', kneeL='back_left_leg2',
-                       kneeR='back_right_leg2', tail=['tail', 'tail2'], root='zinogre', torso='bone2', pawFL='front_left_foot', pawFR='front_right_foot', pawHL='back_left_foot', pawHR='back_right_foot', hunt=True),
+                       kneeR='back_right_leg2', tail=['tail', 'tail2'], root='zinogre', torso='bone2', draw=1.4 * 1.75, walk=3.1, pawFL='front_left_foot', pawFR='front_right_foot', pawHL='back_left_foot', pawHR='back_right_foot', hunt=True),
     'm3h/arzurosremaster': dict(kind='quad', body='body', head='head', jaw='jaw', armL='leftarm', armR='rightarm', foreL='lowerleftarm', foreR='lowerrightarm',
                                 legL='leftleg', legR='rightleg', kneeL='lowerleftleg', kneeR='lowerrightleg', tail=[]),
     'm3h/bariothremaster': dict(kind='quad', body='body', hips='lowerbody', neck='neck', head='head', jaw='jaw', armL='leftarm', armR='rightarm',
@@ -377,7 +377,64 @@ def g_hop(r, s, L=1.0):
 
 # ---- 0.199: locomotion and life. Loops (played by the "movement" controller at the speed the body really moves: BeastGait), never FLOW-compressed.
 
+def stride(u, beta):
+    """One leg's cycle at phase u (0-1): (reach, lift). Planted for the first {@code beta} of it, the foot sweeping back at an even speed (reach 1 to
+    -1: the ground goes by under it at the body's speed, no slide); then lifted and carried forward to plant again (lift 0-1)."""
+    u %= 1.0
+    if u < beta:
+        return 1.0 - 2.0 * u / beta, 0.0
+    v = (u - beta) / (1.0 - beta)
+    sv = v * v * (3 - 2 * v)
+    return -1.0 + 2.0 * sv, math.sin(math.pi * v)
+
+
+def reach_deg(r, bone, speed, L, beta):
+    """Half the swing (degrees) a leg needs so its planted foot sweeps back at {@code speed} blocks a second through a cycle of {@code L} s: the
+    sweep (speed x planted time) over the leg's drawn length (its hip's height in the model, at the drawn scale)."""
+    leg = max(4.0, r['LL'].get(bone, 20.0)) / 16.0 * r['draw']
+    return math.degrees(min(1.2, speed * beta * L / leg)) / 2.0
+
+
+def g_gait(r, L, fwd=0.0, side=0.0, turn=0.0, speed=None, beta=0.6, lift=1.0, crouch=0.0, spare=None, bound=False):
+    """A planted stepping loop (GROID, the Hunt): every foot lands, sweeps back under the body at the clip's ground speed {@code speed} (blocks a
+    second at the drawn size) and lifts to come forward again; quadrupeds in a diagonal walk. {@code fwd}/{@code side}/{@code turn} the way it goes,
+    {@code crouch} lowers the body (a prowl), {@code spare} a leg (bone) it only dabs down (a limp)."""
+    a = A(L, loop=True)
+    S = r['S']
+    v = speed if speed is not None else r['walk']
+    w = lambda t: 2 * math.pi * t / L
+    legs = []
+    if r['kind'] == 'quad':
+        legs = [(r.get('armL'), r.get('foreL'), 0.0, -1), (r.get('legR'), r.get('kneeR'), 0.1, 1), (r.get('armR'), r.get('foreR'), 0.5, 1), (r.get('legL'), r.get('kneeL'), 0.6, -1)]
+        if bound:   # a gallop: the forelegs land together, then the hind legs drive together
+            legs = [(r.get('armL'), r.get('foreL'), 0.0, -1), (r.get('armR'), r.get('foreR'), 0.08, 1), (r.get('legR'), r.get('kneeR'), 0.5, 1), (r.get('legL'), r.get('kneeL'), 0.58, -1)]
+    else:
+        legs = [(r.get('legL'), r.get('kneeL'), 0.0, -1), (r.get('legR'), r.get('kneeR'), 0.5, 1)]
+    for bone, knee, ph, sg in legs:
+        if not bone:
+            continue
+        spared = bone == spare
+        deg = reach_deg(r, bone, v, L, beta) * (0.35 if spared else 1.0)
+        reach = lambda t, ph=ph: stride(t / L + ph, beta)[0]
+        up = lambda t, ph=ph: stride(t / L + ph, beta)[1]
+        # forward/back: rotation about x (-x swings it forward); sideways: about z, outward for the leg on that side; a turn: feet sweep round
+        a.rot(bone, lambda t, deg=deg, reach=reach, sg=sg: R(-deg * fwd * reach(t) + (-14 if spared else 0), turn * deg * 0.8 * reach(t) * sg,
+                                                         sg * deg * side * reach(t)))
+        a.pos(bone, lambda t, up=up, spared=spared: R(0, (1.4 if spared else 1.1) * S * lift * up(t) + (0.8 * S if spared else 0), 0))
+        a.rot(knee, lambda t, up=up, spared=spared: R(34 * lift * up(t) + (30 if spared else 0) + 18 * crouch))
+    a.pos(r.get('torso') or r.get('body'), lambda t: R(0, -1.6 * S * crouch - 0.4 * S * (1 - math.cos(2 * w(t))) * 0.5, 0))
+    a.rot(r.get('body'), lambda t: R(1.2 * math.sin(2 * w(t)), turn * 5 * math.sin(w(t)), 2.5 * math.sin(w(t)) + 3 * side))
+    a.rot(r.get('neck'), lambda t: R(-1.2 * math.sin(2 * w(t)) + 10 * crouch, turn * 8 - side * 4, -1.5 * math.sin(w(t))))
+    a.rot(r.get('head'), lambda t: R(-1.0 * math.sin(2 * w(t)) - 8 * crouch, turn * 6, 0))
+    for i, tb in enumerate(r['tail']):
+        a.rot(tb, lambda t, i=i: R(1.5 * math.cos(2 * w(t) - i * 0.7) - 4 * crouch, (5 + 3 * i) * math.sin(w(t) - 0.8 - i * 0.6) - turn * (8 + 4 * i), 0))
+    return a
+
+
 def g_cycle(r, L, fwd=0.0, side=0.0, turn=0.0, amp=1.0):
+    if r.get('walk'):   # GROID (the Hunt): planted feet, at the speed BeastGait plays the clip for (its *_K share of the walk)
+        k = {(1, 0, 0): 1.8 if amp > 1 else 1.0, (-1, 0, 0): 0.89, (0, 1, 0): 0.6, (0, -1, 0): 0.6}.get((int(round(fwd)) if fwd else 0, int(round(side)), 0), 0.5)
+        return g_gait(r, L, fwd=fwd, side=side, turn=turn, speed=r['walk'] * k, beta=0.55 if amp > 1 else 0.62)
     """A stepping loop: fwd 1 forward (-1 back), side 1 to its right (-1 left), turn 1 clockwise (-1 counter): each leg lifts (knee bent) on its
     swing and plants on its stance, the stance foot moving against the way the body goes; quadrupeds in a diagonal trot. The trunk bobs twice a
     cycle and rolls with the stride, the head is steadied, the tail sways a beat behind."""
@@ -518,12 +575,16 @@ def generate(model):
     r = dict(ROLES[model])
     only = r.pop('only', None)
     hunt = r.pop('hunt', False)
+    if 'draw' not in r:
+        r.pop('walk', None)   # planted gaits need the drawn scale and the walk's speed
+    tempo = r.pop('tempo', 1.7 if model.startswith(('um/', 'm3h/')) else 1.0)
     fam, name = model.rsplit('/', 1)
     geo = json.load(open(os.path.join(ROOT, 'geo', fam, name + '.geo.json')))['minecraft:geometry'][0]
     r['S'] = geo['description'].get('visible_bounds_height', 4) * 16 / 48.0
     bones = {b['name'] for b in geo['bones']}
+    r['LL'] = {b['name']: float(b.get('pivot', [0, 20, 0])[1]) for b in geo['bones']}   # each bone's height: a leg's length from its hip
     for k, v in list(r.items()):   # a role named for a bone the model lacks is dropped (and said)
-        if k in ('kind', 'S'):
+        if k in ('kind', 'S') or not isinstance(v, (str, list)) or v is None:
             continue
         if k == 'tail':
             r['tail'] = [b for b in v if b in bones]
@@ -588,10 +649,13 @@ def generate(model):
             for i, tb in enumerate(r['tail']):
                 lag[tb] = 0.04 * (i + 1)
             loop = clip in hunt_anims.LOOPS
+            k = 1.0 if loop else tempo   # one-shots play on the procedure controller at its tempo: stretched so they last their authored time
+            L0 = a.length
             for key in list(a.ch):
                 g = gain if key[0] in (r.get('body'), r.get('hips')) else 1.0
                 dl = 0.0 if loop else lag.get(key[0], 0.0)
-                a.ch[key] = lambda t, f=a.ch[key], g=g, dl=dl, L=a.length: [x * g for x in f(min(L, max(0.0, t - dl)))]
+                a.ch[key] = lambda t, f=a.ch[key], g=g, dl=dl, L=L0, k=k: [x * g for x in f(min(L, max(0.0, t / k - dl)))]
+            a.length = round(L0 * k, 3)
             b = a.build()
             if clip in hunt_anims.HELD:
                 b['loop'] = 'hold_on_last_frame'
