@@ -151,25 +151,25 @@ public final class BeastParts {
                 p("body", N, 0, "body"), p("hips", N, 0, "body2"),
                 p("right_leg", N, 0, "right_leg", "right_leg2", "right_foot"), p("left_leg", N, 0, "left_leg", "left_leg2", "left_foot"),
                 p("tail", N, 0, "tail"), p("tail_tip", W, 0, "tail2"));
-        Spec[] barroth = {p("head", A, 0.10F, "head", "upper_jaw", "down_jaw", "decoration"), p("neck", N, 0, "neck"),
-                p("body", N, 0, "body"), p("hips", N, 0, "body2"),
+        Spec[] barroth = {p("head", A, 0.10F, "head", "upper_jaw", "down_jaw", "decoration"), p("neck", N, 0, "neck", "neck2"),
+                p("body", N, 0, "body", "chest"), p("hips", N, 0, "body2"),
                 p("right_arm", W, 0, "right_arm", "right_arm2", "right_hand"), p("left_arm", W, 0, "left_arm", "left_arm2", "left_hand"),
                 p("right_leg", N, 0, "right_leg", "right_leg2", "right_foot"), p("left_leg", N, 0, "left_leg", "left_leg2", "left_foot"),
                 p("tail", W, 0, "tail"), p("tail_tip", W, 0, "tail2", "tail3")};
         put(BarrothEntity.class, "geo/" + u + "barroth.geo.json", "animations/" + u + "barroth.animation.json", 1.2F, barroth);
         put(JadeBarrothEntity.class, "geo/" + u + "barroth.geo.json", "animations/" + u + "barroth.animation.json", 1.3F, barroth);
         put(GreatGirrosEntity.class, "geo/" + u + "great_girros.geo.json", "animations/" + u + "great_girros.animation.json", 1.1F,
-                p("head", W, 0.10F, "head", "upperjaw", "downjaw", "decoration", "decoration2"), p("neck", N, 0, "neck", "neck_down"),
-                p("body", N, 0, "body", "body2"), p("front_legs", N, 0, "front_left_leg", "front_right_leg"),
+                p("head", W, 0.10F, "head", "upperjaw", "downjaw", "decoration", "decoration2"), p("neck", N, 0, "neck", "neck2", "neck_down"),
+                p("body", N, 0, "body", "bone", "body2"), p("front_legs", N, 0, "front_left_leg", "front_left_leg2", "front_right_leg", "front_right_leg2"),
                 p("hind_legs", N, 0, "back_left_leg", "back_left_leg2", "back_right_leg", "back_right_leg2"), p("tail", N, 0, "tail", "tail2"));
         put(GreatJagrasEntity.class, "geo/" + u + "great_jagras.geo.json", "animations/" + u + "great_jagras.animation.json", 1.4F,
-                p("head", W, 0.10F, "head", "upper_jaw", "down_jaw"), p("neck", N, 0, "neck"), p("belly", W, 0, "body", "inflation"), p("hips", N, 0, "body2"),
+                p("head", W, 0.10F, "head", "upper_jaw", "down_jaw"), p("neck", N, 0, "neck"), p("belly", W, 0, "body", "chest", "inflation"), p("hips", N, 0, "body2"),
                 p("front_legs", N, 0, "front_left_leg", "front_left_leg2", "front_right_leg", "front_right_leg2"),
                 p("hind_legs", N, 0, "back_left_leg", "back_left_leg2", "back_right_leg", "back_right_leg2"),
                 p("tail", N, 0, "tail"), p("tail_tip", N, 0, "tail2", "tail3"));
         put(JyuratodusEntity.class, "geo/" + u + "jyuratodus.geo.json", "animations/" + u + "jyuratodus.animation.json", 1.1F,
-                p("head", W, 0.10F, "head", "upperjaw", "downjaw", "left_headfin", "right_headfin"), p("neck", N, 0, "neck", "neckdown"),
-                p("mud_body", A, 0.12F, "body"), p("legs", N, 0, "left_leg", "left_leg2", "right_leg", "right_leg2"),
+                p("head", W, 0.10F, "head", "upperjaw", "downjaw", "left_headfin", "right_headfin"), p("neck", N, 0, "neck", "neck2", "neckdown"),
+                p("mud_body", A, 0.12F, "body", "chest", "pelvis"), p("legs", N, 0, "left_leg", "left_leg2", "right_leg", "right_leg2"),
                 p("tail", N, 0, "tail"), p("tail_tip", W, 0, "tail2"));
         put(RathalosEntity.class, "geo/" + u + "rathalos.geo.json", "animations/" + u + "rathalos.animation.json", 1.5F,
                 p("head", W, 0.10F, "head", "upper_jaw", "down_jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body"), p("hips", N, 0, "body2"),

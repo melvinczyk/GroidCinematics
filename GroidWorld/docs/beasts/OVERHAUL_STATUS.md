@@ -1,5 +1,10 @@
 # Beast overhaul status (the handoff)
 
+**0.270 (2026-11-16): the Unnamed Monster beasts are done (`UM_0270.md`)**: Great Jagras, Great Girros, Barroth, Jade Barroth, Jyuratodus on one shared
+generator (`tools/um_base.py`), 0 FAIL, bridge-tested. Nargacuga (skipped by the 0.269 batch: 22 FAIL) regenerated. Library fixes P35-P41 (`PITFALLS.md`),
+then every re-rigged beast's chain re-run so the mod's own clips are restored with the corrected retarget. **Every M3H and UM beast now passes the gate.**
+Left: UM Anjanath/Rathalos (retired, MHEF replaced them), Torvosaurus, KOTM and Antarchy gem-fed beasts (their own engines).
+
 **0.269 (2026-11-16): read `PITFALLS.md` first.** The library is fixed and every re-rigged beast (the eight, Zinogre) was regenerated in one batch: 0 FAIL on
 the gate, their own tuned gaits back on (`BeastGait.gen`, character speeds). The last seven M3H beasts are done (`M3H_0269.md`).
 
@@ -45,7 +50,7 @@ Written 2026-11-15 at the end of the first overhaul session (0.258-0.264). Read 
 
 ## Also to do (not M3H: different engines, check each doc first)
 
-- **Unnamed Monster (UM) beasts** (Great Girros, Barroths, Jyuratodus, Great Jagras, Stygian Zinogre...): `um/` models, `animation.<beast>.` clip prefix, `UmCombat.TEMPO`; Zinogre is the pilot (ZINOGRE.md). Same rules: keep originals, additions, signature attacks.
+- ~~Unnamed Monster (UM) beasts~~: done in 0.270 (`UM_0270.md`).
 - **Torvosaurus** (Dinosauria, MHEF family): ordinary gem-fed beast, MHEF.md.
 - **KOTM and Antarchy gem-fed beasts**: their own brains and clip sets (KOTM.md, ANTARCHY.md, GEMFED.md); the GeckoLib partialTick fix may not reach them: check how each is posed.
 

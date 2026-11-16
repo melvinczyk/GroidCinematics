@@ -208,6 +208,25 @@ def channels(a):
     return (rot, pos), hidden
 
 
+def gone(a, model):
+    """0.270: t -> True while the beast is hidden (its TOP bone, the root with the most descendants, at scale ~0: the `vis` control; Jyuratodus'
+    Mud Dive is gone under the mud): nothing is drawn then, so nothing is judged or lifted then. Prop bones' scales do not count."""
+    roots = [n for n, b in model.bones.items() if b['parent'] is None]
+    def under(n):
+        return sum(1 for m in model.bones if top_of(model, m) == n)
+    top = max(roots, key=under) if roots else None
+    tops = [bn for bn, ch in a.get('bones', {}).items() if 'scale' in ch and bn == top]
+    tr = [track(a['bones'][bn]['scale']) for bn in tops]
+    tr = [t for t in tr if any(abs(v).max() > 1e-3 for _, v in t) and any(abs(v).max() < 0.3 for _, v in t)]
+    return lambda t: any(abs(at(x, t)).max() < 0.3 for x in tr)
+
+
+def top_of(model, n):
+    while model.bones[n]['parent'] in model.bones:
+        n = model.bones[n]['parent']
+    return n
+
+
 def _q(v):
     x, y, z = -math.radians(v[0]), -math.radians(v[1]), math.radians(v[2])
     cx, sx, cy, sy, cz, sz = math.cos(x / 2), math.sin(x / 2), math.cos(y / 2), math.sin(y / 2), math.cos(z / 2), math.sin(z / 2)
@@ -282,7 +301,10 @@ def measure(model, a, n=24):
     hidden |= {b for b in model.bones if b.startswith('specialfx')}
     L = num(a.get('animation_length', 0)) or 1.0
     los, hlos = [], []
+    off = gone(a, model)
     for i in range(n + 1):
+        if off(L * i / n):
+            continue
         lo, hlo = model.lows(clip, L * i / n, hidden)
         los.append(lo)
         hlos.append(hlo)
@@ -291,10 +313,12 @@ def measure(model, a, n=24):
     return dict(under=-min(los), head=-min(hlos) if hlos[0] < 1e8 else 0.0, end=end, spin=spin(a))
 
 
-def body_y(model, a, bone, n=12):
+def body_y(model, a, bone, n=12, pt=None):
+    """The mean height of a point riding `bone` (its pivot, or `pt`)."""
     clip, _ = channels(a)
     L = num(a.get('animation_length', 0)) or 1.0
-    ys = [(model.pose(clip, L * i / n)(bone) @ np.append(model.bones[bone]['pivot'], 1.0))[1] for i in range(n + 1)]
+    p = np.append(model.bones[bone]['pivot'] if pt is None else pt, 1.0)
+    ys = [(model.pose(clip, L * i / n)(bone) @ p)[1] for i in range(n + 1)]
     return float(np.mean(ys))
 
 
@@ -340,7 +364,7 @@ def run(fm, names=None, src_only=False):
         if LYING.search(k) and not mod_clip(name, k, S) and not k.startswith('g_get_up') and m['end'] is not None and m['end'] - ground > max(4.0, (cfloat or 0) + 1.0):
             bad.append('FLOAT body %.1f px above the ground at the end' % (m['end'] - ground))
         if STAND.match(k) and base_y is not None and body in model.bones:
-            dy = body_y(model, a, body) - base_y
+            dy = (body_y(model, a, body) - model.bones[body]['pivot'][1]) - (base_y - smodel.bones[body]['pivot'][1])   # 0.270: each pivot's drop from its own rest height (a re-pivoted body is not read as low, P36)
             if dy < -3.0:
                 bad.append('LOW body %.1f px under the mod\'s idle' % dy)
         sn = snap(a) if STEPLOOP.match(k) else 0.0

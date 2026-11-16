@@ -126,11 +126,13 @@ public final class BeastGait {
         GAITS.put(DeepSeaSomnacanthEntity.class, new Gait("idle", "swim", 0, 1.5, null, 0, 0, "death", 0, null));   // a swimmer like the Plesioth
         GAITS.put(PlesiothEntity.class, new Gait("idle", "swim", 0, 3.0, null, 0, 0, "death", 0, null));   // a swimmer: its own predicate and move control
         um(AnjanathEntity.class, "anjanath", 1.8, 2.0, "sprint", 4.91, 1.0, 6.0);
-        um(BarrothEntity.class, "barroth", 2.11, 2.0, "run", 4.46, 1.25, 5.5);
-        um(JadeBarrothEntity.class, "barroth", 2.29, 2.0, "run", 4.83, 1.25, 5.5);   // the same clips, drawn 1.3 not 1.2
-        um(GreatGirrosEntity.class, "great_girros", 1.31, 1.25, null, 0, 0, 5.0);
-        um(GreatJagrasEntity.class, "great_jagras", 2.46, 1.25, "run", 4.11, 0.75, 5.5);
-        um(JyuratodusEntity.class, "jyuratodus", 1.09, 1.5, "sprint", 2.17, 0.75, 4.5);
+        // GROID 0.270 (tools/um_base.py + tools/<beast>_anims.py, 0 FAIL on tools/beast_fidelity.py): re-rigged like Zinogre, their own gaits g_walk/g_run
+        // at character speeds (a brute and the mud fish lumber, the lizard lopes, the Great Girros darts); the mod's idle, walk and run stay beside them
+        gen(BarrothEntity.class, "animation.barroth.", 1.6, 1.6, 7.0, 0.8);
+        gen(JadeBarrothEntity.class, "animation.barroth.", 1.73, 1.6, 7.58, 0.8);   // the same clips, drawn 1.3 not 1.2
+        gen(GreatGirrosEntity.class, "animation.great_girros.", 2.8, 1.0812, 11.0, 0.5);
+        gen(GreatJagrasEntity.class, "animation.great_jagras.", 2.2, 1.4, 8.0, 0.5);
+        gen(JyuratodusEntity.class, "animation.jyuratodus.", 1.6, 1.6, 6.5, 0.8);
         um(RathalosEntity.class, "rathalos", 2.46, 2.0, "sprint", 4.91, 1.0, 6.0);
         // GROID 0.256: its own IK set (tools/zinogre_anims.py) at its drawn 1.4: walk 2.2 over 1.4 s, a 13 b/s rotary gallop over 0.42 s; chase
         // 23.5 asks chase() for a real ~13 (it reads 0.55x low: ANIMATION_STYLE 10.4). Stygian is drawn 1.45: the same clips cover 1.036x the ground

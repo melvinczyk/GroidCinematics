@@ -62,7 +62,7 @@ def movement():
     m['g_prowl'] = br.gait(N, 2.2, WALK * 0.6, 0.74, 5, WALK_SEQ, drop=7, bob=0.6, roll=2, head_low=10, tail_amp=2, tail_lift=-2, spine=4)
     m['g_trot'] = br.gait(N, 0.75, WALK * 1.8, 0.5, 10, TROT_SEQ, drop=1, lean=2, bob=1.6, roll=3, head_low=4, tail_amp=3, spine=3)
     m['g_gallop'] = br.gait(N, 0.52, WALK * 2.9, 0.36, 13, GALLOP_SEQ, drop=2, lean=4, bob=2.6, roll=2, head_low=8, tail_amp=2, tail_lift=3, flex=10, spine=2)
-    m['run'] = br.gait(N, 0.36, 13.0, 0.27, 16, BOUND_SEQ, drop=3, lean=6, bob=3.4, roll=1.5, head_low=12, tail_amp=1.5, tail_lift=5, flex=15, fore_duty=0.72)
+    m['run'] = br.gait(N, 0.36, 13.0, 0.27, 16, BOUND_SEQ, drop=2, lean=6, bob=2.4, roll=1.5, head_low=12, tail_amp=1.5, tail_lift=5, flex=15, fore_duty=0.72)
     m['g_back'] = br.gait(N, 1.7, WALK * 0.7, 0.66, 7, WALK_SEQ, back=True, drop=3, lean=-2, head_low=6, tail_amp=4, tail_lift=4)
     for name, d in (('g_strafe_l', -1), ('g_strafe_r', 1)):   # its side hop-step: low, sliding sideways, watching what it circles
         def ex(c, t, p, d=d):
@@ -1037,10 +1037,10 @@ def idles2():
 
     def hiss(c, t, p):      # fight: flat low, jaw wide, blades half out, a rattle of the tail spikes
         h = ease_keys([(0, 0), (0.4, 1), (2.4, 1), (2.9, 0)], t)
-        br.stand(N, c, t, crouch=3 * h, lean=2 * h, arch=24 * h, bend=12 * h)
+        br.stand(N, c, t, crouch=3 * h, lean=1 * h, arch=10 * h, bend=12 * h)   # 0.270: arch 24 drove the head 29 px into the ground: thrust out, not down (PITFALLS P3)
         blades(c, t, 26 * h)
         c.add('jaw', 'rotation', t, 0, 50 * h + 3 * math.sin(2 * math.pi * 9 * t) * h)
-        br.look(N, c, t, 0, -6)
+        br.look(N, c, t, 0, -16 * h)
         c.add('spikes1', 'rotation', t, 0, 8 * math.sin(2 * math.pi * 8 * t) * h)
         br.tail_sway(N, c, t, 3, rate=0.8, lift=20 * h)
 

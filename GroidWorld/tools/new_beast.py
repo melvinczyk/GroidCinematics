@@ -25,8 +25,9 @@ GUIDE = {'arzuros': 'stocky pillar-limbed quadruped or brute, IK legs, no tail (
 
 
 def load(model):
-    geo = os.path.join(RES, 'geo/m3h', model + '.geo.json')
-    anim = os.path.join(RES, 'animations/m3h', model + '.animation.json')
+    fam, model = model.split('/') if '/' in model else ('m3h', model)   # um/<model>: the Unnamed Monster beasts (clips named animation.<model>.<clip>)
+    geo = os.path.join(RES, 'geo', fam, model + '.geo.json')
+    anim = os.path.join(RES, 'animations', fam, model + '.animation.json')
     return geo, anim
 
 
@@ -48,6 +49,7 @@ def audit(model):
     guess = lambda *keys: [n for n in names if any(k in low(n) for k in keys)]
     print('legs:', guess('leg', 'foot', 'thigh'), '\narms/wings:', guess('arm', 'wing', 'hand'), '\nneck/head:', guess('neck', 'head', 'jaw', 'mouth'), '\ntail:', guess('tail'))
     print('already re-rigged:', 'chest' in names, '| the specialfx trail bones:', [n for n in names if n.startswith('specialfx')])
+    A = {k.split('.')[-1] if k.startswith('animation.') else k: v for k, v in A.items()}
     orig = [k for k in A if not k.startswith('g_') and not k.endswith('_src') and not k.startswith('zz')]
     print('the mod\'s own clips (KEEP):', [(k, round(float(A[k].get('animation_length', 0)), 1)) for k in orig])
     missing = {}
@@ -57,7 +59,7 @@ def audit(model):
                 missing.setdefault(b, []).append(k)
     print('bones the clips key that the model lacks:', {b: v[:2] for b, v in missing.items()})
     kits = open(os.path.join(HERE, '../src/main/java/com/groid/cinematics/added/beast/BeastKits.java')).read()
-    ent = re.sub(r'remaster|^um', '', model).capitalize()
+    ent = re.sub(r'remaster|^um', '', model.split('/')[-1]).title().replace('_', '').capitalize()
     m = re.search(r'kit\(%sEntity\.class,(.*?)\);\n' % re.escape(ent), kits, re.S)
     print('kit moves it has now:', re.findall(r'move\("([^"]+)", (\w+), "([^"]+)"', m.group(1)) if m else '(none found: check the entity name)')
     return names, orig
