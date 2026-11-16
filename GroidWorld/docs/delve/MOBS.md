@@ -195,7 +195,6 @@ lobster among them). Branch `claude/delve-miniboss-wave`.
 | fallout_incarnation | Incarnation (Metus Oblita) | Toxic | 0.9 / 1.6x4.0 | meltdown (explosion clip): break it with 8% of its health or it detonates |
 | sludge_purgeraux | Purgeraux (Enemy Expansion) | Toxic | 1.0 / 1.3x3.4 | puke cone; a sludge trail below half health |
 | lodestone_maneater | Maneater (Not So Shrimple) | Magnetic | 0.8 / 3.4x2.6 | magnetize: drags you in (harder in iron armour), then bites; ram |
-| ferrous_queen | Silver Queen (Enemy Expansion) | Magnetic | 1.6 / 1.2x3.0 | iron guard (block clips) that reflects; shard volley |
 | gaol_carnager | Carnager (Skarrier) | Frozen | 0.85 / 2.4x3.5 | shackle: tethered within 8 blocks until you hit it twice; destroyer strike |
 | rime_brutehound | Brutehound (Metus Oblita) | Frozen | 1.5 / 1.6x2.4 | frost breath cone (sitting as wind-up); pounce |
 | foundry_warden | Imp Guard (Realm RPG) | Copper | 1.5 / 1.3x3.0 | overheats after three landed blows: vents a fire ring and is exposed |
@@ -370,3 +369,16 @@ The Array: a sixteen-block polarity ring (scarlet right, azure left), a lensed h
 galena shell with pole studs and a scarlet-over-azure core. The Hound: galena fur, iron filings up its back, a horseshoe magnet round its neck.
 The Shock Cube: an iron cage on pole corners, glass panes, an azure core; its four crackle textures share one layout (stage 0 calm, 1..3 arcs).
 The Degausser, Repulsor, Maneater and Ferrous Queen keep their source mods' art.
+
+### Magnetic Caves, round two (0.273.0)
+
+- **Degausser** rebuilt in the kit (galena drone, azure field coil with a lit strip, crossed rotor blades, iron claws); its rig and clips kept.
+  The **Repulsor** keeps its Alex's Caves art (the owner preferred it). The **Ferrous Queen** is cut (assets and plan removed).
+- **Magpie Drone** (new, skirmisher, `MagpieDrone`): dives (snatch, 3 blocks) and its magnet claw takes your main-hand item, then flies high and
+  away. 6 damage on it, its death, or 6 s and the item goes straight back into your hand or inventory (never onto the floor; `giveBack`).
+- **Ferro Spiker** (new, disruptor, `FerroSpiker`): sinks (invulnerable, untargetable), slides under you as a black stain, stops and spreads a
+  ring for 0.9 s, then erupts (x1.5 damage, thrown up). Up again it takes x1.3 for 4 s and lashes its crown at anyone within 2.4.
+- Both are in the Magnetic families (cost 3, weight 6). Models: `tools/copper_redesign/{magpie_drone,ferro_spiker}.py`; clips hand-keyed in
+  `tools/copper_redesign/anims.py`.
+- The **Lodestone Maneater** has a new blocky model on its own rig (`lodestone_maneater.py`: carapace, open fanged jaw with a lure, magnet
+  horns, six legs), waiting on the owner's yes before it is exported, animated and wired (drag in, bite, ram).

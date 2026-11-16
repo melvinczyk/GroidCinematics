@@ -580,7 +580,7 @@ def brass_bowlder():
 MODELS = {
     'sarcophagus_crab': sarcophagus_crab, 'mummy_revenant': mummy_revenant,
     'sump_crayfish': sump_crayfish, 'fallout_incarnation': fallout_incarnation, 'sludge_purgeraux': sludge_purgeraux,
-    'lodestone_maneater': lodestone_maneater, 'ferrous_queen': ferrous_queen,
+    'lodestone_maneater': lodestone_maneater,
     'gaol_carnager': gaol_carnager, 'rime_brutehound': rime_brutehound,
     'foundry_warden': foundry_warden, 'rivet_huntsman': rivet_huntsman,
     'labyrinth_arataurus': labyrinth_arataurus, 'wall_colossus': wall_colossus,
@@ -591,7 +591,7 @@ MODELS = {
 
 # each variant's host (tools/jar_hosts.py)
 HOST = {'sarcophagus_crab': 'giant_crab', 'mummy_revenant': 'revenant', 'sump_crayfish': 'crayfish', 'fallout_incarnation': 'incarnation',
-        'sludge_purgeraux': 'purgeraux', 'lodestone_maneater': 'maneater_shell', 'ferrous_queen': 'silverqueen', 'gaol_carnager': 'carnager',
+        'sludge_purgeraux': 'purgeraux', 'lodestone_maneater': 'maneater_shell', 'gaol_carnager': 'carnager',
         'rime_brutehound': 'brutehound', 'foundry_warden': 'imp_guard', 'rivet_huntsman': 'huntsman', 'labyrinth_arataurus': 'arataurus',
         'wall_colossus': 'servus_colossus', 'hush_dragger': 'dragger', 'bronze_gorespawn': 'gorespawn_knight', 'candle_curatrix': 'curatrix',
         'soul_lich': 'lich', 'barrow_reaper': 'reaper', 'cairn_troll': 'petrifiedtroll', 'brass_bowlder': 'bowlder'}
