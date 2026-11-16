@@ -11,15 +11,23 @@ for (sx, sz), n in LEGS.items(): BONES[n] = ("root", (sx * 4.5, 4, sz * 4.5))
 
 
 def wheel(sgn, seed):
-    P = []
-    x0 = 7.5 if sgn > 0 else -10.5
-    img = spoked(14, seed=seed)
-    for k, ang in enumerate((0, 45)):
-        f, t = (x0, 3, -7), (x0 + 3, 17, 7)
-        tx = tex(f, t, "brass", seed + k, framed=False, seams=False)
-        tx["right"] = img; tx["left"] = img[:, ::-1]
-        P.append(dw._tag(part(f, t, tx, [((x0 + 1.5, 10, 0), (ang, 0, 0))])))
-    return P
+    """One solid wheel on the x axle: octagon rim of 8 segments (alternating 4/3 thick = gear teeth), a cross backing plate that closes every gap,
+    4 spokes and a hub. No two parts share a plane over the same area (thickness/offset differs), so nothing z-fights."""
+    P = []; cx = 9.5 * sgn; cy = 10
+    def X(h): return (cx - h, cx + h) if sgn > 0 else (cx - h, cx + h)
+    kw = dict(framed=False, seams=False)
+    for k in range(8):
+        h = 2 if k % 2 == 0 else 1.5
+        P.append(box((cx - h, cy + 5.5, -3), (cx + h, cy + 7.5, 3), "brass", seed + k, tr=[((cx, cy, 0), (k * 45, 0, 0))], **kw))
+    P.append(box((cx - 0.5, cy - 5.5, -4), (cx + 0.5, cy + 5.5, 4), "brass", seed + 20, d=-2, **kw))
+    P.append(box((cx - 1, cy - 4, -5.5), (cx + 1, cy + 4, 5.5), "brass", seed + 21, d=-1, **kw))
+    for k in range(2):
+        P.append(box((cx - 1, cy - 6.5, -1), (cx + 1, cy + 6.5, 1), "brass", seed + 22 + k, tr=[((cx, cy, 0), (k * 90, 0, 0))], **kw))
+    for k in range(2):
+        P.append(box((cx - 1.5, cy - 5.5, -1), (cx + 1.5, cy + 5.5, 1), "brass", seed + 24 + k, tr=[((cx, cy, 0), (45 + k * 90, 0, 0))], **kw))
+    P.append(box((cx - 2, cy - 2, -2), (cx + 2, cy + 2, 2), "steel", seed + 26, tr=[((cx, cy, 0), (45, 0, 0))], **kw))
+    P.append(box((cx - 2.5, cy - 1, -1), (cx + 2.5, cy + 1, 1), "dark", seed + 27, **kw))
+    return [dw._tag(p) if not isinstance(p, dict) or "g" not in p else p for p in P]
 
 
 def build_parts():

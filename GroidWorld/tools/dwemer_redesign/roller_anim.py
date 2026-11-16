@@ -4,7 +4,7 @@ from acore import *
 L = {"idle": 3.0, "roll": 0.6, "bounce": 0.8, "ram": 0.8, "wall_form": 1.0, "wall_hold": 2.0, "wall_shove": 0.8, "wall_break": 0.8, "spin": 1.2, "split": 0.8}
 LEGS = ("leg_fr", "leg_fl", "leg_br", "leg_bl")
 WALL_R = dict(rot=(0, 90, 0), pos=(-2, 0, 12))   # shield pose: the wheel swung to face forward in front of the ball
-WALL_L = dict(rot=(0, -90, 0), pos=(2, 0, 12))
+WALL_L = dict(rot=(0, -90, 0), pos=(2, 0, 12.5))
 
 
 def idle():
@@ -68,7 +68,7 @@ def wall_form():
     n = L["wall_form"]; b = {}
     e = lambda t: out_back(t / 0.55, 1.9)
     b["wall_r"] = bone(rot=vec(0, lambda t: 90 * e(t), 0), pos=vec(lambda t: -2 * e(t), 0, lambda t: 12 * e(t)))
-    b["wall_l"] = bone(rot=vec(0, lambda t: -90 * e(t), 0), pos=vec(lambda t: 2 * e(t), 0, lambda t: 12 * e(t)))
+    b["wall_l"] = bone(rot=vec(0, lambda t: -90 * e(t), 0), pos=vec(lambda t: 2 * e(t), 0, lambda t: 12.5 * e(t)))
     b["wall_top"] = bone(rot=vec(K([(0, 0), (0.3, -14), (0.7, 8), (1, 0)]), 0, 0), scale=lambda t: (1 + 0.3 * smooth(t / 0.5), 1 + 0.65 * out_back((t - 0.2) / 0.5, 2.2), 1 + 0.3 * smooth(t / 0.5)))
     b["root"] = bone(pos=vec(0, K([(0, 0), (0.15, -1.2), (0.45, 0.8), (0.7, 0)]), 0))
     b["body"] = bone(scale=lambda t: (1, K([(0, 1), (0.15, 0.9), (0.45, 1.05), (0.7, 1)])(t), 1))
@@ -81,7 +81,7 @@ def wall_form():
 def wall_hold():
     n = L["wall_hold"]; b = {}
     b["wall_r"] = bone(rot=vec(sin(n, 4, 1.4), 90, sin(n, 6, 0.8)), pos=vec(sin(n, 4, 0.2, 0, -2), sin(n, 3, 0.18, 0.2), sin(n, 4, 0.22, 0.1, 12)))
-    b["wall_l"] = bone(rot=vec(sin(n, 4, -1.4, 0.25), -90, sin(n, 6, -0.8)), pos=vec(sin(n, 4, -0.2, 0, 2), sin(n, 3, 0.18, 0.6), sin(n, 4, 0.22, 0.6, 12)))
+    b["wall_l"] = bone(rot=vec(sin(n, 4, -1.4, 0.25), -90, sin(n, 6, -0.8)), pos=vec(sin(n, 4, -0.2, 0, 2), sin(n, 3, 0.18, 0.6), sin(n, 4, 0.22, 0.6, 12.5)))
     b["wall_top"] = bone(rot=vec(sin(n, 2, 3, 0.3), 0, sin(n, 3, 2.5)), scale=lambda t: (1.3, 1.65 + 0.06 * math.sin(TAU * 4 * t / n), 1.3))
     b["root"] = bone(pos=vec(0, sin(n, 4, 0.18), 0))
     b["core"] = bone(scale=lambda t: 1.18 + 0.15 * math.sin(TAU * 4 * t / n))
@@ -93,7 +93,7 @@ def wall_shove():
     n = L["wall_shove"]; b = {}
     thrust = K([(0, 0), (0.22, -2.5), (0.34, 7), (0.5, 5), (0.8, 0)], ease=[smooth, in_quad, smooth, smooth])
     b["wall_r"] = bone(rot=vec(0, 90, 0), pos=vec(-2, K([(0, 0), (0.22, -0.6), (0.34, 0.4), (0.8, 0)]), lambda t: 12 + thrust(t)))
-    b["wall_l"] = bone(rot=vec(0, -90, 0), pos=vec(2, K([(0, 0), (0.22, -0.6), (0.34, 0.4), (0.8, 0)]), lambda t: 12 + thrust(t)))
+    b["wall_l"] = bone(rot=vec(0, -90, 0), pos=vec(2, K([(0, 0), (0.22, -0.6), (0.34, 0.4), (0.8, 0)]), lambda t: 12.5 + thrust(t)))
     b["wall_top"] = bone(rot=vec(K([(0, 0), (0.22, -14), (0.34, 22), (0.8, 0)]), 0, 0), scale=lambda t: (1.3, 1.65, 1.3))
     b["root"] = bone(pos=vec(0, 0, lambda t: thrust(t) * 0.6), rot=vec(K([(0, 0), (0.22, -8), (0.34, 10), (0.8, 0)]), 0, 0))
     b["core"] = bone(scale=lambda t: 1.2 + 0.5 * math.sin(math.pi * min(1, t / 0.5)))
@@ -105,7 +105,7 @@ def wall_break():
     n = L["wall_break"]; b = {}
     u = lambda t: smooth(t / 0.6)
     b["wall_r"] = bone(rot=vec(0, lambda t: 90 * (1 - u(t)) + 14 * math.sin(math.pi * u(t)), lambda t: 25 * math.sin(math.pi * u(t))), pos=vec(lambda t: -2 * (1 - u(t)) + 3 * math.sin(math.pi * u(t)), 0, lambda t: 12 * (1 - u(t)) + 3 * math.sin(math.pi * u(t))))
-    b["wall_l"] = bone(rot=vec(0, lambda t: -90 * (1 - u(t)) - 14 * math.sin(math.pi * u(t)), lambda t: -25 * math.sin(math.pi * u(t))), pos=vec(lambda t: 2 * (1 - u(t)) - 3 * math.sin(math.pi * u(t)), 0, lambda t: 12 * (1 - u(t)) + 3 * math.sin(math.pi * u(t))))
+    b["wall_l"] = bone(rot=vec(0, lambda t: -90 * (1 - u(t)) - 14 * math.sin(math.pi * u(t)), lambda t: -25 * math.sin(math.pi * u(t))), pos=vec(lambda t: 2 * (1 - u(t)) - 3 * math.sin(math.pi * u(t)), 0, lambda t: 12.5 * (1 - u(t)) + 3 * math.sin(math.pi * u(t))))
     b["wall_top"] = bone(scale=lambda t: (1 + 0.3 * (1 - u(t)), 1 + 0.65 * (1 - u(t)), 1 + 0.3 * (1 - u(t))), rot=vec(K([(0, 0), (0.15, 16), (0.8, 0)]), 0, 0))
     b["root"] = bone(rot=vec(K([(0, 0), (0.12, -12), (0.4, 6), (0.8, 0)]), 0, 0), pos=vec(0, K([(0, 0), (0.12, 1.5), (0.4, -0.5), (0.8, 0)]), K([(0, 0), (0.12, -2), (0.8, 0)])))
     b["core"] = bone(scale=lambda t: K([(0, 1.2), (0.12, 0.5), (0.5, 1.2), (0.8, 1)])(t))
