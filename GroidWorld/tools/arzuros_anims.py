@@ -39,7 +39,7 @@ N = br.Beast(GEO, 1.0, LEGS, 'body', 'chest', ['neck', 'neck2'], 'head', 'jaw', 
 SWAP = {'lh': 'rh', 'lf': 'rf'}
 FX = ['specialfx1', 'specialfx2', 'specialfx3', 'specialfx4', 'specialfx5']   # the source's ground patch, claw slashes and falling shards
 
-WALK = 2.2
+WALK = 1.8   # 0.269: a bear ambles (owner: a bear runs slower)
 WALK_SEQ = {'lh': 0.0, 'lf': 0.25, 'rh': 0.5, 'rf': 0.75}      # a cat's lateral walk
 TROT_SEQ = {'lh': 0.0, 'rf': 0.0, 'rh': 0.5, 'lf': 0.5}
 GALLOP_SEQ = {'lh': 0.0, 'rh': 0.1, 'rf': 0.45, 'lf': 0.55}    # rotary
@@ -120,7 +120,7 @@ def movement():
     m['g_prowl'] = br.gait(N, 2.4, WALK * 0.55, 0.76, 5, WALK_SEQ, drop=3, bob=0.5, roll=2, head_low=10, tail_amp=2, tail_lift=-3, spine=5)   # the stalk
     m['g_trot'] = br.gait(N, 0.78, WALK * 1.8, 0.5, 9, TROT_SEQ, drop=4, lean=2, bob=1.4, roll=3, head_low=6, tail_amp=3, spine=3)
     m['g_gallop'] = br.gait(N, 0.56, WALK * 2.9, 0.36, 12, GALLOP_SEQ, drop=4, lean=4, bob=2.4, roll=2, head_low=8, tail_amp=2, tail_lift=0, flex=6, spine=2)
-    m['run'] = br.gait(N, 0.55, 8.0, 0.33, 12, GALLOP_SEQ, drop=3, lean=4, bob=2.0, roll=2.5, head_low=8, tail_amp=1.5, flex=4)   # a bear's lumbering lope, not a cat's bound
+    m['run'] = br.gait(N, 0.55, 6.5, 0.33, 12, GALLOP_SEQ, drop=3, lean=4, bob=2.0, roll=2.5, head_low=8, tail_amp=1.5, flex=4)   # a bear's lumbering lope, not a cat's bound
     m['sprint'] = m['run']
     m['g_back'] = br.gait(N, 1.8, WALK * 0.7, 0.68, 6, WALK_SEQ, back=True, drop=6, lean=-2, head_low=6, tail_amp=4, tail_lift=3)
     for name, d in (('g_strafe_l', -1), ('g_strafe_r', 1)):   # a cat's side-step: low, the head turned in on its prey

@@ -20,7 +20,7 @@ LEGS = [br.Leg('lh', ['leftleg', 'lowerleftleg', 'leftfoot'], 'l', 'hind', 'ik',
 N = br.Beast(GEO, 1.0, LEGS, 'body', 'chest', ['neck', 'neck2'], 'head', 'jaw', ['tail', 'tail_b'], pelvis='pelvis')
 SWAP = {'lh': 'rh', 'wl': 'wr'}
 
-WALK = 1.4   # a huge rock brute: slow (owner: only agile beasts and T-rex types run fast)
+WALK = 1.1   # a huge rock brute: slow (owner: only agile beasts and T-rex types run fast)
 WALK_SEQ = {'lh': 0.0, 'rh': 0.5}
 RUN_SEQ = {'lh': 0.0, 'rh': 0.5}
 
@@ -180,8 +180,8 @@ def movement():
     m['walk'] = gait(1.8, WALK, 0.62, 7, WALK_SEQ, drop=6, bob=1.0, roll=3, head_low=-6, tail_amp=5, tail_lift=3, spine=5)
     m['g_prowl'] = gait(2.6, WALK * 0.55, 0.72, 5, WALK_SEQ, drop=10, bob=0.6, roll=2, head_low=10, tail_amp=3, tail_lift=-2, spine=6)
     m['g_trot'] = gait(1.0, WALK * 1.8, 0.5, 9, WALK_SEQ, drop=7, lean=3, bob=1.6, roll=3, head_low=0, tail_amp=3, tail_lift=5, spine=3, wamp=5)
-    m['g_gallop'] = gait(0.9, 4.2, 0.45, 12, RUN_SEQ, drop=8, lean=7, bob=2.4, roll=2, head_low=8, tail_amp=2, tail_lift=8, flex=8, wopen=0.35, wamp=7)
-    m['run'] = gait(0.75, 6.0, 0.4, 14, RUN_SEQ, drop=8, lean=10, bob=3.0, roll=1.5, head_low=12, tail_amp=1.5, tail_lift=10, flex=12, wopen=0.7, wamp=9)
+    m['g_gallop'] = gait(0.9, 3.0, 0.5, 6, RUN_SEQ, drop=2, lean=3, bob=1.6, roll=3, head_low=4, tail_amp=3, tail_lift=4, flex=3)   # 0.269: a brute lumbers (stubby legs: low lift, little lean)
+    m['run'] = gait(0.8, 3.5, 0.5, 7, RUN_SEQ, drop=2, lean=4, bob=2.0, roll=3, head_low=4, tail_amp=3, tail_lift=5, flex=4)   # 0.269: its fast way is the roll (UragaanRoll)
     m['sprint'] = m['run']
     m['g_back'] = gait(1.4, WALK * 0.85, 0.62, 7, WALK_SEQ, back=True, drop=3, lean=-3, head_low=4, tail_amp=4, tail_lift=3, wopen=0.0)
     for name, d in (('g_strafe_l', -1), ('g_strafe_r', 1)):   # a blind thing side-stepping: low, the neck wavering after the sound it circles

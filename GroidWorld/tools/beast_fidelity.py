@@ -26,9 +26,11 @@ RES = os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets', 'groidcinem
 SRC = os.path.join(HERE, 'refs', 'rig_src')
 LIMB = re.compile(r'leg|foot|arm|hand|knee|shin|thigh|paw|wrist|ankle|toe', re.I)
 HEADB = re.compile(r'^(head|jaw|neck\d*|neck2|skull|mouth|horn)', re.I)
-LYING = re.compile(r'sleep|down|knockdown|rest_down|death|last_stand|exhausted', re.I)
-CANON = {'sprint': 'run', 'g_knockdown': 'death', 'g_down_struggle': 'death', 'g_get_up': 'death', 'roll_start': 'leap', 'roll_loop': 'leap', 'roll_end': 'leap'}   # restore_base_clips.py builds these from the mod's
-STAND = re.compile(r'^(idle|walk|run|sprint|g_(trot|prowl|gallop|circle_[lr]|strafe_[lr]|back|turn_[lr]|idle_\w+|wade|limp_\w+))$')
+LYING = re.compile(r'sleep|down|knockdown|rest_down|death', re.I)   # (last_stand and exhausted stand: not lying)
+CANON = {'sprint': 'run', 'g_knockdown': 'death', 'g_down_struggle': 'death', 'g_get_up': 'death', 'g_death': 'death',
+         'g_rest_down': 'sleep', 'g_sleep': 'sleep', 'g_wake': 'sleep', 'roll_start': 'leap', 'roll_loop': 'leap', 'roll_end': 'leap'}
+EXEMPT = re.compile(r'^roll_')   # cut from the mod's own spinning ball (leap): sampled at other phases of the same spin, judged by eye, not by UNDER/HEAD   # restore_base_clips.py builds these from the mod's
+STAND = re.compile(r'^(idle|walk|run|sprint|g_(walk|run|sprint|idle|trot|prowl|gallop|circle_[lr]|strafe_[lr]|back|turn_[lr]|idle_\w+|wade|limp_\w+))$')
 
 
 def num(e):
@@ -242,6 +244,8 @@ def run(fm, names=None, src_only=False):
             canon = (s['under'] + sground, s['head'] + sground)
             cfloat = None if s['end'] is None else s['end'] - sground
         bad = []
+        if EXEMPT.match(k):
+            under = head = 0.0
         if under > max(2.0, (canon[0] + 1.0) if canon else 0):
             bad.append('UNDER %.1f px%s' % (under, ' (mod %.1f)' % canon[0] if canon else ''))
         if head > max(1.0, (canon[1] + 1.0) if canon else 0):

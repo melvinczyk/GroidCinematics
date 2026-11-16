@@ -107,7 +107,11 @@ class Beast:
         for leg in legs:
             self._contact(leg)
         self.ground = ground if ground is not None else min(self.rest_contact(l)[0] for l in legs)
-        self.base_crouch = 0.15 * leg_reach(self)   # GROID 0.268: legs are never fully straight (an IK singularity); a generator may set its own after this
+        # GROID 0.269 (BASE_CLIPS.md): no default crouch. 0.268's 15% of the leg sank EVERY pose of every beast 3-7 px ("so close to the ground"). The
+        # straight-leg singularity is handled in ik() instead (a leg reaches at most 98.5% of its length). A generator may still set its own.
+        self.base_crouch = 0.0
+        self.max_drop = 2.5    # px: the most a standing loop (gait, stand) lowers the body, bob included (beast_fidelity LOW fails past 3)
+        self.thigh_limit = math.radians(75)   # a knee solution turning the thigh further than this from rest is not a leg (the 392-degree walk; the mod keeps Uragaan within 22)
 
     # -- the side plane
     def bind(self, n):
@@ -202,6 +206,31 @@ class Beast:
 
     # -- the leg solve
     def ik(self, leg, target, carrier, meta=0.0, rot3=None):
+        """GROID 0.269: the solve, kept inside the joint limits. Where no knee solution keeps the thigh within `thigh_limit` (a short thigh on a long
+        shin, Uragaan: lifting the foot 8 px swung the 7 px thigh past 115 degrees, then it flipped to the other side: the leg "spiralled"), the swing
+        target is lowered toward the ground, then drawn toward the rest foot, until one does: the foot lifts less, the leg never whips round."""
+        out = self._ik(leg, target, carrier, meta, rot3)
+        if leg.kind in ('lateral', 'fore3') or getattr(leg, '_valid', True):
+            return out
+        g = self.ground
+        rz = self.rest_contact(leg)[1]
+        pk = getattr(leg, '_pk', None)
+        pd = dict(getattr(leg, '_prevd', {}))   # the joints' last accepted angles: a failed attempt must not move them (the paw clamp flipped -100 -> +100)
+        for k in (0.75, 0.5, 0.25, 0.0, -1.0):
+            leg._pk = pk
+            leg._prevd = dict(pd)
+            if k >= 0:
+                t2 = (g + (target[0] - g) * k, target[1])
+            else:   # still out of reach: the foot drawn halfway back toward its rest place too
+                t2 = (g, rz + (target[1] - rz) * 0.5)
+            o = self._ik(leg, t2, carrier, meta * max(0.0, k), rot3)
+            if getattr(leg, '_valid', True):
+                return o
+        leg._pk = pk   # nothing within the limits (a deep crouch, a rear-up): the plain solve, on the side it was on
+        leg._prevd = dict(pd)
+        return self._ik(leg, target, carrier, meta, rot3)
+
+    def _ik(self, leg, target, carrier, meta=0.0, rot3=None):
         """Rotation deltas for the leg's bones placing its paw at `target` (world y, z), the body carried by `carrier` deltas; `meta` turns
         the last segment (hock and paw) from its rest angle: the heel up at push-off, folded in the swing. Returns {bone: rot}."""
         if leg.kind == 'lateral':
@@ -232,13 +261,19 @@ class Beast:
             return {}
         L1, L2 = length(segs[0]), length(segs[1])
         d = sub(end, hip)
-        dist = max(abs(L1 - L2) + 0.3 * min(L1, L2), min(length(d), L1 + L2 - 1e-3))   # GROID 0.265: a knee cannot fold flat (the swing folded Blangonga's leg through 190 degrees)
+        dist = max(abs(L1 - L2) + 0.3 * min(L1, L2), min(length(d), 0.985 * (L1 + L2)))   # GROID 0.265: a knee cannot fold flat; 0.269: nor lock straight (the singularity)
         a_ = (L1 ** 2 - L2 ** 2 + dist ** 2) / (2 * dist)
         h = math.sqrt(max(0.0, L1 ** 2 - a_ ** 2))
         u = (d[0] / max(1e-6, length(d)), d[1] / max(1e-6, length(d)))
         mid = add(hip, (u[0] * a_, u[1] * a_))
         perp = (-u[1], u[0])
         cands = [add(mid, (perp[0] * h * s, perp[1] * h * s)) for s in (1, -1)]
+        # GROID 0.269: joint limits. With no limit the hysteresis below followed the knee round the hip during a swing: Uragaan's thigh turned 9 -> 392
+        # degrees each stride. A solution whose thigh leaves +-thigh_limit of its rest (relative to its parent) is dropped, if the other one is not.
+        th = lambda k: abs(wrap(ang(sub(k, hip)) - ang(segs[0]) - (acc_parent - rest_parent)))
+        lim = getattr(self, 'thigh_limit', math.pi)
+        if getattr(leg, '_pk', None) is None:   # a clip's first key: a side within the limits if there is one
+            cands = [k for k in cands if th(k) <= lim] or cands
         if leg.bend == 'rest':   # the solution nearest its own rest knee, carried with the hip (a leg clearly bent at rest)
             rk = add(rest_pos[bs[1]], sub(hip, rest_pos[bs[0]]))
             knee = min(cands, key=lambda k: length(sub(k, rk)))
@@ -250,6 +285,11 @@ class Beast:
         if pk is not None:
             rel = lambda k: (k[0] - hip[0], k[1] - hip[1])
             knee = min(cands, key=lambda k: length(sub(rel(k), pk)))
+        leg._valid = th(knee) <= lim   # the side it is on, past its limit: ik() lifts the foot less (never the other side: that was the flip)
+        if not leg._valid:   # still past it: the thigh stops AT its limit on the side it is on, the shin reaches toward the target (no flip, ever)
+            base = ang(segs[0]) + (acc_parent - rest_parent)
+            dlt = max(-lim, min(lim, wrap(ang(sub(knee, hip)) - base)))
+            knee = add(hip, (L1 * math.cos(base + dlt), L1 * math.sin(base + dlt)))
         leg._pk = (knee[0] - hip[0], knee[1] - hip[1])
         want[0] = ang(sub(knee, hip))
         want[1] = ang(sub(end, knee))
@@ -263,6 +303,26 @@ class Beast:
             acc_target = rest_acc[b] + d_acc
             own_rest = rest_acc[b] - prev_rest
             out[b] = wrap(acc_target - prev_actual - own_rest)
+            if i == 0:   # GROID 0.269: the thigh never jumps past 100 degrees in one key either (a clamped thigh changed side: -75 -> +60)
+                pt = getattr(leg, '_prevd', {}).get(b)
+                if pt is not None and abs(wrap(out[b] - pt)) > math.radians(100):
+                    out[b] = pt
+                if not hasattr(leg, '_prevd'):
+                    leg._prevd = {}
+                leg._prevd[b] = out[b]
+            if i >= 1:   # GROID 0.269: joint limits past the thigh: the knee 160, the paw 100 degrees from rest against its parent (a paw counter-spun a full
+                lim_i = math.radians(100 if (i == len(bs) - 1 and i >= 2) else 160)   # turn under a clamped leg; a limp wound the knee 250). At a limit it stays
+                prev = getattr(leg, '_prevd', {}).get(b)
+                if abs(out[b]) > lim_i:   # on the side it was on (clamping to the nearer extreme flipped -100 <-> +100 between keys)
+                    sgn = (1 if out[b] > 0 else -1) if prev is None else (1 if prev > 0 else -1)
+                    out[b] = sgn * lim_i
+                if prev is not None and abs(wrap(out[b] - prev)) > math.radians(100):   # a jump past 100 degrees in one key is a flip, not a move: it holds
+                    out[b] = prev
+                if prev is not None and abs(prev) > math.radians(90) and abs(out[b]) > math.radians(90) and out[b] * prev < 0:
+                    out[b] = (1 if prev > 0 else -1) * lim_i   # through 180 from rest (the shin through the thigh, a paw through its shin): it stays at its limit
+                if not hasattr(leg, '_prevd'):
+                    leg._prevd = {}
+                leg._prevd[b] = out[b]
             prev_actual, prev_rest = acc_target, rest_acc[b]
         return out
 
@@ -586,7 +646,10 @@ def foot_path(beast, leg, p, stride, duty, lift, back=False):
         s = p / duty
         z = z0 - sign * stride / 2 + sign * stride * s
         roll = smooth((s - 0.8) / 0.2) if not back else 0.0
-        return (beast.ground, z), -0.45 * roll
+        # GROID 0.269: the heel rolls up OVER THE TOES: the ankle rises by the paw's length x sin(roll), or the roll (about the ankle) pushed the toes
+        # 3-4 px into the ground at every push-off
+        seg = sub(beast.rest_contact(leg), beast.piv(leg.bones[-1])) if leg.bones else (0.0, 0.0)
+        return (beast.ground + length(seg) * math.sin(0.45 * roll), z), -0.45 * roll
     s = (p - duty) / (1 - duty)
     e = smooth(s)
     z = z0 + sign * stride / 2 - sign * stride * e
@@ -638,14 +701,17 @@ def gait(beast, length, bps, duty, lift, offsets, *, back=False, drop=0.0, lean=
     length, lift = _fit(beast, length, bps, duty, lift)
     c = Clip(length)
     for _lg in beast.legs:
-        _lg._pk = None   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._pk = None
+        _lg._prevd = {}   # the knee choice starts fresh each clip (hysteresis inside it)
         _lg._free = 0.0
     stride = stride_for(beast, bps, length, duty)
     n = max(24, int(round(length * FPS)))   # at least 24 keys a cycle: a fast gait's short stance must fall on keys (a 0.36 s sprint had 4)
     for i in range(n + 1):
         t = length * i / n
         p = t / length
-        hb = -drop - bob * (0.5 + 0.5 * math.cos(4 * math.pi * p))
+        dmax = getattr(beast, 'max_drop', 99.0)   # GROID 0.269: a gait never sinks the body past max_drop on average (drop + half the bob)
+        drop_e = min(drop, max(0.0, dmax - bob * 0.5))
+        hb = -drop_e - bob * (0.5 + 0.5 * math.cos(4 * math.pi * p))
         if limp:
             ph = (p + offsets[limp]) % 1.0
             hb -= 2.0 * (1.0 if ph >= duty - 0.14 else 0.0)
@@ -711,7 +777,7 @@ def stand(beast, c, t, crouch=0.0, shift=0.0, breathe=1.0, rate=1.0, lean=0.0, f
     1 its right); the spine arched (+ up) and bent (+ to its right) where it has a pelvis; breathing (the ribs swell: the back rises).
     Returns the breath (-1..1)."""
     br = math.sin(2 * math.pi * rate * t / 3.2)
-    hb = -crouch - getattr(beast, 'base_crouch', 0.0) + 0.5 * br * breathe
+    hb = -min(crouch, getattr(beast, 'max_drop', 99.0)) - getattr(beast, 'base_crouch', 0.0) + 0.5 * br * breathe   # GROID 0.269: idles stand tall (max_drop)
     a = arch + (0.8 * br * breathe if beast.pelvis else 0.0)
     chest3 = (1.2 * br * breathe + (a if beast.pelvis else 0.0), bend if beast.pelvis else 0.0, 0.0)
     pel3 = (-a, -bend, 0.0) if beast.pelvis else (0, 0, 0)
@@ -756,7 +822,8 @@ def tail_sway(beast, c, t, amp=4.0, rate=0.18, lift=0.0, lag=0.12):
 def idle(beast, length, fn):
     c = Clip(length)
     for _lg in beast.legs:
-        _lg._pk = None   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._pk = None
+        _lg._prevd = {}   # the knee choice starts fresh each clip (hysteresis inside it)
     n = max(2, int(round(length * FPS)))
     for i in range(n + 1):
         t = length * i / n
@@ -775,17 +842,20 @@ def act(beast, length, beats, loop=False, extra=None):
     'b:<bone>:x|y|z' (any bone, degrees) and 'p:<bone>:x|y|z' (any bone's position, px); 'rootroll' 'rootpitch' 'rootx' 'rooty'."""
     c = Clip(length, loop=loop)
     for _lg in beast.legs:
-        _lg._pk = None   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._pk = None
+        _lg._prevd = {}   # the knee choice starts fresh each clip (hysteresis inside it)
 
     def v(name, t):
         return ease_keys(beats.get(name, ()), t)
 
     n = max(2, int(round(length * FPS_ACT)))
     root = beast.chain(beast.hips)[0]
+    crouch_cap = getattr(beast, 'act_crouch', 0.3) * leg_reach(beast)   # GROID 0.269: an action never sinks the body past 30% of the leg (Uragaan's
+    # stomp asked 18 px of a 24 px leg: the knee inverted through 200 degrees; and low bodies were the owner's first complaint)
     anchors = {}
     for i in range(n + 1):
         t = length * i / n
-        hb, hz, shift, lean = -v('crouch', t) - getattr(beast, 'base_crouch', 0.0), v('hipz', t), v('shift', t), v('lean', t)   # base_crouch (px): legs never fully straight, off the IK singularity
+        hb, hz, shift, lean = -min(v('crouch', t), crouch_cap) - getattr(beast, 'base_crouch', 0.0), v('hipz', t), v('shift', t), v('lean', t)   # base_crouch (px): legs never fully straight, off the IK singularity
         arch, bend, curl = v('arch', t), v('bend', t), v('curl', t)   # the spine (a pelvis): + arched up, + bent to its right, + curled to its right
         if beast.pelvis:   # a twist or a roll goes through the whole spine, not the trunk as one block
             bend += 0.6 * v('twist', t)
@@ -944,11 +1014,15 @@ def copy_tracks(src_clip, bones):
 
 # ------------------------------------------------------------------------------------------------------------------------ output
 
+BASE_NAMES = ('idle', 'walk', 'run', 'sprint')   # the mod's own: a generator's clips of these names are written as g_idle, g_walk, g_run, g_sprint
+
+
 def write(anim_path, clips, keep='_src', keep_names=None, hidden=()):
     """Writes the clips; a source clip replaced for the first time is kept as <name><keep> (only those in keep_names, if given). `hidden`:
     bones a clip that does not move them keeps at scale 0 (the source's painted trail bones, shown only by the moves that carry them)."""
     data = json.load(open(anim_path))
     A = data['animations']
+    clips = {('g_' + k if k in BASE_NAMES else k): v for k, v in clips.items()}   # GROID 0.269: the mod's base clips are never overwritten (BASE_CLIPS.md)
     for name, c in clips.items():
         if isinstance(c, Clip):
             for hb in hidden:

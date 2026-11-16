@@ -22,7 +22,7 @@ for _l in LEGS[2:]:   # the sprawled fore limbs, solved in 3D: paws tucked under
     _l.tuck, _l.reach, _l.wrist_y, _l.stiff, _l.home = 28.0, -2.0, 10.0, 1.5, (0.0, 0.0, -0.35, 0.0, 0.25)
 N = br.Beast(GEO, 1.0, LEGS, 'body', 'chest', ['neck', 'neck2'], 'head', 'jaw', ['tail', 'tail2'], pelvis='pelvis')
 N.plant_auto = True
-N.base_crouch = 3   # px: the legs are never fully straight (IK singularity)
+# N.base_crouch removed 0.269: no default crouch (BASE_CLIPS.md); ik() keeps legs off the straight singularity
 SWAP = {'lh': 'rh', 'lf': 'rf'}
 FX = ['specialfx1', 'specialfx2', 'specialfx3', 'boulder1', 'boulder2', 'boulder3']   # the mod's trail planes and its mud-ball props: hidden in our clips   # the source's ground patch, claw slashes and falling shards
 
