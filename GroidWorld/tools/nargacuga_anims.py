@@ -1580,7 +1580,7 @@ def build():
     clips.update(hurt2())
     clips.update(circles())
     clips['g_sleep'] = living_sleep(clips['g_sleep'])
-    clips['sleep'] = clips['g_sleep']
+    # the mod's own `sleep` stays (owner rule: keep the originals); `g_sleep` is ours, for the Hunt
     return clips
 
 
