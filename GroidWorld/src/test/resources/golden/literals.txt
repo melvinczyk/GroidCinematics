@@ -807,7 +807,7 @@
 1	 × 
 1	 • 
 1	 → 
-10	!
+11	!
 1	! ALMOST THERE!
 1	! FINISH IT!
 1	! GO GO GO!
@@ -2123,6 +2123,7 @@
 1	Altar
 1	Altars ended: 
 1	Ambush
+1	Ambush Leap
 1	Ambush!
 2	An Echo of Paimon
 1	An Eye, %s of you. It sees you. Break its line, now.
@@ -2286,7 +2287,7 @@
 2	BORED
 1	BREATHE
 1	Back
-10	Back Hop
+15	Back Hop
 5	Back Kick
 1	Back Kick L
 1	Back Kick R
@@ -2355,8 +2356,9 @@
 3	Belly Charge
 2	Belly Crush
 1	Belly Drop
-5	Belly Flop
+6	Belly Flop
 1	Belly Flop Crash
+1	Belly Quake
 1	Belly Roll
 3	Belly Slam
 1	Belly Slide
@@ -2716,6 +2718,7 @@
 1	Crossing worlds won't lose it. It's following.
 2	Crown Breaker
 1	Crown Inferno
+4	Crown Plow
 1	Crownwheel Pursuit
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
 2	CrushingGravityCooldownTicks
@@ -3422,6 +3425,7 @@
 3	Frost Hook L
 1	Frost Pin
 3	Frost Pounce
+1	Frost Shake
 1	Frost Slam
 3	Frost Spike Line
 1	Frost Stomp
@@ -3457,6 +3461,7 @@
 1	Gem-fed beasts roam the far-out lands (past the orb distances), each in its own habitat. docs/proposals/BEAST_ECOLOGY.md.
 1	General
 1	Geyser Burst
+2	Geyser Field
 1	Ghast! Cover! Now!
 1	Ghosts get a bad rap. We're mostly just misunderstood. And see-through.
 1	Gills deployed. Don't thank me, just surface.
@@ -3496,6 +3501,7 @@
 1	Good. Holding grudges is exhausting. I'd know.
 1	Good. Keep it that way and I'll keep you lit.
 1	Goodbye. And not the nice kind.
+2	Gorge Spit
 1	Got 'em.
 1	Got it, glowing.
 1	Got it.
@@ -4107,7 +4113,7 @@
 1	Hind Kick L
 1	Hind Kick R
 1	Hind Stomp
-10	Hip Check
+20	Hip Check
 2	Hip Check L
 2	Hip Check R
 1	Hip Surge
@@ -4161,8 +4167,8 @@
 1	Honestly? Best human I've had. Don't let it go to your head.
 1	Honestly? I can barely look at you.
 1	Hoofbeats. Far off. Heading for you and nobody else. Keep moving.
-11	Hop L
-11	Hop R
+16	Hop L
+16	Hop R
 1	Horn Ram
 2	Horn Rush
 3	Horn Toss
@@ -4828,6 +4834,7 @@
 21	Lowerleg
 21	Lowerleg2
 2	Lunge
+6	Lunge Bite
 1	Lux blow x1 (LuxFight.hurt)
 1	Lux magma hit x1 (LuxFight.magmaHurt)
 1	Luxtructosaurus
@@ -5048,8 +5055,10 @@
 2	Mud Ball Barrage
 2	Mud Barrage
 2	Mud Bite
+1	Mud Burrow
 2	Mud Dive
 2	Mud Fling
+1	Mud Shake
 1	Mud Slap
 3	Mud Spit
 2	Mud Splash
@@ -5747,7 +5756,7 @@
 1	Pylon lost
 1	Pylon lost: finish them
 3	Quake Cry
-1	Quake Stomp
+3	Quake Stomp
 2	QueenChronosphereCooldownTicks
 3	QueenLandingCooldownTicks
 2	QueenManticoreCount
@@ -6420,7 +6429,7 @@
 4	Tail Spin
 2	Tail Spin II
 1	Tail Stab
-7	Tail Sweep
+8	Tail Sweep
 1	Tail Swing
 2	Tail Swipe L
 1	Tail Swipe R
@@ -6650,6 +6659,7 @@
 1	The Leviathan: the Awakening (an Abyssal Sacrifice on an Altar of Abyss, or it joining the world).
 1	The Lord of Gehinnom
 1	The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).
+1	The Magpie Drone snatched your 
 1	The Mark is gone.
 1	The Mark weakens (
 1	The Mech Monstrosity rises.
@@ -7108,6 +7118,7 @@
 1	Vaskars Bestiary - every creature, one section each. The defaults are the numbers the mod is made with.
 1	Veiled 
 2	Venom Lob
+2	Venom Volley
 2	Version
 1	Vertex attribute
 1	Vertex must be exactly 
@@ -7537,6 +7548,7 @@
 1	Your things are 
 1	Your things are about to vanish. They're %s. Run.
 1	Your things are right here
+1	Your weapon snaps back to you.
 1	Yours is the better listener, then.
 1	Yours looks tired.
 19	Z
@@ -9061,7 +9073,9 @@
 3	animation.anjanath.hit3
 2	animation.anjanath.roar
 1	animation.anjanath.sleep
-1	animation.barroth.
+3	animation.barroth.
+2	animation.barroth.charge_run
+2	animation.barroth.hip_check
 6	animation.barroth.hit1
 1	animation.barroth.hit1,animation.barroth.hit2,animation.barroth.hit3
 1	animation.barroth.hit1,animation.barroth.hit2,animation.barroth.hit3,animation.barroth.hit4,animation.barroth.hit5
@@ -9069,7 +9083,13 @@
 4	animation.barroth.hit3
 3	animation.barroth.hit4
 3	animation.barroth.hit5
+2	animation.barroth.hop_back
+2	animation.barroth.hop_l
+2	animation.barroth.hop_r
+2	animation.barroth.mud_shake
+2	animation.barroth.plow_windup
 2	animation.barroth.sleep
+2	animation.barroth.stomp
 1	animation.believer.pray_loop
 1	animation.blackbone.
 1	animation.blackbone.f_idle
@@ -9112,20 +9132,34 @@
 1	animation.entity_303.walk
 1	animation.fire_ball
 1	animation.general_stuck
-1	animation.great_girros.
+2	animation.great_girros.
+1	animation.great_girros.ambush_leap
 3	animation.great_girros.hit1
 1	animation.great_girros.hit1,animation.great_girros.hit2,animation.great_girros.hit3,animation.great_girros.roar
 3	animation.great_girros.hit2
 2	animation.great_girros.hit3
+1	animation.great_girros.hop_back
+1	animation.great_girros.hop_l
+1	animation.great_girros.hop_r
 1	animation.great_girros.idle
+1	animation.great_girros.lunge_bite
 2	animation.great_girros.roar
 1	animation.great_girros.sleep
+1	animation.great_girros.tail_sweep
+1	animation.great_girros.venom_volley
 1	animation.great_girros.walk
-1	animation.great_jagras.
+2	animation.great_jagras.
+1	animation.great_jagras.belly_quake
+1	animation.great_jagras.gorge_spit
+1	animation.great_jagras.hip_check
 3	animation.great_jagras.hit1
 1	animation.great_jagras.hit1,animation.great_jagras.hit2,animation.great_jagras.hit3
 3	animation.great_jagras.hit2
 2	animation.great_jagras.hit3
+1	animation.great_jagras.hop_back
+1	animation.great_jagras.hop_l
+1	animation.great_jagras.hop_r
+1	animation.great_jagras.lunge_bite
 1	animation.great_jagras.sleep
 1	animation.heavy_attack_idle_1
 1	animation.herobrine.
@@ -9146,11 +9180,18 @@
 1	animation.incarnation.
 1	animation.intro_animation_pose
 1	animation.introduction_attack
-1	animation.jyuratodus.
+2	animation.jyuratodus.
+1	animation.jyuratodus.belly_flop
+1	animation.jyuratodus.geyser_field
+1	animation.jyuratodus.hip_check
 2	animation.jyuratodus.hit1
 1	animation.jyuratodus.hit1,animation.jyuratodus.hit2,animation.jyuratodus.hit3
 3	animation.jyuratodus.hit2
 2	animation.jyuratodus.hit3
+1	animation.jyuratodus.hop_back
+1	animation.jyuratodus.hop_l
+1	animation.jyuratodus.hop_r
+1	animation.jyuratodus.mud_dive
 1	animation.jyuratodus.mud_hit1
 1	animation.jyuratodus.mud_hit2
 1	animation.jyuratodus.sleep
@@ -10377,7 +10418,7 @@
 1	barrel_door_open
 1	barrel_roll
 2	barrels
-9	barroth
+5	barroth
 2	barroth.animation.json
 2	barroth.geo.json
 1	barrow
@@ -10582,7 +10623,7 @@
 3	bell_ringer
 5	bellow
 1	bellows_forge
-4	belly
+5	belly
 1	belly_drop
 2	belly_flop
 3	belly_flop_end
@@ -10700,7 +10741,7 @@
 3	birth
 4	bit
 2	bitch
-70	bite
+73	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -10893,7 +10934,7 @@
 1	boar_hurt
 1	bob
 23	bod
-416	body
+418	body
 1	body 
 1	body.
 7	body2
@@ -10929,7 +10970,7 @@
 1	bond_friendly
 1	bond_lean
 1	bond_mark
-30	bone
+31	bone
 1	bone 
 2	bone2
 1	bone_block_side
@@ -11388,7 +11429,7 @@
 1	carrie
 5	carried
 1	carried_dead
-7	carry
+8	carry
 1	carry on
 1	carry's
 1	cartographer
@@ -11644,7 +11685,7 @@
 1	ches
 1	chesed
 2	chess
-54	chest
+57	chest
 2	chest_beat
 1	chest_puff
 1	chest_r1
@@ -12931,7 +12972,7 @@
 2	dist
 2	distance
 2	distortion_orb
-23	dive
+25	dive
 1	dive_bite
 4	dive_bomb
 2	dive_bomb_end
@@ -13983,7 +14024,7 @@
 1	error: no world yet
 1	error: scene 
 1	error: unknown command 
-1	erupt
+5	erupt
 1	erupt>hold
 1	erupt>~vent
 8	eruption
@@ -14411,6 +14452,7 @@
 1	fern
 1	ferocity
 4	ferral
+2	ferro_spiker
 2	ferrous_hound
 1	ferrous_wall
 1	festive
@@ -14828,14 +14870,14 @@
 1	front_left
 1	front_left_foot
 15	front_left_leg
-2	front_left_leg2
+3	front_left_leg2
 5	front_legs
 1	front_lower_l
 1	front_lower_r
 1	front_right
 1	front_right_foot
 21	front_right_leg
-2	front_right_leg2
+3	front_right_leg2
 3	front_slam
 1	front_upper_l
 1	front_upper_r
@@ -14957,13 +14999,11 @@
 1	g_claw_combo
 1	g_claw_combo=Ice Claws
 1	g_claw_combo=Pincer Pair
-1	g_claw_combo=Twin Rake
 1	g_claw_l
 1	g_claw_r
 3	g_death
 1	g_done
 1	g_double_slam
-2	g_double_slam=Crown Slam
 4	g_down_struggle
 2	g_drink
 1	g_eat
@@ -14976,7 +15016,6 @@
 1	g_flinch_
 1	g_flip_slam
 1	g_flip_slam=Backflip Tail
-1	g_flip_slam=Barrel Roll
 1	g_flip_slam=Shadow Backflip
 8	g_gallop
 1	g_get_up
@@ -14991,9 +15030,6 @@
 2	g_hop_r
 1	g_hop_slam
 1	g_hop_slam=Belly Drop
-1	g_hop_slam=Chest Drop
-1	g_hop_slam=Frost Drop
-1	g_hop_slam=Gut Drop
 1	g_hot_hop
 1	g_idle
 2	g_idle_breathe
@@ -15030,11 +15066,8 @@
 1	g_lunge_bite
 1	g_lunge_bite=Bite Lunge
 1	g_lunge_bite=Crushing Lunge
-1	g_lunge_bite=Fang Lunge
-1	g_lunge_bite=Gulp Lunge
 1	g_lunge_bite=Horn Snap
 2	g_lunge_bite=Jaw Lunge
-1	g_lunge_bite=Mud Snap
 1	g_lunge_bite=Night Lunge
 1	g_lunge_bite=Shark Lunge
 2	g_lunge_bite=Water Snap
@@ -15060,14 +15093,11 @@
 1	g_tail_l
 1	g_tail_r
 1	g_tail_slam
-2	g_tail_slam=Club Tail
-1	g_tail_slam=Fin Slam
 2	g_tail_slam=Tail Crash
 1	g_tail_slam=Tail Guillotine
 1	g_tail_slam=Tail Smash
 2	g_tail_slam=Tail Splash
 1	g_tail_slam=Tail Swat
-1	g_tail_slam=Tail Whack
 7	g_toward
 2	g_trip
 4	g_trot
@@ -15630,11 +15660,11 @@
 1	great job
 1	great news
 1	great work
-8	great_girros
+6	great_girros
 1	great_girros.animation.json
 1	great_girros.geo.json
 1	great_girros_spit
-7	great_jagras
+5	great_jagras
 1	great_jagras.animation.json
 1	great_jagras.geo.json
 1	greater
@@ -16629,7 +16659,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-993	head
+997	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16919,7 +16949,7 @@
 1	hip_r1
 1	hip_r2
 1	hip_surge
-24	hips
+27	hips
 2	his
 1	his attacks or their damage.
 1	his maximum.
@@ -17353,7 +17383,7 @@
 1	identify this item
 3	idiot
 1	idk
-219	idle
+222	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -17823,7 +17853,7 @@
 2	junk_removed
 11	just
 1	just now
-8	jyuratodus
+6	jyuratodus
 1	jyuratodus.animation.json
 1	jyuratodus.geo.json
 1	jyuratodus_muddy
@@ -18292,7 +18322,7 @@
 1	laser_ready
 1	laser_volley
 1	lasers
-1	lash
+3	lash
 1	lash,gust,slam
 2	lash>~hold
 9	last
@@ -18873,6 +18903,7 @@
 1	lod_warn_archaics
 1	lodestone_battery
 2	lodestone_gladiator
+2	lodestone_maneater
 2	lodestone_shulker
 1	log
 1	log this spot
@@ -19278,7 +19309,9 @@
 1	magnetic_caves_music
 3	magnetic_ring2
 2	magnetic_ring3
+2	magnetize
 2	magnitude
+2	magpie_drone
 2	mah
 2	mai
 3	mail
@@ -20297,7 +20330,7 @@
 2	much appreciated
 1	much respect
 1	mud_barrage
-3	mud_body
+4	mud_body
 1	mud_mire
 1	mud_slap
 2	mud_wallow
@@ -20524,7 +20557,7 @@
 1	nearly all
 453	neck
 279	neck1
-115	neck2
+118	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -21384,7 +21417,7 @@
 1	pearls
 1	peckish
 2	peel
-43	pelvis
+44	pelvis
 6	pendingDay
 4	penitent
 1	peony
@@ -21958,7 +21991,7 @@
 1	rakothmodel
 1	rakothtailmodel
 6	rally
-4	ram
+6	ram
 1	rambling
 3	rampage
 1	rampage_run
@@ -22702,7 +22735,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-43	run
+40	run
 1	run along
 2	run charge attack
 1	run_end
@@ -23619,7 +23652,7 @@
 1	snap a picture
 1	snap_bud
 2	snare
-8	snatch
+10	snatch
 1	snd
 1	sneak
 1	sneak + right-click
@@ -24086,7 +24119,7 @@
 1	springbug_hurt
 1	springbug_idle
 2	springbug_jump
-9	sprint
+8	sprint
 1	spruce_sapling
 1	spun
 1	spurn
@@ -24444,6 +24477,7 @@
 1	sundae
 1	sunder
 1	sunflower
+1	sunk
 1	sunken_temple
 2	sunlight_spear_miracle
 1	sunny
@@ -24590,7 +24624,7 @@
 1	tag that
 1	tagging
 5	tags
-438	tail
+439	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -26635,7 +26669,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-91	walk
+93	walk
 1	walk1
 3	walk2
 1	walk_P2

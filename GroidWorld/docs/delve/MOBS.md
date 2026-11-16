@@ -60,6 +60,17 @@ Source: `tools/dwemer_redesign/` (3dixel-style models `roller.py bolt.py arc.py 
 and animation with the GeckoLib plugin; `bbtool.py sheet` / `bbanim.py` render frames in Blockbench to check them. `build.py` only writes the first
 geo/texture/glowmask (run it before `export`).
 
+### The Copper Works redesign (0.270.0): five mobs rebuilt in cut copper
+
+Rod Sentry, Coil Wisp, Verdigris Mite, Coppersmith and Patina Warden were vanilla models repainted; each is now a 3dixel model of its own
+(14 to 31 cubes, cards for prongs, wings, crystals, legs, vines) on the **old rig** (same bone names and pivots: `build.py` asserts it), so the
+animation files are untouched. Kit `tools/copper_redesign/cu.py`: hue-shifted copper ramps (plum shadows, peach lights), cut-copper courses with
+a seam one tone down and rivets only in the light, verdigris only in low seams; leather, coat, iron, ceramic, deepslate, vine as second
+materials; ember (furnace grate, the Warden's eyes) and electric (sparks, the Wisp's wings) as the only glow. The Warden's four weathering
+textures are the same parts painted on the four stage ramps (`cu.STAGE`; `build.py` checks the atlas layouts match).
+Rebuild: `python tools/copper_redesign/build.py [mob ...]`; preview `prev.py <mob> out.png [stage]`; `geoload.py` reads any delve geo back
+into 3dixel parts (before/after sheets).
+
 ### The Toxic Caves (lead and waste) — done (reworked 2026-11-13)
 
 The owner rejected the first Toxic pass (the Isotope Lugger on the Graveyard Ghoul and the Rod Slinger: "you cannot tell what they are
@@ -184,7 +195,6 @@ lobster among them). Branch `claude/delve-miniboss-wave`.
 | fallout_incarnation | Incarnation (Metus Oblita) | Toxic | 0.9 / 1.6x4.0 | meltdown (explosion clip): break it with 8% of its health or it detonates |
 | sludge_purgeraux | Purgeraux (Enemy Expansion) | Toxic | 1.0 / 1.3x3.4 | puke cone; a sludge trail below half health |
 | lodestone_maneater | Maneater (Not So Shrimple) | Magnetic | 0.8 / 3.4x2.6 | magnetize: drags you in (harder in iron armour), then bites; ram |
-| ferrous_queen | Silver Queen (Enemy Expansion) | Magnetic | 1.6 / 1.2x3.0 | iron guard (block clips) that reflects; shard volley |
 | gaol_carnager | Carnager (Skarrier) | Frozen | 0.85 / 2.4x3.5 | shackle: tethered within 8 blocks until you hit it twice; destroyer strike |
 | rime_brutehound | Brutehound (Metus Oblita) | Frozen | 1.5 / 1.6x2.4 | frost breath cone (sitting as wind-up); pounce |
 | foundry_warden | Imp Guard (Realm RPG) | Copper | 1.5 / 1.3x3.0 | overheats after three landed blows: vents a fire ring and is exposed |
@@ -350,3 +360,28 @@ only cyan besides his eyes; the coat is closed at the front but for a gold-edged
 own bones and a high collar behind the head; the block has facets turned off its front and back, crystals leaning off its sides low and high,
 and a bevelled top. Both now carry the Draugr's eye layer in the glowmask (Prisoner: eyes; Cellmaster: eyes and lantern). Checks: symmetric,
 `palette_check.py` ok.
+
+### The Magnetic Caves redesign (0.272.0)
+
+Observer Array, Lodestone Shulker, Ferrous Hound and Shock Cube rebuilt as 3dixel models on their old rigs (`tools/copper_redesign/`, kit
+`mg.py` on top of `cu.py`: galena blocks, scarlet and azure pole steel, galena fur, crackle glass; `python tools/copper_redesign/build.py <mob>`).
+The Array: a sixteen-block polarity ring (scarlet right, azure left), a lensed hub, three spokes, three hooded lens heads. The Shulker: a
+galena shell with pole studs and a scarlet-over-azure core. The Hound: galena fur, iron filings up its back, a horseshoe magnet round its neck.
+The Shock Cube: an iron cage on pole corners, glass panes, an azure core; its four crackle textures share one layout (stage 0 calm, 1..3 arcs).
+The Degausser, Repulsor, Maneater and Ferrous Queen keep their source mods' art.
+
+### Magnetic Caves, round two (0.273.0)
+
+- **Degausser** rebuilt in the kit (galena drone, azure field coil with a lit strip, crossed rotor blades, iron claws); its rig and clips kept.
+  The **Repulsor** keeps its Alex's Caves art (the owner preferred it). The **Ferrous Queen** is cut (assets and plan removed).
+- **Magpie Drone** (new, skirmisher, `MagpieDrone`): dives (snatch, 3 blocks) and its magnet claw takes your main-hand item, then flies high and
+  away. 6 damage on it, its death, or 6 s and the item goes straight back into your hand or inventory (never onto the floor; `giveBack`).
+- **Ferro Spiker** (new, disruptor, `FerroSpiker`): sinks (invulnerable, untargetable), slides under you as a black stain, stops and spreads a
+  ring for 0.9 s, then erupts (x1.5 damage, thrown up). Up again it takes x1.3 for 4 s and lashes its crown at anyone within 2.4.
+- Both are in the Magnetic families (cost 3, weight 6). Models: `tools/copper_redesign/{magpie_drone,ferro_spiker}.py`; clips hand-keyed in
+  `tools/copper_redesign/anims.py`.
+- **Lodestone Maneater** (0.274.0, brute, `LodestoneManeater`, own blocky rig `lodestone_maneater.py`: carapace, open fanged jaw with a lure,
+  magnet horns, six legs): magnetize (1.5 s pull toward its jaw, +50% per iron or chain armour piece; azure lines), then a bite if you end
+  within reach; ram (a straight charge from 6 to 16 blocks, staggers itself on a wall); bite up close. Magnetic families: brute, cost 6.
+- 0.274.0: the Degausser and Magpie Drone got new clips (anims.py): the Degausser's old idle had no loop flag and froze after one play; both
+  rotors are solid blades now (flat cards vanished edge-on).

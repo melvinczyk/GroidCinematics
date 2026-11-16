@@ -465,6 +465,14 @@ class Beast:
         # a long fore paw: rolled toes-up while it is off the ground (the hind feet's toe-down swing would dig its toes in), flat on it
         D = [row[:3] for row in _rx(-0.6 * meta if target[0] > self.ground + 0.5 else 0.0)[:3]]
         L = _cap_turn([[sum(Rt[i][k] * D[k][j] for k in range(3)) for j in range(3)] for i in range(3)], math.radians(100))
+        # 0.271: the cap is sticky. Past upside down the capped paw jumped to the other side of its limit (+100 -> -100) and the continuous Euler
+        # pick turned that into a 300-degree roll of the hand (Nargacuga's flip_slam). A capped pose more than 60 degrees from the last one holds it.
+        pL = getattr(leg, '_hl', None)
+        if pL is not None:
+            tr = sum(L[i][k] * pL[i][k] for i in range(3) for k in range(3))   # trace(L pL^T)
+            if math.degrees(math.acos(max(-1.0, min(1.0, (tr - 1) / 2)))) > 60:
+                L = pL
+        leg._hl = L
         hx, hy, hz = _euler_zyx(L, getattr(leg, '_gh', (0.0, 0.0, 0.0)))
         leg._gh = (hx, hy, hz)
         hy, hz = -hy, -hz   # the matrix's angles to GeckoLib's (see fk3)
@@ -755,6 +763,7 @@ def gait(beast, length, bps, duty, lift, offsets, *, back=False, drop=0.0, lean=
         _lg._side = None   # the knee choice starts fresh each clip (hysteresis inside it)
         _lg._bend = None
         _lg._g5 = None   # 0.269: the fore3 solve starts from home each clip (its jump hold must not hold the last clip)
+        _lg._hl = None
         _lg._free = 0.0
     stride = stride_for(beast, bps, length, duty)
     n = max(24, int(round(length * FPS)))   # at least 24 keys a cycle: a fast gait's short stance must fall on keys (a 0.36 s sprint had 4)
@@ -879,6 +888,7 @@ def idle(beast, length, fn):
         _lg._side = None   # the knee choice starts fresh each clip (hysteresis inside it)
         _lg._bend = None
         _lg._g5 = None   # 0.269: the fore3 solve starts from home each clip (its jump hold must not hold the last clip)
+        _lg._hl = None
     n = max(2, int(round(length * FPS)))
     for i in range(n + 1):
         t = length * i / n
@@ -902,6 +912,7 @@ def act(beast, length, beats, loop=False, extra=None):
         _lg._side = None   # the knee choice starts fresh each clip (hysteresis inside it)
         _lg._bend = None
         _lg._g5 = None   # 0.269: the fore3 solve starts from home each clip (its jump hold must not hold the last clip)
+        _lg._hl = None
 
     def v(name, t):
         return ease_keys(beats.get(name, ()), t)
@@ -1182,16 +1193,19 @@ def _isnum(s):
 
 
 def _local(bones, n, src):
-    """A bone's local matrix in a geo for a source clip's channels at a moment: GeckoLib's translate(-px, py, pz), pivot, Z Y X, back."""
+    """A bone's local matrix in a geo (the file's own frame, x not flipped) for a source clip's channels at a moment. GeckoLib draws in the
+    x-flipped frame: translate(-px, py, pz), pivot, Z Y X with (-x, -y, z); seen in the file's frame that is translate(px, py, pz) and (-x, +y, -z)
+    (0.271: this used GeckoLib's signs in the unflipped frame, so retargeted y/z turns and x shifts came out mirrored; the gate, which models GeckoLib,
+    measured the mod's own run 1.2 px lower on Barroth's re-rig than drawn. Side-plane x turns were always right: the M3H beasts barely showed it)."""
     b = bones[n]
     p = b['pivot']
     br_ = b.get('rotation') or [0, 0, 0]
     r = src.get('rotation', [0, 0, 0])
     q = src.get('position', [0, 0, 0])
     x = -math.radians(br_[0] + r[0])
-    y = -math.radians(br_[1] + r[1])
-    z = math.radians(br_[2] + r[2])
-    M = _trans(-q[0], q[1], q[2])
+    y = math.radians(br_[1] + r[1])
+    z = -math.radians(br_[2] + r[2])
+    M = _trans(q[0], q[1], q[2])
     M = _mul(M, _trans(p[0], p[1], p[2]))
     M = _mul(M, _rz(z))
     M = _mul(M, _ry(y))
@@ -1305,12 +1319,12 @@ def retarget(src_geo, dst_geo, clip, fix, fps=20):
             tvec = [Ml[k][3] for k in range(3)]
             Rp = [sum(Rm[k][j] * p[j] for j in range(3)) for k in range(3)]
             posv = [tvec[k] - p[k] + Rp[k] for k in range(3)]
-            rx = -math.degrees(ex[0]) - br_[0]
-            ry = -math.degrees(ex[1]) - br_[1]
-            rz = math.degrees(ex[2]) - br_[2]
+            rx = -math.degrees(ex[0]) - br_[0]   # the inverse of _local's signs (0.271)
+            ry = math.degrees(ex[1]) - br_[1]
+            rz = -math.degrees(ex[2]) - br_[2]
             key = '%.4f' % t
             newk[f]['rotation'][key] = [round(rx, 3), round(ry, 3), round(rz, 3)]
-            newk[f]['position'][key] = [round(-posv[0], 3), round(posv[1], 3), round(posv[2], 3)]
+            newk[f]['position'][key] = [round(posv[0], 3), round(posv[1], 3), round(posv[2], 3)]
             dchans[f] = {'rotation': newk[f]['rotation'][key], 'position': newk[f]['position'][key]}
     for f in fix:
         bones.setdefault(f, {})

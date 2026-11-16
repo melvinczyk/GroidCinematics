@@ -1,4 +1,10 @@
-# Handoff for the next session (written 2026-11-15, mid-task)
+# Handoff for the next session
+
+**2026-11-16 (0.271): all M3H and Unnamed Monster beasts pass the gate and are bridge-tested** (`UM_0271.md`, `PITFALLS.md` P35-P41). What is left is
+the owner's look at them in game, then the other engines (Torvosaurus, KOTM, Antarchy: `OVERHAUL_STATUS.md` "Also to do"). The rest of this file is
+the 0.268/0.269 history.
+
+# (2026-11-15, mid-task)
 
 **FIRST: read `PITFALLS.md`, then `BASE_CLIPS.md` (0.269).** The owner found every re-rigged beast low, spinning its legs 360 degrees, Nargacuga's head in the ground, the down
 pose floating and deaths redone like a mob's. The originals are back (idle/walk/run, the down set from the mod's death), the generated gaits are OFF for

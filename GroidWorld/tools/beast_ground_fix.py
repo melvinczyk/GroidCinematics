@@ -43,8 +43,9 @@ def solve(model, a, ground, parts, bone, ch, axis, sign, cap):
     rot, pos = clip
     tracks = rot if ch == 'rotation' else pos
     need = []
+    off = bf.gone(a, model)
     for t in ts:
-        if lows(model, clip, t, hidden, parts) >= ground - TOL:
+        if off(t) or lows(model, clip, t, hidden, parts) >= ground - TOL:
             need.append(0.0)
             continue
         base = bf.at(tracks[bone], t) if bone in tracks else np.zeros(3)

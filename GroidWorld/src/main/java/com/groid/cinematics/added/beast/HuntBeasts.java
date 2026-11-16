@@ -93,29 +93,29 @@ public final class HuntBeasts {
         Hunt.enable(BarrothEntity.class, b, 0x5A2A10, new SignatureTheme("barroth", b).fx(MUD, 0x6B4A2A).burst(Burst.MUD, 3.0, eff(MobEffects.MOVEMENT_SLOWDOWN, 4, 2))
                 .build("g_rest_down", 40, SoundEvents.MUD_STEP).regrow("head").parts("head", "head", 0.07F).power(700, 0.1F, 2.0, SoundEvents.MUD_BREAK)
                 .gated("Mud Fling", "Mud Wave").reads("Tail Slam", "Body Press", "Persecution", "Mud Wave"), um);
-        moves(BarrothEntity.class, b, MUD, "g_hop_slam=Chest Drop", "g_double_slam=Crown Slam", "g_tail_slam=Club Tail");
+        // GROID 0.271: its old generic Hunt moves are gone with their clips: its own additions are in BeastKits
         Hunt.enable(JadeBarrothEntity.class, b, 0x2A3A4A, new SignatureTheme("jade_barroth", b).fx(SNOW, 0xBFE8FF).burst(Burst.FROST, 3.0, FREEZE)
                 .build("g_rest_down", 40, SoundEvents.POWDER_SNOW_STEP).regrow("head").parts("head", "head", 0.07F).power(700, 0.1F, 2.0, SoundEvents.GLASS_BREAK)
                 .gated("Snowball Fling", "Ice Wave").reads("Tail Slam", "Body Press", "Persecution", "Ice Wave"), um);
-        moves(JadeBarrothEntity.class, b, SNOW, "g_hop_slam=Frost Drop", "g_double_slam=Crown Slam", "g_tail_slam=Club Tail");
+        // GROID 0.271: its old generic Hunt moves are gone with their clips: its own additions are in BeastKits
 
         String gg = "animation.great_girros.";   // the pack leader: it calls its girros; its fangs paralyze
         Hunt.enable(GreatGirrosEntity.class, gg, 0x3A1A4A, new SignatureTheme("great_girros", gg).fx(SPARK, 0xE8E060).burst(Burst.VENOM, 2.4, PARALYZE)
                 .build("g_enrage_roar", 40, SoundEvents.WOLF_HOWL).summon(() -> UmEntities.GIRROS.get(), 3).parts("head", "head", 0.05F).power(600, 0.15F, 0, SoundEvents.RAVAGER_ROAR)
                 .gated("Venom Lob").reads("Tail Whirl", "Bite", "Fang Rush", "Rampage"), um);
-        moves(GreatGirrosEntity.class, gg, SPARK, "g_lunge_bite=Fang Lunge", "g_claw_combo=Twin Rake", "g_flip_slam=Barrel Roll");
+        // GROID 0.271: its old generic Hunt moves are gone with their clips: its own additions are in BeastKits
 
         String gj = "animation.great_jagras.";   // the glutton: it gorges to heal and swells; its swollen belly is the weak point
         Hunt.enable(GreatJagrasEntity.class, gj, 0x6A2A10, new SignatureTheme("great_jagras", gj).fx(ParticleTypes.SNEEZE, 0xC8B060).burst(Burst.MUD, 3.2, eff(MobEffects.CONFUSION, 4, 0))
                 .build("g_rest_down", 55, SoundEvents.GENERIC_EAT).heal(0.08F).parts("head", "belly", 0.05F).power(600, -0.1F, 0, SoundEvents.PLAYER_BURP)
                 .gated("Belly Slam", "Belly Charge").reads("Tail Slam", "Belly Slam", "Belly Charge", "Gunk Spit"), um);
-        moves(GreatJagrasEntity.class, gj, MUD, "g_hop_slam=Gut Drop", "g_tail_slam=Tail Whack", "g_lunge_bite=Gulp Lunge");
+        // GROID 0.271: its old generic Hunt moves are gone with their clips: its own additions are in BeastKits
 
         String j = "animation.jyuratodus.";   // the mud fish: it soaks in mud and its coat hardens; dry, it is quick
         Hunt.enable(JyuratodusEntity.class, j, 0x4A2A10, new SignatureTheme("jyuratodus", j).fx(MUD, 0x5A3A1A).burst(Burst.MUD, 3.0, eff(MobEffects.MOVEMENT_SLOWDOWN, 5, 3))
                 .build("g_rest_down", 45, SoundEvents.MUD_STEP).regrow("mud_body").parts("head", "head", 0.06F).power(700, 0.0F, 2.2, SoundEvents.MUD_BREAK)
                 .gated("Mud Ball Barrage", "Mud Wave Line").reads("Tail Slam", "Mud Splash", "Mud Dive", "Mud Wave Line"), um);
-        moves(JyuratodusEntity.class, j, MUD, "g_tail_slam=Fin Slam", "g_lunge_bite=Mud Snap");
+        // GROID 0.271: its old generic Hunt moves are gone with their clips: its own additions are in BeastKits
 
         String r = "animation.rathalos.";   // the fire wyvern: it stokes its fire; poisoned talons; its tail tip is the prize
         Hunt.enable(RathalosEntity.class, r, 0x7A1010, new SignatureTheme("rathalos", r).fx(FLAME, 0xFF5A1A).burst(Burst.FLAME, 3.0, v -> { BURN.accept(v); v.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1)); })

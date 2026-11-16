@@ -105,9 +105,11 @@ def export(parts, bones, ident, out_geo, out_tex, atlas_w=256, vis=(4, 4, 1.5)):
             cube["rotation"] = to_bedrock_euler_checked(R)
         bone_cubes[p["g"]].append(cube)
     geo_bones = []
-    for name, (parent, pv) in bones.items():
+    for name, spec in bones.items():
+        parent, pv = spec[:2]
         b = {"name": name, "pivot": [pv[0], pv[1], -pv[2]]}
         if parent: b["parent"] = parent
+        if len(spec) > 2 and spec[2]: b["rotation"] = list(spec[2])          # a rest rotation, file angles (parts are built unrotated)
         if bone_cubes[name]: b["cubes"] = bone_cubes[name]
         geo_bones.append(b)
     geo = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": "geometry." + ident, "texture_width": atlas_w, "texture_height": atlas_h,

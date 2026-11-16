@@ -28,7 +28,7 @@ NECK = re.compile(r'^(neck|head)', re.I)
 TAIL = re.compile(r'^tail', re.I)
 
 
-def down_set(A, death):
+def down_set(A, death, tail_amp=8.0):
     """The Hunt's down state from the mod's own death (owner, 2026-11-15: our generated ones floated on their side, and deaths fell over like a mob):
     g_knockdown = the mod's death (its fall, as the mod drew it), g_down_struggle = its last pose held with the legs, head and tail struggling,
     g_get_up = that pose eased back to standing. Body on the ground exactly where the mod's death leaves it."""
@@ -54,13 +54,15 @@ def down_set(A, death):
         if ch != 'rotation':
             return v
         w = 2 * math.pi * t / 2.4
+        env = math.sin(math.pi * t / 2.4) ** 2   # 0.271: the paddle eases to nothing at the loop's ends, so the held pose IS the death's (Barroth's folded legs, already
+        # through the floor in the mod's own lying pose, were pushed deeper at the end frames and the lift floated the body 7.7 px)
         side = 1 if b.lower().startswith('left') or '_l' in b.lower() else -1
         if LEGS.search(b):
-            return [v[0] + 5 * math.sin(w * 2 + (0 if side > 0 else math.pi)), v[1], v[2]]   # a weak paddle: big kicks went through the ground
+            return [v[0] + 5 * env * math.sin(w * 2 + (0 if side > 0 else math.pi)), v[1], v[2]]   # a weak paddle: big kicks went through the ground
         if NECK.match(b):
             return [v[0] - 6 * (0.5 - 0.5 * math.cos(w)), v[1], v[2]]
         if TAIL.match(b):
-            return [v[0], v[1] + 8 * math.sin(w), v[2]]
+            return [v[0], v[1] + tail_amp * math.sin(w), v[2]]
         return v
     def getup(b, ch, v, t):
         k = 1 - br.smooth(t / 2.0)
@@ -193,6 +195,16 @@ def restore(model, check=False):
             out.append('death from the mod\'s sleep')
         if 'death' in A:
             down_set(A, A['death'])
+            # 0.271: a lying pose with the tail rolled turns a sideways sweep into a downward one (Barroth's tail went 23 px into the floor): the
+            # sweep that stays out of the ground (as deep as the death's own pose, +1 px), or none
+            gm = bf.Model(geo)
+            g0 = gm.lows(({}, {}), 0, set())[0]
+            low = lambda a, L: min(gm.lows(bf.channels(a)[0], L * i / 24, set())[0] for i in range(25)) - g0
+            dlow = low(A['death'], float(A['death'].get('animation_length') or 1.0))
+            for amp in (8.0, -8.0, 4.0, -4.0, 0.0):
+                down_set(A, A['death'], amp)
+                if low(A['g_down_struggle'], 2.4) >= dlow - 1.0:
+                    break
             lift_get_up(A, geo)
             lift_get_up(A, geo, 'g_down_struggle')   # its head paddle can dip past the death's own (Somnacanth 16.5 vs 15.3 px)
         if 'death' in A:

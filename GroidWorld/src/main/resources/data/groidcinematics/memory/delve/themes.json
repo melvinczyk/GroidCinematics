@@ -8537,6 +8537,27 @@
      "weight": 8
     },
     {
+     "entity": "groidcinematics:magpie_drone",
+     "role": "skirmisher",
+     "cost": 3,
+     "min": 0,
+     "weight": 6
+    },
+    {
+     "entity": "groidcinematics:ferro_spiker",
+     "role": "disruptor",
+     "cost": 3,
+     "min": 0,
+     "weight": 6
+    },
+    {
+     "entity": "groidcinematics:lodestone_maneater",
+     "role": "brute",
+     "cost": 6,
+     "min": 1,
+     "weight": 4
+    },
+    {
      "entity": "groidcinematics:shock_cube",
      "role": "disruptor",
      "cost": 3,

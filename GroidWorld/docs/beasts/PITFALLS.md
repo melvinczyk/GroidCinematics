@@ -169,6 +169,34 @@ busy path (`UragaanROARProcedure.roll`, `BariothROARProcedure.fly`), or drive th
 
 **P25. Reused moves.** Every beast's additions are its own, in the mod's style; the mod's own attacks stay. One move per idea.
 
+## Pitfalls found on the Unnamed Monster beasts (0.271)
+
+**P35. Retarget mirrored y/z turns and x shifts.** Cause: `beastrig._local` used GeckoLib's signs (-x, -y, +z, translate -px) in the file's own,
+unflipped frame; seen there GeckoLib is (-x, +y, -z, translate +px). Side-plane x turns were right, so the M3H beasts barely showed it; Barroth's
+re-rig (legs under the reparented hips, a body with z-roll and a position key) put the mod's own run 1.2 px lower than drawn. Fix: `_local` and the
+inverse in `retarget` corrected; every restored original now lands within 0.001 px (UM) / 0.2 px (M3H) of the mod's. Check: gate UNDER on the mod's own clips.
+
+**P36. LOW read a re-pivoted body as a low body.** The gate compared the body bone's pivot height with the source's; a re-rig that moves the body's
+pivot (Barroth, Jyuratodus) reads 1.5 px low with no motion at all. Fix: each pivot's drop from its OWN rest height is compared. (Measuring the source's
+pivot point riding our body instead read every forward lean as low: 21 false FAILs on the M3H beasts.)
+
+**P37. The down struggle's tail sweep went into the floor.** A lying pose with the tail rolled turns a sideways sweep into a downward one (Barroth: 23 px
+under; the lift then floated the body). Fix: `restore_base_clips` tries the sweep both ways, smaller, or none, keeping the one no deeper than the
+death's own pose; the leg paddle eases to nothing at the loop's ends (the held pose IS the death's).
+
+**P38. The ground fix undid a burrow.** Frames where the beast is hidden (`vis` 0: a parentless bone at scale 0) were judged and lifted (Mud Dive's body
++27 px). Fix: `beast_fidelity.gone()`; the gate, the ground fix and the head clamp skip hidden frames. A dive vanishes the instant its snout meets the ground
+(a burst of mud covers it) and reappears in the air out of a geyser: nothing is drawn under the ground.
+
+**P39. A sticky paw cap.** `_cap_turn` held a fore paw at 100 deg from rest per frame, but past upside down the cap jumped to the other side (+100 -> -100)
+and the continuous Euler pick made a 300-degree roll of the hand (Nargacuga's flip_slam, SPIN 352). Fix: a capped pose more than 60 deg from the last one holds.
+
+**P40. Scaling a hidden inner cube.** Great Jagras' `inflation` is a cube inside the belly the mod never scales; scaled it pokes out as a flat box. Read the
+mod's own clips for a bone before scaling it.
+
+**P41. `beast_branch_norm` crashed on a first key that is not a vector** (UM files: bare numbers): the norm pass silently did nothing for the whole file.
+Fixed; check the chain's step lines for `exit 1`, not only the gate.
+
 ## Checklist before showing a beast
 
 - [ ] `regen_beast.py` printed `GATE PASS` (0 FAIL: UNDER, HEAD, FLOAT, LOW, SPIN, SNAP) with the final library.
