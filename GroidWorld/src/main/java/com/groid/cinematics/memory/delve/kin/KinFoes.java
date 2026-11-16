@@ -84,7 +84,7 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<LodestoneManeater>> LODESTONE_MANEATER = add("lodestone_maneater", LodestoneManeater::new, 2.2f, 1.6f, LodestoneManeater::attributes);
 
     // ---- the Stone Labyrinth ----
-    public static final RegistryObject<EntityType<Wallwright>> WALLWRIGHT = add("wallwright", Wallwright::new, 1.2f, 1.8f, Wallwright::attributes);
+    public static final RegistryObject<EntityType<Wallwright>> WALLWRIGHT = add("wallwright", Wallwright::new, 1.6f, 1.7f, Wallwright::attributes);
     public static final RegistryObject<EntityType<RubbleMimic>> RUBBLE_MIMIC = add("rubble_mimic", RubbleMimic::new, 1.1f, 0.8f, RubbleMimic::attributes);
     public static final RegistryObject<EntityType<PillarSentinel>> PILLAR_SENTINEL = add("pillar_sentinel", PillarSentinel::new, 0.8f, 2.3f, PillarSentinel::attributes);
 
