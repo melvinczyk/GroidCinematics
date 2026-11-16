@@ -277,7 +277,20 @@ public final class BeastKits {
         kit(RhenokaikaEntity.class,
                 move("Horn Rush", DASH, "rhenokaikaattack2", 6, 16, 240, 0.58).dmg(BeastDamage.Move.CHARGE).a(0.95).n(13).b(1.9).fx(ParticleTypes.CRIT),
                 move("Quill Barrage", VOLLEY, "rhenokaikaattack1", 7, 22, 260, 0.78).dmg(BeastDamage.Move.SHOT).n(5).a(1.5).b(14).from(BODY).fx(BONE),
-                move("Tail Whip", SPIN, "rhenokaikaattack3", 0, 8.5, 200, 0.80).dmg(BeastDamage.Move.TAIL).a(9.5).n(12).fx(ParticleTypes.CRIT));
+                move("Tail Whip", SPIN, "rhenokaikaattack3", 0, 8.5, 200, 0.80).dmg(BeastDamage.Move.TAIL).a(9.5).n(12).fx(ParticleTypes.CRIT),
+                // GROID 0.269 (tools/rhenokaikaremaster_anims.py): ADDITIONS; a horned charger: tosses, a stampede, boulders torn up, a storm of quills
+                move("Horn Toss", STRIKE, "horn_toss", 0, 8, 90, 0.375).dmg(BeastDamage.Move.CHARGE).zones("head", "neck").a(1.2).arc(8, 50).front().turn(12).n(12).knock(0.4, 1.1).weight(16),
+                move("Claw Swipe", STRIKE, "claw_swipe", 0, 7, 80, 0.393).dmg(BeastDamage.Move.CLAW).zones("right_claw", "left_claw").a(1.0).arc(7, 90).front().turn(10).n(8).knock(1.0, 0.4).weight(14),
+                move("Hip Check", STRIKE, "hip_check", 0, 7, 100, 0.367).dmg(BeastDamage.Move.WAVE).zones("shell").a(1.0).arc(7, 180).trunk().n(6).knock(1.4, 0.5).weight(12),
+                move("Back Kick", STRIKE, "back_kick", 0, 8, 100, 0.4).dmg(BeastDamage.Move.CLAW).zones("right_leg", "left_leg").a(1.0).arc(8, 80).behind().n(6).knock(1.6, 0.5).weight(12),
+                move("Stomp", SHOCK, "stomp", 0, 6, 120, 0.429).dmg(BeastDamage.Move.WAVE).a(5).n(6).from(BODY).fx(ROCK).weight(10).shake(0.9F),
+                move("Hop L", HOP, "hop_l", 0, 9, 90, 0.3).a(0.9).n(-1).weight(5).then("Horn Toss", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 9, 90, 0.3).a(0.9).n(1).weight(5).then("Horn Toss", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 10, 110, 0.3).a(1.0).n(0).weight(5).then("Boulder Uproot", 0.3),
+                // signatures
+                move("Stampede Charge", DASH, "charge_windup", 8, 26, 240, 0.75).dmg(BeastDamage.Move.CHARGE).a(1.2).n(16).b(2.6).fx(ROCK).knock(0.5, 1.0).runClip("charge_run").weight(10),
+                move("Boulder Uproot", CUSTOM, "boulder_uproot", 6, 24, 320, 0.615).front().turn(10).weight(9).run(com.groid.cinematics.added.m3h.M3hNewMoves::boulderUproot),
+                move("Quill Storm", CUSTOM, "quill_storm", 4, 20, 420, 0.588).weight(8).run(com.groid.cinematics.added.m3h.M3hNewMoves::quillStorm));
         kit(TetsucabraEntity.class,
                 move("Tusk Charge", DASH, "tetsucabraattack3", 7, 18, 260, 0.58).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(2.0).fx(ROCK),
                 move("Mud Spit", VOLLEY, "tetsucabraattack4", 7, 22, 230, 0.30).dmg(BeastDamage.Move.SHOT).n(4).a(1.1).b(8).flag().fx(MUD).hits(slow(3, 1)),
@@ -316,7 +329,19 @@ public final class BeastKits {
                 move("Slide Charge", DASH, "zamtriosattack1", 8, 18, 250, 0.60).dmg(BeastDamage.Move.CHARGE).a(1.1).n(14).b(2.0).fx(FROST).hits(slow(2, 1)),
                 move("Ice Shard Barrage", VOLLEY, "zamtriosattack5", 8, 24, 220, 0.68).dmg(BeastDamage.Move.SHOT).n(6).a(1.5).b(18).fx(FROST).hits(freeze(2)),
                 move("Freezing Breath", BREATH, "zamtriosattack2", 8.5, 20, 300, 0.50).dmg(BeastDamage.Move.BREATH).n(30).a(15).b(2.4).fx(FROST).hits(freeze(3)),
-                move("Belly Crush", SHOCK, "zamtriosattack4", 0, 7, 200, 0.55).dmg(BeastDamage.Move.WAVE).a(6.5).n(7).from(BODY).fx(FROST).hits(freeze(2)).shake(1.0F));
+                move("Belly Crush", SHOCK, "zamtriosattack4", 0, 7, 200, 0.55).dmg(BeastDamage.Move.WAVE).a(6.5).n(7).from(BODY).fx(FROST).hits(freeze(2)).shake(1.0F),
+                // GROID 0.269 (tools/zamtriosremaster_anims.py, docs/beasts/M3H_0269.md): ADDITIONS beside the mod's own; a heavy, slapping amphibian that
+                // slides on its belly and puffs up into a ball of ice spikes
+                move("Tail Whip", STRIKE, "tail_whip", 0, 11, 120, 0.417).dmg(BeastDamage.Move.TAIL).zones("tail").a(1.2).arc(11, 120).behind().n(8).knock(1.4, 0.5).weight(14),
+                move("Hip Check", STRIKE, "hip_check", 0, 7, 100, 0.388).dmg(BeastDamage.Move.WAVE).zones("body", "body_ice").a(1.0).arc(7, 180).trunk().n(6).knock(1.4, 0.5).weight(12),
+                move("Rear Crash", SHOCK, "rear_crash", 0, 8, 200, 0.5).dmg(BeastDamage.Move.SLAM).a(5.5).from(TARGET).fx(FROST).front().hits(freeze(2)).weight(10).shake(1.1F),
+                move("Hop L", HOP, "hop_l", 0, 9, 90, 0.25).a(0.9).n(-1).weight(5).then("Tail Whip", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 9, 90, 0.25).a(0.9).n(1).weight(5).then("Tail Whip", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 10, 110, 0.25).a(1.0).n(0).weight(5).then("Ice Spike Line", 0.3),
+                // signatures
+                move("Ice Spike Line", CUSTOM, "ice_spike_line", 4, 22, 380, 0.5).front().turn(8).weight(9).run(com.groid.cinematics.added.m3h.M3hNewMoves::iceSpikeLine),
+                move("Puff-Up Shard Burst", CUSTOM, "puff_burst", 0, 9, 460, 0.667).weight(8).run(com.groid.cinematics.added.m3h.M3hNewMoves::shardBurst),
+                move("Belly Slide", DASH, "slide_windup", 7, 22, 260, 0.6).dmg(BeastDamage.Move.CHARGE).a(1.2).n(16).b(2.4).fx(FROST).hits(freeze(2)).runClip("belly_slide").weight(9));
         // ---- Unnamed Monster: the whole moveset (the originals' random clock is off: BeastKit chooses and runs every move). Full clip names.
         // Close moves STRIKE with the beast's own zones plus an arc (so a head 12 blocks out cannot whiff on someone at its chest); a slam is marked on the
         // player's spot and lands there; a tail move needs the target beside or behind it; distance moves start where it would otherwise have to walk in.
@@ -401,8 +426,32 @@ public final class BeastKits {
         BeastKit.pace(DeepSeaSomnacanthEntity.class, 30, 70);
         BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));
         BeastKit.extend(PlesiothEntity.class, brawl(PlesiothEntity.class, null, true, true, WATER));
-        BeastKit.extend(RhenokaikaEntity.class, brawl(RhenokaikaEntity.class, null, false, true, ParticleTypes.CRIT));
-        BeastKit.extend(ZamtriosEntity.class, brawl(ZamtriosEntity.class, null, false, true, FROST));
+        // GROID 0.269 (tools/m3h_extras_anims.py, docs/beasts/M3H_0269.md): signatures for the beasts that keep the mod's own locomotion, and the boars
+        BeastKit.extend(PlesiothEntity.class, List.of(
+                move("Geyser Burst", CUSTOM, "geyser_burst", 4, 22, 400, 0.469).front().turn(8).weight(9).run(com.groid.cinematics.added.m3h.M3hNewMoves::geysers),
+                move("Riptide Spin", SPIN, "riptide_spin", 0, 12, 220, 0.417).dmg(BeastDamage.Move.TAIL).a(12).n(14).fx(WATER).weight(10),
+                move("Hip Surge", CUSTOM, "hip_surge", 0, 12, 260, 0.389).trunk().weight(8).run(com.groid.cinematics.added.m3h.M3hNewMoves::surge)));
+        BeastKit.extend(DeepSeaSomnacanthEntity.class, List.of(
+                move("Dream Bubbles", CUSTOM, "dream_bubbles", 5, 22, 400, 0.333).front().turn(8).weight(9).run(com.groid.cinematics.added.m3h.M3hNewMoves::bubbles),
+                move("Abyss Tail Slam", CUSTOM, "abyss_tail", 0, 10, 300, 0.423).behind().weight(9).run(com.groid.cinematics.added.m3h.M3hNewMoves::tailRing)));
+        kit(BulldromeEntity.class,
+                move("Tusk Toss", STRIKE, "tusk_toss", 0, 6, 80, 0.393).dmg(BeastDamage.Move.CHARGE).zones("head").a(1.1).arc(6, 50).front().turn(12).n(10).knock(0.4, 1.0).weight(16),
+                move("Back Kick", STRIKE, "back_kick", 0, 6, 100, 0.429).dmg(BeastDamage.Move.CLAW).zones("hind_legs").a(1.0).arc(6, 80).behind().n(6).knock(1.4, 0.5).weight(10),
+                move("Hip Check", STRIKE, "hip_check", 0, 5, 100, 0.393).dmg(BeastDamage.Move.WAVE).zones("body").a(1.0).arc(5, 180).trunk().n(6).knock(1.2, 0.4).weight(10),
+                move("Hop L", HOP, "hop_l", 0, 7, 90, 0.3).a(0.8).n(-1).weight(5).then("Tusk Toss", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 7, 90, 0.3).a(0.8).n(1).weight(5).then("Tusk Toss", 0.4),
+                move("Boar Charge", DASH, "charge_windup", 6, 24, 200, 0.75).dmg(BeastDamage.Move.CHARGE).a(1.0).n(14).b(2.2).fx(ROCK).knock(0.5, 0.9).runClip("charge_run").weight(12),
+                move("Root and Fling", CUSTOM, "root_fling", 5, 20, 300, 0.591).front().turn(10).weight(9).run(com.groid.cinematics.added.m3h.M3hNewMoves::rootFling),
+                move("Stampede Call", CUSTOM, "bellow", 0, 30, 900, 0.269).weight(5).run(com.groid.cinematics.added.m3h.M3hNewMoves::stampede));
+        kit(BullfangoEntity.class,
+                move("Tusk Toss", STRIKE, "tusk_toss", 0, 4, 80, 0.393).dmg(BeastDamage.Move.CHARGE).zones("head").a(1.0).arc(4, 50).front().turn(12).n(8).knock(0.3, 0.8).weight(16),
+                move("Back Kick", STRIKE, "back_kick", 0, 4, 100, 0.429).dmg(BeastDamage.Move.CLAW).a(0.9).arc(4, 80).behind().n(4).knock(1.0, 0.4).weight(8),
+                move("Boar Charge", DASH, "charge_windup", 5, 20, 160, 0.75).dmg(BeastDamage.Move.CHARGE).a(0.9).n(12).b(2.0).knock(0.4, 0.7).runClip("charge_run").weight(14),
+                move("Root and Fling", CUSTOM, "root_fling", 4, 14, 300, 0.591).front().turn(10).weight(6).run(com.groid.cinematics.added.m3h.M3hNewMoves::rootFling));
+        kit(PopoEntity.class,
+                move("Tusk Sweep", STRIKE, "tusk_sweep", 0, 6, 90, 0.406).dmg(BeastDamage.Move.CHARGE).a(1.0).arc(6, 120).front().turn(10).n(8).knock(1.2, 0.5).weight(14),
+                move("Snow Trample", CUSTOM, "snow_trample", 0, 7, 260, 0.5).front().weight(9).run(com.groid.cinematics.added.m3h.M3hNewMoves::trample));
+        // GROID 0.269: Rhenokaika and Zamtrios fight with their own close moves (above): the generic brawl clips are gone from their files
         BeastKit.extend(DeepSeaSomnacanthEntity.class, brawl(DeepSeaSomnacanthEntity.class, null, false, true, WATER));
         BeastKit.extend(AnjanathEntity.class, brawl(AnjanathEntity.class, "anjanath", true, true, FLAME));
         BeastKit.extend(BarrothEntity.class, brawl(BarrothEntity.class, "barroth", false, true, MUD));

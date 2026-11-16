@@ -123,7 +123,12 @@ are in the mod's own clips (`nargaattack1` whips `lowerrightarm` -92 -> -443 deg
    a sheet. A gait that sits lower than the original or swings a limb wider than ~1.5x the original's range is wrong.
 3. **Gate on range, not only on step:** a limb channel spanning more than 180 deg in a loop clip is a spin, whatever the per-key step.
 
-## Not done yet
+## 0.269: done
+
+The library fixes (PITFALLS.md P1-P34) and one batch over all eight plus Zinogre: every file 0 FAIL, their generated gaits back on under new names
+(`g_walk`, `g_run`; the mod's walk/run untouched) at character speeds (`BeastGait.gen`). The gate gained SNAP (a one-key limb jump in a stepping loop).
+
+## Not done yet (0.268's list, kept for the record)
 
 - The generated gaits themselves are still broken in the files (unused for now): fix the library (drop the default `base_crouch`, reject IK branch flips instead of
   rate-limiting them, add the range gate to `beast_jerk_audit.py`) before turning any beast's generated gaits back on.

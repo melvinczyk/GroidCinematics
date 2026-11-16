@@ -33,6 +33,30 @@ EXEMPT = re.compile(r'^roll_')   # cut from the mod's own spinning ball (leap): 
 STAND = re.compile(r'^(idle|walk|run|sprint|g_(walk|run|sprint|idle|trot|prowl|gallop|circle_[lr]|strafe_[lr]|back|turn_[lr]|idle_\w+|wade|limp_\w+))$')
 
 
+def unprefix(A):
+    """0.269: a file whose clips are all named `animation.<beast>.<clip>` (the UM beasts: Zinogre) -> (prefix, {clip: data}) with the SAME data
+    objects, so the tools' name rules (LYING, STEPLOOP, CANON...) see the bare names. reprefix() puts the names back."""
+    ks = list(A)
+    m = re.match(r'^(animation\.[^.]+\.)', ks[0]) if ks else None
+    if not m or not all(k.startswith(m.group(1)) for k in ks):
+        return '', A
+    p = m.group(1)
+    return p, {k[len(p):]: v for k, v in A.items()}
+
+
+# 0.269: beasts whose mod slots (attacks, roar) hold OUR clips by design: only these names are the mod's own (restore_base_clips.ONLY)
+MOD_ONLY = {'zinogre': ('idle', 'walk', 'sprint', 'sleep')}
+
+
+def mod_clip(name, k, S):
+    """Whether clip k (bare name) is the mod's own, played as drawn: never ground-fixed, de-snapped or twin-normalised."""
+    return k in S and not k.startswith('g_') and k in MOD_ONLY.get(name, (k,))
+
+
+def reprefix(p, A):
+    return {p + k: v for k, v in A.items()} if p else A
+
+
 def num(e):
     try:
         return float(e)
@@ -184,7 +208,63 @@ def channels(a):
     return (rot, pos), hidden
 
 
+def _q(v):
+    x, y, z = -math.radians(v[0]), -math.radians(v[1]), math.radians(v[2])
+    cx, sx, cy, sy, cz, sz = math.cos(x / 2), math.sin(x / 2), math.cos(y / 2), math.sin(y / 2), math.cos(z / 2), math.sin(z / 2)
+    return np.array([cz * cy * cx + sz * sy * sx, cz * cy * sx - sz * sy * cx, cz * sy * cx + sz * cy * sx, sz * cy * cx - cz * sy * sx])
+
+
+def _qa(p, q):
+    return math.degrees(2 * math.acos(min(1.0, abs(float(p @ q)))))
+
+
 def spin(a):
+    """0.269: what is SEEN. Per limb, between each pair of keys, the angle GeckoLib's interpolated Euler path sweeps (sampled 8 times) less the direct
+    rotation: a detour over 60 degrees is a flick or a flip (an Euler twin, a gimbal jump). And a limb whose per-axis range passes 200 degrees while
+    its y stays clear of gimbal lock (|cos y| > 0.7) winds a real turn. Returns the worst figure, in degrees."""
+    worst = 0.0
+    for bn, ch in a.get('bones', {}).items():
+        if not LIMB.search(bn) or 'rotation' not in ch:
+            continue
+        tr = track(ch['rotation'])
+        if len(tr) < 2:
+            continue
+        for (t0, v0), (t1, v1) in zip(tr, tr[1:]):
+            path, prev = 0.0, _q(v0)
+            for i in range(1, 9):
+                q = _q(v0 + (v1 - v0) * i / 8)
+                path += _qa(prev, q)
+                prev = q
+            worst = max(worst, path - _qa(_q(v0), _q(v1)) + (200 if path - _qa(_q(v0), _q(v1)) > 60 else 0))
+        v = np.array([x for _, x in tr])
+        if all(abs(math.cos(math.radians(y))) > 0.7 for y in v[:, 1]):
+            worst = max(worst, float((v.max(0) - v.min(0)).max()))
+    return worst
+
+
+STEPLOOP = re.compile(r'^g_(walk|run|sprint|trot|prowl|gallop|back|wade|limp|strafe|turn|circle|idle)')
+
+
+def snap(a):
+    """0.269: a limb that jumps in a stepping loop or an idle: over 15 degrees between keys under 0.05 s apart that its neighbours do not
+    share (Tetsucabra's thigh: -61 -> -33 in one 0.02 s key as the IK retry switched step). Returns the worst jump, 0 when none."""
+    worst = 0.0
+    for bn, ch in a.get('bones', {}).items():
+        if not LIMB.search(bn) or 'rotation' not in ch:
+            continue
+        tr = track(ch['rotation'])
+        for i in range(1, len(tr) - 1):
+            (t0, v0), (t1, v1), (t2, v2) = tr[i - 1], tr[i], tr[i + 1]
+            if t1 - t0 > 0.05:
+                continue
+            d = _qa(_q(v0), _q(v1))
+            near = max(_qa(_q(v1), _q(v2)), _qa(_q(tr[i - 2][1]), _q(v0)) if i >= 2 else 0.0)
+            if d > 15 and d > 3 * near:
+                worst = max(worst, d)
+    return worst
+
+
+def spin_axes(a):
     worst = 0.0
     for bn, ch in a.get('bones', {}).items():
         if not LIMB.search(bn) or 'rotation' not in ch:
@@ -206,7 +286,8 @@ def measure(model, a, n=24):
         lo, hlo = model.lows(clip, L * i / n, hidden)
         los.append(lo)
         hlos.append(hlo)
-    end = model.trunk_low(clip, L * 0.97)
+    ends = [e for e in (model.trunk_low(clip, L * 0.97), model.trunk_low(clip, L)) if e is not None]   # 0.269: and the final frame (a held pose: the down set)
+    end = max(ends) if ends else None
     return dict(under=-min(los), head=-min(hlos) if hlos[0] < 1e8 else 0.0, end=end, spin=spin(a))
 
 
@@ -222,9 +303,9 @@ def run(fm, names=None, src_only=False):
     geo = os.path.join(SRC, name + '.geo.json') if src_only else os.path.join(RES, 'geo', fam, name + '.geo.json')
     anim = os.path.join(SRC, name + '.animation.json') if src_only else os.path.join(RES, 'animations', fam, name + '.animation.json')
     model = Model(geo)
-    A = json.load(open(anim))['animations']
+    _, A = unprefix(json.load(open(anim))['animations'])
     smodel = Model(os.path.join(SRC, name + '.geo.json'))
-    S = json.load(open(os.path.join(SRC, name + '.animation.json')))['animations']
+    _, S = unprefix(json.load(open(os.path.join(SRC, name + '.animation.json')))['animations'])
     ground = model.lows(({}, {}), 0, {b for b in model.bones if b.startswith('specialfx')})[0]
     sground = smodel.lows(({}, {}), 0, {b for b in smodel.bones if b.startswith('specialfx')})[0]
     body = next((b for b in ('body', 'torso', 'chest') if b in model.bones), None)
@@ -238,11 +319,17 @@ def run(fm, names=None, src_only=False):
         m = measure(model, a)
         under, head = m['under'] + ground, m['head'] + ground
         canon, cfloat = None, None
-        ck = CANON.get(k, k)   # clips built from a source clip are judged against it
-        if ck in S and (not ck.startswith('g_') or k != ck):
-            s = measure(smodel, S[ck])
-            canon = (s['under'] + sground, s['head'] + sground)
-            cfloat = None if s['end'] is None else s['end'] - sground
+        ck = CANON.get(k, k) if CANON.get(k, k) in S or CANON.get(k, k) in A else k   # clips built from a source clip are judged against it
+        if ck == 'death' and 'death' not in S and 'sleep' in S:   # a mod with no death (Zinogre): ours dies into its sleep (restore_base_clips)
+            ck = 'sleep'
+        if ck in ('sleep', 'g_sleep', 'g_rest_down', 'g_wake') and 'sleep' not in S and 'death' in S:   # no sleep (the boars): it sleeps in its death's pose
+            ck = 'death'
+        if ck in S and (not ck.startswith('g_') or k != ck) and mod_clip(name, ck, S):
+            # measured on OUR rig from the restored original when it is in the file (world-exact, and the source rig may have no trunk cubes to measure)
+            mm, aa, gg = (model, A[ck], ground) if (ck in A and ck != k and not src_only) else (smodel, S[ck], sground)
+            s = measure(mm, aa)
+            canon = (s['under'] + gg, s['head'] + gg)
+            cfloat = None if s['end'] is None else s['end'] - gg
         bad = []
         if EXEMPT.match(k):
             under = head = 0.0
@@ -250,13 +337,16 @@ def run(fm, names=None, src_only=False):
             bad.append('UNDER %.1f px%s' % (under, ' (mod %.1f)' % canon[0] if canon else ''))
         if head > max(1.0, (canon[1] + 1.0) if canon else 0):
             bad.append('HEAD %.1f px%s' % (head, ' (mod %.1f)' % canon[1] if canon else ''))
-        if LYING.search(k) and not (k in S and not k.startswith('g_')) and not k.startswith('g_get_up') and m['end'] is not None and m['end'] - ground > max(4.0, (cfloat or 0) + 1.0):
+        if LYING.search(k) and not mod_clip(name, k, S) and not k.startswith('g_get_up') and m['end'] is not None and m['end'] - ground > max(4.0, (cfloat or 0) + 1.0):
             bad.append('FLOAT body %.1f px above the ground at the end' % (m['end'] - ground))
         if STAND.match(k) and base_y is not None and body in model.bones:
             dy = body_y(model, a, body) - base_y
             if dy < -3.0:
                 bad.append('LOW body %.1f px under the mod\'s idle' % dy)
-        if m['spin'] > 200 and not (k in S and spin(S[k]) > 200):
+        sn = snap(a) if STEPLOOP.match(k) else 0.0
+        if sn > 0:
+            bad.append('SNAP %.0f deg in one key' % sn)
+        if m['spin'] > 200 and not (k in S and spin(S[k]) > 200) and not (ck in S and spin(S[ck]) > 200):   # a copy of a mod clip that spins (Somnacanth's death)
             bad.append('SPIN %.0f deg' % m['spin'])
         if bad:
             fails += 1

@@ -1,5 +1,8 @@
 # Beast overhaul status (the handoff)
 
+**0.269 (2026-11-16): read `PITFALLS.md` first.** The library is fixed and every re-rigged beast (the eight, Zinogre) was regenerated in one batch: 0 FAIL on
+the gate, their own tuned gaits back on (`BeastGait.gen`, character speeds). The last seven M3H beasts are done (`M3H_0269.md`).
+
 **0.268 (2026-11-15): read `BASE_CLIPS.md` first.** The mod's own clips are restored on all eight re-rigged beasts, their generated gaits/idles are off
 (`BeastGait.originalGait`), and `tools/beast_fidelity.py` is the gate. Generated clips still FAIL it (library faults): fix `beastrig` against the gate, then batch-regenerate.
 

@@ -1,5 +1,7 @@
 # The beast playbook: one beast from research to a merged, tested fight
 
+**Read `PITFALLS.md` first (0.269): every way the beasts went wrong three times, why, and the gate (`beast_fidelity.py`) that must print 0 FAIL.**
+
 **Handoff (0.264): `OVERHAUL_STATUS.md` lists every beast, what is done, what is next and the open problems. Start the next beast with `python tools/new_beast.py <model> --template arzuros|barioth|khezu|basarios [--write]`.**
 
 **Owner-approved standard (2026-11-14, Anjanath 0.252-0.254):** movement "absolutely perfect... amazing life, flow and distribution of the

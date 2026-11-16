@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beast_fidelity as bf
 import beast_head_clamp as hc
 
-FPS = 20
+FPS = 40   # 0.269: 20 missed short dips between samples (a paw on a quick limp hop)
 TOL = 0.5
 STEP = re.compile(r'^(g_)?(walk|run|sprint|trot|prowl|gallop|back|wade|idle)$|^g_(limp|strafe|turn|circle|idle)')
 TAILB = re.compile(r'^tail', re.I)
@@ -100,29 +100,41 @@ def run(fm, names=None):
     fam, name = fm.split('/')
     path = os.path.join(bf.RES, 'animations', fam, name + '.animation.json')
     model = bf.Model(os.path.join(bf.RES, 'geo', fam, name + '.geo.json'))
-    S = json.load(open(os.path.join(bf.SRC, name + '.animation.json')))['animations']
+    _, S = bf.unprefix(json.load(open(os.path.join(bf.SRC, name + '.animation.json')))['animations'])
     data = json.load(open(path))
-    A = data['animations']
+    pfx, A = bf.unprefix(data['animations'])
     hidden0 = {b for b in model.bones if b.startswith('specialfx')}
     ground = model.lows(({}, {}), 0, hidden0)[0]
     tails = {n for n in model.bones if any(TAILB.match(m) for m in chain(model, n))}
     body = {n for n in model.bones if n not in model.head and n not in tails}
-    root = 'body' if 'body' in model.bones else next(n for n, b in model.bones.items() if b['parent'] is None and not n.startswith('specialfx'))
+    # the TOP bone: its position is in world space. (0.269: lifting `body` under a rolled root pushed an upside-down Barioth 200 px INTO the floor.)
+    root = max((n for n, b in model.bones.items() if b['parent'] is None), key=lambda n: sum(chain(model, c)[-1] == n for c in model.bones))
     tail0 = next((n for n in model.bones if TAILB.match(n) and not TAILB.match(model.bones[n]['parent'] or '')), None)
     neck = hc.neck_bone(model)
     done = []
     for k, a in A.items():
         if names and k not in names:
             continue
-        if (k in hc.FROM_SOURCE or k.endswith('_src') or (k in S and not k.startswith('g_')) or not a.get('bones')
-                or bf.LYING.search(k) or re.search(r'^roll_|^g_death$', k)):
+        if k.endswith('_src') or bf.mod_clip(name, k, S) or not a.get('bones') or re.search(r'^roll_', k):
+            continue
+        if bf.LYING.search(k) or k in hc.FROM_SOURCE or k == 'g_death':
+            # built from the mod's death/sleep (or the mod's own gait): left as drawn. A lying clip WE made (Zinogre's death: the Unnamed Monster
+            # has none) sank 15 px: the whole body rises to the ground, nothing more (lying poses rest on it)
+            src_built = (k in hc.FROM_SOURCE or (k in ('death', 'g_knockdown', 'g_down_struggle', 'g_get_up', 'g_death') and ('death' in S or 'sleep' in S))
+                         or (k in ('sleep', 'g_rest_down', 'g_sleep', 'g_wake') and ('sleep' in S or 'death' in S)))
+            if not src_built:
+                d = solve(model, a, ground, set(model.bones) - hidden0, root, 'position', 1, 1, 40.0)
+                if d:
+                    done.append('%s(lying %.0f)' % (k, d))
             continue
         stepping = bool(STEP.match(k))   # a stepping loop or an idle: its feet are planted by the IK: the body rises at most a paw's corner (5 px)
-        d1 = solve(model, a, ground, body, root, 'position', 1, 1, 5.0 if stepping else 24.0)
+        d1 = solve(model, a, ground, body, root, 'position', 1, 1, 5.0 if stepping else 96.0)   # a flip or roll lifts up to its own length
         d2 = solve(model, a, ground, tails, tail0, 'rotation', 0, direction(model, a, ground, tails, tail0, 0), 40.0) if tail0 else 0.0
         d3 = hc.clamp_clip(model, a, ground, neck) if neck else 0.0
         if not stepping:   # a slam the neck cannot clear (capped 35 deg): the whole body rises the rest
-            d1 = max(d1, solve(model, a, ground, model.head, root, 'position', 1, 1, 24.0))
+            d1 = max(d1, solve(model, a, ground, model.head, root, 'position', 1, 1, 96.0))
+            if tail0:   # a tail the base pitch cannot clear (capped 40 deg, tail_hammer): the body rises the rest
+                d1 = max(d1, solve(model, a, ground, tails, root, 'position', 1, 1, 96.0))
         if d1 or d2 or d3:
             done.append('%s(%s)' % (k, ','.join(x for x in ('body %.0f' % d1 if d1 else '', 'tail %.0f' % d2 if d2 else '', 'head %.0f' % d3 if d3 else '') if x)))
     json.dump(data, open(path, 'w'), separators=(',', ':'))

@@ -242,9 +242,10 @@ def idles2():
 
     def hiss(c, t, p):      # fight: head thrust out low, the sabres bared, a rattling hiss
         h = ease_keys([(0, 0), (0.4, 1), (2.4, 1), (2.9, 0)], t)
-        br.stand(N, c, t, crouch=8 * h, lean=6 * h, arch=18 * h, bend=10 * h)
-        c.add('jaw', 'rotation', t, 0, 50 * h + 4 * math.sin(2 * math.pi * 9 * t) * h)
-        br.look(N, c, t, 0, -16 * h)
+        # 0.269: a frog's head already sits at the ground: thrust out, not down (crouch 8 + look -16 + jaw 50 put the jaw 22 px into the floor)
+        br.stand(N, c, t, crouch=3 * h, lean=6 * h, arch=10 * h, bend=10 * h)
+        c.add('jaw', 'rotation', t, 0, 34 * h + 4 * math.sin(2 * math.pi * 9 * t) * h)
+        br.look(N, c, t, 0, 10 * h)
         br.tail_sway(N, c, t, 3, rate=0.8, lift=12 * h)
         finc(c, t, 26 * h)
 

@@ -17,7 +17,7 @@ import beast_fidelity as bf
 FROM_SOURCE = {'idle', 'walk', 'run', 'sprint', 'g_knockdown', 'g_down_struggle', 'g_get_up'}
 TOL = 0.5      # px under the ground still allowed
 CAP = 35.0     # deg: a head that needs more is a library fault (the body is too low or pitched): left for the gate to FAIL
-FPS = 20
+FPS = 40   # 0.269: 20 missed short dips between samples (a paw on a quick limp hop)
 
 
 def neck_bone(model):

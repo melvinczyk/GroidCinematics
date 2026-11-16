@@ -20,6 +20,9 @@ import beastrig as br
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'refs/rig_src')
 BASE = ('idle', 'walk', 'run')
+# 0.269: beasts whose attack slots hold OUR clips by design (the originals sit beside them as <name>_src): only these are restored. Zinogre: the
+# Unnamed Monster's hit1-5 and roar are a jaw snap and a root spin (docs/beasts/ZINOGRE.md); its idle, walk, sprint and sleep come back.
+ONLY = {'zinogre': ('idle', 'walk', 'sprint', 'sleep')}
 LEGS = re.compile(r'leg|foot|arm|hand|wing', re.I)
 NECK = re.compile(r'^(neck|head)', re.I)
 TAIL = re.compile(r'^tail', re.I)
@@ -94,6 +97,49 @@ def sleep_set(A, sleep):
     A['g_wake'] = blend(1.6, False)
 
 
+def death_from_sleep(sleep, length=2.0):
+    """A beast whose mod drew no death (the Unnamed Monster's Zinogre) dies into the mod's own lying pose: its sleep, eased in fast then settling
+    (our generated death pushed a leg 15 px through the floor with the body 11 px up: owner, deaths must not fall over like a mob's)."""
+    pose = {}
+    for b, chs in sleep.get('bones', {}).items():
+        for ch in ('rotation', 'position', 'scale'):
+            if ch in chs:
+                pose[(b, ch)] = br._sample_channel(chs[ch], 0.0)
+    n = int(round(length * 20))
+    bones = {}
+    for i in range(n + 1):
+        t = length * i / n
+        k = br.smooth(min(1.0, t / (0.8 * length))) ** 0.7   # it gives way quickly, then settles
+        for (b, ch), v in pose.items():
+            base = 1.0 if ch == 'scale' else 0.0
+            bones.setdefault(b, {}).setdefault(ch, {})['%.4f' % t] = [round(base + (x - base) * k, 3) for x in v]
+    return {'loop': 'hold_on_last_frame', 'animation_length': length, 'bones': bones}
+
+
+def sleep_from_death(death, length=3.0):
+    """A beast whose mod drew no sleep lies down to sleep in its death's last pose, the chest rising and falling (our generated sleeps floated 10-17 px
+    over the ground: the mod's own lying pose is the one that rests on it)."""
+    L = float(death.get('animation_length') or 1.0)
+    bones = {}
+    for b, chs in death.get('bones', {}).items():
+        for ch in ('rotation', 'position', 'scale'):
+            if ch not in chs:
+                continue
+            v = br._sample_channel(chs[ch], L)
+            keys = {}
+            for i in range(13):
+                t = length * i / 12
+                w = math.sin(2 * math.pi * t / length)
+                x = list(v)
+                if ch == 'rotation' and NECK.match(b):
+                    x[0] += 1.5 * w
+                if ch == 'rotation' and re.match(r'^(body|chest)$', b):
+                    x[0] += 0.8 * w
+                keys['%.4f' % t] = [round(y, 3) for y in x]
+            bones.setdefault(b, {})[ch] = keys
+    return {'loop': True, 'animation_length': length, 'bones': bones}
+
+
 def lift_get_up(A, geo, name='g_get_up', canon_name='death'):
     """Easing into or out of a lying pose can pass through the ground: lift the root just enough, frame by frame (never past the mod's own clip's dip)."""
     import beast_fidelity as bf
@@ -116,18 +162,20 @@ def lift_get_up(A, geo, name='g_get_up', canon_name='death'):
 
 
 def restore(model, check=False):
+    import beast_fidelity as bf
+    fam, model = model.split('/') if '/' in model else ('m3h', model)   # 0.269: um/zinogre too (its clips are named animation.zinogre.<clip>)
     src_anim = os.path.join(SRC, model + '.animation.json')
     src_geo = os.path.join(SRC, model + '.geo.json')
-    anim = os.path.join(br.RES, 'animations/m3h/%s.animation.json' % model)
-    geo = os.path.join(br.RES, 'geo/m3h/%s.geo.json' % model)
-    src = json.load(open(src_anim))['animations']
+    anim = os.path.join(br.RES, 'animations/%s/%s.animation.json' % (fam, model))
+    geo = os.path.join(br.RES, 'geo/%s/%s.geo.json' % (fam, model))
+    _, src = bf.unprefix(json.load(open(src_anim))['animations'])
     data = json.load(open(anim))
-    A = data['animations']
+    pfx, A = bf.unprefix(data['animations'])
     sb = {b['name'] for b in json.load(open(src_geo))['minecraft:geometry'][0]['bones']}
     db = {b['name'] for b in json.load(open(geo))['minecraft:geometry'][0]['bones']}
     fix = br.rig_moved(src_geo, geo)   # only the bones the re-rig moved: the rest keep the mod's channels verbatim (no Euler re-extraction flips)
     out = []
-    names = BASE if check else [k for k in src if not k.startswith('g_') and not k.endswith('_src')]   # every one of the mod's own clips
+    names = BASE if check else [k for k in src if not k.startswith('g_') and not k.endswith('_src') and k in ONLY.get(model, (k,))]   # every one of the mod's own clips
     for name in names:
         if name not in src:
             continue
@@ -139,11 +187,19 @@ def restore(model, check=False):
         A.pop(name + '_src', None)
         out.append(name)
     if not check:
+        if 'death' not in src and 'sleep' in src:
+            A['death'] = death_from_sleep(A['sleep'])
+            lift_get_up(A, geo, 'death', 'sleep')   # standing -> lying passes the legs through the floor halfway: lifted, never past the sleep's own dip
+            out.append('death from the mod\'s sleep')
         if 'death' in A:
             down_set(A, A['death'])
             lift_get_up(A, geo)
+            lift_get_up(A, geo, 'g_down_struggle')   # its head paddle can dip past the death's own (Somnacanth 16.5 vs 15.3 px)
         if 'death' in A:
             A['g_death'] = json.loads(json.dumps(A['death']))   # the Hunt's death IS the mod's (owner: ours fell over like a mob)
+        if 'sleep' not in src and 'death' in src:   # a mod with no sleep (the boars, Popo): it sleeps where its death lies, breathing
+            A['sleep'] = sleep_from_death(A['death'])
+            out.append('sleep from the mod\'s death')
         if 'sleep' in A:
             sleep_set(A, A['sleep'])
             lift_get_up(A, geo, 'g_rest_down', 'sleep')
@@ -153,6 +209,7 @@ def restore(model, check=False):
         if 'sprint' in A and 'run' in src:
             A['sprint'] = A['run']
             out.append('sprint=run')
+        data['animations'] = bf.reprefix(pfx, A)
         json.dump(data, open(anim, 'w'), separators=(',', ':'))
     if not check and model == 'uragaanremaster':   # its rolling locomotion is cut from the mod's roll (leap): rebuild it from the restored leap
         import subprocess

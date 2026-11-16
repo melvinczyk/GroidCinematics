@@ -216,16 +216,28 @@ class Beast:
         rz = self.rest_contact(leg)[1]
         pk = getattr(leg, '_pk', None)
         pd = dict(getattr(leg, '_prevd', {}))   # the joints' last accepted angles: a failed attempt must not move them (the paw clamp flipped -100 -> +100)
-        for k in (0.75, 0.5, 0.25, 0.0, -1.0):
+        # the least change that is valid, found by bisection on one continuous path (s 0..1 lowers the foot to the ground, 1..2 draws it halfway
+        # home): fixed steps (k 0.75/0.5/0.25) jumped the thigh 28 degrees in one frame as a foot crossed from one step to the next (Tetsucabra's run)
+        def attempt(sv):
             leg._pk = pk
             leg._prevd = dict(pd)
-            if k >= 0:
-                t2 = (g + (target[0] - g) * k, target[1])
-            else:   # still out of reach: the foot drawn halfway back toward its rest place too
-                t2 = (g, rz + (target[1] - rz) * 0.5)
-            o = self._ik(leg, t2, carrier, meta * max(0.0, k), rot3)
-            if getattr(leg, '_valid', True):
-                return o
+            k = max(0.0, 1.0 - sv)
+            t2 = (g + (target[0] - g) * k, target[1] if sv <= 1 else target[1] + (rz - target[1]) * 0.5 * (sv - 1))
+            o = self._ik(leg, t2, carrier, meta * k, rot3)
+            return o, getattr(leg, '_valid', True), (leg._pk, dict(leg._prevd))
+        o, ok, st = attempt(2.0)
+        if ok:
+            lo, hi, best = 0.0, 2.0, (o, st)
+            for _ in range(10):
+                mid = (lo + hi) / 2
+                o, ok, st = attempt(mid)
+                if ok:
+                    hi, best = mid, (o, st)
+                else:
+                    lo = mid
+            leg._pk, leg._prevd = best[1][0], dict(best[1][1])
+            leg._valid = True
+            return best[0]
         leg._pk = pk   # nothing within the limits (a deep crouch, a rear-up): the plain solve, on the side it was on
         leg._prevd = dict(pd)
         return self._ik(leg, target, carrier, meta, rot3)
@@ -281,10 +293,22 @@ class Beast:
             knee = min(cands, key=lambda k: k[1] * (1 if leg.bend == 'fwd' else -1) * self.facing * -1)
         # GROID 0.265 (owner: the limbs spaz): near a straight leg the two knee solutions are close and the choice can flip from key to key (the shin through
         # -169 degrees and back in 0.06 s). Hysteresis: once a clip has started, the solution nearest the PREVIOUS knee (relative to the hip) wins.
+        # GROID 0.269: but a knee bends ONE way. Passing through straight, "nearest the previous" carried it over to the other side (Arzuros: -86 -> +160,
+        # each key small): the knee now keeps the side of the hip-ankle line it has in the rest pose; hysteresis only for a leg straight at rest.
+        side = lambda k: (d[0] * (k[1] - hip[1]) - d[1] * (k[0] - hip[0]))
+        rh, rk = rest_pos[bs[0]], rest_pos[bs[1]]
+        re_ = rest_pos[bs[2]] if len(bs) > 2 else self.rest_contact(leg)
+        cr = (re_[0] - rh[0]) * (rk[1] - rh[1]) - (re_[1] - rh[1]) * (rk[0] - rh[0])
+        s0 = (1 if cr > 0 else -1) if abs(cr) > 0.05 * L1 * L2 else getattr(leg, '_side', None)
         pk = getattr(leg, '_pk', None)
-        if pk is not None:
+        same = [k for k in cands if side(k) * (s0 or 0) > 0]
+        if s0 is not None and same:
+            knee = same[0]
+        elif pk is not None:
             rel = lambda k: (k[0] - hip[0], k[1] - hip[1])
             knee = min(cands, key=lambda k: length(sub(rel(k), pk)))
+        if s0 is None and abs(side(knee)) > 1e-6:
+            leg._side = 1 if side(knee) > 0 else -1
         leg._valid = th(knee) <= lim   # the side it is on, past its limit: ik() lifts the foot less (never the other side: that was the flip)
         if not leg._valid:   # still past it: the thigh stops AT its limit on the side it is on, the shin reaches toward the target (no flip, ever)
             base = ang(segs[0]) + (acc_parent - rest_parent)
@@ -293,6 +317,16 @@ class Beast:
         leg._pk = (knee[0] - hip[0], knee[1] - hip[1])
         want[0] = ang(sub(knee, hip))
         want[1] = ang(sub(end, knee))
+        # 0.269: the clamped thigh's shin aimed at the target bent the knee through straight to its OTHER side (Arzuros' fore leg in a hind limp:
+        # -67 -> +160 over five keys): the knee's bend sign is the rest pose's (or the last valid solve's); past straight it stays straight
+        kv, sv = sub(knee, hip), sub(end, knee)
+        bend = kv[0] * sv[1] - kv[1] * sv[0]
+        rb = segs[0][0] * segs[1][1] - segs[0][1] * segs[1][0]
+        ref = (1 if rb > 0 else -1) if abs(rb) > 0.05 * L1 * L2 else getattr(leg, '_bend', None)
+        if leg._valid and ref is None and abs(bend) > 0.05 * L1 * L2:
+            leg._bend = 1 if bend > 0 else -1
+        elif not leg._valid and ref is not None and bend * ref < 0:
+            want[1] = want[0]
         # absolute angles to per-bone deltas (each bone turns its segment; its child inherits)
         out = {}
         prev_actual, prev_rest = acc_parent, rest_parent
@@ -407,6 +441,12 @@ class Beast:
             if d is None:
                 break
             nv = [v[k] + max(-0.4, min(0.4, d[k])) for k in range(5)]
+            # 0.269: joint bounds around its home stance. Unbounded, the solve wound the elbow round when the body flipped (Zinogre's flip_slam:
+            # -180 -> -282 -> -142 in 0.2 s) and swung the shoulder 126 degrees sideways
+            nv = [min(home[k] + FORE3_BOUND[k], max(home[k] - FORE3_BOUND[k], nv[k])) for k in range(5)]
+            if abs(home[3]) > 0.1:   # an elbow drawn bent folds ONE way: 40 degrees past straight the other way at most (Zinogre's thunder_storm: -139 -> +89)
+                f = 1 if home[3] > 0 else -1
+                nv[3] = f * max(f * nv[3], -math.radians(40))
             nr = res(nv)
             nc = sum(x * x for x in nr)
             if nc < cost:
@@ -415,13 +455,16 @@ class Beast:
                     break
             else:
                 lam *= 4
+        pv = getattr(leg, '_g5', None)
+        if pv is not None and max(abs(v[k] - pv[k]) for k in range(5)) > math.radians(100):   # a jump past 100 degrees in one key is a flip: it holds
+            v = list(pv)
         leg._g5 = tuple(v)
         Mel = self.fk3(el, pose(v), carrier)[el]
         R = [[Mel[i][j] for j in range(3)] for i in range(3)]
         Rt = [[R[j][i] for j in range(3)] for i in range(3)]
         # a long fore paw: rolled toes-up while it is off the ground (the hind feet's toe-down swing would dig its toes in), flat on it
         D = [row[:3] for row in _rx(-0.6 * meta if target[0] > self.ground + 0.5 else 0.0)[:3]]
-        L = [[sum(Rt[i][k] * D[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+        L = _cap_turn([[sum(Rt[i][k] * D[k][j] for k in range(3)) for j in range(3)] for i in range(3)], math.radians(100))
         hx, hy, hz = _euler_zyx(L, getattr(leg, '_gh', (0.0, 0.0, 0.0)))
         leg._gh = (hx, hy, hz)
         hy, hz = -hy, -hz   # the matrix's angles to GeckoLib's (see fk3)
@@ -653,8 +696,12 @@ def foot_path(beast, leg, p, stride, duty, lift, back=False):
     s = (p - duty) / (1 - duty)
     e = smooth(s)
     z = z0 + sign * stride / 2 - sign * stride * e
-    y = beast.ground + lift * math.sin(math.pi * min(1.0, s * 1.12)) + 1.0 * math.sin(math.pi * s)
-    return (y, z), -0.5 * math.sin(math.pi * s)
+    # 0.269: the swing STARTS where the stance ended (heel up, ankle raised) and lets it go over its first third: it began flat on the ground, so
+    # every lift-off snapped the thigh 25 degrees back in one key (Tetsucabra's walk; beast_fidelity SNAP)
+    seg = sub(beast.rest_contact(leg), beast.piv(leg.bones[-1])) if leg.bones else (0.0, 0.0)
+    fade = 0.0 if back else 1.0 - smooth(min(1.0, s / 0.35))
+    y = beast.ground + lift * math.sin(math.pi * min(1.0, s * 1.12)) + 1.0 * math.sin(math.pi * s) + length(seg) * math.sin(0.45) * fade
+    return (y, z), -0.5 * math.sin(math.pi * s) - 0.45 * fade
 
 
 def speed(beast, length, stride, duty):
@@ -671,6 +718,8 @@ def leg_reach(beast):
     for leg in beast.legs:
         try:
             seg = [beast.piv(b) for b in leg.bones]
+            if len(seg) == 2:   # 0.269: a thigh and shin only (the boars): the shin's own length runs to the hoof, or the leg measured 5 px of 16
+                seg.append(beast.rest_contact(leg))
             r = sum(math.hypot(seg[i + 1][0] - seg[i][0], seg[i + 1][1] - seg[i][1]) for i in range(len(seg) - 1))
         except Exception:
             continue
@@ -702,7 +751,10 @@ def gait(beast, length, bps, duty, lift, offsets, *, back=False, drop=0.0, lean=
     c = Clip(length)
     for _lg in beast.legs:
         _lg._pk = None
-        _lg._prevd = {}   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._prevd = {}
+        _lg._side = None   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._bend = None
+        _lg._g5 = None   # 0.269: the fore3 solve starts from home each clip (its jump hold must not hold the last clip)
         _lg._free = 0.0
     stride = stride_for(beast, bps, length, duty)
     n = max(24, int(round(length * FPS)))   # at least 24 keys a cycle: a fast gait's short stance must fall on keys (a 0.36 s sprint had 4)
@@ -823,7 +875,10 @@ def idle(beast, length, fn):
     c = Clip(length)
     for _lg in beast.legs:
         _lg._pk = None
-        _lg._prevd = {}   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._prevd = {}
+        _lg._side = None   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._bend = None
+        _lg._g5 = None   # 0.269: the fore3 solve starts from home each clip (its jump hold must not hold the last clip)
     n = max(2, int(round(length * FPS)))
     for i in range(n + 1):
         t = length * i / n
@@ -843,7 +898,10 @@ def act(beast, length, beats, loop=False, extra=None):
     c = Clip(length, loop=loop)
     for _lg in beast.legs:
         _lg._pk = None
-        _lg._prevd = {}   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._prevd = {}
+        _lg._side = None   # the knee choice starts fresh each clip (hysteresis inside it)
+        _lg._bend = None
+        _lg._g5 = None   # 0.269: the fore3 solve starts from home each clip (its jump hold must not hold the last clip)
 
     def v(name, t):
         return ease_keys(beats.get(name, ()), t)
@@ -1014,6 +1072,14 @@ def copy_tracks(src_clip, bones):
 
 # ------------------------------------------------------------------------------------------------------------------------ output
 
+def _pfx(k):
+    return k[:k.rindex('.') + 1] if k.startswith('animation.') else ''
+
+
+def _bare(k):
+    return k[len(_pfx(k)):]
+
+
 BASE_NAMES = ('idle', 'walk', 'run', 'sprint')   # the mod's own: a generator's clips of these names are written as g_idle, g_walk, g_run, g_sprint
 
 
@@ -1022,7 +1088,7 @@ def write(anim_path, clips, keep='_src', keep_names=None, hidden=()):
     bones a clip that does not move them keeps at scale 0 (the source's painted trail bones, shown only by the moves that carry them)."""
     data = json.load(open(anim_path))
     A = data['animations']
-    clips = {('g_' + k if k in BASE_NAMES else k): v for k, v in clips.items()}   # GROID 0.269: the mod's base clips are never overwritten (BASE_CLIPS.md)
+    clips = {(_pfx(k) + 'g_' + _bare(k) if _bare(k) in BASE_NAMES else k): v for k, v in clips.items()}   # GROID 0.269: the mod's base clips are never overwritten (BASE_CLIPS.md)
     for name, c in clips.items():
         if isinstance(c, Clip):
             for hb in hidden:
@@ -1033,7 +1099,7 @@ def write(anim_path, clips, keep='_src', keep_names=None, hidden=()):
             c.unwrap()
             c.limit_limbs()
         j = c.json() if isinstance(c, Clip) else c
-        if name in A and name + keep not in A and (keep_names is None or name in keep_names) and not name.startswith('g_'):
+        if name in A and name + keep not in A and (keep_names is None or name in keep_names) and not _bare(name).startswith('g_'):
             A[name + keep] = A[name]
         A[name] = j
     json.dump(data, open(anim_path, 'w'), separators=(',', ':'))
@@ -1143,6 +1209,29 @@ def _world(bones, n, chans):
         M = _mul(M, _local(bones, b, chans.get(b, {})))
     return M
 
+
+
+FORE3_BOUND = (math.radians(120), math.radians(70), math.radians(70), math.radians(150), math.radians(70))   # shoulder x y z, elbow x z: from home
+
+
+def _cap_turn(L, lim):
+    """GROID 0.269: a 3x3 rotation turned at most `lim` radians from rest, about its own axis. A fore paw held flat to the world while the body
+    flips upside down (Barioth's whiteout) counter-spun its wrist 280 degrees; past 100 it now hangs, turned with the body."""
+    tr = max(-1.0, min(3.0, L[0][0] + L[1][1] + L[2][2]))
+    th = math.acos(max(-1.0, min(1.0, (tr - 1) / 2)))
+    if th <= lim:
+        return L
+    ax = [L[2][1] - L[1][2], L[0][2] - L[2][0], L[1][0] - L[0][1]]
+    n = math.sqrt(sum(a * a for a in ax))
+    if n < 1e-9:   # a half turn: the axis from the symmetric part
+        i = max(range(3), key=lambda k: L[k][k])
+        ax = [(L[i][k] + L[k][i]) / 2 + (1 if k == i else 0) for k in range(3)]
+        n = math.sqrt(sum(a * a for a in ax))
+    x, y, z = [a / n for a in ax]
+    c, s, C = math.cos(lim), math.sin(lim), 1 - math.cos(lim)
+    return [[c + x * x * C, x * y * C - z * s, x * z * C + y * s],
+            [y * x * C + z * s, c + y * y * C, y * z * C - x * s],
+            [z * x * C - y * s, z * y * C + x * s, c + z * z * C]]
 
 def _euler_zyx(R, prev):
     """R = Rz(z) Ry(y) Rx(x): the (x, y, z) nearest `prev` (spins stay continuous)."""

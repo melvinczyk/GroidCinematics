@@ -63,6 +63,7 @@ public final class BeastBody {
         put(BlangongaEntity.class, 3.0, 3.0, 1.5, Style.STALKER);   // 0.255
         put(KhezuEntity.class, 2.9, 3.0, 1.3, Style.STALKER);
         put(DeepSeaSomnacanthEntity.class, 4.5, 6.3, 2.0, Style.SWEEPER);
+        put(PopoEntity.class, 2.8, 2.0, 1.3, Style.CHARGER);   // 0.269: its own two moves (BeastKits)
         // Unnamed Monster, model extents times the renderer's scale
         put(AnjanathEntity.class, 7.0, 8.5, 1.5, Style.BRUTE);   // jaws at 8.7, but its skills reach 8 from its middle: the target stands in its bite
         put(BarrothEntity.class, 5.1, 6.8, 1.2, Style.CHARGER);
