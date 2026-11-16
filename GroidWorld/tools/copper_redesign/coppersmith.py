@@ -75,11 +75,11 @@ def build_parts():
     P.append(dw._tag(part((-4, 4, 3), (4, 23, 4), ta)))
     P.append(B((-4.5, 11, -3.5), (4.5, 13, 3.5), "leather", 8, d=-2))           # belt
     P.append(B((-1, 10.5, 4), (1, 13.5, 5), "copper", 9, d=1, rivets=False, verd=False))   # buckle
-    P.append(B((-9, 21, -3), (-4, 25, 3), "leather", 10, tr=[((-4, 25, 0), (0, 0, 14))]))   # shoulder guard on the off arm
+    P.append(B((-9, 21, -3.5), (-4, 25, 3.5), "leather", 10, tr=[((-4, 25, 0), (0, 0, 14))]))   # shoulder guard on the off arm
     group("right_arm"); P += hand_arm(1)
     group("left_arm"); P += hand_arm(-1)
     group("hammer")
-    P.append(B((5.5, 4, -0.5), (6.5, 15, 0.5), "wood", 11))
+    P.append(B((5.5, 5, -0.5), (6.5, 14, 0.5), "wood", 11))
     P.append(B((5, 4, -1), (7, 5, 1), "iron", 12))
     P.append(B((4.5, 1, -3), (7.5, 4, 3), "copper", 13, d=1, pitch=(3, 9), faces={"front": "iron", "back": "iron"}))
     for g, x0 in (("right_leg", 0), ("left_leg", -4)):

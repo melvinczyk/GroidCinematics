@@ -15,7 +15,7 @@ def eye(cx, cy, ramp, seed):
     t = make((cx - 3, cy - 3, -3), (cx + 3, cy + 3, 3), "galena", seed, pitch=(6, 3))
     f = t["front"]; f[1:5, 1:5] = lensimg(4, 4, ramp); t["front"] = f
     P.append(dw._tag(part((cx - 3, cy - 3, -3), (cx + 3, cy + 3, 3), t)))
-    P.append(B((cx - 3.5, cy + 2, -2), (cx + 3.5, cy + 4, 4), "galena", seed + 1, d=1, pitch=(7, 9)))   # the hood
+    P.append(B((cx - 3.5, cy + 2, -1), (cx + 3.5, cy + 4, 5), "galena", seed + 1, d=1, pitch=(7, 9)))   # the hood
     P.append(B((cx - 2, cy - 2, -4), (cx + 2, cy + 2, -3), "iron", seed + 2))                         # the clamp behind
     return P
 

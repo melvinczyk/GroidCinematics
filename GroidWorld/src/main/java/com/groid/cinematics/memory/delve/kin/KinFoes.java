@@ -83,6 +83,11 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<FerroSpiker>> FERRO_SPIKER = add("ferro_spiker", FerroSpiker::new, 1.1f, 0.7f, FerroSpiker::attributes);
     public static final RegistryObject<EntityType<LodestoneManeater>> LODESTONE_MANEATER = add("lodestone_maneater", LodestoneManeater::new, 2.2f, 1.6f, LodestoneManeater::attributes);
 
+    // ---- the Toxic Caves, round three ----
+    public static final RegistryObject<EntityType<RadTick>> RAD_TICK = add("rad_tick", RadTick::new, 0.6f, 0.45f, RadTick::attributes);
+    public static final RegistryObject<EntityType<SludgeToad>> SLUDGE_TOAD = add("sludge_toad", SludgeToad::new, 0.9f, 0.8f, SludgeToad::attributes);
+    public static final RegistryObject<EntityType<IsotopeBeetle>> ISOTOPE_BEETLE = add("isotope_beetle", IsotopeBeetle::new, 1.1f, 1.0f, IsotopeBeetle::attributes);
+
     // ---- the Stone Labyrinth ----
     public static final RegistryObject<EntityType<Wallwright>> WALLWRIGHT = add("wallwright", Wallwright::new, 1.6f, 1.7f, Wallwright::attributes);
     public static final RegistryObject<EntityType<RubbleMimic>> RUBBLE_MIMIC = add("rubble_mimic", RubbleMimic::new, 1.1f, 0.8f, RubbleMimic::attributes);
