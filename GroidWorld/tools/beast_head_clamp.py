@@ -39,9 +39,10 @@ def clamp_clip(model, a, ground, neck):
     n = max(2, int(round(L * FPS)))
     ts = [L * i / n for i in range(n + 1)]
     need = []
+    off = bf.gone(a, model)
     for t in ts:
         lo = head_low(model, clip, t, hidden)
-        if lo >= ground - TOL:
+        if off(t) or lo >= ground - TOL:
             need.append(0.0)
             continue
         rot, pos = clip

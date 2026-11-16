@@ -718,8 +718,96 @@ def somnacanth(check):
             g.save()
 
 
+# ---- 0.270: the Unnamed Monster beasts (Zinogre is the pilot: zinogre() above). Same rig as every beast: a three-piece spine (chest: shoulders,
+# fore limbs, neck; body: the waist; pelvis: hips, hind legs, tail), the head on a neck chain, every limb riding the spine (the mod hung them off the root).
+
+def _um(model):
+    g = Geo(os.path.join(RES, 'geo/um/%s.geo.json' % model))
+    return None if g.has('chest') or g.has('neck2') else g
+
+
+def _done(g, check):
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
+def barroth(check):
+    """Barroth (UM; Jade Barroth shares it): a two-legged brute wyvern with a crowned, mud-caked head and small fore arms. Its legs hung off the root
+    (bone2/bone3): no hip motion reached them. The body (shoulders to waist) turned about the shoulders: now about the waist, with a chest."""
+    g = _um('barroth')
+    if not g:
+        return print('already re-rigged')
+    g.set_pivot('body', [0, 33, -10])
+    g.add('chest', 'body', [0, 38, -22], after='body')
+    g.carve('body', 'z', -22, low_to='chest')
+    for b in ('neck', 'left_arm', 'right_arm'):
+        g.reparent(b, 'chest')
+    for b in ('bone2', 'bone3'):
+        g.reparent(b, 'body2')
+    g.add('neck2', 'neck', [0, 43, -33], after='neck')
+    g.carve('neck', 'z', -33, low_to='neck2')
+    g.reparent('head', 'neck2')
+    _done(g, check)
+
+
+def great_girros(check):
+    """Great Girros (UM): a fanged-wyvern quadruped. Neck and all four legs hung off the root; one-bone fore legs (cut at the elbow here, so the paws
+    plant); the neck in two (head on neck2). The front of the trunk (`bone`) is the chest, `body2` the pelvis."""
+    g = _um('great_girros')
+    if not g:
+        return print('already re-rigged')
+    for b in ('neck', 'front_left_leg', 'front_right_leg'):
+        g.reparent(b, 'bone')
+    for b in ('back_left_leg', 'back_right_leg'):
+        g.reparent(b, 'body2')
+    g.set_pivot('bone', [0, 26, -4])
+    for side, x in (('left', 7), ('right', -7)):
+        g.add('front_%s_leg2' % side, 'front_%s_leg' % side, [x, 12, -14], after='front_%s_leg' % side)
+        g.carve('front_%s_leg' % side, 'y', 12, low_to='front_%s_leg2' % side)
+    g.add('neck2', 'neck', [0, 28, -28.5], after='neck')
+    g.carve('neck', 'z', -28.5, low_to='neck2')
+    g.reparent('head', 'neck2')
+    _done(g, check)
+
+
+def great_jagras(check):
+    """Great Jagras (UM): a big-bellied lizard on four sprawled legs (it swallows prey whole and swells: `inflation`). Neck and legs hung off the root."""
+    g = _um('great_jagras')
+    if not g:
+        return print('already re-rigged')
+    g.add('chest', 'body', [0, 28, -10], after='body')
+    g.carve('body', 'z', -10, low_to='chest', cut_rotated=True)
+    for b in ('neck', 'front_left_leg', 'front_right_leg'):
+        g.reparent(b, 'chest')
+    for b in ('back_left_leg', 'back_right_leg'):
+        g.reparent(b, 'body2')
+    _done(g, check)
+
+
+def jyuratodus(check):
+    """Jyuratodus (UM): a two-legged mud-swimming piscine wyvern, fin-arms. Neck, legs and arms hung off the root; one body bone."""
+    g = _um('jyuratodus')
+    if not g:
+        return print('already re-rigged')
+    g.set_pivot('body', [0, 36, -4])
+    g.add('chest', 'body', [0, 38, -16], after='body')
+    g.add('pelvis', 'body', [0, 38, 6], after='chest')
+    g.carve('body', 'z', -16, low_to='chest')
+    g.carve('body', 'z', 6, high_to='pelvis')
+    for b in ('neck', 'left_arm', 'right_arm', 'front_left_body_fin', 'front_right_body_fin'):
+        g.reparent(b, 'chest')
+    for b in ('left_leg', 'right_leg', 'tail', 'back_left_body_fin', 'back_right_body_fin'):
+        g.reparent(b, 'pelvis')
+    g.add('neck2', 'neck', [0, 41, -37], after='neck')
+    g.carve('neck', 'z', -37, low_to='neck2')
+    g.reparent('head', 'neck2')
+    _done(g, check)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga', 'tetsucabra', 'uragaan', 'zamtrios', 'rhenokaika', 'bulldrome', 'bullfango', 'popo', 'plesioth', 'somnacanth'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga', 'tetsucabra', 'uragaan', 'zamtrios', 'rhenokaika', 'bulldrome', 'bullfango', 'popo', 'plesioth', 'somnacanth', 'barroth', 'great_girros', 'great_jagras', 'jyuratodus'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

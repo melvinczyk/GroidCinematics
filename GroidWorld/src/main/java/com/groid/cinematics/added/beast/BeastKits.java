@@ -363,7 +363,15 @@ public final class BeastKits {
                 move("Persecution", DASH, "animation.barroth.hit3", 8, 26, 300, 0.25).dmg(BeastDamage.Move.CHARGE).a(0.85).n(26).b(2.4).fx(MUD).hits(um(UmMobEffects.WATERBLIGHT, 15)),
                 move("Mud Fling", VOLLEY, "animation.barroth.hit4", 7, 22, 220, 0.52).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(9).flag().fx(MUD).hits(slow(3, 1)),
                 move("Mud Wave", ERUPT, "animation.barroth.hit2", 7, 18, 270, 0.50).dmg(BeastDamage.Move.SPIKE).a(14).n(6).b(2.3).fx(MUD),
-                move("Body Press", SHOCK, "animation.barroth.hit1", 0, 6, 160, 0.31).dmg(BeastDamage.Move.WAVE).a(5.5).n(7).from(BODY).fx(MUD).hits(um(UmMobEffects.MUDDY, 10)).weight(10).shake(1.0F));
+                move("Body Press", SHOCK, "animation.barroth.hit1", 0, 6, 160, 0.31).dmg(BeastDamage.Move.WAVE).a(5.5).n(7).from(BODY).fx(MUD).hits(um(UmMobEffects.MUDDY, 10)).weight(10).shake(1.0F),
+                // GROID 0.270 (tools/barroth_anims.py, docs/beasts/UM_0270.md): ADDITIONS beside the mod's own moves (which keep running); signatures are real props (UmNewMoves)
+                move("Hip Check", STRIKE, "animation.barroth.hip_check", 0, 6, 110, 0.417).dmg(BeastDamage.Move.WAVE).zones("body", "hips").a(1.0).arc(6, 180).trunk().n(6).knock(1.4, 0.5).weight(10),
+                move("Quake Stomp", SHOCK, "animation.barroth.stomp", 0, 6, 200, 0.45).dmg(BeastDamage.Move.SLAM).a(5).n(7).from(BODY).fx(MUD).weight(9).shake(1.0F),
+                move("Hop L", HOP, "animation.barroth.hop_l", 0, 8, 90, 0.25).a(0.7).n(-1).weight(4).then("Hip Check", 0.4),
+                move("Hop R", HOP, "animation.barroth.hop_r", 0, 8, 90, 0.25).a(0.7).n(1).weight(4).then("Hip Check", 0.4),
+                move("Back Hop", HOP, "animation.barroth.hop_back", 0, 9, 110, 0.25).a(0.8).n(0).weight(4).then("Crown Plow", 0.3),
+                move("Mud Shake", CUSTOM, "animation.barroth.mud_shake", 0, 8, 380, 0.467).weight(8).run(com.groid.cinematics.added.unnamed.UmNewMoves::mudShake),
+                move("Crown Plow", DASH, "animation.barroth.plow_windup", 7, 24, 320, 0.571).dmg(BeastDamage.Move.CHARGE).a(0.85).n(22).b(2.4).fx(MUD).runClip("animation.barroth.charge_run").weight(9).run(com.groid.cinematics.added.unnamed.UmNewMoves::crownPlow));
         BeastKit.pace(JadeBarrothEntity.class, 22, 45);
         kit(JadeBarrothEntity.class,
                 move("Uppercut", STRIKE, "animation.barroth.hit5", 0, 4.8, 120, 0.53).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.6, 55).front().n(5).weight(16).shake(0.6F).knock(0.5, 1.0).hits(um(UmMobEffects.SNOWMAN, 10)),
@@ -372,7 +380,15 @@ public final class BeastKits {
                 move("Persecution", DASH, "animation.barroth.hit3", 8, 26, 300, 0.25).dmg(BeastDamage.Move.CHARGE).a(0.9).n(26).b(2.5).fx(SNOWROCK).hits(um(UmMobEffects.ICEBLIGHT, 15)),
                 move("Snowball Fling", VOLLEY, "animation.barroth.hit4", 7, 22, 220, 0.52).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(9).flag().fx(SNOWROCK).hits(freeze(3)),
                 move("Ice Wave", ERUPT, "animation.barroth.hit2", 7, 18, 270, 0.50).dmg(BeastDamage.Move.SPIKE).a(14).n(6).b(2.3).fx(SNOWROCK).hits(freeze(2)),
-                move("Body Press", SHOCK, "animation.barroth.hit1", 0, 6.5, 160, 0.31).dmg(BeastDamage.Move.WAVE).a(5.8).n(7).from(BODY).fx(SNOWROCK).hits(freeze(2)).weight(10).shake(1.0F));
+                move("Body Press", SHOCK, "animation.barroth.hit1", 0, 6.5, 160, 0.31).dmg(BeastDamage.Move.WAVE).a(5.8).n(7).from(BODY).fx(SNOWROCK).hits(freeze(2)).weight(10).shake(1.0F),
+                // GROID 0.270 (tools/barroth_anims.py, docs/beasts/UM_0270.md): ADDITIONS beside the mod's own moves (which keep running); signatures are real props (UmNewMoves)
+                move("Hip Check", STRIKE, "animation.barroth.hip_check", 0, 6, 110, 0.417).dmg(BeastDamage.Move.WAVE).zones("body", "hips").a(1.0).arc(6, 180).trunk().n(6).knock(1.4, 0.5).weight(10),
+                move("Quake Stomp", SHOCK, "animation.barroth.stomp", 0, 6, 200, 0.45).dmg(BeastDamage.Move.SLAM).a(5).n(7).from(BODY).fx(SNOWROCK).weight(9).shake(1.0F),
+                move("Hop L", HOP, "animation.barroth.hop_l", 0, 8, 90, 0.25).a(0.7).n(-1).weight(4).then("Hip Check", 0.4),
+                move("Hop R", HOP, "animation.barroth.hop_r", 0, 8, 90, 0.25).a(0.7).n(1).weight(4).then("Hip Check", 0.4),
+                move("Back Hop", HOP, "animation.barroth.hop_back", 0, 9, 110, 0.25).a(0.8).n(0).weight(4).then("Crown Plow", 0.3),
+                move("Frost Shake", CUSTOM, "animation.barroth.mud_shake", 0, 8, 380, 0.467).weight(8).run(com.groid.cinematics.added.unnamed.UmNewMoves::mudShake),
+                move("Crown Plow", DASH, "animation.barroth.plow_windup", 7, 24, 320, 0.571).dmg(BeastDamage.Move.CHARGE).a(0.85).n(22).b(2.4).fx(SNOWROCK).runClip("animation.barroth.charge_run").weight(9).run(com.groid.cinematics.added.unnamed.UmNewMoves::crownPlow));
         BeastKit.pace(GreatGirrosEntity.class, 8, 22);
         kit(GreatGirrosEntity.class,
                 move("Bite", STRIKE, "animation.great_girros.hit1", 0, 5, 80, 0.55).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.2, 55).front().turn(12).n(5).weight(16).hits(um(UmMobEffects.PARALYSIS, 4)).then("Bite", 0.3),
@@ -380,14 +396,30 @@ public final class BeastKits {
                 move("Venom Lob", VOLLEY, "animation.great_girros.hit2", 6, 20, 190, 0.40).dmg(BeastDamage.Move.SHOT).n(3).a(1.2).b(10).flag().fx(VENOM).hits(poison(5)),
                 move("Rampage", DASH, "animation.great_girros.hit3", 9, 32, 340, 0.10).dmg(BeastDamage.Move.CHARGE).a(0.8).n(34).b(1.9).fx(VENOM).hits(um(UmMobEffects.PARALYSIS, 3)).weight(8),
                 move("Tail Whirl", SPIN, "animation.great_girros.hit2", 0, 6.5, 150, 0.40).dmg(BeastDamage.Move.TAIL).a(6).n(12).fx(VENOM).hits(poison(3)).weight(10),
-                move("Call the Pack", CUSTOM, "animation.great_girros.roar", 0, 30, 800, 0.35).weight(4).run(summonGirros()));
+                move("Call the Pack", CUSTOM, "animation.great_girros.roar", 0, 30, 800, 0.35).weight(4).run(summonGirros()),
+                // GROID 0.270 (tools/great_girros_anims.py, docs/beasts/UM_0270.md): ADDITIONS beside the mod's own moves (which keep running); signatures are real props (UmNewMoves)
+                move("Lunge Bite", STRIKE, "animation.great_girros.lunge_bite", 0, 7, 90, 0.367).dmg(BeastDamage.Move.BITE).zones("head").a(0.8).arc(7, 45).front().turn(14).n(5).hits(um(UmMobEffects.PARALYSIS, 3)).weight(14),
+                move("Tail Sweep", STRIKE, "animation.great_girros.tail_sweep", 0, 6.5, 120, 0.425).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.9).arc(6.5, 140).n(8).knock(1.4, 0.4).weight(10),
+                move("Hop L", HOP, "animation.great_girros.hop_l", 0, 8, 90, 0.25).a(0.9).n(-1).weight(4).then("Lunge Bite", 0.4),
+                move("Hop R", HOP, "animation.great_girros.hop_r", 0, 8, 90, 0.25).a(0.9).n(1).weight(4).then("Lunge Bite", 0.4),
+                move("Back Hop", HOP, "animation.great_girros.hop_back", 0, 9, 110, 0.25).a(1.0).n(0).weight(4).then("Venom Volley", 0.3),
+                move("Venom Volley", CUSTOM, "animation.great_girros.venom_volley", 5, 18, 380, 0.333).front().turn(10).weight(8).run(com.groid.cinematics.added.unnamed.UmNewMoves::girrosVolley),
+                move("Ambush Leap", LEAP, "animation.great_girros.ambush_leap", 7, 18, 300, 0.208).air(0.208, 0.396).dmg(BeastDamage.Move.POUNCE).b(3.5).fx(VENOM).hits(um(UmMobEffects.PARALYSIS, 4)).knock(0.4, 0.3).weight(10).run(com.groid.cinematics.added.unnamed.UmNewMoves::girrosLand));
         BeastKit.pace(GreatJagrasEntity.class, 18, 36);
         kit(GreatJagrasEntity.class,
                 move("Hand Swipe", STRIKE, "animation.great_jagras.hit2", 0, 5.2, 110, 0.50).dmg(BeastDamage.Move.CLAW).zones("front").a(0.7).arc(4.8, 60).front().n(5).weight(16).knock(1.2, 0.35),
                 move("Belly Slam", SHOCK, "animation.great_jagras.hit1", 0, 5.5, 220, 0.29).dmg(BeastDamage.Move.SLAM).a(5.2).from(BODY).fx(CLOUD).weight(10),
                 move("Tail Slam", STRIKE, "animation.great_jagras.hit3", 0, 7.5, 170, 0.50).dmg(BeastDamage.Move.TAIL).zones("tail").a(0.8).arc(7, 70).behind().n(8).weight(14).knock(1.8, 0.4).shake(0.7F),
                 move("Belly Charge", DASH, "animation.great_jagras.hit1", 7, 17, 250, 0.29).dmg(BeastDamage.Move.CHARGE).a(0.9).n(14).b(2.4).fx(CLOUD),
-                move("Gunk Spit", VOLLEY, "animation.great_jagras.hit2", 7, 20, 210, 0.50).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(14).flag().fx(MUD).hits(weak(4)));
+                move("Gunk Spit", VOLLEY, "animation.great_jagras.hit2", 7, 20, 210, 0.50).dmg(BeastDamage.Move.SHOT).n(4).a(1.2).b(14).flag().fx(MUD).hits(weak(4)),
+                // GROID 0.270 (tools/great_jagras_anims.py, docs/beasts/UM_0270.md): ADDITIONS beside the mod's own moves (which keep running); signatures are real props (UmNewMoves)
+                move("Lunge Bite", STRIKE, "animation.great_jagras.lunge_bite", 0, 6, 100, 0.388).dmg(BeastDamage.Move.BITE).zones("head").a(0.8).arc(6, 50).front().turn(12).n(6).knock(0.6, 0.4).weight(14),
+                move("Hip Check", STRIKE, "animation.great_jagras.hip_check", 0, 5.5, 100, 0.4).dmg(BeastDamage.Move.WAVE).zones("belly", "hips").a(1.0).arc(5.5, 180).trunk().n(6).knock(1.3, 0.4).weight(10),
+                move("Hop L", HOP, "animation.great_jagras.hop_l", 0, 8, 90, 0.25).a(0.8).n(-1).weight(4).then("Lunge Bite", 0.4),
+                move("Hop R", HOP, "animation.great_jagras.hop_r", 0, 8, 90, 0.25).a(0.8).n(1).weight(4).then("Lunge Bite", 0.4),
+                move("Back Hop", HOP, "animation.great_jagras.hop_back", 0, 9, 110, 0.25).a(0.9).n(0).weight(4).then("Gorge Spit", 0.3),
+                move("Belly Quake", CUSTOM, "animation.great_jagras.belly_quake", 0, 8, 420, 0.484).weight(8).run(com.groid.cinematics.added.unnamed.UmNewMoves::jagrasQuake),
+                move("Gorge Spit", CUSTOM, "animation.great_jagras.gorge_spit", 5, 20, 360, 0.482).front().turn(10).weight(8).run(com.groid.cinematics.added.unnamed.UmNewMoves::jagrasSpit));
         BeastKit.pace(JyuratodusEntity.class, 20, 40);
         kit(JyuratodusEntity.class,
                 move("Mud Bite", STRIKE, "animation.jyuratodus.hit2", 0, 5.4, 120, 0.42).dmg(BeastDamage.Move.BITE).zones("head").a(0.6).arc(4.9, 55).front().n(18).weight(16).knock(0.9, 0.3).then("Mud Bite", 0.25),
@@ -395,7 +427,15 @@ public final class BeastKits {
                 move("Mud Splash", SHOCK, "animation.jyuratodus.hit3", 0, 6, 230, 0.35).dmg(BeastDamage.Move.WAVE).a(6).n(7).from(BODY).fx(MUD).hits(um(UmMobEffects.MUDDY, 15)).weight(10),
                 move("Mud Ball Barrage", VOLLEY, "animation.jyuratodus.mud_hit1", 7, 24, 230, 0.21).dmg(BeastDamage.Move.SHOT).n(5).a(1.15).b(18).flag().fx(MUD).hits(slow(3, 1)),
                 move("Mud Wave Line", ERUPT, "animation.jyuratodus.mud_hit2", 7, 18, 270, 0.45).dmg(BeastDamage.Move.SPIKE).a(14).n(6).b(2.3).fx(MUD),
-                move("Mud Dive", DASH, "animation.jyuratodus.hit2", 8, 17, 260, 0.54).dmg(BeastDamage.Move.CHARGE).a(1.0).n(13).b(2.0).fx(MUD).hits(slow(2, 1)));
+                move("Mud Dive", DASH, "animation.jyuratodus.hit2", 8, 17, 260, 0.54).dmg(BeastDamage.Move.CHARGE).a(1.0).n(13).b(2.0).fx(MUD).hits(slow(2, 1)),
+                // GROID 0.270 (tools/jyuratodus_anims.py, docs/beasts/UM_0270.md): ADDITIONS beside the mod's own moves (which keep running); signatures are real props (UmNewMoves)
+                move("Hip Check", STRIKE, "animation.jyuratodus.hip_check", 0, 6, 110, 0.417).dmg(BeastDamage.Move.WAVE).zones("mud_body").a(1.0).arc(6, 180).trunk().n(6).knock(1.4, 0.5).weight(10),
+                move("Belly Flop", SHOCK, "animation.jyuratodus.belly_flop", 0, 7, 220, 0.442).dmg(BeastDamage.Move.SLAM).a(5.5).from(TARGET).front().fx(MUD).hits(um(UmMobEffects.MUDDY, 10)).weight(9).shake(1.1F),
+                move("Hop L", HOP, "animation.jyuratodus.hop_l", 0, 8, 90, 0.25).a(0.7).n(-1).weight(4).then("Hip Check", 0.4),
+                move("Hop R", HOP, "animation.jyuratodus.hop_r", 0, 8, 90, 0.25).a(0.7).n(1).weight(4).then("Hip Check", 0.4),
+                move("Back Hop", HOP, "animation.jyuratodus.hop_back", 0, 9, 110, 0.25).a(0.8).n(0).weight(4).then("Geyser Field", 0.3),
+                move("Geyser Field", CUSTOM, "animation.jyuratodus.geyser_field", 4, 20, 400, 0.3125).weight(8).run(com.groid.cinematics.added.unnamed.UmNewMoves::geyserField),
+                move("Mud Burrow", CUSTOM, "animation.jyuratodus.mud_dive", 6, 22, 420, 0.278).weight(7).run(com.groid.cinematics.added.unnamed.UmNewMoves::mudDive));
         BeastKit.pace(RathalosEntity.class, 18, 40);
         kit(RathalosEntity.class,
                 move("Claw Rake", STRIKE, "animation.rathalos.hit1", 0, 5.8, 110, 0.38).dmg(BeastDamage.Move.CLAW).zones("leg", "wing").a(0.8).arc(5.5, 60).front().n(6).weight(16).knock(1.2, 0.4).hits(um(UmMobEffects.FIREBLIGHT, 8)),
@@ -453,12 +493,8 @@ public final class BeastKits {
                 move("Snow Trample", CUSTOM, "snow_trample", 0, 7, 260, 0.5).front().weight(9).run(com.groid.cinematics.added.m3h.M3hNewMoves::trample));
         // GROID 0.269: Rhenokaika and Zamtrios fight with their own close moves (above): the generic brawl clips are gone from their files
         BeastKit.extend(DeepSeaSomnacanthEntity.class, brawl(DeepSeaSomnacanthEntity.class, null, false, true, WATER));
+        // GROID 0.270: Barroth, Jade Barroth, Great Girros, Great Jagras and Jyuratodus fight with their own additions (above): the generic brawl clips are gone
         BeastKit.extend(AnjanathEntity.class, brawl(AnjanathEntity.class, "anjanath", true, true, FLAME));
-        BeastKit.extend(BarrothEntity.class, brawl(BarrothEntity.class, "barroth", false, true, MUD));
-        BeastKit.extend(JadeBarrothEntity.class, brawl(JadeBarrothEntity.class, "barroth", false, true, SNOWROCK));
-        BeastKit.extend(GreatGirrosEntity.class, brawl(GreatGirrosEntity.class, "great_girros", false, true, VENOM));
-        BeastKit.extend(GreatJagrasEntity.class, brawl(GreatJagrasEntity.class, "great_jagras", false, true, CLOUD));
-        BeastKit.extend(JyuratodusEntity.class, brawl(JyuratodusEntity.class, "jyuratodus", true, true, MUD));
         BeastKit.extend(RathalosEntity.class, brawl(RathalosEntity.class, "rathalos", false, true, FLAME));
         mhef();
     }
