@@ -6,11 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dw import *
 import dw, bt
 
-LEGS = {(1, 1): "leg_fr", (-1, 1): "leg_fl", (1, -1): "leg_br", (-1, -1): "leg_bl"}
 CX = 10.0          # wheel axle x (both sides mirrored)
-CY = 10
+CY = 7.5
 BONES = {"root": (None, (0, 0, 0)), "body": ("root", (0, CY, 0)), "core": ("body", (0, CY, 8)), "wall_r": ("body", (CX, CY, 0)), "wall_l": ("body", (-CX, CY, 0))}
-for (sx, sz), n in LEGS.items(): BONES[n] = ("root", (sx * 4.5, 4, sz * 4.5))
 
 
 def B(f, t, role, seed, tr=(), **kw):
@@ -48,19 +46,15 @@ def wheel(sgn, seed):
 def build_parts():
     P = []
     group("body")
-    P += ring(0, 1, 4, 7, 6, 7.5, 7, 1, (6, 6), vc=([3, 11], [3, 10]))                      # the drum: 8 plates, even ones 15 long, odd ones 14
+    P += ring(0, 1, 4, 7, 6, 7.5, 7, 1, (6, 3), vc=([3, 11], [3, 10]))                      # the drum: 8 plates, even ones 15 long, odd ones 14
     for sgn in (1, -1):                                              # end caps: two crossed plates that close the octagon
         a = x_rng(6.5, 7.5, sgn); b = x_rng(5.5, 6.5, sgn)
         P.append(B((a[0], CY - 4, -3), (a[1], CY + 4, 3), "brass", 30 + sgn, pitch=(3, 3), base_d=-1))
         P.append(B((b[0], CY - 3, -4), (b[1], CY + 3, 4), "brass", 32 + sgn, pitch=(3, 3), base_d=-2))
         c = x_rng(7, 10, sgn)
         P.append(B((c[0], CY - 1.5, -1.5), (c[1], CY + 1.5, 1.5), "steel", 34 + sgn))   # axle
-    P.append(B((-4, 7, 7), (4, 14, 8), "brass", 40, pitch=(4, 4)))                       # lens bezel on the front plate
-    group("core"); P.append(B((-3, 8, 8), (3, 13, 9), "lens", 41))
+    P.append(B((-4, CY - 3, 7), (4, CY + 4, 8), "brass", 40, pitch=(4, 4)))                       # lens bezel on the front plate
+    group("core"); P.append(B((-3, CY - 2, 8), (3, CY + 3, 9), "lens", 41))
     group("wall_r"); P += wheel(1, 11)
     group("wall_l"); P += wheel(-1, 12)
-    for (sx, sz), n in LEGS.items():
-        group(n); cx, cz = sx * 4.5, sz * 4.5
-        P.append(B((cx - 1, 1, cz - 1), (cx + 1, 4, cz + 1), "steel", 50 + sx + sz))
-        P.append(B((cx - 2, 0, cz - 2), (cx + 2, 1, cz + 2), "brass", 60 + sx + sz, pitch=(4, 4)))
     return P
