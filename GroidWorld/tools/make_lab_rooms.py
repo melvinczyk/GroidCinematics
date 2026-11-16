@@ -117,7 +117,9 @@ ROOMS = {
     "lab_entry_wing": ("toxic", [(D, (0, 0, 14, 30, 26, 88), (0, 0))], dict()),
     "lab_twin_lifts": ("toxic", [("upside_lift", None, (0, 0)), ("lab_hallway", (0, 0, 0, 35, 12, 26), (32, 14))], dict()),
     # Zaevorath's arena (the Toxic Caves' boss room and its Memory Hall memory): the lava pit under the dome, its island and gantries
-    "zaevorath_lab": ("toxic", [("lab_lava_pit", None, (0, 0))], dict()),
+    # Zaevorath's arena as the lab has it: the lava pit (the platform over its moat) and, on it, the dome's core (the air over the platform), cut
+    # where the dome's upper floor begins; the dome's core sits straight on the pit (its jigsaw: main (0, 0, 51) down to the pit's top)
+    "zaevorath_lab": ("toxic", [("lab_lava_pit", None, (0, 0, 0)), (D, (16, 0, 16, 86, 25, 86), (16, 21, 16))], dict(door_y=21)),
     # --- Ancient Keep (the lab's deepslate and sculk halls) ---
     "sculk_archive": ("archaion", [("lab_magic_room", None, (0, 0))], dict()),
     "sculk_archive_east": ("archaion", [("lab_magic_room", (24, 0, 0, 52, 23, 52), (0, 0))], dict()),
@@ -143,7 +145,23 @@ def make(name, dry=False):
     cave = dict(S["cave"])
     if cave["lamp"] is None: cave["lamp"] = pal.lamp if isinstance(pal.lamp, str) else pal.lamp[0][0]
     table = TOXIC if set_ == "toxic" else {"gray_concrete": "polished_deepslate", "smooth_stone": "polished_deepslate"}
-    R = cave_wrap.enclose([(load(rel, box, table), xz) for rel, box, xz in items], cave, pal, seed=sum(map(ord, name)), **kw)   # the piece is the room: never a box round it
+    parts = [(load(rel, box, table), xz) for rel, box, xz in items]
+    if any(len(xz) == 3 for _, xz in parts):                          # pieces stacked as their jigsaws join them: one piece of the lot
+        W = max(o[0] + T.sx for T, o in parts); H = max(o[1] + T.sy for T, o in parts); Dp = max(o[-1] + T.sz for T, o in parts)
+        M = Room(W, H, Dp, 1)
+        for T, o in parts:
+            ox, oy, oz = o if len(o) == 3 else (o[0], 0, o[1])
+            for (x, y, z), v in T.b.items():
+                if oy and v[0].endswith(("acid", "lava", "water")): continue          # a piece set on another: its falls came from floors cut away
+                M.b[(x + ox, y + oy, z + oz)] = v
+            for (x, y, z), d in T.nbt.items(): M.nbt[(x + ox, y + oy, z + oz)] = d
+        boxes = [((o[0], o[1], o[-1]) if len(o) == 3 else (o[0], 0, o[1]), T) for T, o in parts]
+        for x in range(W):                                             # what no piece's box covers is rock (its shell): no void between the pieces
+            for y in range(H):
+                for z in range(Dp):
+                    if not any(b[0] <= x < b[0] + T.sx and b[1] <= y < b[1] + T.sy and b[2] <= z < b[2] + T.sz for b, T in boxes): M.b[(x, y, z)] = (cave_wrap.SHELL, {})
+        parts = [(M, (0, 0))]
+    R = cave_wrap.enclose(parts, cave, pal, seed=sum(map(ord, name)), **kw)   # the piece is the room: never a box round it
     K.reach_lofts(R, label=name)
     K.auto_markers(R)
     Walk = K.room_check.Walk
@@ -177,13 +195,16 @@ def wire():
     tox["boss_room"] = "zaevorath_lab"
     tox["rooms"] = [r for r in tox["rooms"] if r["id"] != "zaevorath_lab"]
     tox["rooms"].append(dict(id="zaevorath_lab", template="groidcinematics:toxic/delve/zaevorath_lab", weight=0, max=0, kinds=[]))
+    RETIRED = ("research_atrium", "containment_vault", "processing_plant", "quarantine_ward", "cell_wing", "split_ward", "infirmary", "lab_office")   # the lab replaces them (2026-11-16)
+    for r in tox["rooms"]:
+        if r["id"] in RETIRED: r["weight"], r["max"] = 0, 0
     for n, (s_, _, _) in ROOMS.items():
         if n == "zaevorath_lab": continue
         folder = MC.SETS[s_]["folder"]
         if not os.path.exists(f"src/main/resources/data/groidcinematics/structures/{folder}/{n}.nbt"): continue
         t = by[s_]
         t["rooms"] = [r for r in t["rooms"] if r["id"] != n]
-        t["rooms"].append(dict(id=n, template=f"groidcinematics:{folder}/{n}", weight=7, max=1, kinds=KINDS[n]))
+        t["rooms"].append(dict(id=n, template=f"groidcinematics:{folder}/{n}", weight=14 if s_ == "toxic" else 7, max=1, kinds=KINDS[n]))
         print("wired", s_, n)
     with open(THEMES, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)

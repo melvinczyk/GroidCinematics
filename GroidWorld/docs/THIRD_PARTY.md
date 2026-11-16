@@ -232,3 +232,8 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   groundspark, kashimocloud) as `textures/vfx/cf_*.png`, cut and whitened by `tools/gen_vfx_textures.py`. Photon itself is not used or copied. The King's attack props
   (`tools/fx_kit.py`, `tools/king_props.py`, 2026-11-12) cut painted faces and sprites from five more of their textures (maximummeteor,
   lavahand, disasterflamespillars, whitesmoke, fire2) into `textures/antarchy/prop/king_*.png`; their models are read only to find those faces.
+
+**The lab port's particles (2026-11-16).** Travel Optics' Zaevorath borrowed three particle sets from Iron's Spells 'n Spellbooks (ARR), which the
+pack does not have: `acid_bubble_1..5`, `blastwave_1..8`, `effect_0..7` copied from `irons_spellbooks-1.20.1-3.16.3.jar` into
+`assets/groidcinematics/textures/particle/lab/` (private pack, the owner's standing permission to copy from pack mods). The lab's lang lines are
+Travel Optics' own (its `en_us.json`), appended to ours.

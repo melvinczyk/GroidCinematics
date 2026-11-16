@@ -243,7 +243,7 @@ def _dress(R, rng, cave, G, built_top, pad, outcrops=0, rock_at=None):
 SHELL = "groidcinematics:shell"       # a source's own outer skin, kept as the room's wall: enclose() paints it in the set's rock
 
 
-def enclose(items, cave, palette, seed=1, skin=1, door_h=4, max_outside=0.25):
+def enclose(items, cave, palette, seed=1, skin=1, door_h=4, max_outside=0.25, door_y=None):
     """The structure IS the room (GROID 2026-11-16, the owner: "we should never see the outside of it, we should always only go inside"): no cave
     round it. A skin of {skin} rock, the piece's own shell (SHELL blocks) in the set's rock, every column the piece leaves empty filled, a roof of
     rock over it, the air outside its shell filled (a flood from the skin; skipped when it would take more than {max_outside} of the piece's air:
@@ -290,36 +290,68 @@ def enclose(items, cave, palette, seed=1, skin=1, door_h=4, max_outside=0.25):
     for c in fill: R.b[c] = (rock_at(*c), {})
     print(f"  enclose: {W}x{H}x{D}, {len(fill)} filled, outside air {'filled ' + str(len(seen)) if outside else 'left (an open cut, sealed by the skin)'}")
     # doorways: from the middle of each face (two on a face over 70) straight in to the first floor a body can stand on
+    # the room's main space: its largest stretch of floor a player walks without a jump (the delve's walk); every door goes into it, never a pocket
+    # behind the piece's first wall (lab_entry_wing's west doors met the top of a solid wall and ended, 2026-11-16)
+    import room_check
+    g = {p: nm for p, (nm, _) in R.b.items() if nm.split(":")[-1] not in room_check.AIR}
+    walk = room_check.Walk((W, H, D), g, {p: pr for p, (nm, pr) in R.b.items()}, jumps=False)
+    left, main = set(walk.floors()), set()
+    while left:
+        part = walk.reach([next(iter(left))])
+        left -= part
+        if len(part) > len(main): main = part
+    print(f"  enclose: main space {len(main)} cells, y {min(p[1] for p in main) if main else 0}..{max(p[1] for p in main) if main else 0}, x {min(p[0] for p in main) if main else 0}..{max(p[0] for p in main) if main else 0}")
     def stand(x, y, z):
-        return P.solid(R, x, y - 1, z) and all(R.is_air(x, y + k, z) for k in range(3)) and "lava" not in R.get(x, y - 1, z) and "acid" not in R.get(x, y - 1, z)
-    floors = []
-    for face in ("north", "south", "west", "east"):
-        n = W if face in ("north", "south") else D
-        for a in ([n // 3, 2 * n // 3] if n > 70 else [n // 2]):
-            x0, z0 = {"north": (a, 0), "south": (a, D - 1), "west": (0, a), "east": (W - 1, a)}[face]
-            dx, dz = P.INWARD[face]
-            hit = None
-            for d in range(1, (D if face in ("north", "south") else W) // 2):
-                x, z = x0 + dx * d, z0 + dz * d
-                ys = [y for y in range(skin + 1, H - 3) if stand(x, y, z)]
-                if ys:
-                    hit = (d, min(ys) - 1)
-                    break
-            if hit is None:
-                print(f"  enclose: no floor in from {face} at {a}")
-                continue
-            d, fy = hit
-            P.open_way(R, face, a, fy, R.P.door["final"], depth=d + 1, height=door_h)
-            R.door(face, a, fy)
-            floors.append(fy)
-    # what no doorway's air reaches is rock too: a cut's pockets, the space past a curved wall (no hidden void to see or fall into)
-    if floors:
-        doors = [(x, y, z) for (x, y, z) in R.b if False]
+        return (x, y, z) in main if main else P.solid(R, x, y - 1, z) and all(R.is_air(x, y + k, z) for k in range(3))
+    snapshot = (dict(R.b), dict(R.nbt), list(getattr(R, 'doors', [])) if hasattr(R, 'doors') else None)
+    for reach_div in (3, 2):
+        floors = []
+        R.b, R.nbt = dict(snapshot[0]), dict(snapshot[1])
+        if snapshot[2] is not None: R.doors = list(snapshot[2])
         for face in ("north", "south", "west", "east"):
             n = W if face in ("north", "south") else D
-            for a in ([n // 3, 2 * n // 3] if n > 70 else [n // 2]):
+            if door_y is not None:                                        # an arena: one door a side, at its floor ({door_y}), straight in (a bridge over what lies between)
+                a = n // 2
                 x0, z0 = {"north": (a, 0), "south": (a, D - 1), "west": (0, a), "east": (W - 1, a)}[face]
-                doors += [(x0, y, z0) for y in range(H) if R.is_air(x0, y, z0)]
+                dx, dz = P.INWARD[face]
+                op = lambda d: P.solid(R, x0 + dx * d, door_y, z0 + dz * d) and all(R.is_air(x0 + dx * d, door_y + k, z0 + dz * d) for k in range(1, 4))
+                d = next((d for d in range(2, n) if op(d) and op(d + 1) and op(d + 2) and op(d + 4)), None)
+                if d is None:
+                    print(f"  enclose: no arena floor in from {face}")
+                    continue
+                P.open_way(R, face, a, door_y, R.P.door["final"], depth=d + 1, height=door_h)
+                R.door(face, a, door_y)
+                floors.append(door_y)
+                continue
+            used = []
+            for want in ([n // 3, 2 * n // 3] if n > 70 else [n // 2]):
+                hit = None
+                for a in [want] + [n * k // 12 for k in (6, 4, 8, 3, 9, 5, 7)]:   # the middle first; then along the face, where two pieces leave a gap
+                    if a < 4 or a > n - 5 or any(abs(a - u) < 8 for u in used): continue
+                    x0, z0 = {"north": (a, 0), "south": (a, D - 1), "west": (0, a), "east": (W - 1, a)}[face]
+                    dx, dz = P.INWARD[face]
+                    for d in range(1, (D if face in ("north", "south") else W) // reach_div):      # a third of the way in at most (half, if fewer than two doors find the room)
+                        x, z = x0 + dx * d, z0 + dz * d
+                        ys = [y for y in range(1, H - 2) if stand(x, y, z)]
+                        if ys:
+                            hit = (a, d, min(ys) - 1)
+                            break
+                    if hit: break
+                if hit is None:
+                    print(f"  enclose: no floor in from {face} at {want}")
+                    continue
+                a, d, fy = hit
+                used.append(a)
+                P.open_way(R, face, a, fy, R.P.door["final"], depth=d + 1, height=door_h)
+                R.door(face, a, fy)
+                floors.append(fy)
+        if len(floors) >= 2: break
+    # what no doorway's air reaches is rock too: a cut's pockets, the space past a curved wall (no hidden void to see or fall into)
+    if floors:
+        doors = []
+        for face, a, fy in R.doors:
+            x0, z0 = {"north": (a, 0), "south": (a, D - 1), "west": (0, a), "east": (W - 1, a)}[face]
+            doors += [(x0, y, z0) for y in range(H) if R.is_air(x0, y, z0)]
         seen, todo = set(), doors
         while todo:
             c = todo.pop()

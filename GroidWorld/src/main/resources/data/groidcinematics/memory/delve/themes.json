@@ -1048,8 +1048,6 @@
       "combat",
       "elite",
       "ambush",
-      "miniboss",
-      "nemesis",
       "hall",
       "explore"
      ]
@@ -2641,8 +2639,8 @@
     {
      "id": "lab_office",
      "template": "groidcinematics:toxic/delve/lab_office",
-     "weight": 8,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "treasure",
       "explore"
@@ -2676,8 +2674,8 @@
     {
      "id": "research_atrium",
      "template": "groidcinematics:toxic/delve/research_atrium",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "elite",
       "combat",
@@ -2688,8 +2686,8 @@
     {
      "id": "containment_vault",
      "template": "groidcinematics:toxic/delve/containment_vault",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "elite",
       "combat",
@@ -2712,8 +2710,8 @@
     {
      "id": "processing_plant",
      "template": "groidcinematics:toxic/delve/processing_plant",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "elite",
@@ -2736,8 +2734,8 @@
     {
      "id": "quarantine_ward",
      "template": "groidcinematics:toxic/delve/quarantine_ward",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "ambush",
@@ -2782,8 +2780,8 @@
     {
      "id": "split_ward",
      "template": "groidcinematics:toxic/delve/split_ward",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "ambush",
@@ -2793,8 +2791,8 @@
     {
      "id": "infirmary",
      "template": "groidcinematics:toxic/delve/infirmary",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "hall",
@@ -2804,8 +2802,8 @@
     {
      "id": "cell_wing",
      "template": "groidcinematics:toxic/delve/cell_wing",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "ambush",
@@ -3013,7 +3011,7 @@
     {
      "id": "lab_radiation_hall",
      "template": "groidcinematics:toxic/delve/lab_radiation_hall",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3024,7 +3022,7 @@
     {
      "id": "lab_tank_wing",
      "template": "groidcinematics:toxic/delve/lab_tank_wing",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3035,7 +3033,7 @@
     {
      "id": "lab_vat_wing",
      "template": "groidcinematics:toxic/delve/lab_vat_wing",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3046,7 +3044,7 @@
     {
      "id": "lab_hallway",
      "template": "groidcinematics:toxic/delve/lab_hallway",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "passage",
@@ -3057,7 +3055,7 @@
     {
      "id": "lab_lift_upper",
      "template": "groidcinematics:toxic/delve/lab_lift_upper",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3068,7 +3066,7 @@
     {
      "id": "lab_lift_lower",
      "template": "groidcinematics:toxic/delve/lab_lift_lower",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3079,7 +3077,7 @@
     {
      "id": "lab_gallery_north",
      "template": "groidcinematics:toxic/delve/lab_gallery_north",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3090,7 +3088,7 @@
     {
      "id": "lab_gallery_south",
      "template": "groidcinematics:toxic/delve/lab_gallery_south",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3101,7 +3099,7 @@
     {
      "id": "lab_gallery_east",
      "template": "groidcinematics:toxic/delve/lab_gallery_east",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3112,7 +3110,7 @@
     {
      "id": "lab_entry_wing",
      "template": "groidcinematics:toxic/delve/lab_entry_wing",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "combat",
@@ -3123,7 +3121,7 @@
     {
      "id": "lab_twin_lifts",
      "template": "groidcinematics:toxic/delve/lab_twin_lifts",
-     "weight": 7,
+     "weight": 14,
      "max": 1,
      "kinds": [
       "elite",
