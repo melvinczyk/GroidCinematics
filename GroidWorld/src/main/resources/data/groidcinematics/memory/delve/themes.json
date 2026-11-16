@@ -7736,7 +7736,7 @@
     },
     {
      "entity": "groidcinematics:rubble_mimic",
-     "role": "ambush",
+     "role": "skirmisher",
      "cost": 3,
      "min": 0,
      "weight": 6
