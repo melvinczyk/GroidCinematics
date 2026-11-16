@@ -55,6 +55,8 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         if (e instanceof Hollowmaw h) model.getBone("bodyfed1").ifPresent(bone -> bone.setHidden(h.meals() == 0));
         if (e instanceof com.groid.cinematics.memory.delve.kin.SarcophagusBearer sb) model.getBone("lid").ifPresent(bone -> bone.setHidden(!sb.hasLid()));
         if (e instanceof com.groid.cinematics.memory.delve.kin.PrisonSentinel ps) model.getBone("Shield").ifPresent(bone -> bone.setHidden(!ps.shielded()));
+        if (e instanceof com.groid.cinematics.memory.delve.kin.PillarSentinel ps)      // the sweep arm: its synced angle, no clip
+            model.getBone("arm").ifPresent(bone -> bone.setRotY((float) Math.toRadians(ps.armAngle(partialTick))));
         if (e instanceof com.groid.cinematics.memory.delve.kin.ObserverArray oa) {
             model.getBone("eye_r").ifPresent(bone -> bone.setHidden(oa.eyes() < 3));
             model.getBone("eye_l").ifPresent(bone -> bone.setHidden(oa.eyes() < 2));
@@ -139,6 +141,9 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.MAGPIE_DRONE.get(), c -> new KinRenderer<>(c, "magpie_drone", 1.0f, 0.4f, true));
         e.registerEntityRenderer(KinFoes.FERRO_SPIKER.get(), c -> new KinRenderer<>(c, "ferro_spiker", 1.0f, 0.7f, true));
         e.registerEntityRenderer(KinFoes.LODESTONE_MANEATER.get(), c -> new KinRenderer<>(c, "lodestone_maneater", 1.0f, 1.2f, true));
+        e.registerEntityRenderer(KinFoes.WALLWRIGHT.get(), c -> new KinRenderer<>(c, "wallwright", 1.0f, 0.8f, true));
+        e.registerEntityRenderer(KinFoes.RUBBLE_MIMIC.get(), c -> new KinRenderer<>(c, "rubble_mimic", 1.0f, 0.7f, true));
+        e.registerEntityRenderer(KinFoes.PILLAR_SENTINEL.get(), c -> new KinRenderer<>(c, "pillar_sentinel", 1.0f, 0.5f, true));
         e.registerEntityRenderer(KinFoes.FALLOUT_FLY.get(), c -> new KinRenderer<>(c, "fallout_fly", 1.6f, 0.3f, true));
         e.registerEntityRenderer(KinFoes.SULFUR_SHELLBACK.get(), c -> new KinRenderer<>(c, "sulfur_shellback", 1.0f, 0.7f, true));
         e.registerEntityRenderer(KinFoes.COPPER_REANIMATE.get(), c -> new KinRenderer<>(c, "copper_reanimate", 0.8f, 1.0f, true));

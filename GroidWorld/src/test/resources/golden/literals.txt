@@ -9634,7 +9634,7 @@
 1	arkane_domains:curse_of_the_pharaoh
 1	arkane_domains:mummy_cat_entity
 1	arkane_domains:reanimated
-5	arm
+6	arm
 1	arm or
 6	arm-1
 12	arm1
@@ -11705,6 +11705,7 @@
 1	chiseled_tuff_bulb
 1	chocolate
 7	choice
+3	chomp
 1	chooseNetherfusedPower
 1	chooseRunefusedPower
 1	chooseRunicPower
@@ -13145,7 +13146,7 @@
 1	doors
 1	doors_remembrance.png
 1	doors_start.png
-1	dormant
+2	dormant
 3	double
 4	double_palm
 2	double_slash
@@ -15606,7 +15607,7 @@
 1	gotta go
 1	gotta run
 1	gould
-28	grab
+30	grab
 1	grab again
 1	grab drops
 1	grab em
@@ -17383,7 +17384,7 @@
 1	identify this item
 3	idiot
 1	idk
-222	idle
+225	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -21537,6 +21538,7 @@
 2	pillar (DagonAttacks)
 2	pillar ring
 4	pillar_latch
+2	pillar_sentinel
 1	pillar_toss
 1	pillar_wave
 7	pillars
@@ -21968,7 +21970,7 @@
 1	rainbow_ant_breeding_foods
 1	rainbow_portal_frames
 1	raining
-19	raise
+21	raise
 1	raise his health mid-fight.
 5	raise_dead
 3	raise_shield
@@ -22726,6 +22728,7 @@
 1	rubbing_rock
 1	rubbish
 1	rubble_cyclone
+2	rubble_mimic
 1	rubble_throw
 3	rude
 1	ruin_puzzle_claw_turn
@@ -24556,7 +24559,7 @@
 9	swing_left
 8	swing_right
 2	swing_swords_combo
-9	swipe
+11	swipe
 1	swipe,impale,buzzsaw,whirl,laser,roar,charge
 1	swipeCooldown
 3	swipe_l
@@ -26636,7 +26639,7 @@
 1	waiting
 1	waitscene
 1	waitscene <key> [seconds] block until scene <key> has started and ended
-30	wake
+33	wake
 1	wake me
 1	wake up
 1	wake,stomp,bash,pit,pits
@@ -26669,7 +26672,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-93	walk
+95	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -26698,6 +26701,7 @@
 2	wall_shove
 1	wall_sink
 2	wall_walk
+2	wallwright
 5	waltz
 1	wand
 1	wandering_eye
@@ -27103,7 +27107,7 @@
 5	win
 1	win-x64
 1	win32-x86-64
-3	wind
+7	wind
 1	wind_ball
 1	wind_burst
 1	wind_vortex_immune
