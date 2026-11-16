@@ -116,6 +116,7 @@ ROSTER = [  # boss entity id, label, souls (what a fight costs: by how hard it i
     ("groidcinematics:bs_skarrn", "Skarrn", 380), ("groidcinematics:bs_ice_colossus", "Ice Colossus", 520), ("groidcinematics:bs_deep_mother", "The Deep Mother", 560),
     ("groidcinematics:bs_sand_maw", "The Sand Maw", 480), ("groidcinematics:bs_ember_heart", "The Ember Heart", 500), ("groidcinematics:bs_trap_crown", "The Trap Crown", 440),
     ("groidcinematics:exo_stellar_mech", "The Exo Mechs", 1300),
+    ("groidcinematics:zaevorath", "Zaevorath", 900),
 ]
 FLAME = (64, 9, 71)       # the bowl's bottom, where Firelink's bonfire is
 ALTAR = "lodestone"       # one block: the stone you use; the boss's head turns over it

@@ -1048,8 +1048,6 @@
       "combat",
       "elite",
       "ambush",
-      "miniboss",
-      "nemesis",
       "hall",
       "explore"
      ]
@@ -1073,7 +1071,63 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
+     ]
+    },
+    {
+     "id": "sculk_archive",
+     "template": "groidcinematics:archaion/ancient_keep/sculk_archive",
+     "weight": 7,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "hall"
+     ]
+    },
+    {
+     "id": "sculk_archive_east",
+     "template": "groidcinematics:archaion/ancient_keep/sculk_archive_east",
+     "weight": 7,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "treasure",
+      "explore"
+     ]
+    },
+    {
+     "id": "sculk_archive_west",
+     "template": "groidcinematics:archaion/ancient_keep/sculk_archive_west",
+     "weight": 7,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "ambush",
+      "explore"
+     ]
+    },
+    {
+     "id": "deepslate_rotunda",
+     "template": "groidcinematics:archaion/ancient_keep/deepslate_rotunda",
+     "weight": 7,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "hall"
+     ]
+    },
+    {
+     "id": "deepslate_crossvault",
+     "template": "groidcinematics:archaion/ancient_keep/deepslate_crossvault",
+     "weight": 7,
+     "max": 1,
+     "kinds": [
+      "elite",
+      "hall",
+      "explore"
      ]
     }
    ],
@@ -2056,7 +2110,6 @@
       "elite",
       "ambush",
       "miniboss",
-      "nemesis",
       "hall",
       "explore"
      ]
@@ -2080,7 +2133,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],
@@ -2245,7 +2299,7 @@
    ],
    "start": "flow_entrance",
    "guardian": "flow_guardian",
-   "boss_room": "flow_boss",
+   "boss_room": "zaevorath_lab",
    "size": 11,
    "seal": "alexscaves:radrock",
    "bars": "minecraft:iron_bars",
@@ -2585,8 +2639,8 @@
     {
      "id": "lab_office",
      "template": "groidcinematics:toxic/delve/lab_office",
-     "weight": 8,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "treasure",
       "explore"
@@ -2620,8 +2674,8 @@
     {
      "id": "research_atrium",
      "template": "groidcinematics:toxic/delve/research_atrium",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "elite",
       "combat",
@@ -2632,8 +2686,8 @@
     {
      "id": "containment_vault",
      "template": "groidcinematics:toxic/delve/containment_vault",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "elite",
       "combat",
@@ -2656,8 +2710,8 @@
     {
      "id": "processing_plant",
      "template": "groidcinematics:toxic/delve/processing_plant",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "elite",
@@ -2680,8 +2734,8 @@
     {
      "id": "quarantine_ward",
      "template": "groidcinematics:toxic/delve/quarantine_ward",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "ambush",
@@ -2726,8 +2780,8 @@
     {
      "id": "split_ward",
      "template": "groidcinematics:toxic/delve/split_ward",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "ambush",
@@ -2737,8 +2791,8 @@
     {
      "id": "infirmary",
      "template": "groidcinematics:toxic/delve/infirmary",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "hall",
@@ -2748,8 +2802,8 @@
     {
      "id": "cell_wing",
      "template": "groidcinematics:toxic/delve/cell_wing",
-     "weight": 6,
-     "max": 1,
+     "weight": 0,
+     "max": 0,
      "kinds": [
       "combat",
       "ambush",
@@ -2774,327 +2828,6 @@
      "max": 1,
      "kinds": [
       "combat",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_prison_straight_1",
-     "template": "groidcinematics:toxic/delve/wrd_prison_straight_1",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_straight_2",
-     "template": "groidcinematics:toxic/delve/wrd_prison_straight_2",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_straight_3",
-     "template": "groidcinematics:toxic/delve/wrd_prison_straight_3",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_cornerleft_1",
-     "template": "groidcinematics:toxic/delve/wrd_prison_cornerleft_1",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_cornerleft_2",
-     "template": "groidcinematics:toxic/delve/wrd_prison_cornerleft_2",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_cornerright_1",
-     "template": "groidcinematics:toxic/delve/wrd_prison_cornerright_1",
-     "weight": 5,
-     "max": 0,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_cornerright_2",
-     "template": "groidcinematics:toxic/delve/wrd_prison_cornerright_2",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_split_1",
-     "template": "groidcinematics:toxic/delve/wrd_prison_split_1",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_split_2",
-     "template": "groidcinematics:toxic/delve/wrd_prison_split_2",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_cross_2",
-     "template": "groidcinematics:toxic/delve/wrd_prison_cross_2",
-     "weight": 5,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_prison_sideroom_1",
-     "template": "groidcinematics:toxic/delve/wrd_prison_sideroom_1",
-     "weight": 0,
-     "max": 0,
-     "kinds": [
-      "treasure",
-      "rest",
-      "boon",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_prison_sideroom_2",
-     "template": "groidcinematics:toxic/delve/wrd_prison_sideroom_2",
-     "weight": 0,
-     "max": 0,
-     "kinds": [
-      "treasure",
-      "rest",
-      "boon",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_prison_endroom_1",
-     "template": "groidcinematics:toxic/delve/wrd_prison_endroom_1",
-     "weight": 8,
-     "max": 1,
-     "kinds": [
-      "treasure",
-      "rest",
-      "boon",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_prison_endroom_2",
-     "template": "groidcinematics:toxic/delve/wrd_prison_endroom_2",
-     "weight": 8,
-     "max": 1,
-     "kinds": [
-      "treasure",
-      "rest",
-      "boon",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_prison_endroom_3",
-     "template": "groidcinematics:toxic/delve/wrd_prison_endroom_3",
-     "weight": 8,
-     "max": 1,
-     "kinds": [
-      "treasure",
-      "rest",
-      "boon",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_prison_minigames_1",
-     "template": "groidcinematics:toxic/delve/wrd_prison_minigames_1",
-     "weight": 8,
-     "max": 1,
-     "kinds": [
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_straight_1",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_straight_1",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_straight_2",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_straight_2",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_straight_3",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_straight_3",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_straight_4",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_straight_4",
-     "weight": 0,
-     "max": 0,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_cornerleft_1",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_cornerleft_1",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_cornerleft_2",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_cornerleft_2",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_cornerright_1",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_cornerright_1",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_cornerright_2",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_cornerright_2",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_split_1",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_split_1",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_split_2",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_split_2",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_cross_1",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_cross_1",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_cross_2",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_cross_2",
-     "weight": 12,
-     "max": 2,
-     "kinds": [
-      "passage"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_endroom_1",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_endroom_1",
-     "weight": 8,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "treasure",
-      "rest",
-      "boon",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_endroom_2",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_endroom_2",
-     "weight": 8,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "treasure",
-      "rest",
-      "boon",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_endroom_3",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_endroom_3",
-     "weight": 8,
-     "max": 1,
-     "kinds": [
-      "treasure",
-      "rest",
-      "boon",
-      "explore"
-     ]
-    },
-    {
-     "id": "wrd_illagerarchives_minigames_1",
-     "template": "groidcinematics:toxic/delve/wrd_illagerarchives_minigames_1",
-     "weight": 8,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
       "explore"
      ]
     },
@@ -3264,7 +2997,136 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
+     ]
+    },
+    {
+     "id": "zaevorath_lab",
+     "template": "groidcinematics:toxic/delve/zaevorath_lab",
+     "weight": 0,
+     "max": 0,
+     "kinds": []
+    },
+    {
+     "id": "lab_radiation_hall",
+     "template": "groidcinematics:toxic/delve/lab_radiation_hall",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "hall"
+     ]
+    },
+    {
+     "id": "lab_tank_wing",
+     "template": "groidcinematics:toxic/delve/lab_tank_wing",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "ambush",
+      "explore"
+     ]
+    },
+    {
+     "id": "lab_vat_wing",
+     "template": "groidcinematics:toxic/delve/lab_vat_wing",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "treasure",
+      "explore"
+     ]
+    },
+    {
+     "id": "lab_hallway",
+     "template": "groidcinematics:toxic/delve/lab_hallway",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "passage",
+      "explore",
+      "ambush"
+     ]
+    },
+    {
+     "id": "lab_lift_upper",
+     "template": "groidcinematics:toxic/delve/lab_lift_upper",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "explore",
+      "rest"
+     ]
+    },
+    {
+     "id": "lab_lift_lower",
+     "template": "groidcinematics:toxic/delve/lab_lift_lower",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "ambush",
+      "explore"
+     ]
+    },
+    {
+     "id": "lab_gallery_north",
+     "template": "groidcinematics:toxic/delve/lab_gallery_north",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "explore"
+     ]
+    },
+    {
+     "id": "lab_gallery_south",
+     "template": "groidcinematics:toxic/delve/lab_gallery_south",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "explore"
+     ]
+    },
+    {
+     "id": "lab_gallery_east",
+     "template": "groidcinematics:toxic/delve/lab_gallery_east",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "ambush",
+      "elite"
+     ]
+    },
+    {
+     "id": "lab_entry_wing",
+     "template": "groidcinematics:toxic/delve/lab_entry_wing",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "explore",
+      "treasure"
+     ]
+    },
+    {
+     "id": "lab_twin_lifts",
+     "template": "groidcinematics:toxic/delve/lab_twin_lifts",
+     "weight": 14,
+     "max": 1,
+     "kinds": [
+      "elite",
+      "hall",
+      "explore"
      ]
     }
    ],
@@ -3386,7 +3248,8 @@
     "skarrier_mobs:viruleon",
     "alexscaves:nucleeper",
     "more_critters:amalgam",
-    "groidcinematics:blistered_brute"
+    "groidcinematics:blistered_brute",
+    "groidcinematics:confluct"
    ],
    "flow": {
     "link_min": 1,
@@ -4579,7 +4442,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],
@@ -5659,7 +5523,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],
@@ -6785,7 +6650,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],
@@ -7732,7 +7598,6 @@
       "combat",
       "elite",
       "ambush",
-      "miniboss",
       "hall",
       "explore"
      ]
@@ -7756,7 +7621,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],
@@ -8592,7 +8458,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],
@@ -10131,7 +9998,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],
@@ -10434,7 +10302,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],
@@ -10950,7 +10819,8 @@
      "weight": 1,
      "max": 1,
      "kinds": [
-      "smith"
+      "smith",
+      "explore"
      ]
     }
    ],

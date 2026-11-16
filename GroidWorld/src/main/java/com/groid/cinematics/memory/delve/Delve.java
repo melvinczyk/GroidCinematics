@@ -1060,8 +1060,8 @@ public final class Delve {
             if (pool == null) return;
             List<String> fresh = new ArrayList<>(pool);
             fresh.removeAll(used);                                                                  // two big rooms of a floor never hold the same foe
-            Arena.Space room = c.piece == null ? Arena.Space.UNKNOWN : c.piece.space();
-            Encounters.Variant v = Encounters.pick(fresh, hard(), room, rnd);                       // only a foe this room was measured to hold (docs/delve/FLOW.md)
+            Arena.Space room = c.piece == null || c.piece.id().equals(theme.bossRoom()) ? Arena.Space.UNKNOWN : c.piece.space();   // a set's own boss room was built for its boss (Zaevorath's lab): no fit check
+            Encounters.Variant v = Encounters.pick(fresh, hard(), room, rnd);                      // only a foe this room was measured to hold (docs/delve/FLOW.md)
             if (v == null && fresh.size() < pool.size()) v = Encounters.pick(pool, hard(), room, rnd);
             c.foe = v == null ? null : v.id();
             c.form = null;

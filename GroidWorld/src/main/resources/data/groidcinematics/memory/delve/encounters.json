@@ -3012,6 +3012,29 @@
           "hazard": true
         }
       ]
+    },
+    {
+      "id": "zaevorath",
+      "name": "Zaevorath",
+      "title": "BMSL-01, Unbound",
+      "entity": "groidcinematics:zaevorath",
+      "tier": "boss",
+      "element": "toxic",
+      "moves": [],
+      "every": 80,
+      "phases": [],
+      "bar": false
+    },
+    {
+      "id": "lab_confluct",
+      "name": "Confluct",
+      "title": "The Statue's Fox",
+      "entity": "groidcinematics:confluct",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [],
+      "every": 80,
+      "phases": []
     }
   ],
   "forms": {
@@ -5124,19 +5147,22 @@
         "blighted_executioner",
         "containment_prowler",
         "cave_brainiac",
-        "toxic_mutant_zombie"
+        "toxic_mutant_zombie",
+        "lab_confluct"
       ],
       "guardians": [
         "toxic_fallout",
         "blighted_executioner",
         "containment_prowler",
-        "cave_brainiac"
+        "cave_brainiac",
+        "lab_confluct"
       ],
       "bosses": [
-        "irradiated_creeper"
+        "zaevorath"
       ],
       "nemeses": [
-        "breached_prowler"
+        "breached_prowler",
+        "irradiated_creeper"
       ],
       "squads": [
         {
