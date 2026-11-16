@@ -103,6 +103,7 @@ public final class GroidCinematics {
         com.groid.cinematics.memory.delve.dwemer.DwemerConstructs.init(bus);                              // the Dwemer Ruin's constructs (docs/delve/SETS.md)
         com.groid.cinematics.memory.delve.draugr.DraugrFoes.init(bus);                                    // the Draugr Barrow's mobs of ours
         com.groid.cinematics.memory.delve.kin.KinFoes.init(bus);                                          // the Delve's wave-3 set mobs (docs/delve/MOBS.md)
+        if (ModList.get().isLoaded("cataclysm") && ModList.get().isLoaded("alexscaves")) com.groid.cinematics.added.lab.LabMod.init(bus);   // Travel Optics' lab: Zaevorath and the Confluct (tools/port_lab.py)
         com.groid.cinematics.memory.delve.VariantTypes.init(bus);                                         // Delve boss variants: their own ids (docs/delve/ENCOUNTERS.md)
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.compat.legendary.delve.DelveVariants.init(bus);

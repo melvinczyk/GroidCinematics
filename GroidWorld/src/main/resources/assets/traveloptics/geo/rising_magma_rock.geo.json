@@ -1,0 +1,161 @@
+{
+  "warning": "Made by GameTechBC for T.O Magic 'n Extras mod, others are NOT allowed to use this model for their own project. You project might be taken down.",
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 5,
+				"visible_bounds_height": 3,
+				"visible_bounds_offset": [0, -0.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [4.09036, 2.50327, 1.73531]
+				},
+				{
+					"name": "magma1",
+					"parent": "root",
+					"pivot": [16.06749, 5.60716, -16.10876],
+					"rotation": [29.83757, 35.39626, 44.71911],
+					"cubes": [
+						{"origin": [10.82616, 6.54174, -19.08461], "size": [6, 10, 6], "uv": [28, 21]},
+						{"origin": [8.82616, -6.45826, -20.08461], "size": [8, 13, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "magma14",
+					"parent": "magma1",
+					"pivot": [21.55015, 5.23799, -16.15706],
+					"rotation": [0, 0, 20],
+					"cubes": [
+						{"origin": [19.55015, -6.26201, -18.15706], "size": [4, 19, 4], "uv": [0, 34]}
+					]
+				},
+				{
+					"name": "magma4",
+					"parent": "root",
+					"pivot": [-15.79424, 5.68364, -15.93446],
+					"rotation": [150.16243, 35.39626, 135.28089],
+					"cubes": [
+						{"origin": [-20.81539, 6.67903, -18.92736], "size": [6, 10, 6], "uv": [28, 21]},
+						{"origin": [-22.81539, -6.32097, -19.92736], "size": [8, 13, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "magma13",
+					"parent": "magma4",
+					"pivot": [-10.75193, 5.19286, -15.94867],
+					"rotation": [0, 0, 20],
+					"cubes": [
+						{"origin": [-12.75193, -6.30714, -17.94867], "size": [4, 19, 4], "uv": [0, 34]}
+					]
+				},
+				{
+					"name": "magma5",
+					"parent": "root",
+					"pivot": [-15.78419, 5.68364, 15.78713],
+					"rotation": [-150.16243, -35.39626, 135.28089],
+					"cubes": [
+						{"origin": [-20.80534, 6.67903, 12.79423], "size": [6, 10, 6], "uv": [28, 21]},
+						{"origin": [-22.80534, -6.32097, 11.79423], "size": [8, 13, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "magma3",
+					"parent": "magma5",
+					"pivot": [-10.74189, 5.19286, 15.77292],
+					"rotation": [0, 0, 20],
+					"cubes": [
+						{"origin": [-12.74189, -6.30714, 13.77292], "size": [4, 19, 4], "uv": [0, 34]}
+					]
+				},
+				{
+					"name": "magma6",
+					"parent": "root",
+					"pivot": [16.00486, 5.56155, 15.84455],
+					"rotation": [-29.83757, -35.39626, 44.71911],
+					"cubes": [
+						{"origin": [10.83553, 6.60223, 12.85165], "size": [6, 10, 6], "uv": [28, 21]},
+						{"origin": [8.83553, -6.39777, 11.85165], "size": [8, 13, 8], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "magma15",
+					"parent": "magma6",
+					"pivot": [21.34353, 4.98018, 15.83034],
+					"rotation": [0, 0, 20],
+					"cubes": [
+						{"origin": [18.52438, -5.94624, 13.83034], "size": [4, 19, 4], "uv": [0, 34]}
+					]
+				},
+				{
+					"name": "magma2",
+					"parent": "root",
+					"pivot": [1.5, 2, 17.5],
+					"rotation": [0, 12.5, 0],
+					"cubes": [
+						{"origin": [-2, -1, 14], "size": [7, 6, 7], "uv": [0, 21]}
+					]
+				},
+				{
+					"name": "magma12",
+					"parent": "root",
+					"pivot": [15.5, 1, 28.5],
+					"rotation": [0, 12.5, 0],
+					"cubes": [
+						{"origin": [12, -2, 25], "size": [7, 6, 7], "uv": [0, 21]}
+					]
+				},
+				{
+					"name": "magma7",
+					"parent": "root",
+					"pivot": [21.5, 0, 4.5],
+					"rotation": [0, 12.5, 0],
+					"cubes": [
+						{"origin": [18, -3, 1], "size": [7, 6, 7], "uv": [0, 21]}
+					]
+				},
+				{
+					"name": "magma8",
+					"parent": "root",
+					"pivot": [25.5, 3, -8.5],
+					"rotation": [0, -15, 0],
+					"cubes": [
+						{"origin": [22, 0, -12], "size": [7, 6, 7], "uv": [0, 21]}
+					]
+				},
+				{
+					"name": "magma9",
+					"parent": "root",
+					"pivot": [0.5, -2, 0.5],
+					"rotation": [0, -15, 0],
+					"cubes": [
+						{"origin": [-3, -5, -3], "size": [7, 6, 7], "uv": [0, 21]}
+					]
+				},
+				{
+					"name": "magma10",
+					"parent": "root",
+					"pivot": [-19.5, -1, -1.5],
+					"rotation": [0, -82.5, 0],
+					"cubes": [
+						{"origin": [-23, -4, -5], "size": [7, 6, 7], "uv": [0, 21]}
+					]
+				},
+				{
+					"name": "magma11",
+					"parent": "root",
+					"pivot": [-0.5, 2, -21.5],
+					"rotation": [-180, -85, 180],
+					"cubes": [
+						{"origin": [-4, -1, -25], "size": [7, 6, 7], "uv": [0, 21]}
+					]
+				}
+			]
+		}
+	]
+}
