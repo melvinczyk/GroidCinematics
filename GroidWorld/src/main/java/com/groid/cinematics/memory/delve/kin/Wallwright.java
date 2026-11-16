@@ -21,9 +21,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Wallwright (Stone Labyrinth, new): a mason construct of mossy stone brick with a trowel and a hod of bricks. It lifts both arms and slams
+ * Wallwright (Stone Labyrinth, new): a four-legged beast of mossy masonry (brick hump, standing stones, horned head). It rears and stomps
  * the ground: mossy brick walls three high rise round you on three sides (behind you and to either side), open only toward it, for eight
- * seconds. Up close it swings its trowel. Answer: when its arms go up, step aside (the walls rise where you stood); or break out through the
+ * seconds. Up close it gores with its head. Answer: when it rears, step aside (the walls rise where you stood); or break out through the
  * open side and fight it there. The walls only fill air and crumble back to air.
  */
 public class Wallwright extends Kin {

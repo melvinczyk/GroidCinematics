@@ -53,5 +53,5 @@ def build_parts():
     P.append(B((24, 8, -3.5), (31, 14, 3.5), "cobble", 8, d=1, moss=0.25))
     for z in (-3.5, 3.5):                                               # spikes on the maul's faces and tip
         P.append(hcard(25, 30, 11.01, z, z + (3 if z > 0 else -3), sprite(SPIKE, STONE)[::-1 if z < 0 else 1].transpose(1, 0, 2)))
-    P.append(C((31, 9, 0), 3, 5, sprite(["7..", "87.", "987", "87.", "7.."], STONE), axis="x") if False else B((-11, 9, -2.5), (-5, 13, 2.5), "cobble", 9, moss=0.2))
+    P.append(C((31, 9, 0), 3, 5, sprite(["7..", "87.", "987", "87.", "7.."], STONE), axis="x") if False else B((-11, 9.5, -2.5), (-5, 12.5, 2.5), "cobble", 9, moss=0.2))
     return P
