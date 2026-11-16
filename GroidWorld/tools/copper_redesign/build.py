@@ -1,4 +1,4 @@
-"""Rebuild the Copper Works redesigns into assets/groidcinematics (geo, texture, glowmask) from their 3dixel models. The rigs (bone names and
+"""Rebuild the Copper Works and Magnetic Caves redesigns into assets/groidcinematics (geo, texture, glowmask) from their 3dixel models. The rigs (bone names and
 pivots) are the old ones, so the animation files stay as they are. Usage (from GroidWorld/): python tools/copper_redesign/build.py [mob ...]"""
 import json, os, sys, importlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -7,7 +7,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "dwemer_redesign"))
 import export
 
 A = os.path.join(os.path.dirname(os.path.dirname(HERE)), "src", "main", "resources", "assets", "groidcinematics")
-MOBS = {"rod_sentry": (1, True), "coil_wisp": (1, True), "verdigris_mite": (1, False), "coppersmith": (1, False), "patina_warden": (4, True)}
+MOBS = {"rod_sentry": (1, True), "coil_wisp": (1, True), "verdigris_mite": (1, False), "coppersmith": (1, False), "patina_warden": (4, True),
+        "observer_array": (1, True), "lodestone_shulker": (1, True), "ferrous_hound": (1, False), "shock_cube": (4, False)}
 
 
 def build(ident):

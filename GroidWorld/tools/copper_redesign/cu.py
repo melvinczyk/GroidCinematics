@@ -33,6 +33,7 @@ MATS = {
 }
 ELEC = R((30, 80, 140), (60, 150, 220), (120, 210, 250), (200, 245, 255), (250, 255, 255))
 EMBER = R((122, 42, 10), (204, 86, 22), (250, 146, 36), (255, 204, 92), (255, 246, 190))
+EXTRA = {}                                                                  # more painters by name (mg.py adds galena, poles, fur)
 BASE = {"top": 1, "front": 0, "back": -1, "right": 0, "left": 0, "bottom": -2}
 
 
@@ -52,9 +53,9 @@ def rgba(idx, ramp, alpha=1.0):
     return out
 
 
-def copper(h, w, face, seed, pitch=(4, 4), d=0, rivets=True, verd=True, band=None):
+def copper(h, w, face, seed, pitch=(4, 4), d=0, rivets=True, verd=True, band=None, ramp=None):
     """Cut copper: courses of tiles, seams a tone down with a lit lip below, rivets at some crossings in the light, verdigris in low seams."""
-    ramp = STAGES[STAGE[0]]
+    ramp = STAGES[STAGE[0]] if ramp is None else ramp
     base = 6 + BASE[face] + d
     idx = base + light(h, w)
     px, py = pitch
@@ -184,6 +185,7 @@ def make(f, t, m, seed=0, faces=None, **kw):
         elif mm == "ember": out[face] = glow(h, w, EMBER)
         elif mm == "grate": out[face] = grate(h, w)
         elif mm == "lens": out[face] = lens(h, w)
+        elif mm in EXTRA: out[face] = EXTRA[mm](h, w, face, seed * 7 + i, **kw)
         else: out[face] = mat(h, w, face, seed + i, mm, kw.get("d", 0))
     return out
 
