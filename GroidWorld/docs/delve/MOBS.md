@@ -45,6 +45,21 @@ Mebahel's Dwemer coffer whole onto the Dwarven Spider (`Variant.graft`).
 | crucible_guardian | Spider Guardian | **elite** brute | 1.0 | a crucible of molten brass on its back. Rears and pours a 6-block cone (smoke outlines it first) that leaves the floor burning for 5 s. Strike the crucible while it is tipped (an arrow, or 5+) and it spills on itself: burns, reels. Claws, leaps. |
 | pressure_junction | Mebahel pipe works, rebuilt as a riveted boiler (Centurion brass) | normal hazard (ranged) | 1.4 | a steam boiler: brass drum, firebox glowing behind its grate, a pale gauge with a red needle, flanged mains with valve wheels. Never walks. Builds pressure (shivers, its mains puff), then blows steam jets out of both mains while turning: the jets sweep the room. Jump them or stand in close. Plating turns a third; a 4+ blow on the gauge (from in front) while it builds or blows bursts its valves: it stalls, x1.5. |
 
+### The Dwemer redesign (0.269.0): six of our own mobs rebuilt in Mebahel's brass
+
+Brass Roller, Bolt-Thrower, Arc Spider, Pressure Junction, Bronze Cicada and Brass Bowlder (the Bowlder is art only: no entity is registered) were
+rebuilt from nothing in the Dwemer look: Mebahel's real brass ramp (read off his textures: 145,88,0 / 167,101,0 / 190,115,0 / 211,128,0 /
+231,148,22 / 255,172,44 / 255,206,129 / 255,237,134), hand-painted face by face (soft sheen streaks, a lit upper-left, engraved seams,
+framed plates with rivets, stepped spiral/fret/cross glyphs, verdigris only in the lowest seam), steel and dark iron as the second material,
+lit amber lenses as the only glow. Bone names kept where code or the renderer reads them (the Roller's `body` rolls; `wall_l/wall_r/wall_top`
+are its shield wall). Every move's clip is rebuilt (lengths and loop types as before).
+
+Source: `tools/dwemer_redesign/` (3dixel-style models `roller.py bolt.py arc.py junction.py cicada.py bowlder.py`, the kit `dw.py`, the clips
+`*_anim.py` on the helpers in `acore.py`). **The animations are Blockbench keyframes**: `python tools/dwemer_redesign/bbtool.py export <roller|bolt|arc|junction|cicada|bowlder>`
+(Blockbench open with the MCP plugin) imports the model, writes every clip as catmull-rom keyframes in Blockbench's editor frame and exports geo
+and animation with the GeckoLib plugin; `bbtool.py sheet` / `bbanim.py` render frames in Blockbench to check them. `build.py` only writes the first
+geo/texture/glowmask (run it before `export`).
+
 ### The Toxic Caves (lead and waste) — done (reworked 2026-11-13)
 
 The owner rejected the first Toxic pass (the Isotope Lugger on the Graveyard Ghoul and the Rod Slinger: "you cannot tell what they are
