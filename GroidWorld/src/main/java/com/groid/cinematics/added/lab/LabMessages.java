@@ -42,6 +42,7 @@ public final class LabMessages {
         NET.messageBuilder(AquaExplosionParticlesPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT).decoder(AquaExplosionParticlesPacket::new).encoder(AquaExplosionParticlesPacket::toBytes).consumerMainThread(AquaExplosionParticlesPacket::handle).add();
         NET.messageBuilder(ClientboundSpawnChargingTrailParticle.class, id++, NetworkDirection.PLAY_TO_CLIENT).decoder(ClientboundSpawnChargingTrailParticle::new).encoder(ClientboundSpawnChargingTrailParticle::toBytes).consumerMainThread(ClientboundSpawnChargingTrailParticle::handle).add();
         NET.messageBuilder(ForceLookAtPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT).decoder(ForceLookAtPacket::new).encoder(ForceLookAtPacket::toBytes).consumerMainThread(ForceLookAtPacket::handle).add();
+        NET.messageBuilder(com.groid.cinematics.added.lab.network.MessageUpdateBossBar.class, id++, NetworkDirection.PLAY_TO_CLIENT).decoder(com.groid.cinematics.added.lab.network.MessageUpdateBossBar::read).encoder(com.groid.cinematics.added.lab.network.MessageUpdateBossBar::write).consumerNetworkThread(com.groid.cinematics.added.lab.network.MessageUpdateBossBar::handle).add();
         NET.messageBuilder(ImpactFramePacket.class, id++, NetworkDirection.PLAY_TO_CLIENT).decoder(ImpactFramePacket::new).encoder(ImpactFramePacket::toBytes).consumerMainThread(ImpactFramePacket::handle).add();
     }
 

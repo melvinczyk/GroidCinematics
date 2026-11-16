@@ -47,7 +47,7 @@ public class ZaevorathAntiCheeseHandler {
     private static final int CHECK_INTERVAL_TICKS = 40;
     private static final Vec3 TAG_SCAN_RADIUS = new Vec3(15.0, 7.5, 7.5);
     private static final double BAD_EFFECTS_RADIUS = 32.0;
-    private static final Map<EntityType<?>, Vec3> CHECK_ENTITIES = Map.of((EntityType)EntityRegistry.ROOT.get(), new Vec3(5.0, 2.5, 2.5), (EntityType)EntityRegistry.BLACK_HOLE.get(), new Vec3(25.0, 12.5, 12.5), (EntityType)LabEntities.SUPERMASSIVE_BLACK_HOLE.get(), new Vec3(25.0, 12.5, 12.5), (EntityType)LabEntities.AQUA_VORTEX_ENTITY.get(), new Vec3(20.0, 10.0, 10.0), (EntityType)ACEntityRegistry.RADGILL.get(), new Vec3(28.0, 28.0, 28.0));
+    private static final Map<EntityType<?>, Vec3> CHECK_ENTITIES = Map.of((EntityType)LabEntities.SUPERMASSIVE_BLACK_HOLE.get(), new Vec3(25.0, 12.5, 12.5), (EntityType)LabEntities.AQUA_VORTEX_ENTITY.get(), new Vec3(20.0, 10.0, 10.0), (EntityType)ACEntityRegistry.RADGILL.get(), new Vec3(28.0, 28.0, 28.0));
 
     public static void tick(ZaevorathBossEntity boss) {
         if (boss.level().isClientSide || boss.tickCount % 40 != 0) {

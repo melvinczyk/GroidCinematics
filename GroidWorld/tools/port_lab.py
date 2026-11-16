@@ -157,6 +157,7 @@ def fix(src):
         src = src.replace(cast, "")
     src = re.sub(r"^(\s*)List (\w+) = ", r"\1var \2 = ", src, flags=re.M)                  # raw lists: let the call's type stand
     src = src.replace("m_278653_()", "getLootData()")
+    src = re.sub(r"\.add\(\(Attribute\)AttributeRegistry\.\w+\.get\(\)(?:, [\d.]+)?\)", "", src)       # Iron's spell attributes: none here
     src = src.replace("(Object)", "")                                               # CFR's casts that break generic calls (define, set)
     src = re.sub(r"EntityType\.Builder\.of\((\w+)::new", r"EntityType.Builder.<\1>of(\1::new", src)
     return src

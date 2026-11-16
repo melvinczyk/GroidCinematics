@@ -208,7 +208,7 @@ IAnimatedAttacker {
     }
 
     public static AttributeSupplier.Builder prepareAttributes() {
-        return LivingEntity.createLivingAttributes().add(Attributes.MAX_HEALTH, 120.0).add(Attributes.ATTACK_DAMAGE, 100.0).add(Attributes.FOLLOW_RANGE, 40.0).add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ARMOR, 10.0).add(Attributes.ATTACK_KNOCKBACK, 0.1).add((Attribute)AttributeRegistry.SPELL_POWER.get(), 1.0).add((Attribute)AttributeRegistry.SPELL_RESIST.get(), 0.5).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+        return LivingEntity.createLivingAttributes().add(Attributes.MAX_HEALTH, 120.0).add(Attributes.ATTACK_DAMAGE, 100.0).add(Attributes.FOLLOW_RANGE, 40.0).add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ARMOR, 10.0).add(Attributes.ATTACK_KNOCKBACK, 0.1).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
     }
 
     @Nullable

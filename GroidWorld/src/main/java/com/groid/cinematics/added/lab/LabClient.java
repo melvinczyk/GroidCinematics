@@ -78,6 +78,7 @@ public final class LabClient {
     static void init(IEventBus bus) {
         bus.addListener(LabClient::renderers);
         bus.addListener(LabClient::particles);
+        bus.addListener(LabClient::layers);
         MinecraftForge.EVENT_BUS.register(com.groid.cinematics.added.lab.shaders.ImpactFrameHandler.class);
     }
 
@@ -115,6 +116,10 @@ public final class LabClient {
         event.registerEntityRenderer((EntityType)LabEntities.ATTACK_INDICATOR_LASER.get(), AttackIndicatorLaserRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.EXTENDED_WAVE.get(), WaveRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.TARGET_AREA.get(), NoopRenderer::new);
+    }
+
+    private static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(CatalyticBallRenderer.MODEL_LAYER_LOCATION, CatalyticBallRenderer::createBodyLayer);
     }
 
     private static void particles(RegisterParticleProvidersEvent event) {

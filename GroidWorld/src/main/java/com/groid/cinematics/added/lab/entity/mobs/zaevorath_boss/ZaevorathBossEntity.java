@@ -331,7 +331,7 @@ IDamageCappedEntity {
     }
 
     public static AttributeSupplier.Builder prepareAttributes() {
-        return LivingEntity.createLivingAttributes().add(Attributes.MAX_HEALTH, 600.0).add(Attributes.ATTACK_DAMAGE, 100.0).add(Attributes.FOLLOW_RANGE, 70.0).add(Attributes.MOVEMENT_SPEED, 0.0).add(Attributes.ATTACK_KNOCKBACK, 0.2).add((Attribute)AttributeRegistry.SPELL_POWER.get(), 1.0).add((Attribute)AttributeRegistry.SPELL_RESIST.get(), 1.0).add(Attributes.KNOCKBACK_RESISTANCE, 100.0);
+        return LivingEntity.createLivingAttributes().add(Attributes.MAX_HEALTH, 600.0).add(Attributes.ATTACK_DAMAGE, 100.0).add(Attributes.FOLLOW_RANGE, 70.0).add(Attributes.MOVEMENT_SPEED, 0.0).add(Attributes.ATTACK_KNOCKBACK, 0.2).add(Attributes.KNOCKBACK_RESISTANCE, 100.0);
     }
 
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
