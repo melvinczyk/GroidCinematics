@@ -51,7 +51,7 @@ Brass Roller, Bolt-Thrower, Arc Spider, Pressure Junction, Bronze Cicada and Bra
 rebuilt from nothing in the Dwemer look: Mebahel's real brass ramp (read off his textures: 145,88,0 / 167,101,0 / 190,115,0 / 211,128,0 /
 231,148,22 / 255,172,44 / 255,206,129 / 255,237,134), hand-painted face by face (soft sheen streaks, a lit upper-left, engraved seams,
 framed plates with rivets, stepped spiral/fret/cross glyphs, verdigris only in the lowest seam), steel and dark iron as the second material,
-lit amber lenses as the only glow. Bone names kept where code or the renderer reads them (the Roller's `body` rolls; `wall_l/wall_r/wall_top`
+lit amber lenses as the only glow. Bone names kept where code or the renderer reads them (the Roller's `body` rolls; `wall_l/wall_r`: the two wheels, which swing forward and grow 1.5x into the shield wall; `tools/dwemer_redesign/zcheck.py` finds z-fights
 are its shield wall). Every move's clip is rebuilt (lengths and loop types as before).
 
 Source: `tools/dwemer_redesign/` (3dixel-style models `roller.py bolt.py arc.py junction.py cicada.py bowlder.py`, the kit `dw.py`, the clips
