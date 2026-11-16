@@ -83,6 +83,11 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<FerroSpiker>> FERRO_SPIKER = add("ferro_spiker", FerroSpiker::new, 1.1f, 0.7f, FerroSpiker::attributes);
     public static final RegistryObject<EntityType<LodestoneManeater>> LODESTONE_MANEATER = add("lodestone_maneater", LodestoneManeater::new, 2.2f, 1.6f, LodestoneManeater::attributes);
 
+    // ---- the Stone Labyrinth ----
+    public static final RegistryObject<EntityType<Wallwright>> WALLWRIGHT = add("wallwright", Wallwright::new, 1.2f, 1.8f, Wallwright::attributes);
+    public static final RegistryObject<EntityType<RubbleMimic>> RUBBLE_MIMIC = add("rubble_mimic", RubbleMimic::new, 1.1f, 0.8f, RubbleMimic::attributes);
+    public static final RegistryObject<EntityType<PillarSentinel>> PILLAR_SENTINEL = add("pillar_sentinel", PillarSentinel::new, 0.8f, 2.3f, PillarSentinel::attributes);
+
     // ---- wave 3c: ports (tools/port_kin.py), the sources' own models ----
     public static final RegistryObject<EntityType<CopperReanimate>> COPPER_REANIMATE = add("copper_reanimate", CopperReanimate::new, 1.4f, 2.2f, CopperReanimate::attributes);
     public static final RegistryObject<EntityType<Banshaa>> BANSHAA = add("banshaa", Banshaa::new, 1.2f, 1.5f, Banshaa::attributes);

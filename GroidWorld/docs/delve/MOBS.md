@@ -385,3 +385,14 @@ The Degausser, Repulsor, Maneater and Ferrous Queen keep their source mods' art.
   within reach; ram (a straight charge from 6 to 16 blocks, staggers itself on a wall); bite up close. Magnetic families: brute, cost 6.
 - 0.274.0: the Degausser and Magpie Drone got new clips (anims.py): the Degausser's old idle had no loop flag and froze after one play; both
   rotors are solid blades now (flat cards vanished edge-on).
+
+### The Stone Labyrinth's own three (0.275.0)
+
+Kit `tools/copper_redesign/st.py` (mossy stone brick, cobble, moss, temple stone, coil grooves; lumen and umbra lights). Clips hand-keyed in
+`anims.py`. The owner cut the Cobble Imp and the Janus Statue from the five drafts.
+
+| id | look | role (cost) | mechanic |
+|---|---|---|---|
+| wallwright | mason construct: brick chest with an amber keystone rune, capstone shoulders, trowel and brick, mortar bucket, hod of bricks | brute (5, min 1) | **raise**: arms up (a ring tightens on you), then mossy brick walls three high rise behind you and on both sides, open toward it, for 8 s (air only, crumble back to air on time, death or removal); **swipe** with the trowel up close |
+| rubble_mimic | heap of mossy cobble boulders; a hinged lid over a stone maw and amber eyes, boulder arms | ambush (3) | lies still and nameless until you are within 4 or hit it, then wakes; **grab** clamps you 2 s (no move, no jump) and **chomps**; chomps alone up close |
+| pillar_sentinel | coiling temple pillar, carved face with violet eyes, a sweep arm with a spiked maul and a counterweight | defender (4) | never moves; the arm turns (a turn per 3 s near you), every 8 s it grinds to a stop and turns back faster for 4 s; hits whoever it passes through unless they are in the air over it. The arm angle is synced and set on the bone by `KinRenderer` (no clip touches `arm`); `armDir()` follows GeckoLib's transforms (file +x baked at model -x, bone Y turn, then 180 - body yaw), checked in game with the tip dust |

@@ -7837,6 +7837,27 @@
      "cost": 4,
      "min": 1,
      "weight": 4
+    },
+    {
+     "entity": "groidcinematics:wallwright",
+     "role": "brute",
+     "cost": 5,
+     "min": 1,
+     "weight": 5
+    },
+    {
+     "entity": "groidcinematics:rubble_mimic",
+     "role": "ambush",
+     "cost": 3,
+     "min": 0,
+     "weight": 6
+    },
+    {
+     "entity": "groidcinematics:pillar_sentinel",
+     "role": "defender",
+     "cost": 4,
+     "min": 0,
+     "weight": 5
     }
    ],
    "elites": [
