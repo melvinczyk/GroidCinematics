@@ -1,12 +1,12 @@
 {
   "textures": [
-    "irons_spellbooks:blastwave_8",
-    "irons_spellbooks:blastwave_7",
-    "irons_spellbooks:blastwave_6",
-    "irons_spellbooks:blastwave_5",
-    "irons_spellbooks:blastwave_4",
-    "irons_spellbooks:blastwave_3",
-    "irons_spellbooks:blastwave_2",
-    "irons_spellbooks:blastwave_1"
+    "groidcinematics:lab/blastwave_8",
+    "groidcinematics:lab/blastwave_7",
+    "groidcinematics:lab/blastwave_6",
+    "groidcinematics:lab/blastwave_5",
+    "groidcinematics:lab/blastwave_4",
+    "groidcinematics:lab/blastwave_3",
+    "groidcinematics:lab/blastwave_2",
+    "groidcinematics:lab/blastwave_1"
   ]
 }

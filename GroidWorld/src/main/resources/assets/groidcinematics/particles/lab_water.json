@@ -1,12 +1,12 @@
 {
   "textures": [
-    "irons_spellbooks:effect_7",
-    "irons_spellbooks:effect_6",
-    "irons_spellbooks:effect_5",
-    "irons_spellbooks:effect_4",
-    "irons_spellbooks:effect_3",
-    "irons_spellbooks:effect_2",
-    "irons_spellbooks:effect_1",
-    "irons_spellbooks:effect_0"
+    "groidcinematics:lab/effect_7",
+    "groidcinematics:lab/effect_6",
+    "groidcinematics:lab/effect_5",
+    "groidcinematics:lab/effect_4",
+    "groidcinematics:lab/effect_3",
+    "groidcinematics:lab/effect_2",
+    "groidcinematics:lab/effect_1",
+    "groidcinematics:lab/effect_0"
   ]
 }
