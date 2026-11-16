@@ -10246,5 +10246,17 @@
 "sy": 3,
 "sz": 8,
 "w": 27
+},
+"groidcinematics:toxic/delve/zaevorath_lab": {
+"clear": 23,
+"d": 111,
+"doors": 8,
+"floor": 14634,
+"h": 40,
+"head": 12,
+"sx": 54,
+"sy": 23,
+"sz": 55,
+"w": 111
 }
 }

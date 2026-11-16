@@ -51,7 +51,7 @@ TOXIC = {
     "polished_blackstone_slab": A + "rusty_scrap_metal_plate", "polished_blackstone_brick_slab": A + "cinder_block_slab",
     "polished_blackstone_stairs": A + "cinder_block_stairs", "polished_blackstone_brick_stairs": A + "cinder_block_stairs", "blackstone_stairs": A + "radrock_stairs",
     "polished_blackstone_wall": A + "rusty_rebar", "polished_blackstone_brick_wall": A + "cinder_block_wall",
-    "gray_concrete": A + "radrock", "smooth_stone": A + "cinder_block", "water": A + "acid", "magma_block": A + "acidic_radrock",
+    "lava": A + "acid", "gray_concrete": A + "radrock", "smooth_stone": A + "cinder_block", "water": A + "acid", "magma_block": A + "acidic_radrock",
     "sculk": "moss_block", "sculk_vein": "glow_lichen", "sculk_catalyst": A + "radrock_uranium_ore", "sculk_shrieker": None, "sculk_sensor": None,
     "deepslate_gold_ore": A + "radrock_uranium_ore", "black_stained_glass": "lime_stained_glass", "black_stained_glass_pane": "lime_stained_glass_pane",
 }
@@ -116,6 +116,8 @@ ROOMS = {
     "lab_gallery_east": ("toxic", [(D, (72, 0, 14, 102, 26, 88), (0, 0))], dict(pad=6, head=4)),
     "lab_entry_wing": ("toxic", [(D, (0, 0, 14, 30, 26, 88), (0, 0))], dict(pad=6, head=4)),
     "lab_twin_lifts": ("toxic", [("upside_lift", None, (0, 0)), ("lab_hallway", (0, 0, 0, 35, 12, 26), (32, 14))], dict(pad=6, head=4)),
+    # Zaevorath's arena (the Toxic Caves' boss room and its Memory Hall memory): the lava pit under the dome, its island and gantries
+    "zaevorath_lab": ("toxic", [("lab_lava_pit", None, (0, 0))], dict(pad=4, head=16)),
     # --- Ancient Keep (the lab's deepslate and sculk halls) ---
     "sculk_archive": ("archaion", [("lab_magic_room", None, (0, 0))], dict(pad=6, head=4)),
     "sculk_archive_east": ("archaion", [("lab_magic_room", (24, 0, 0, 52, 23, 52), (0, 0))], dict(pad=6, head=4)),
@@ -172,7 +174,11 @@ def wire():
     gone = [r["id"] for r in tox["rooms"] if r["id"].startswith(DROP_FROM_TOXIC)]
     tox["rooms"] = [r for r in tox["rooms"] if not r["id"].startswith(DROP_FROM_TOXIC)]
     print("dropped", len(gone), "WRD rooms from toxic")
+    tox["boss_room"] = "zaevorath_lab"
+    tox["rooms"] = [r for r in tox["rooms"] if r["id"] != "zaevorath_lab"]
+    tox["rooms"].append(dict(id="zaevorath_lab", template="groidcinematics:toxic/delve/zaevorath_lab", weight=0, max=0, kinds=[]))
     for n, (s_, _, _) in ROOMS.items():
+        if n == "zaevorath_lab": continue
         folder = MC.SETS[s_]["folder"]
         if not os.path.exists(f"src/main/resources/data/groidcinematics/structures/{folder}/{n}.nbt"): continue
         t = by[s_]
