@@ -95,7 +95,7 @@ public final class BeastParts {
                 p("right_leg", W, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", W, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", N, 0, "tail", "tail_b"), p("tail_tip", N, 0, "tail2", "tail2_b"));
         put(BulldromeEntity.class, "geo/" + m + "bulldrome.geo.json", "animations/" + m + "bulldrome.animation.json", 1F,
-                p("head", A, 0.15F, "head"), p("body", N, 0, "body"),
+                p("head", A, 0.15F, "head"), p("body", N, 0, "body", "chest", "pelvis"),   // 0.269: the re-rig cut the trunk into chest / body / pelvis
                 p("front_legs", N, 0, "rightarm", "lowerrightarm", "leftarm", "lowerleftarm"), p("hind_legs", W, 0, "rightleg", "lowerrightleg", "leftleg", "lowerleftleg"));
         put(NargacugaEntity.class, "geo/" + m + "nargacugaremaster.geo.json", "animations/" + m + "nargacugaremaster.animation.json", 1F,
                 p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("body", N, 0, "body", "chest", "hips"),
@@ -126,7 +126,7 @@ public final class BeastParts {
                 p("right_leg", W, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", W, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", N, 0, "tail"), p("tail_tip", N, 0, "tail2"));
         put(RhenokaikaEntity.class, "geo/" + m + "rhenokaikaremaster.geo.json", "animations/" + m + "rhenokaikaremaster.animation.json", 1F,
-                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("shell", A, 0.12F, "body"),
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("shell", A, 0.12F, "body", "chest", "pelvis"),
                 p("right_claw", A, 0.08F, "rightarm", "lowerrightarm", "righthand"), p("left_claw", A, 0.08F, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", N, 0, "tail", "tail2"));
@@ -141,7 +141,7 @@ public final class BeastParts {
                 p("right_leg", W, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", W, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", N, 0, "tail"), p("tail_tip", N, 0, "tail_b"));
         put(ZamtriosEntity.class, "geo/" + m + "zamtriosremaster.geo.json", "animations/" + m + "zamtriosremaster.animation.json", 1F,
-                p("head", W, 0, "head", "jaw"), p("head_ice", A, 0.08F, "icearmor"), p("body", N, 0, "body"), p("body_ice", A, 0.10F, "bodyicearmor"),
+                p("head", W, 0, "head", "jaw"), p("head_ice", A, 0.08F, "icearmor"), p("body", N, 0, "body", "belly", "chest", "chest_puff", "pelvis"), p("body_ice", A, 0.10F, "bodyicearmor"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", N, 0, "leftarm", "lowerleftarm", "lefthand"),
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", W, 0, "tail1", "tail2"));

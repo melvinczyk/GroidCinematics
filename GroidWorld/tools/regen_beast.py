@@ -38,20 +38,22 @@ if __name__ == '__main__':
     open(log, 'w').write('')
     py = sys.executable
     if '--no-gen' not in sys.argv:
-        run('generator', [py, 'tools/' + gen], log)
-    run('unwrap', [py, 'tools/unwrap_anims.py'], log)
+        run('generator', [py, 'tools/' + gen.split()[0]] + gen.split()[1:], log)   # 'm3h_extras_anims.py <model>': a generator's own arguments
+    run('unwrap', [py, 'tools/unwrap_anims.py', os.path.join(RES, 'animations', fam, name + '.animation.json')], log)   # 0.269: this beast's file only
     src = json.load(open(os.path.join(HERE, 'refs/rig_src', name + '.animation.json')))['animations']
     A = json.load(open(os.path.join(RES, 'animations', fam, name + '.animation.json')))['animations']
-    ours = [k for k in A if not k.endswith('_src') and k not in ('idle', 'walk', 'run', 'sprint') and (k not in src or k.startswith('g_'))]   # 0.269: never the mod's base clips
+    ours = [k for k in A if not k.endswith('_src') and (k not in src or k.startswith('g_'))]
     print('our clips:', len(ours))
-    run('ground fix (5 passes)', [py, 'tools/bb_ground_fix.py', model, '--passes', '5'] + ours, log)
-    run('float fix', [py, 'tools/bb_ground_fix.py', model, '--float'], log)
-    run('unwrap again', [py, 'tools/unwrap_anims.py'], log)
-    run('restore base clips', [py, 'tools/restore_base_clips.py', name], log)   # 0.269: the generator rewrote idle/walk/run; the mod's own go back (docs/beasts/BASE_CLIPS.md)
-    run('head clamp', [py, 'tools/beast_head_clamp.py', model], log)   # 0.269: no head in the ground in our clips
+    # 0.269: no Blockbench in the chain (bb_ground_fix took 3-20 min and judged a different pose than the gate): the mod's own clips back, then the
+    # Python ground fix on the gate's own model (body, tail, head), all in seconds. docs/beasts/BASE_CLIPS.md
+    run('restore originals', [py, 'tools/restore_base_clips.py', model], log)   # every mod clip, + the down and sleep sets from its death and sleep
+    # branch norm FIRST: its Euler-twin fixes change how keys interpolate, so a ground fix judged before it misses dips (Barioth's flips: 24 px)
+    run('branch norm', [py, 'tools/beast_branch_norm.py', model], log)
+    run('de-snap', [py, 'tools/beast_desnap.py', model], log)   # a leg's one-key jump in a stepping loop spread over 0.2 s
+    run('ground fix', [py, 'tools/beast_ground_fix.py', model], log)
+    run('ground fix 2', [py, 'tools/beast_ground_fix.py', model], log)   # a sniff deeper than the neck cap (35 deg) takes a second pass on top
     run('branch norm', [py, 'tools/beast_branch_norm.py', model], log)   # 0.269: every channel starts within +-180 (no full-turn cross-fades)
     rc, out = run('jerk audit', [py, 'tools/beast_jerk_audit.py', model, '--max', '85'], log)
-    run('ground check', [py, 'tools/bb_ground_fix.py', model, '--check'] + ours, log)
     rc2, _ = run('fidelity gate', [py, 'tools/beast_fidelity.py', model], log)   # 0.269: UNDER/HEAD/FLOAT/LOW/SPIN against the mod's own: exit 1 = not done
     print('GATE', 'PASS' if rc2 == 0 else 'FAIL (see the log: not done, do not show)')
     print('log:', log)

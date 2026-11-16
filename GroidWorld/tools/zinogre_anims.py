@@ -1198,7 +1198,7 @@ def build(groups=GROUPS):
     return {P + k: v for k, v in clips.items()}
 
 
-GONE = []   # names this generator once wrote and no longer does (cut from the file on a run)
+GONE = ['run', 'walk_src', 'idle_src', 'sprint_src']   # 0.269: its gaits are g_walk/g_run/g_idle/g_sprint (beastrig.BASE_NAMES), the originals back under theirs; names this generator once wrote and no longer does (cut from the file on a run)
 OLD = ['g_claw_l', 'g_claw_r', 'g_bite_low', 'g_headbutt', 'g_kick_l', 'g_kick_r', 'g_tail_l', 'g_tail_r', 'g_hip_l', 'g_hip_r', 'g_stomp',
        'g_rear_slam', 'g_spin', 'g_pounce', 'g_hop_l', 'g_hop_r', 'g_flip_slam', 'g_double_slam', 'g_tail_slam', 'g_lunge_bite',
        'g_claw_combo']   # the generic generated set (tools/gen_beast_anims.py, hunt_anims.py), replaced by its own

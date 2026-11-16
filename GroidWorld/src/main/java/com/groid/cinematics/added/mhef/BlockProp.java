@@ -90,6 +90,11 @@ public class BlockProp extends Entity {
         return spawn(level, owner, PILLAR, Blocks.MUD.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
     }
 
+    /** GROID 0.269: a geyser of water (Plesioth's Geyser Burst, Somnacanth's Abyss Tail): the same prop, a column of churning water-glass that slows and throws up. */
+    public static BlockProp waterGeyser(ServerLevel level, Entity owner, Vec3 at, float size, int stand) {
+        return spawn(level, owner, PILLAR, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState(), at, Vec3.ZERO, size, RISE + stand + SINK);
+    }
+
     public static BlockProp ember(ServerLevel level, Entity owner, Vec3 at, Vec3 vel) {
         return spawn(level, owner, EMBER, Blocks.MAGMA_BLOCK.defaultBlockState(), at, vel, 0.7F, 100);
     }
@@ -247,12 +252,13 @@ public class BlockProp extends Entity {
         if (this.tickCount > RISE && this.tickCount < life() - SINK) {
             boolean fire = block().is(Blocks.MAGMA_BLOCK);
             if (this.tickCount % 3 == 0)
-                level.sendParticles(fire ? ParticleTypes.FLAME : block().is(Blocks.PACKED_ICE) ? ParticleTypes.SNOWFLAKE : ParticleTypes.POOF, this.getX(), this.getY() + 3.5 * s * this.random.nextFloat(), this.getZ(), 3, 0.5 * s, 0.2, 0.5 * s, 0.01);
+                level.sendParticles(fire ? ParticleTypes.FLAME : block().is(Blocks.PACKED_ICE) ? ParticleTypes.SNOWFLAKE : block().is(Blocks.LIGHT_BLUE_STAINED_GLASS) ? ParticleTypes.SPLASH : ParticleTypes.POOF, this.getX(), this.getY() + 3.5 * s * this.random.nextFloat(), this.getZ(), 3, 0.5 * s, 0.2, 0.5 * s, 0.01);
             if (this.tickCount % 10 == 0) {   // it burns (or freezes) to stand against
                 AABB box = new AABB(this.getX() - 0.9 * s, this.getY(), this.getZ() - 0.9 * s, this.getX() + 0.9 * s, this.getY() + 4 * s, this.getZ() + 0.9 * s);
                 for (LivingEntity v : level.getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Player && e.isAlive())) {
                     if (fire) v.setSecondsOnFire(3);
                     else if (block().is(Blocks.PACKED_ICE)) v.setTicksFrozen(Math.min(v.getTicksRequiredToFreeze() + 40, v.getTicksFrozen() + 60));
+                    else if (block().is(Blocks.LIGHT_BLUE_STAINED_GLASS)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
                 }
             }
         }

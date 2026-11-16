@@ -605,8 +605,121 @@ def blangonga(check):
         print('saved', g.path)
 
 
+def _spine(model, piv, chest, pelvis, cut_lo, cut_hi, arms, hinds, neck, neck2=None, head='head', rot=True, check=False, extra=None):
+    """0.269: the three-piece spine + neck every M3H beast gets (chest: shoulders and arms; body: the waist; pelvis: hips, legs, tail), then the head on
+    the neck chain. Shared by the beasts added in 0.269 (each recipe below is just its numbers)."""
+    g = Geo(os.path.join(RES, 'geo/m3h/%s.geo.json' % model))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    g.set_pivot('body', piv)
+    g.add('chest', 'body', chest, after='body')
+    g.add('pelvis', 'body', pelvis, after='chest')
+    g.carve('body', 'z', cut_lo, low_to='chest', cut_rotated=rot)
+    g.carve('body', 'z', cut_hi, high_to='pelvis', cut_rotated=rot)
+    for b in arms:
+        g.reparent(b, 'chest')
+    for b in hinds:
+        g.reparent(b, 'pelvis')
+    if g.has('neck'):
+        g.reparent('neck', 'chest')
+    else:
+        g.add('neck', 'chest', neck, after='chest')
+    last = 'neck'
+    if neck2:
+        g.add('neck2', 'neck', neck2, after='neck')
+        last = 'neck2'
+    g.reparent(head, last)
+    if extra:
+        extra(g)
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
+def zamtrios(check):
+    """Zamtrios (M3H): a shark-headed frog wyvern on four limbs; the head and body hung off one pivot at the shoulders (z -27), no neck."""
+    def ex(g):   # its puff-up swells the trunk: the waist's and chest's cubes in leaf bones of their own (a bone's scale reaches its children: the legs)
+        for src, leaf, piv in (('body', 'belly', [0, 31, 0]), ('chest', 'chest_puff', [0, 31, -14])):
+            g.add(leaf, src, piv, after=src)
+            while g.bone(src).get('cubes'):
+                g.move_cube(src, 0, leaf)
+    _spine('zamtriosremaster', [0, 31, 0], [0, 31, -14], [0, 27, 14], -8, 8, ('leftarm', 'rightarm', 'bodyicearmor'), ('leftleg', 'rightleg', 'tail1'),
+           [0, 31, -24], [0, 30, -29], check=check, extra=ex)
+
+
+def rhenokaika(check):
+    """Rhenokaika (M3H): a horned, spined quadruped; the neck and head siblings of the body under the root."""
+    def ex(g):
+        g.set_pivot('neck', [0, 33, -10])
+        # its knees sat 3-4 px under the hips (a 3 px thigh on a 16 px shin: the IK knee flipped through straight, PITFALLS P9): moved down to
+        # where the thigh and shin cubes overlap
+        for side in ('left', 'right'):
+            x = g.bone('lower%sleg' % side)['pivot'][0]
+            g.set_pivot('lower%sleg' % side, [x, 23, 29.84383])
+            x = g.bone('lower%sarm' % side)['pivot'][0]
+            g.set_pivot('lower%sarm' % side, [x, 19, -2.15617])
+    _spine('rhenokaikaremaster', [0, 34, 10], [0, 34, -6], [0, 34, 26], 0, 22, ('leftarm', 'rightarm'), ('leftleg', 'rightleg', 'tail'),
+           None, [0, 33, -19], check=check, extra=ex)
+
+
+def bulldrome(check):
+    """Bulldrome (M3H): the great boar. One body bone, head and tail siblings under the root."""
+    _spine('bulldrome', [0, 22.5, 0], [0, 22.5, -8], [0, 21, 10], -4, 6, ('leftarm', 'rightarm'), ('leftleg', 'rightleg', 'tail'),
+           [0, 24, -12], None, check=check)
+
+
+def bullfango(check):
+    """Bullfango (M3H): the small boar, Bulldrome's model at a smaller scale."""
+    _spine('bullfangoremaster', [0, 15, 0], [0, 15, -6], [0, 14, 7], -3, 5, ('leftarm', 'rightarm'), ('leftleg', 'rightleg', 'tail'),
+           [0, 16, -8], None, check=check)
+
+
+def popo(check):
+    """Popo (M3H): the woolly herbivore; body (front) and lowerbody (rear) already split; the head hangs off the root: a neck under the body carries it."""
+    g = Geo(os.path.join(RES, 'geo/m3h/poporemaster.geo.json'))
+    if g.has('neck'):
+        print('already re-rigged')
+        return
+    g.add('neck', 'body', [0, 24, -24], after='body')
+    g.reparent('head', 'neck')
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
+def _neck_onto_body(model, body='body', neck='neck', head='head'):
+    g = Geo(os.path.join(RES, 'geo/m3h/%s.geo.json' % model))
+    if g.bone(head).get('parent') == neck:
+        print('already re-rigged')
+        return None
+    g.reparent(neck, body)
+    g.reparent(head, neck)
+    return g
+
+
+def plesioth(check):
+    """Plesioth (M3H): the neck and head hung off the root beside the body: a lunge or a rear left the head behind. Neck under the body, head on it."""
+    g = _neck_onto_body('plesiothremaster')
+    if g:
+        print('\n'.join(g.log))
+        if not check:
+            g.save()
+
+
+def somnacanth(check):
+    """Somnacanth (M3H): the same as Plesioth (neck and head beside the body under `somna`)."""
+    g = _neck_onto_body('somnacanthremaster')
+    if g:
+        print('\n'.join(g.log))
+        if not check:
+            g.save()
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga', 'tetsucabra', 'uragaan'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga', 'tetsucabra', 'uragaan', 'zamtrios', 'rhenokaika', 'bulldrome', 'bullfango', 'popo', 'plesioth', 'somnacanth'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

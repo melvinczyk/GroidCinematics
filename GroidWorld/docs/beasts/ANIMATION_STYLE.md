@@ -1,5 +1,7 @@
 # The beast animation style: how Anjanath was made, and how to make the next one the same way
 
+**0.269: `PITFALLS.md` overrides anything here it contradicts (no default crouch, the mod's idle/walk/run/death never regenerated, the gate decides done).**
+
 **Approved by the owner, 2026-11-14 (Anjanath round 1, 0.252.0):** "absolutely perfect and what we are looking for. They have amazing life to
 them, have amazing flow and distribution of the weight and everything." This document is the recipe. A session or model that follows it
 should produce the same quality on any beast. Read it all before animating a beast; read `docs/MOB_ART.md` too (its rules and pitfalls hold).

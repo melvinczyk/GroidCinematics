@@ -22,7 +22,7 @@ for _l in LEGS[2:]:   # the sprawled fore limbs, solved in 3D: paws tucked under
     _l.tuck, _l.reach, _l.wrist_y, _l.stiff, _l.home = 28.0, -2.0, 10.0, 1.5, (0.0, 0.0, -0.35, 0.0, 0.25)
 N = br.Beast(GEO, 1.0, LEGS, 'body', 'chest', ['neck', 'neck2'], 'head', 'jaw', ['tail', 'tail2'], pelvis='pelvis')
 N.plant_auto = True
-N.base_crouch = 3   # px: the legs are never fully straight (IK singularity)
+# N.base_crouch removed 0.269: no default crouch (BASE_CLIPS.md); ik() keeps legs off the straight singularity
 SWAP = {'lh': 'rh', 'lf': 'rf'}
 FX = ['specialfx1', 'specialfx2', 'specialfx3', 'boulder1', 'boulder2', 'boulder3']   # the mod's trail planes and its mud-ball props: hidden in our clips   # the source's ground patch, claw slashes and falling shards
 
@@ -242,9 +242,10 @@ def idles2():
 
     def hiss(c, t, p):      # fight: head thrust out low, the sabres bared, a rattling hiss
         h = ease_keys([(0, 0), (0.4, 1), (2.4, 1), (2.9, 0)], t)
-        br.stand(N, c, t, crouch=8 * h, lean=6 * h, arch=18 * h, bend=10 * h)
-        c.add('jaw', 'rotation', t, 0, 50 * h + 4 * math.sin(2 * math.pi * 9 * t) * h)
-        br.look(N, c, t, 0, -16 * h)
+        # 0.269: a frog's head already sits at the ground: thrust out, not down (crouch 8 + look -16 + jaw 50 put the jaw 22 px into the floor)
+        br.stand(N, c, t, crouch=3 * h, lean=6 * h, arch=10 * h, bend=10 * h)
+        c.add('jaw', 'rotation', t, 0, 34 * h + 4 * math.sin(2 * math.pi * 9 * t) * h)
+        br.look(N, c, t, 0, 10 * h)
         br.tail_sway(N, c, t, 3, rate=0.8, lift=12 * h)
         finc(c, t, 26 * h)
 

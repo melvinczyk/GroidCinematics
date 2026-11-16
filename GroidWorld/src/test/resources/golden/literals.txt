@@ -1,4 +1,4 @@
-1046	
+1058	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2047,6 +2047,7 @@
 1	About one in this many map cells (400 blocks across) holds a camp of Helvar's out in the world (1: every cell).
 1	About this many minutes pass between stirrings of the King while a player is in the Nether.
 1	AbsorptionAmount
+1	Abyss Tail Slam
 1	Abyss Watcher
 1	Abyss Watcher: cue {}
 1	Abyss Watcher: no port for function {}
@@ -2285,8 +2286,8 @@
 2	BORED
 1	BREATHE
 1	Back
-8	Back Hop
-2	Back Kick
+10	Back Hop
+5	Back Kick
 1	Back Kick L
 1	Back Kick R
 3	Back Press
@@ -2358,6 +2359,7 @@
 1	Belly Flop Crash
 1	Belly Roll
 3	Belly Slam
+1	Belly Slide
 1	Below 1 makes him tankier without changing his health bar, which is
 1	Below a tenth of its health it goes berserk.
 2	Berserk
@@ -2418,6 +2420,7 @@
 1	Blocks from the origin (Nether coordinates) past which Nether chests can hold a Heirloom Memory Orb.
 1	Blocks from the origin past which End chests can hold an Esoteric Memory Orb.
 1	Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.
+2	Boar Charge
 1	Board: 
 32	Body
 4	Body Press
@@ -2458,6 +2461,7 @@
 1	Both at once. You owe me a torch.
 1	Boulder Stomp
 3	Boulder Toss
+2	Boulder Uproot
 2	BoundHeads
 1	Brace yourself. 
 1	Brain setup did not finish.
@@ -2594,7 +2598,7 @@
 4	Class
 1	Claw Clutch
 2	Claw Rake
-2	Claw Swipe
+3	Claw Swipe
 3	Claw Swipe L
 1	Clean. Mostly. Don't make a habit of it.
 1	Cleaned you up. You're welcome.
@@ -3120,6 +3124,7 @@
 1	Draws every body part twice, so turn it off if the fight runs badly.
 3	DreadPhase
 1	DreadRole
+1	Dream Bubbles
 1	Dropping it. Not literally. Well, a bit literally.
 1	Drops are my problem again. Fine by me.
 1	Drummer. Not a fan of the music, honestly.
@@ -3451,6 +3456,7 @@
 1	Gear up. I'll help from behind, being useless.
 1	Gem-fed beasts roam the far-out lands (past the orb distances), each in its own habitat. docs/proposals/BEAST_ECOLOGY.md.
 1	General
+1	Geyser Burst
 1	Ghast! Cover! Now!
 1	Ghosts get a bad rap. We're mostly just misunderstood. And see-through.
 1	Gills deployed. Don't thank me, just surface.
@@ -4101,9 +4107,10 @@
 1	Hind Kick L
 1	Hind Kick R
 1	Hind Stomp
-7	Hip Check
+10	Hip Check
 2	Hip Check L
 2	Hip Check R
+1	Hip Surge
 1	His army is 
 1	His bone mobs will follow him.
 1	His face may flash on screen for a moment when he speaks (off: never).
@@ -4154,10 +4161,11 @@
 1	Honestly? Best human I've had. Don't let it go to your head.
 1	Honestly? I can barely look at you.
 1	Hoofbeats. Far off. Heading for you and nobody else. Keep moving.
-8	Hop L
-8	Hop R
+11	Hop L
+11	Hop R
 1	Horn Ram
 2	Horn Rush
+3	Horn Toss
 1	Horns to the %s. His army is up and walking.
 1	Hostile.
 1	Hostile: 
@@ -4435,6 +4443,7 @@
 1	Ice Sentinel,Fire Gargoyle,Herobrine,Notch,Null,Entity 303,Naeus,BlackBone
 3	Ice Shard Barrage
 1	Ice Shards
+2	Ice Spike Line
 3	Ice Wave
 2	IceSpike
 7	Id
@@ -5721,6 +5730,7 @@
 1	Protection levels of yours he ignores, counted the way vanilla counts them.
 1	Prototype or not, it hits hard.
 1	Psi
+1	Puff-Up Shard Burst
 2	PullAttackHits
 1	Purple it is. Royalty, but small.
 1	Purple. Mysterious. Ender-ish, but friendlier.
@@ -5753,6 +5763,7 @@
 1	Quiet room
 1	Quiet. Only urgent things. Tell me 'come back' if that changes.
 3	Quill Barrage
+1	Quill Storm
 6	R
 1	RANCOR
 2	RECORD PACE
@@ -5809,7 +5820,7 @@
 1	Realm Warden armor
 1	Realm blow x1 (RealmFight.strike)
 1	Reanimation. Watch for what he raises.
-1	Rear Crash
+2	Rear Crash
 1	Rear Slam
 2	Rec
 1	Recommended: view-distance 12+.
@@ -5900,6 +5911,7 @@
 1	RightWing
 1	RightWingEdge
 1	Rings and tears thrown off by his charge.
+1	Riptide Spin
 1	Rise and shine. I'm already shining.
 2	Rising Claw
 1	Rising Cut
@@ -5921,6 +5933,7 @@
 2	Rock Spit
 3	Rolling Blunder Attack
 2	Rolling Crush
+2	Root and Fling
 1	Rooted!
 1	Roots you where you stand.
 1	Rotation
@@ -6173,6 +6186,7 @@
 1	Snipers: find them.
 1	Snow Fling
 1	Snow Pounce
+1	Snow Trample
 2	Snowball Fling
 1	Snowball Roll
 1	So many villagers. If one says 'hrm' at me again I'll flicker.
@@ -6270,6 +6284,8 @@
 2	StaggerCount
 1	Staggered!
 1	Stalagmite Burst
+1	Stampede Call
+1	Stampede Charge
 1	Stand in each circle until it is full.
 1	Standard-Bearer of Helvar
 1	Standings
@@ -6300,7 +6316,7 @@
 1	Still thinking about what you said.
 2	StoleWeather
 1	Stomach's rumbling. 
-14	Stomp
+15	Stomp
 1	Stomp Cascade
 1	Stomp L
 2	Stomp1
@@ -6409,7 +6425,7 @@
 2	Tail Swipe L
 1	Tail Swipe R
 2	Tail Swoop
-6	Tail Whip
+9	Tail Whip
 2	Tail Whip L
 2	Tail Whip R
 2	Tail Whirl
@@ -7007,6 +7023,8 @@
 1	Turning red. Not from embarrassment.
 2	Tusk Charge
 3	Tusk Gore
+1	Tusk Sweep
+4	Tusk Toss
 1	Twice. It's a hobby.
 1	Twin Fang Rush
 1	Twisted Rooms
@@ -8605,6 +8623,7 @@
 6	abyss_old_movement
 25	abyss_recovery
 5	abyss_recovery_to_walking
+1	abyss_tail
 1	abyss_team
 6	abyss_teleport_in
 7	abyss_teleport_out
@@ -9186,7 +9205,7 @@
 1	animation.vaska.fly_item
 1	animation.vaska.idle
 3	animation.walk
-2	animation.zinogre.
+4	animation.zinogre.
 2	animation.zinogre.hit1
 1	animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit3,animation.zinogre.roar
 1	animation.zinogre.hit1,animation.zinogre.hit2,animation.zinogre.hit5,animation.zinogre.roar
@@ -10242,7 +10261,7 @@
 1	back_days
 1	back_head
 1	back_hours
-2	back_kick
+5	back_kick
 1	back_left_foot
 7	back_left_leg
 3	back_left_leg2
@@ -10561,9 +10580,9 @@
 1	being here
 3	believer
 3	bell_ringer
-4	bellow
+5	bellow
 1	bellows_forge
-3	belly
+4	belly
 1	belly_drop
 2	belly_flop
 3	belly_flop_end
@@ -10575,6 +10594,7 @@
 3	belly_flop_turn
 1	belly_roll
 4	belly_slam
+1	belly_slide
 3	below
 1	below.
 15	benstitans
@@ -10873,7 +10893,7 @@
 1	boar_hurt
 1	bob
 23	bod
-414	body
+416	body
 1	body 
 1	body.
 7	body2
@@ -10883,7 +10903,7 @@
 1	bodyGlowColor
 9	body_action
 9	body_flinch
-4	body_ice
+5	body_ice
 1	body_r1
 1	bodyfed1
 1	bodyicearmor
@@ -11023,6 +11043,7 @@
 1	boulder_field
 1	boulder_pond
 1	boulder_stomp
+1	boulder_uproot
 1	boulderroll
 5	bounce
 2	bounties
@@ -11572,12 +11593,12 @@
 2	chargeHit
 3	chargeLeft
 6	charge_end
-2	charge_run
+5	charge_run
 3	charge_running
 7	charge_start
 1	charge_stop
 1	charge_up
-1	charge_windup
+4	charge_windup
 1	chargebiped
 2	charged
 1	chargedbrave
@@ -11623,8 +11644,9 @@
 1	ches
 1	chesed
 2	chess
-51	chest
+54	chest
 2	chest_beat
+1	chest_puff
 1	chest_r1
 2	chestplate
 4	chests
@@ -11826,7 +11848,7 @@
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
 2	claw_lunge
 4	claw_rake
-1	claw_swipe
+2	claw_swipe
 1	claw_swipe_l
 2	clawattack
 1	clawdian
@@ -12570,7 +12592,7 @@
 3	deadgargo
 1	deal
 1	dear
-140	death
+141	death
 1	death count
 1	death.attack.mob
 1	death.sub
@@ -13195,6 +13217,7 @@
 1	dread.tense
 1	dread_hallucination_sounds
 3	dream
+1	dream_bubbles
 2	dream_dunes
 1	dream_fire
 1	dream_fire_base_blocks
@@ -14921,7 +14944,7 @@
 2	fz
 6	g
 1	g2g
-3	g_
+4	g_
 2	g_alert
 3	g_back
 1	g_bite_low
@@ -15023,6 +15046,7 @@
 6	g_read
 1	g_rear_slam
 11	g_rest_down
+1	g_run
 1	g_shake_water
 4	g_sleep
 1	g_sonic_reel
@@ -15054,6 +15078,7 @@
 1	g_victory
 2	g_wade
 1	g_wake
+1	g_walk
 49	gael
 8	gael2
 3	gael3
@@ -15355,6 +15380,7 @@
 1	gets
 1	gettin
 1	getting
+1	geyser_burst
 3	geysers
 1	gft
 1	gg
@@ -16603,7 +16629,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-988	head
+993	head
 2	head_
 30	head_anchor
 33	head_break
@@ -16878,7 +16904,7 @@
 1	hind_kick
 1	hind_left
 2	hind_left_leg
-5	hind_legs
+6	hind_legs
 1	hind_right
 3	hind_right_leg
 1	hind_shank_l
@@ -16889,9 +16915,10 @@
 3	hint
 1	hints
 158	hip
-7	hip_check
+10	hip_check
 1	hip_r1
 1	hip_r2
+1	hip_surge
 24	hips
 2	his
 1	his attacks or their damage.
@@ -16974,9 +17001,9 @@
 1	hoof_strike
 5	hook
 5	hop
-11	hop_back
-8	hop_l
-8	hop_r
+13	hop_back
+11	hop_l
+11	hop_r
 1	horizon
 3	horizon_dive
 2	horizon_impact
@@ -16987,6 +17014,7 @@
 2	hornR
 3	horn_call
 9	horn_lift
+1	horn_toss
 1	horned_viper
 1	horseman
 12	host
@@ -17298,6 +17326,7 @@
 1	ice_shard_particle
 1	ice_shards
 7	ice_spike
+1	ice_spike_line
 1	ice_spike_marker
 2	ice_spikes
 1	ice_wall
@@ -17324,7 +17353,7 @@
 1	identify this item
 3	idiot
 1	idk
-218	idle
+219	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -18403,7 +18432,7 @@
 2	left_bite
 9	left_blade
 3	left_breath
-118	left_claw
+119	left_claw
 6	left_claw_break
 18	left_claw_flinch
 18	left_claw_stagger
@@ -18436,7 +18465,7 @@
 2	left_horn2
 8	left_item
 345	left_knee
-437	left_leg
+438	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -20493,9 +20522,9 @@
 5	nearest
 1	nearly
 1	nearly all
-452	neck
+453	neck
 279	neck1
-114	neck2
+115	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -21355,7 +21384,7 @@
 1	pearls
 1	peckish
 2	peel
-40	pelvis
+43	pelvis
 6	pendingDay
 4	penitent
 1	peony
@@ -21742,6 +21771,7 @@
 2	psst
 1	psychic
 1	pudding
+1	puff_burst
 1	pufferfish
 5	pull
 1	pull out
@@ -21823,6 +21853,7 @@
 9	quiet
 1	quiet down
 1	quill_call
+1	quill_storm
 2	quill_volley
 1	quills
 1	quint
@@ -22010,7 +22041,7 @@
 4	reap_right
 1	reaper_descent
 7	rear
-1	rear_crash
+2	rear_crash
 2	rear_slam
 1	rebirth
 2	rebuild
@@ -22325,7 +22356,7 @@
 1	right_bite,left_bite,headbutt_left,headbutt_right,hip_check,left_back_kick,right_back_kick,left_tail_swipe,right_tail_swipe,tail_sweep,jump_attack,fire,sneeze,slime_sneeze,roar
 13	right_blade
 3	right_breath
-121	right_claw
+122	right_claw
 6	right_claw_break
 18	right_claw_flinch
 18	right_claw_stagger
@@ -22360,7 +22391,7 @@
 2	right_horn2
 49	right_item
 345	right_knee
-425	right_leg
+426	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3
@@ -22464,6 +22495,7 @@
 1	ripen
 6	riposte
 1	riptide
+1	riptide_spin
 16	rise
 1	rise>~roll
 4	rise>~turn
@@ -22611,6 +22643,7 @@
 1	roomtool
 71	root
 2	root2
+2	root_fling
 4	root_skeleton
 3	root_skeleton2
 2	root_snare
@@ -22669,7 +22702,7 @@
 1	rules
 1	rumble_smoke
 1	rumour_
-45	run
+43	run
 1	run along
 2	run charge attack
 1	run_end
@@ -23051,7 +23084,7 @@
 6	shed
 1	sheep
 1	sheild
-8	shell
+9	shell
 1	shell_
 2	shell_radius
 2	shelter
@@ -23502,6 +23535,7 @@
 1	sleeping_state
 1	slick_catacomb_stone
 8	slide
+1	slide_windup
 2	slider
 1	slider, and scaled by Master volume only. 0 disables boss music.
 6	slim
@@ -23607,6 +23641,7 @@
 1	snow_pounce
 2	snow_queen
 1	snow_spotters
+1	snow_trample
 1	snowball
 1	snowball_roll
 1	snowflake_hand_particle
@@ -24199,7 +24234,7 @@
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
-63	stomp
+64	stomp
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
@@ -24555,7 +24590,7 @@
 1	tag that
 1	tagging
 5	tags
-437	tail
+438	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -24621,7 +24656,7 @@
 6	tail_sweep_l
 6	tail_sweep_r
 48	tail_tip
-5	tail_whip
+6	tail_whip
 1	tailfin1
 1	tailfin2
 11	tails
@@ -26130,6 +26165,8 @@
 2	turquoise
 2	tusk
 1	tusk_gore
+1	tusk_sweep
+2	tusk_toss
 7	tusks
 3	twelve
 4	twelve_hours
@@ -27461,7 +27498,7 @@
 4	zealot
 1	zigzag
 1	zilla
-7	zinogre
+5	zinogre
 2	zinogre.animation.json
 2	zinogre.geo.json
 1	zinogre_enraged

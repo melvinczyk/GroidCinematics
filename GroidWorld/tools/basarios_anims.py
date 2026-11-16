@@ -36,7 +36,7 @@ LEGS = [br.Leg('lh', ['leftleg', 'lowerleftleg', 'leftfoot'], 'l', 'hind', 'ik',
 N = br.Beast(GEO, 1.0, LEGS, 'body', 'chest', ['neck', 'neck2'], 'head', 'mouth', ['tail', 'tail_b', 'tail2', 'tail2_b'], pelvis='pelvis')
 SWAP = {'lh': 'rh', 'wl': 'wr'}
 
-WALK = 1.6   # a heavy rock wyvern: slow (owner: only agile beasts and T-rex types run fast)
+WALK = 1.3   # a heavy rock wyvern: slow (owner: only agile beasts and T-rex types run fast)
 WALK_SEQ = {'lh': 0.0, 'rh': 0.5}
 RUN_SEQ = {'lh': 0.0, 'rh': 0.5}
 
@@ -226,8 +226,8 @@ def movement():
     m['walk'] = gait(1.4, WALK, 0.62, 7, WALK_SEQ, drop=4, bob=1.0, roll=3, head_low=-6, tail_amp=5, tail_lift=3, spine=5)
     m['g_prowl'] = gait(1.4, WALK * 0.85, 0.62, 7, WALK_SEQ, drop=4, bob=0.8, roll=2, head_low=2, tail_amp=3, tail_lift=-1, spine=3)   # the walk's own build, slower
     m['g_trot'] = gait(1.0, WALK * 1.8, 0.5, 9, WALK_SEQ, drop=2, lean=3, bob=1.6, roll=3, head_low=0, tail_amp=3, tail_lift=5, spine=3, wamp=5)
-    m['g_gallop'] = gait(0.9, 5.0, 0.45, 10, RUN_SEQ, drop=2, lean=7, bob=2.4, roll=2, head_low=8, tail_amp=2, tail_lift=8, flex=8, wopen=0.35, wamp=7)
-    m['run'] = gait(0.75, 6.5, 0.4, 10, RUN_SEQ, drop=2, lean=10, bob=3.0, roll=1.5, head_low=12, tail_amp=1.5, tail_lift=10, flex=12, wopen=0.7, wamp=9)
+    m['g_gallop'] = gait(0.9, 3.8, 0.45, 10, RUN_SEQ, drop=2, lean=7, bob=2.4, roll=2, head_low=8, tail_amp=2, tail_lift=8, flex=8, wopen=0.35, wamp=7)
+    m['run'] = gait(0.75, 5.0, 0.4, 10, RUN_SEQ, drop=2, lean=10, bob=3.0, roll=1.5, head_low=12, tail_amp=1.5, tail_lift=10, flex=12, wopen=0.7, wamp=9)
     m['sprint'] = m['run']
     m['g_back'] = gait(1.4, WALK * 0.85, 0.62, 7, WALK_SEQ, back=True, drop=3, bob=0.8, roll=2, head_low=4, tail_amp=4, tail_lift=3, wopen=0.15)
     for name, d in (('g_strafe_l', -1), ('g_strafe_r', 1)):   # a blind thing side-stepping: low, the neck wavering after the sound it circles

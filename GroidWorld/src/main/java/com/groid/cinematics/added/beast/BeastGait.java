@@ -69,6 +69,15 @@ public final class BeastGait {
         GAITS.put(c, new Gait("idle", "walk", walk, walkLen, run > 0 ? "run" : null, run, runLen, "death", chase, gen ? "" : null));
     }
 
+    /**
+     * GROID 0.269: its regenerated gaits (g_walk, g_run: tools/regen_beast.py, the fixed library, beast_fidelity 0 FAIL) on the mod's own idle and death.
+     * Speeds are the ones each gait was generated for (blocks a second at BeastScale.K 1.0), set by character (docs/beasts/PITFALLS.md P19);
+     * chase = run / 0.55 (chase() reads ~0.55x low).
+     */
+    private static void gen(Class<?> c, String p, double walk, double walkLen, double run, double runLen) {
+        GAITS.put(c, new Gait(p + "idle", p + "g_walk", walk, walkLen, run > 0 ? p + "g_run" : null, run, runLen, p + "death", run > 0 ? run / 0.55 : walk * 2, p));
+    }
+
     private static void um(Class<?> c, String n, double walk, double walkLen, String run, double runSpeed, double runLen, double chase) {
         String p = "animation." + n + ".";
         GAITS.put(c, new Gait(p + "idle", p + "walk", walk, walkLen, run == null ? null : p + run, runSpeed, runLen, null, chase, p));
@@ -99,8 +108,21 @@ public final class BeastGait {
         m3h(KhezuEntity.class, 1.69, 2.5833, 0, 0, 20.0, true);   // the mod's Khezu has no run
         // GROID 0.269: the eight re-rigged beasts move on the mod's own idle, walk and run again (tools/restore_base_clips.py); the speeds above are
         // those clips' (tools/beast_gait.py at K 1.0, as 0.255 measured them); chase (the character speed) unchanged. docs/beasts/BASE_CLIPS.md
-        originalGait(ArzurosEntity.class, BariothEntity.class, BasariosEntity.class, BlangongaEntity.class, KhezuEntity.class, NargacugaEntity.class,
-                TetsucabraEntity.class, UragaanEntity.class);
+        // GROID 0.269: every re-rigged beast regenerated with the fixed library (0 FAIL on tools/beast_fidelity.py) moves on its OWN tuned gaits again, under
+        // new names (the mod's walk/run stay untouched beside them), at character speeds: a bear lumbers, the cats and the T-rex types are fast, Uragaan
+        // walks slowly and rolls (UragaanRoll), the boars and Rhenokaika charge. Measured: the speed each gait was generated at, its clip length.
+        gen(ArzurosEntity.class, "", 1.8, 0.9574, 6.5, 0.5463);
+        gen(BariothEntity.class, "", 3.0, 0.8515, 13.0, 0.4);
+        gen(BasariosEntity.class, "", 1.3, 1.4, 5.0, 0.7299);
+        gen(BlangongaEntity.class, "", 2.4, 0.7659, 10.0, 0.4167);
+        gen(KhezuEntity.class, "", 1.5, 1.5819, 4.5, 0.7);
+        gen(NargacugaEntity.class, "", 3.0, 1.2387, 13.0, 0.36);
+        gen(TetsucabraEntity.class, "", 1.8, 1.3729, 7.0, 0.4801);
+        gen(UragaanEntity.class, "", 1.1, 1.8, 3.5, 0.8);
+        gen(ZamtriosEntity.class, "", 1.6, 1.5, 6.0, 0.6);
+        gen(RhenokaikaEntity.class, "", 1.6, 1.3801, 8.0, 0.5);
+        gen(BulldromeEntity.class, "", 2.0, 1.0014, 9.0, 0.4);
+        gen(BullfangoEntity.class, "", 2.2, 0.6069, 9.0, 0.2882);
         GAITS.put(DeepSeaSomnacanthEntity.class, new Gait("idle", "swim", 0, 1.5, null, 0, 0, "death", 0, null));   // a swimmer like the Plesioth
         GAITS.put(PlesiothEntity.class, new Gait("idle", "swim", 0, 3.0, null, 0, 0, "death", 0, null));   // a swimmer: its own predicate and move control
         um(AnjanathEntity.class, "anjanath", 1.8, 2.0, "sprint", 4.91, 1.0, 6.0);
@@ -112,8 +134,9 @@ public final class BeastGait {
         um(RathalosEntity.class, "rathalos", 2.46, 2.0, "sprint", 4.91, 1.0, 6.0);
         // GROID 0.256: its own IK set (tools/zinogre_anims.py) at its drawn 1.4: walk 2.2 over 1.4 s, a 13 b/s rotary gallop over 0.42 s; chase
         // 23.5 asks chase() for a real ~13 (it reads 0.55x low: ANIMATION_STYLE 10.4). Stygian is drawn 1.45: the same clips cover 1.036x the ground
-        um(ZinogreEntity.class, "zinogre", 2.2, 1.4, "run", 13.0, 0.42, 23.5);
-        um(StygianZinogreEntity.class, "zinogre", 2.28, 1.4, "run", 13.46, 0.42, 24.0);
+        // GROID 0.269: regenerated with the fixed library (its body sat 3.5-9 px low): g_walk / g_run, the UM's own idle back, a death into its own sleep pose
+        gen(ZinogreEntity.class, "animation.zinogre.", 2.2, 1.4, 13.0, 0.42);
+        gen(StygianZinogreEntity.class, "animation.zinogre.", 2.28, 1.4, 13.46, 0.42);
         // MHEF and Dinosauria (added/mhef): their own walk and run, the generated trot, turns, steps and idles (prefix "")
         // GROID 0.252: its own IK walk and run on the re-rigged model (tools/anjanath_anims.py measures them: walk 2.5, run 7.25 blocks a second)
         GAITS.put(com.groid.cinematics.added.mhef.MhefAnjanath.class, new Gait("idle", "walk", 1.43, 2.4, "run", 7.43, 0.75, "death", 23.5, ""));
@@ -525,6 +548,7 @@ public final class BeastGait {
             if (n == null) return false;
             if (stride(n)) return true;
             String c = n.substring(n.lastIndexOf('.') + 1).toLowerCase(java.util.Locale.ROOT);
+            if (c.startsWith("g_")) c = c.substring(2);   // GROID 0.269: the regenerated g_walk / g_run / g_sprint are the beast's walk and run
             return c.startsWith("walk") || c.startsWith("run") || c.startsWith("sprint") || c.startsWith("swim") || c.startsWith("charge_running");
         }
 

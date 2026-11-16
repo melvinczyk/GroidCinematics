@@ -19,11 +19,11 @@ LEGS = [br.Leg('lh', ['leftleg', 'lowerleftleg', 'leftfoot'], 'l', 'hind', 'ik',
         br.Leg('lf', ['leftarm', 'lowerleftarm', 'lefthand'], 'l', 'fore', 'ik', 'back'),
         br.Leg('rf', ['rightarm', 'lowerrightarm', 'righthand'], 'r', 'fore', 'ik', 'back')]
 N = br.Beast(GEO, 1.0, LEGS, 'body', 'chest', ['neck', 'neck2'], 'head', 'jaw', ['tail', 'tail2'], pelvis='pelvis')
-N.base_crouch = 4   # px: the legs are never fully straight (a straight leg is an IK singularity: a small lift swings the short thigh 60 degrees in one key)
+# N.base_crouch removed 0.269: no default crouch (BASE_CLIPS.md); ik() keeps legs off the straight singularity
 SWAP = {'lh': 'rh', 'lf': 'rf'}
 FX = ['specialfx1', 'specialfx2', 'specialfx3']   # the source's ground patch, claw slashes and falling shards
 
-WALK = 2.6   # an agile snow ape: quicker than a bear (owner: speed is character)
+WALK = 2.4   # an agile snow ape: quicker than a bear (owner: speed is character)
 WALK_SEQ = {'lh': 0.0, 'lf': 0.25, 'rh': 0.5, 'rf': 0.75}      # a cat's lateral walk
 TROT_SEQ = {'lh': 0.0, 'rf': 0.0, 'rh': 0.5, 'lf': 0.5}
 GALLOP_SEQ = {'lh': 0.0, 'rh': 0.1, 'rf': 0.45, 'lf': 0.55}    # rotary
