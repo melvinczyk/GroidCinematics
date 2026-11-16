@@ -127,7 +127,7 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.SARCOPHAGUS_BEARER.get(), c -> new KinRenderer<>(c, "sarcophagus_bearer", 1.1f, 0.6f, false));
         e.registerEntityRenderer(KinFoes.SARCOPHAGUS_CRAB.get(), c -> new KinRenderer<>(c, "sarcophagus_crab", 1.0f, 1.6f, true));
         e.registerEntityRenderer(KinFoes.PATINA_WARDEN.get(), c -> new KinRenderer<>(c, "patina_warden", 1.1f, 1.4f, true));
-        e.registerEntityRenderer(KinFoes.COPPERSMITH.get(), c -> new KinRenderer<>(c, "coppersmith", 1.0f, 0.5f, true));
+        e.registerEntityRenderer(KinFoes.COPPERSMITH.get(), c -> new KinRenderer<>(c, "coppersmith", 1.0f, 0.5f, false));
         e.registerEntityRenderer(KinFoes.COIL_WISP.get(), c -> new KinRenderer<>(c, "coil_wisp", 1.6f, 0.3f, true));
         e.registerEntityRenderer(KinFoes.VERDIGRIS_MITE.get(), c -> new KinRenderer<>(c, "verdigris_mite", 1.0f, 0.3f, false));
         e.registerEntityRenderer(KinFoes.ROD_SENTRY.get(), c -> new KinRenderer<>(c, "rod_sentry", 1.0f, 0.6f, true));
