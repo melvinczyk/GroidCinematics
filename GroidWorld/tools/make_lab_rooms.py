@@ -3,15 +3,15 @@
     python tools/make_lab_rooms.py [room ...] [--dry] [--wire]          (from GroidWorld/; the pieces in tools/refs/travel72/, copied from the jar)
 
 The lab's six pieces (the dome and its two ring galleries, the cross floor over them, the hallway, the lift, the radiation room, the magic room
-and the lava pit under the dome) are cut into rooms (a box of a piece) and each stands in a cave of the set's rock (tools/cave_wrap.py), as the
-other huge ports do (make_cave_ports.py). Which set gets which cut:
+and the lava pit under the dome) are cut into rooms (a box of a piece) and each piece IS its room (tools/cave_wrap.enclose): its own shell in the set's rock, the space
+round it filled, the doorways tunnels straight in (the owner, 2026-11-16: never a box with the structure standing in it). Which set gets which cut:
 
 - **Toxic Caves**: the radiation room, the hallway, the lift, the dome's galleries: reskinned toward the set (deepslate -> radrock, basalt ->
   cinder and scrap, the shell's outer skin gone), waste spilled where water stood. The lava pit is Zaevorath's arena (make_zaevorath_arena.py).
 - **Ancient Keep**: the magic room (a sculk-eaten deepslate archive) and the dome's core and cross floor (deepslate and basalt halls): kept in
   their own deepslate, which is the Keep's stone; only the foreign blocks change.
 
-The source's shell (cataclysm:dungeon_block, the dome's unbreakable outer skin) becomes air: the cave is the room's skin. Spawners, traps,
+The source's shell (cataclysm:dungeon_block, the dome's unbreakable outer skin) is kept as the room's wall, in the set's rock. Spawners, traps,
 loot and the mod's computer go (the delve spawns and pays). docs/delve/SETS.md, "The Ancient Laboratory".
 """
 import argparse, copy, os, sys
@@ -61,7 +61,7 @@ STAIRS_LIKE = ("_stairs", "_slab", "_wall")
 def remap(n, p, table):
     """One source block in the set's blocks (None: air)."""
     ns, _, base = n.partition(":")
-    if base == "dungeon_block": return None                          # the dome's unbreakable skin: the cave is the skin now
+    if base == "dungeon_block": return cave_wrap.SHELL, {}             # the dome's unbreakable skin: the room's own wall, in the set's rock (cave_wrap.enclose)
     if ns not in ("minecraft", "alexscaves", "cataclysm"):
         if n not in FOREIGN or FOREIGN[n] is None: return None
         t = FOREIGN[n]
@@ -105,34 +105,34 @@ def load(rel, box, table):
 D = "ancient_lab_main"
 ROOMS = {
     # --- Toxic Caves ---
-    "lab_radiation_hall": ("toxic", [("lab_radiation_room", None, (0, 0))], dict(pad=6, head=4)),
-    "lab_tank_wing": ("toxic", [("lab_radiation_room", (0, 0, 0, 28, 22, 52), (0, 0))], dict(pad=6, head=4)),
-    "lab_vat_wing": ("toxic", [("lab_radiation_room", (24, 0, 0, 52, 22, 52), (0, 0))], dict(pad=6, head=4)),
-    "lab_hallway": ("toxic", [("lab_hallway", None, (0, 0))], dict(pad=5, head=4)),
-    "lab_lift_upper": ("toxic", [("upside_lift", (0, 0, 0, 27, 13, 29), (0, 0))], dict(pad=5, head=4)),
-    "lab_lift_lower": ("toxic", [("upside_lift", (0, 0, 28, 27, 13, 57), (0, 0))], dict(pad=5, head=4)),
-    "lab_gallery_north": ("toxic", [(D, (14, 0, 0, 88, 26, 30), (0, 0))], dict(pad=6, head=4)),
-    "lab_gallery_south": ("toxic", [(D, (14, 0, 72, 88, 26, 102), (0, 0))], dict(pad=6, head=4)),
-    "lab_gallery_east": ("toxic", [(D, (72, 0, 14, 102, 26, 88), (0, 0))], dict(pad=6, head=4)),
-    "lab_entry_wing": ("toxic", [(D, (0, 0, 14, 30, 26, 88), (0, 0))], dict(pad=6, head=4)),
-    "lab_twin_lifts": ("toxic", [("upside_lift", None, (0, 0)), ("lab_hallway", (0, 0, 0, 35, 12, 26), (32, 14))], dict(pad=6, head=4)),
+    "lab_radiation_hall": ("toxic", [("lab_radiation_room", None, (0, 0))], dict()),
+    "lab_tank_wing": ("toxic", [("lab_radiation_room", (0, 0, 0, 28, 22, 52), (0, 0))], dict()),
+    "lab_vat_wing": ("toxic", [("lab_radiation_room", (24, 0, 0, 52, 22, 52), (0, 0))], dict()),
+    "lab_hallway": ("toxic", [("lab_hallway", None, (0, 0))], dict()),
+    "lab_lift_upper": ("toxic", [("upside_lift", (0, 0, 0, 27, 13, 29), (0, 0))], dict()),
+    "lab_lift_lower": ("toxic", [("upside_lift", (0, 0, 28, 27, 13, 57), (0, 0))], dict()),
+    "lab_gallery_north": ("toxic", [(D, (14, 0, 0, 88, 26, 30), (0, 0))], dict()),
+    "lab_gallery_south": ("toxic", [(D, (14, 0, 72, 88, 26, 102), (0, 0))], dict()),
+    "lab_gallery_east": ("toxic", [(D, (72, 0, 14, 102, 26, 88), (0, 0))], dict()),
+    "lab_entry_wing": ("toxic", [(D, (0, 0, 14, 30, 26, 88), (0, 0))], dict()),
+    "lab_twin_lifts": ("toxic", [("upside_lift", None, (0, 0)), ("lab_hallway", (0, 0, 0, 35, 12, 26), (32, 14))], dict()),
     # Zaevorath's arena (the Toxic Caves' boss room and its Memory Hall memory): the lava pit under the dome, its island and gantries
-    "zaevorath_lab": ("toxic", [("lab_lava_pit", None, (0, 0))], dict(pad=4, head=16)),
+    "zaevorath_lab": ("toxic", [("lab_lava_pit", None, (0, 0))], dict()),
     # --- Ancient Keep (the lab's deepslate and sculk halls) ---
-    "sculk_archive": ("archaion", [("lab_magic_room", None, (0, 0))], dict(pad=6, head=4)),
-    "sculk_archive_east": ("archaion", [("lab_magic_room", (24, 0, 0, 52, 23, 52), (0, 0))], dict(pad=6, head=4)),
-    "sculk_archive_west": ("archaion", [("lab_magic_room", (0, 0, 0, 28, 23, 52), (0, 0))], dict(pad=6, head=4)),
-    "deepslate_rotunda": ("archaion", [(D, (18, 0, 18, 84, 30, 84), (0, 0))], dict(pad=6, head=4)),
-    "deepslate_crossvault": ("archaion", [(D, (10, 26, 10, 92, 51, 92), (0, 0))], dict(pad=6, head=4)),
+    "sculk_archive": ("archaion", [("lab_magic_room", None, (0, 0))], dict()),
+    "sculk_archive_east": ("archaion", [("lab_magic_room", (24, 0, 0, 52, 23, 52), (0, 0))], dict()),
+    "sculk_archive_west": ("archaion", [("lab_magic_room", (0, 0, 0, 28, 23, 52), (0, 0))], dict()),
+    "deepslate_rotunda": ("archaion", [(D, (18, 0, 18, 84, 30, 84), (0, 0))], dict()),
+    "deepslate_crossvault": ("archaion", [(D, (10, 26, 10, 92, 51, 92), (0, 0))], dict()),
 }
 # toxic rooms that are big enough to be a set's hall (the flow's grand rooms) and those a miniboss holds
 KINDS = {
     "lab_radiation_hall": ["combat", "elite", "hall"], "lab_tank_wing": ["combat", "ambush", "explore"], "lab_vat_wing": ["combat", "treasure", "explore"],
     "lab_hallway": ["passage", "explore", "ambush"], "lab_lift_upper": ["combat", "explore", "rest"], "lab_lift_lower": ["combat", "ambush", "explore"],
     "lab_gallery_north": ["combat", "elite", "explore"], "lab_gallery_south": ["combat", "elite", "explore"], "lab_gallery_east": ["combat", "ambush", "elite"],
-    "lab_entry_wing": ["combat", "explore", "treasure"], "lab_twin_lifts": ["combat", "elite", "hall", "explore"],
+    "lab_entry_wing": ["combat", "explore", "treasure"], "lab_twin_lifts": ["elite", "hall", "explore"],
     "sculk_archive": ["combat", "elite", "hall"], "sculk_archive_east": ["combat", "treasure", "explore"], "sculk_archive_west": ["combat", "ambush", "explore"],
-    "deepslate_rotunda": ["combat", "elite", "hall", "nemesis"], "deepslate_crossvault": ["combat", "elite", "hall", "explore"],
+    "deepslate_rotunda": ["combat", "elite", "hall"], "deepslate_crossvault": ["elite", "hall", "explore"],
 }
 
 
@@ -143,7 +143,7 @@ def make(name, dry=False):
     cave = dict(S["cave"])
     if cave["lamp"] is None: cave["lamp"] = pal.lamp if isinstance(pal.lamp, str) else pal.lamp[0][0]
     table = TOXIC if set_ == "toxic" else {"gray_concrete": "polished_deepslate", "smooth_stone": "polished_deepslate"}
-    R = cave_wrap.wrap([(load(rel, box, table), xz) for rel, box, xz in items], cave, pal, seed=sum(map(ord, name)), **kw)
+    R = cave_wrap.enclose([(load(rel, box, table), xz) for rel, box, xz in items], cave, pal, seed=sum(map(ord, name)), **kw)   # the piece is the room: never a box round it
     K.reach_lofts(R, label=name)
     K.auto_markers(R)
     Walk = K.room_check.Walk

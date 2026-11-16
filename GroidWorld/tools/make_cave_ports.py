@@ -117,13 +117,13 @@ SETS = {
 # name: (set, [(ref, (x, z))], wrap keywords). The ones commented out did not belong to their set: make_grand_caverns.py replaced them
 # (the audit, docs/delve/GRAND_ROOMS.md).
 ROOMS = {
-    "prison_cavern": ("archaion", [("cftd/ancient_prison", (0, 0))], dict(pad=8, head=6, outcrops=14)),
+    "prison_cavern": ("archaion", [("cftd/ancient_prison", (0, 0))], dict(enclose=True)),
     # "fallen_castle": ("archaion", [("antarchy/fallen_kingdom_castle1", (0, 0))], dict(pad=10, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
-    "toreterror_arena": ("asterion", [("antarchy/toreterror_arena", (0, 0))], dict(pad=10, head=8)),
-    "basilisk_lair": ("asterion", [("antarchy/basilisk_lair", (0, 0))], dict(pad=10, head=8)),
+    "toreterror_arena": ("asterion", [("antarchy/toreterror_arena", (0, 0))], dict(enclose=True)),
+    "basilisk_lair": ("asterion", [("antarchy/basilisk_lair", (0, 0))], dict(enclose=True)),
     # "ancient_lab": ("toxic", [("travel/ancient_lab_main", (0, 0))], dict(pad=8, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     # "radiation_lab": ("toxic", [("travel/lab_radiation_room", (0, 0))], dict(pad=10, head=8)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
-    "copper_workshop": ("copper", [("morebosses/workshop6", (0, 0))], dict(pad=8, head=8)),
+    "copper_workshop": ("copper", [("morebosses/workshop6", (0, 0))], dict(enclose=True)),
     # "thunder_court": ("copper", [("thunder/thunder_court", (0, 0))], dict(pad=10, head=8)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     # not built: 28% of its floor is reachable on foot (its tower storeys and cellars are cut off from the cave); frost_pits and glacier_halls instead
     # "ice_sentinel_hold": ("frozen", [("eai/icesentineldungeon", (0, 0))], dict(pad=8, head=5)),
@@ -131,7 +131,7 @@ ROOMS = {
     "glacier_halls": ("frozen", [("epic/ice_room10", (0, 0)), ("epic/ice_room6", (60, 4)), ("epic/ice_room17", (28, 62))], dict(pad=10, head=6)),
     # "catacomb_maze": ("tomb", [("cftd/catacombs1", (0, 0))], dict(pad=8, head=10)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     # "sunken_library": ("tomb", [("cftd/ancient_library", (0, 0))], dict(pad=10, head=10)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
-    "ruined_prison": ("stone_labyrinth", [("antarchy/ruined_prison", (0, 0))], dict(pad=10, head=10)),
+    "ruined_prison": ("stone_labyrinth", [("antarchy/ruined_prison", (0, 0))], dict(enclose=True)),
     # "tower_ruins": ("stone_labyrinth", [("cftd/ancient_tower_ruins", (0, 0))], dict(pad=10, head=8, outcrops=16)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     # "artificer_works": ("magnetic", [("la/artificers_workshop_main_0", (0, 0))], dict(pad=8, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
     # "marble_forge": ("magnetic", [("cftd/marble_forge", (0, 0))], dict(pad=10, head=6)),   # replaced 2026-11-11 (docs/delve/GRAND_ROOMS.md)
@@ -148,7 +148,9 @@ def make(name, dry=False):
     pal = copy.copy(S["pal"]())
     cave = dict(S["cave"])
     if cave["lamp"] is None: cave["lamp"] = pal.lamp if isinstance(pal.lamp, str) else pal.lamp[0][0]
-    R = cave_wrap.wrap([(load(rel, set_), xz) for rel, xz in items], cave, pal, seed=sum(map(ord, name)), **kw)
+    kw = dict(kw)
+    how = cave_wrap.enclose if kw.pop("enclose", False) else cave_wrap.wrap      # enclose: an interior port IS its room, entered straight in (2026-11-16)
+    R = how([(load(rel, set_), xz) for rel, xz in items], cave, pal, seed=sum(map(ord, name)), **kw)
     K.reach_lofts(R, label=name)
     K.auto_markers(R)
     Walk = K.room_check.Walk

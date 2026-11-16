@@ -1118,8 +1118,7 @@
      "kinds": [
       "combat",
       "elite",
-      "hall",
-      "nemesis"
+      "hall"
      ]
     },
     {
@@ -1128,7 +1127,6 @@
      "weight": 7,
      "max": 1,
      "kinds": [
-      "combat",
       "elite",
       "hall",
       "explore"
@@ -2114,7 +2112,6 @@
       "elite",
       "ambush",
       "miniboss",
-      "nemesis",
       "hall",
       "explore"
      ]
@@ -3129,7 +3126,6 @@
      "weight": 7,
      "max": 1,
      "kinds": [
-      "combat",
       "elite",
       "hall",
       "explore"
@@ -7583,7 +7579,6 @@
       "combat",
       "elite",
       "ambush",
-      "miniboss",
       "hall",
       "explore"
      ]
