@@ -1085,7 +1085,6 @@
      "kinds": [
       "combat",
       "elite",
-      "miniboss",
       "hall"
      ]
     },
@@ -3022,7 +3021,6 @@
      "kinds": [
       "combat",
       "elite",
-      "miniboss",
       "hall"
      ]
     },
@@ -3111,7 +3109,7 @@
      "kinds": [
       "combat",
       "ambush",
-      "miniboss"
+      "elite"
      ]
     },
     {

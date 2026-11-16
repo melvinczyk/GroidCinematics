@@ -127,11 +127,11 @@ ROOMS = {
 }
 # toxic rooms that are big enough to be a set's hall (the flow's grand rooms) and those a miniboss holds
 KINDS = {
-    "lab_radiation_hall": ["combat", "elite", "miniboss", "hall"], "lab_tank_wing": ["combat", "ambush", "explore"], "lab_vat_wing": ["combat", "treasure", "explore"],
+    "lab_radiation_hall": ["combat", "elite", "hall"], "lab_tank_wing": ["combat", "ambush", "explore"], "lab_vat_wing": ["combat", "treasure", "explore"],
     "lab_hallway": ["passage", "explore", "ambush"], "lab_lift_upper": ["combat", "explore", "rest"], "lab_lift_lower": ["combat", "ambush", "explore"],
-    "lab_gallery_north": ["combat", "elite", "explore"], "lab_gallery_south": ["combat", "elite", "explore"], "lab_gallery_east": ["combat", "ambush", "miniboss"],
+    "lab_gallery_north": ["combat", "elite", "explore"], "lab_gallery_south": ["combat", "elite", "explore"], "lab_gallery_east": ["combat", "ambush", "elite"],
     "lab_entry_wing": ["combat", "explore", "treasure"], "lab_twin_lifts": ["combat", "elite", "hall", "explore"],
-    "sculk_archive": ["combat", "elite", "miniboss", "hall"], "sculk_archive_east": ["combat", "treasure", "explore"], "sculk_archive_west": ["combat", "ambush", "explore"],
+    "sculk_archive": ["combat", "elite", "hall"], "sculk_archive_east": ["combat", "treasure", "explore"], "sculk_archive_west": ["combat", "ambush", "explore"],
     "deepslate_rotunda": ["combat", "elite", "hall", "nemesis"], "deepslate_crossvault": ["combat", "elite", "hall", "explore"],
 }
 
