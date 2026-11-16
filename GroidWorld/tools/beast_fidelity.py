@@ -209,7 +209,7 @@ def channels(a):
 
 
 def gone(a, model):
-    """0.270: t -> True while the beast is hidden (its TOP bone, the root with the most descendants, at scale ~0: the `vis` control; Jyuratodus'
+    """0.271: t -> True while the beast is hidden (its TOP bone, the root with the most descendants, at scale ~0: the `vis` control; Jyuratodus'
     Mud Dive is gone under the mud): nothing is drawn then, so nothing is judged or lifted then. Prop bones' scales do not count."""
     roots = [n for n, b in model.bones.items() if b['parent'] is None]
     def under(n):
@@ -364,7 +364,7 @@ def run(fm, names=None, src_only=False):
         if LYING.search(k) and not mod_clip(name, k, S) and not k.startswith('g_get_up') and m['end'] is not None and m['end'] - ground > max(4.0, (cfloat or 0) + 1.0):
             bad.append('FLOAT body %.1f px above the ground at the end' % (m['end'] - ground))
         if STAND.match(k) and base_y is not None and body in model.bones:
-            dy = (body_y(model, a, body) - model.bones[body]['pivot'][1]) - (base_y - smodel.bones[body]['pivot'][1])   # 0.270: each pivot's drop from its own rest height (a re-pivoted body is not read as low, P36)
+            dy = (body_y(model, a, body) - model.bones[body]['pivot'][1]) - (base_y - smodel.bones[body]['pivot'][1])   # 0.271: each pivot's drop from its own rest height (a re-pivoted body is not read as low, P36)
             if dy < -3.0:
                 bad.append('LOW body %.1f px under the mod\'s idle' % dy)
         sn = snap(a) if STEPLOOP.match(k) else 0.0

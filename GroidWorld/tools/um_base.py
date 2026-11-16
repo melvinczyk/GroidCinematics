@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The shared generator of the Unnamed Monster beasts (0.270): Zinogre's movement, idles, reactions and Hunt acts (tools/zinogre_anims.py, the UM
+"""The shared generator of the Unnamed Monster beasts (0.271): Zinogre's movement, idles, reactions and Hunt acts (tools/zinogre_anims.py, the UM
 pilot), made from controls only, so one file serves every UM body plan (a quadruped or a two-legged wyvern). Each beast's generator
 (tools/<beast>_anims.py) calls setup() with its rig and speeds, adds its own attacks, and runs main().
 

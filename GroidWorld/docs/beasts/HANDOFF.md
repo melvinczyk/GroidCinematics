@@ -1,6 +1,6 @@
 # Handoff for the next session
 
-**2026-11-16 (0.270): all M3H and Unnamed Monster beasts pass the gate and are bridge-tested** (`UM_0270.md`, `PITFALLS.md` P35-P41). What is left is
+**2026-11-16 (0.271): all M3H and Unnamed Monster beasts pass the gate and are bridge-tested** (`UM_0271.md`, `PITFALLS.md` P35-P41). What is left is
 the owner's look at them in game, then the other engines (Torvosaurus, KOTM, Antarchy: `OVERHAUL_STATUS.md` "Also to do"). The rest of this file is
 the 0.268/0.269 history.
 

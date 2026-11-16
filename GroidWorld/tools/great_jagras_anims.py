@@ -30,7 +30,7 @@ N = br.Beast(GEO, 1.4, LEGS, 'body', 'chest', ['neck'], 'head', 'down_jaw', ['ta
 ub.setup(P=P, N=N, walk=2.2, run=8.0, jaw='down_jaw', old=ub.OLD_GENERIC)
 
 
-# (no belly swell: the mod never scales `inflation`, a cube hidden inside the belly; scaled, it poked out as a flat box. 0.270)
+# (no belly swell: the mod never scales `inflation`, a cube hidden inside the belly; scaled, it poked out as a flat box. 0.271)
 
 
 def attacks():

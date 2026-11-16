@@ -126,7 +126,7 @@ public final class BeastGait {
         GAITS.put(DeepSeaSomnacanthEntity.class, new Gait("idle", "swim", 0, 1.5, null, 0, 0, "death", 0, null));   // a swimmer like the Plesioth
         GAITS.put(PlesiothEntity.class, new Gait("idle", "swim", 0, 3.0, null, 0, 0, "death", 0, null));   // a swimmer: its own predicate and move control
         um(AnjanathEntity.class, "anjanath", 1.8, 2.0, "sprint", 4.91, 1.0, 6.0);
-        // GROID 0.270 (tools/um_base.py + tools/<beast>_anims.py, 0 FAIL on tools/beast_fidelity.py): re-rigged like Zinogre, their own gaits g_walk/g_run
+        // GROID 0.271 (tools/um_base.py + tools/<beast>_anims.py, 0 FAIL on tools/beast_fidelity.py): re-rigged like Zinogre, their own gaits g_walk/g_run
         // at character speeds (a brute and the mud fish lumber, the lizard lopes, the Great Girros darts); the mod's idle, walk and run stay beside them
         gen(BarrothEntity.class, "animation.barroth.", 1.6, 1.6, 7.0, 0.8);
         gen(JadeBarrothEntity.class, "animation.barroth.", 1.73, 1.6, 7.58, 0.8);   // the same clips, drawn 1.3 not 1.2

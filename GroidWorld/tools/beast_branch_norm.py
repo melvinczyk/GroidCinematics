@@ -89,7 +89,7 @@ def norm_channel(ch):
     lists = [v for k in keys for v in vecs(ch[k])] if keys else vecs(ch)
     if not lists:
         return 0
-    first = (vecs(ch[keys[0]]) or lists)[0] if keys else lists[0]   # 0.270: a first key that is not a vector (UM: a bare number)
+    first = (vecs(ch[keys[0]]) or lists)[0] if keys else lists[0]   # 0.271: a first key that is not a vector (UM: a bare number)
     moved = 0
     for a in range(3):
         if not isinstance(first[a], (int, float)):

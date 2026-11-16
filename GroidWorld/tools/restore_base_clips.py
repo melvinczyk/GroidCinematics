@@ -54,7 +54,7 @@ def down_set(A, death, tail_amp=8.0):
         if ch != 'rotation':
             return v
         w = 2 * math.pi * t / 2.4
-        env = math.sin(math.pi * t / 2.4) ** 2   # 0.270: the paddle eases to nothing at the loop's ends, so the held pose IS the death's (Barroth's folded legs, already
+        env = math.sin(math.pi * t / 2.4) ** 2   # 0.271: the paddle eases to nothing at the loop's ends, so the held pose IS the death's (Barroth's folded legs, already
         # through the floor in the mod's own lying pose, were pushed deeper at the end frames and the lift floated the body 7.7 px)
         side = 1 if b.lower().startswith('left') or '_l' in b.lower() else -1
         if LEGS.search(b):
@@ -195,7 +195,7 @@ def restore(model, check=False):
             out.append('death from the mod\'s sleep')
         if 'death' in A:
             down_set(A, A['death'])
-            # 0.270: a lying pose with the tail rolled turns a sideways sweep into a downward one (Barroth's tail went 23 px into the floor): the
+            # 0.271: a lying pose with the tail rolled turns a sideways sweep into a downward one (Barroth's tail went 23 px into the floor): the
             # sweep that stays out of the ground (as deep as the death's own pose, +1 px), or none
             gm = bf.Model(geo)
             g0 = gm.lows(({}, {}), 0, set())[0]

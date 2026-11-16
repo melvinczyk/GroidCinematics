@@ -1037,7 +1037,7 @@ def idles2():
 
     def hiss(c, t, p):      # fight: flat low, jaw wide, blades half out, a rattle of the tail spikes
         h = ease_keys([(0, 0), (0.4, 1), (2.4, 1), (2.9, 0)], t)
-        br.stand(N, c, t, crouch=3 * h, lean=1 * h, arch=10 * h, bend=12 * h)   # 0.270: arch 24 drove the head 29 px into the ground: thrust out, not down (PITFALLS P3)
+        br.stand(N, c, t, crouch=3 * h, lean=1 * h, arch=10 * h, bend=12 * h)   # 0.271: arch 24 drove the head 29 px into the ground: thrust out, not down (PITFALLS P3)
         blades(c, t, 26 * h)
         c.add('jaw', 'rotation', t, 0, 50 * h + 3 * math.sin(2 * math.pi * 9 * t) * h)
         br.look(N, c, t, 0, -16 * h)

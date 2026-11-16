@@ -27,10 +27,10 @@ import static com.groid.cinematics.added.m3h.M3hFx.thud;
 import static com.groid.cinematics.added.m3h.M3hFx.toTarget;
 
 /**
- * GROID 0.270: the signature moves of the Unnamed Monster beasts overhauled after Zinogre (Great Jagras, Great Girros, Barroth and Jade Barroth,
+ * GROID 0.271: the signature moves of the Unnamed Monster beasts overhauled after Zinogre (Great Jagras, Great Girros, Barroth and Jade Barroth,
  * Jyuratodus): real props from the game's own blocks ({@link BlockProp}: stone pillars, hurled boulders, slime globs, mud geysers), not drawn effects.
  * Their clips: tools/um_base.py and tools/&lt;beast&gt;_anims.py; their kits: BeastKits (the mod's own moves stay and keep running).
- * docs/beasts/UM_0270.md.
+ * docs/beasts/UM_0271.md.
  */
 public final class UmNewMoves {
     private UmNewMoves() {}

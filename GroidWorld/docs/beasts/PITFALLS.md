@@ -169,7 +169,7 @@ busy path (`UragaanROARProcedure.roll`, `BariothROARProcedure.fly`), or drive th
 
 **P25. Reused moves.** Every beast's additions are its own, in the mod's style; the mod's own attacks stay. One move per idea.
 
-## Pitfalls found on the Unnamed Monster beasts (0.270)
+## Pitfalls found on the Unnamed Monster beasts (0.271)
 
 **P35. Retarget mirrored y/z turns and x shifts.** Cause: `beastrig._local` used GeckoLib's signs (-x, -y, +z, translate -px) in the file's own,
 unflipped frame; seen there GeckoLib is (-x, +y, -z, translate +px). Side-plane x turns were right, so the M3H beasts barely showed it; Barroth's

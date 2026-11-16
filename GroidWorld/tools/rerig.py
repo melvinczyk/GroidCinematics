@@ -718,7 +718,7 @@ def somnacanth(check):
             g.save()
 
 
-# ---- 0.270: the Unnamed Monster beasts (Zinogre is the pilot: zinogre() above). Same rig as every beast: a three-piece spine (chest: shoulders,
+# ---- 0.271: the Unnamed Monster beasts (Zinogre is the pilot: zinogre() above). Same rig as every beast: a three-piece spine (chest: shoulders,
 # fore limbs, neck; body: the waist; pelvis: hips, hind legs, tail), the head on a neck chain, every limb riding the spine (the mod hung them off the root).
 
 def _um(model):
