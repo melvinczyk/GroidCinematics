@@ -807,7 +807,7 @@
 1	 × 
 1	 • 
 1	 → 
-10	!
+11	!
 1	! ALMOST THERE!
 1	! FINISH IT!
 1	! GO GO GO!
@@ -6659,6 +6659,7 @@
 1	The Leviathan: the Awakening (an Abyssal Sacrifice on an Altar of Abyss, or it joining the world).
 1	The Lord of Gehinnom
 1	The Luxtructosaurus: the Bone King Wakes (summoned at a volcano, or any other way), the Mountain Speaks (its enrage roar), the Bone King Falls (death).
+1	The Magpie Drone snatched your 
 1	The Mark is gone.
 1	The Mark weakens (
 1	The Mech Monstrosity rises.
@@ -7547,6 +7548,7 @@
 1	Your things are 
 1	Your things are about to vanish. They're %s. Run.
 1	Your things are right here
+1	Your weapon snaps back to you.
 1	Yours is the better listener, then.
 1	Yours looks tired.
 19	Z
@@ -11427,7 +11429,7 @@
 1	carrie
 5	carried
 1	carried_dead
-7	carry
+8	carry
 1	carry on
 1	carry's
 1	cartographer
@@ -12970,7 +12972,7 @@
 2	dist
 2	distance
 2	distortion_orb
-23	dive
+25	dive
 1	dive_bite
 4	dive_bomb
 2	dive_bomb_end
@@ -14022,7 +14024,7 @@
 1	error: no world yet
 1	error: scene 
 1	error: unknown command 
-1	erupt
+5	erupt
 1	erupt>hold
 1	erupt>~vent
 8	eruption
@@ -14450,6 +14452,7 @@
 1	fern
 1	ferocity
 4	ferral
+2	ferro_spiker
 2	ferrous_hound
 1	ferrous_wall
 1	festive
@@ -17380,7 +17383,7 @@
 1	identify this item
 3	idiot
 1	idk
-219	idle
+221	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -18319,7 +18322,7 @@
 1	laser_ready
 1	laser_volley
 1	lasers
-1	lash
+3	lash
 1	lash,gust,slam
 2	lash>~hold
 9	last
@@ -19306,6 +19309,7 @@
 3	magnetic_ring2
 2	magnetic_ring3
 2	magnitude
+2	magpie_drone
 2	mah
 2	mai
 3	mail
@@ -23646,7 +23650,7 @@
 1	snap a picture
 1	snap_bud
 2	snare
-8	snatch
+10	snatch
 1	snd
 1	sneak
 1	sneak + right-click
@@ -24471,6 +24475,7 @@
 1	sundae
 1	sunder
 1	sunflower
+1	sunk
 1	sunken_temple
 2	sunlight_spear_miracle
 1	sunny
@@ -26662,7 +26667,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-91	walk
+92	walk
 1	walk1
 3	walk2
 1	walk_P2

@@ -79,6 +79,8 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<LodestoneShulker>> LODESTONE_SHULKER = add("lodestone_shulker", LodestoneShulker::new, 1.0f, 1.0f, LodestoneShulker::attributes);
     public static final RegistryObject<EntityType<FerrousHound>> FERROUS_HOUND = add("ferrous_hound", FerrousHound::new, 0.7f, 0.9f, FerrousHound::attributes);
     public static final RegistryObject<EntityType<ObserverArray>> OBSERVER_ARRAY = add("observer_array", ObserverArray::new, 2.6f, 4.0f, ObserverArray::attributes);
+    public static final RegistryObject<EntityType<MagpieDrone>> MAGPIE_DRONE = add("magpie_drone", MagpieDrone::new, 0.7f, 0.8f, MagpieDrone::attributes);
+    public static final RegistryObject<EntityType<FerroSpiker>> FERRO_SPIKER = add("ferro_spiker", FerroSpiker::new, 1.1f, 0.7f, FerroSpiker::attributes);
 
     // ---- wave 3c: ports (tools/port_kin.py), the sources' own models ----
     public static final RegistryObject<EntityType<CopperReanimate>> COPPER_REANIMATE = add("copper_reanimate", CopperReanimate::new, 1.4f, 2.2f, CopperReanimate::attributes);

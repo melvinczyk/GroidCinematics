@@ -70,3 +70,46 @@ def lensimg(h, w, ramp):
             img[y, x] = (*GALENA[1], 1.0) if edge else (*ramp[-2 if (x + y) < (w + h) / 2 else -4], 2.0)
     if h >= 4 and w >= 4: img[1, 1] = (*ramp[-1], 2.0); img[h // 2, w // 2] = (*GALENA[0], 2.0)
     return img
+
+
+def old_bones(ident):
+    """The old rig as BONES (pivots in core coords, rest rotations kept as file angles) for a host whose bones carry rotations."""
+    import json
+    g = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src", "main", "resources",
+                                    "assets", "groidcinematics", "geo", "delve", ident + ".geo.json")))["minecraft:geometry"][0]
+    return {b["name"]: (b.get("parent"), (b["pivot"][0], b["pivot"][1], -b["pivot"][2]), b.get("rotation")) for b in g["bones"]}
+
+
+def rest(P, bones):
+    """For previews: pose parts built in their bones' unrotated frames by the bones' rest rotations (own first, then the parents')."""
+    from geoload import _R
+    for p in P:
+        name = p["g"]; tr = list(p["tr"])
+        while name:
+            par, pv, rot = bones[name][:3] if len(bones[name]) > 2 else (*bones[name], None)
+            if rot: tr.append((pv, euler(_R(rot))))
+            name = par
+        p["tr"] = tr
+    return P
+
+
+FERRO = R((6, 6, 14), (12, 12, 24), (20, 20, 36), (30, 32, 52), (44, 50, 74), (70, 84, 116), (130, 156, 200), (200, 220, 250))
+
+
+def ferro(h, w, face, seed, d=0, **_):
+    """Ferrofluid: near black, glossy. One soft highlight streak in the light, ripples a tone up across the middle, a dark lower rim."""
+    base = 2 + BASE[face] + d
+    idx = np.full((h, w), base)
+    for y in range(h):
+        for x in range(w):
+            if (x + 2 * y + seed) % 7 == 0 and y < h - 1: idx[y, x] += 1
+    if face != "bottom" and h >= 3 and w >= 3:
+        yy = max(0, h // 4)
+        for x in range(1, max(2, w // 2)):
+            idx[yy, x] = 5 if x < w // 3 else 4
+        idx[yy + 1, 1] = 4
+    if face not in ("top", "bottom"): idx[-1, :] = max(0, base - 2)
+    return rgba(np.clip(idx, 0, 7), FERRO)
+
+
+cu.EXTRA["ferro"] = ferro
