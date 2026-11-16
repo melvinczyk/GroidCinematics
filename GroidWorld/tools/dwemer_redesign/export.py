@@ -166,6 +166,11 @@ def pose_parts(parts, bones, clip, t):
             parent, pv = bones[b]
             rot, pos, sc = pose.get(b, (np.zeros(3), np.zeros(3), 1.0))
             if np.isscalar(sc) and sc < 0.05: hidden = True
+            k = float(np.mean(sc)) if not np.isscalar(sc) and np.ptp(sc) < 1e-6 else (float(sc) if np.isscalar(sc) else 1.0)
+            if abs(k - 1) > 1e-6:                      # uniform bone scale about the bone pivot (preview only; non-uniform scale is skipped)
+                P0 = np.array(pv, float); f = P0 + k * (f - P0); to = P0 + k * (to - P0)
+                q["tr"] = [(tuple(P0 + k * (np.array(a) - P0)), r) for a, r in q["tr"]]
+                q["sc"] = q.get("sc", 1.0) * k
             if np.any(rot): q["tr"].append((tuple(pv), tuple(rot)))
             if np.any(pos):
                 f = f + pos; to = to + pos
