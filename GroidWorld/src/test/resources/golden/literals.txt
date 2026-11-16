@@ -1912,6 +1912,7 @@
 1	A Pale Rider's health as a multiple of a Soul Rider's.
 1	A Pale Rider's melee damage as a multiple of a Soul Rider's.
 1	A Pursuer! Out of a rift, close by. It won't stop.
+1	A Rad Tick latched on! Sprint or crouch to shake it off.
 1	A Seeker drone. Take it down.
 1	A Seeker is tagging you. Smash it or they find you faster.
 1	A Sky Lance! Keep out of its line when it charges.
@@ -5901,6 +5902,7 @@
 1	R_wing
 1	R_wing2
 2	R_wing3
+1	Radiation 
 13	Radius
 1	Radius in blocks used to count players for the co-op scaling above.
 1	Radius of the generated abyssal ritual site around the altar.
@@ -9794,7 +9796,7 @@
 1	arkane_domains:curse_of_the_pharaoh
 1	arkane_domains:mummy_cat_entity
 1	arkane_domains:reanimated
-5	arm
+6	arm
 1	arm or
 6	arm-1
 12	arm1
@@ -10904,7 +10906,7 @@
 3	birth
 4	bit
 2	bitch
-73	bite
+75	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -11431,7 +11433,7 @@
 1	burnt_clearing
 1	burnt_clearings
 18	burrow
-11	burst
+14	burst
 1	burst,flurry,roll,roar
 1	burst>settle
 1	burst>sink
@@ -11879,6 +11881,7 @@
 1	chiseled_tuff_bulb
 1	chocolate
 7	choice
+3	chomp
 1	chooseNetherfusedPower
 1	chooseRunefusedPower
 1	chooseRunicPower
@@ -13332,7 +13335,7 @@
 1	doors
 1	doors_remembrance.png
 1	doors_start.png
-1	dormant
+2	dormant
 3	double
 4	double_palm
 2	double_slash
@@ -14876,7 +14879,7 @@
 1	flamed_upgrade_smithing_template
 1	flank_boost
 3	flapping
-3	flare
+5	flare
 1	flarevein
 1	flash
 3	flash_left
@@ -15846,7 +15849,7 @@
 1	gotta go
 1	gotta run
 1	gould
-28	grab
+30	grab
 1	grab again
 1	grab drops
 1	grab em
@@ -17665,7 +17668,7 @@
 1	identify this item
 3	idiot
 1	idk
-230	idle
+236	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -17817,7 +17820,7 @@
 1	infinity_spell
 1	infinitygolem
 1	infinitygolem_layer
-5	inflate
+7	inflate
 1	inflation
 1	info
 1	info on {k}
@@ -17971,6 +17974,7 @@
 1	ismusicbossfight
 1	isn't flying
 3	isnt
+2	isotope_beetle
 3	isshieldhit
 1	isspikebombtexture
 2	isstomp
@@ -18734,6 +18738,7 @@
 2	last_of_deepslate
 1	lastofdeepslatemodel
 3	latch
+1	latched
 10	latcher
 1	latcher.animation.bite
 1	latcher.animation.bite_move
@@ -18800,7 +18805,7 @@
 3	lean
 2	lean_in
 2	lean_out
-51	leap
+53	leap
 1	leap_land
 2	leap_marker
 1	leap_slam
@@ -19118,6 +19123,7 @@
 1	libvosk.so
 3	lich
 1	lich_trespasser
+2	lick
 2	lid
 1	lie_down
 14	life
@@ -21954,6 +21960,7 @@
 2	pillar (DagonAttacks)
 2	pillar ring
 4	pillar_latch
+2	pillar_sentinel
 1	pillar_toss
 1	pillar_wave
 7	pillars
@@ -22363,6 +22370,7 @@
 4	ra_8
 1	rabbit_hide
 1	race
+2	rad_tick
 1	radiance
 1	radioactive_tree_dissolve
 11	radius
@@ -22390,7 +22398,7 @@
 1	rainbow_ant_breeding_foods
 1	rainbow_portal_frames
 1	raining
-19	raise
+21	raise
 1	raise his health mid-fight.
 5	raise_dead
 3	raise_shield
@@ -23149,6 +23157,7 @@
 1	rubbing_rock
 1	rubbish
 1	rubble_cyclone
+2	rubble_mimic
 1	rubble_throw
 3	rude
 1	ruin_puzzle_claw_turn
@@ -24048,6 +24057,7 @@
 1	slow fall
 1	slowed
 6	slowness
+2	sludge_toad
 3	sm_move_forward
 10	smack
 14	small
@@ -24988,7 +24998,7 @@
 9	swing_left
 8	swing_right
 2	swing_swords_combo
-9	swipe
+11	swipe
 1	swipe,impale,buzzsaw,whirl,laser,roar,charge
 1	swipeCooldown
 3	swipe_l
@@ -27160,7 +27170,7 @@
 1	waiting
 1	waitscene
 1	waitscene <key> [seconds] block until scene <key> has started and ended
-30	wake
+33	wake
 1	wake me
 1	wake up
 1	wake,stomp,bash,pit,pits
@@ -27193,7 +27203,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-93	walk
+98	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -27222,6 +27232,7 @@
 2	wall_shove
 1	wall_sink
 2	wall_walk
+2	wallwright
 5	waltz
 1	wand
 1	wandering_eye
@@ -27629,7 +27640,7 @@
 5	win
 1	win-x64
 1	win32-x86-64
-3	wind
+7	wind
 1	wind_ball
 1	wind_burst
 1	wind_vortex_immune
@@ -28187,7 +28198,7 @@
 1	{} {}
 1	{}: state {} -> {} at {} (phase {}, hp {})
 1	{}: winded for {} (hp {})
-40	|
+42	|
 1	|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?
 1	|(?:how )?(?:dangerous|safe) is it
 1	|(?:is there |are there |anything |any )(?:dangerous|hostile|bad|scary|deadly)(?: things| mobs| stuff)?

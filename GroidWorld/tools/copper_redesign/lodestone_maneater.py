@@ -51,10 +51,10 @@ def build_parts():
         P.append(B((x - 1, 19, -6), (x + 1, 24, -4), pole, 6 + s, tip=0))
     up = [((0, 13, 4), (-22, 0, 0))]; dn = [((0, 8, 4), (14, 0, 0))]
     group("jaw_upper")
-    t = make((-8, 10, 4), (8, 16, 15), "galena", 10, d=1, pitch=(4, 9)); t["bottom"] = maw(11, 16)
-    P.append(dw._tag(part((-8, 10, 4), (8, 16, 15), t, up)))
+    t = make((-8.5, 10, 4), (8.5, 16, 15), "galena", 10, d=1, pitch=(4, 9)); t["bottom"] = maw(11, 17)
+    P.append(dw._tag(part((-8.5, 10, 4), (8.5, 16, 15), t, up)))
     P.append(C((-8, 5, 15.5), 16, 5, fangs(16, True), tr=up))
-    for x in (8.5, -8.5): P.append(C((x, 5, 6), 9, 5, fangs(9, True), axis="x", tr=up))
+    for x in (8.8, -8.8): P.append(C((x, 5, 6), 9, 5, fangs(9, True), axis="x", tr=up))
     group("jaw_lower")
     t = make((-7, 4, 4), (7, 8, 14), "galena", 11, d=-1, pitch=(4, 9)); t["top"] = maw(10, 14)
     P.append(dw._tag(part((-7, 4, 4), (7, 8, 14), t, dn)))
@@ -70,6 +70,6 @@ def build_parts():
         group("shin_" + n)
         k = [((KX * s, KY, z), (0, 0, 22 * s)), yw]
         P.append(B((KX * s - 1, 3, z - 1), (KX * s + 1, KY - 1, z + 1), "galena", 30 + z + 3 * s, d=-1, pitch=(9, 4), tr=k))
-        P.append(B((KX * s - 1.5, KY - 2, z - 1.5), (KX * s + 1.5, KY + 1, z + 1.5), "azure", 40 + z, tr=k))
+        P.append(B((KX * s - 1.5, KY - 2, z - 2), (KX * s + 1.5, KY + 1, z + 2), "azure", 40 + z, tr=k))
         P.append(B((KX * s - 1, 0, z - 1), (KX * s + 1, 3, z + 1), "iron", 50 + z, tr=k))
     return P

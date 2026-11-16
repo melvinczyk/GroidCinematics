@@ -33,21 +33,21 @@ def snout():
 def build_parts():
     P = []
     group("body")
-    P.append(B((-3, 7, -8), (3, 13, 1), "fur", 1, d=-1))
+    P.append(B((-3, 7, -8.5), (3, 13, 0.5), "fur", 1, d=-1))
     sp = sprite(SPIKE, GALENA[1:])
     for z in (-6, -2):
-        P.append(C((0, 13, z), 4, 4, sp, axis="x"))
+        P.append(C((0, 13.5, z), 4, 4, sp, axis="x"))
     group("mane")
-    P.append(B((-4, 7, 0), (4, 14, 7), "fur", 2, d=1))
-    P.append(C((0, 14, 1), 4, 4, sp, axis="x"))
+    P.append(B((-4, 6.5, 0), (4, 13.5, 7), "fur", 2, d=1))
+    P.append(C((0, 14, 2.5), 4, 4, sp, axis="x"))
     group("head")
     t = make((-3, 8, 5), (3, 14, 10), "fur", 3); t["front"] = face()
     P.append(dw._tag(part((-3, 8, 5), (3, 14, 10), t)))
     t = make((-2, 8, 10), (2, 11, 14), "fur", 4, d=-1); t["front"] = snout()
     P.append(dw._tag(part((-2, 8, 10), (2, 11, 14), t)))
     e = sprite(EAR, FUR)
-    P.append(C((0, 14, 6), 3, 3, e))
-    P.append(C((-3, 14, 6), 3, 3, e[:, ::-1]))
+    P.append(C((0, 14, 6.6), 3, 3, e))
+    P.append(C((-3, 14, 6.6), 3, 3, e[:, ::-1]))
     group("wolf")                                                       # the horseshoe magnet round the neck
     P.append(B((-5, 14, 4), (5, 15, 6), "galena", 5, d=1))
     for s, pole in ((1, "scarlet"), (-1, "azure")):

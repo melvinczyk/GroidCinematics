@@ -385,3 +385,38 @@ The Degausser, Repulsor, Maneater and Ferrous Queen keep their source mods' art.
   within reach; ram (a straight charge from 6 to 16 blocks, staggers itself on a wall); bite up close. Magnetic families: brute, cost 6.
 - 0.274.0: the Degausser and Magpie Drone got new clips (anims.py): the Degausser's old idle had no loop flag and froze after one play; both
   rotors are solid blades now (flat cards vanished edge-on).
+
+### The Stone Labyrinth's own three (0.275.0)
+
+Kit `tools/copper_redesign/st.py` (mossy stone brick, cobble, moss, temple stone, coil grooves; lumen and umbra lights). Clips hand-keyed in
+`anims.py`. The owner cut the Cobble Imp and the Janus Statue from the five drafts.
+
+| id | look | role (cost) | mechanic |
+|---|---|---|---|
+| wallwright | (0.276.0) a four-legged beast of mossy masonry: brick shoulder hump, standing stones on its spine, a low horned head with amber eyes, pillar legs | brute (5, min 1) | **raise**: rears up (a ring tightens on you), then mossy brick walls three high rise behind you and on both sides, open toward it, for 8 s (air only, crumble back to air on time, death or removal); **swipe**: a goring head toss up close |
+| rubble_mimic | heap of mossy cobble boulders; a hinged lid over a stone maw and amber eyes, boulder arms | ambush (3) | lies still and nameless until you are within 4 or hit it, then wakes; **grab** clamps you 2 s (no move, no jump) and **chomps**; chomps alone up close |
+| pillar_sentinel | coiling temple pillar, carved face with violet eyes, a sweep arm with a spiked maul and a counterweight | defender (4) | never moves; the arm turns (a turn per 3 s near you), every 8 s it grinds to a stop and turns back faster for 4 s; hits whoever it passes through unless they are in the air over it. The arm angle is synced and set on the bone by `KinRenderer` (no clip touches `arm`); `armDir()` follows GeckoLib's transforms (file +x baked at model -x, bone Y turn, then 180 - body yaw), checked in game with the tip dust |
+
+0.276.0: the Wallwright redrawn as a stone beast (owner); the Rubble Mimic's maw box (it poked through the lid boulders) became the base's top
+face and the lid boulders no longer overlap; the Pillar's counterweight no longer shares the collar's planes. Check any model for coplanar
+same-facing overlaps (the game z-fights them) before export: no box may share a face plane with an overlapping box.
+
+### The Toxic Caves, round three (0.277.0)
+
+The owner turned down the first redraw ("ugly, too contrasty"; golems and humanoids "bad and bland") and kept the Nuclear Slime and the Hazmat
+Trooper as they were (Alex's Caves' own suit and raygun). The second pass is painted the 3dixel examples' way (`tools/copper_redesign/tox2.py`:
+a face light, folds and soft domes as small offsets through a tight twelve-tone ramp) in Alex's Caves' toxic palette: dark olive-khaki
+(Tremorzilla), moss (Gammaroach), sludge brown (Radgill), acid green only as accents.
+
+| id | look | role (cost) | mechanic |
+|---|---|---|---|
+| fallout_fly | (redrawn) olive fly hauling a leaking rusted waste drum | flyer | unchanged |
+| blistered_brute | (redrawn) hunched sludge-hide beast, hanging head, bone teeth, three boils sprouting acid crystals | elite brute | unchanged |
+| sulfur_shellback | (redrawn) low crab-tortoise, crusted olive shell flaring to the ground, a lit sulfur crater ringed with crystals | support | unchanged |
+| rad_tick | tick swollen with waste: shield plate, abdomen lit between its folds, eight arched legs | skirmisher (2) | **leap**: lands on you and clings to your back, draining 2 every 1.5 s; sprint or crouch for a second, or hit it, and it drops stunned; lets go after 8 s |
+| sludge_toad | warty toad, eyes on top, a glowing throat sac, lit pustules | disruptor (3) | **inflate** (1.2 s, a closing ring) then **burst**: a gas cloud of radius 3.5 for 5 s (poison, nausea); **lick** up close |
+| isotope_beetle | glossy olive beetle, wing cases parted over a glowing uranium cluster | brute (5, min 1) | a radiation meter (over the hotbar) fills while you are within 5 (double within 2.5, double again while it **flares** its wing cases); at full it bursts (8 magic, wither) and empties; out of its light it drains; **bite** up close |
+
+Z-fighting: `python tools/copper_redesign/zfight.py <mob ...>` poses every face (rotated parts and cards too) and lists same-plane overlaps,
+counting planes closer than 0.15 (a card 0.01 in front of a face flickers in game as badly as a shared plane). Every model in
+`tools/copper_redesign` passes it as of 0.277.0; run it before any export.
