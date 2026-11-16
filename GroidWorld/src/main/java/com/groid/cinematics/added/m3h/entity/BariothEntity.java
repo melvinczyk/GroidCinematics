@@ -274,6 +274,7 @@ public class BariothEntity extends Monster implements GeoEntity, com.groid.cinem
 
    public void baseTick() {
       super.baseTick();
+      com.groid.cinematics.added.m3h.procedures.BariothROARProcedure.fly(this, this.getX(), this.getZ());   // GROID 0.269: its per-tick motion (the mod ran it from a target event that our AI rarely fires: it stayed put)
       BariothTimerProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
       this.refreshDimensions();
    }

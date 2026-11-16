@@ -107,6 +107,7 @@ class Beast:
         for leg in legs:
             self._contact(leg)
         self.ground = ground if ground is not None else min(self.rest_contact(l)[0] for l in legs)
+        self.base_crouch = 0.15 * leg_reach(self)   # GROID 0.268: legs are never fully straight (an IK singularity); a generator may set its own after this
 
     # -- the side plane
     def bind(self, n):
@@ -494,8 +495,8 @@ class Clip:
         whole turns so no step between keys exceeds 180 degrees (our clips are dense: an intended spin is many small steps)."""
         for chs in self.bones.values():
             rot = chs.get('rotation')
-            if not isinstance(rot, dict):
-                continue
+            if not isinstance(rot, dict) or not all(_isnum(t) and isinstance(v, list) for t, v in rot.items()):
+                continue   # a channel copied from the source (a constant {'vector': ...}, Molang): left as it is
             ts = sorted(rot, key=float)
             for a in range(3):
                 off = 0.0
@@ -520,16 +521,15 @@ class Clip:
             if not any(k in bone.lower() for k in self.LIMB_KEYS) or bone.startswith('specialfx'):
                 continue
             rot = chs.get('rotation')
-            if not isinstance(rot, dict):
+            if not isinstance(rot, dict) or not all(_isnum(t) and isinstance(v, list) for t, v in rot.items()):
                 continue
             ts = sorted(rot, key=float)
             for a in range(3):
                 for i in range(1, len(ts)):
                     dt = max(1e-3, float(ts[i]) - float(ts[i - 1]))
                     lim = rate * dt
-                    d = rot[ts[i]][a] - rot[ts[i - 1]][a]
-                    if abs(d) > lim:
-                        rot[ts[i]][a] = round(rot[ts[i - 1]][a] + (lim if d > 0 else -lim), 3)
+                    d = (rot[ts[i]][a] - rot[ts[i - 1]][a] + 180.0) % 360.0 - 180.0   # 0.269: the SHORTEST way to the target (it is the same pose a turn
+                    rot[ts[i]][a] = round(rot[ts[i - 1]][a] + max(-lim, min(lim, d)), 3)   # away): chasing the raw number wound a full revolution (BASE_CLIPS.md)
 
     def json(self):
         return {'loop': True if self.loop else False, 'animation_length': round(self.length, 4),
@@ -602,31 +602,44 @@ def stride_for(beast, bps, length, duty):
     return bps * duty * length * 16.0 / beast.draw
 
 
-def _stride_check(beast, length, bps, duty, lift):
-    """A stance that slides the foot further back than the leg can reach makes the solver swing the thigh through 150 degrees and flip the knee (the limbs spaz:
-    Blangonga's 1-block legs on a 2.3-block stride). Warn when the stance travel (px) is over 1.25 x the leg's own length, or the lift over 45% of it."""
+def leg_reach(beast):
+    """The shortest leg's own length in px (its segments summed): what a stride and a lift are judged against."""
+    best = None
+    for leg in beast.legs:
+        try:
+            seg = [beast.piv(b) for b in leg.bones]
+            r = sum(math.hypot(seg[i + 1][0] - seg[i][0], seg[i + 1][1] - seg[i][1]) for i in range(len(seg) - 1))
+        except Exception:
+            continue
+        if r > 1:
+            best = r if best is None else min(best, r)
+    return best or 16.0
+
+
+def _fit(beast, length, bps, duty, lift):
+    """GROID 0.268: a gait fitted to the legs it is written for (BEAST_PLAYBOOK: the limb spaz). A stance that slides the foot further back than the leg can reach makes the solver swing
+    the thigh through 150 degrees and flip the knee, and a lift over ~45% of a leg folds it flat: the cycle is shortened so the stance travel is at most 1.25 x the leg's length (px) and
+    the lift capped at 45% of it. Every generator gets this for free; `beast.autofit = False` turns it off."""
     import sys as _s
-    try:
-        leg = beast.legs[0]
-        seg = [beast.piv(b) for b in leg.bones]
-        reach = sum(math.hypot(seg[i + 1][0] - seg[i][0], seg[i + 1][1] - seg[i][1]) for i in range(len(seg) - 1)) or 16.0
-    except Exception:
-        return
-    stride = bps * duty * length * 16.0 / max(1e-6, beast.draw)
-    if stride > 1.25 * reach or lift > 0.45 * reach:
-        _s.stderr.write('WARNING gait: stance travel %.0f px / lift %.0f px on a leg %.0f px long (cycle %.2f s at %.1f b/s): shorten the cycle to <= %.2f s, lift <= %.0f\n'
-                        % (stride, lift, reach, length, bps, 1.25 * reach * beast.draw / (16.0 * bps * duty), 0.45 * reach))
+    if not getattr(beast, 'autofit', True) or bps < 0.3:
+        return length, lift
+    reach = leg_reach(beast)
+    maxlen = 1.25 * reach * beast.draw / (16.0 * bps * duty)
+    new_len, new_lift = min(length, maxlen), min(lift, 0.45 * reach)
+    if new_len < length - 1e-3 or new_lift < lift - 1e-3:
+        _s.stderr.write('fit gait: cycle %.2f -> %.2f s, lift %.0f -> %.0f px (leg %.0f px, %.1f b/s)\n' % (length, new_len, lift, new_lift, reach, bps))
+    return new_len, new_lift
 
 
 def gait(beast, length, bps, duty, lift, offsets, *, back=False, drop=0.0, lean=0.0, bob=1.4, roll=4.0, head_low=0.0, tail_amp=5.0,
          tail_lift=0.0, flex=0.0, jaw=0.0, limp=None, extra=None, fore_duty=1.0, spine=0.0):
     """A stepping loop. offsets: {leg name: phase} (a lateral walk: LH 0, LF .25, RH .5, RF .75; a trot: LH+RF 0, RH+LF .5; a gallop: rotary).
     flex: the spine's flex at a gallop (chest and hips pitching against each other, degrees). limp: a leg's name: it spares it."""
+    length, lift = _fit(beast, length, bps, duty, lift)
     c = Clip(length)
     for _lg in beast.legs:
         _lg._pk = None   # the knee choice starts fresh each clip (hysteresis inside it)
         _lg._free = 0.0
-    _stride_check(beast, length, bps, duty, lift)
     stride = stride_for(beast, bps, length, duty)
     n = max(24, int(round(length * FPS)))   # at least 24 keys a cycle: a fast gait's short stance must fall on keys (a 0.36 s sprint had 4)
     for i in range(n + 1):
@@ -1076,6 +1089,27 @@ def _euler_zyx(R, prev):
     return best[1]
 
 
+def rig_moved(src_geo, dst_geo):
+    """The source bones the re-rig really moved: a new nearest source ancestor, a new pivot or a new bind rotation, or a NEW bone with a bind rotation
+    between it and that ancestor. Only these need `retarget`; every other bone keeps the mod's own channels verbatim. (0.269: retargeting every bone
+    re-extracted Euler angles for legs and hands too, and near gimbal lock that picked the other Euler twin: 110-180 degree flips in one key, the
+    owner's "snapping".)"""
+    sg = {b['name']: b for b in json.load(open(src_geo))['minecraft:geometry'][0]['bones']}
+    dg = {b['name']: b for b in json.load(open(dst_geo))['minecraft:geometry'][0]['bones']}
+    rot = lambda b: [float(x) for x in (b.get('rotation') or [0, 0, 0])]
+    out = []
+    for n in sg:
+        if n not in dg:
+            continue
+        p, bent = dg[n].get('parent'), False
+        while p is not None and p not in sg:
+            bent = bent or any(abs(x) > 1e-6 for x in rot(dg[p]))
+            p = dg[p].get('parent')
+        if p != sg[n].get('parent') or bent or [float(x) for x in dg[n].get('pivot', [0, 0, 0])] != [float(x) for x in sg[n].get('pivot', [0, 0, 0])] or rot(dg[n]) != rot(sg[n]):
+            out.append(n)
+    return out
+
+
 def retarget(src_geo, dst_geo, clip, fix, fps=20):
     """A source clip made to look the same on a re-rigged model: every bone in `fix` (new parent or new pivot) gets the local transform that
     puts it where it was in the world; the rest keep their channels. Returns the new clip (a dict, ready for write)."""
@@ -1185,6 +1219,7 @@ def start_from_source(src_anim, anim, drop=()):
 def write_originals(anim, src_anim, src_geo, dst_geo, retarget_bones, keep, fps=40):
     """The mod's own clips in `keep`, made to look the same on the re-rigged model, written under their own names."""
     src = json.load(open(src_anim))['animations']
+    retarget_bones = rig_moved(src_geo, dst_geo)   # 0.269: only what the re-rig moved (a generator's own list re-extracted legs too: flips)
     kept = {k: retarget(src_geo, dst_geo, src[k], retarget_bones, fps=fps) for k in keep if k in src}
     write(anim, kept, keep_names=[], hidden=())
     return len(kept)
@@ -1194,6 +1229,7 @@ def source_poses(src_anim, src_geo, dst_geo, retarget_bones, specs, fps=40):
     """Poses of the mod's own clips on the re-rigged model: specs {name: (clip, seconds)} -> {name: {(bone, channel): [x, y, z]}}. Each clip is retargeted once.
     The way to build a stand-up, a slam or a leap from what the source already does (BEAST_PLAYBOOK: copy the originals' style)."""
     src = json.load(open(src_anim))['animations']
+    retarget_bones = rig_moved(src_geo, dst_geo)   # 0.269 (see write_originals)
     cache, out = {}, {}
     for name, (clip, t) in specs.items():
         if clip not in cache:

@@ -57,6 +57,8 @@ def fix(path, check):
     fixed = 0
     dense = {}
     for name, clip in data['animations'].items():
+        if name in ('idle', 'walk', 'run', 'sprint') and 'm3h' in path:   # GROID 0.269: the mod's own, restored (tools/restore_base_clips.py): never touched
+            continue
         for bone, chs in clip.get('bones', {}).items():
             rot = chs.get('rotation')
             if not isinstance(rot, dict):
@@ -93,9 +95,9 @@ def fix(path, check):
                 for a in range(3):
                     for i in range(1, len(ts)):
                         lim = RATE * max(1e-3, float(ts[i]) - float(ts[i - 1]))
-                        d = vecs[ts[i]][a] - vecs[ts[i - 1]][a]
-                        if abs(d) > lim:
-                            vecs[ts[i]][a] = round(vecs[ts[i - 1]][a] + (lim if d > 0 else -lim), 3)
+                        d = (vecs[ts[i]][a] - vecs[ts[i - 1]][a] + 180.0) % 360.0 - 180.0   # 0.269: the shortest way round (beastrig.Clip.limit_limbs)
+                        if abs(d) > lim or abs(vecs[ts[i - 1]][a] + d - vecs[ts[i]][a]) > 1e-3:
+                            vecs[ts[i]][a] = round(vecs[ts[i - 1]][a] + max(-lim, min(lim, d)), 3)
                             fixed += 1
         if fixed and not check:
             pass

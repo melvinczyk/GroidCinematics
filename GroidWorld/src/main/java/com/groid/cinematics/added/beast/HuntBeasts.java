@@ -150,7 +150,8 @@ public final class HuntBeasts {
         Hunt.enable(UragaanEntity.class, "", 0x5A1A0A, new SignatureTheme("uragaan", "").fx(LAVA, 0xFF6A1A).burst(Burst.FLAME, 3.4, BURN)
                 .build("g_rest_down", 50, SoundEvents.LAVA_AMBIENT).regrow("chin").parts("chin", "chin", 0.07F).power(800, 0.05F, 2.6, SoundEvents.GENERIC_EXPLODE)
                 .gated("Boulder Toss").reads(null, "Rock Bash", "Chin Quake", "Boulder Toss"), m3);
-        moves(UragaanEntity.class, "", LAVA, "g_hop_slam=Chin Drop", "g_tail_slam=Lava Tail");
+        // GROID 0.268: Uragaan's own kit carries its theme moves
+        ;
         Hunt.enable(ZamtriosEntity.class, "", 0x1A2A4A, new SignatureTheme("zamtrios", "").fx(SNOW, 0xBFE8FF).burst(Burst.FROST, 3.2, FREEZE)
                 .build("g_rest_down", 50, SoundEvents.POWDER_SNOW_PLACE).regrow("head_ice", "body_ice").parts("head", "body_ice", 0.07F).power(800, 0.08F, 2.4, SoundEvents.GLASS_BREAK)
                 .gated("Ice Shard Barrage", "Freezing Breath").reads(null, "Belly Crush", "Slide Charge", "Ice Shard Barrage"), m3);

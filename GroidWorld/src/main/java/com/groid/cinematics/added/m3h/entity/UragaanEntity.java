@@ -49,7 +49,13 @@ import software.bernie.geckolib.core.animation.AnimationController.State;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class UragaanEntity extends Monster implements GeoEntity, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder {
+public class UragaanEntity extends Monster implements GeoEntity, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder, com.groid.cinematics.added.beast.BeastGait.OwnLoop {
+   /** GROID 0.269: rolling (UragaanRoll), its whole body is the ball's loop. */
+   @Override
+   public String ownLoop() {
+      return this.entityData.get(DATA_groidroll) ? "roll_loop" : null;
+   }
+
    public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(UragaanEntity.class, EntityDataSerializers.BOOLEAN);
    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(UragaanEntity.class, EntityDataSerializers.STRING);
    public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(UragaanEntity.class, EntityDataSerializers.STRING);
@@ -64,6 +70,7 @@ public class UragaanEntity extends Monster implements GeoEntity, com.groid.cinem
    public static final EntityDataAccessor<Boolean> DATA_uragaanrolling = SynchedEntityData.defineId(UragaanEntity.class, EntityDataSerializers.BOOLEAN);
    public static final EntityDataAccessor<Boolean> DATA_questvariant = SynchedEntityData.defineId(UragaanEntity.class, EntityDataSerializers.BOOLEAN);
    public static final EntityDataAccessor<Boolean> DATA_themeless = SynchedEntityData.defineId(UragaanEntity.class, EntityDataSerializers.BOOLEAN);
+   public static final EntityDataAccessor<Boolean> DATA_groidroll = SynchedEntityData.defineId(UragaanEntity.class, EntityDataSerializers.BOOLEAN);   // GROID 0.269: UragaanRoll's ball
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
    private boolean swinging;
    private boolean lastloop;
@@ -90,6 +97,7 @@ public class UragaanEntity extends Monster implements GeoEntity, com.groid.cinem
       this.entityData.define(ANIMATION, "undefined");
       this.entityData.define(TEXTURE, "uragaanremastertexture");
       this.entityData.define(DATA_uragaanattack, false);
+      this.entityData.define(DATA_groidroll, false);
       this.entityData.define(DATA_uragaanroar, true);
       this.entityData.define(DATA_uragaanrage, false);
       this.entityData.define(DATA_uragaanrageroar, true);
@@ -255,6 +263,8 @@ public class UragaanEntity extends Monster implements GeoEntity, com.groid.cinem
 
    public void baseTick() {
       super.baseTick();
+      com.groid.cinematics.added.m3h.UragaanRoll.tick(this);   // GROID 0.269: it rolls everywhere (its main way to move)
+      com.groid.cinematics.added.m3h.procedures.UragaanROARProcedure.roll(this.level(), this.getX(), this.getY(), this.getZ(), this);   // GROID 0.269: its per-tick motion (the mod ran it from a target event that our AI rarely fires: it stayed put)
       UragaanTimerProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
       this.refreshDimensions();
    }

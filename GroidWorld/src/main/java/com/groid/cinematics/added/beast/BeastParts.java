@@ -136,10 +136,10 @@ public final class BeastParts {
                 p("right_leg", N, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", N, 0, "leftleg", "lowerleftleg", "leftfoot"),
                 p("tail", W, 0, "tail", "tail2"));
         put(UragaanEntity.class, "geo/" + m + "uragaanremaster.geo.json", "animations/" + m + "uragaanremaster.animation.json", 1F,
-                p("chin", A, 0.10F, "head", "jaw"), p("neck", N, 0, "neck"), p("back", A, 0.12F, "body"),
+                p("chin", A, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "neck2"), p("back", A, 0.12F, "body", "chest", "pelvis"),
                 p("right_arm", N, 0, "rightarm"), p("left_arm", N, 0, "leftarm"),
                 p("right_leg", W, 0, "rightleg", "lowerrightleg", "rightfoot"), p("left_leg", W, 0, "leftleg", "lowerleftleg", "leftfoot"),
-                p("tail", N, 0, "tail"));
+                p("tail", N, 0, "tail"), p("tail_tip", N, 0, "tail_b"));
         put(ZamtriosEntity.class, "geo/" + m + "zamtriosremaster.geo.json", "animations/" + m + "zamtriosremaster.animation.json", 1F,
                 p("head", W, 0, "head", "jaw"), p("head_ice", A, 0.08F, "icearmor"), p("body", N, 0, "body"), p("body_ice", A, 0.10F, "bodyicearmor"),
                 p("right_arm", N, 0, "rightarm", "lowerrightarm", "righthand"), p("left_arm", N, 0, "leftarm", "lowerleftarm", "lefthand"),
