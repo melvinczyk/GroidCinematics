@@ -25,14 +25,33 @@ def spin(axis=1, turns=1, length=1.0):
     return {i * length / 4: [(-90 * i * turns if a == axis else 0) for a in range(3)] for i in range(5)}
 
 
-def magpie_drone():
-    rot = {"rotor_l": {"spin": spin(1, 2)}, "rotor_r": {"spin": spin(1, -2)}}
+def degausser():
+    prop = {"propeller": {"spin": spin(1, 6, 2.0)}}
     return {
-        "idle": clip(1.0, {**rot, "body": {"position": {0: [0, 0, 0], 0.5: [0, 0.6, 0], 1.0: [0, 0, 0]}},
-                           "tail": {"rotation": {0: [0, 0, 0], 0.5: [-10, 0, 0], 1.0: [0, 0, 0]}},
-                           "claw": {"rotation": {0: [0, 0, 0], 0.5: [6, 0, 0], 1.0: [0, 0, 0]}}}),
-        "carry": clip(0.5, {**{k: {"spin": spin(1, 2 if k == "rotor_l" else -2, 0.5)} for k in rot},
-                            "body": {"rotation": {0: [-14, 0, 0], 0.25: [-16, 0, 3], 0.5: [-14, 0, 0]}, "position": {0: [0, 0, 0], 0.25: [0, 0.4, 0], 0.5: [0, 0, 0]}},
+        "idle": clip(2.0, {**prop, "body": {"position": {0: [0, 0, 0], 0.5: [0, 1.5, 0], 1.0: [0, 0, 0], 1.5: [0, 1.2, 0], 2.0: [0, 0, 0]},
+                                            "rotation": {0: [0, 0, 0], 0.5: [5, 0, -6], 1.0: [0, 0, 0], 1.5: [-5, 0, 6], 2.0: [0, 0, 0]}},
+                           "larm": {"rotation": {0: [0, 0, 0], 0.5: [20, 0, 0], 1.0: [0, 0, 0], 1.5: [-10, 0, 0], 2.0: [0, 0, 0]}},
+                           "rarm": {"rotation": {0: [0, 0, 0], 0.5: [-10, 0, 0], 1.0: [0, 0, 0], 1.5: [20, 0, 0], 2.0: [0, 0, 0]}}}),
+        "field": clip(1.0, {"propeller": {"spin": spin(1, 5, 1.0)},
+                            "body": {"rotation": {0: [0, 0, 0], 0.25: [-14, 0, 0], 0.5: [-10, 0, 4], 0.75: [-14, 0, -4], 1.0: [0, 0, 0]},
+                                     "position": {0: [0, 0, 0], 0.5: [0, 2, 0], 1.0: [0, 0, 0]}},
+                            "larm": {"rotation": {0: [0, 0, 0], 0.3: [-45, 0, -20], 0.7: [-45, 0, -20], 1.0: [0, 0, 0]}},
+                            "rarm": {"rotation": {0: [0, 0, 0], 0.3: [-45, 0, 20], 0.7: [-45, 0, 20], 1.0: [0, 0, 0]}}}),
+        "death": clip(1.2, {"propeller": {"spin": spin(1, 1, 1.2)},
+                            "body": {"rotation": {0: [0, 0, 0], 0.5: [25, 90, 40], 1.2: [60, 200, 90]}, "position": {0: [0, 0, 0], 0.4: [0, 2, 0], 1.2: [0, -8, 0]}}},
+                      loop="hold_on_last_frame"),
+    }
+
+
+def magpie_drone():
+    rot = {"rotor_l": {"spin": spin(1, 4)}, "rotor_r": {"spin": spin(1, -4)}}
+    return {
+        "idle": clip(1.0, {**rot, "body": {"position": {0: [0, 0, 0], 0.5: [0, 1.5, 0], 1.0: [0, 0, 0]},
+                                           "rotation": {0: [0, 0, -6], 0.5: [4, 0, 6], 1.0: [0, 0, -6]}},
+                           "tail": {"rotation": {0: [0, 0, 0], 0.25: [-18, 0, 0], 0.5: [0, 0, 0], 0.75: [-18, 0, 0], 1.0: [0, 0, 0]}},
+                           "claw": {"rotation": {0: [-12, 0, 0], 0.5: [14, 0, 0], 1.0: [-12, 0, 0]}}}),
+        "carry": clip(0.5, {**{k: {"spin": spin(1, 3 if k == "rotor_l" else -3, 0.5)} for k in rot},
+                            "body": {"rotation": {0: [-24, 0, -8], 0.25: [-28, 0, 8], 0.5: [-24, 0, -8]}, "position": {0: [0, 0, 0], 0.25: [0, 0.4, 0], 0.5: [0, 0, 0]}},
                             "claw": {"rotation": {0: [20, 0, 0], 0.5: [20, 0, 0]}}, "tail": {"rotation": {0: [12, 0, 0], 0.5: [12, 0, 0]}}}),
         "snatch": clip(0.6, {**rot, "body": {"rotation": {0: [0, 0, 0], 0.25: [28, 0, 0], 0.45: [-10, 0, 0], 0.6: [0, 0, 0]},
                                              "position": {0: [0, 0, 0], 0.25: [0, -3, 1.5], 0.6: [0, 0, 0]}},
@@ -63,7 +82,50 @@ def ferro_spiker():
     }
 
 
-MOBS = {"magpie_drone": magpie_drone, "ferro_spiker": ferro_spiker}
+LEGA = ["l1", "r2", "l3"]; LEGB = ["r1", "l2", "r3"]
+
+
+def maneater():
+    def legs(T, swing, lift, phase_b=0.5):
+        out = {}
+        for grp, ph in ((LEGA, 0), (LEGB, phase_b)):
+            for n in grp:
+                s = 1 if n[0] == "r" else -1
+                ks = {}; kk = {}
+                for i in range(5):
+                    t = i * T / 4; f = ((i / 4 + ph) % 1.0)
+                    sw = swing if f < 0.5 else -swing
+                    up = lift if 0.1 < f < 0.45 else 0
+                    ks[t] = [0, sw * (1 if f < 0.5 else 1) * (1 - abs(f - 0.25) * 4 if f < 0.5 else 1 - abs(f - 0.75) * 4) * 2, -up * s]
+                    kk[t] = [0, 0, up * s * 0.6]
+                out["leg_" + n] = {"rotation": ks}; out["shin_" + n] = {"rotation": kk}
+        return out
+    jaws_idle = {"jaw_upper": {"rotation": {0: [0, 0, 0], 1.0: [6, 0, 0], 2.0: [0, 0, 0]}}, "jaw_lower": {"rotation": {0: [0, 0, 0], 1.0: [-5, 0, 0], 2.0: [0, 0, 0]}}}
+    fold = {}
+    for n in LEGA + LEGB:
+        s = 1 if n[0] == "r" else -1
+        fold["leg_" + n] = {"rotation": {0: [0, 0, 0], 0.8: [0, 0, -30 * s]}}
+        fold["shin_" + n] = {"rotation": {0: [0, 0, 0], 0.8: [0, 0, 70 * s]}}
+    return {
+        "idle": clip(2.0, {**jaws_idle, "body": {"position": {0: [0, 0, 0], 1.0: [0, -0.8, 0], 2.0: [0, 0, 0]}}}),
+        "walk": clip(0.9, {**legs(0.9, 12, 14), "body": {"position": {0: [0, 0, 0], 0.225: [0, 0.8, 0], 0.45: [0, 0, 0], 0.675: [0, 0.8, 0], 0.9: [0, 0, 0]},
+                                                       "rotation": {0: [0, 0, -2], 0.45: [0, 0, 2], 0.9: [0, 0, -2]}}}),
+        "ram": clip(0.5, {**legs(0.5, 16, 18), "body": {"rotation": {0: [8, 0, 0], 0.5: [8, 0, 0]}, "position": {0: [0, 0, 0], 0.25: [0, 1, 0], 0.5: [0, 0, 0]}},
+                          "jaw_upper": {"rotation": {0: [8, 0, 0], 0.5: [8, 0, 0]}}}),
+        "magnetize": clip(1.5, {"body": {"rotation": {0: [0, 0, 0], 0.3: [-10, 0, 0], 1.5: [-10, 0, 0]},
+                                         "position": {0: [0, 0, 0], 0.3: [0, 1.5, 1.5], 0.6: [0, 1.8, 1.5], 0.9: [0, 1.4, 1.5], 1.2: [0, 1.8, 1.5], 1.5: [0, 1.5, 1.5]}},
+                                "jaw_upper": {"rotation": {0: [0, 0, 0], 0.3: [-30, 0, 0], 0.6: [-34, 0, 2], 0.9: [-30, 0, -2], 1.2: [-34, 0, 2], 1.5: [-30, 0, 0]}},
+                                "jaw_lower": {"rotation": {0: [0, 0, 0], 0.3: [22, 0, 0], 1.5: [22, 0, 0]}}}, loop=False),
+        "bite": clip(0.7, {"body": {"position": {0: [0, 0, 0], 0.25: [0, 0.5, 1.5], 0.35: [0, -0.5, -3], 0.7: [0, 0, 0]},
+                                    "rotation": {0: [0, 0, 0], 0.25: [-8, 0, 0], 0.35: [8, 0, 0], 0.7: [0, 0, 0]}},
+                           "jaw_upper": {"rotation": {0: [0, 0, 0], 0.25: [-34, 0, 0], 0.35: [22, 0, 0], 0.5: [18, 0, 0], 0.7: [0, 0, 0]}},
+                           "jaw_lower": {"rotation": {0: [0, 0, 0], 0.25: [24, 0, 0], 0.35: [-14, 0, 0], 0.7: [0, 0, 0]}}}, loop=False),
+        "death": clip(1.4, {**fold, "body": {"position": {0: [0, 0, 0], 0.8: [0, -6, 0], 1.4: [0, -6, 0]}, "rotation": {0: [0, 0, 0], 1.4: [6, 0, 8]}},
+                            "jaw_upper": {"rotation": {0: [0, 0, 0], 0.8: [-25, 0, 0], 1.4: [-20, 0, 0]}}}, loop="hold_on_last_frame"),
+    }
+
+
+MOBS = {"lodestone_maneater": maneater, "degausser": degausser, "magpie_drone": magpie_drone, "ferro_spiker": ferro_spiker}
 
 if __name__ == "__main__":
     for m in (sys.argv[1:] or list(MOBS)):

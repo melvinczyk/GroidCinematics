@@ -10741,7 +10741,7 @@
 3	birth
 4	bit
 2	bitch
-70	bite
+73	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -17383,7 +17383,7 @@
 1	identify this item
 3	idiot
 1	idk
-221	idle
+222	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -18903,6 +18903,7 @@
 1	lod_warn_archaics
 1	lodestone_battery
 2	lodestone_gladiator
+2	lodestone_maneater
 2	lodestone_shulker
 1	log
 1	log this spot
@@ -19308,6 +19309,7 @@
 1	magnetic_caves_music
 3	magnetic_ring2
 2	magnetic_ring3
+2	magnetize
 2	magnitude
 2	magpie_drone
 2	mah
@@ -21989,7 +21991,7 @@
 1	rakothmodel
 1	rakothtailmodel
 6	rally
-4	ram
+6	ram
 1	rambling
 3	rampage
 1	rampage_run
@@ -26667,7 +26669,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-92	walk
+93	walk
 1	walk1
 3	walk2
 1	walk_P2

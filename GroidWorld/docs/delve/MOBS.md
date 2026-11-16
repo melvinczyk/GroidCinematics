@@ -380,5 +380,8 @@ The Degausser, Repulsor, Maneater and Ferrous Queen keep their source mods' art.
   ring for 0.9 s, then erupts (x1.5 damage, thrown up). Up again it takes x1.3 for 4 s and lashes its crown at anyone within 2.4.
 - Both are in the Magnetic families (cost 3, weight 6). Models: `tools/copper_redesign/{magpie_drone,ferro_spiker}.py`; clips hand-keyed in
   `tools/copper_redesign/anims.py`.
-- The **Lodestone Maneater** has a new blocky model on its own rig (`lodestone_maneater.py`: carapace, open fanged jaw with a lure, magnet
-  horns, six legs), waiting on the owner's yes before it is exported, animated and wired (drag in, bite, ram).
+- **Lodestone Maneater** (0.274.0, brute, `LodestoneManeater`, own blocky rig `lodestone_maneater.py`: carapace, open fanged jaw with a lure,
+  magnet horns, six legs): magnetize (1.5 s pull toward its jaw, +50% per iron or chain armour piece; azure lines), then a bite if you end
+  within reach; ram (a straight charge from 6 to 16 blocks, staggers itself on a wall); bite up close. Magnetic families: brute, cost 6.
+- 0.274.0: the Degausser and Magpie Drone got new clips (anims.py): the Degausser's old idle had no loop flag and froze after one play; both
+  rotors are solid blades now (flat cards vanished edge-on).

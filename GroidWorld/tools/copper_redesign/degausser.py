@@ -34,9 +34,10 @@ def build_parts():
     t = make((-3, 3, -3), (3, 5, 3), "azure", 2, tip=-1); f = t["front"]; f[:, 1:5] = glow(2, 4, ELEC); t["front"] = f
     P.append(dw._tag(part((-3, 3, -3), (3, 5, 3), t)))
     group("propeller"); P.append(B((-0.5, 6, -0.5), (0.5, 8, 0.5), "iron", 3))
-    b = blade_img(0)
-    group("blades"); P.append(hcard(-9, 9, 8, -1.5, 1.5, b))
-    group("cube_r1"); P.append(dw._tag(dict(hcard(-1.5, 1.5, 8.01, -9, 9, np.transpose(b, (1, 0, 2))))))
+    group("blades")                                                      # two solid blades, each a lit tip
+    P.append(B((-9, 8, -1), (9, 9, 1), "galena", 30, d=1, faces={"right": "azure", "left": "azure"}))
+    group("cube_r1")
+    P.append(B((-1, 9, -9), (1, 10, 9), "galena", 31, d=1, faces={"front": "azure", "back": "azure"}))
     for g, x, z in (("larm", 1.5, -2), ("rarm", -1.5, -2), ("rleg", -1.5, 2), ("lleg", 1.5, 2)):
         group(g); P.append(B((x - 0.5, 0, z - 0.5), (x + 0.5, 2, z + 0.5), "iron", 4))
     return P
