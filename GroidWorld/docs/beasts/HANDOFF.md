@@ -1,5 +1,11 @@
 # Handoff for the next session (written 2026-11-15, mid-task)
 
+**FIRST: read `BASE_CLIPS.md` (0.269).** The owner found every re-rigged beast low, spinning its legs 360 degrees, Nargacuga's head in the ground, the down
+pose floating and deaths redone like a mob's. The originals are back (idle/walk/run, the down set from the mod's death), the generated gaits are OFF for
+the eight (`BeastGait.originalGait`), and `tools/beast_fidelity.py` is the gate that decides "done". Do not regenerate a beast to "fix" it by eye: fix the
+library against the gate, then batch (BASE_CLIPS.md "The process").
+
+
 Read in this order: this file, `OVERHAUL_STATUS.md` (every beast, done/to do, open problems), `BEAST_PLAYBOOK.md` ("The two owner rules", "Before you start", the checklist, the combat and limb-spaz sections),
 `ANIMATION_STYLE.md` section 11, `MOB_ART.md` pitfalls 18-35, and the beast's own file (`ARZUROS.md`, `BLANGONGA.md`...). Memory has the owner's rules too.
 

@@ -17,7 +17,13 @@ Every beast gets, at a minimum (owner, 2026-11-14):
 | Hunt acts | limps (one per leg that can break), limping run, bleeding idle, flee start, rest down, sleep (loop), wake, alert, last stand, enrage roar |
 | Attacks | 10+ of its own, each a blow of its body or a real thing, **plus at least 4 ultra / signature attacks** that only it could do |
 
-## Read this first: what Nargacuga cost, and how to skip it (2026-11-15)
+## Read this first (0.269): the originals are untouchable, and `beast_fidelity.py` decides "done"
+
+`BASE_CLIPS.md`: never replace the mod's idle/walk/run/death/sleep; the down set comes from the mod's death; every clip passes
+`tools/beast_fidelity.py` (UNDER, HEAD, FLOAT, LOW, SPIN against the mod's own) before the owner sees it. The jerk audit alone passed beasts whose legs
+spun 360 degrees.
+
+## What Nargacuga cost, and how to skip it (2026-11-15)
 
 Nargacuga took three rejected rounds. Every rejection was one of the failures below, and each one was found by the owner, not by me. Do
 these checks **before** showing anything.

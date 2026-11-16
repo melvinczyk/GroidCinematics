@@ -1,5 +1,8 @@
 # Beast overhaul status (the handoff)
 
+**0.268 (2026-11-15): read `BASE_CLIPS.md` first.** The mod's own clips are restored on all eight re-rigged beasts, their generated gaits/idles are off
+(`BeastGait.originalGait`), and `tools/beast_fidelity.py` is the gate. Generated clips still FAIL it (library faults): fix `beastrig` against the gate, then batch-regenerate.
+
 Written 2026-11-15 at the end of the first overhaul session (0.258-0.264). Read `BEAST_PLAYBOOK.md` first ("The two owner rules", "Before you start", the checklist), then `ANIMATION_STYLE.md` section 11 and `MOB_ART.md` pitfalls 18-35. **Start a beast with `python tools/new_beast.py <model> --template <t> [--write]`** (audit, snapshot, generator).
 
 ## The owner's rules (all learned the hard way, all in memory too)

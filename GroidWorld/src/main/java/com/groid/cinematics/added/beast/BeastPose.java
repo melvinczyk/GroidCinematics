@@ -279,6 +279,7 @@ public final class BeastPose {
         final Map<String, float[]> action = new HashMap<>();   // the action's last pose per bone (rot x y z, pos x y z)
         final Map<String, float[]> out = new HashMap<>();      // this frame's result, to reapply on a second render in the frame
         final Map<String, float[]> prev = new HashMap<>();
+        final Map<String, float[]> lastRot = new HashMap<>();   // GROID 0.269: each bone's angles last frame (euler picks the triple nearest)
         String jumpAt = "";
         double f, s, turn, dt, moveAmt;   // moveAmt: 0 standing, 1 travelling (the layer that lets locomotion run under an action)
         int frames, flat;
@@ -370,6 +371,8 @@ public final class BeastPose {
             float ds = idleC != null && idleC.scl.containsKey(n) ? (float) value(idleC.scl.get(n)[0], 0, false, 0) : 1F;
             boolean keyed = ds != 1F;
             java.util.Arrays.fill(tmp, 0);
+            double[] qs = null;   // GROID 0.269: the slots' rotations summed as quaternions (see quat): no 360-degree branch or 180-degree Euler twin to swing through
+            double qw = 0;
             for (Slot s : st.slots.values()) {
                 if (s.w <= 1e-3) continue;
                 Clip c = lib.get(s.clip);
@@ -382,17 +385,30 @@ public final class BeastPose {
                 double t = !Double.isNaN(s.fixed) ? Math.min(s.fixed, c.len) : s.steps ? ((st.phase + c.foot) % 1.0) * c.len : (now % c.len);
                 double k = s.w / norm;
                 List<Keyframe<?>>[] r = c.rot.get(n), p = c.pos.get(n);
-                if (r != null) for (int a = 0; a < 3; a++) tmp[a] += (float) (k * value(r[a], t, true, a));
+                double[] q = r == null ? new double[] {1, 0, 0, 0} : quat(value(r[0], t, true, 0), value(r[1], t, true, 1), value(r[2], t, true, 2));
+                if (qs == null) qs = new double[4];
+                double sgn = qs[0] * q[0] + qs[1] * q[1] + qs[2] * q[2] + qs[3] * q[3] < 0 ? -1 : 1;   // the same hemisphere: the short way
+                for (int a = 0; a < 4; a++) qs[a] += k * sgn * q[a];
+                qw += k;
                 if (p != null) for (int a = 0; a < 3; a++) tmp[3 + a] += (float) (k * value(p[a], t, false, a));
                 if (sc0 != null) for (int a = 0; a < 3; a++) tmp[6 + a] += (float) (k * value(sc0[a], t, false, a));
             }
             if (!keyed) continue;   // no movement clip keys it: GeckoLib's own value (the action, or its eased reset) stands
+            float[] last = st.lastRot.get(n);
+            if (qs != null) {
+                if (qw < 1) qs[0] += (qs[0] < 0 ? -1 : 1) * (1 - qw);   // slots that do not key it: toward its rest (as the Euler sum did)
+                double[] e = euler(qs, last);
+                for (int a = 0; a < 3; a++) tmp[a] = (float) e[a];
+            }
             float[] act = st.action.get(n);
             if (act != null && st.actionW > 1e-3) {
                 double aw = st.actionW;
                 if (layer && lowerBone(n)) aw *= 1 - 0.92 * st.moveAmt;   // the legs keep their locomotion under an upper-body action
-                for (int a = 0; a < Math.min(tmp.length, act.length); a++) tmp[a] = Mth.lerp((float) aw, tmp[a], act[a]);
+                for (int a = 3; a < Math.min(tmp.length, act.length); a++) tmp[a] = Mth.lerp((float) aw, tmp[a], act[a]);
+                double[] e = euler(slerp(quat(tmp[0], tmp[1], tmp[2]), quat(act[0], act[1], act[2]), aw), last);   // GROID 0.269: the rotation the short way
+                for (int a = 0; a < 3; a++) tmp[a] = (float) e[a];
             }
+            st.lastRot.put(n, new float[] {tmp[0], tmp[1], tmp[2]});
             st.out.put(n, tmp.clone());
         }
         // the look, added along the neck
@@ -418,6 +434,50 @@ public final class BeastPose {
                 st.prev.put(e.getKey(), v.clone());
             }
         reapply(bones, st);
+    }
+
+    /**
+     * GROID 0.269: {@code v} (radians) moved by whole turns to within half a turn of {@code ref}. Clips keyed on different 360-degree branches (a foot at
+     * 363 in one, 3 in the next) were mixed as plain numbers, so every cross-fade swung the limb a full turn: Nargacuga's right leg "snapping".
+     */
+    static double nearest(double ref, double v) {
+        return ref + Math.IEEEremainder(v - ref, Math.PI * 2);
+    }
+
+    /** GeckoLib's bone rotation (it applies Z, then Y, then X: R = Rz Ry Rx) as a quaternion {w, x, y, z}. */
+    static double[] quat(double x, double y, double z) {
+        double cx = Math.cos(x / 2), sx = Math.sin(x / 2), cy = Math.cos(y / 2), sy = Math.sin(y / 2), cz = Math.cos(z / 2), sz = Math.sin(z / 2);
+        return new double[] {cz * cy * cx + sz * sy * sx, cz * cy * sx - sz * sy * cx, cz * sy * cx + sz * cy * sx, sz * cy * cx - cz * sy * sx};
+    }
+
+    static double[] slerp(double[] a, double[] b, double t) {
+        double d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], s = d < 0 ? -1 : 1;
+        double[] o = new double[4];
+        for (int i = 0; i < 4; i++) o[i] = a[i] * (1 - t) + s * b[i] * t;   // nlerp: the blend weights move every frame, so its uneven speed never shows
+        return o;
+    }
+
+    /**
+     * Back to GeckoLib's angles: of the two Euler triples for this rotation (x, y, z and x+pi, pi-y, z+pi), each moved by whole turns, the one nearest
+     * the bone's last frame ({@code last}, may be null): the output never jumps branch.
+     */
+    static double[] euler(double[] q, float[] last) {
+        double n = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]);
+        if (n < 1e-9) return new double[] {0, 0, 0};
+        double w = q[0] / n, x = q[1] / n, y = q[2] / n, z = q[3] / n;
+        double ex = Math.atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y));
+        double ey = Math.asin(Mth.clamp(2 * (w * y - z * x), -1, 1));
+        double ez = Math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z));
+        double[][] c = {{ex, ey, ez}, {ex + Math.PI, Math.PI - ey, ez + Math.PI}};
+        if (last == null) return new double[] {Math.IEEEremainder(ex, 2 * Math.PI), ey, Math.IEEEremainder(ez, 2 * Math.PI)};
+        double[] best = null;
+        double bd = Double.MAX_VALUE;
+        for (double[] k : c) {
+            double[] v = {nearest(last[0], k[0]), nearest(last[1], k[1]), nearest(last[2], k[2])};
+            double d = Math.abs(v[0] - last[0]) + Math.abs(v[1] - last[1]) + Math.abs(v[2] - last[2]);
+            if (d < bd) { bd = d; best = v; }
+        }
+        return best;
     }
 
     private static void reapply(Bones bones, St st) {
@@ -478,7 +538,7 @@ public final class BeastPose {
         double f = st.f, s = st.s, turn = st.turn, v = Math.hypot(f, s), walk = Math.max(0.5, g.walkSpeed());
         st.moveAmt = Mth.clamp((v - 0.3) / Math.max(0.6, walk * 0.35), 0, 1);
         String p = g.pre() == null ? "" : g.pre();
-        boolean gen = g.pre() != null, fight = mob.isAggressive() || mob.getTarget() != null;
+        boolean gen = BeastGait.generatedGait(g), fight = mob.isAggressive() || mob.getTarget() != null;   // GROID 0.269: off for a beast on its original gait
         // GROID 0.254, its body in the world: falling (the fall loop takes it), a heavy landing (a one-shot laid over what follows), wading
         double vy = mob.getY() - mob.yo;
         boolean falling = !mob.onGround() && !mob.isInWater() && vy < -0.15;
@@ -499,7 +559,7 @@ public final class BeastPose {
             set(st, lib, bones, p + "g_land", 1.6 * (1 - x), false, 1);
             st.slot(p + "g_land", false).fixed = now - st.landAt;
         }
-        boolean wading = mob.isInWater() && mob.getFluidHeight(net.minecraft.tags.FluidTags.WATER) > 0.8 && lib.get(p + "g_wade") != null;
+        boolean wading = gen && mob.isInWater() && mob.getFluidHeight(net.minecraft.tags.FluidTags.WATER) > 0.8 && lib.get(p + "g_wade") != null;
 
         // an override loop: flying, swimming, lying on its side, asleep (it is the whole body)
         String own = BeastGait.ownLoop(mob);
@@ -508,7 +568,7 @@ public final class BeastPose {
             set(st, lib, bones, own, 1, false, 1);
             return;
         }
-        if (hunt != null && lib.get(hunt) != null && (hunt.endsWith("g_down_struggle") || hunt.endsWith("g_sleep") || (hunt.endsWith("g_bleed_idle") || hunt.endsWith("g_exhausted")) && v < 0.5)) {
+        if (hunt != null && lib.get(hunt) != null && (hunt.endsWith("g_down_struggle") || hunt.endsWith("g_sleep") || gen && (hunt.endsWith("g_bleed_idle") || hunt.endsWith("g_exhausted")) && v < 0.5)) {
             set(st, lib, bones, hunt, 1, false, 1);
             return;
         }
@@ -525,7 +585,7 @@ public final class BeastPose {
         List<Object[]> ladder = new ArrayList<>();
         if (wading && (hunt == null || !hunt.contains("g_limp"))) {
             ladder.add(new Object[] {p + "g_wade", walk * 0.7});
-        } else if (hunt != null && lib.get(hunt) != null && hunt.contains("g_limp")) {
+        } else if (gen && hunt != null && lib.get(hunt) != null && hunt.contains("g_limp")) {
             ladder.add(new Object[] {hunt, walk * (hunt.endsWith("g_limp_run") ? 1.6 : hunt.endsWith("g_limp_heavy") ? 0.6 : 0.8)});
         } else {
             if (gen && fight && has(lib, bones, p + "g_prowl") != null) ladder.add(new Object[] {p + "g_prowl", walk * PROWL_K});
@@ -569,7 +629,7 @@ public final class BeastPose {
         String idle = pick == null || !gen ? null : has(lib, bones, p + pick);
         if (idle == null) idle = BeastGait.fightLook(mob, g.idle(), 0);
         if (lib.get(idle) == null) idle = g.idle();
-        if (hunt != null && hunt.endsWith("g_bleed_idle") && lib.get(hunt) != null) idle = hunt;
+        if (gen && hunt != null && hunt.endsWith("g_bleed_idle") && lib.get(hunt) != null) idle = hunt;
         set(st, lib, bones, idle, still * (1 - turnK), false, 1);
     }
 

@@ -43,7 +43,10 @@ public class BariothROARProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
       if (entity != null && sourceentity != null) {
-         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing
+         if (M3hCombat.busy(sourceentity)) {   // GROID: not over a move still playing
+            fly(sourceentity, x, z);   // GROID 0.269: but a lunge in the air keeps going (its Slowness 10 tripped the guard: Uragaan's roll bug)
+            return;
+         }
          if (sourceentity instanceof BariothEntity) {
             boolean var10000;
             label211: {
@@ -281,21 +284,7 @@ public class BariothROARProcedure {
                }
             }
 
-            label150: {
-               if (sourceentity instanceof BariothEntity) {
-                  BariothEntity _datEntL35 = (BariothEntity)sourceentity;
-                  if (_datEntL35.getEntityData().get(BariothEntity.DATA_bariothflying)) {
-                     var10000 = true;
-                     break label150;
-                  }
-               }
-
-               var10000 = false;
-            }
-
-            if (var10000) {
-               sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 256.0D, 0.0D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 256.0D);
-            }
+            fly(sourceentity, x, z);   // GROID 0.269: the flying lunge's push (also run while busy: see fly)
 
             if (sourceentity.getPersistentData().getDouble("BariothLeapTimer") != 0.0D && sourceentity.getPersistentData().getDouble("BariothLeapTimerATK") != 0.0D) {
                sourceentity.getPersistentData().putDouble("BariothLeapTimer", sourceentity.getPersistentData().getDouble("BariothLeapTimer") - 1.0D);
@@ -378,6 +367,27 @@ public class BariothROARProcedure {
             }
          }
 
+      }
+   }
+
+   public static void fly(Entity sourceentity, double x, double z) {
+      if (sourceentity.level().isClientSide() || sourceentity.getPersistentData().getInt("GroidMotionTick") == sourceentity.tickCount + 1) return;   // GROID 0.269: once a tick, server only
+      sourceentity.getPersistentData().putInt("GroidMotionTick", sourceentity.tickCount + 1);
+      boolean var10000;
+      label150: {
+         if (sourceentity instanceof BariothEntity) {
+            BariothEntity _datEntL35 = (BariothEntity)sourceentity;
+            if (_datEntL35.getEntityData().get(BariothEntity.DATA_bariothflying)) {
+               var10000 = true;
+               break label150;
+            }
+         }
+
+         var10000 = false;
+      }
+
+      if (var10000) {
+         sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 256.0D, 0.0D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 256.0D);
       }
    }
 }

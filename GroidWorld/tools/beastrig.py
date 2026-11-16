@@ -528,9 +528,8 @@ class Clip:
                 for i in range(1, len(ts)):
                     dt = max(1e-3, float(ts[i]) - float(ts[i - 1]))
                     lim = rate * dt
-                    d = rot[ts[i]][a] - rot[ts[i - 1]][a]
-                    if abs(d) > lim:
-                        rot[ts[i]][a] = round(rot[ts[i - 1]][a] + (lim if d > 0 else -lim), 3)
+                    d = (rot[ts[i]][a] - rot[ts[i - 1]][a] + 180.0) % 360.0 - 180.0   # 0.269: the SHORTEST way to the target (it is the same pose a turn
+                    rot[ts[i]][a] = round(rot[ts[i - 1]][a] + max(-lim, min(lim, d)), 3)   # away): chasing the raw number wound a full revolution (BASE_CLIPS.md)
 
     def json(self):
         return {'loop': True if self.loop else False, 'animation_length': round(self.length, 4),
@@ -1090,6 +1089,27 @@ def _euler_zyx(R, prev):
     return best[1]
 
 
+def rig_moved(src_geo, dst_geo):
+    """The source bones the re-rig really moved: a new nearest source ancestor, a new pivot or a new bind rotation, or a NEW bone with a bind rotation
+    between it and that ancestor. Only these need `retarget`; every other bone keeps the mod's own channels verbatim. (0.269: retargeting every bone
+    re-extracted Euler angles for legs and hands too, and near gimbal lock that picked the other Euler twin: 110-180 degree flips in one key, the
+    owner's "snapping".)"""
+    sg = {b['name']: b for b in json.load(open(src_geo))['minecraft:geometry'][0]['bones']}
+    dg = {b['name']: b for b in json.load(open(dst_geo))['minecraft:geometry'][0]['bones']}
+    rot = lambda b: [float(x) for x in (b.get('rotation') or [0, 0, 0])]
+    out = []
+    for n in sg:
+        if n not in dg:
+            continue
+        p, bent = dg[n].get('parent'), False
+        while p is not None and p not in sg:
+            bent = bent or any(abs(x) > 1e-6 for x in rot(dg[p]))
+            p = dg[p].get('parent')
+        if p != sg[n].get('parent') or bent or [float(x) for x in dg[n].get('pivot', [0, 0, 0])] != [float(x) for x in sg[n].get('pivot', [0, 0, 0])] or rot(dg[n]) != rot(sg[n]):
+            out.append(n)
+    return out
+
+
 def retarget(src_geo, dst_geo, clip, fix, fps=20):
     """A source clip made to look the same on a re-rigged model: every bone in `fix` (new parent or new pivot) gets the local transform that
     puts it where it was in the world; the rest keep their channels. Returns the new clip (a dict, ready for write)."""
@@ -1199,6 +1219,7 @@ def start_from_source(src_anim, anim, drop=()):
 def write_originals(anim, src_anim, src_geo, dst_geo, retarget_bones, keep, fps=40):
     """The mod's own clips in `keep`, made to look the same on the re-rigged model, written under their own names."""
     src = json.load(open(src_anim))['animations']
+    retarget_bones = rig_moved(src_geo, dst_geo)   # 0.269: only what the re-rig moved (a generator's own list re-extracted legs too: flips)
     kept = {k: retarget(src_geo, dst_geo, src[k], retarget_bones, fps=fps) for k in keep if k in src}
     write(anim, kept, keep_names=[], hidden=())
     return len(kept)
@@ -1208,6 +1229,7 @@ def source_poses(src_anim, src_geo, dst_geo, retarget_bones, specs, fps=40):
     """Poses of the mod's own clips on the re-rigged model: specs {name: (clip, seconds)} -> {name: {(bone, channel): [x, y, z]}}. Each clip is retargeted once.
     The way to build a stand-up, a slam or a leap from what the source already does (BEAST_PLAYBOOK: copy the originals' style)."""
     src = json.load(open(src_anim))['animations']
+    retarget_bones = rig_moved(src_geo, dst_geo)   # 0.269 (see write_originals)
     cache, out = {}, {}
     for name, (clip, t) in specs.items():
         if clip not in cache:

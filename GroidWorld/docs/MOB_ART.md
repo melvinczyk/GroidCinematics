@@ -292,6 +292,14 @@ Each of these hit a shipped mob. They will hit the next one too unless checked.
 35. **Replacing a source's clips is wrong; add beside them.** Re-rigging moves pivots and parents, so the source's own clips must be RETARGETED
     (`beastrig.retarget`, world matrices matched per frame), not dropped, and the mod's own attack procedures keep running (BEAST_PLAYBOOK "The two
     owner rules"). Hit: Arzuros's slash and big attack were switched off by the overhaul (owner, 2026-11-15).
+36. **Generated gaits sat low and spun limbs 360 degrees; the gates passed them.** `base_crouch` + each gait's `drop` sank the body 6-11 px; IK branch
+    flips were kept continuous by `unwrap` and spread over ~8 keys by `limit_limbs`, so a thigh made a full turn each stride while the jerk audit (max step
+    85 deg) saw ~47 deg steps. Hit: idle/walk/run of all eight re-rigged M3H beasts, 0.255-0.268 (owner, 2026-11-15, Uragaan). *Fix:* the originals are
+    restored (`tools/restore_base_clips.py`) and never regenerated; *check:* `tools/beast_fidelity.py` (LOW, SPIN against the mod's own). docs/beasts/BASE_CLIPS.md.
+37. **A lying pose grounded by its lowest point floats.** A leg stuck out sideways touches the ground and the body hovers 10-60 px up (`g_down_struggle`, every
+    beast). *Fix:* build lying poses from the mod's own (death's last pose); *check:* `beast_fidelity.py` FLOAT measures the BODY cubes, not any cube.
+38. **A head driven by blow targets goes into the floor.** Nargacuga's generated slams put the head 5-26 px under the ground; the ground fix only judged the
+    feet. *Fix:* `tools/beast_head_clamp.py` (neck pitched up just enough, eased); *check:* `beast_fidelity.py` HEAD.
 
 ## Repainting a host (wave 3, 2026-11-13/14: what the owner accepted after three rejected rounds)
 

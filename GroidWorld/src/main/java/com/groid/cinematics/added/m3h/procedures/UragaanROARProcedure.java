@@ -45,7 +45,10 @@ public class UragaanROARProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
       if (entity != null && sourceentity != null) {
-         if (M3hCombat.busy(sourceentity)) return;   // GROID: not over a move still playing
+         if (M3hCombat.busy(sourceentity)) {   // GROID: not over a move still playing
+            roll(world, x, y, z, sourceentity);   // GROID 0.269: but the roll keeps rolling: it slows itself (Slowness 10) to stop its legs' AI, so the
+            return;                               // guard cut its per-tick push and Uragaan rolled in place (owner, 2026-11-15)
+         }
          if (sourceentity instanceof UragaanEntity) {
             boolean var10000;
             label170: {
@@ -461,45 +464,55 @@ public class UragaanROARProcedure {
                }
             }
 
-            label124: {
-               if (sourceentity instanceof UragaanEntity) {
-                  UragaanEntity _datEntL79 = (UragaanEntity)sourceentity;
-                  if (_datEntL79.getEntityData().get(UragaanEntity.DATA_uragaanrolling)) {
-                     var10000 = true;
-                     break label124;
-                  }
-               }
+            roll(world, x, y, z, sourceentity);   // GROID 0.269: the roll's push and hits (also run while busy: see roll)
+         }
 
-               var10000 = false;
-            }
+      }
+   }
 
-            if (var10000) {
-               sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 14.0D, 0.0D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 14.0D);
-               if (sourceentity.getPersistentData().getDouble("UragRollTimer") == 0.0D) {
-                  sourceentity.getPersistentData().putDouble("UragRollTimer", 5.0D);
-               } else {
-                  sourceentity.getPersistentData().putDouble("UragRollTimer", sourceentity.getPersistentData().getDouble("UragRollTimer") - 1.0D);
-               }
-
-               Vec3 _center8 = new Vec3(x, y, z);
-
-               for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center8, 4.5D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center8))).toList()) {
-                  if (entityiterator != sourceentity && sourceentity.getPersistentData().getDouble("UragRollTimer") == 0.0D) {
-                     DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_uragaan_damage"))));
-                     int var10002;
-                     if (sourceentity instanceof UragaanEntity) {
-                        UragaanEntity _datEntI = (UragaanEntity)sourceentity;
-                        var10002 = _datEntI.getEntityData().get(UragaanEntity.DATA_uragstrength);
-                     } else {
-                        var10002 = 0;
-                     }
-
-                     com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM, var10002);   // GROID: was 8 + strength flat
-                  }
-               }
+   /** The mod's own roll, per tick while {@code uragaanrolling}: pushed toward where it faces, hitting what it rolls over every 5 ticks. */
+   public static void roll(LevelAccessor world, double x, double y, double z, Entity sourceentity) {
+      if (sourceentity.level().isClientSide() || sourceentity.getPersistentData().getInt("GroidMotionTick") == sourceentity.tickCount + 1) return;   // GROID 0.269: once a tick, server only
+      sourceentity.getPersistentData().putInt("GroidMotionTick", sourceentity.tickCount + 1);
+      // the push: 1/35 of the way to a point 10 blocks ahead each tick (was 1/14, from a target event that fired now and then; every tick that
+      // ran to ~30 b/s): a ~12-13 b/s boulder roll
+      boolean var10000;
+      label124: {
+         if (sourceentity instanceof UragaanEntity) {
+            UragaanEntity _datEntL79 = (UragaanEntity)sourceentity;
+            if (_datEntL79.getEntityData().get(UragaanEntity.DATA_uragaanrolling)) {
+               var10000 = true;
+               break label124;
             }
          }
 
+         var10000 = false;
+      }
+
+      if (var10000) {
+         sourceentity.push(((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getX() - x) / 35.0D, 0.0D, ((double)sourceentity.level().clip(new ClipContext(sourceentity.getEyePosition(1.0F), sourceentity.getEyePosition(1.0F).add(sourceentity.getViewVector(1.0F).scale(10.0D)), Block.OUTLINE, Fluid.NONE, sourceentity)).getBlockPos().getZ() - z) / 35.0D);
+         if (sourceentity.getPersistentData().getDouble("UragRollTimer") == 0.0D) {
+            sourceentity.getPersistentData().putDouble("UragRollTimer", 5.0D);
+         } else {
+            sourceentity.getPersistentData().putDouble("UragRollTimer", sourceentity.getPersistentData().getDouble("UragRollTimer") - 1.0D);
+         }
+
+         Vec3 _center8 = new Vec3(x, y, z);
+
+         for(Entity entityiterator : world.getEntitiesOfClass(Entity.class, com.groid.cinematics.added.beast.BeastDamage.area(sourceentity, _center8, 4.5D, null), (e) -> true).stream().sorted(Comparator.comparingDouble((_entcnd) -> _entcnd.distanceToSqr(_center8))).toList()) {
+            if (entityiterator != sourceentity && sourceentity.getPersistentData().getDouble("UragRollTimer") == 0.0D) {
+               DamageSource var10001 = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("groidcinematics:m3h_uragaan_damage"))));
+               int var10002;
+               if (sourceentity instanceof UragaanEntity) {
+                  UragaanEntity _datEntI = (UragaanEntity)sourceentity;
+                  var10002 = _datEntI.getEntityData().get(UragaanEntity.DATA_uragstrength);
+               } else {
+                  var10002 = 0;
+               }
+
+               com.groid.cinematics.added.beast.BeastDamage.hurt(entityiterator, var10001, sourceentity, com.groid.cinematics.added.beast.BeastDamage.Move.SLAM, var10002);   // GROID: was 8 + strength flat
+            }
+         }
       }
    }
 }

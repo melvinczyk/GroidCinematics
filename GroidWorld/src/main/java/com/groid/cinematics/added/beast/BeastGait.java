@@ -49,6 +49,22 @@ public final class BeastGait {
     /** A beast's own idle and walk for when it is in a fight (null: its calm one), where its model has them (Rathalos' aggro stance). */
     private static final Map<Class<?>, String[]> FIGHT_LOOKS = new IdentityHashMap<>();
 
+    /**
+     * GROID 0.269: beasts whose generated gait and idle clips are off (prowl, trot, gallop, circle, back-step, strafe, turn, wade, limps, idle variants):
+     * they move on the mod's own idle, walk and run only, restored by {@code tools/restore_base_clips.py}. The IK generator's gaits sank the body and
+     * whipped the legs a full turn (docs/beasts/BASE_CLIPS.md); a beast leaves this set only when its generated gaits pass that doc's checks.
+     */
+    private static final java.util.Set<Gait> ORIGINAL_GAIT = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
+
+    /** Whether its generated gait clips (g_trot, g_prowl...) play: it has them and it is not on its originals only. */
+    public static boolean generatedGait(Gait g) {
+        return g != null && g.pre() != null && !ORIGINAL_GAIT.contains(g);
+    }
+
+    private static void originalGait(Class<?>... cs) {
+        for (Class<?> c : cs) ORIGINAL_GAIT.add(GAITS.get(c));
+    }
+
     private static void m3h(Class<?> c, double walk, double walkLen, double run, double runLen, double chase, boolean gen) {
         GAITS.put(c, new Gait("idle", "walk", walk, walkLen, run > 0 ? "run" : null, run, runLen, "death", chase, gen ? "" : null));
     }
@@ -61,26 +77,30 @@ public final class BeastGait {
     static {
         // measured at 1.75x (tools/beast_gait.py), divided by 1.75 for BeastScale.K 1.0 (0.255; re-measure each beast as it is redone; the M3H gallops are noisy, the value is the hind and fore feet's agreement)
         // GROID 0.259: its own IK set (tools/arzuros_anims.py): a bear: walk 2.2 over 1.5 s, a lumbering 8 b/s lope over 0.55 s (not a cat's 13); chase 14.5 (reads ~0.55x low)
-        m3h(ArzurosEntity.class, 2.2, 1.5, 8.0, 0.55, 14.5, true);
+        m3h(ArzurosEntity.class, 0.63, 3.0, 2.86, 1.46, 14.5, true);
         // GROID 0.258: its own IK set (tools/barioth_anims.py): walk 3.0 over 1.5 s, a 13 b/s bounding sprint over 0.40 s; chase 23.5 as Nargacuga's (reads ~0.55x low)
-        m3h(BariothEntity.class, 3.0, 1.5, 13.0, 0.40, 23.5, true);
+        m3h(BariothEntity.class, 0.86, 2.5, 2.57, 1.0, 23.5, true);
         // GROID 0.262 (tools/basarios_anims.py): a heavy rock wyvern: walk 1.47 over 1.4 s, a lumbering 6.5 b/s run over 0.75 s; chase 11.7 (reads ~0.55x low)
-        m3h(BasariosEntity.class, 1.47, 1.4, 6.5, 0.75, 11.7, true);
+        m3h(BasariosEntity.class, 0.74, 4.0, 2.86, 1.5, 11.7, true);
         m3h(BulldromeEntity.class, 2.51, 0.83, 0, 0, 6.0, false);
         m3h(BullfangoEntity.class, 1.66, 0.83, 0, 0, 5.5, false);
         // GROID 0.255: its own IK set (tools/nargacuga_anims.py), at its original size: walk 3.0 over 1.5 s, a 13 b/s bounding sprint over
         // 0.36 s (13: the stride its legs reach at this size); chase 23.5 asks chase() for a real ~13 (it reads 0.55x low: ANIMATION_STYLE 10.4)
-        m3h(NargacugaEntity.class, 3.0, 1.5, 13.0, 0.36, 23.5, true);
+        m3h(NargacugaEntity.class, 1.3, 3.0, 5.7, 0.7917, 23.5, true);
         m3h(RhenokaikaEntity.class, 0.8, 3.0, 3.14, 1.46, 5.0, true);
         // GROID 0.267 (tools/tetsucabraremaster_anims.py): a heavy toad: walk 1.8 over 1.38 s, a 6.8 b/s lope over 0.5 s; chase 12.2 (reads ~0.55x low)
-        m3h(TetsucabraEntity.class, 1.8, 1.38, 6.8, 0.5, 12.2, true);
+        m3h(TetsucabraEntity.class, 1.71, 2.0, 3.14, 1.1667, 12.2, true);
         // GROID 0.268 (tools/uragaanremaster_anims.py): a huge volcano brute: walk 1.4 over 1.4 s, a 6.0 b/s lumber over 0.75 s; chase 10.8 (reads ~0.55x low)
-        m3h(UragaanEntity.class, 1.4, 1.4, 6.0, 0.75, 10.8, true);
+        m3h(UragaanEntity.class, 0.8, 4.0, 1.6, 2.0, 10.8, true);
         m3h(ZamtriosEntity.class, 1.43, 1.67, 2.86, 1.0, 5.0, true);
         // GROID 0.264 (tools/blangongaremaster_anims.py): walk 2.6 over 1.4 s, a 10 b/s run over 0.5 s; chase 18 (reads ~0.55x low)
-        m3h(BlangongaEntity.class, 2.6, 1.4, 10.0, 0.5, 18.0, true);   // was measured at the generic set   // 0.255: measured at 1.75x, divided by 1.75 for BeastScale.K 1.0 (hind feet 1.3 walking, 6.0 running)
+        m3h(BlangongaEntity.class, 0.75, 2.0, 3.7, 0.8333, 18.0, true);   // was measured at the generic set   // 0.255: measured at 1.75x, divided by 1.75 for BeastScale.K 1.0 (hind feet 1.3 walking, 6.0 running)
         // GROID 0.258: its own IK set (tools/khezu_anims.py): walk 2.0 over 1.8 s, an 11 b/s run over 0.56 s; chase 20 asks chase() for a real ~11 (ANIMATION_STYLE 10.4)
-        m3h(KhezuEntity.class, 2.0, 1.8, 11.0, 0.56, 20.0, true);
+        m3h(KhezuEntity.class, 1.69, 2.5833, 0, 0, 20.0, true);   // the mod's Khezu has no run
+        // GROID 0.269: the eight re-rigged beasts move on the mod's own idle, walk and run again (tools/restore_base_clips.py); the speeds above are
+        // those clips' (tools/beast_gait.py at K 1.0, as 0.255 measured them); chase (the character speed) unchanged. docs/beasts/BASE_CLIPS.md
+        originalGait(ArzurosEntity.class, BariothEntity.class, BasariosEntity.class, BlangongaEntity.class, KhezuEntity.class, NargacugaEntity.class,
+                TetsucabraEntity.class, UragaanEntity.class);
         GAITS.put(DeepSeaSomnacanthEntity.class, new Gait("idle", "swim", 0, 1.5, null, 0, 0, "death", 0, null));   // a swimmer like the Plesioth
         GAITS.put(PlesiothEntity.class, new Gait("idle", "swim", 0, 3.0, null, 0, 0, "death", 0, null));   // a swimmer: its own predicate and move control
         um(AnjanathEntity.class, "anjanath", 1.8, 2.0, "sprint", 4.91, 1.0, 6.0);
@@ -290,15 +310,15 @@ public final class BeastGait {
     private static int choose(Gait g, double[] st, int now) {
         double bps = Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0;
         if (bps < (now == IDLE || now >= TURN_L ? 0.6 : 0.35)) {
-            if (Math.abs(st[2]) > (now >= TURN_L ? 0.6 : 1.2) && g.pre() != null) return st[2] > 0 ? TURN_R : TURN_L;
+            if (Math.abs(st[2]) > (now >= TURN_L ? 0.6 : 1.2) && generatedGait(g)) return st[2] > 0 ? TURN_R : TURN_L;
             return IDLE;
         }
-        if (g.pre() != null) {
+        if (generatedGait(g)) {
             if (Math.abs(st[1]) > Math.max(Math.abs(st[0]) * (now == STRAFE_L || now == STRAFE_R ? 0.5 : 0.8), 0.012)) return st[1] > 0 ? STRAFE_R : STRAFE_L;
             if (st[0] < -0.012) return BACKSTEP;
         }
         // ahead: walk, trot, run by speed (each split the geometric mean of the two clips' speeds, with 10% each way of hysteresis)
-        double walk = g.walkSpeed(), trot = g.pre() != null ? walk * TROT_K : 0, run = g.run() != null ? g.runSpeed() : 0;
+        double walk = g.walkSpeed(), trot = generatedGait(g) ? walk * TROT_K : 0, run = g.run() != null ? g.runSpeed() : 0;
         int gear = now == WALK || now == TROT || now == RUN ? now : WALK;
         double up = gear == WALK ? 1.1 : 0.9;
         if (trot > 0 && run > trot) {
@@ -352,7 +372,7 @@ public final class BeastGait {
     private static String clipName(Mob e, Gait g, double[] st) {
         int gear = (int) st[3];
         String h = Hunt.loop(e, gear == WALK || gear == TROT || gear == RUN || gear == STRAFE_L || gear == STRAFE_R || gear == BACKSTEP, gear == RUN || gear == TROT);
-        if (h != null) return h;   // GROID: limping, lying on its side, asleep, hurt
+        if (h != null && !(!generatedGait(g) && (h.contains("g_limp") || h.endsWith("g_bleed_idle") || h.endsWith("g_exhausted")))) return h;   // GROID: limping, lying on its side, asleep, hurt (no generated limp on its originals)
         String hg = huntGait(e, g, st);
         if (hg != null) return hg;   // GROID: prowling, circling, galloping
         String p = g.pre();
@@ -367,7 +387,7 @@ public final class BeastGait {
             case WALK -> look(e, g.walk(), 1);
             default -> {
                 String[] set = e.isAggressive() ? FIGHT : CALM;
-                String v = p == null ? null : set[(int) st[8] % set.length];
+                String v = !generatedGait(g) ? null : set[(int) st[8] % set.length];   // GROID 0.269: no generated idles on its originals
                 yield v == null ? look(e, g.idle(), 0) : p + v;
             }
         };
@@ -390,7 +410,7 @@ public final class BeastGait {
      * running flat out (gallop, past its trot). Null: the gait's own clip.
      */
     private static String huntGait(Mob e, Gait g, double[] st) {
-        if (!Hunt.enabled(e) || g.pre() == null) return null;
+        if (!Hunt.enabled(e) || !generatedGait(g)) return null;
         return switch ((int) st[12]) {
             case 1 -> g.pre() + "g_prowl";
             case 2 -> g.pre() + "g_circle_l";
@@ -402,7 +422,7 @@ public final class BeastGait {
 
     /** Which fight gait (0 none, 1 prowl, 2 circle left, 3 circle right, 4 gallop), with room either side of each threshold and a 10-tick hold. */
     private static int huntCode(Mob e, Gait g, double[] st, int now) {
-        if (!Hunt.enabled(e) || g.pre() == null) return 0;
+        if (!Hunt.enabled(e) || !generatedGait(g)) return 0;
         int gear = (int) st[3];
         double bps = Math.sqrt(st[0] * st[0] + st[1] * st[1]) * 20.0, walk = g.walkSpeed(), turn = st[2];
         boolean fight = e.isAggressive() || e.getTarget() != null;

@@ -1,4 +1,4 @@
-1047	
+1046	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2285,7 +2285,7 @@
 2	BORED
 1	BREATHE
 1	Back
-7	Back Hop
+8	Back Hop
 2	Back Kick
 1	Back Kick L
 1	Back Kick R
@@ -2571,6 +2571,7 @@
 1	Chi
 1	Chilled + Shock: rooted
 2	Chin Quake
+3	Chin Smash
 1	Choose a boon
 1	Choose a relic
 1	Choose your reward
@@ -3627,6 +3628,7 @@
 1	GroidLuxMove
 1	GroidLuxRock
 1	GroidLuxStun
+4	GroidMotionTick
 1	GroidNamelessFloat
 1	GroidNamelessMad
 1	GroidNamelessPin
@@ -4098,6 +4100,7 @@
 1	Hind Kick
 1	Hind Kick L
 1	Hind Kick R
+1	Hind Stomp
 7	Hip Check
 2	Hip Check L
 2	Hip Check R
@@ -4151,8 +4154,8 @@
 1	Honestly? Best human I've had. Don't let it go to your head.
 1	Honestly? I can barely look at you.
 1	Hoofbeats. Far off. Heading for you and nobody else. Keep moving.
-7	Hop L
-7	Hop R
+8	Hop L
+8	Hop R
 1	Horn Ram
 2	Horn Rush
 1	Horns to the %s. His army is up and walking.
@@ -4878,6 +4881,7 @@
 1	MUSIC category is also stopped; boss music is unaffected because it
 1	Made it. I'm all tingly.
 1	Magma Pillars
+1	Magma Spine Line
 1	Major bargain\\n
 1	Maledictus
 1	Maledictus. Sealed in the Frosted Prison. He made a deal with Helvar for immortality, and Helvar kept the letter of it: sealed in his own prison.
@@ -5913,6 +5917,7 @@
 1	Rock Heave
 1	Rock Juggler
 1	Rock Leap
+2	Rock Salvo
 2	Rock Spit
 3	Rolling Blunder Attack
 2	Rolling Crush
@@ -6296,6 +6301,7 @@
 2	StoleWeather
 1	Stomach's rumbling. 
 14	Stomp
+1	Stomp Cascade
 1	Stomp L
 2	Stomp1
 2	Stomp2
@@ -6394,11 +6400,11 @@
 1	Tail Impale
 6	Tail Lash
 9	Tail Slam
-3	Tail Spike Fan
+4	Tail Spike Fan
 4	Tail Spin
 2	Tail Spin II
 1	Tail Stab
-6	Tail Sweep
+7	Tail Sweep
 1	Tail Swing
 2	Tail Swipe L
 1	Tail Swipe R
@@ -11617,7 +11623,7 @@
 1	ches
 1	chesed
 2	chess
-50	chest
+51	chest
 2	chest_beat
 1	chest_r1
 2	chestplate
@@ -11628,7 +11634,8 @@
 4	children
 6	chill
 1	chill out
-7	chin
+9	chin
+1	chin_smash
 1	chiseled_stone_bricks
 1	chiseled_tuff
 1	chiseled_tuff_bricks
@@ -14918,7 +14925,7 @@
 2	g_alert
 3	g_back
 1	g_bite_low
-3	g_bleed_idle
+4	g_bleed_idle
 1	g_break_
 1	g_break_reel
 1	g_circle
@@ -14938,7 +14945,7 @@
 2	g_drink
 1	g_eat
 15	g_enrage_roar
-3	g_exhausted
+4	g_exhausted
 2	g_fall
 2	g_fist
 4	g_flee_start
@@ -14962,7 +14969,6 @@
 1	g_hop_slam
 1	g_hop_slam=Belly Drop
 1	g_hop_slam=Chest Drop
-1	g_hop_slam=Chin Drop
 1	g_hop_slam=Frost Drop
 1	g_hop_slam=Gut Drop
 1	g_hot_hop
@@ -14989,7 +14995,7 @@
 8	g_knockdown
 3	g_land
 2	g_last_stand
-3	g_limp
+4	g_limp
 1	g_limp_
 1	g_limp_fore_l
 1	g_limp_fore_r
@@ -15032,7 +15038,6 @@
 1	g_tail_slam
 2	g_tail_slam=Club Tail
 1	g_tail_slam=Fin Slam
-1	g_tail_slam=Lava Tail
 2	g_tail_slam=Tail Crash
 1	g_tail_slam=Tail Guillotine
 1	g_tail_slam=Tail Smash
@@ -15859,7 +15864,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-775	groidcinematics
+776	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -16878,6 +16883,7 @@
 3	hind_right_leg
 1	hind_shank_l
 1	hind_shank_r
+1	hind_stomp
 1	hind_thigh_l
 1	hind_thigh_r
 3	hint
@@ -16968,9 +16974,9 @@
 1	hoof_strike
 5	hook
 5	hop
-10	hop_back
-7	hop_l
-7	hop_r
+11	hop_back
+8	hop_l
+8	hop_r
 1	horizon
 3	horizon_dive
 2	horizon_impact
@@ -19179,6 +19185,7 @@
 1	m3h_tetsucabra
 1	m3h_themeless
 1	m3h_uragaan
+1	m3h_uragaan_damage
 1	m3h_zamtrios
 3	m3hall
 1	m_108829_
@@ -19227,6 +19234,7 @@
 1	magma_block
 1	magma_fling
 1	magma_gargoyle_ball
+1	magma_line
 1	magma_pillars
 1	magma_surge
 1	magma_tide
@@ -20485,9 +20493,9 @@
 5	nearest
 1	nearly
 1	nearly all
-451	neck
+452	neck
 279	neck1
-113	neck2
+114	neck2
 101	neck3
 1	neck4
 1	neck_1
@@ -21347,7 +21355,7 @@
 1	pearls
 1	peckish
 2	peel
-39	pelvis
+40	pelvis
 6	pendingDay
 4	penitent
 1	peony
@@ -22568,6 +22576,7 @@
 1	rock_crab
 1	rock_heave
 1	rock_juggler
+1	rock_salvo
 1	rock_spit
 2	rock_throw
 5	rocket
@@ -22586,9 +22595,9 @@
 2	role
 12	roll
 1	roll,quill_call,lure,burrow
-3	roll_end
-1	roll_loop
-3	roll_start
+4	roll_end
+2	roll_loop
+4	roll_start
 6	rolledDay
 1	roller_wall
 1	rolly_cavern_carveable
@@ -24194,6 +24203,7 @@
 1	stomp ring (TremorAttacks, x power 1-1.6)
 2	stompAt
 2	stomp_attack
+1	stomp_cascade
 3	stomp_end
 1	stomp_l
 1	stomp_paws
@@ -24545,7 +24555,7 @@
 1	tag that
 1	tagging
 5	tags
-435	tail
+437	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -24586,9 +24596,10 @@
 1	tail_4
 1	tail_5
 6	tail_anchor
-5	tail_b
+6	tail_b
 1	tail_base
 6	tail_cut
+1	tail_fan
 6	tail_flail_l
 6	tail_flail_r
 13	tail_hammer
@@ -24606,10 +24617,10 @@
 6	tail_spin
 1	tail_spines
 1	tail_stab
-10	tail_sweep
+11	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-46	tail_tip
+48	tail_tip
 5	tail_whip
 1	tailfin1
 1	tailfin2

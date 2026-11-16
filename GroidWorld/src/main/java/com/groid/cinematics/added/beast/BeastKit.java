@@ -642,6 +642,7 @@ public final class BeastKit {
             case DASH -> {   // GROID (the Hunt): it runs its dash on its gallop, not on no clip at all (it glided 20 blocks a second in its idle)
                 Hunt.Profile hp = Hunt.profile(mob);
                 if (d.runClip != null) play(mob, d.runClip);   // GROID 0.254: its own run (Anjanath's Rampage: snapping as it charges)
+                else if (!BeastGait.generatedGait(BeastGait.of(mob)) && BeastGait.of(mob) != null && BeastGait.of(mob).run() != null) play(mob, BeastGait.of(mob).run());   // GROID 0.269: its original run
                 else play(mob, hp != null && BeastParts.clipSeconds(mob, hp.pre() + "g_gallop") > 0 ? hp.pre() + "g_gallop" : "empty");
             }
             case HOP -> {

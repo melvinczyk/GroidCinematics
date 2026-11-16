@@ -1,0 +1,135 @@
+"""Puts EVERY one of the mod's own clips back on a re-rigged beast (idle, walk, run, death, sleep, its attacks...), retargeted onto the re-rig with
+only the bones the re-rig moved (beastrig.rig_moved), so they look exactly like the original; then the down set from its death.
+
+    python tools/restore_base_clips.py uragaanremaster [khezuremaster ...]      # names under geo/m3h, sources in tools/refs/rig_src
+    python tools/restore_base_clips.py --all                                    # every beast with a source snapshot
+    python tools/restore_base_clips.py --check uragaanremaster                  # report only: are idle/walk/run the originals?
+
+Why (2026-11-15, docs/beasts/BASE_CLIPS.md): the IK generators replaced idle/walk/run with their own, and every one came out wrong: the body sunk by the
+default `base_crouch` plus each gait's `drop` (Uragaan 6-7 px, run 8-11 px, against the original's 0-3), and the legs whipped a full turn (Uragaan's
+walk swings `leftleg` 9 -> 392 deg, the foot -360, each stride; the run folds the knee through 230 deg): an IK branch flip that `limit_limbs` spreads
+over a few frames instead of removing. Restored clips are baked by `beastrig.retarget` (every source bone the re-rig still has, so a bone under a new
+parent, e.g. Uragaan's neck now under `chest`, stays where the original put it). `sprint`, where a generator made one, becomes the original run.
+The `<name>_src` copies (raw, un-retargeted originals) are dropped: the clip under the real name is now the original.
+"""
+import json, math, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beastrig as br
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, 'refs/rig_src')
+BASE = ('idle', 'walk', 'run')
+LEGS = re.compile(r'leg|foot|arm|hand|wing', re.I)
+NECK = re.compile(r'^(neck|head)', re.I)
+TAIL = re.compile(r'^tail', re.I)
+
+
+def down_set(A, death):
+    """The Hunt's down state from the mod's own death (owner, 2026-11-15: our generated ones floated on their side, and deaths fell over like a mob):
+    g_knockdown = the mod's death (its fall, as the mod drew it), g_down_struggle = its last pose held with the legs, head and tail struggling,
+    g_get_up = that pose eased back to standing. Body on the ground exactly where the mod's death leaves it."""
+    L = float(death.get('animation_length') or 1.0)
+    pose = {}
+    for b, chs in death.get('bones', {}).items():
+        for ch in ('rotation', 'position', 'scale'):
+            if ch in chs:
+                pose[(b, ch)] = br._sample_channel(chs[ch], L)
+    def clip(length, fn, loop):
+        n = max(2, int(round(length * 20)))
+        bones = {}
+        for i in range(n + 1):
+            t = length * i / n
+            key = '%.4f' % t
+            for (b, ch), v in pose.items():
+                bones.setdefault(b, {}).setdefault(ch, {})[key] = [round(x, 3) for x in fn(b, ch, v, t)]
+        out = {'animation_length': length, 'bones': bones}
+        if loop:
+            out['loop'] = True
+        return out
+    def struggle(b, ch, v, t):
+        if ch != 'rotation':
+            return v
+        w = 2 * math.pi * t / 2.4
+        side = 1 if b.lower().startswith('left') or '_l' in b.lower() else -1
+        if LEGS.search(b):
+            return [v[0] + 5 * math.sin(w * 2 + (0 if side > 0 else math.pi)), v[1], v[2]]   # a weak paddle: big kicks went through the ground
+        if NECK.match(b):
+            return [v[0] - 6 * (0.5 - 0.5 * math.cos(w)), v[1], v[2]]
+        if TAIL.match(b):
+            return [v[0], v[1] + 8 * math.sin(w), v[2]]
+        return v
+    def getup(b, ch, v, t):
+        k = 1 - br.smooth(t / 2.0)
+        base = 1.0 if ch == 'scale' else 0.0
+        return [base + (x - base) * k for x in v]
+    A['g_knockdown'] = json.loads(json.dumps(death))
+    A['g_knockdown'].pop('loop', None)
+    A['g_down_struggle'] = clip(2.4, struggle, True)
+    A['g_get_up'] = clip(2.0, getup, False)
+
+
+def lift_get_up(A, geo):
+    """Easing out of the lying pose can pass through the ground: lift the root just enough, frame by frame (never below the mod's death's own dip)."""
+    import beast_fidelity as bf
+    model = bf.Model(geo)
+    hidden = {b for b in model.bones if b.startswith('specialfx')}
+    ground = model.lows(({}, {}), 0, hidden)[0]
+    dclip, _ = bf.channels(A['death'])
+    L = float(A['death'].get('animation_length') or 1.0)
+    canon = -min(model.lows(dclip, L * i / 24, hidden)[0] for i in range(25)) + ground
+    root = next(n for n, b in model.bones.items() if b['parent'] is None and not n.startswith('specialfx'))
+    g = A['g_get_up']
+    clip, _ = bf.channels(g)
+    pos = g['bones'].setdefault(root, {}).setdefault('position', {})
+    for key in sorted(next(iter(g['bones'][b]['rotation'] for b in g['bones'] if 'rotation' in g['bones'][b])), key=float):
+        under = ground - model.lows(clip, float(key), hidden)[0]
+        old = pos.get(key, [0, 0, 0])
+        pos[key] = [old[0], round(old[1] + max(0.0, under - canon + 0.5), 3), old[2]]
+
+
+def restore(model, check=False):
+    src_anim = os.path.join(SRC, model + '.animation.json')
+    src_geo = os.path.join(SRC, model + '.geo.json')
+    anim = os.path.join(br.RES, 'animations/m3h/%s.animation.json' % model)
+    geo = os.path.join(br.RES, 'geo/m3h/%s.geo.json' % model)
+    src = json.load(open(src_anim))['animations']
+    data = json.load(open(anim))
+    A = data['animations']
+    sb = {b['name'] for b in json.load(open(src_geo))['minecraft:geometry'][0]['bones']}
+    db = {b['name'] for b in json.load(open(geo))['minecraft:geometry'][0]['bones']}
+    fix = br.rig_moved(src_geo, geo)   # only the bones the re-rig moved: the rest keep the mod's channels verbatim (no Euler re-extraction flips)
+    out = []
+    names = BASE if check else [k for k in src if not k.startswith('g_') and not k.endswith('_src')]   # every one of the mod's own clips
+    for name in names:
+        if name not in src:
+            continue
+        if check:
+            same = A.get(name, {}).get('animation_length') == src[name].get('animation_length') and not (set(A.get(name, {}).get('bones', {})) - sb)
+            out.append('%s:%s' % (name, 'ORIGINAL' if same else 'REPLACED'))   # the source's length, and no bone the source lacks (no IK spine/pelvis keys)
+            continue
+        A[name] = br.retarget(src_geo, geo, src[name], fix, fps=40) if fix else json.loads(json.dumps(src[name]))
+        A.pop(name + '_src', None)
+        out.append(name)
+    if not check:
+        if 'death' in A:
+            down_set(A, A['death'])
+            lift_get_up(A, geo)
+            out.append('down set from the mod\'s death')
+        if 'sprint' in A and 'run' in src:
+            A['sprint'] = A['run']
+            out.append('sprint=run')
+        json.dump(data, open(anim, 'w'), separators=(',', ':'))
+    if not check and model == 'uragaanremaster':   # its rolling locomotion is cut from the mod's roll (leap): rebuild it from the restored leap
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(HERE, 'uragaan_roll_clips.py')], check=True)
+        out.append('roll clips')
+    print(model, ' '.join(out))
+
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if '--all' in sys.argv:
+        args = sorted(f[:-len('.animation.json')] for f in os.listdir(SRC) if f.endswith('.animation.json'))
+    for m in args:
+        restore(m, check='--check' in sys.argv)
