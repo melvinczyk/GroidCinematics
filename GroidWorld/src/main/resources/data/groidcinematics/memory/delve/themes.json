@@ -8675,6 +8675,13 @@
      "weight": 6
     },
     {
+     "entity": "groidcinematics:lodestone_maneater",
+     "role": "brute",
+     "cost": 6,
+     "min": 1,
+     "weight": 4
+    },
+    {
      "entity": "groidcinematics:shock_cube",
      "role": "disruptor",
      "cost": 3,

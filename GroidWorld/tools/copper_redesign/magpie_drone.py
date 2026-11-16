@@ -29,8 +29,11 @@ def build_parts():
         P.append(B((x0, 9, -1), (x0 + 3, 10, 1), "iron", 4 + s))
     disc = sprite(DISC, [GALENA[i] for i in range(10)])
     disc[2:4, 2:4] = (*AZURE[5], 2.0)
-    group("rotor_l"); P.append(hcard(-9, -3, 11, -3, 3, disc)); P.append(B((-6.5, 10, -0.5), (-5.5, 11, 0.5), "iron", 6))
-    group("rotor_r"); P.append(hcard(3, 9, 11, -3, 3, disc)); P.append(B((5.5, 10, -0.5), (6.5, 11, 0.5), "iron", 7))
+    for g, cx in (("rotor_l", -6), ("rotor_r", 6)):                    # a hub and two crossed solid blades, lit tips
+        group(g)
+        P.append(B((cx - 0.5, 10, -0.5), (cx + 0.5, 12, 0.5), "iron", 6))
+        P.append(B((cx - 4, 12, -0.5), (cx + 4, 13, 0.5), "galena", 7, d=1, faces={"right": "azure", "left": "azure"}))
+        P.append(B((cx - 0.5, 13, -4), (cx + 0.5, 14, 4), "galena", 8, d=1, faces={"front": "azure", "back": "azure"}))
     group("tail")
     P.append(
              C((0.5, 8, -6), 3, 6, sprite(FEATHER, SCARLET), axis="x", tr=[((0.5, 9, -3), (0, 12, 0))]))
