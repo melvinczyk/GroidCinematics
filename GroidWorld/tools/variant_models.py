@@ -127,10 +127,11 @@ def draugr_jarl():
     v.clone_mirror('axe', 'axe_l', 'LeftArm')                                # Mebahel's own war axe in the right hand, its mirror in the left
 
     m = v.bone('jarl_mantle', 'Body', [0, 24, 0])
-    v.cube(m, [-5, 22.5, -3], [10, 2.5, 6], 'sw/ov_leather+fur')                  # the fur collar
-    v.cube(m, [-4.5, 21.5, -3.2], [9, 1, 1], 'sw/ov_leather+fur')
-    v.pair(m, m, [2.25, 22.6, -3.6], [1.75, 1.75, 0.6], 'gold/soft@Body')    # oval brooches
-    v.cube(m, [-2.25, 22.9, -3.5], [4.5, 0.5, 0.5], 'gold/soft@Body')        # the chain between them
+    v.cube(m, [-6, 21.5, -4], [12, 4, 8], 'sw/ov_leather+fur')                    # the fur collar, a deep mantle over both shoulders
+    v.pair(m, m, [1.25, 14.5, -4.3], [3.5, 7.5, 1], 'sw/ov_leather+fur')         # fur drapes down the chest either side of the brooches
+    v.pair(m, m, [1.75, 13.5, -4.5], [2.5, 1.2, 0.8], 'sw/ov_leather+fur')
+    v.pair(m, m, [1.5, 20.4, -4.5], [2, 2, 0.8], 'gold/soft@Body')    # oval brooches
+    v.cube(m, [-1.5, 20.9, -4.4], [3, 0.8, 0.6], 'gold/soft@Body')        # the chain between them
     v.cube(m, [-4.5, 8, 2.1], [9, 14.5, 1], 'sw/ov_leather')                 # the mantle down the back, a ragged hem
     v.pair(m, m, [2.5, 6.5, 2.1], [2, 1.5, 1], 'sw/ov_leather')
     v.pair(m, m, [0.5, 6, 2.1], [1.5, 2, 1], 'sw/ov_leather')
@@ -158,9 +159,17 @@ def draugr_jarl():
     v.cube('Head', [-0.5, 25.5, -4.95], [1, 3, 0.45], 'sw/ov_iron')
     v.cube('Head', [-0.6, 29.75, -4.6], [1.2, 2.5, 9.2], 'sw/ov_iron')     # the ridge over the crown
 
-    v.pair('LeftArm', 'RightArm', [3.6, 22, -2.6], [4, 2.5, 5.2], 'sw/ov_iron')     # pauldrons, a lame, a fur trim
-    v.pair('LeftArm', 'RightArm', [3.8, 20.6, -2.4], [3.6, 1.4, 4.8], 'sw/ov_iron')
-    v.pair('LeftArm', 'RightArm', [3.4, 24.4, -2.4], [4.2, 0.8, 4.8], 'sw/ov_leather+fur')
+    v.pair('Head', 'Head', [4.4, 29.6, -1.2], [2, 1.8, 2.4], 'bone/soft@Head')       # horns sweeping up and out in four stepped pieces
+    v.pair('Head', 'Head', [5.8, 30.8, -1.0], [1.8, 2.4, 2], 'bone/soft@Head')
+    v.pair('Head', 'Head', [6.8, 32.8, -0.8], [1.3, 2.6, 1.6], 'bone/soft@Head')
+    v.pair('Head', 'Head', [7.1, 35.1, -0.6], [0.8, 2, 1], 'bone/soft@Head')
+    v.cube('Body', [-3.5, 3.5, -2.9], [7, 8, 0.8], 'sw/ov_leather')                  # a tabard hanging from the belt, torn at the hem
+    v.cube('Body', [-3.5, 10.2, -3.0], [7, 0.8, 0.9], 'gold/soft@Body')
+    v.pair('LeftArm', 'RightArm', [3.4, 21, -3.4], [5.2, 4, 6.8], 'sw/ov_iron')     # big pauldrons, a lame under, bone spikes, a fur trim
+    v.pair('LeftArm', 'RightArm', [3.7, 18.6, -3.1], [4.6, 2.4, 6.2], 'sw/ov_iron')
+    v.pair('LeftArm', 'RightArm', [3.2, 24.9, -3.6], [5.6, 1.3, 7.2], 'sw/ov_leather+fur')
+    v.pair('LeftArm', 'RightArm', [5.6, 26.2, -0.9], [1.6, 2, 1.8], 'bone/soft@Head')
+    v.pair('LeftArm', 'RightArm', [6, 28.2, -0.5], [0.9, 1.8, 1], 'bone/soft@Head')
     v.pair('LeftArm', 'RightArm', [3.8, 12, -2.3], [3.4, 3.5, 4.6], 'sw/ov_iron')   # bracers
     v.pair('LeftArm', 'RightArm', [3.7, 15.5, -2.4], [3.6, 0.6, 4.8], 'sw/sc_leather')
     v.pair('LeftLeg', 'RightLeg', [-0.25, 0.5, -2.3], [4.3, 5, 4.6], 'sw/ov_iron')  # greaves, fur at the top
