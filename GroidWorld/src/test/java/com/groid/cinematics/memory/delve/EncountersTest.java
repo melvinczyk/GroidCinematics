@@ -27,7 +27,7 @@ class EncountersTest {
     /** Our own mobs a variant may name as they are (not variant types, so no skin of their own). */
     private static final Set<String> OURS = Set.of("deepslate_sentinel", "antarchy_hercules_beetle", "antarchy_emperor_scorpion", "mb_draugr_overlord", "myth_automaton",
             "brave", "antarchy_manticore", "sm_armoredblaze", "sm_icyenderman", "mutant_soul_skeleton", "mutant_soul_knight", "mb_infernal_draugr",
-            "mb_draugr_scourge", "mb_dwarven_spider_guardian", "prison_sentinel"); // our ported mobs used as they are: no variant skin
+            "mb_draugr_scourge", "mb_dwarven_spider_guardian", "prison_sentinel", "zaevorath", "confluct"); // our ported mobs used as they are: no variant skin
 
     private static JsonObject data() throws Exception {
         try (var in = EncountersTest.class.getResourceAsStream("/data/groidcinematics/memory/delve/encounters.json")) {

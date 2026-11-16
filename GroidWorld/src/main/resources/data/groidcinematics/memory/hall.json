@@ -351,9 +351,9 @@
    "name": "Tide Sourcer",
    "souls": 650,
    "pos": [
-    66,
-    21,
-    99
+    45,
+    26,
+    96
    ],
    "summon": ""
   },
@@ -436,9 +436,9 @@
    "name": "Herobrine",
    "souls": 800,
    "pos": [
-    76,
-    26,
-    91
+    66,
+    21,
+    99
    ],
    "summon": "",
    "arena": {
@@ -450,7 +450,7 @@
    "name": "Null",
    "souls": 800,
    "pos": [
-    52,
+    76,
     26,
     91
    ],
@@ -464,8 +464,8 @@
    "name": "Entity 303",
    "souls": 800,
    "pos": [
-    62,
-    21,
+    52,
+    26,
     91
    ],
    "summon": "",
@@ -478,9 +478,9 @@
    "name": "Notch",
    "souls": 850,
    "pos": [
-    52,
+    62,
     21,
-    52
+    91
    ],
    "summon": "",
    "arena": {
@@ -492,7 +492,7 @@
    "name": "Naeus",
    "souls": 850,
    "pos": [
-    76,
+    52,
     21,
     52
    ],
@@ -506,9 +506,9 @@
    "name": "BlackBone",
    "souls": 850,
    "pos": [
-    59,
-    25,
-    47
+    76,
+    21,
+    52
    ],
    "summon": "",
    "arena": {
@@ -714,6 +714,40 @@
     "boss": [
      65,
      49
+    ],
+    "boss_inside": false
+   }
+  },
+  {
+   "boss": "groidcinematics:zaevorath",
+   "name": "Zaevorath",
+   "souls": 900,
+   "pos": [
+    59,
+    25,
+    47
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:toxic/delve/zaevorath_lab",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     111,
+     40,
+     111
+    ],
+    "player": [
+     40,
+     55
+    ],
+    "boss": [
+     64,
+     55
     ],
     "boss_inside": false
    }

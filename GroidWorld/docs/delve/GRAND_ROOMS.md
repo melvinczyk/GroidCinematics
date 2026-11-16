@@ -200,3 +200,13 @@ python tools/room_meta.py && python tools/wire_flow.py && python tools/room_meta
 - Fragments doubled (`Delve.BASE_FRAGMENTS`).
 - Hall foes: quiet-room packs 10/18/28 % (passage/hall/explore), smaller and softer (two depths down, budget x0.3); lurkers, patrols and wanderers (cap 3 + floor, forty quiet seconds) fewer.
 - The 19 textures scaled down by the jar diet (Cinder bosses, trophies, lightning, shockwave) are back at full size; `tools/shrink_textures.py` no longer scales anything.
+
+## 3. Interior ports are their own room (2026-11-16)
+
+The owner: a big port must never be "a huge box with the structure sitting in the middle" that a player can walk round; the room goes straight
+into the structure. `cave_wrap.enclose` (used by `make_lab_rooms.py` for all 16 Travel Optics lab rooms and by `make_cave_ports.py` for
+`enclose=True` rooms: prison_cavern, toreterror_arena, basilisk_lair, copper_workshop, ruined_prison) keeps the source's own shell (in the
+set's rock), fills every empty column, the air outside the shell and every pocket no doorway reaches with rock, roofs it, and cuts each doorway
+as a tunnel straight in to the first floor inside. `wrap` (a cave round the piece) stays only for outdoor buildings (the Mebahel forts, churches,
+towers, stone circle) and the multi-piece ice clusters (frost_pits, glacier_halls). Rooms that lost floor this way lost the roles they can no
+longer measure for (themes.json). Zaevorath's lab is exempt from the boss-room size test: he never moves.

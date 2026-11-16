@@ -3110,5 +3110,10 @@
   "entity.groidcinematics.m3h_khezu_wa_hitbox": "WAHitbox3",
   "entity.groidcinematics.m3h_somna_wa_hitbox": "WAHitbox9",
   "entity.groidcinematics.m3h_shock_shield": "Shock Shield",
-  "effect.groidcinematics.m3h_paralyzed": "Paralyzed"
+  "effect.groidcinematics.m3h_paralyzed": "Paralyzed",
+  "entity.groidcinematics.zaevorath": "Zaevorath",
+  "entity.groidcinematics.confluct": "Confluct",
+  "death.attack.groidcinematics.lab_fire_magic": "%1$s was burned by %2$s",
+  "death.attack.groidcinematics.lab_nature_magic": "%1$s withered before %2$s",
+  "death.attack.groidcinematics.lab_lightning_magic": "%1$s was struck down by %2$s"
 }

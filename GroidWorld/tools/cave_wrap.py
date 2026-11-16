@@ -238,3 +238,96 @@ def _dress(R, rng, cave, G, built_top, pad, outcrops=0, rock_at=None):
         if any(not R.is_air(x, y - i, z) for i in range(n + 4)): continue
         for i in range(n - 1): R.set(x, y - i, z, R.P.chain, axis="y")
         R.set(x, y - n + 1, z, R.P.hanging, hanging="true")
+
+
+SHELL = "groidcinematics:shell"       # a source's own outer skin, kept as the room's wall: enclose() paints it in the set's rock
+
+
+def enclose(items, cave, palette, seed=1, skin=1, door_h=4, max_outside=0.25):
+    """The structure IS the room (GROID 2026-11-16, the owner: "we should never see the outside of it, we should always only go inside"): no cave
+    round it. A skin of {skin} rock, the piece's own shell (SHELL blocks) in the set's rock, every column the piece leaves empty filled, a roof of
+    rock over it, the air outside its shell filled (a flood from the skin; skipped when it would take more than {max_outside} of the piece's air:
+    a cut piece open on a face, which the skin then seals), and each doorway a short tunnel straight through the wall onto the floor inside."""
+    rng = random.Random(seed)
+    W0 = max(ox + T.sx for T, (ox, oz) in items); D0 = max(oz + T.sz for T, (ox, oz) in items)
+    H0 = max(T.sy for T, _ in items)
+    W, H, D = W0 + 2 * skin, H0 + 2 * skin, D0 + 2 * skin
+    R = K.Room(W, H, D, seed, P=palette)
+    R.P.wall = cave["rock"]
+    R.P.lamp = cave["lamp"]
+    rock_at = calm(cave["rock"], rng)
+    for T, (ox, oz) in items:
+        for (x, y, z), v in T.b.items():
+            if v[0].split(":")[-1] in ("air", "cave_air", "structure_void"): continue
+            q = (x + ox + skin, y + skin, z + oz + skin)
+            R.b[q] = (rock_at(*q), {}) if v[0] == SHELL else v
+        for (x, y, z), d in T.nbt.items():
+            q = (x + ox + skin, y + skin, z + oz + skin)
+            if q in R.b: R.nbt[q] = d
+    top = {}
+    for (x, y, z) in R.b: top[(x, z)] = max(top.get((x, z), -1), y)
+    fill = set()
+    for x in range(W):
+        for z in range(D):
+            t = top.get((x, z))
+            edge = min(x, z, W - 1 - x, D - 1 - z) < skin
+            for y in range(H):
+                if (x, y, z) in R.b: continue
+                if t is None or edge or y < skin or y >= H - skin: fill.add((x, y, z))   # an open shaft inside the piece stays: the skin's roof caps it
+    # the air outside the shell: a flood from what is already rock, through air only
+    inner_air = [(x, y, z) for x in range(W) for y in range(H) for z in range(D) if (x, y, z) not in R.b and (x, y, z) not in fill]
+    air = set(inner_air)
+    open_col = lambda x, z: top.get((x, z)) is None or min(x, z, W - 1 - x, D - 1 - z) < skin
+    seen, todo = set(), [c for c in air if any(open_col(c[0] + a, c[2] + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]   # outside: beside an empty column, never through the floor or roof
+    while todo:
+        c = todo.pop()
+        if c in seen or c not in air: continue
+        seen.add(c)
+        if len(seen) > max_outside * len(air): break
+        for a, b, e in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)): todo.append((c[0] + a, c[1] + b, c[2] + e))
+    outside = len(seen) <= max_outside * len(air)
+    if outside: fill |= seen
+    for c in fill: R.b[c] = (rock_at(*c), {})
+    print(f"  enclose: {W}x{H}x{D}, {len(fill)} filled, outside air {'filled ' + str(len(seen)) if outside else 'left (an open cut, sealed by the skin)'}")
+    # doorways: from the middle of each face (two on a face over 70) straight in to the first floor a body can stand on
+    def stand(x, y, z):
+        return P.solid(R, x, y - 1, z) and all(R.is_air(x, y + k, z) for k in range(3)) and "lava" not in R.get(x, y - 1, z) and "acid" not in R.get(x, y - 1, z)
+    floors = []
+    for face in ("north", "south", "west", "east"):
+        n = W if face in ("north", "south") else D
+        for a in ([n // 3, 2 * n // 3] if n > 70 else [n // 2]):
+            x0, z0 = {"north": (a, 0), "south": (a, D - 1), "west": (0, a), "east": (W - 1, a)}[face]
+            dx, dz = P.INWARD[face]
+            hit = None
+            for d in range(1, (D if face in ("north", "south") else W) // 2):
+                x, z = x0 + dx * d, z0 + dz * d
+                ys = [y for y in range(skin + 1, H - 3) if stand(x, y, z)]
+                if ys:
+                    hit = (d, min(ys) - 1)
+                    break
+            if hit is None:
+                print(f"  enclose: no floor in from {face} at {a}")
+                continue
+            d, fy = hit
+            P.open_way(R, face, a, fy, R.P.door["final"], depth=d + 1, height=door_h)
+            R.door(face, a, fy)
+            floors.append(fy)
+    # what no doorway's air reaches is rock too: a cut's pockets, the space past a curved wall (no hidden void to see or fall into)
+    if floors:
+        doors = [(x, y, z) for (x, y, z) in R.b if False]
+        for face in ("north", "south", "west", "east"):
+            n = W if face in ("north", "south") else D
+            for a in ([n // 3, 2 * n // 3] if n > 70 else [n // 2]):
+                x0, z0 = {"north": (a, 0), "south": (a, D - 1), "west": (0, a), "east": (W - 1, a)}[face]
+                doors += [(x0, y, z0) for y in range(H) if R.is_air(x0, y, z0)]
+        seen, todo = set(), doors
+        while todo:
+            c = todo.pop()
+            if c in seen or not R.inside(*c) or not R.is_air(*c): continue
+            seen.add(c)
+            for a, b, e in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)): todo.append((c[0] + a, c[1] + b, c[2] + e))
+        dead = [(x, y, z) for x in range(W) for y in range(H) for z in range(D) if (x, y, z) not in seen and R.is_air(x, y, z)]
+        for c in dead: R.b[c] = (rock_at(*c), {})
+        print(f"  enclose: {len(dead)} air out of reach filled")
+    R.cave_floor = min(floors) if floors else skin
+    return R

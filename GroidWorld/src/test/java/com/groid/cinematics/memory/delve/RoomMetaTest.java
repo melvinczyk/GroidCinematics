@@ -44,7 +44,7 @@ class RoomMetaTest {
                 if (kinds.contains("nemesis") && (clear < Arena.ROOM_CLEAR || head < Arena.ROOM_HEAD)) bad.add(set + "/" + id + " may hold an optional boss with clear " + clear + " head " + head);
                 if (r.has("weight") && r.get("weight").getAsInt() > 0 && kinds.contains("combat") && clear < Arena.FIGHT_CLEAR) bad.add(set + "/" + id + " is fought in with clear " + clear);
                 if (id.equals(t.get("guardian").getAsString()) && (clear < Arena.ROOM_CLEAR || head < Arena.ROOM_HEAD)) bad.add(set + "/" + id + " is the guardian's room with clear " + clear + " head " + head);
-                boolean minotaur = "asterion".equals(set);                                          // the Minotaur fights in its own built arena: its boss room is only the gate to it
+                boolean minotaur = "asterion".equals(set) || "toxic".equals(set);                   // the Minotaur fights in its own built arena: its boss room is only the gate to it; Zaevorath's lab was built for him (he never moves)
                 if (t.has("boss_room") && !minotaur && id.equals(t.get("boss_room").getAsString()) && (clear < Arena.BOSS_CLEAR || head < Arena.BOSS_HEAD))
                     bad.add(set + "/" + id + " is the boss's room with clear " + clear + " head " + head);
             }
