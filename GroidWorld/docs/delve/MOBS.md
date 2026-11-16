@@ -60,6 +60,17 @@ Source: `tools/dwemer_redesign/` (3dixel-style models `roller.py bolt.py arc.py 
 and animation with the GeckoLib plugin; `bbtool.py sheet` / `bbanim.py` render frames in Blockbench to check them. `build.py` only writes the first
 geo/texture/glowmask (run it before `export`).
 
+### The Copper Works redesign (0.270.0): five mobs rebuilt in cut copper
+
+Rod Sentry, Coil Wisp, Verdigris Mite, Coppersmith and Patina Warden were vanilla models repainted; each is now a 3dixel model of its own
+(14 to 31 cubes, cards for prongs, wings, crystals, legs, vines) on the **old rig** (same bone names and pivots: `build.py` asserts it), so the
+animation files are untouched. Kit `tools/copper_redesign/cu.py`: hue-shifted copper ramps (plum shadows, peach lights), cut-copper courses with
+a seam one tone down and rivets only in the light, verdigris only in low seams; leather, coat, iron, ceramic, deepslate, vine as second
+materials; ember (furnace grate, the Warden's eyes) and electric (sparks, the Wisp's wings) as the only glow. The Warden's four weathering
+textures are the same parts painted on the four stage ramps (`cu.STAGE`; `build.py` checks the atlas layouts match).
+Rebuild: `python tools/copper_redesign/build.py [mob ...]`; preview `prev.py <mob> out.png [stage]`; `geoload.py` reads any delve geo back
+into 3dixel parts (before/after sheets).
+
 ### The Toxic Caves (lead and waste) — done (reworked 2026-11-13)
 
 The owner rejected the first Toxic pass (the Isotope Lugger on the Graveyard Ghoul and the Rod Slinger: "you cannot tell what they are
