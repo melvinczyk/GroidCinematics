@@ -362,7 +362,7 @@ own bones and a high collar behind the head; the block has facets turned off its
 and a bevelled top. Both now carry the Draugr's eye layer in the glowmask (Prisoner: eyes; Cellmaster: eyes and lantern). Checks: symmetric,
 `palette_check.py` ok.
 
-### The Magnetic Caves redesign (0.271.0)
+### The Magnetic Caves redesign (0.272.0)
 
 Observer Array, Lodestone Shulker, Ferrous Hound and Shock Cube rebuilt as 3dixel models on their old rigs (`tools/copper_redesign/`, kit
 `mg.py` on top of `cu.py`: galena blocks, scarlet and azure pole steel, galena fur, crackle glass; `python tools/copper_redesign/build.py <mob>`).
