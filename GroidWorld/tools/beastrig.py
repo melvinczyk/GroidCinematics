@@ -495,8 +495,8 @@ class Clip:
         whole turns so no step between keys exceeds 180 degrees (our clips are dense: an intended spin is many small steps)."""
         for chs in self.bones.values():
             rot = chs.get('rotation')
-            if not isinstance(rot, dict):
-                continue
+            if not isinstance(rot, dict) or not all(_isnum(t) and isinstance(v, list) for t, v in rot.items()):
+                continue   # a channel copied from the source (a constant {'vector': ...}, Molang): left as it is
             ts = sorted(rot, key=float)
             for a in range(3):
                 off = 0.0
@@ -521,7 +521,7 @@ class Clip:
             if not any(k in bone.lower() for k in self.LIMB_KEYS) or bone.startswith('specialfx'):
                 continue
             rot = chs.get('rotation')
-            if not isinstance(rot, dict):
+            if not isinstance(rot, dict) or not all(_isnum(t) and isinstance(v, list) for t, v in rot.items()):
                 continue
             ts = sorted(rot, key=float)
             for a in range(3):

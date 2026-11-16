@@ -298,7 +298,20 @@ public final class BeastKits {
         kit(UragaanEntity.class,
                 move("Chin Quake", ERUPT, "uragaanattack1", 7, 18, 260, 0.53).dmg(BeastDamage.Move.SPIKE).a(15).n(7).b(2.4).fx(ROCK),
                 move("Rock Bash", SHOCK, "uragaanattack4", 0, 8.5, 240, 0.60).dmg(BeastDamage.Move.WAVE).a(9*0.55).from(TARGET).fx(ROCK),
-                move("Boulder Toss", VOLLEY, "uragaanattack3", 9, 24, 260, 0.59).dmg(BeastDamage.Move.SHOT).n(3).a(1.1).b(9).flag().from(MOUTH).fx(ROCK));
+                move("Boulder Toss", VOLLEY, "uragaanattack3", 9, 24, 260, 0.59).dmg(BeastDamage.Move.SHOT).n(3).a(1.1).b(9).flag().from(MOUTH).fx(ROCK),
+                // GROID 0.268 (tools/uragaanremaster_anims.py, docs/beasts/URAGAAN.md): ADDITIONS beside the mod's own three (its attack, wild-assault and boulder procedures run
+                // too); a volcano brute's slow wind-ups and blows that arrive at once, its ground attacks volcanic
+                move("Chin Smash", STRIKE, "chin_smash", 0, 9, 90, 0.364).dmg(BeastDamage.Move.SLAM).zones("chin", "neck").a(1.3).arc(9, 50).front().turn(10).n(14).knock(0.6, 0.6).weight(16),
+                move("Tail Sweep", STRIKE, "tail_sweep", 0, 14, 140, 0.375).dmg(BeastDamage.Move.TAIL).zones("tail", "tail_tip").a(1.3).arc(14, 120).behind().n(8).knock(1.2, 0.5).shake(0.9F).weight(14),
+                move("Hind Stomp", SHOCK, "hind_stomp", 0, 7, 150, 0.425).dmg(BeastDamage.Move.SLAM).a(5.0).from(BODY).trunk().weight(12).shake(1.0F),
+                move("Hop L", HOP, "hop_l", 0, 10, 100, 0.25).a(0.9).n(-1).weight(5).then("Chin Smash", 0.4),
+                move("Hop R", HOP, "hop_r", 0, 10, 100, 0.25).a(0.9).n(1).weight(5).then("Chin Smash", 0.4),
+                move("Back Hop", HOP, "hop_back", 0, 11, 120, 0.25).a(1.0).n(0).weight(5).then("Rock Salvo", 0.3),
+                // signatures
+                move("Magma Spine Line", CUSTOM, "magma_line", 4, 22, 400, 0.406).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.UragaanMoves::magmaLine),
+                move("Tail Spike Fan", CUSTOM, "tail_fan", 3, 22, 360, 0.393).front().turn(8).weight(8).run(com.groid.cinematics.added.m3h.UragaanMoves::tailFan),
+                move("Stomp Cascade", CUSTOM, "stomp_cascade", 3, 18, 440, 0.250).front().turn(8).weight(7).run(com.groid.cinematics.added.m3h.UragaanMoves::cascade),
+                move("Rock Salvo", CUSTOM, "rock_salvo", 6, 24, 300, 0.300).front().turn(10).weight(9).run(com.groid.cinematics.added.m3h.UragaanMoves::salvo));
         kit(ZamtriosEntity.class,
                 move("Slide Charge", DASH, "zamtriosattack1", 8, 18, 250, 0.60).dmg(BeastDamage.Move.CHARGE).a(1.1).n(14).b(2.0).fx(FROST).hits(slow(2, 1)),
                 move("Ice Shard Barrage", VOLLEY, "zamtriosattack5", 8, 24, 220, 0.68).dmg(BeastDamage.Move.SHOT).n(6).a(1.5).b(18).fx(FROST).hits(freeze(2)),
@@ -381,7 +394,7 @@ public final class BeastKits {
         BeastKit.pace(PlesiothEntity.class, 30, 70);
         BeastKit.pace(RhenokaikaEntity.class, 24, 60);
         BeastKit.pace(TetsucabraEntity.class, 10, 30);   // GROID 0.267: it presses
-        BeastKit.pace(UragaanEntity.class, 30, 70);
+        BeastKit.pace(UragaanEntity.class, 12, 36);   // GROID 0.268: it presses
         BeastKit.pace(ZamtriosEntity.class, 24, 60);
         BeastKit.pace(BlangongaEntity.class, 8, 26);   // GROID 0.265: it never stops pressing (owner: more aggressive)
         BeastKit.pace(KhezuEntity.class, 24, 60);
@@ -389,7 +402,6 @@ public final class BeastKits {
         BeastKit.extend(NargacugaEntity.class, brawl(NargacugaEntity.class, null, false, true, ParticleTypes.LARGE_SMOKE));
         BeastKit.extend(PlesiothEntity.class, brawl(PlesiothEntity.class, null, true, true, WATER));
         BeastKit.extend(RhenokaikaEntity.class, brawl(RhenokaikaEntity.class, null, false, true, ParticleTypes.CRIT));
-        BeastKit.extend(UragaanEntity.class, brawl(UragaanEntity.class, null, false, true, ROCK));
         BeastKit.extend(ZamtriosEntity.class, brawl(ZamtriosEntity.class, null, false, true, FROST));
         BeastKit.extend(DeepSeaSomnacanthEntity.class, brawl(DeepSeaSomnacanthEntity.class, null, false, true, WATER));
         BeastKit.extend(AnjanathEntity.class, brawl(AnjanathEntity.class, "anjanath", true, true, FLAME));

@@ -551,6 +551,34 @@ def tetsucabra(check):
         print('saved', g.path)
 
 
+def uragaan(check):
+    """Uragaan (M3H): a huge rock-plated brute on short pillar legs with tiny one-bone arms. Body, neck, head and the whole thing hung off two root bones, the neck a SIBLING of
+    the body and the head of the root: a three-piece spine (chest: shoulders, arms; body: waist; pelvis: hips, legs, tail), the neck under the chest in two pieces (head on
+    neck2), the tail in two (tail / tail_b). Most cubes are rotated, so they are cut in their own frame (carve cut_rotated)."""
+    g = Geo(os.path.join(RES, 'geo/m3h/uragaanremaster.geo.json'))
+    if g.has('chest'):
+        print('already re-rigged')
+        return
+    g.add('chest', 'body', [0, 36, -24], after='body')
+    g.add('pelvis', 'body', [0, 36, 4], after='chest')
+    g.carve('body', 'z', -20, low_to='chest', cut_rotated=True)
+    g.carve('body', 'z', 0, high_to='pelvis', cut_rotated=True)
+    for b in ('leftarm', 'rightarm'):
+        g.reparent(b, 'chest')
+    for b in ('leftleg', 'rightleg', 'tail'):
+        g.reparent(b, 'pelvis')
+    g.reparent('neck', 'chest')
+    g.add('neck2', 'neck', [0, 38, -50], after='neck')
+    g.carve('neck', 'z', -50, low_to='neck2', cut_rotated=True)
+    g.reparent('head', 'neck2')
+    g.add('tail_b', 'tail', [0, 36, 50], after='tail')
+    g.carve('tail', 'z', 50, high_to='tail_b', cut_rotated=True)
+    print('\n'.join(g.log))
+    if not check:
+        g.save()
+        print('saved', g.path)
+
+
 def blangonga(check):
     """Blangonga (M3H): a snow ape on four pillar limbs with a mane and a two-piece tail. The body turned about the shoulders (pivot z -22), the head hung off
     the root (no neck) and the tail off the body: a three-piece spine (chest: shoulders, arms, mane; body: the waist; pelvis: hips, legs, tail), a two-piece
@@ -578,7 +606,7 @@ def blangonga(check):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga', 'tetsucabra'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('anjanath', 'nargacuga', 'nargacuga2', 'zinogre', 'rathalos', 'khezu', 'barioth', 'barioth2', 'arzuros', 'basarios', 'blangonga', 'tetsucabra', 'uragaan'):
         print(__doc__)
         sys.exit(1)
     globals()[sys.argv[1]]('--check' in sys.argv)

@@ -74,7 +74,8 @@ public final class BeastGait {
         m3h(RhenokaikaEntity.class, 0.8, 3.0, 3.14, 1.46, 5.0, true);
         // GROID 0.267 (tools/tetsucabraremaster_anims.py): a heavy toad: walk 1.8 over 1.38 s, a 6.8 b/s lope over 0.5 s; chase 12.2 (reads ~0.55x low)
         m3h(TetsucabraEntity.class, 1.8, 1.38, 6.8, 0.5, 12.2, true);
-        m3h(UragaanEntity.class, 0.8, 4.0, 1.6, 2.0, 3.8, true);
+        // GROID 0.268 (tools/uragaanremaster_anims.py): a huge volcano brute: walk 1.4 over 1.4 s, a 6.0 b/s lumber over 0.75 s; chase 10.8 (reads ~0.55x low)
+        m3h(UragaanEntity.class, 1.4, 1.4, 6.0, 0.75, 10.8, true);
         m3h(ZamtriosEntity.class, 1.43, 1.67, 2.86, 1.0, 5.0, true);
         // GROID 0.264 (tools/blangongaremaster_anims.py): walk 2.6 over 1.4 s, a 10 b/s run over 0.5 s; chase 18 (reads ~0.55x low)
         m3h(BlangongaEntity.class, 2.6, 1.4, 10.0, 0.5, 18.0, true);   // was measured at the generic set   // 0.255: measured at 1.75x, divided by 1.75 for BeastScale.K 1.0 (hind feet 1.3 walking, 6.0 running)
