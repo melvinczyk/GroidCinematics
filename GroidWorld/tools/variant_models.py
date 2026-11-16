@@ -234,16 +234,11 @@ def frost_volva():
     v.drop('rightItem')
 
     h = v.bone('volva_hood', 'Head', [0, 24, 0])
-    v.cube(h, [-5, 23.5, 1.5], [10, 10, 3.5], 'sw/ov_leather')
+    v.cube(h, [-5, 23.5, 1.5], [10, 10, 3.5], 'sw/ov_leather+fur')
     v.cube(h, [-5.25, 23.25, -4.8], [10.5, 1, 9.75], 'sw/ov_leather+fur')       # fur round the hood's mouth
-    v.pair(h, h, [4.6, 23.5, -4.4], [0.9, 10, 5.9], 'sw/ov_leather')
+    v.pair(h, h, [4.6, 23.5, -4.4], [0.9, 10, 5.9], 'sw/ov_leather+fur')
     v.cube(h, [-5, 33, -4.6], [10, 1, 9.6], 'sw/ov_leather')
     v.cube(h, [-1, 34, -2], [2, 1.5, 4], 'sw/ov_leather')                  # the hood's peak
-    v.cube(h, [-4.6, 29.5, -4.9], [9.2, 0.6, 0.6], 'sw/sc_leather')       # the veil's cord and its charms
-    for x, ln in ((3.2, 2.5), (1.6, 3)):
-        v.pair(h, h, [x, 29.5 - ln, -4.85], [0.6, ln, 0.5], 'bone/soft@Head')
-    v.cube(h, [-0.3, 26.25, -4.85], [0.6, 3.25, 0.5], 'bone/soft@Head')
-
     v.cube('Body', [-5, 22.5, -3], [10, 2.5, 6], 'sw/ov_leather+fur')               # fur collar, necklace
     v.cube('Body', [-2.5, 19.5, -2.45], [5, 0.5, 0.5], 'sw/sc_leather')
     v.pair('Body', 'Body', [1.5, 18.5, -2.7], [1, 1.25, 0.6], 'bone/soft@Head')
@@ -261,11 +256,8 @@ def frost_volva():
     v.pair('Head', 'Head', [2.4, 34, -1.1], [1.3, 3.2, 1.3], 'bone/soft@Head')               # antlers of bone rising from the hood, forking twice
     v.pair('Head', 'Head', [3.1, 37, -1.0], [1.1, 3, 1.1], 'bone/soft@Head')
     v.pair('Head', 'Head', [4.2, 39.4, -0.9], [0.9, 2.6, 0.9], 'bone/soft@Head')
-    v.pair('Head', 'Head', [4.6, 36.2, -0.9], [1.6, 1, 0.9], 'bone/soft@Head')
-    v.pair('Head', 'Head', [1.2, 37.4, -1.0], [1.4, 1, 0.9], 'bone/soft@Head')
     v.cube('Body', [-6.5, 21.5, -3.9], [13, 3.5, 7.8], 'sw/ov_leather+fur')                   # a deep fur shawl
-    v.pair('LeftArm', 'RightArm', [4.0, 24.8, -1.4], [1.8, 3.8, 1.8], 'frost/soft@Body')     # frost crystals grown from the shoulders
-    v.pair('LeftArm', 'RightArm', [5.6, 25.4, -0.9], [1.1, 2.6, 1.1], 'frost/soft@Body')
+    v.pair('LeftArm', 'RightArm', [3.6, 24.6, -3.2], [4.4, 1.6, 6.4], 'sw/ov_leather+fur')     # fur over the shoulders
     v.pair('LeftLeg', 'RightLeg', [-0.9, 0, -3.1], [5, 2, 6.2], 'sw/ov_leather+rime')         # the dress flaring out at the hem
     v.cube('Body', [-5.6, 0.2, 2.3], [11.2, 2.2, 0.9], 'sw/ov_leather+rime')                  # the cloak's trailing hem
     v.cube('Body', [-1.5, 10.8, -2.9], [3, 1.6, 0.8], 'gold/soft@Body')                       # a rune clasp on the belt
@@ -277,7 +269,8 @@ def frost_staff(v):
     grips, a collar and a claw of four iron prongs round a frost crystal, bone charms hanging below the claw. Held upright at the fist."""
     for k, (arm, sx) in enumerate((('LeftArm', 1), ('RightArm', -1))):
         b = v.bone(('weapon_l', 'weapon_r')[k], arm, [5.5 * sx, 12.5, -0.5])
-        x0 = 5.5 * sx
+        x0 = 8 * sx
+        v.cube(b, [min(5.5 * sx, 8 * sx) - 0.5, 11.5, -3.5], [3.5, 3, 2], 'sw/ov_leather')      # the hand's grip reaching out to the staff
         c = lambda o, s_, spec: v.cube(b, [x0 + o[0] * sx - s_[0] / 2 if False else x0 - s_[0] / 2 + o[0], o[1], o[2] - 2.5], s_, spec)
         c([0, 2, -0.75], [1.5, 28, 1.5], 'sw/sc_leather+wood')   # the haft, from a shod foot to the head
         c([0, 1, -1], [2, 1.5, 2], 'sw/ov_iron')             # iron shoe
@@ -328,13 +321,10 @@ def skull_herald():
     v.cube('Body', [-3.5, 7.5, 2], [7, 3.8, 0.6], 'sw/sc_leather')
     v.pair('LeftLeg', 'RightLeg', [0.6, 0.5, -1.4], [2.8, 4, 2.8], 'sw/dr_iron')     # greaves
 
-    pole = v.bone('herald_banner', 'Body', [4, 20, 3])                                       # the herald's war banner on a bone pole
-    v.cube(pole, [4.6, 6, 2.6], [1, 34, 1], 'bone/soft@Leg')
-    v.cube(pole, [4.2, 40, 2.2], [1.8, 2.6, 1.8], 'bone/soft@Leg')
-    v.cube(pole, [-3.4, 37, 2.8], [9, 1, 0.8], 'sw/dr_iron')                                  # the crossbar
-    v.cube(pole, [-3.4, 27, 2.9], [8, 10, 0.7], 'sw/ar_leather')                               # the tattered flag with a pennant tail
-    v.cube(pole, [-2.4, 24.4, 2.9], [6, 2.6, 0.7], 'sw/ar_leather')
-    v.cube(pole, [-1.4, 22.4, 2.9], [4, 2, 0.7], 'sw/ar_leather')
+    v.cube('Body', [-4.6, 9, 2.1], [9.2, 14, 0.8], 'sw/ar_leather')                           # a short tattered war-cloak down the back
+    v.pair('Body', 'Body', [1.2, 6.5, 2.1], [2.4, 2.6, 0.8], 'sw/ar_leather')
+    v.pair('Body', 'Body', [3.4, 7.5, 2.1], [1.2, 1.8, 0.8], 'sw/ar_leather')
+    v.cube('Body', [-1.5, 24, 1.6], [3, 2.5, 1.6], 'bone/soft@Leg')                            # a bone crest at the nape
     v.cube('Body', [-3.6, 14, -2.7], [7.2, 8.5, 0.7], 'bone/soft@Leg')                         # a breastplate of bone ribs
     for y in (15.2, 17.4, 19.6):
         v.cube('Body', [-3.8, y, -2.8], [7.6, 0.8, 0.9], 'sw/dr_iron')
