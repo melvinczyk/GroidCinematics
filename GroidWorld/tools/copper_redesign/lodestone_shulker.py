@@ -30,8 +30,8 @@ def build_parts():
     P.append(B((2, 16, -2), (5, 18, 2), "scarlet", 5, tip=0))
     P.append(B((-5, 16, -2), (-2, 18, 2), "azure", 6, tip=0))
     group("head")
-    t = make((-3, 6, -3), (3, 12, 3), "galena", 7, d=-1); t["front"] = core_front()
-    P.append(dw._tag(part((-3, 6, -3), (3, 12, 3), t)))
+    t = make((-3, 6.5, -3), (3, 12.5, 3), "galena", 7, d=-1); t["front"] = core_front()
+    P.append(dw._tag(part((-3, 6.5, -3), (3, 12.5, 3), t)))
     P.append(B((-4, 10, -1), (-3, 13, 1), "scarlet", 8))
     P.append(B((3, 10, -1), (4, 13, 1), "azure", 9))
     return P

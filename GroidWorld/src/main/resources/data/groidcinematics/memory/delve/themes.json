@@ -3359,6 +3359,27 @@
      "cost": 4,
      "min": 0,
      "weight": 7
+    },
+    {
+     "entity": "groidcinematics:rad_tick",
+     "role": "skirmisher",
+     "cost": 2,
+     "min": 0,
+     "weight": 7
+    },
+    {
+     "entity": "groidcinematics:sludge_toad",
+     "role": "disruptor",
+     "cost": 3,
+     "min": 0,
+     "weight": 6
+    },
+    {
+     "entity": "groidcinematics:isotope_beetle",
+     "role": "brute",
+     "cost": 5,
+     "min": 1,
+     "weight": 4
     }
    ],
    "elites": [

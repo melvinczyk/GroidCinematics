@@ -23,7 +23,7 @@ def build_parts():
     f = t["front"]; f[1:3, 1:5] = lensimg(2, 4, AZURE); f[1, 2] = (*AZURE[6], 2.0); f[2, 3] = (*AZURE[4], 2.0); t["front"] = f
     P.append(dw._tag(part((-3, 6, -3), (3, 11, 3), t)))
     P.append(B((-1, 11, -3), (1, 12, 3), "galena", 2, d=1))               # the hood ridge
-    P.append(B((-3.5, 6, -3.5), (3.5, 7, 3.5), "iron", 3))
+    P.append(B((-3.5, 5.5, -3.5), (3.5, 6.5, 3.5), "iron", 3))
     for s in (1, -1):
         x0 = 3 if s > 0 else -6
         P.append(B((x0, 9, -1), (x0 + 3, 10, 1), "iron", 4 + s))
