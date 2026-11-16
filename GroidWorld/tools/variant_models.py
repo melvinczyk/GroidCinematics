@@ -122,9 +122,9 @@ def draugr_jarl():
     banded helm with a nasal over the Wight's horns, iron pauldrons trimmed with fur, bracers, greaves, a frost axe in each hand."""
     v = Variant('wight_axe', rows=96)
     _biped(v)
-    v.hide('sword', 'axe')
+    v.hide('sword')
     v.drop('rightItem')
-    v.sprite_weapon(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'mebahel_items', 'ebony_axe.png'), ('LeftArm', 'RightArm'), grip=(5, 19), tilt=35)     # Mebahel's ebony axe, one per hand
+    v.clone_mirror('axe', 'axe_l', 'LeftArm')                                # Mebahel's own war axe in the right hand, its mirror in the left
 
     m = v.bone('jarl_mantle', 'Body', [0, 24, 0])
     v.cube(m, [-5, 22.5, -3], [10, 2.5, 6], 'sw/ov_leather+fur')                  # the fur collar
@@ -237,9 +237,29 @@ def frost_volva():
     v.pair('LeftLeg', 'RightLeg', [-0.4, 0.5, -2.5], [4.4, 11, 5], 'sw/ar_leather+rime')    # dress panels
     v.pair('LeftLeg', 'RightLeg', [-0.4, 0, -2.6], [4.4, 0.75, 5.2], 'sw/ov_leather+rime')
 
-    v.sprite_weapon(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'mebahel_items', 'dragon_priest_frost_staff.png'), ('LeftArm', 'RightArm'), grip=(6, 15), tilt=-45, hand=(5.5, 12.5, -2.5))   # Dragon Priest frost staves
+    frost_staff(v)
     v.pair('LeftArm', 'RightArm', [3.8, 12, -2.3], [3.4, 2, 4.6], 'sw/ov_leather+fur')   # fur cuffs
     return v
+
+
+def frost_staff(v):
+    """A Dragon Priest frost staff in each hand, modelled in cubes from the host's own materials: an iron-shod dark haft with two leather
+    grips, a collar and a claw of four iron prongs round a frost crystal, bone charms hanging below the claw. Held upright at the fist."""
+    for k, (arm, sx) in enumerate((('LeftArm', 1), ('RightArm', -1))):
+        b = v.bone(('weapon_l', 'weapon_r')[k], arm, [5.5 * sx, 12.5, -0.5])
+        x0 = 5.5 * sx
+        c = lambda o, s_, spec: v.cube(b, [x0 + o[0] * sx - s_[0] / 2 if False else x0 - s_[0] / 2 + o[0], o[1], o[2] - 2.5], s_, spec)
+        c([0, 2, -0.75], [1.5, 28, 1.5], 'sw/sc_leather+wood')   # the haft, from a shod foot to the head
+        c([0, 1, -1], [2, 1.5, 2], 'sw/ov_iron')             # iron shoe
+        c([0, 11.5, -1], [2, 3, 2], 'sw/ov_leather')         # the grip
+        c([0, 20, -1], [2, 2, 2], 'sw/ov_leather')           # the upper grip
+        c([0, 23, -1.25], [2.5, 1, 2.5], 'sw/ov_iron')       # collar
+        for dx, dz in ((1.25, 0), (-1.25, 0), (0, 1.25), (0, -1.25)):   # the claw: four prongs
+            c([dx, 24, dz - 0.5], [1, 3, 1], 'bone/soft@Head')
+            c([dx * 1.2, 26.5, dz * 1.2 - 0.5], [0.6, 2, 0.6], 'bone/soft@Head')
+        c([0, 24.5, -1], [2, 3.5, 2], 'rune/lens')           # the frost crystal
+        c([0, 21.5, 0.5], [0.8, 1.5, 0.8], 'bone/soft@Head')  # charms
+        c([0, 18.5, -1.2], [0.8, 1.5, 0.8], 'bone/soft@Head')
 
 
 def skull_herald():
@@ -247,9 +267,9 @@ def skull_herald():
     with spikes, a rune-cut greatshield on its back, a war skirt, and a sword in each hand (the host's blade and its mirror)."""
     v = Variant('skeleton_warrior', rows=96)
     _biped(v)
-    v.hide('axe', 'sword')
+    v.hide('axe')
     v.drop('all', 'Head2', 'RightLeg2', 'LeftLeg2')
-    v.sprite_weapon(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'mebahel_items', 'ancient_nord_sword.png'), ('LeftArm', 'RightArm'), grip=(3, 22), tilt=35)     # Mebahel's Ancient Nord sword, one per hand
+    v.clone_mirror('sword', 'sword_l', 'LeftArm')                              # Mebahel's own sword in the right hand, its mirror in the left
 
     v.cube('Head', [-0.5, 32.4, -4.4], [1, 2.5, 8.8], 'sw/dr_iron')        # crest
     v.cube('Head', [-4.6, 28.5, -4.6], [9.2, 1, 9.2], 'sw/dr_iron')        # brow band
