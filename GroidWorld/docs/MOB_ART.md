@@ -385,3 +385,13 @@ Blockbench (MCP plugin on port 3000) is shared and fragile. It crashed several t
 - Check the hitbox (F3+B) matches the rendered size at the renderer's scale, and changes when the mob changes form (Roller wall).
 - Check rotation signs in game: Blockbench and GeckoLib agree, but a hand-written key with the wrong sign only shows up here.
 - Take screenshots and look at them before calling it done.
+
+27. **Code-built models: Blockbench is the judge of the Bedrock file frame.** Measured in Blockbench 5.2 (2026-11-16): a cube's world matrix is
+    `Rz(c)·Ry(b)·Rx(a)` of its *editor* values (x first), and the file stores `(-a, -b, c)`; the editor frame is the file with **x mirrored**
+    (`from.x = -(origin.x + size.x)`), z as in the file. A model turned 180 degrees about y from a +z-facing build into the editor frame is a proper rotation,
+    so write the file as `origin = (f.x, f.y, -t.z)`, pivots `(x, y, -z)`, rotation `(-a, -b, c)` with `(a,b,c)` the Z-Y-X Euler of `P R P`, `P = diag(-1,1,-1)`.
+    A different Euler order, or `mx·my·mz`, leaves single-axis cubes right and every compound-rotated beam detached (legs, bows). Side faces of the
+    atlas flip horizontally with the mirror. *Check:* import the file in Blockbench and compare every cube's world centre with the build (`tools/dwemer_redesign/bbtool.py`).
+    Author animation keys in editor values: rotation = Z-Y-X Euler of `P R P`, position `(-x, y, -z)`, then let the GeckoLib plugin export them.
+28. **A card turned about y keeps its width on one side.** `ry = +90` sends a card's +x edge to -z, `-90` to +z: the same call for both sides of a
+    mob puts one card centred and the other a whole width away. Check card centres against their bone pivots.

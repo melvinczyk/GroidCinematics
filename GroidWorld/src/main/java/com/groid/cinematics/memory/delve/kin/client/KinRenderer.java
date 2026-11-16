@@ -113,14 +113,14 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.HOLLOWMAW.get(), c -> new KinRenderer<>(c, "hollowmaw", 1.7f, 1.4f, true));
         e.registerEntityRenderer(KinFoes.ASPIS_TWIN_SHIELD.get(), c -> new KinRenderer<>(c, "aspis_twin_shield", 0.62f, 0.6f, false));
         e.registerEntityRenderer(KinFoes.STYMPHALIAN_HARPY.get(), c -> new KinRenderer<>(c, "stymphalian_harpy", 0.75f, 0.4f, false));
-        e.registerEntityRenderer(KinFoes.BRONZE_CICADA.get(), c -> new KinRenderer<>(c, "bronze_cicada", 1.2f, 0.4f, true));
+        e.registerEntityRenderer(KinFoes.BRONZE_CICADA.get(), c -> new KinRenderer<>(c, "bronze_cicada", 1.0f, 0.4f, true));
         e.registerEntityRenderer(KinFoes.MAZE_SCORPION.get(), c -> new KinRenderer<>(c, "maze_scorpion", 1.2f, 0.8f, true));
         e.registerEntityRenderer(KinFoes.ARACHNE.get(), c -> new KinRenderer<>(c, "arachne", 2.2f, 1.6f, true));
-        e.registerEntityRenderer(KinFoes.ARC_SPIDER.get(), c -> new KinRenderer<>(c, "arc_spider", 1.0f, 0.7f, true));
+        e.registerEntityRenderer(KinFoes.ARC_SPIDER.get(), c -> new KinRenderer<>(c, "arc_spider", 0.9f, 0.7f, true));
         e.registerEntityRenderer(KinFoes.COFFER_MIMIC.get(), c -> new KinRenderer<>(c, "coffer_mimic", 1.3f, 0.6f, true));
         e.registerEntityRenderer(KinFoes.DWARVEN_BELLOWS.get(), c -> new KinRenderer<>(c, "dwarven_bellows", 0.85f, 0.5f, true));
         e.registerEntityRenderer(KinFoes.CRUCIBLE_GUARDIAN.get(), c -> new KinRenderer<>(c, "crucible_guardian", 1.0f, 1.0f, true));
-        e.registerEntityRenderer(KinFoes.PRESSURE_JUNCTION.get(), c -> new KinRenderer<>(c, "pressure_junction", 1.4f, 0.8f, true));
+        e.registerEntityRenderer(KinFoes.PRESSURE_JUNCTION.get(), c -> new KinRenderer<>(c, "pressure_junction", 1.05f, 0.8f, true));
         e.registerEntityRenderer(KinFoes.NUCLEAR_SLIME.get(), c -> new KinRenderer<>(c, "nuclear_slime", 2.0f, 0.9f, true));
         e.registerEntityRenderer(KinFoes.HAZMAT_TROOPER.get(), c -> new KinRenderer<>(c, "hazmat_trooper", 1.0f, 0.5f, true));
         e.registerEntityRenderer(KinFoes.BLISTERED_BRUTE.get(), c -> new KinRenderer<>(c, "blistered_brute", 1.6f, 1.1f, true));
