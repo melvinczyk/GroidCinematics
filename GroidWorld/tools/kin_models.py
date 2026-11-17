@@ -1087,3 +1087,70 @@ HOST = {'shriekwing': 'shriekbat', 'resonant_custodian': 'ancient_custodian', 'e
         'nuclear_slime': 'nuclear_slime_host', 'patina_warden': 'golem_host', 'coppersmith': 'illager_host', 'coil_wisp': 'allay_host', 'verdigris_mite': 'silverfish_host', 'rod_sentry': 'sentry_host', 'degausser': 'ac_notor', 'repulsor': 'ac_teletor', 'lodestone_shulker': 'shulker_host',
         'ferrous_hound': 'wolf_host', 'observer_array': 'ac_notor', 'hazmat_trooper': 'hazmat_trooper_host', 'blistered_brute': 'mo_devolved',
         'sarcophagus_bearer': 'ee_petriman'}
+
+# ================================================================ The Toxic Caves, redesigned minibosses ================================================================
+
+
+def containment_prowler():
+    """Containment Prowler (Cataclysm's The Prowler; miniboss), step 1: the original model and its own hand-painted texture converted to the Toxic
+    Caves: its lava seams run acid green (the project's vein glow), its black iron kept, its light steel on the steel ramp. Nothing added yet; flat
+    faces (the host has some) are given a real block's relief in their own tone (tools/flatfix.py)."""
+    hosts()
+    ac_host('prowler')
+    v = Variant('ac_prowler', rows=96, width=256)
+    orange = lambda c: c[0] > 150 and c[0] > c[2] + 60
+    H = 'host@chestplate'
+    # added from the Prowler's own painted faces (they take the repaint below): a vent stack on each shoulder
+    v.pair('upperbody', 'upperbody', [8.5, 37, 2], [3, 9, 3], H)
+    v.pair('upperbody', 'upperbody', [8, 45.5, 1.5], [4, 3, 4], H)
+    v.recolor([(None, orange, 'vein_glow'), (None, lambda c: min(c) > 110, 'steel_hs'), (None, lambda c: True, None)], keep=0.25, include_added=True)
+    # added after the repaint, from Alex's Caves' real blocks: a backpack of three waste drums
+    import flatfix
+    drums = [v.cube('upperbody', [x, 21, 10], [6, 17 - (i % 2) * 3, 6], 'blk/metal_barrel') for i, x in enumerate((-9, -3, 3))]
+    flatfix.retone(v, drums, 'iron')                                           # the barrel's purple-grey brought onto the Prowler's steel
+    flatfix.fix_all(v)
+    return v
+
+
+MODELS['containment_prowler'] = containment_prowler
+HOST['containment_prowler'] = 'ac_prowler'
+
+
+def blighted_executioner():
+    """Blighted Executioner (Immortal Executioner; miniboss): the host's own model and paint on the Toxic Caves' materials: its bone gone
+    sick-yellow, its armour to waste-dark chitin, its blue glints to acid."""
+    hosts()
+    v = Variant('executioner', rows=96)
+    bone = lambda c: min(c) > 120
+    glint = lambda c: c[2] > c[0] + 25 and c[2] > 110
+    v.pair('leftArmor', 'rightArmor', [-12.5, 37, -2], [2.5, 6, 2.5], 'host@Armor')           # corroded spikes on the pauldrons (its own armour faces)
+    v.pair('leftArmor', 'rightArmor', [-9, 37, 2.5], [2.5, 5, 2.5], 'host@Armor')
+    v.recolor([(None, glint, 'vein_glow'), (None, bone, 'sick_wing'), (None, lambda c: True, 'rad_chitin')], keep=0.25, include_added=True)
+    import flatfix
+    v.cube('body', [-3, 30, -8.2], [6, 6, 1.6], 'acid/lens')                                  # a lit acid core in the ribcage
+    drums = [v.cube('body', [x, 24, 5], [6, 14, 6], 'blk/metal_barrel') for x in (-6.5, 0.5)]      # two waste canisters on its back
+    flatfix.retone(v, drums, 'radrock')
+    flatfix.fix_all(v)
+    return v
+
+
+def fallout_incarnation():
+    """Fallout Incarnation (Metus Oblita's Incarnation; miniboss): the host's own model and paint on the Toxic Caves' materials: its pink flesh
+    to waste-olive, its red veins and eyes to acid."""
+    hosts()
+    v = Variant('incarnation', rows=96)
+    red = lambda c: c[0] > 170 and c[1] < 110 and c[2] < 130
+    flesh = lambda c: c[0] > c[1] + 18 and max(c) > 70
+    v.recolor([(None, red, 'vein_glow'), (None, lambda c: min(c) > 190, 'sick_wing'), (None, flesh, 'waste_grime'), (None, lambda c: max(c) < 120, 'rad_chitin'), (None, lambda c: True, None)], keep=0.25)
+    import flatfix
+    v.cube('body1', [-5, 21, 7], [10, 10, 7], 'blkg/acid')                                    # a swollen acid sac on its back
+    v.cube('body1', [-6, 20, 6.5], [12, 1.5, 8], 'blk/acidic_radrock')
+    v.pair('body1', 'body1', [8, 31, 0], [5, 5, 5], 'blkg/acid')                              # a lit growth on each shoulder
+    flatfix.fix_all(v)
+    return v
+
+
+MODELS['blighted_executioner'] = blighted_executioner
+HOST['blighted_executioner'] = 'executioner'
+MODELS['fallout_incarnation'] = fallout_incarnation
+HOST['fallout_incarnation'] = 'incarnation'
