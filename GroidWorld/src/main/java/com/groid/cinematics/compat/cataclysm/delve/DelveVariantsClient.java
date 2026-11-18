@@ -37,6 +37,7 @@ final class DelveVariantsClient {
                         return glow;
                     }
                 });
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "containment_prowler", () -> getModel().root()));   // its drums and vent stacks
             }
 
             @Override
