@@ -290,33 +290,81 @@ def build_parts():
 
 
 def ANIMS():
+    """Sump Wyrm clips, in the manner of Bosses Rise's sandworm: whole-body travelling waves (every ring a phase later), a root that sinks
+    under the floor (dive, submerged) and bursts back out (emerge), rear-and-lunge attacks. Editor degrees and pixels; ring0 is the chain's root."""
     sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
     from dwemer_anims import A, wave, pose
     Z = [0, 0, 0]
     K = sum(1 for n in BONES_RAW if n.startswith("ring"))
-    neck = list(range(K - 6, K))
+    NECK = list(range(K - 6, K))
+    DEEP = -240
 
-    def petals(open_by):
-        out = {}
-        for n, (ox, oy, oz) in PETAL_O.items():
-            out["petal%d" % n] = {"rotation": open_by(-oy, ox)}
-        return out
+    def ring_of(fn):
+        return {"ring%d" % k: fn(k, k in NECK, (k - (K - 6)) / 5.0 if k in NECK else 0.0) for k in range(K)}
 
-    idle = {"ring%d" % k: {"rotation": wave([0.6 if k in neck else 0, 2.2, 0], 3.2, 1, k * 0.5)} for k in range(K)}
-    idle["head"] = {"rotation": wave([2, 4, 0], 3.2, 1, K * 0.5)}
-    idle.update(petals(lambda lx, lz: wave([5 * lx, 0, 5 * lz], 3.2, 2)))
-    writhe = {"ring%d" % k: {"rotation": wave([1.2 if k in neck else 0, 7, 0], 2.0, 1, k * 0.7)} for k in range(K)}
-    writhe["head"] = {"rotation": wave([3, 8, 0], 2.0, 1, K * 0.7)}
-    writhe.update(petals(lambda lx, lz: wave([8 * lx, 0, 8 * lz], 2.0, 2)))
+    def petals(fn):
+        return {"petal%d" % n: {"rotation": fn(-oy, ox, n)} for n, (ox, oy, oz) in PETAL_O.items()}
+
+    # ---- loops
+    idle = ring_of(lambda k, nk, f: {"rotation": wave([4.5 if nk else 1.5, 4 if nk else 2, 2.5 if nk else 1], 5.0, 1, k * 0.55)})
+    idle["ring0"]["position"] = wave([0, 3, 0], 5.0, 1)
+    idle["head"] = {"rotation": wave([7, 14, 3], 5.0, 1, K * 0.55 + 0.8)}
+    idle.update(petals(lambda lx, lz, n: wave([9 * lx, 0, 9 * lz], 2.5, 2, n * 0.5)))
+    crawl = ring_of(lambda k, nk, f: {"rotation": wave([5 if nk else 3, 9 if nk else 7, 3], 2.2, 1, k * 0.8)})
+    crawl["ring0"]["position"] = wave([0, 5, 0], 1.1, 2)
+    crawl["head"] = {"rotation": wave([9, 22, 4], 2.2, 1, K * 0.8 + 0.6)}
+    crawl.update(petals(lambda lx, lz, n: wave([14 * lx, 0, 14 * lz], 1.1, 2, n * 0.7)))
+    sub = ring_of(lambda k, nk, f: {"rotation": wave([2, 6, 0], 2.0, 1, k * 0.6)})
+    sub["ring0"]["position"] = [(0, [0, DEEP, 0]), (2.0, [0, DEEP, 0])]
+    # ---- the attack: coil tightens and the neck draws back, holds, lunges, drops
     strike = {}
-    for i, k in enumerate(neck):
-        f = (i + 1) / len(neck)
-        strike["ring%d" % k] = {"rotation": pose((0, Z), (0.55, [9 * f, 0, 0]), (0.85, [-16 * f, 0, 0]), (1.1, [-14 * f, 0, 0]), (1.8, Z))}
-    strike["head"] = {"rotation": pose((0, Z), (0.55, [12, 0, 0]), (0.85, [-22, 0, 0]), (1.1, [-16, 0, 0]), (1.8, Z))}
-    strike.update(petals(lambda lx, lz: pose((0, Z), (0.55, [20 * lx, 0, 20 * lz]), (0.85, [-4 * lx, 0, -4 * lz]), (1.1, [-2 * lx, 0, -2 * lz]), (1.8, Z))))
-    roar = {"ring%d" % k: {"rotation": pose((0, Z), (0.6, [7 * (1 if k in neck else 0.2), 0, 0]), (1.6, [7 * (1 if k in neck else 0.2), 0, 0]), (2.2, Z))} for k in neck}
-    roar["head"] = {"rotation": pose((0, Z), (0.6, [16, 0, 0]), (1.6, [16, 0, 0]), (2.2, Z))}
-    roar.update(petals(lambda lx, lz: pose((0, Z), (0.6, [28 * lx, 0, 28 * lz]), (1.0, [34 * lx, 0, 34 * lz]), (1.6, [30 * lx, 0, 30 * lz]), (2.2, Z))))
     for k in range(K):
-        roar.setdefault("ring%d" % k, {"rotation": wave([0, 1.5, 0], 2.2, 3, k * 0.3)})
-    return [A("idle", 3.2, True, idle), A("writhe", 2.0, True, writhe), A("strike", 1.8, False, strike), A("roar", 2.2, False, roar)]
+        f = (k - (K - 6)) / 5.0 if k in NECK else 0.0
+        a = 5 if k in NECK else 1.5
+        strike["ring%d" % k] = {"rotation": pose((0, Z), (0.7, [a * 1.0, 0, 0]), (1.0, [a * 1.15, 3 * f, 0]), (1.18, [-a * 1.9, 0, 0]), (1.45, [-a * 1.3, 0, 0]), (2.4, Z))}
+    strike["ring0"]["position"] = pose((0, Z), (1.0, [0, 6, -8]), (1.18, [0, 0, 36]), (1.5, [0, 0, 24]), (2.4, Z))
+    strike["head"] = {"rotation": pose((0, Z), (1.0, [22, 0, 0]), (1.18, [-34, 0, 0]), (1.5, [-12, 0, 0]), (2.4, Z))}
+    strike.update(petals(lambda lx, lz, n: pose((0, Z), (0.9, [26 * lx, 0, 26 * lz]), (1.12, [38 * lx, 0, 38 * lz]), (1.22, [-8 * lx, 0, -8 * lz]), (1.5, [6 * lx, 0, 6 * lz]), (2.4, Z))))
+    # ---- spew: draw back and swell, shudder, jerk forward as it spits
+    spew = {}
+    for k in range(K):
+        a = 4 if k in NECK else 1
+        spew["ring%d" % k] = {"rotation": pose((0, Z), (0.7, [a, 0, 0]), (1.3, [a * 1.2, 2.5, 0]), (1.7, [-a * 1.3, 0, 0]), (2.2, [-a * 0.4, 0, 0]), (3.0, Z))}
+    spew["ring0"]["position"] = pose((0, Z), (1.3, [0, 8, -10]), (1.7, [0, 0, 18]), (3.0, Z))
+    spew["head"] = {"rotation": pose((0, Z), (0.7, [20, 0, 0]), (1.3, [26, 0, 0]), (1.7, [-26, 0, 0]), (2.2, [-8, 0, 0]), (3.0, Z))}
+    spew.update(petals(lambda lx, lz, n: pose((0, Z), (0.7, [14 * lx, 0, 14 * lz]), (1.3, [36 * lx, 0, 36 * lz]), (1.7, [-10 * lx, 0, -10 * lz]), (2.2, [4 * lx, 0, 4 * lz]), (3.0, Z))))
+    # ---- shriek: rear to full height, flare, shake
+    shriek = {}
+    for k in range(K):
+        a = 3 if k in NECK else 0
+        shriek["ring%d" % k] = {}
+        shriek["ring%d" % k]["rotation"] = pose((0, Z), (0.8, [a, 0, 0]), (1.0, [a, 5, 0]), (1.2, [a, -5, 0]), (1.4, [a, 5, 0]), (1.6, [a, -5, 0]), (1.8, [a, 5, 0]), (2.0, [a, -5, 0]), (2.2, [a, 4, 0]), (2.4, [a, 0, 0]), (3.2, Z))
+    shriek["ring0"]["position"] = pose((0, Z), (0.8, [0, 14, 0]), (2.4, [0, 14, 0]), (3.2, Z))
+    shriek["head"] = {"rotation": pose((0, Z), (0.8, [30, 0, 0]), (1.2, [34, 10, 0]), (1.6, [30, -10, 0]), (2.0, [34, 10, 0]), (2.4, [30, 0, 0]), (3.2, Z))}
+    shriek.update(petals(lambda lx, lz, n: pose((0, Z), (0.8, [40 * lx, 0, 40 * lz]), (1.2, [48 * lx, 0, 48 * lz]), (2.4, [44 * lx, 0, 44 * lz]), (3.2, Z))))
+    # ---- dive: rear, arch over, the head goes first and the whole body follows under the floor
+    dive = {}
+    for k in range(K):
+        a = 6 if k in NECK else 0
+        dive["ring%d" % k] = {"rotation": pose((0, Z), (0.5, [a * 1.4, 0, 0]), (1.0, [-a * 2.4, 0, 0]), (1.9, [-a * 2.0, 0, 0]), (2.0, [-a * 2.0, 0, 0]))}
+    dive["ring0"]["position"] = pose((0, Z), (0.5, [0, 10, -6]), (1.0, [0, 0, 14]), (1.9, [0, DEEP, 22]), (2.0, [0, DEEP, 22]))
+    dive["head"] = {"rotation": pose((0, Z), (0.5, [16, 0, 0]), (1.0, [-30, 0, 0]), (2.0, [-30, 0, 0]))}
+    dive.update(petals(lambda lx, lz, n: pose((0, Z), (0.5, [24 * lx, 0, 24 * lz]), (1.0, [-12 * lx, 0, -12 * lz]), (2.0, [-12 * lx, 0, -12 * lz]))))
+    # ---- emerge: from under the floor, bursting past full height, then settling
+    emerge = {}
+    for k in range(K):
+        a = 6 if k in NECK else 0
+        emerge["ring%d" % k] = {"rotation": pose((0, [-a * 2.0, 0, 0]), (0.8, [-a * 2.0, 0, 0]), (1.3, [a * 1.6, 0, 0]), (1.7, [-a * 0.8, 0, 0]), (2.3, Z))}
+    emerge["ring0"]["position"] = pose((0, [0, DEEP, 22]), (0.8, [0, DEEP * 0.5, 14]), (1.3, [0, 26, 0]), (1.7, [0, -4, 0]), (2.3, Z))
+    emerge["head"] = {"rotation": pose((0, [-30, 0, 0]), (0.8, [-30, 0, 0]), (1.3, [26, 0, 0]), (1.7, [-8, 0, 0]), (2.3, Z))}
+    emerge.update(petals(lambda lx, lz, n: pose((0, [-12 * lx, 0, -12 * lz]), (1.0, [-12 * lx, 0, -12 * lz]), (1.35, [46 * lx, 0, 46 * lz]), (1.9, [10 * lx, 0, 10 * lz]), (2.3, Z))))
+    # ---- death: thrashes, the neck sags, the whole worm slumps and sinks
+    death = {}
+    for k in range(K):
+        a = 4 if k in NECK else 1.5
+        death["ring%d" % k] = {"rotation": pose((0, Z), (0.4, [a * 1.2, 8, 0]), (0.9, [-a * 1.5, -9, 0]), (1.4, [a, 7, 0]), (2.2, [-a * 3.0, 0, 0]), (3.5, [-a * 4.0, 4, 0]))}
+    death["ring0"]["position"] = pose((0, Z), (1.4, [0, 6, 0]), (3.5, [0, -60, 10]))
+    death["head"] = {"rotation": pose((0, Z), (0.9, [-14, 18, 0]), (2.2, [-50, 0, 0]), (3.5, [-70, 0, 0]))}
+    death.update(petals(lambda lx, lz, n: pose((0, Z), (0.5, [30 * lx, 0, 30 * lz]), (1.5, [18 * lx, 0, 18 * lz]), (3.5, [-30 * lx, 0, -30 * lz]))))
+    return [A("idle", 5.0, True, idle), A("crawl", 2.2, True, crawl), A("submerged", 2.0, True, sub), A("strike", 2.4, False, strike), A("spew", 3.0, False, spew),
+            A("shriek", 3.2, False, shriek), A("dive", 2.0, "hold", dive), A("emerge", 2.3, False, emerge), A("death", 3.5, "hold", death)]

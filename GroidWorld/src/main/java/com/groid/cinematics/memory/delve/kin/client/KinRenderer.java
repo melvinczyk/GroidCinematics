@@ -160,5 +160,6 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.PRISON_SENTINEL.get(), c -> new KinRenderer<>(c, new Model<>(GroidCinematics.id("geo/ei/icesentinelr.geo.json"),
                 GroidCinematics.id("animations/ei/icesentinelr.animation.json"), GroidCinematics.id("textures/ei/entities/icesentinelbosstextu.png")), 0.55f, 1.2f, false));
         e.registerEntityRenderer(KinFoes.FALLOUT_INCARNATION.get(), c -> new KinRenderer<>(c, "fallout_incarnation", 0.9f, 1.2f, true));
+        e.registerEntityRenderer(KinFoes.SUMP_WYRM.get(), c -> new KinRenderer<>(c, "sump_wyrm", 0.4f, 1.6f, true));
     }
 }

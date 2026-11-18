@@ -9386,6 +9386,7 @@
 2	animation.roaring_knight.swing2
 1	animation.roaring_knight.teleport
 2	animation.roaring_knight.ultra_slash_prepare
+1	animation.sump_wyrm.
 1	animation.thurst
 1	animation.vaska.attack
 1	animation.vaska.fly
@@ -10906,7 +10907,7 @@
 3	birth
 4	bit
 2	bitch
-75	bite
+77	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -17668,7 +17669,7 @@
 1	identify this item
 3	idiot
 1	idk
-236	idle
+237	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -22959,7 +22960,7 @@
 6	riposte
 1	riptide
 1	riptide_spin
-18	rise
+20	rise
 1	rise>~roll
 4	rise>~turn
 2	riseAt
@@ -22978,7 +22979,7 @@
 1	roam
 1	roamer 
 1	roamers in the world: 
-120	roar
+124	roar
 1	roar wave (TremorBoss)
 2	roarBone
 1	roarCooldown
@@ -23628,7 +23629,7 @@
 1	showa_caligan
 2	shownNight
 1	shred
-8	shriek
+10	shriek
 1	shriek_spotters
 2	shriekwing
 2	shrine
@@ -24466,7 +24467,7 @@
 1	speedTenths
 8	spellLevel
 1	spell_resistant_boss
-2	spew
+3	spew
 1	spewer
 2	sphere
 2	sphere_mode_idle
@@ -24818,7 +24819,7 @@
 2	stretch
 1	stride
 1	strider
-22	strike
+24	strike
 1	strike_rush
 1	string
 1	string_impale
@@ -24909,6 +24910,7 @@
 2	summonerscrolls:zombie_summon
 4	summoning
 1	sumn
+2	sump_wyrm
 1	sumthin
 6	sun
 1	sun_spirit
@@ -27647,7 +27649,7 @@
 6	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	windswept
-6	windup
+7	windup
 1	wine
 5	wing
 1	wing2
@@ -27846,6 +27848,7 @@
 1	wrapped
 1	wrath
 1	write
+1	writhe
 1	wrong
 1	wrought
 1	wroughtnaut
