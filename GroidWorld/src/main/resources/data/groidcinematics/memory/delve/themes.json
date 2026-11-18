@@ -3237,6 +3237,13 @@
      "weight": 6
     },
     {
+     "entity": "groidcinematics:quillback",
+     "role": "ranged",
+     "cost": 3,
+     "min": 0,
+     "weight": 6
+    },
+    {
      "entity": "groidcinematics:isotope_beetle",
      "role": "brute",
      "cost": 5,

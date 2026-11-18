@@ -12,10 +12,10 @@ MOBS = {"rod_sentry": (1, True), "coil_wisp": (1, True), "verdigris_mite": (1, F
         "degausser": (1, True), "magpie_drone": (1, True), "ferro_spiker": (1, True), "lodestone_maneater": (1, True),
         "wallwright": (1, True), "rubble_mimic": (1, True), "pillar_sentinel": (1, True),
         "fallout_fly": (1, True), "blistered_brute": (1, True), "sulfur_shellback": (1, True), "rad_tick": (1, True), "sludge_toad": (1, True),
-        "isotope_beetle": (1, True)}
+        "isotope_beetle": (1, True), "quillback": (1, True)}
 NEW = {"magpie_drone": (1.5, 1.2, 0.5), "ferro_spiker": (2.0, 1.5, 0.5), "lodestone_maneater": (3.0, 2.5, 0.75), "wallwright": (2.0, 2.2, 1.0),
        "rubble_mimic": (1.8, 1.2, 0.5), "pillar_sentinel": (4.5, 2.6, 1.2),
-       "rad_tick": (1.2, 0.8, 0.3), "sludge_toad": (1.6, 1.2, 0.5), "isotope_beetle": (1.8, 1.6, 0.6)}          # new mobs (no old rig): visible bounds
+       "rad_tick": (1.2, 0.8, 0.3), "sludge_toad": (1.6, 1.2, 0.5), "isotope_beetle": (1.8, 1.6, 0.6), "quillback": (2.4, 1.6, 0.6)}          # new mobs (no old rig): visible bounds
 
 
 def build(ident):

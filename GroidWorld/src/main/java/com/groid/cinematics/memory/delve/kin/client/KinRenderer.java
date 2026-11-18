@@ -143,6 +143,7 @@ public final class KinRenderer<T extends LivingEntity & GeoEntity> extends GeoEn
         e.registerEntityRenderer(KinFoes.LODESTONE_MANEATER.get(), c -> new KinRenderer<>(c, "lodestone_maneater", 1.0f, 1.2f, true));
         e.registerEntityRenderer(KinFoes.RAD_TICK.get(), c -> new KinRenderer<>(c, "rad_tick", 1.0f, 0.4f, true));
         e.registerEntityRenderer(KinFoes.SLUDGE_TOAD.get(), c -> new KinRenderer<>(c, "sludge_toad", 1.0f, 0.6f, true));
+        e.registerEntityRenderer(KinFoes.QUILLBACK.get(), c -> new KinRenderer<>(c, "quillback", 1.0f, 0.6f, true));
         e.registerEntityRenderer(KinFoes.ISOTOPE_BEETLE.get(), c -> new KinRenderer<>(c, "isotope_beetle", 1.0f, 0.7f, true));
         e.registerEntityRenderer(KinFoes.WALLWRIGHT.get(), c -> new KinRenderer<>(c, "wallwright", 1.0f, 0.8f, true));
         e.registerEntityRenderer(KinFoes.RUBBLE_MIMIC.get(), c -> new KinRenderer<>(c, "rubble_mimic", 1.0f, 0.7f, true));
