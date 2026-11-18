@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "groidcinematics:den/abyss_trench",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 14,
+    "salt": 731905544
+  }
+}

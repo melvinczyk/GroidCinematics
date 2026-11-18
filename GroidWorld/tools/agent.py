@@ -64,7 +64,7 @@ def start(args):
         print("already up")
         return
     mode, extra = "agent", []
-    gradle = ["./gradlew", ":GroidWorld:runClient"]
+    gradle = [os.path.join(ROOT, "gradlew.bat") if os.name == "nt" else "./gradlew", ":GroidWorld:runClient"]
     i = 0
     while i < len(args):
         a = args[i]

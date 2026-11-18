@@ -137,7 +137,11 @@ final class DenShots {
                 {"trample_clearing", "minecraft:overworld", "26000", "minecraft:jungle"}, {"mud_mire", "minecraft:overworld", "26000", "minecraft:swamp"},
                 {"swallow_grove", "minecraft:overworld", "26000", "minecraft:forest"}, {"storm_crag", "minecraft:overworld", "26000", "minecraft:taiga"},
                 {"girros_warren", "minecraft:overworld", "26000", "minecraft:plains"}, {"glacier_slide", "minecraft:overworld", "26000", "minecraft:snowy_slopes"},
-                {"thunderhead_spire", "minecraft:overworld", "26000", "minecraft:stony_peaks"}};
+                {"thunderhead_spire", "minecraft:overworld", "26000", "minecraft:stony_peaks"},
+                {"troop_hollow", "minecraft:overworld", "26000", "minecraft:snowy_slopes"}, {"blind_drip", "minecraft:overworld", "26000", "minecraft:snowy_plains"},
+                {"abyss_trench", "minecraft:overworld", "26000", "minecraft:beach"}, {"rooting_grounds", "minecraft:overworld", "26000", "minecraft:taiga"},
+                {"calving_ground", "minecraft:overworld", "26000", "minecraft:snowy_plains"}, {"frost_wallow", "minecraft:overworld", "26000", "minecraft:snowy_slopes"},
+                {"soul_crag", "minecraft:the_nether", "5000", "minecraft:soul_sand_valley"}};
         String only = System.getProperty("groidcine.densonly", "");
         if (only.isEmpty() || only.contains("entomb"))       // never stuck: a small beast (soil only), a middling one, a big one (digs stone)
             for (String t : new String[]{"groidcinematics:m3h_basarios", "groidcinematics:m3h_arzuros", "groidcinematics:um_great_jagras"}) entomb(t);

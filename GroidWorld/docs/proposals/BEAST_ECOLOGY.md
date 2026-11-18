@@ -252,6 +252,23 @@ beast's way along a path in `WAYS` (its trail: a block or two wider than its bod
 ground falls away, water left alone); Storm Crag's way is its spiral ledge widened, cut before the summit is dressed. The generator writes each
 den's resident spot into its worldgen file, so the two never drift.
 
+## Built (wave 4): the M3H and Unnamed Monster beasts without a den
+
+`dens.py` WAVE4; every resident walks (swims) out (`reach.py`: OUT). Same rules: remains, not loot.
+
+| Den | Beast | Dim, biomes | What it is |
+|---|---|---|---|
+| Troop Hollow | Blangonga | snowy slopes, grove, snowy taiga | a wide overhang in a snowbound hill, mouth south, icicles off its lip; the troop's nests of spruce boughs along the walls, the big one at the back; a torn Popo; packed-ice boulders it throws heaped by the mouth |
+| Blind Drip | Khezu | snowy slopes and plains, ice spikes | a big snowy knoll over a lightless cavern at ground level: pale dripstone and calcite, stalactites (none low over its lane), mud and puddles, clutches of pale eggs on the back wall, scorch where its charge struck; light only at the mouth |
+| Abyss Trench | Deep Sea Somnacanth | beach, stony and snowy shore | a rock shelf split by a deep flooded trench (its own water) running out to the sea; the head of it a sea cave under the cliff; kelp forest, magma vents, its dream bubbles held in glass; fish bones on a dry ledge at the back |
+| Rooting Grounds | Bulldrome | taigas | a spruce clearing rooted into furrows; spruce torn out by the roots, root plates on edge; the herd's bough beds (its own in the middle, three for its Bullfango); trunks tusk-stripped to the shoulder; a rubbing boulder |
+| Calving Ground | Popo | snowy plains, snowy taiga, ice spikes | a bowl ringed by drifts: patches grazed to the moss, tusk scrapes, a frozen pond, shed fur where the herd beds, the skeleton of one the hunters took |
+| Frost Wallow | Jade Barroth | snowy slopes, frozen peaks, ice spikes, snowy plains | Barroth's cold twin: terraces of snow and ice round a slush wallow skinned with ice; an ice wall with a V knocked through; heaps of packed snow; a carcass frozen into the slush |
+| Soul Crag | Stygian Zinogre | soul sand valley (Nether floor) | Zinogre's crag gone to the Nether: blackstone and basalt with a ledge path to a summit of soul fire and crying obsidian; pearlescent "dragonbugs" in its faces; basalt columns and a great ribcage at its foot |
+
+`beast_way` takes any crag in `SPIRALS` (its ledge is its way). A ramp is no way for a big body (a 9-long beast cannot climb 1:1), so cave dens
+keep the cavern floor level with the land outside (Blind Drip).
+
 Known limits: water dens (Tide Grotto, Floe Hole, Mud Mire) carry their own water; the ground rule (no site with more than a block of water)
 keeps them off open water, so they sit at the shore. Girros Warren is the first buried den: its surface is only a sinkhole.
 
