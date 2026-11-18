@@ -1,4 +1,4 @@
-1062	
+1053	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -296,6 +296,7 @@
 4	 ^ ^1000 ^1000000 0.0000
 4	 ^ ^1000 ^1000000 0.00000
 1	 a night).
+1	 a runefused gem went into its socket (gem left: 
 1	 a while back. Want me to start again? Say 
 2	 above you
 3	 action 
@@ -326,6 +327,7 @@
 11	 at 
 1	 attributes changed
 1	 awake 
+1	 awakening at 8: 
 1	 away.
 1	 back out of the chests.
 1	 back to its gate
@@ -751,6 +753,10 @@
 1	 test sentences understood
 1	 thanks timed right (a thanks counts within 
 1	 that I can feel.
+1	 the boss weapon is in hand: 
+1	 the dummy
+1	 the socketed power (
+1	 the weapon takes awakening (its profile is registered)
 1	 thing
 2	 throw
 1	 tick error (the game keeps running): 
@@ -1087,12 +1093,13 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-85	)
+86	)
 1	)  <- '
 1	) \\u2500\\u2500
 1	) and no bonus
 1	) has no speech library to download (Vosk supports x86-64 Linux/Windows, and macOS).
 1	) is taken where it lay
+1	) landed: slow 
 1	) loaded from 
 1	)(?![a-z0-9])
 1	)(?![a-z])
@@ -1429,6 +1436,7 @@
 1	.xo
 1	.zip
 50	/
+1	/8
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/Boss Base Armor.zip;
@@ -3319,7 +3327,9 @@
 1	Eyes on. I've put a glow on the nearest one.
 8	F
 1	FA233E1C-4180-4865-B01B-BCCE9785ACA3
-1	FAIL
+6	FAIL
+1	FAIL could not set the awakening level: 
+1	FAIL no dummy to strike
 1	FAILED
 1	FAILED     
 1	FATAL
@@ -3499,6 +3509,7 @@
 1	Furious Tail Slam
 2	G
 1	GATE
+1	GEM_POWER
 1	GIFT 
 1	GIFTS
 1	GIVE (an item to a player; the player must be online and carry the item)
@@ -5198,6 +5209,7 @@
 12	NAME
 1	NE
 1	NEMESIS
+1	NETHER
 1	NEVER / LOG_ONLY / OPERATORS / EVERYONE.
 1	NEVER: he stays until something kills him.
 2	NEW PERSONAL BEST  -
@@ -5664,7 +5676,7 @@
 3	OwnerUuid
 9	P
 1	PARTIAL
-1	PASS
+6	PASS
 1	PATTERN MATCH ... WITHER 0%
 1	PERMISSION DENIED
 4	PET
@@ -5892,6 +5904,7 @@
 1	RITUAL
 1	RMB
 2	ROCKETy
+1	RUNEFUSED
 1	RUSH
 2	R_foot
 1	R_head
@@ -8279,13 +8292,20 @@
 1	[says] 
 1	[sealveil] drawing, camera at {}
 1	[sealveil] no Traphive texture, using the force field: {}
-1	[simplyswords] its runic code was not found; no runic compat
-1	[simplyswords] {} failed
+1	[simplyswords] could not carry over the old power {}
+1	[simplyswords] could not read the weapon's sockets
+1	[simplyswords] could not register the boss weapons for awakening
+1	[simplyswords] could not socket the gem
+1	[simplyswords] gem sockets and awakening on {} boss weapons
+1	[simplyswords] its gem and awakening code was not found; no compat
+1	[simplyswords] its gem power failed on a blow
+1	[simplyswords] its gem power failed while held
 1	[skarrn] could not load {}, keeping the previous animation
 1	[skarrn] could not load {}, keeping the previous rig
 1	[skarrn] missing {}
 1	[skarrn] rig: {} bones, animation drives {} bones
 1	[skarrn] {}: unknown variables read as 0: {}
+1	[ssgear-test] {}
 1	[temper] {} blocked {} (target {}, home {}, nav done {})
 1	[temper] {} dug {} blocks
 1	[temper] {} moved out to {}
@@ -8585,7 +8605,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-66	_
+63	_
 1	_%s
 9	_0
 2	_1
@@ -9720,7 +9740,9 @@
 2	apotheosis_nova
 3	appear
 2	appear>run
+1	appendTooltipGemSocketLogic
 1	apple
+1	applicableTypes
 1	apply
 2	applyAttributeBonuses
 4	applyEffectTick
@@ -10826,7 +10848,7 @@
 1	berries
 1	berry
 1	berry bushes
-6	berserk
+5	berserk
 3	berserk_burn
 3	berserk_cast
 3	berserk_enough
@@ -11893,9 +11915,6 @@
 1	chocolate
 7	choice
 3	chomp
-1	chooseNetherfusedPower
-1	chooseRunefusedPower
-1	chooseRunicPower
 3	chop
 3	chop_l
 1	chop_r
@@ -12089,7 +12108,7 @@
 3	cleanse
 2	cleanup
 8	clear
-3	clear @s
+4	clear @s
 1	clear off
 1	clear poison
 1	clear that spot
@@ -13297,7 +13316,7 @@
 1	doing this
 1	domain
 1	dominion
-11	done
+12	done
 4	dont
 1	dont appear
 1	dont bring
@@ -13646,7 +13665,7 @@
 1	easter_bunny_spawn_egg_blacklist
 6	eat
 2	ebony_arrow
-13	echo
+12	echo
 1	echo:
 2	echoChargesFed
 3	echo_blast
@@ -15090,7 +15109,7 @@
 4	free_see
 5	free_thanks
 4	free_weak
-5	freeze
+6	freeze
 1	freezeDaylightCycle
 1	freezeWeather
 3	frenzy_left
@@ -15396,12 +15415,12 @@
 1	galloping
 1	game
 1	gamemode
-29	gamemode creative
+30	gamemode creative
 10	gamemode spectator
 30	gamemode survival
-30	gamerule doDaylightCycle false
+31	gamerule doDaylightCycle false
 1	gamerule doInsomnia false
-31	gamerule doMobSpawning false
+32	gamerule doMobSpawning false
 2	gamerule logAdminCommands false
 1	gamerule mobGriefing 
 4	gamerule mobGriefing false
@@ -15650,6 +15669,7 @@
 1	getBeamShootFrom
 3	getBonuses
 1	getCAStacks
+1	getComponent
 1	getCuriosInventory
 2	getDamage
 1	getDimensions
@@ -15659,7 +15679,7 @@
 2	getId
 1	getInputNames
 3	getInstance
-3	getLevel
+4	getLevel
 1	getModifier
 1	getMouthPosition
 3	getPlayerSkills
@@ -15668,7 +15688,6 @@
 3	getSkillPoints
 1	getSkills
 1	getStackInSlot
-1	getStyle
 1	getUpdatePacket
 1	getUpdateTag
 2	getValue
@@ -15935,7 +15954,6 @@
 1	great_jagras.animation.json
 1	great_jagras.geo.json
 1	greater
-2	greater_
 1	greedyBestOf
 1	greek_brazier
 1	greek_fire
@@ -16927,6 +16945,10 @@
 2	hasChargedArchaics
 2	hasLanded
 4	hasLaunched
+1	hasNetherPower
+1	hasNetherSlotFilled
+1	hasRunicPower
+1	hasRunicSlotFilled
 1	hasSkills
 1	hash
 1	hasnt
@@ -17912,6 +17934,7 @@
 1	inventories
 13	inventory
 1	inventory space
+1	inventoryTick
 1	inverted_immune
 3	invisibility_attack
 3	invisibility_start
@@ -17960,8 +17983,10 @@
 1	is {k} dangerous
 1	is {k} evil
 1	is {k} strong
+1	isAwakenable
 8	isBusy
 10	isCharged
+2	isEmpty
 2	isFlying
 1	isInvalid
 1	isOpened
@@ -18026,6 +18051,8 @@
 1	item replace entity @s armor.feet with minecraft:diamond_boots
 1	item replace entity @s armor.head with minecraft:diamond_helmet
 1	item replace entity @s armor.legs with minecraft:iron_leggings
+1	item replace entity @s hotbar.0 with 
+1	item replace entity @s hotbar.1 with simplyswords:runefused_gem
 1	item replace entity @s hotbar.2 with minecraft:iron_sword
 1	item replace entity @s hotbar.5 with minecraft:arrow 32
 1	item replace entity @s weapon.mainhand with minecraft:bow
@@ -18052,9 +18079,6 @@
 1	item.roaring_blade.strong_shoot
 18	item.shield.block
 36	item.shield.break
-2	item.simplyswords.
-1	item.simplyswords.greater_runic_power
-3	item.simplyswords.uniquesworditem.runefused_power.
 1	item.trident.throw
 1	item/empty_armor_slot_
 1	item/empty_slot_amethyst_shard
@@ -18366,6 +18390,7 @@
 3	kill @e[tag=
 1	kill @e[tag=fxcam]
 1	kill @e[tag=groid_portrait]
+1	kill @e[tag=ssdummy]
 1	kill @e[type=
 1	kill @e[type=!minecraft:player,distance=..120]
 1	kill @e[type=!minecraft:player,distance=..200]
@@ -19058,7 +19083,7 @@
 1	legendary_monsters:resurrected_knight
 1	legendary_monsters:soul_candle|minecraft:iron_chain
 2	legendary_monsters:soul_fly
-1	legendary_monsters:soul_great_sword
+2	legendary_monsters:soul_great_sword
 1	legendary_monsters:soul_great_sword#0
 1	legendary_monsters:soul_great_sword#1
 6	legendary_monsters:soul_shield_smash
@@ -21039,16 +21064,23 @@
 1	net.miauczel.legendary_monsters.entity.AnimatedMonster.OriginClasses.IAnimatedBoss
 1	net.minecraft.client.Minecraft
 1	net.minecraft.server.level.ChunkMap$TrackedEntity
-1	net.sweenus.simplyswords.api.AwakeningApi
-1	net.sweenus.simplyswords.api.SimplySwordsAPI
+3	net.sweenus.simplyswords.api.AwakeningApi
+1	net.sweenus.simplyswords.api.AwakeningProfile
+1	net.sweenus.simplyswords.api.AwakeningProfileRegistry
+2	net.sweenus.simplyswords.api.SimplySwordsAPI
 1	net.sweenus.simplyswords.api.WeaponAbilityActivationSource
 1	net.sweenus.simplyswords.api.WeaponAbilityContext
-1	net.sweenus.simplyswords.util.HelperMethods
-1	net.sweenus.simplyswords.util.RunicMethods
+1	net.sweenus.simplyswords.power.GemPower
+1	net.sweenus.simplyswords.power.GemPowerComponent
+1	net.sweenus.simplyswords.power.GemPowerFiller
+1	net.sweenus.simplyswords.power.PowerType
+1	net.sweenus.simplyswords.registry.ComponentTypeRegistry
+1	net.sweenus.simplyswords.registry.GemPowerRegistry
 15	nether
 1	nether fortress
 1	nether's
 1	nether/summon_wither
+1	netherPower
 3	nether_floor
 1	nether_keeper
 2	nether_rend
@@ -21068,7 +21100,6 @@
 1	netherexp:stacked_bones
 1	netherexp:stampede
 2	netherexp:vessel
-1	netherfused_gem
 5	netherite
 1	netherite monstrosity
 3	netherite_
@@ -21417,7 +21448,6 @@
 1	nullflare_blast
 1	nullflare_fire
 1	nullflare_ice
-1	nullification
 2	num
 7	number
 2	nvm
@@ -21468,7 +21498,7 @@
 1	of segments caught. Projectiles are never merged either way, so each
 1	of using one.
 1	ofd
-31	off
+32	off
 1	off (wispBrain=false)
 1	off for you
 1	off i go
@@ -21524,7 +21554,7 @@
 1	omg
 1	ominous_catalyst
 1	omw
-39	on
+40	on
 1	on a low setting most of his 340 block body is never sent and players
 1	on again
 1	on do
@@ -21532,6 +21562,7 @@
 1	on god
 1	on my way
 1	on your own
+1	onClickedGemSocketLogic
 1	onDir
 3	onFire
 1	onFlap
@@ -21556,7 +21587,7 @@
 1	onnxruntime
 3	onnxruntime.jar
 1	onnxruntime.jar.part
-2	onslaught
+1	onslaught
 1	oof
 2	oops
 1	op
@@ -22153,9 +22184,7 @@
 1	possessed_paladin
 16	post
 1	postEnforcer
-1	postHitNether
-1	postHitRunic
-1	posthit
+1	postHitGemSocketLogic
 1	potent_nyxite_activation_blocks
 11	potion
 1	potion's
@@ -22183,7 +22212,7 @@
 1	powerScaling false -> server holds 
 1	power_attack
 1	power_block
-4	power_test
+5	power_test
 1	pp
 9	pre
 3	preacher
@@ -22395,7 +22424,6 @@
 1	rabbit_hide
 1	race
 2	rad_tick
-1	radiance
 1	radioactive_tree_dissolve
 11	radius
 1	radius is speed / radians(rate), so lower values give wider arcs and
@@ -22610,6 +22638,7 @@
 1	regenIntervalTicks
 1	regenerate
 2	regeneration
+1	register
 1	reinforced_bars
 1	reinforced_chain
 1	reinforced_deepslate_brick_slab
@@ -22702,6 +22731,7 @@
 2	reset_to_idle/leaf_3_effects_0
 1	resident
 1	resident_pos
+1	resolve
 2	resonant_custodian
 8	respawn
 1	respawned
@@ -23206,12 +23236,11 @@
 3	rune_wake
 5	rune_wall
 1	runed
-1	runefused_gem
 1	runes/
 3	rung
-3	runic
-1	runic_power
-1	runic_tablet
+1	runic
+1	runicPower
+2	runic_power
 111	running
 1	running out of air
 3	running_long_sword
@@ -23495,7 +23524,7 @@
 3	server
 1	server_scripts
 1	servus_colossus
-9	set
+10	set
 1	set a timer
 1	set a waypoint
 1	set an alarm
@@ -23507,7 +23536,7 @@
 1	setHealth
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
-1	setLevel
+2	setLevel
 2	setOwner
 1	setOwnerEntity
 1	setSecondPhase
@@ -24606,6 +24635,8 @@
 4	squatting
 1	src/main/resources/data/groidcinematics/structures
 3	ss
+1	ssdummy
+1	ssgear
 1	stache
 11	stack
 2	stacks
@@ -24924,6 +24955,7 @@
 1	summon minecraft:cow 
 1	summon minecraft:iron_golem 
 1	summon minecraft:wither_skeleton 
+1	summon minecraft:zombie ~ ~ ~3 {NoAI:1b,Tags:[\\"ssdummy\\"],PersistenceRequired:1b}
 2	summon netherman:azazel 
 1	summon villager 0.5 -60 -6.5 {NoAI:1b,Tags:[\\"mechtarget\\"],Health:100000f,Attributes:[{Name:\\"generic.max_health\\",Base:100000d}]}
 1	summon ydtwo:twisted_warden 
@@ -25058,8 +25090,6 @@
 1	sword_slash
 1	sword_slash_ring
 1	sword_throw_left
-1	sworditem.tooltip2
-1	sworditem.tooltip3
 1	swords
 1	swords?|pickaxes|pickaxe|axes?|shovels?|hoes?|bows?|crossbows?|tridents?|shields?|helmets?|chestplates?|leggings|boots|elytra|armou?r|totems?(?: of undying)?|fishing rods?|flint and steel|shears|spyglass|bucklers?|maces?
 1	sx
@@ -25480,7 +25510,7 @@
 1	tetsuroar
 5	tetsutheme
 3	tex
-20	text
+19	text
 1	text_reveal
 7	texture
 3	textures
@@ -26264,7 +26294,7 @@
 1	time set 18000
 4	time set 6000
 10	time set midnight
-12	time set noon
+13	time set noon
 1	timeWithoutTarget
 1	time_dilation_immune
 4	time_eraser
@@ -26426,6 +26456,8 @@
 1	tooltip.groidcinematics.roaring_knight.dark_resist
 1	tooltip.groidcinematics.roaring_knight.full_set
 1	tooltip.groidcinematics.roaring_knight.unbreakable
+1	tooltip.simplyswords.awakening
+1	tooltip.simplyswords.awakening.upgrade_at_forge
 1	tooltip.starmech.relay
 1	tooltips.json
 1	toos

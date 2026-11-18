@@ -71,6 +71,8 @@ public final class AutoShot {
         modes("power_test", true, TrophyShots::plan, "trophies");
         modes("power_test", true, TrophyShots::statsOnly, "trophystats");
         modes("power_test", true, ProjectorShots::plan, "projector");
+        // Simply Swords on the boss weapons: a gem socketed, its power on a blow, awakening (docs/WEAPON_AWAKENING.md)
+        modes("power_test", true, com.groid.cinematics.compat.simplyswords.SimplySwordsShots::plan, "ssgear");
         modes("fix_test", true, () -> FixShots.plan(false), "bossfix");                                  // BossFix on a summon and a targeted fixstats heal
         modes("fix_test", true, () -> FixShots.plan(true), "bossfixhunt");
         modes("audit_test", true, () -> {}, "damageaudit");                                              // boss.DamageAudit runs and quits on its own
