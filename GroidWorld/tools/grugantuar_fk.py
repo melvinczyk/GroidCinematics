@@ -13,10 +13,13 @@ P(t, snap, bone=[x,y,z] | x, bone_pos=[x,y,z]): what a pose does not name keeps 
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fk_polish import polish
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ANIM = os.path.join(HERE, '..', 'src/main/resources/assets/groidcinematics/animations/kotm/grug/grugantuar.animation.json')
 FPS = 40
+ZERO = {b: [0, 0, 0] for b in ('upper_body', 'head', 'left_arm', 'right_arm', 'upper_body.pos', 'left_arm.pos', 'right_arm.pos')}
 
 
 def P(t, snap=False, **b):
@@ -53,7 +56,7 @@ def sample(L, poses):
 
 
 def clip(L, *poses):
-    return {'animation_length': L, 'bones': sample(L, poses)}
+    return {'animation_length': L, 'bones': sample(L, polish(list(poses), ZERO, L))}
 
 
 HITS = {}
@@ -98,6 +101,14 @@ def attacks():
     p += [P(3.9, upper_body=-4, right_top_lid=[0, 0, 58], left_top_lid=[0, 0, -58])]
     c['g_carpet_bomb'] = clip(4.5, *p)
     hit('g_carpet_bomb', *[0.8 + i * 0.4 for i in range(7)])
+    # Enrage (replaces the spawn clip it used as a roar): rocks back with its arms flung wide and the rails and lids thrown open, shudders through the roar (0.5-1.3 s), then drives both fists into the ground at 1.5 s.
+    sh = [P(0.5 + 0.1 * i, upper_body=[-14 + (3 if i % 2 else -3), 0, 0], head=[-22 + (3 if i % 2 else -3), 0, 0], upper_body_pos=[0, 0.4 * (-1) ** i, 0]) for i in range(9)]
+    c['g_enrage'] = clip(2.4, P(0.3, upper_body=-14, head=-22, left_arm=[-30, 0, -50], right_arm=[-30, 0, 50], right_rail=[24.5, 0, 10], left_rail=[24.5, 0, -10],
+                                right_top_lid=[0, 0, 58], left_top_lid=[0, 0, -58]), *sh,
+                         P(1.5, True, upper_body=40, head=16, left_arm=[-40, 0, -10], right_arm=[-40, 0, 10], left_arm_pos=[0, -4.9, -2.9], right_arm_pos=[0, -4.9, -2.9],
+                           right_top_lid=[0, 0, 0], left_top_lid=[0, 0, 0], right_rail=[0, 0, 0], left_rail=[0, 0, 0]),
+                         P(2.0, upper_body=8, head=2, left_arm=[-10, 0, 0], right_arm=[-10, 0, 0], left_arm_pos=[0, 0, 0], right_arm_pos=[0, 0, 0]))
+    hit('g_enrage', 1.5)
     return c
 
 

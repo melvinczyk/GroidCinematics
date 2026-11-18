@@ -15,6 +15,8 @@ A pose is P(time, snap, B=body, H=head, A=both arms / AL / AR, By=body yaw, Bz=b
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fk_polish import polish
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ANIM = os.path.join(HERE, '..', 'src/main/resources/assets/groidcinematics/animations/kotm/kc/kinghog.animation.json')
@@ -67,7 +69,7 @@ def sample(L, poses):
 
 
 def clip(L, *poses):
-    return {'animation_length': L, 'bones': sample(L, poses)}
+    return {'animation_length': L, 'bones': sample(L, polish(list(poses), STANCE, L))}
 
 
 HITS = {}
