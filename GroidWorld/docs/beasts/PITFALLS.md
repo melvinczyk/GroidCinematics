@@ -197,6 +197,22 @@ mod's own clips for a bone before scaling it.
 **P41. `beast_branch_norm` crashed on a first key that is not a vector** (UM files: bare numbers): the norm pass silently did nothing for the whole file.
 Fixed; check the chain's step lines for `exit 1`, not only the gate.
 
+## Pitfalls found on the KOTM beasts (0.279, Kinghog)
+
+**P42. The mod's walks are Molang, and `retarget` read every expression as 0.** KOTM clips key `"30+math.cos(60+query.anim_time*360)*3"`. A re-rig that
+changes a bind or a parent made `retarget` write constants (Kinghog's walk became body -30, arms +30, legs fixed: an upright, rigid beast). Fix:
+`beastrig.bake_molang` samples every expression into keys (40 fps) and `new_beast.py` snapshots KOTM originals baked. Check: the retargeted clips must match the
+source's world positions (body, head, arm pivots, lowest points) within ~0.1 px at several times of every clip; they did to 0.03 px.
+
+**P43. A re-rig of a KOTM model was the wrong tool (Kinghog, rejected).** Its parts are single blocks; the mod's idle, walk and run key body +30 / arms -30 (a hunch) on those blocks. Cutting a gauntlet into
+forearm and hand, a leg into hip and shin, and the slab into chest/waist/pelvis made pieces move that the original never moves, opened wedges at the seams, and a baked-in stance still did not make a
+generated walk right. KOTM beasts get NO re-rig and NO generated locomotion: the mod's own clips stay, additions are keyframes on the original bones (`tools/kinghog_fk.py`).
+
+**P44. Never replace the mod's own animations (owner, 2026-11-17).** Not its walk, run, idle, attacks; not with IK, not with a smoothed copy. We add under new names, in the mod's style.
+
+**P45. Mods with no death or sleep, only a sitting loop.** `restore_base_clips` / `beast_fidelity` treat `sit` as the sleep pose; a death built from a
+pose the mod itself drew sunk is lifted onto the ground (`lift_get_up(..., None)`).
+
 ## Checklist before showing a beast
 
 - [ ] `regen_beast.py` printed `GATE PASS` (0 FAIL: UNDER, HEAD, FLOAT, LOW, SPIN, SNAP) with the final library.

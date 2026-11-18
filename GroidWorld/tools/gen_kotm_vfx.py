@@ -296,6 +296,32 @@ beast('kinghog',
       rush_dust=fx(smoke(0, DUST, (14, 24), (2, 3), (0.05, 0.12), 'up', 0.3, 1.5, 0.6, 1.8, emit=dict(rate=4), dur=40)),
       stun=fx(dict(tex='cf_star4', emit=dict(burst=5), shape=dict(type='ring', r=2), offset=[0, 7, 0], local=True, swirl=0.25, life=[40, 60], size=[0.8, 1.2], spin=[-8, 8],
                    color='#fff2a0', alpha=[[0, 0], [0.1, 1], [0.9, 1], [1, 0]])),
+      # Signature moves (docs/beasts/KOTM_OVERHAUL.md), all from the library: no models of their own.
+      # Quake Drum / Nether Rend: a crack in the ground that glows, then lava bursts up out of it.
+      fissure_crack=fx(decal('crack', 6.5, 50, 'alpha', '#120806', 0.95),
+                       decal('crack', 6.5, 50, 'add', [[0, 'tint2'], [0.5, 'white'], [1, 'tint']], 0.9, offset=[0, 0.08, 0]),
+                       motes(3, 40, 'ember', 1.6, (0.03, 0.09), life=(14, 26), size=(0.12, 0.26), up=0.2, color=[[0, 'white'], [0.4, 'tint2'], [1, 'tint*0.3']])),
+      lava_burst=fx(flash(7, 'cf_starburst', 6, 1.2, color=[[0, 'white'], [1, 'tint2']]),
+                    column('fire_scroll', (1.0, 1.7), (0, 8), 16, color=[[0, 'white'], [1, 'tint2']], scroll=0.6, top=(0.4, 0.9)),
+                    column('windlines', (1.4, 2.4), (0, 6), 18, color='tint:0.5', scroll=0.3, twist=90),
+                    sparks(30, (0.4, 1.0), 25, mode='up', color=[[0, 'white'], [0.3, 'tint2'], [1, 'tint*0.4']], gravity=0.06, life=(14, 26), size=(0.15, 0.3)),
+                    smoke(14, '#2a2220', (28, 46), (1.8, 3.0), (0.1, 0.2), 'up', 0.3, 1.2, 0.7, 2.0, spread=15),
+                    debris(10, '#3a302c', speed=(0.4, 0.85), r=1.2), ring('shock', (0.4, 4.2), (1.8, 0.2), 9, 'tint2:0.6')),
+      # Nether Rend: a standing tear: a slit of white fire in a ragged halo, embers drawn in, black smoke trailing off it; lasts 4.5 s.
+      rift=fx(column('energy', (0.3, 0.45), (0, 9), 90, color=[[0, 'white'], [0.5, 'tint2'], [1, 'tint']], scroll=0.5, alpha=[[0, 0], [0.1, 1], [0.85, 1], [1, 0]]),
+              column('fire_scroll', (0.9, 1.3), (0, 8), 90, color='tint:0.6', scroll=0.25, twist=40, alpha=[[0, 0], [0.15, 0.55], [0.85, 0.45], [1, 0]]),
+              dict(tex='glow', emit=dict(burst=1), dur=1, offset=[0, 4, 0], life=90, size=7, rot=0, color=[[0, 'tint2'], [1, 'tint']], alpha=[[0, 0], [0.1, 0.7], [0.85, 0.8], [1, 0]]),
+              gather(5, 80, 4.5, 'ember', 0.07, up=4.0, color=[[0, 'tint*0.5'], [0.6, 'tint2'], [1, 'white']]),
+              smoke(0, '#1a1214', (24, 40), (1.4, 2.4), (0.04, 0.1), 'up', 0.5, 1.0, 0.6, 2.0, emit=dict(rate=2.5), dur=90),
+              ring('shock', (0.5, 6), (1.6, 0.2), 10, 'tint2:0.6'), decal('scorch', 8, 90, 'alpha', '#1a0c08', 0.9)),
+      # Anvil Toss: the hurled blocks trail fire; where it lands the gilded shrapnel goes up in gold.
+      anvil_trail=fx(motes(8, 70, 'ember', 0.7, (0.01, 0.04), 'rand', (10, 18), (0.3, 0.6), color=[[0, 'white'], [0.3, 'tint2'], [1, 'tint*0.3']]),
+                     smoke(0, '#3a2a22', (14, 22), (0.9, 1.4), (0.02, 0.05), 'up', emit=dict(rate=2), dur=70)),
+      anvil_burst=fx(flash(9, 'cf_starburst', 6, 1.2, color=[[0, 'white'], [1, 'tint2']]),
+                     sparks(46, (0.5, 1.2), 70, mode='up', color=[[0, 'white'], [0.3, '#ffd24a'], [1, '#a06a10']], gravity=0.07, life=(18, 34), size=(0.14, 0.3), collide=True, bounce=0.3),
+                     debris(18, '#d6a82c', speed=(0.5, 1.0), r=1.6), debris(12, '#2e2830', speed=(0.4, 0.9), r=1.6),
+                     ring('shock', (0.5, 7), (2.4, 0.3), 12, 'white'), smoke(16, DUST, (26, 44), (2.4, 3.4), (0.15, 0.3), 'out', 0.3, 2.4, 0.7, 2.2, spread=12),
+                     decal('crack', 8, 160, 'alpha', '#1a1410', 0.9), decal('scorch', 6, 160, 'alpha', '#2a1a10', 0.7)),
       )
 
 # Dragan: four sabers; everything it does is a blade. Crescents swept in the air (arcs), X cuts, glints, afterimages, magenta and white steel.

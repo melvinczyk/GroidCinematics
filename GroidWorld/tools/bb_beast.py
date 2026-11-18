@@ -26,7 +26,7 @@ TIMES = {'g_claw_l': (0.55, 0.78), 'g_claw_r': (0.55, 0.78), 'g_bite_low': (0.42
 
 
 def paths(model):
-    fam, name = model.split('/')
+    fam, name = model.rsplit('/', 1)
     geo = os.path.join(RES, 'geo', fam, name + '.geo.json')
     anim = os.path.join(RES, 'animations', fam, name + '.animation.json')
     tex = os.path.join(RES, 'textures', fam, 'entities', TEX.get(model, name) + '.png')
@@ -37,7 +37,7 @@ bb_kotm.paths = paths
 
 
 def full(model, clip):
-    fam, name = model.split('/')
+    fam, name = model.rsplit('/', 1)
     return 'animation.%s.%s' % (name, clip) if fam == 'um' and clip.startswith('g_') else clip
 
 

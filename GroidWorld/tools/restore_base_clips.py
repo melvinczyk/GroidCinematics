@@ -148,10 +148,13 @@ def lift_get_up(A, geo, name='g_get_up', canon_name='death'):
     model = bf.Model(geo)
     hidden = {b for b in model.bones if b.startswith('specialfx')}
     ground = model.lows(({}, {}), 0, hidden)[0]
-    dclip, _ = bf.channels(A[canon_name])
-    L = float(A[canon_name].get('animation_length') or 1.0)
-    cl = [model.lows(dclip, L * i / 24, hidden) for i in range(25)]
-    canon, chead = -min(c[0] for c in cl) + ground, -min(c[1] for c in cl) + ground   # the mod's own dip: of anything, and of the head
+    if canon_name is None:   # no canon: the clip rests ON the ground (a death built from a pose the mod itself drew sunk: Kinghog's sit has its belly 4 px under)
+        canon, chead = 0.0, 1e9
+    else:
+        dclip, _ = bf.channels(A[canon_name])
+        L = float(A[canon_name].get('animation_length') or 1.0)
+        cl = [model.lows(dclip, L * i / 24, hidden) for i in range(25)]
+        canon, chead = -min(c[0] for c in cl) + ground, -min(c[1] for c in cl) + ground   # the mod's own dip: of anything, and of the head
     root = next(n for n, b in model.bones.items() if b['parent'] is None and not n.startswith('specialfx'))
     g = A[name]
     clip, _ = bf.channels(g)
@@ -165,12 +168,17 @@ def lift_get_up(A, geo, name='g_get_up', canon_name='death'):
 
 def restore(model, check=False):
     import beast_fidelity as bf
-    fam, model = model.split('/') if '/' in model else ('m3h', model)   # 0.269: um/zinogre too (its clips are named animation.zinogre.<clip>)
+    fam, model = model.rsplit('/', 1) if '/' in model else ('m3h', model)   # 0.269: um/zinogre too (its clips are named animation.zinogre.<clip>)
     src_anim = os.path.join(SRC, model + '.animation.json')
     src_geo = os.path.join(SRC, model + '.geo.json')
     anim = os.path.join(br.RES, 'animations/%s/%s.animation.json' % (fam, model))
     geo = os.path.join(br.RES, 'geo/%s/%s.geo.json' % (fam, model))
     _, src = bf.unprefix(json.load(open(src_anim))['animations'])
+    sit_alias = False
+    if 'sleep' not in src and 'death' not in src and 'sit' in src:   # KOTM (Kinghog): the mod has no sleep or death, only a sitting loop: it sleeps (and dies) in that pose
+        src = dict(src)
+        src['sleep'] = src['sit']
+        sit_alias = True
     data = json.load(open(anim))
     pfx, A = bf.unprefix(data['animations'])
     sb = {b['name'] for b in json.load(open(src_geo))['minecraft:geometry'][0]['bones']}
@@ -191,7 +199,7 @@ def restore(model, check=False):
     if not check:
         if 'death' not in src and 'sleep' in src:
             A['death'] = death_from_sleep(A['sleep'])
-            lift_get_up(A, geo, 'death', 'sleep')   # standing -> lying passes the legs through the floor halfway: lifted, never past the sleep's own dip
+            lift_get_up(A, geo, 'death', None if sit_alias else 'sleep')   # standing -> lying passes the legs through the floor halfway: lifted, never past the sleep's own dip
             out.append('death from the mod\'s sleep')
         if 'death' in A:
             down_set(A, A['death'])
@@ -206,6 +214,7 @@ def restore(model, check=False):
                 if low(A['g_down_struggle'], 2.4) >= dlow - 1.0:
                     break
             lift_get_up(A, geo)
+            lift_get_up(A, geo, 'g_knockdown')   # KOTM 0.279: standing -> lying passes an ape's arms through the floor too
             lift_get_up(A, geo, 'g_down_struggle')   # its head paddle can dip past the death's own (Somnacanth 16.5 vs 15.3 px)
         if 'death' in A:
             A['g_death'] = json.loads(json.dumps(A['death']))   # the Hunt's death IS the mod's (owner: ours fell over like a mob)

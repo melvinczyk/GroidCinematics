@@ -68,7 +68,7 @@ def fix_channel(ch):
 
 
 def run(fm):
-    fam, name = fm.split('/')
+    fam, name = fm.rsplit('/', 1)
     path = os.path.join(bf.RES, 'animations', fam, name + '.animation.json')
     _, S = bf.unprefix(json.load(open(os.path.join(bf.SRC, name + '.animation.json')))['animations'])
     data = json.load(open(path))

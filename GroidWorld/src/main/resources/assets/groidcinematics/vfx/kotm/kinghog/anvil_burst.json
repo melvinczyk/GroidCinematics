@@ -1,0 +1,396 @@
+{
+ "layers": [
+  {
+   "tex": "cf_starburst",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    1.2,
+    0
+   ],
+   "life": 6,
+   "size": 9,
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint2"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.3,
+     1,
+     "out"
+    ],
+    [
+     1,
+     0.8
+    ]
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 46
+   },
+   "life": [
+    18,
+    34
+   ],
+   "size": [
+    0.14,
+    0.3
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.5,
+     1.2
+    ],
+    "spread": 70
+   },
+   "gravity": 0.07,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.3,
+     "#ffd24a"
+    ],
+    [
+     1,
+     "#a06a10"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "collide": true,
+   "bounce": 0.3
+  },
+  {
+   "tex": "rock",
+   "blend": "alpha",
+   "anim": "random",
+   "emit": {
+    "burst": 18
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 1.6
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.5,
+     1.0
+    ],
+    "spread": 55
+   },
+   "gravity": 0.06,
+   "collide": true,
+   "bounce": 0.25,
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.3,
+    0.6
+   ],
+   "spin": [
+    -25,
+    25
+   ],
+   "color": "#d6a82c",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "rock",
+   "blend": "alpha",
+   "anim": "random",
+   "emit": {
+    "burst": 12
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 1.6
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.4,
+     0.9
+    ],
+    "spread": 55
+   },
+   "gravity": 0.06,
+   "collide": true,
+   "bounce": 0.25,
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.3,
+    0.6
+   ],
+   "spin": [
+    -25,
+    25
+   ],
+   "color": "#2e2830",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "ring",
+   "tex": "shock",
+   "dur": 12,
+   "offset": [
+    0,
+    0.12,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     7,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     2.4
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "smoke",
+   "blend": "alpha",
+   "emit": {
+    "burst": 16
+   },
+   "offset": [
+    0,
+    0.3,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 2.4
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.15,
+     0.3
+    ],
+    "spread": 12
+   },
+   "life": [
+    26,
+    44
+   ],
+   "size": [
+    2.4,
+    3.4
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     2.2,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#8a7660",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.7
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "crack",
+   "blend": "alpha",
+   "orient": "flat",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    0.06,
+    0
+   ],
+   "life": 160,
+   "size": 8,
+   "color": "#1a1410",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.03,
+     0.9
+    ],
+    [
+     0.75,
+     0.855
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "scorch",
+   "blend": "alpha",
+   "orient": "flat",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    0.06,
+    0
+   ],
+   "life": 160,
+   "size": 6,
+   "color": "#2a1a10",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.03,
+     0.7
+    ],
+    [
+     0.75,
+     0.6649999999999999
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

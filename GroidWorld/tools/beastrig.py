@@ -1447,3 +1447,69 @@ def raw_clip(poses, length, timeline, extra=(), loop=False, fps=40):
                     v[ax] += ease_keys(beats, t)
             c.key(bone, ch, t, v)
     return c
+
+
+# ------------------------------------------------------------------------------------------------------------------------ the mod's Molang
+# KOTM mods key their walks and idles as Molang expressions ("30+math.cos(60+query.anim_time*360)*3"). `retarget` reads numbers: it took every expression for 0, so
+# a re-rig with a bind rotation turned the mod's own walk into a constant pose (Kinghog: body -30, arms +30, legs fixed). Baked to keys first, they retarget like any clip.
+
+def _molang_value(v, t):
+    """One component: a number, or an expression of math.cos/sin (degrees, as Molang) and query.anim_time, evaluated at time t."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    import types
+    deg = math.radians
+    m = types.SimpleNamespace(cos=lambda x: math.cos(deg(x)), sin=lambda x: math.sin(deg(x)), abs=abs, sqrt=math.sqrt, pow=pow, min=min, max=max,
+                              clamp=lambda x, a, b: max(a, min(b, x)), lerp=lambda a, b, k: a + (b - a) * k, floor=math.floor, ceil=math.ceil, pi=math.pi)
+    q = types.SimpleNamespace(anim_time=t)
+    return float(eval(str(v).lower().replace('^', '**'), {'__builtins__': {}}, {'math': m, 'query': q}))
+
+
+def _has_molang(o):
+    if isinstance(o, str):
+        return True
+    if isinstance(o, dict):
+        return any(_has_molang(v) for v in o.values())
+    if isinstance(o, list):
+        return any(_has_molang(v) for v in o)
+    return False
+
+
+def bake_molang(clip, fps=40):
+    """A copy of a clip with every channel that holds a Molang expression sampled into keys (the rest untouched)."""
+    out = json.loads(json.dumps(clip))
+    L = float(out.get('animation_length') or 1.0)
+    n = max(2, int(round(L * fps)))
+    for b, chs in out.get('bones', {}).items():
+        for ch, keys in list(chs.items()):
+            if not _has_molang(keys):
+                continue
+            if isinstance(keys, list):
+                keys = {'vector': keys}
+            if 'vector' in keys:
+                vec = lambda t, k=keys['vector']: [_molang_value(c, t) for c in k]
+            else:   # keyed: each key's expression is evaluated at the playing time and blended between the keys
+                ks = []
+                for tk, v in keys.items():
+                    if isinstance(v, dict):
+                        v = v.get('post', v.get('pre', v))
+                    ks.append((float(tk), v['vector'] if isinstance(v, dict) else v))
+                ks.sort(key=lambda a: a[0])
+
+                def vec(t, ks=ks):
+                    if t <= ks[0][0]:
+                        return [_molang_value(c, t) for c in ks[0][1]]
+                    for (t0, v0), (t1, v1) in zip(ks, ks[1:]):
+                        if t <= t1:
+                            k = (t - t0) / (t1 - t0) if t1 > t0 else 1.0
+                            return [_molang_value(a, t) * (1 - k) + _molang_value(c, t) * k for a, c in zip(v0, v1)]
+                    return [_molang_value(c, t) for c in ks[-1][1]]
+            chs[ch] = {'%.4f' % (L * i / n): [round(x, 4) for x in vec(L * i / n)] for i in range(n + 1)}
+    return out
+
+
+def bake_animation_file(data):
+    """Every clip of an animation file dict, Molang baked."""
+    data = json.loads(json.dumps(data))
+    data['animations'] = {k: bake_molang(v) for k, v in data['animations'].items()}
+    return data

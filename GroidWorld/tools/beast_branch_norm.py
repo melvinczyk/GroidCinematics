@@ -106,13 +106,13 @@ def norm_channel(ch):
 def run(fm):
     path = os.path.join(RES, fm + '.animation.json')
     data = json.load(open(path))
-    sp = os.path.join(SRC, fm.split('/')[1] + '.animation.json')
+    sp = os.path.join(SRC, fm.rsplit('/', 1)[-1] + '.animation.json')
     mods = set(json.load(open(sp))['animations']) if os.path.exists(sp) else set()
     moved = 0
     for k, clip in data['animations'].items():
         # the mod's own clips play exactly as drawn: the twin pass re-picks each key's triple and whole turns, which REVERSED their deliberate
         # 200-degree swings between two keys (Basarios' attack6 went 3.6 -> 19.9 px into the ground). Only whole-turn shifts of the channel.
-        ours = not bf.mod_clip(fm.split('/')[1], k.rsplit('.', 1)[-1], {m.rsplit('.', 1)[-1] for m in mods})
+        ours = not bf.mod_clip(fm.rsplit('/', 1)[-1], k.rsplit('.', 1)[-1], {m.rsplit('.', 1)[-1] for m in mods})
         for chs in clip.get('bones', {}).values():
             if 'rotation' in chs:
                 if ours:

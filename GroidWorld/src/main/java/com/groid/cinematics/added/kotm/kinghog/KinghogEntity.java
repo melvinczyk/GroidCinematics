@@ -72,6 +72,10 @@ public class KinghogEntity extends KotmBeast {
         moves.put("punch", this::punch);
         moves.put("charge", () -> forcedCharge = 40);
         moves.put("chest_beat", this::chestBeat);
+        moves.put("quake_drum", () -> { LivingEntity t = getTarget(); if (t != null) quakeDrum(t); });
+        moves.put("anvil_toss", () -> { LivingEntity t = getTarget(); if (t != null) anvilToss(t); });
+        moves.put("skullcrack", () -> { LivingEntity t = getTarget(); if (t != null) skullcrack(t); });
+        moves.put("nether_rend", () -> { LivingEntity t = getTarget(); if (t != null) netherRend(t); });
     }
 
     /**
@@ -92,6 +96,10 @@ public class KinghogEntity extends KotmBeast {
         a.add(Attack.ranged("bull_rush", 6, 48, 7, 110, 56, this::bullRush).tag(KotmBeast.GAP));
         a.add(Attack.melee("club", 11, 4, 260, 70, this::club).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("pillar_toss", 9, 52, 5, 130, 38, this::pillarToss).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("quake_drum", 3, 40, 6, 300, 66, this::quakeDrum).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("anvil_toss", 8, 52, 5, 260, 56, this::anvilToss).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("skullcrack", 6, 40, 5, 340, 76, this::skullcrack).tag(KotmBeast.GAP));
+        a.add(Attack.ranged("nether_rend", 4, 36, 5, 380, 70, this::netherRend));
         a.add(Attack.ranged("rampage", 6, 48, 8, 320, 150, t -> { rampage = 2; bullRush(t); }).rage());
     }
 
@@ -140,7 +148,7 @@ public class KinghogEntity extends KotmBeast {
     /** Both fists from overhead (k_slam: down at 15): the ground breaks where they land, whoever is under them is driven into it. */
     private void overhand(LivingEntity t) {
         faceNow(t);
-        play("k_slam", 36);
+        play("g_overhand", 36);
         root(30);
         after(15, () -> {
             Vec3 at = ahead(5, 0, 0);
@@ -163,7 +171,7 @@ public class KinghogEntity extends KotmBeast {
      */
     private void grabBeat(LivingEntity t) {
         faceNow(t);
-        play("k_grab", 44);
+        play("g_grab_beat", 58);
         root(60);
         after(10, () -> {
             if (!t.isAlive() || distanceTo(t) - getBbWidth() * 0.5 > 6.5) return;
@@ -202,7 +210,7 @@ public class KinghogEntity extends KotmBeast {
     /** A stack of rage: heavier blows (dmg), a faster stride, and a shove to all who stand near. Four at most. */
     private void chestBeat() {
         fxOn("beat", 1, 0, 0).send();
-        play("k_beat", 44);
+        play("g_chest_beat", 44);
         root(44);
         sound(KinghogReg.ROAR.get(), 2F);
         for (int i = 0; i < 4; i++) after(7 + i * 8, () -> {
@@ -224,7 +232,7 @@ public class KinghogEntity extends KotmBeast {
         fxOn("rush_dust", 0, 0, 0).send();
         faceNow(t);
         rushDir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
-        play("k_lunge", 24);
+        play("g_charge_windup", 24);
         root(10);
         KotmFx.lane(this, position(), getYRot(), Math.min(48, distanceTo(t) + 14), 5.5, 10, palette());
         sound(KinghogReg.ROAR.get(), 1.5F);
@@ -284,7 +292,7 @@ public class KinghogEntity extends KotmBeast {
      */
     private void pillarToss(LivingEntity t) {
         faceNow(t);
-        play("k_throw", 38);
+        play("g_hurl", 38);
         root(30);
         after(4, () -> KotmFx.crater(server(), ahead(3.5, 0, 1.5), 1.8, 10));
         after(22, () -> {
@@ -339,7 +347,7 @@ public class KinghogEntity extends KotmBeast {
      */
     private void club(LivingEntity t) {
         faceNow(t);
-        play("k_club", 68);
+        play("g_club", 68);
         root(68);
         KotmFx.crater(server(), ahead(2.5, 0, 2), 1.5, 8);
         sound(net.minecraft.sounds.SoundEvents.ROOTED_DIRT_BREAK, 4F, 0.5F);
@@ -411,6 +419,149 @@ public class KinghogEntity extends KotmBeast {
         }
     }
 
+    // ---- signature moves (docs/beasts/KOTM_OVERHAUL.md): none of them another beast's -------------------------------------------------------------
+
+    /** The ground along a direction: a lane marked for 12 ticks, then a fissure of magma plates marches out of it and erupts, one after another. */
+    private void fissureLane(double angle) {
+        Vec3 f = Vec3.directionFromRotation(0, yBodyRot);
+        Vec3 d = new Vec3(f.x * Math.cos(angle) - f.z * Math.sin(angle), 0, f.x * Math.sin(angle) + f.z * Math.cos(angle));
+        float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90F;
+        sound(KinghogReg.HIT.get(), 2F);
+        KotmFx.shake(server(), position(), 30, 1.0F, 8);
+        KotmFx.lane(this, position().add(d.scale(2)), yaw, 24, 3.5, 12, palette());
+        for (int j = 0; j < 5; j++) {
+            int k = j;
+            Vec3 p = position().add(d.scale(5 + k * 4));
+            Vec3 g = new Vec3(p.x, KotmFx.groundY(level(), p.x, p.y + 3, p.z), p.z);
+            after(3 + j * 3, () -> fx("fissure_crack", g).dir(d).send());      // the ground cracks and glows...
+            after(14 + j * 3, () -> {                                           // ...and lava goes up out of it, one after another along the lane
+                fx("lava_burst", g).scale(1.2F).send();
+                KotmFx.crater(server(), g, 1.8, 6);
+                for (LivingEntity v : KotmFx.around(level(), this, g, 2.8)) if (KotmFx.hit(this, v, dmg(30), false)) KotmFx.fling(v, g, 0.4, 1.0);
+                level().playSound(null, g.x, g.y, g.z, net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 2F, 0.9F);
+            });
+        }
+    }
+
+    /** Quake Drum: up on its hind legs, three drums of its gauntlets each opening a fissure lane (the middle, then to each side), and a crater blow to finish. */
+    private void quakeDrum(LivingEntity t) {
+        faceNow(t);
+        play("g_quake_drum", 60);
+        root(58);
+        double[] lanes = {0, -0.55, 0.55};
+        int[] ticks = {14, 24, 34};
+        for (int i = 0; i < 3; i++) {
+            double a = lanes[i];
+            after(ticks[i], () -> fissureLane(a));
+        }
+        after(46, () -> {
+            Vec3 at = ahead(5, 0, 0);
+            KotmFx.crater(server(), at, 4.5, 24);
+            KotmFx.shake(server(), at, 40, 1.8F, 20);
+            sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 4F, 0.5F);
+            for (LivingEntity v : KotmFx.around(level(), this, at, 6.5)) if (KotmFx.hit(this, v, dmg(44), true)) {
+                KotmFx.fling(v, at, 1.2, 0.8);
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 3, false, false));
+            }
+            shatterNear(at, 8);
+        });
+    }
+
+    /**
+     * Anvil Toss: wrenches a forge anvil (real blocks: an anvil with gilded blackstone and gold on it) out of the ground and hurls it at the spot it marked; the
+     * blocks trail fire, and where they land the gilded shrapnel goes up in gold.
+     */
+    private void anvilToss(LivingEntity t) {
+        faceNow(t);
+        play("g_anvil_toss", 52);
+        root(46);
+        after(8, () -> KotmFx.crater(server(), ahead(3.5, 0, 1.5), 2.2, 12));
+        after(28, () -> {
+            if (!t.isAlive()) return;
+            Vec3 from = ahead(2, 8, 0), mark = t.position(), to = mark.subtract(from);
+            double flight = Mth.clamp(to.horizontalDistance() / 1.6, 8, 28), g = 0.04;      // the debris entity's own gravity
+            Vec3 v = new Vec3(to.x / flight, (to.y + 0.5 * g * flight * flight) / flight, to.z / flight);
+            KotmFx.ring(this, mark, 4, (int) flight, palette());
+            net.minecraft.world.level.block.Block[] parts = {net.minecraft.world.level.block.Blocks.ANVIL, net.minecraft.world.level.block.Blocks.GILDED_BLACKSTONE,
+                    net.minecraft.world.level.block.Blocks.GOLD_BLOCK, net.minecraft.world.level.block.Blocks.GILDED_BLACKSTONE};
+            for (int i = 0; i < parts.length; i++) {
+                var d = KotmFx.debris(server(), from.add(random.nextGaussian() * 0.5, i * 0.4, random.nextGaussian() * 0.5), parts[i].defaultBlockState(), v.add(random.nextGaussian() * 0.03, 0, random.nextGaussian() * 0.03));
+                fxOn(d, "anvil_trail", 0, 0.5, 0).send();
+            }
+            sound(KinghogReg.HIT.get(), 2F);
+            after((int) flight + 1, () -> {
+                Vec3 at = new Vec3(mark.x, KotmFx.groundY(level(), mark.x, mark.y + 3, mark.z), mark.z);
+                fx("anvil_burst", at).scale(1.3F).send();
+                for (LivingEntity w : KotmFx.around(level(), this, at, 5.5)) if (KotmFx.hit(this, w, dmg(40), false)) KotmFx.fling(w, at, 1.5, 0.7);
+                KotmFx.crater(server(), at, 3, 14);
+                KotmFx.shake(server(), at, 30, 1.2F, 12);
+                level().playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.5F);
+                shatterNear(at, 6);
+            });
+        });
+    }
+
+    /** Skullcrack Dive: crouches, leaps high over the field, comes down knuckles first on the spot it marked, and three aftershock rings run out of it. */
+    private void skullcrack(LivingEntity t) {
+        faceNow(t);
+        play("g_skullcrack", 70);
+        root(14);
+        KotmFx.ring(this, t.position(), 5, 36, palette());
+        sound(KinghogReg.ROAR.get(), 2F);
+        after(12, () -> {
+            Vec3 d = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ());
+            double sp = Mth.clamp(d.length() / 28.0, 0.3, 1.5);
+            d = d.normalize();
+            setDeltaMovement(d.x * sp, 1.05, d.z * sp);
+            hasImpulse = true;
+            setOnGround(false);
+        });
+        after(38, () -> {
+            Vec3 at = position();
+            KotmFx.crater(server(), at, 5, 28);
+            KotmFx.shake(server(), at, 44, 2F, 22);
+            sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 4F, 0.5F);
+            for (LivingEntity v : KotmFx.around(level(), this, at, 6)) if (KotmFx.hit(this, v, dmg(46), true)) {
+                KotmFx.fling(v, at, 1.3, 0.9);
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 3, false, false));
+            }
+            shatterNear(at, 8);
+            for (int i = 0; i < 3; i++) {       // the aftershocks: a ring each (drawn only: a wave never harms) and a blow on whoever still stands on the ground in reach of it
+                double r = 7 + i * 3;
+                after(i * 8, () -> {
+                    KotmFx.wave(this, position(), 16, 0.8, 2.0, 0, palette());
+                    for (LivingEntity v : KotmFx.around(level(), this, position(), r)) if (v.onGround() && KotmFx.hit(this, v, dmg(18), false)) KotmFx.fling(v, position(), 0.8, 0.6);
+                });
+            }
+        });
+    }
+
+    /** Nether Rend: both gauntlets rake open a tear in the air in front of it; lava geysers walk out of it along the line to whoever stands beyond, then it rakes again. */
+    private void netherRend(LivingEntity t) {
+        faceNow(t);
+        play("g_nether_rend", 66);
+        root(60);
+        after(20, () -> {
+            Vec3 f = Vec3.directionFromRotation(0, yBodyRot);
+            Vec3 r = ahead(9, 0, 0);
+            Vec3 g = new Vec3(r.x, KotmFx.groundY(level(), r.x, r.y + 3, r.z), r.z);
+            fx("rift", g).send();
+            sound(net.minecraft.sounds.SoundEvents.PORTAL_TRIGGER, 3F, 0.5F);
+            for (int j = 1; j <= 6; j++) {
+                int k = j;
+                Vec3 p = g.add(f.scale(k * 3.2));
+                Vec3 gg = new Vec3(p.x, KotmFx.groundY(level(), p.x, p.y + 3, p.z), p.z);
+                after(k * 4 - 4, () -> fx("fissure_crack", gg).dir(f).send());
+                after(k * 4 + 6, () -> {
+                    fx("lava_burst", gg).send();
+                    KotmFx.crater(server(), gg, 1.6, 6);
+                    for (LivingEntity v : KotmFx.around(level(), this, gg, 2.6)) if (KotmFx.hit(this, v, dmg(34), false)) { KotmFx.fling(v, gg, 0.3, 1.1); v.setSecondsOnFire(4); }
+                    level().playSound(null, gg.x, gg.y, gg.z, net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 1.5F, 1.1F);
+                });
+            }
+        });
+    }
+
     /** A standing pillar within {@code r} of one of its blows bursts: stone thrown all round, shrapnel for whoever sheltered by it. */
     private void shatterNear(Vec3 at, double r) {
         pillars.removeIf(Entity::isRemoved);
@@ -460,7 +611,7 @@ public class KinghogEntity extends KotmBeast {
 
     @Override
     protected String stompAnim() {
-        return "k_stomp";   // GROID 0.205: its body check for whoever is in under it
+        return "g_stomp";   // GROID 0.205 (tools/kinghog_anims.py 0.279): its body check for whoever is in under it
     }
 
     @Override
