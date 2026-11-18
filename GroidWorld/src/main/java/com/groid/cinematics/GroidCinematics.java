@@ -106,6 +106,7 @@ public final class GroidCinematics {
         com.groid.cinematics.memory.delve.kin.KinFoes.init(bus);                                          // the Delve's wave-3 set mobs (docs/delve/MOBS.md)
         if (ModList.get().isLoaded("cataclysm") && ModList.get().isLoaded("alexscaves")) com.groid.cinematics.added.lab.LabMod.init(bus);   // Travel Optics' lab: Zaevorath and the Confluct (tools/port_lab.py)
         com.groid.cinematics.memory.delve.VariantTypes.init(bus);                                         // Delve boss variants: their own ids (docs/delve/ENCOUNTERS.md)
+        com.groid.cinematics.added.specialmobs.SpecialMobsBoot.init(bus);                               // Special Mobs' curated species, sm_* (ported, added/specialmobs; docs/delve/SPECIAL_MOBS.md)
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.compat.legendary.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.compat.eeeab.delve.DelveVariants.init(bus);

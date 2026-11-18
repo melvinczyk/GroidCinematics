@@ -237,3 +237,15 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
 pack does not have: `acid_bubble_1..5`, `blastwave_1..8`, `effect_0..7` copied from `irons_spellbooks-1.20.1-3.16.3.jar` into
 `assets/groidcinematics/textures/particle/lab/` (private pack, the owner's standing permission to copy from pack mods). The lab's lang lines are
 Travel Optics' own (its `en_us.json`), appended to ours.
+
+## Delve enemies: Special Mobs (2026-11-12)
+
+- **Special Mobs** 4.1.25 by FatherToast (`specialmobs-1.20.1-4.1.25.jar`, **GPLv3**; porting it into this private mod approved by the owner, 2026-11-12):
+  a curated set of its species, ported with their own AI, projectiles and renderers into `added/specialmobs` by `tools/port_specialmobs.py` (ForgeFlower,
+  package renamed, SRG remapped; `--assets` copies the textures and the implode sound under `assets/specialmobs/`, names into our `en_us`). Entities are
+  `groidcinematics:sm_<species>` (list and fight notes: `docs/delve/SPECIAL_MOBS.md`). Its library **Crust** (same author) is not a dependency: the config is
+  hard-coded defaults (`added/specialmobs/config`, `lib/Cfg`), the few helpers it used are rewritten in `lib/`, and Crust's **Vulnerability** effect is
+  ours (`groidcinematics:sm_vulnerability`, its icon from the Special Mobs jar). The access transformer is replaced by reflection (`lib/Access`); none of its
+  mixins are ported. **Not ported:** natural spawning and the vanilla-mob replacer (nothing spawns these in the world: the Delve spawns them by id), the
+  drowned and zombified piglin families and every unpicked species, spawn eggs, loot tables, the bestiary's advancements, datagen, Jade/Tinkers/Ryoamic compat,
+  the infested blocks, fishing rods and mob boats. The ported code stays under the GPLv3; its licence text ships in the jar (`assets/specialmobs/LICENSE.txt`).

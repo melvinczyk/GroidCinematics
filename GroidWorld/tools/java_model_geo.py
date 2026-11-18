@@ -36,6 +36,8 @@ def javap():
 def bytecode(jar, cls):
     out = subprocess.run([javap(), '-c', '-p', '-constants', '-cp', jar, cls], capture_output=True, text=True, check=True).stdout
     m = re.search(r'(createBodyLayer|createArmorLayer)\([^)]*\);', out)  # an armor model's layer takes the armor's CubeDeformation
+    if m is None:                                                         # other names (Twilight Forest's create(), MCreator's): the first static LayerDefinition maker
+        m = re.search(r'static net\.minecraft\.client\.model\.geom\.builders\.LayerDefinition \w+\([^)]*\);', out)
     body = out[m.start():]
     return body.split('\n\n', 1)[0]  # the layer method may be the class's last
 
