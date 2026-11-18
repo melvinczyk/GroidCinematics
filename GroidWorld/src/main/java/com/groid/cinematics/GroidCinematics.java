@@ -96,6 +96,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("alexsmobs")) com.groid.cinematics.boss.BossScale.register("alexsmobs:void_worm", 0F, com.groid.cinematics.boss.BossScale.ALL);
         if (ModList.get().isLoaded("betterendisland"))com.groid.cinematics.compat.betterendisland.EndIslandCompat.init();
         com.groid.cinematics.memory.delve.VariantTypes.init(bus);                                         // Delve boss variants: their own ids (docs/delve/ENCOUNTERS.md)
+        com.groid.cinematics.added.specialmobs.SpecialMobsBoot.init(bus);                               // Special Mobs' curated species, sm_* (ported, added/specialmobs; docs/delve/SPECIAL_MOBS.md)
         if (ModList.get().isLoaded("cataclysm")) com.groid.cinematics.compat.cataclysm.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("legendary_monsters")) com.groid.cinematics.compat.legendary.delve.DelveVariants.init(bus);
         if (ModList.get().isLoaded("eeeabsmobs")) com.groid.cinematics.compat.eeeab.delve.DelveVariants.init(bus);

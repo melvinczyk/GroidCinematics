@@ -1,4 +1,4 @@
-817	
+821	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -361,6 +361,7 @@
 1	 cannot be harmed by mortals
 1	 cannot be summoned by mortals
 1	 cannot be viewed right now
+1	 cannot set family render scale!
 1	 cataclysm:altar_of_abyss
 1	 cataclysm:boss_respawner[lit=true]{EntityType:\\"cataclysm:maledictus\\"}
 1	 cells) as 
@@ -394,6 +395,7 @@
 1	 different things.
 1	 dist=%.1f dy=%.1f
 2	 distSq=
+1	 does not override ISpecialMob#getSpecies()
 1	 doesn't drop anything I know of. Just experience, if that.
 1	 done 
 1	 door 
@@ -417,6 +419,7 @@
 1	 facing ~ ~30 ~
 1	 failed. Backups in 
 1	 falls. Good fight.
+1	 family must have at least one replaceable type!
 3	 feet
 1	 fell
 1	 felled
@@ -464,6 +467,13 @@
 1	 grounded 
 1	 h ago
 1	 hadean_breathe:enforcer_altar
+1	 has invalid attribute creation method
+1	 has invalid bestiary info method
+1	 has invalid config creation method
+1	 has invalid factory provider method
+1	 has invalid species reference holder
+1	 has not assigned egg spots color!
+1	 has not set the base experience value!
 1	 haven t 
 1	 havent 
 2	 health 
@@ -897,6 +907,8 @@
 1	%s %.2f %.2f %.2f %.2f %d
 1	%s %d %.2f %.1f
 1	%s %d %d %d %d %d %.2f %s %s
+2	%s.%sEntity
+2	%s._Special%sEntity
 1	%s: %d sentences. phrasebook alone %d; model alone %d. Together: %d acted on rightly, %d acted on wrongly, %d asked about (%d of them rightly), %d left unknown%n%n
 1	%s:textures/models/armor/%s_layer_%d%s.png
 1	%s@%.2f(%.1fb/s %.1fdeg/t)
@@ -1069,6 +1081,7 @@
 1	(?<![a-z])where (?:do|does) (?:a |an |the )?(.+?) come from
 1	(?<![a-z])where (?:do|does|can) (?:i|you|we) (?:get|find|obtain|farm) (?:a |an |some |the )?(.+)
 1	(?<![a-z])where (?:to|can i) (?:get|find|farm) (?:a |an |some |the )?(.+)
+1	(?<!^)(?=[A-Z])
 1	(?<=[.?!])\\\\s+
 1	(?<=\\\\d)\\\\.(?!\\\\d)
 1	(?<=\\\\d)\\\\s*x\\\\s*(?=-?\\\\d)
@@ -1576,6 +1589,7 @@
 2	3
 1	3 seconds later (both still full)
 1	3%
+9	3.1.14
 4	300
 1	34
 1	34 78 22
@@ -1608,6 +1622,7 @@
 1	54
 1	540
 1	575
+1	5CD17E52-A79A-43D3-A529-90FDE04B181E
 1	5a1d4c8f-9e2b-4d6a-8c7f-2e1b9a4d3f60
 1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e01
 1	5b0a7c11-6e1d-4d52-9a47-2c1d7a0b9e02
@@ -1657,6 +1672,7 @@
 1	6f1d2c3a-8b4e-4d7f-9a21-5c3e7b9d0f42
 1	6f3a2b9e-7f0d-4f7e-9b7a-3b3e2f6c8a51
 1	70
+1	70457CAB-AA09-4E1C-B44B-99DD4A2A836D
 3	7107DE5E-7CE8-4030-940E-514C1F160890
 1	7945f735-5eb0-3582-aa71-4f81184c4a22
 1	7beam_red
@@ -1969,6 +1985,7 @@
 1	ADDITIVE_TRANSLUCENT
 1	AFTER /groid reset  
 1	AFTER 10 MIN UNHIT  
+1	AHHHHHHHHHHHHHHH
 2	AIR
 1	ALERT/GIFT
 1	ALIVE?
@@ -2061,6 +2078,7 @@
 1	Altars ended: 
 1	Ambush
 1	Ambush!
+18	Ammo
 2	An Echo of Paimon
 1	An Eye, %s of you. It sees you. Break its line, now.
 1	An Unquiet run.
@@ -2135,6 +2153,7 @@
 1	Armor points. 30 is Minecraft's own ceiling for the attribute, not a limit here.
 1	Armor toughness of yours he ignores. -1 tracks half of armorPierce.
 1	Armor toughness, capped at 20 by the attribute. Resists armor being eaten
+1	Armored
 1	Armour
 1	Armour doesn't stop what he does. He takes health, not hits.
 1	ArrowAttackGoal requires Mob implements RangedAttackMob
@@ -2174,9 +2193,14 @@
 10	AttackCooldown
 2	AttackType
 3	Attacking
+6	Attempted to add inapplicable ranged attack stat!
 3	Attempted to construct a Utility Class!
+1	Attempted to get '{}' goal, but none exists!
+1	Attempted to get '{}'-priority goal, but none exists!
 1	Attempted to play animation for unknown entity: {}
 1	Attempted to play unknown animation: {}
+1	Attempted to replace hurt by target goal for {}, but none exists!
+1	Attempted to replace random walking goal for {}, but none exists!
 1	Attempted to stop animation for unknown entity: {}
 1	Attempted to stop unknown animation: {}
 1	Attended
@@ -2206,6 +2230,8 @@
 1	AzazelEntity
 1	B survival dig: destroyBlock=
 1	B2 survival dig with the gate OFF: destroyBlock=
+1	B4704571-9566-4402-BC1F-2EE2A276D836
+1	B9766B59-9566-4402-BC1F-2EE2A276D836
 1	B: no solid block found in the sealed piece -> FAIL
 1	BE TAKEN
 1	BEAN_SEARCH
@@ -2217,6 +2243,9 @@
 2	BORED
 1	BOSS GONE
 1	BREATHE
+10	Babies
+3	Baby
+1	Baby speed boost
 1	Back
 1	Back Kick L
 1	Back Kick R
@@ -2299,6 +2328,7 @@
 1	Black. I'm a very small shadow now.
 2	BlackHoleCooldownTicks
 1	BlackSunCollapseHandler
+1	Blaze
 2	Blaze Sweep
 1	Blazing Edict
 1	Blazing. Past the point where a plain rider comes. If he sends one now, it's the Pale Rider.
@@ -2306,6 +2336,7 @@
 1	Blend
 1	Blend attachment 0..7
 1	Blend color
+2	Blinding
 1	Blink
 2	BlockEntityTag
 4	BlockState
@@ -2365,6 +2396,7 @@
 1	Brilliant
 3	BrokenParts
 1	Bruiser Rush
+1	Brute
 1	Buffer size: 1..256 MiB
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
 1	Build.
@@ -2374,6 +2406,7 @@
 1	Burning + chilled: burst
 1	Burning, but he sent one lately. Not for another 
 1	Burning. A rider could come any night now. Or any time, in the Nether.
+4	BurningImmune
 2	BurstTicks
 1	Busy day for the undead. I mean, short.
 1	Busy. 
@@ -2417,6 +2450,7 @@
 1	Cannot load original reward: 
 1	Cannot load rig model {}
 1	Cannot read rig texture {}
+4	CannotExplodeWhileWet
 1	Caps a boss that is not listed yet. Type part of a mob's name or id and pick it from the list that opens under the box (every mob in the pack is searchable), then press Add. It starts at 1000 per hit and 1000 per second, and shows up below to change. No jar change is needed.
 1	Caps the damage a ~100 segment worm multiplies from one area attack, and caps
 4	Captain Cornelia's crew, eleven
@@ -2433,6 +2467,7 @@
 1	Catacombs of Carthus
 1	Catch anything? Besides my attention.
 3	Cause
+1	CaveSpider
 1	Challenge
 1	Champion
 1	Chance a far-out chest also holds an orb of its dimension's tier.
@@ -2456,6 +2491,7 @@
 1	Choose a boon
 1	Choose a relic
 1	Choose your reward
+1	Cinder
 2	CinderBattleKind
 2	CinderClips
 2	CinderHitbox
@@ -2514,6 +2550,7 @@
 1	Compatibility with Ender Dragon overhaul mods, which replace the
 2	Compute alone or vertex + fragment required
 2	ConfigStatsApplied
+1	Conflagration
 1	Conjurer 
 1	Constantly. It's like being poked by a very polite finger.
 2	ControllerSummoned
@@ -2547,6 +2584,10 @@
 1	Could not create the ritual.
 1	Could not create the volley entity.
 1	Could not download the Linux whisper-jni.jar: {}
+1	Could not find 'overridable' static @%s annotated method in %s or its parents
+1	Could not find required nonstatic @%s annotated method in %s
+1	Could not find required static @%s annotated field in %s
+1	Could not find required static @%s annotated method in %s
 1	Could not load gem lore
 1	Could not load lore quotes 
 1	Could not locate PostChain's List<PostPass> field by type
@@ -2563,6 +2604,7 @@
 1	Crafting table (shaped): 
 1	Creative has infinite room. I'll sit this one out.
 1	Creative mode never consumes it either way.
+1	Creeper
 2	Creepers are just shy explosions.
 1	Crimson Cross
 1	Crimson Horizon Max final explosion
@@ -2596,6 +2638,8 @@
 1	D door use: 
 1	D door: none found in this piece
 1	DATA_
+1	DATA_IS_IGNITED
+1	DATA_IS_POWERED
 1	DATA_MOB_FLAGS_ID
 1	DATA_STAGE
 1	DEATH_COUNTDOWN only. Deaths granted per player counted at the
@@ -2631,6 +2675,7 @@
 1	Damage the Chariot takes while any of his statues stand (1 = no ward).
 2	DamageContribution
 1	DamageSource.getAttacker() failed err={}
+1	Dark
 1	Dark Moon Greatsword Charges
 1	Dark Moon Greatsword Cooldown
 1	Dark Moon Greatsword Damage
@@ -2770,6 +2815,8 @@
 1	Delve foes are given an Auto Leveling level: this share of the level the orb's find distance would carry (distance x delveLevelPerBlock), up with depth and Pact. 0: leave Auto Leveling alone.
 1	Depth bias
 2	Descending
+2	Desert
+1	Desiccated
 4	DestinationX
 3	DestinationY
 3	DestinationZ
@@ -2810,6 +2857,7 @@
 2	Dmg
 1	Do it yourself.
 1	Do it yourself. In the dark. I'm fine here.
+1	Do not add flat movement speed!
 1	Do torches ever get lonely? Asking for a friend. Who is a torch.
 1	Do you ever get the feeling Helvar's listening?
 1	Do you ever wonder who places the first torch in a cave? Me neither. I just float.
@@ -2865,8 +2913,10 @@
 1	Drags you to it.
 1	Draw the rifts he opens during phase 2 lunges.
 1	Draws every body part twice, so turn it off if the fight runs badly.
+1	Drinking speed penalty
 1	Dropping it. Not literally. Well, a bit literally.
 1	Drops are my problem again. Fine by me.
+4	DrownImmune
 1	Drummer. Not a fan of the music, honestly.
 1	Drums, to the %s. Someone is throwing a war.
 1	Dry for now. Clouds in %s.
@@ -2933,6 +2983,7 @@
 1	Ender Dragon
 1	Ender Dragon   NEW RECORD
 1	Ender Dragon. Set false to accept only the vanilla dragon and the list
+1	Enderman
 1	EndorahBindingTag
 1	Endure
 1	Endure 
@@ -2941,6 +2992,9 @@
 1	Enter, clicking away or closing applies a change at once (damage caps as you type); the server saves it
 1	Entity
 1	Entity being rendered
+6	Entity class for 
+1	Entity is shooting damaging projectile, but has no ranged damage stat! {}
+1	Entity is shooting projectile, but has no ranged spread stat! {}
 4	EntityHIT
 3	EntityScale
 1	Entrance
@@ -2975,6 +3029,10 @@
 1	Existing config files never receive new defaults, so a balance pass
 1	Expected 
 1	Expected namespace:path: 
+4	Experience
+4	ExplodesWhenShot
+4	ExplodesWhileBurning
+4	ExplosionPower
 1	External buffer size
 1	External buffer view
 1	Extra armor points.
@@ -2985,6 +3043,7 @@
 1	Extra melee damage a banner-bearer has over its body's (0.5 = +50%).
 1	Extra melee damage an envoy has over its body's (0.1 = +10%).
 1	Extra movement speed (0.1 = +10%).
+10	ExtraBabies
 1	Extras
 1	Eye: enabled 
 1	Eyes on. I've put a glow on the nearest one.
@@ -3002,6 +3061,7 @@
 2	FIRST BLOOD
 2	FLD
 1	Facet Cut
+1	Failed to find entity class for mob species 
 1	Failed to load BlockEntity from WrappedFallingBlockEntity with an exception: 
 1	Failed to load armor config 
 11	Failed to load config file: 
@@ -3014,12 +3074,14 @@
 1	Failed to save weapon config 
 1	Fair.
 1	FallDistance
+4	FallMulti
 2	FallbackX
 2	FallbackY
 2	FallbackZ
 1	Falling! I've got you.
 1	Falling? Not on my watch.
 1	False leaves the clock alone entirely, including the gradual shift
+1	Family 
 1	Family? Not that I know. You're the nearest thing.
 1	Fancy. I'm proud. I think. It's the warm feeling.
 1	Fancy. {me} wears whatever's on the floor.
@@ -3035,6 +3097,7 @@
 1	Favourite? Cyan. Obviously. And the sound a zombie makes when it can't reach you.
 1	Favours
 1	Favours: 'glow', 'light the way', 'heal me', 'cure me', 'slow fall', 'water breathing', 'speed'. They rest between uses.
+1	Feeding damage boost
 1	Feelings
 1	Feet
 1	Fell the horse, then the knight. The knight is pale too. Same rules: hit from the side, break the brand, never stand still.
@@ -3068,17 +3131,20 @@
 1	Fine. You asked me to ask, and I asked, and you said it. We're good.
 1	Fine. You could say sorry, you know.
 1	Finish what is left
-1	Fire
+4	Fire
 4	Fire Breath
 1	Fire falls across the room; watch the rings.
 1	Fire! Out of it. I've put a ward on you.
 1	FireFall2
 1	FireFallMega2
+4	FireImmune
 3	Fire_ball
 2	Fireball
 1	Fireball Spit
 1	Fireball incoming! Hit it back or hide!
 1	Fireball speed in blocks per tick. 2.5 is 50 blocks per second.
+4	FireballBurstCount
+4	FireballBurstDelay
 1	Fireballs become available once his health is below this fraction of
 1	Fired 
 1	Firelink Greatsword Beam Cooldown
@@ -3103,7 +3169,7 @@
 1	Floating. Thinking. Mostly floating.
 1	Floor 
 1	Flower
-4	Flying
+5	Flying
 1	Follow
 1	Follow me.
 1	Follow me. I'll take you there.
@@ -3117,7 +3183,7 @@
 2	Forced
 1	Forearm1
 2	Forearm2
-8	ForgeData
+10	ForgeData
 1	Forget which? I have: 
 1	Forgotten. Mostly.
 1	Forgotten: 
@@ -3139,10 +3205,12 @@
 1	Frost Spike Line
 1	Frostvein attack slow
 1	Frostvein movement slow
+2	Frozen
 1	Full bar
 1	Full rest\\n
 1	Fun fact: I'm mostly glow.
 1	Funny how the quiet ones are always the loudest when they blow up.
+5	FuseTime
 1	G
 1	GATE
 1	GIFT 
@@ -3158,10 +3226,12 @@
 1	Galactic
 1	Gamma
 1	Gapples? Fine, but not near him. He takes the gold right back.
+2	Gatling
 2	GauntletVisualOnly
 1	Gear
 1	Gear up. I'll help from behind, being useless.
 1	General
+1	Ghast
 1	Ghast! Cover! Now!
 1	Ghosts get a bad rap. We're mostly just misunderstood. And see-through.
 1	Gills deployed. Don't thank me, just surface.
@@ -3206,6 +3276,7 @@
 1	Got it. They're all yours %s.
 1	Gotcha.
 3	Grab
+1	Gravel
 2	GraviticUpheavalCooldownTicks
 1	Gravity: still undefeated.
 3	GravityInverted
@@ -3538,6 +3609,7 @@
 1	GroidWispVoiceDebug
 1	Ground Pound
 2	Ground Smash
+4	GrowthLevel
 1	Guardian
 1	Guardian 
 2	GumEagleDrop
@@ -3615,6 +3687,7 @@
 3	HardenPhase
 3	HardenStateTicks
 3	HardenSummonedScorpions
+1	Hardened
 2	HasDroppedToppleLoot
 3	HasPotion
 3	HasSpawnProcess
@@ -3676,6 +3749,7 @@
 1	Health he regains each time regeneration fires. 0 is off.
 1	Health multiplier applied per player beyond the first, compounding.
 1	Health's %2$d out of %3$d, so I'd say %1$s. Stomach: %4$s.
+1	HealthStacks
 1	Hear that? That's a war, %s of you. Coming this way.
 1	Hear the hooves? Closer. Pick your ground.
 1	Heard {me} grabbed a lot of diamonds today.
@@ -3695,6 +3769,7 @@
 1	Heh. I thought that was funny, too.
 1	Heh. What's funny? ...I was listening. Mostly.
 2	Held
+1	Hellfire
 1	Hello again! I'm glad.
 1	Hello again.
 1	Hello again. Miss me? ...No? Okay.
@@ -3885,6 +3960,7 @@
 1	How's {you}?
 3	Hp
 2	Humans.
+1	Hungry
 2	Hunted
 1	Hunters: quick and from every side.
 1	Hurt, and still here. That's the hard part.
@@ -4101,10 +4177,12 @@
 4	INVOKE
 3	IV
 1	IX
+1	Ice
 1	Ice Pounce
 1	Ice Shard Barrage
 1	Ice Wave
 2	IceSpike
+1	Icy
 7	Id
 2	Idl
 14	Idle
@@ -4132,6 +4210,7 @@
 2	Impacted
 1	Imperial Halo spear
 1	ImperialHaloBarrageHandler
+1	Imploding
 1	In I go. Say 'wisp, stop' to get me out.
 1	In a Sanctum (Jaden's Nether Expansion) an envoy's chance is this many times the Nether's, even for a player with no scroll.
 1	In a chest 
@@ -4147,6 +4226,7 @@
 1	Infernal Dragon armor
 1	Infernal Dragon armor (burnt)
 3	InfernalCooldown
+1	Inferno
 1	Initial data exceeds buffer
 1	Input range min cannot equal max
 1	Integer depth external
@@ -4169,10 +4249,13 @@
 1	Is that 
 1	Is yours rude too?
 2	IsAerial
+7	IsBaby
 2	IsClone
 2	IsEnraged
+4	IsFake
 2	IsLeftTailCut
 2	IsRightTailCut
+1	IsShifted
 1	It blinks. Nothing out-runs it. Don't stand on its seal.
 1	It cannot 
 1	It finished the Edict. That village is on the host's list. Tomorrow at dusk, the drums.
@@ -4251,6 +4334,7 @@
 1	Jailer
 23	Jaw
 2	Jaw Grab
+1	Jolt
 1	Joly
 2	Jump
 1	Jump. I've got you.
@@ -4296,8 +4380,10 @@
 1	Kneel — Crownless Edict
 1	KneelHandler
 2	Kneeler
+2	Knight
 1	Knight's Sword
 1	Knock knock. ...Nobody ever opens a door for a wisp. I just go through.
+4	Knockback
 1	Knockback applied when he touches an entity. Vanilla melee is around
 2	KnockedDown
 2	Knockout
@@ -4350,6 +4436,7 @@
 3	LeapingTicks
 1	Learns a new trait at each threshold.
 2	LeashReturning
+4	Leashable
 1	Leave
 1	Leaves burning ground behind it.
 1	Leaving. Quietly. Glowing quietly.
@@ -4381,6 +4468,7 @@
 2	LightPosY
 2	LightPosZ
 1	Light_attack_1_idle_1
+2	Lightning
 1	Lightning Strike
 1	Lightning is just the sky yelling. Ignore it. Don't ignore it.
 2	LightningAmbientCooldown
@@ -4514,7 +4602,9 @@
 42	MODEJUMPNUM
 1	MOUTH_LOCAL
 1	MUSIC category is also stopped; boss music is unaffected because it
+1	MadScientist
 1	Made it. I'm all tingly.
+1	MagmaCube
 1	Major bargain\\n
 1	Maledictus
 1	Maledictus. Sealed in the Frosted Prison. He made a deal with Helvar for immortality, and Helvar kept the letter of it: sealed in his own prison.
@@ -4529,6 +4619,7 @@
 1	Marking a mob rests for 
 1	Material sampler
 1	MaxNearbyEntities
+4	MaxRange
 1	MaxSpawnDelay
 1	Maybe they'll apologise.
 1	Maybe. I'm not holding my breath. I don't breathe.
@@ -4589,7 +4680,7 @@
 1	Minecraft caps max health at 1024 (more with mods like AttributeFix); above that he gets the cap.
 1	Minecraft normally only sends an entity within the view distance, so
 1	Minecraft? It's a good world. Lots of dark. Good for glowing in.
-1	Mini
+2	Mini
 1	Mini Boss
 2	Miniboss
 1	Miniboss: 
@@ -4609,6 +4700,7 @@
 1	Minutes between the Wisp's friendly visits (it drops by to chat when nothing is wrong; twice as often for a player who likes it, never for one who sent it away). 0: it only comes with a warning.
 1	Minutes, at the least, between one Seeker Drone and the next on a Marked player in the End (the drones' own ground; the Hunt's other worlds keep their own gaps).
 1	Minutes, at the most, between one Seeker Drone and the next in the End (a random time between the least and this).
+1	Mirage
 1	Missing boss atlas: 
 1	Missing lore file {}
 1	Missing model 
@@ -4646,6 +4738,7 @@
 1	Mostly I'm afraid of the quiet. Then the noise. It's a whole thing.
 1	Mostly fine. Mostly. There's a bruise, and it's still there.
 1	Mostly harmless: 
+2	Mother
 1	Motion
 2	Mountains. Good view, and very little cover.
 1	Move damage
@@ -4775,6 +4868,7 @@
 1	Night night. I'll keep the creepers company.
 1	Night. %s until the sun's back.
 1	Nightlord
+2	Ninja
 2	No
 7	No 
 1	No Abyssal Corrupter found nearby.
@@ -5203,6 +5297,7 @@
 2	PaimonState
 2	PaimonStateTicks
 1	Paladin of Justice's armor (gold)
+1	Pale
 1	Pale Rider, felled. Whatever he sends next, it'll have heard about that.
 1	Pale Rider. Bigger, meaner, and it brings hounds. Find open ground and don't ever stand still.
 1	Pale Rider: it tears more with everything, roars sooner, and the world goes dark when it's sent. It lifts again; don't panic.
@@ -5256,6 +5351,7 @@
 1	Placed the 
 1	Placed, but could not record the rooms: 
 1	Places
+1	Plague
 1	Plains. Flat, quiet, and nowhere to hide.
 2	Planted
 1	Play boss cutscenes at all. Off: every boss behaves exactly as its mod made it.
@@ -5270,6 +5366,7 @@
 1	Poetic.
 1	Point of view
 1	Point yourself at something alive and ask again.
+1	Poison
 1	Poison + Bleed: poison spreads
 1	Poison! Out, out, out. There. Cleaned.
 1	Popped out. Still shiny?
@@ -5283,7 +5380,10 @@
 9	PostX
 6	PostY
 6	PostZ
+1	Potion
+4	PotionImmune
 3	PotionType
+4	PotionUseTimer
 1	Pounce
 3	PounceCooldown
 3	PounceTicks
@@ -5367,7 +5467,12 @@
 1	Rampage
 1	Ran through the miniboss list: nothing in range. Coast is clear.
 1	Rancor Storm
+4	RangedCDMax
+4	RangedCDMin
 3	RangedCooldown
+7	RangedDamage
+4	RangedSpread
+4	RangedWalkSpeed
 1	Rare
 1	Rare boon
 1	Rating 0 (orbs found further out rate higher)
@@ -5395,6 +5500,7 @@
 1	Reflecting
 1	Regard 
 2	Regen
+4	Regeneration
 1	Relentless
 1	Reliable is underrated.
 3	Relic
@@ -5411,6 +5517,7 @@
 1	Renamed from headGlow; an older config reverts to the default.
 1	Rend Combo
 1	Render graph dependency cycle
+4	RenderScale
 1	Renderer details
 2	Rendering entity in world
 1	Replaced whisper-jni.jar in {} with 1.6.1, whose Linux libraries do not need libgomp.so.1.
@@ -5500,6 +5607,7 @@
 1	Run over
 1	Run. I'll push.
 1	Run. That's a suggestion. I'm a light, not a general.
+1	Runic
 1	Running on empty, and your pack has nothing to eat. Find something soon.
 1	Runs
 2	Rupture
@@ -5548,6 +5656,7 @@
 1	Same, Ancient rarity.
 1	Same, Artifact rarity or above.
 1	Same. We should start a club.
+1	Sand
 1	Sand underfoot. Somewhere a cactus is waiting for you.
 1	Sand. Lots of it. I can't feel my glow.
 1	Sandworm (Sirok)
@@ -5634,16 +5743,19 @@
 1	Shader define
 1	Shadow Dash
 1	ShadowColor
+1	Shadows
 1	Shall we go somewhere? Anywhere. I'm not picky. I'm a light.
 2	Shardfall
 5	Shatter
 1	She's done.
 1	She's fading.
 1	She's not our enemy. She's owed something.
+4	SheathedItem
 1	Shh! Not so loud. He listens for his name.
 1	Shielding
 1	Shields in front, archers behind. Classic. Go for the banner.
 1	Shields the foes around it.
+1	ShiftTime
 1	Shimmers; blows struck then come back at half.
 1	Shiny! Keep it. No, really. It's yours.
 1	Shiny. I'm shinier, but fine.
@@ -5664,12 +5776,14 @@
 1	Sigma
 1	Signature weapon
 1	Silent. On purpose.
+1	Silverfish
 2	Simple Voice Chat isn't installed on this server, so there is nothing to hear.
 1	Simply Swords' entity API was not found
 1	Since you ask, 
 1	Since you asked.
 1	Six! You're on a roll. Please don't make it seven by tripping.
 1	Size of the spectrum analyzer around the phase 2 boss bar.
+1	Skeleton
 1	Skills: 
 1	Skip
 1	Skip drawing body segments buried inside solid blocks.
@@ -5683,6 +5797,7 @@
 1	Sleep well. I'll hover.
 1	Sleep? I hover. Same thing, but upright.
 1	Slide Charge
+1	Slime
 2	Slop Slam Attack
 2	Slop Spit Attack
 2	Slop Stomp Attack (Left)
@@ -5697,7 +5812,9 @@
 1	Sneak to link the Fire or extinguish the flame
 1	Sneak-use: difficulty
 1	Sneaking. Who from?
+1	Sniper
 1	Snipers: find them.
+1	Snow
 1	Snowball Fling
 1	So many villagers. If one says 'hrm' at me again I'll flicker.
 1	Soft landings. Remember who did that.
@@ -5717,6 +5834,7 @@
 1	Something far below turns to look.
 1	Something huge is listening. Sneak, and back away slowly.
 1	Something huge was sealed in the deep, and the one who sealed it still keeps the water. I'd stay out of the abyss until you're sure.
+2	Something is attempting to get eye layer 'render type' for some reason! :(
 1	Something old
 1	Something the Builders made is wearing a coat of moss somewhere.
 1	Something's climbing out of the ground. Move!
@@ -5770,6 +5888,10 @@
 1	Spear of Melkor Wave Damage
 1	SpearWaveCharges
 1	Special delivery.
+1	Special variant 
+5	SpecialMobsData
+1	SpecialMobsInit
+1	Species 
 1	Spectators never count.
 1	Speed
 1	Speed during the aggressive phase, in blocks per tick, before the
@@ -5778,14 +5900,16 @@
 1	Speed multiplier applied during a locked-on charge.
 1	SphereCount
 1	SphereDataSampler
+1	Spider
 1	Spikes are most of the body's rendering cost, and most of a 340 block
 1	Spinning Strike Miracle Cooldown
 1	Spinning Sweep
+2	Spitfire
 1	Splash
 2	Splat
 1	SplitY
 1	Splits in two when it dies.
-1	Splitting
+2	Splitting
 2	Spots
 1	Stage 
 5	Stages
@@ -5809,6 +5933,8 @@
 1	Steel: Leaping Ruin
 1	Steel: Rending Fissure
 1	Steps through the air to your back.
+1	Sticky
+4	StickyImmune
 1	Still ahead of you, among the 
 1	Still annoyed. Still here. Figure that out.
 1	Still at it. Mind your health, not just theirs.
@@ -5829,6 +5955,7 @@
 1	Stops sniping him from outside the arena. 0 means no limit.
 1	Storm of the Throne
 1	Storm overhead. It lasts %s. Be less tall.
+1	Stray
 2	Streak
 1	Stream mesh capacity/layout
 1	Strength of that edge darkening. 1.0 is the intended look.
@@ -5852,6 +5979,7 @@
 4	Summoner
 1	Summoner scrolls Helvar's host never drops (Soul Rider's knight, rogue souls, scroll-binders...): the scroll's name without \\"_summoner_scroll\\", e.g. \\"mutant_shulker\\".
 2	SummoningTicks
+7	Summons
 1	Summons a banner-bearer keeps raised around it at once (0: it raises none).
 1	Sums and numbers
 1	Sun's up for another %s.
@@ -5861,6 +5989,7 @@
 1	Sunlight Spear Settings
 1	Sunny and staying that way, I think.
 1	Sunrise. The zombies are smoking, as they do.
+4	Supercharged
 1	Sure.
 1	Sure. I'll stick around.
 1	Sure. Nothing happened.
@@ -6440,6 +6569,7 @@
 1	Torch
 1	Torches. I like torches. They're like tiny cousins.
 2	Torn
+1	Tough
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Tougher Elites
@@ -6460,6 +6590,7 @@
 1	Tremorzilla armor (green)
 2	Tremorzilla's spawns
 1	Tricks
+3	TridentEffect
 1	Triggered skill '
 1	Triggered state 
 2	TruePaimon
@@ -6480,6 +6611,7 @@
 1	Two brothers
 1	Two stone guardians in the jungle are pretending to be something bigger, to scare searchers off.
 1	Two voices fight in him: the curse, cold, and Orion, pushing back. Listen for the man.
+1	Type
 1	Type the boss's entity id first (like mod:boss_name; F3+H in game shows it)
 1	Typical. Mine says 'huh' too.
 4	U
@@ -6495,6 +6627,8 @@
 3	Unbreakable
 1	Unclaimed
 1	Uncommon
+1	Undead
+4	UnderPressure
 1	Understandable. Humans, honestly.
 1	Understood. Call me by name if you change your mind.
 1	Understood. Hands off %s.
@@ -6569,6 +6703,7 @@
 1	Voice setup did not finish.
 1	Voice: 
 1	Void Worm
+1	Volatile
 1	Volume of the boss soundtrack. Independent of the vanilla Music
 1	Vortex
 1	Vosk
@@ -6608,6 +6743,8 @@
 1	Water Jet
 1	Water under the portal.
 4	WaterAnchor
+4	WaterDamage
+4	WaterPushImmune
 1	Way open
 1	We ARE the lights.
 1	We got lucky.
@@ -6627,6 +6764,8 @@
 7	Weapon modifier
 1	Weapon path
 1	Weapon: 
+1	Weathered
+2	Web
 1	Weight of a ManagedAction cannot be 0 or below.
 1	Welcome back. I'll pretend that was on purpose.
 1	Welcome back. Your things are %s. I'd hurry.
@@ -6717,6 +6856,7 @@
 1	Why don't zombies go to school? They're already brain-dead. ...Too far? Too far.
 1	Why, do you want to ask them yourself? They have a mouth.
 1	Wide water. I don't swim, I hover. Differently.
+1	Wildfire
 29	Wing
 1	Wing Slam
 19	Wing2
@@ -6730,12 +6870,15 @@
 1	Wisp. It's on the tin. Well, I'm the tin.
 1	Wisp. Just Wisp. It's all the name I need. Also all I was given.
 2	Wisp: 
+1	Witch
+1	Witch {} attempted to use '{}' as a potion! Gross!
 1	With 
 1	With me glowing nearby. So, yes.
 1	Wither   SOLO
 1	Wither 50%   0:12 ahead
 1	Wither! Out, out, OUT.
 2	WitherJump
+1	WitherSkeleton
 2	Wither_stomp
 1	Withered Beast. Stay out of its ring.
 2	Witherflames
@@ -6959,6 +7102,7 @@
 2	Zerobarbecue117
 1	Zerobarbecue117   3:20
 1	Zeta
+1	Zombie
 1	Zombies never say sorry. Have you noticed?
 2	Zone
 2	[
@@ -7727,7 +7871,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-56	_
+57	_
 1	_%s
 1	_1
 3	_1.png
@@ -7755,6 +7899,8 @@
 3	_a
 5	_a.png
 1	_ahead
+3	_anim
+2	_anim_eyes
 1	_armor.tooltip
 1	_atlas.json
 1	_axe
@@ -7779,6 +7925,7 @@
 1	_end_1
 1	_end_2
 1	_epic
+3	_eyes
 1	_fight.png
 1	_focus
 2	_free_
@@ -7804,6 +7951,7 @@
 1	_orange
 1	_out.png
 1	_outer
+3	_overlay
 1	_p
 1	_pale.png
 1	_phase2.png
@@ -9730,6 +9878,8 @@
 2	blank
 35	blast
 1	blast_protection
+2	blaze
+2	blazes
 1	blazing_edict
 1	blazing_fire_ball
 7	bleed
@@ -9835,9 +9985,12 @@
 1	bluestone_components
 1	bluestone_connectable
 1	blush_moss_replaceable
+1	boat/
 23	bod
-248	body
+250	body
 1	body.
+1	body0
+1	body1
 6	body2
 1	bodyDetailDistanceScale
 1	bodyGlow
@@ -10075,6 +10228,7 @@
 3	buff
 1	buff_fading
 2	buffet
+2	bug_spit
 7	build
 1	builder
 1	builder_catacombs
@@ -10362,6 +10516,7 @@
 2	cavalier
 1	cavaryn_portal_frames
 3	cave
+1	cave spiders
 1	cave_dweller:cave_dweller
 1	cave_dweller:cavenoise_1
 1	cave_dweller:cavenoise_2
@@ -10376,6 +10531,7 @@
 1	cave_dweller:chase_step_3
 1	cave_dweller:chase_step_4
 1	cave_dweller:spotted
+1	cave_spiders
 1	cb3f55d3-645c-4f38-a497-9c13a33db5cf
 1	cd
 1	cease
@@ -10488,7 +10644,9 @@
 2	chess
 41	chest
 2	chest_beat
+1	chest_boat/
 1	chest_r1
+1	chest_raft/
 3	chestplate
 4	chests
 1	chests/
@@ -10913,8 +11071,10 @@
 1	createSession
 1	createTensor
 1	creature
-5	creeper
+8	creeper
 1	creeper creepers
+1	creeper_armor
+2	creepers
 1	crest
 1	cretin
 1	crimson
@@ -10960,6 +11120,7 @@
 3	crystal_timer
 1	cs_hurt
 1	cs_stomp1
+2	cube
 1	cube_back_down_left
 1	cube_back_down_right
 1	cube_back_top_left
@@ -11875,6 +12036,7 @@
 1	dropping lore hints
 6	drops
 7	drown
+1	drowned
 1	drowned_summoner_scroll
 4	drowning
 2	drum
@@ -12244,8 +12406,8 @@
 1	ender_pearl
 2	enderguardian
 1	enderite
-2	enderman
-1	endermen
+3	enderman
+3	endermen
 1	enderpearl
 1	endersent
 2	endersurge
@@ -12670,6 +12832,7 @@
 2	explodingCooldown
 7	explosion
 3	explosion.player
+1	explosionRadius
 1	explosion_emitter
 1	explosions
 3	exported
@@ -12733,13 +12896,21 @@
 1	f_115290_
 2	f_115291_
 1	f_140472_
+1	f_20537_
 1	f_20890_
 1	f_20930_
 1	f_20958_
 1	f_21345_
+1	f_25995_
 1	f_31075_
 1	f_31946_
 1	f_31947_
+1	f_32270_
+1	f_32271_
+1	f_32272_
+1	f_32274_
+1	f_32275_
+1	f_34129_
 1	f_9737_
 11	f_cast
 2	f_charge
@@ -13158,7 +13329,7 @@
 1	forecast
 4	forest
 2	forever
-1	forge
+2	forge
 3	forget
 1	forget it
 1	forget the place
@@ -13625,7 +13796,9 @@
 1	gft
 1	gg
 1	gg nice pog poggers clutch yay woo sheesh lets
+1	ghast
 1	ghast ghasts blaze blazes piglin piglins
+2	ghasts
 2	ghost
 1	ghostie
 1	ghostly_soul_red
@@ -13804,7 +13977,7 @@
 1	gotta go
 1	gotta run
 1	gould
-26	grab
+27	grab
 1	grab again
 1	grab drops
 1	grab em
@@ -14221,7 +14394,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-547	groidcinematics
+555	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -14231,8 +14404,10 @@
 1	groidcinematics-devourer.toml
 1	groidcinematics-moves.json
 1	groidcinematics-soulslike.toml
+1	groidcinematics.sm_grab
 1	groidcinematics/memory
 2	groidcinematics/memory/
+1	groidcinematics/specialmobs
 12	groidcinematics:
 1	groidcinematics:abyss_watcher
 2	groidcinematics:abyssal_corrupter
@@ -14440,6 +14615,7 @@
 1	groidcinematics:slb.soc.music.2
 1	groidcinematics:slb.te.music.
 1	groidcinematics:slopstrocity
+1	groidcinematics:sm_
 1	groidcinematics:smashed_ground_effect
 1	groidcinematics:soul_clerk
 1	groidcinematics:soul_clone
@@ -14764,9 +14940,10 @@
 1	has to land first
 2	hasChargedArchaics
 4	hasLaunched
+1	has_water
 1	hasnt
 1	haste
-1	hat
+2	hat
 1	hatchet
 1	hate
 2	hate you
@@ -14799,7 +14976,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-834	head
+837	head
 1	head_
 30	head_anchor
 33	head_break
@@ -15543,12 +15720,14 @@
 1	immortal_rank_
 3	immortal_stage
 3	immortal_wake
+1	immuneTo
 1	imo
 14	impact
 3	impale
 1	impaling
 2	imperial_halo_barrage
 1	impersonate
+1	imploding_creeper_implode
 2	impression
 80	in
 1	in 
@@ -15614,8 +15793,10 @@
 1	ink_sac
 1	inner
 1	inner.png
+2	inner_armor
 4	inner_shell
 1	input_ids
+1	inside_cube
 1	inspect this
 1	inspect this item
 5	instant_lightning
@@ -15701,6 +15882,7 @@
 10	isCharged
 1	isShaderPackInUse
 4	isSlashing
+1	is_magic
 1	isn't flying
 3	isnt
 22	it
@@ -16403,6 +16585,9 @@
 1	lava_eater
 1	lavender
 1	lay>~smoulder
+1	layer0
+1	layer1
+1	layer2
 1	layers
 3	lead
 1	leader down; {} crumble
@@ -16452,7 +16637,7 @@
 1	leftPauldron
 1	leftUpperArm
 8	left_antenna
-445	left_arm
+446	left_arm
 67	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
@@ -16486,7 +16671,7 @@
 82	left_forearm_membrane1
 13	left_forearm_membrane2
 15	left_front_arm
-9	left_front_leg
+10	left_front_leg
 143	left_hand
 2	left_hand_sweep
 2	left_hand_sweep2
@@ -16495,12 +16680,13 @@
 123	left_headthing
 103	left_headthing2
 91	left_headthings
+1	left_hind_leg
 2	left_horn1
 2	left_horn2
 8	left_item
 1	left_jaw
 345	left_knee
-421	left_leg
+422	left_leg
 15	left_leg2
 12	left_leg3
 2	left_lib1
@@ -16511,6 +16697,8 @@
 1	left_lower_leg_r1
 1	left_membrane
 1	left_membrane2
+1	left_middle_front_leg
+1	left_middle_hind_leg
 1	left_nail1_r1
 1	left_nail3_r1
 4	left_pelvis
@@ -17220,6 +17408,8 @@
 1	m_31139_
 1	m_31141_
 1	m_31402_
+1	m_32240_
+1	m_32543_
 1	m_38710_
 1	m_58483_
 1	m_5995_
@@ -17245,8 +17435,11 @@
 1	mageslayer
 8	magic
 1	magispeller
+1	magma cubes
 1	magmaHurt
 1	magma_block
+1	magma_cube
+1	magma_cubes
 1	magma_surge
 2	magma_wave
 2	magnetic
@@ -17256,7 +17449,7 @@
 2	mah
 2	mai
 3	mail
-57	main
+62	main
 1	mainBooster
 22	main_controller
 1	main_path
@@ -17414,6 +17607,7 @@
 3	maxHealth
 1	maxLevel
 2	maxLifetime
+1	maxSwell
 1	max_health
 7	max_per_hit
 7	max_per_window
@@ -18615,7 +18809,7 @@
 1	nth_hit
 1	nuclear_explosion_rumble
 1	nuclear_siren
-4	null
+5	null
 1	null_eye
 1	nullification
 7	number
@@ -18865,8 +19059,9 @@
 1	out of me
 1	out3
 3	outOfWorld
-1	outer
+11	outer
 1	outer.png
+3	outer_armor
 4	outer_shell
 1	outfit
 2	outline
@@ -19023,7 +19218,7 @@
 2	park
 2	parry
 1	parryTicks
-1	part
+4	part
 2	participants
 1	particle.soul_escape
 1	particleQuality
@@ -19156,7 +19351,7 @@
 3	piercing
 1	pig
 1	pig axe
-2	piglin
+6	piglin
 1	piglins
 3	pile_of_bones
 1	pilgrim
@@ -19381,6 +19576,7 @@
 1	printRealtime
 1	printSpecial
 1	printTimestamps
+1	priority
 1	prism
 3	prismRainActive
 3	prismRainTimer
@@ -19393,6 +19589,7 @@
 2	progress
 1	progression
 1	progression and closer to how Terraria treats boss summons.
+1	projectile
 1	projectile_protection
 2	projector
 1	projector_flash_toasts.png
@@ -19526,6 +19723,7 @@
 1	radius is speed / radians(rate), so lower values give wider arcs and
 1	radiusTop
 1	radius_blocks
+1	raft/
 1	ragdoll_explosion
 1	ragdoll_impulse
 7	rage
@@ -19597,7 +19795,7 @@
 3	rattle
 1	ravager
 1	rave
-10	rawtypes
+13	rawtypes
 1	ray
 1	rc_bone
 1	rc_husk
@@ -19927,7 +20125,7 @@
 1	rightPauldron
 1	rightUpperArm
 8	right_antenna
-451	right_arm
+452	right_arm
 72	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
@@ -19962,7 +20160,7 @@
 82	right_forearm_membrane1
 13	right_forearm_membrane2
 16	right_front_arm
-10	right_front_leg
+11	right_front_leg
 147	right_hand
 2	right_hand_summoning
 2	right_hand_sweep
@@ -19972,12 +20170,13 @@
 123	right_headthing
 103	right_headthing2
 91	right_headthings
+1	right_hind_leg
 2	right_horn1
 2	right_horn2
 43	right_item
 1	right_jaw
 345	right_knee
-408	right_leg
+409	right_leg
 15	right_leg1
 19	right_leg2
 15	right_leg3
@@ -19990,6 +20189,8 @@
 1	right_lower_leg_r1
 1	right_membrane
 1	right_membrane2
+1	right_middle_front_leg
+1	right_middle_hind_leg
 1	right_nail1_r1
 1	right_nail3_r1
 4	right_pelvis
@@ -20411,6 +20612,7 @@
 1	school has been rough lately
 2	scoop
 1	scoop up
+1	scope_creeper
 1	score
 1	scoreboard players get chariot_dead groid_ledger
 3	scorpion
@@ -20505,6 +20707,7 @@
 2	seen
 2	seep
 7	seeping
+1	segment
 1	segmentContactDamage
 1	segmentCount
 1	segmentDamageToHeadRatio
@@ -20539,6 +20742,7 @@
 1	set waypoint
 1	setAnimation
 1	setCaster
+1	setCharged
 1	setHealth
 1	setInterOpNumThreads
 1	setIntraOpNumThreads
@@ -20727,7 +20931,7 @@
 1	silent_still
 1	silk_touch
 1	silver
-1	silverfish
+4	silverfish
 5	simplyswords
 2	simplyswords:
 2	simplyswords:chakram_spin
@@ -20773,6 +20977,7 @@
 1	skeleton_warrior_hurt_2
 1	skeleton_warrior_hurt_3
 1	skeleton_warrior_walk_1
+1	skeletons
 1	skeletosaurus
 1	skew
 1	skew_e
@@ -20828,6 +21033,7 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
+1	slab_ghast
 20	slam
 1	slam_charge
 9	slam_down
@@ -20997,7 +21203,9 @@
 2	slider
 1	slider, and scaled by Master volume only. 0 disables boss music.
 6	slim
+1	slime
 2	slime_sneeze
+2	slimes
 2	slipstream
 1	slop
 1	slopping_arena_mossifier
@@ -21039,7 +21247,11 @@
 1	slow fall
 1	slowed
 6	slowness
+4	sm_
+1	sm_melting_ice
 2	sm_move_forward
+1	sm_syringe
+1	sm_vulnerability
 10	smack
 14	small
 1	small_aoe
@@ -21395,6 +21607,9 @@
 1	special_attack_follow_up@25
 1	special_attack_full
 3	special_controller
+1	specialmobs
+1	specialmobs_entity_cutout_no_cull_blend
+1	specialmobs_unused
 11	speed
 1	speedTenths
 8	spellLevel
@@ -21404,8 +21619,9 @@
 1	spewer
 2	sphere
 2	sphere_mode_idle
-1	spider
+2	spider
 1	spider_eye
+2	spiders
 5	spike
 1	spike_line
 1	spikes1
@@ -21846,6 +22062,7 @@
 1	sunrise
 1	sunset
 3	sup
+1	super_charged
 3	supercool_detonation
 1	supercooled_orb
 1	supercooledorb
@@ -21875,6 +22092,7 @@
 2	sweet
 1	sweetBerryBush
 2	sweet_berries
+1	swell
 7	swift
 1	swift_sneak
 1	swiftcall
@@ -22263,7 +22481,7 @@
 1	telegraphTicks
 1	telegraph_fill
 1	telegraph_ring
-2	teleport
+3	teleport
 45	teleport_boolean
 28	teleport_circle_fire_sword
 28	teleport_circle_lightning_sword
@@ -22306,7 +22524,7 @@
 1	temple_of_duality
 5	ten
 2	tend
-1	tentacle
+2	tentacle
 1	tentacle_lash
 1	tentacle_mass
 1	tentacles
@@ -22434,16 +22652,22 @@
 1	textures/entities/roaring_knight_power_glow.png
 3	textures/entity/
 2	textures/entity/%s/%02d.png
+2	textures/entity/%s/%s%s.png
 1	textures/entity/angel.png
 1	textures/entity/automaton.png
 1	textures/entity/azazel_emissive.png
 1	textures/entity/azazel_human_emissive.png
 1	textures/entity/beacon_beam.png
+1	textures/entity/blaze/armored_overlay.png
+2	textures/entity/blaze/base_blaze.png
 1	textures/entity/brave.png
 4	textures/entity/brave_charged.png
 1	textures/entity/brave_glow.png
+3	textures/entity/cave_spider/base_cave_spider.png
+3	textures/entity/cave_spider/base_cave_spider_eyes.png
 1	textures/entity/champion_forge_iron.png
 1	textures/entity/cherub.png
+2	textures/entity/creeper/base_creeper.png
 1	textures/entity/creeper/creeper_armor.png
 1	textures/entity/danger_zone.png
 1	textures/entity/dead_horn.png
@@ -22478,16 +22702,21 @@
 1	textures/entity/effect/crimson_crack.png
 1	textures/entity/effect/guardian_laser.png
 1	textures/entity/effect/immortal_magic_circle/power.png
+1	textures/entity/end_crystal/end_crystal_beam.png
 1	textures/entity/end_dragon/awake.png
 1	textures/entity/end_dragon/body.png
 1	textures/entity/end_dragon/eyes.png
 1	textures/entity/enderdragon/dragon_exploding.png
 1	textures/entity/enderdragon/dragon_fireball.png
+1	textures/entity/enderman/base_enderman.png
+1	textures/entity/enderman/base_enderman_eyes.png
 1	textures/entity/firebolt_projectile.png
 1	textures/entity/flame_atronach/flame_atronach_texture.png
 2	textures/entity/flame_strike_sigil.png
 1	textures/entity/flame_tornado.png
 1	textures/entity/frost_spike.png
+2	textures/entity/ghast/base_ghast.png
+2	textures/entity/ghast/base_ghast_anim.png
 1	textures/entity/grimoray_harming.png
 1	textures/entity/grimoray_healing.png
 1	textures/entity/grimoray_poison.png
@@ -22530,6 +22759,7 @@
 1	textures/entity/leivekilth_ice.png
 1	textures/entity/leivekilth_tail.png
 1	textures/entity/leivekilth_tailcut_layer.png
+1	textures/entity/magma_cube/base_magmacube.png
 1	textures/entity/melkor.png
 1	textures/entity/melkor_clock.png
 1	textures/entity/melkor_clock_appearing.png
@@ -22553,6 +22783,10 @@
 1	textures/entity/rhyza_enrage_layer.png
 1	textures/entity/rhyza_enraged.png
 1	textures/entity/royal_wagon/black.png
+1	textures/entity/silverfish/base_silverfish.png
+4	textures/entity/skeleton/base_skeleton.png
+1	textures/entity/skeleton/base_stray.png
+1	textures/entity/skeleton/base_stray_overlay.png
 1	textures/entity/skeleton/skeleton.png
 2	textures/entity/skeleton_warrior/skeleton_warrior.png
 1	textures/entity/skeleton_warrior/skeleton_warrior_2.png
@@ -22564,8 +22798,12 @@
 1	textures/entity/skrythe_tailcut_layer.png
 1	textures/entity/slated.png
 1	textures/entity/slated_glow.png
+1	textures/entity/slime/base_slime.png
 2	textures/entity/soul_flame_strike_sigil.png
 1	textures/entity/sound_sphere.png
+2	textures/entity/spider/base_spider.png
+2	textures/entity/spider/base_spider_eyes.png
+2	textures/entity/spider_eyes.png
 1	textures/entity/summon/underworld_knight_summon.png
 1	textures/entity/summon/underworld_knight_summon_glow.png
 1	textures/entity/supercooled_orb.png
@@ -22584,6 +22822,9 @@
 1	textures/entity/wisp_glow_happy.png
 1	textures/entity/wisp_glow_sad.png
 1	textures/entity/wisp_red_battle.png
+1	textures/entity/witch/base_witch.png
+4	textures/entity/wither_skeleton/base_wither_skeleton.png
+1	textures/entity/zombie/base_zombie.png
 1	textures/fx/azazel/
 1	textures/fx/crack.png
 4	textures/fx/fire_column.png
@@ -23642,7 +23883,7 @@
 3	unbreakable
 1	unbreaking
 1	unchanged  
-36	unchecked
+44	unchecked
 4	uncommon
 1	uncommon_material
 58	undefined
@@ -23683,7 +23924,7 @@
 1	unseal
 1	until you say otherwise
 1	untouched
-2	unused
+18	unused
 12	up
 3	upAt
 1	up_p
@@ -23748,6 +23989,7 @@
 1	uses
 1	uses_horde_system
 1	using
+1	usingTime
 1	usless
 1	usually
 3	uuid
@@ -23772,6 +24014,7 @@
 1	variant of 
 7	variants
 12	vector
+1	vegetables/garlic
 2	veil
 1	veil 
 1	veil.frag
@@ -24730,12 +24973,15 @@
 2	wist
 2	wit
 1	witch
+2	witches
 11	with
 1	with /playsound, which only /stopsound can cancel. Ids that do not
 1	withdraw
 11	wither
+1	wither skeletons
 1	wither warden dragon
 5	witherSkull
+1	wither_skeletons
 1	withered
 1	withered beast
 1	withered_abomination
@@ -25017,7 +25263,10 @@
 20	zombie
 1	zombie zombies skeleton skeletons spider spiders
 1	zombie_summoner_scroll
+2	zombies
 1	zombies?|creepers?|skeletons?|spiders?|endermen|enderman|witch(?:es)?|phantoms?|ghasts?|blazes?|piglins?|brutes?|hoglins?|zoglins?|drowned|pillagers?|vindicators?|evokers?|ravagers?|wardens?|withers?|wither skeletons?|slimes?|guardians?|elder guardians?|shulkers?|silverfish|husks?|strays?|vexes|vex|striders?|ender dragon|dragon|soul riders?|riders?|pale riders?|knights?|hounds?|villagers?|golems?|iron golems?|bats?|cows?|sheep|pigs?|wolf|wolves|horses?
+4	zombified_piglin
+1	zombified_piglins
 3	zone
 4	zoom
 1	{
@@ -25174,7 +25423,23 @@
 1	«t:
 7	»
 2	×
+2	à
+2	á
+2	ã
+2	ä
+2	ç
+2	è
+2	é
+2	ê
+2	í
+2	ó
+2	õ
+2	ö
 1	÷
+2	ù
+2	û
+2	ü
+2	œ
 1	ᚺᛖᛚᚹᚨᚱ
 1	— 
 10	’

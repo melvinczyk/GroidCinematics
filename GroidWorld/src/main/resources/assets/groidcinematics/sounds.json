@@ -9384,5 +9384,11 @@
         "stream": false
       }
     ]
+  },
+  "sm_imploding_creeper_implode": {
+    "subtitle": "subtitles.groidcinematics.sm_imploding_creeper_implode",
+    "sounds": [
+      "specialmobs:entity/creeper/implode"
+    ]
   }
 }

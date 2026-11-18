@@ -1,0 +1,218 @@
+<title>Delve Muster</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600&display=swap">
+<style>
+/* Layout: a sticky muster bar (counts, filters) over a dense grid of mob cards; each card a turntable thumbnail and eleven set chips. */
+:root{
+  --bg:#eef0f2;--panel:#ffffff;--well:#e3e6ea;--fg:#1b1f26;--dim:#5d6672;--line:#cfd5dc;--accent:#2b5d8a;--on:#ffffff;
+  --display:"Archivo",system-ui,sans-serif;--label:"Archivo Narrow","Arial Narrow",system-ui,sans-serif;
+  --s-archaion:#1f9a9a;--s-asterion:#d0561f;--s-toxic:#4f9a1e;--s-tomb:#b38a1c;--s-copper:#c8702a;--s-frozen:#3d8fcc;
+  --s-stone_labyrinth:#7c7466;--s-magnetic:#3b6fd6;--s-sanctum:#1aa7b8;--s-dwemer:#a8652e;--s-draugr:#6c7f8f;--future:#8a4fc7;
+  --ok:#2f7d3b;--busy:#a8741a;--bad:#b3341e;
+}
+.chip.future{border-style:dashed}
+.chip.future.on{background:var(--future);border-style:solid}
+#saved{font-family:var(--label);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+#saved[data-state="ok"]{color:var(--ok)}#saved[data-state="busy"]{color:var(--busy)}#saved[data-state="bad"]{color:var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111419;--panel:#191d24;--well:#0c0e12;--fg:#e6e9ee;--dim:#8d96a3;--line:#2a303a;--accent:#7fb0e0;--on:#0c0e12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111419;--panel:#191d24;--well:#0c0e12;--fg:#e6e9ee;--dim:#8d96a3;--line:#2a303a;--accent:#7fb0e0;--on:#0c0e12;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--display);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px 10px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+h1{margin:0;font-size:1.35rem;letter-spacing:.01em;text-wrap:balance}
+.sub{color:var(--dim);font-size:.85rem;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input,.bar select{font:inherit;font-size:.85rem;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);min-width:0}
+.bar input{flex:1 1 180px}
+.tally{display:flex;flex-wrap:wrap;gap:6px}
+.tally button{font-family:var(--label);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:3px 9px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.tally button i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tally button.on{outline:2px solid var(--accent);outline-offset:1px}
+.tally b{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr}
+.card.picked{border-color:var(--accent)}
+.thumb{aspect-ratio:1/1;max-width:100%;background:var(--well);display:grid;place-items:center;cursor:zoom-in;position:relative}
+.thumb img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
+.thumb img.flat{image-rendering:pixelated;width:70%;height:70%}
+.thumb .src{position:absolute;left:6px;bottom:6px;font-family:var(--label);font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.meta{padding:8px 10px 2px;min-width:0}
+.meta .n{font-weight:600;font-size:.95rem;overflow-wrap:anywhere}
+.meta .id{color:var(--dim);font-size:.72rem;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px 10px;align-content:flex-start}
+.chip{font-family:var(--label);font-size:.7rem;letter-spacing:.03em;border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:4px;padding:2px 6px;cursor:pointer}
+.chip.on{color:#fff;border-color:transparent}
+.chip:focus-visible,.tally button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.status{color:var(--dim);font-size:.85rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:20;padding:16px}
+.modal[hidden]{display:none!important}
+.mbox{background:var(--panel);border-radius:10px;width:min(720px,100%);display:grid;gap:8px;padding:12px}
+.mbox canvas{width:100%;aspect-ratio:1/1;max-height:70vh;background:var(--well);border-radius:6px;touch-action:none}
+.mbox .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.mbox button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:6px 12px;cursor:pointer}
+.warn{color:#b3541e;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header>
+  <div>
+    <h1>Delve Muster</h1>
+    <div class="sub">Every hostile mob in the pack that is not a boss or miniboss, Groid World's own ports, and Special Mobs. Tick the sets each one should live in. A mob with no ticks stays out of the Delve. Choices save as you click. Click a picture to turn the model around.</div>
+  </div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search name, id or mod" aria-label="Search">
+    <select id="fmod" aria-label="Mod"><option value="">All mods</option></select>
+    <select id="fstate" aria-label="Show">
+      <option value="">Everything</option><option value="open">Not picked yet</option><option value="picked">Picked for any set</option>
+    </select>
+    <span class="status" id="status">Loading models…</span>
+    <span id="saved" data-state="busy" role="status">Connecting…</span>
+  </div>
+  <div class="tally" id="tally"></div>
+  <div class="warn" id="warn" hidden></div>
+</header>
+<main class="grid" id="grid"></main>
+<div class="modal" id="modal" hidden><div class="mbox">
+  <div class="row"><strong id="mname"></strong><button id="mclose" type="button">Close</button></div>
+  <canvas id="mcv" width="720" height="720"></canvas>
+  <div class="row"><span class="status">Drag to turn, wheel to zoom.</span><span class="status" id="msrc"></span></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const SETS={archaion:'Ancient Keep',asterion:'Asterion',toxic:'Toxic Caves',tomb:'Cursed Tomb',copper:'Copper Works',frozen:'Frozen Prison',
+  stone_labyrinth:'Stone Labyrinth',magnetic:'Magnetic Caves',sanctum:'Soul Sanctum',dwemer:'Dwemer Ruin',draugr:'Draugr Barrow'};
+let MOBS=[],picks={},db=null,setFilter='',thumbs={};
+const DEG=Math.PI/180;
+
+// ---------- Bedrock geometry -> three.js ----------
+function faceUV(c){const [sx,sy,sz]=c.size,f={};const U=c.uv;
+  if(Array.isArray(U)){const [u,v]=U;
+    f.east=[u,v+sz,sz,sy];f.north=[u+sz,v+sz,sx,sy];f.west=[u+sz+sx,v+sz,sz,sy];f.south=[u+sz+sx+sz,v+sz,sx,sy];f.up=[u+sz,v,sx,sz];f.down=[u+sz+sx,v,sx,sz];
+    if(c.mirror){[f.east,f.west]=[f.west,f.east];for(const k in f)f[k]=[f[k][0]+f[k][2],f[k][1],-f[k][2],f[k][3]]}}
+  else if(U){for(const k of ['north','south','east','west','up','down']){const o=U[k];if(o&&o.uv){const s=o.uv_size||[0,0];f[k]=[o.uv[0],o.uv[1],s[0],s[1]]}}}
+  return f}
+function boxMesh(c,tw,th,mat){const inf=c.inflate||0,[ox,oy,oz]=c.origin,[sx,sy,sz]=c.size;
+  const x0=(ox-inf)/16,y0=(oy-inf)/16,z0=(oz-inf)/16,x1=(ox+sx+inf)/16,y1=(oy+sy+inf)/16,z1=(oz+sz+inf)/16;
+  const F={north:[[x1,y1,z0],[x0,y1,z0],[x1,y0,z0],[x0,y0,z0]],south:[[x0,y1,z1],[x1,y1,z1],[x0,y0,z1],[x1,y0,z1]],
+    east:[[x1,y1,z1],[x1,y1,z0],[x1,y0,z1],[x1,y0,z0]],west:[[x0,y1,z0],[x0,y1,z1],[x0,y0,z0],[x0,y0,z1]],
+    up:[[x0,y1,z0],[x1,y1,z0],[x0,y1,z1],[x1,y1,z1]],down:[[x0,y0,z1],[x1,y0,z1],[x0,y0,z0],[x1,y0,z0]]};
+  const uv=faceUV(c),pos=[],uvs=[],idx=[];
+  for(const k in F){const r=uv[k];if(!r)continue;const [u,v,w,h]=r;const b=pos.length/3;for(const p of F[k])pos.push(...p);
+    const U0=u/tw,U1=(u+w)/tw,V0=1-v/th,V1=1-(v+h)/th;uvs.push(U0,V0,U1,V0,U0,V1,U1,V1);idx.push(b,b+2,b+1,b+1,b+2,b+3)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+  g.setIndex(idx);g.computeVertexNormals();return new THREE.Mesh(g,mat)}
+function buildModel(json,mat){let geo,tw=64,th=64,bones;
+  if(json['minecraft:geometry']){geo=json['minecraft:geometry'][0];const d=geo.description||{};tw=d.texture_width||64;th=d.texture_height||64;bones=geo.bones||[]}
+  else{const k=Object.keys(json).find(k=>k.startsWith('geometry.'));geo=json[k]||{};tw=geo.texturewidth||64;th=geo.textureheight||64;bones=geo.bones||[]}
+  const root=new THREE.Group(),by={},piv={};
+  for(const b of bones){by[b.name]=new THREE.Group();piv[b.name]=(b.pivot||[0,0,0]).map(v=>v/16)}
+  const FX=/(hitbox|shadow|particle|effect|trail|laser|beam|breath)/i;
+  for(const b of bones){const g=by[b.name],p=piv[b.name],par=b.parent&&by[b.parent];if(FX.test(b.name))continue;
+    const pp=par?piv[b.parent]:[0,0,0];g.position.set(p[0]-pp[0],p[1]-pp[1],p[2]-pp[2]);
+    const r=b.rotation||[0,0,0];g.rotation.set(-r[0]*DEG,-r[1]*DEG,r[2]*DEG,'ZYX');(par||root).add(g);
+    for(const c of b.cubes||[]){const m=boxMesh(c,tw,th,mat);
+      if(c.rotation){const cp=(c.pivot||[0,0,0]).map(v=>v/16),h=new THREE.Group();h.position.set(cp[0]-p[0],cp[1]-p[1],cp[2]-p[2]);
+        const cr=c.rotation;h.rotation.set(-cr[0]*DEG,-cr[1]*DEG,cr[2]*DEG,'ZYX');m.position.set(-cp[0],-cp[1],-cp[2]);h.add(m);g.add(h)}
+      else{m.position.set(-p[0],-p[1],-p[2]);g.add(m)}}}
+  return root}
+const texCache={};
+function loadTex(url){return texCache[url]||(texCache[url]=new Promise(res=>{new THREE.TextureLoader().load(url,t=>{t.magFilter=t.minFilter=THREE.NearestFilter;t.encoding=THREE.sRGBEncoding;res(t)},undefined,()=>res(null))}))}
+async function scene(m){const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,.78));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(-2,4,-3);sc.add(dl);
+  const t=m.tex?await loadTex(m.tex):null;const mat=new THREE.MeshLambertMaterial({map:t,color:t?0xffffff:0x9aa0ad,alphaTest:.1,side:THREE.DoubleSide});
+  const mdl=buildModel(m.geo,mat);sc.add(mdl);const box=new THREE.Box3().setFromObject(mdl),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+  return {sc,c,r:Math.max(s.x,s.y,s.z)*.5||1}}
+function placeCam(cam,c,r,yaw,pitch,zoom){const d=r*3.6/zoom;cam.position.set(c.x+d*Math.sin(yaw)*Math.cos(pitch),c.y+d*Math.sin(pitch),c.z-d*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(c)}
+
+// ---------- thumbnails, drawn when a card scrolls into view ----------
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.outputEncoding=THREE.sRGBEncoding;R.setSize(300,300,false);
+const tcam=new THREE.PerspectiveCamera(30,1,.05,400);const queue=[];let busy=false;
+async function pump(){if(busy)return;busy=true;
+  while(queue.length){const m=queue.shift();if(thumbs[m.id]||!m.geo)continue;
+    try{const {sc,c,r}=await scene(m);placeCam(tcam,c,r,.6,.3,1);R.setClearColor(0x000000,0);R.render(sc,tcam);thumbs[m.id]=R.domElement.toDataURL('image/png');
+      const el=document.querySelector(`[data-id="${CSS.escape(m.id)}"] .thumb`);if(el)paintThumb(el,m)}catch(e){thumbs[m.id]='x'}
+    await new Promise(r=>setTimeout(r,0))}
+  busy=false}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const m=MOBS.find(x=>x.id===e.target.dataset.id);if(m&&m.geo&&!thumbs[m.id]){queue.push(m);pump()}}},{rootMargin:'400px'});
+function paintThumb(el,m){const t=thumbs[m.id];
+  el.innerHTML=(t&&t!=='x'?`<img alt="${esc(m.name)}" src="${t}">`:m.tex?`<img class="flat" alt="${esc(m.name)} skin" src="${m.tex}">`:'<span class="status">No model found</span>')
+    +`<span class="src">${esc(m.src||'skin only')}</span>`}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- picks: every click is written to the store; a failed write is kept and retried until it lands ----------
+const setsOf=id=>(picks[id]&&picks[id].sets)||[];
+const futureOf=id=>!!(picks[id]&&picks[id].future);
+const pending=new Map();let flushing=false;
+const BACKUP='delve-muster-pending';
+function keepBackup(){try{localStorage.setItem(BACKUP,JSON.stringify([...pending]))}catch(e){}}
+function saveState(){const n=pending.size;$('#saved').textContent=!db?'Not saving: store unreachable':n?`Saving ${n}…`:'All picks saved';$('#saved').dataset.state=!db?'bad':n?'busy':'ok'}
+async function flush(){if(flushing||!db)return;flushing=true;
+  while(pending.size){const [id,v]=pending.entries().next().value;
+    try{await db.collection('picks').doc(id).set({...v,at:Date.now()});if(pending.get(id)===v)pending.delete(id);keepBackup();$('#warn').hidden=true}
+    catch(e){$('#warn').hidden=false;$('#warn').textContent='A pick has not saved yet ('+(e&&e.code||'error')+'). It is kept on this device and retried.';saveState();
+      flushing=false;setTimeout(flush,4000);return}
+    saveState()}
+  flushing=false;saveState()}
+function record(id){const v={sets:setsOf(id),future:futureOf(id)};picks[id]=v;pending.set(id,v);keepBackup();renderCard(id);tally();saveState();flush()}
+function toggle(id,set){const cur=new Set(setsOf(id));cur.has(set)?cur.delete(set):cur.add(set);picks[id]={sets:[...cur],future:futureOf(id)};record(id)}
+function toggleFuture(id){picks[id]={sets:setsOf(id),future:!futureOf(id)};record(id)}
+window.addEventListener('beforeunload',e=>{if(pending.size){e.preventDefault();e.returnValue=''}});
+
+// ---------- page ----------
+function visible(){const q=$('#q').value.toLowerCase(),mod=$('#fmod').value,st=$('#fstate').value;
+  return MOBS.filter(m=>(!mod||m.mod===mod)&&(!q||(m.name+' '+m.id+' '+m.mod).toLowerCase().includes(q))
+    &&(!st||(st==='picked')===(setsOf(m.id).length>0))&&(!setFilter||(setFilter==='future'?futureOf(m.id):setsOf(m.id).includes(setFilter))))}
+function chipsHTML(id){const s=setsOf(id),f=futureOf(id);
+  return Object.entries(SETS).map(([k,v])=>`<button type="button" class="chip${s.includes(k)?' on':''}" data-set="${k}" style="${s.includes(k)?`background:var(--s-${k})`:''}" aria-pressed="${s.includes(k)}">${v}</button>`).join('')
+    +`<button type="button" class="chip future${f?' on':''}" data-future="1" aria-pressed="${f}" title="Keep for a dungeon not built yet">Future dungeon</button>`}
+function cardHTML(m){
+  return `<div class="thumb" role="button" tabindex="0" aria-label="Turn ${esc(m.name)} around"></div><div class="meta"><div class="n">${esc(m.name)}</div><div class="id">${esc(m.id)}</div></div>
+  <div class="chips">${chipsHTML(m.id)}</div>`}
+function renderCard(id){const el=document.querySelector(`[data-id="${CSS.escape(id)}"]`);if(!el)return;
+  el.classList.toggle('picked',setsOf(id).length>0);el.querySelector('.chips').innerHTML=chipsHTML(id)}
+function render(){const g=$('#grid');io.disconnect();g.innerHTML='';const list=visible();
+  for(const m of list){const el=document.createElement('article');el.className='card'+(setsOf(m.id).length?' picked':'');el.dataset.id=m.id;el.innerHTML=cardHTML(m);
+    paintThumb(el.querySelector('.thumb'),m);g.appendChild(el);io.observe(el)}
+  $('#status').textContent=`${list.length} shown of ${MOBS.length}`}
+function tally(){const n={};for(const k in SETS)n[k]=0;let any=0,fut=0;for(const id in picks){const s=setsOf(id);if(s.length)any++;if(futureOf(id))fut++;for(const k of s)if(k in n)n[k]++}
+  $('#tally').innerHTML=`<button type="button" class="${setFilter?'':'on'}" data-f="">All picked <b>${any}</b></button>`+Object.entries(SETS).map(([k,v])=>`<button type="button" class="${setFilter===k?'on':''}" data-f="${k}"><i style="background:var(--s-${k})"></i>${v} <b>${n[k]}</b></button>`).join('')
+    +`<button type="button" class="${setFilter==='future'?'on':''}" data-f="future"><i style="background:var(--future)"></i>Future dungeon <b>${fut}</b></button>`}
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.chip');const card=e.target.closest('.card');if(!card)return;
+  if(c){c.dataset.future?toggleFuture(card.dataset.id):toggle(card.dataset.id,c.dataset.set);return}if(e.target.closest('.thumb'))openModal(card.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('thumb'))openModal(e.target.closest('.card').dataset.id)});
+$('#tally').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setFilter=b.dataset.f;tally();render()});
+let rt;['q','fmod','fstate'].forEach(i=>$('#'+i).addEventListener('input',()=>{clearTimeout(rt);rt=setTimeout(render,150)}));
+
+// ---------- the turntable ----------
+let MR,mraf,mv={};
+async function openModal(id){const m=MOBS.find(x=>x.id===id);if(!m||!m.geo)return;$('#modal').hidden=false;$('#mname').textContent=m.name;$('#msrc').textContent=m.mod+' · '+(m.src||'');
+  if(!MR){MR=new THREE.WebGLRenderer({canvas:$('#mcv'),antialias:true,alpha:true});MR.outputEncoding=THREE.sRGBEncoding}
+  const cam=new THREE.PerspectiveCamera(30,1,.05,400);const s=await scene(m);mv={yaw:.6,pitch:.3,zoom:1,drag:false};
+  cancelAnimationFrame(mraf);(function loop(){mraf=requestAnimationFrame(loop);if(!mv.drag)mv.yaw+=.004;placeCam(cam,s.c,s.r,mv.yaw,mv.pitch,mv.zoom);MR.render(s.sc,cam)})()}
+const cv=$('#mcv');cv.addEventListener('pointerdown',e=>{mv.drag=true;mv.x=e.clientX;mv.y=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!mv.drag)return;mv.yaw-=(e.clientX-mv.x)*.01;mv.pitch=Math.max(-1.2,Math.min(1.2,mv.pitch+(e.clientY-mv.y)*.01));mv.x=e.clientX;mv.y=e.clientY});
+cv.addEventListener('pointerup',()=>mv.drag=false);cv.addEventListener('wheel',e=>{e.preventDefault();mv.zoom=Math.max(.4,Math.min(4,mv.zoom*(e.deltaY<0?1.1:.9)))},{passive:false});
+function closeModal(){$('#modal').hidden=true;cancelAnimationFrame(mraf)}
+$('#mclose').addEventListener('click',closeModal);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// ---------- boot ----------
+(async()=>{tally();
+  try{const man=await (await fetch('manifest.json')).json();const sel=$('#fmod');
+    for(const b of man.bundles){const o=document.createElement('option');o.value=b.mod;o.textContent=`${b.mod.replace(/\.jar$/,'')} (${b.count})`;sel.appendChild(o)}
+    for(const b of man.bundles){try{const list=await (await fetch(b.key+'.json')).json();for(const m of list){m.mod=b.mod;MOBS.push(m)}}catch(e){}
+      $('#status').textContent=`Loading models… ${MOBS.length}`}
+  }catch(e){$('#status').textContent='The model list did not load. Reload the page.';return}
+  render();
+  try{const claudeDb=window.claude&&await window.claude.use('db');db=claudeDb||null}catch(e){db=null}
+  try{for(const [id,v] of JSON.parse(localStorage.getItem(BACKUP)||'[]'))if(v&&Array.isArray(v.sets)){pending.set(id,v);picks[id]=v}}catch(e){}   // picks a past visit could not send
+  if(!db){saveState();$('#warn').hidden=false;$('#warn').textContent='Picks cannot be saved here: the page could not reach its store. Open it on claude.ai while signed in.';return}
+  saveState();flush();
+  db.collection('picks').onSnapshot(snap=>{picks={};for(const d of snap.docs){const v=d.data();if(v&&Array.isArray(v.sets))picks[d.id]={sets:v.sets,future:!!v.future}}
+      for(const [id,v] of pending)picks[id]=v;tally();
+      document.querySelectorAll('.card').forEach(el=>renderCard(el.dataset.id))},
+    e=>{$('#warn').hidden=false;$('#warn').textContent='Saved choices could not be read ('+(e&&e.code||'error')+'). Reload the page.'});
+})();
+</script>
