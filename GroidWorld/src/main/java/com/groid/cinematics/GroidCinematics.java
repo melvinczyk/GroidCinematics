@@ -123,7 +123,7 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("vzling")) com.groid.cinematics.compat.vzling.wraith.WraithCompat.init(bus);           // the Ancient Wraith (ported from Anka Mobs; docs/THIRD_PARTY.md)
         if (ModList.get().isLoaded("dungeonnowloading")) com.groid.cinematics.compat.dnl.DnlCompat.init(bus);
         if (ModList.get().isLoaded("block_factorys_bosses")) com.groid.cinematics.compat.bfb.BfbCompat.init(bus);
-        if (ModList.get().isLoaded("simplyswords")) com.groid.cinematics.compat.simplyswords.SimplySwordsCompat.init();
+        if (ModList.get().isLoaded("simplyswords")) com.groid.cinematics.compat.simplyswords.SimplySwordsCompat.init(bus);
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.helvar.host.HostMobs.init(bus);
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.openhand.HandMobs.init(bus);
         if (ModList.get().isLoaded("illageandspillage")) com.groid.cinematics.compat.illage.IllageCompat.init(bus);
