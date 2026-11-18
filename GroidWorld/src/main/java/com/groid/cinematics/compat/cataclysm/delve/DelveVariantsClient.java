@@ -28,8 +28,24 @@ final class DelveVariantsClient {
             }
         });
         e.registerEntityRenderer(DelveVariants.CONTAINMENT_PROWLER.get(), ctx -> new The_Prowler_Renderer(ctx) {
+            {   // its lava glow runs acid green: Cataclysm's own glow layer swapped for one on our recoloured copy
+                layers.removeIf(l -> l instanceof com.github.L_Ender.cataclysm.client.render.layer.The_Prowler_Layer);
+                net.minecraft.client.renderer.RenderType glow = net.minecraft.client.renderer.RenderType.eyes(VariantTypes.skin("containment_prowler_layer"));
+                addLayer(new net.minecraft.client.renderer.entity.layers.EyesLayer<>(this) {
+                    @Override
+                    public net.minecraft.client.renderer.RenderType renderType() {
+                        return glow;
+                    }
+                });
+            }
+
             @Override
             public ResourceLocation getTextureLocation(The_Prowler_Entity mob) {
+                return VariantTypes.skin("containment_prowler");
+            }
+
+            @Override
+            public ResourceLocation getGrowingTexture(The_Prowler_Entity mob, int stage) {
                 return VariantTypes.skin("containment_prowler");
             }
         });

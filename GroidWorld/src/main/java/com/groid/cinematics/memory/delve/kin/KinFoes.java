@@ -60,6 +60,7 @@ public final class KinFoes {
     public static final RegistryObject<EntityType<FalloutFly>> FALLOUT_FLY = add("fallout_fly", FalloutFly::new, 0.8f, 0.7f, FalloutFly::attributes);
     public static final RegistryObject<EntityType<SulfurShellback>> SULFUR_SHELLBACK = add("sulfur_shellback", SulfurShellback::new, 1.2f, 1.6f, SulfurShellback::attributes);
     public static final RegistryObject<EntityType<FalloutIncarnation>> FALLOUT_INCARNATION = add("fallout_incarnation", FalloutIncarnation::new, 1.6f, 4.0f, FalloutIncarnation::attributes);
+    public static final RegistryObject<EntityType<SumpWyrm>> SUMP_WYRM = add("sump_wyrm", SumpWyrm::new, 2.2f, 5.0f, SumpWyrm::attributes);
 
     // ---- the Cursed Tomb ----
     public static final RegistryObject<EntityType<SarcophagusBearer>> SARCOPHAGUS_BEARER = add("sarcophagus_bearer", SarcophagusBearer::new, 0.9f, 2.1f, SarcophagusBearer::attributes);
@@ -86,6 +87,7 @@ public final class KinFoes {
     // ---- the Toxic Caves, round three ----
     public static final RegistryObject<EntityType<RadTick>> RAD_TICK = add("rad_tick", RadTick::new, 0.6f, 0.45f, RadTick::attributes);
     public static final RegistryObject<EntityType<SludgeToad>> SLUDGE_TOAD = add("sludge_toad", SludgeToad::new, 0.9f, 0.8f, SludgeToad::attributes);
+    public static final RegistryObject<EntityType<Quillback>> QUILLBACK = add("quillback", Quillback::new, 1.0f, 0.9f, Quillback::attributes);
     public static final RegistryObject<EntityType<IsotopeBeetle>> ISOTOPE_BEETLE = add("isotope_beetle", IsotopeBeetle::new, 1.1f, 1.0f, IsotopeBeetle::attributes);
 
     // ---- the Stone Labyrinth ----
