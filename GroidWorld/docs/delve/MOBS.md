@@ -431,3 +431,25 @@ counting planes closer than 0.15 (a card 0.01 in front of a face flickers in gam
 The redesigned minibosses went into the game: Fallout Incarnation's geo carries its acid sac and shoulder growths; the Blighted Executioner and the
 Containment Prowler are Java-model hosts, so only their skins change (cropped to the host's atlas: added cubes such as the Prowler's drums do
 not render on a Java host), and the Prowler's lava glow layer is swapped for a recoloured acid one (`containment_prowler_layer.png`).
+
+## Every set's variant minibosses, redesigned (0.284.0)
+
+The eleven hue-shift placeholders are real variants now (`tools/kin_models.py`, the section of that name), each the host's own paint laid on
+its set's ramps plus parts added from real blocks, drawn in game by `VariantAddonLayer` (the parts' cubes walk the host's live bones; export
+with `python3 tools/variant_addons.py <id>`, which also writes the skin cropped to the host's atlas):
+
+| variant | host | set | added |
+|---|---|---|---|
+| Rime Executioner | Immortal Executioner | Frozen | packed-ice pauldron spurs, blue-ice icicles down the back, a rune heart |
+| Tesla Executioner | Immortal Executioner | Magnetic | two lightning-rod masts, copper coils, a tesla core |
+| Soul Executioner | Immortal Executioner | Sanctum | a soul-soil reliquary with a soul flame, bone spurs, a soul heart |
+| Mummified Aptrgangr | Aptrgangr | Tomb | lapis-and-gold nemes, gold scarab, linen arm wraps |
+| Mossbound Aptrgangr | Aptrgangr | Stone Labyrinth | moss on pauldrons and helmet, a mossy-brick slab |
+| Barrow Aptrgangr | Aptrgangr | Draugr | a carved deepslate barrow stone with a rune, bone horns |
+| Petrified Gladiator | Kobolediator | Stone Labyrinth | chiseled-brick pauldrons, cracked slabs and moss on the back |
+| Lodestone Gladiator | Kobolediator | Magnetic | a scarlet and an azure pole pauldron, a galena-brick yoke |
+| Sculkbound Gladiator | Kobolediator | Archaion | sculk on shoulders and back, lit sensor tendrils |
+| Brazen Prowler | The Prowler | Asterion | bronze bull horns, a gold shield plate (forge glow kept) |
+| Brass Prowler | The Prowler | Dwemer | two copper steam stacks, a gear housing (furnace glow kept) |
+
+Glow on added parts is lit (eyes pass). The Prowler variants keep Cataclysm's orange glow layer (fits bronze and brass).

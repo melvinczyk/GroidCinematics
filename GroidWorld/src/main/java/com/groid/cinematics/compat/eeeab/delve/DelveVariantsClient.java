@@ -12,18 +12,30 @@ final class DelveVariantsClient {
 
     static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(DelveVariants.TESLA_EXECUTIONER.get(), ctx -> new RenderImmortalExecutioner(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "tesla_executioner", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(EntityImmortalExecutioner mob) {
                 return VariantTypes.skin("tesla_executioner");
             }
         });
         e.registerEntityRenderer(DelveVariants.SOUL_EXECUTIONER.get(), ctx -> new RenderImmortalExecutioner(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "soul_executioner", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(EntityImmortalExecutioner mob) {
                 return VariantTypes.skin("soul_executioner");
             }
         });
         e.registerEntityRenderer(DelveVariants.RIME_EXECUTIONER.get(), ctx -> new RenderImmortalExecutioner(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "rime_executioner", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(EntityImmortalExecutioner mob) {
                 return VariantTypes.skin("rime_executioner");

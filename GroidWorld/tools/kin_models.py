@@ -1154,3 +1154,202 @@ MODELS['blighted_executioner'] = blighted_executioner
 HOST['blighted_executioner'] = 'executioner'
 MODELS['fallout_incarnation'] = fallout_incarnation
 HOST['fallout_incarnation'] = 'incarnation'
+
+
+# ================================================================ Every set's variant minibosses, redesigned (0.283) ================================================================
+# The ten hue-shift placeholders on the Prowler, Executioner, Aptrgangr and Kobolediator, rebuilt the way the Toxic pair was: the host's own
+# paint on the set's designed ramps, and parts added from real blocks or the host's own faces (drawn in game by VariantAddonLayer).
+
+def _set_materials():
+    import variant_kit as VK
+    mc = lambda n: ('mc', 'assets/minecraft/textures/block/%s.png' % n)
+    for n in ('packed_ice', 'blue_ice', 'moss_block', 'mossy_stone_bricks', 'chiseled_stone_bricks', 'cracked_stone_bricks', 'sculk',
+              'deepslate_tiles', 'polished_blackstone_bricks', 'soul_soil', 'bone_block_side', 'copper_block', 'exposed_copper', 'iron_block',
+              'raw_gold_block', 'chiseled_deepslate', 'calcite', 'tuff', 'stone_bricks'):
+        VK.BLOCKS.setdefault(n, mc(n))
+    for k in ('glacier', 'granite', 'deepslate', 'tesla', 'soulfire', 'rune', 'molten', 'amber', 'mazesteel', 'hide', 'brick'):
+        VK.PALETTES.setdefault(k, VK.RAMPS[k])
+    VK.PALETTES.setdefault('moss', [(14, 22, 12), (24, 38, 18), (38, 58, 24), (56, 80, 30), (78, 104, 38), (104, 128, 50), (134, 152, 66), (166, 176, 90)])
+    VK.PALETTES.setdefault('sculk', [(4, 14, 22), (8, 26, 36), (12, 42, 52), (18, 62, 72), (30, 92, 98), (52, 128, 126), (88, 168, 156), (140, 210, 196)])
+    VK.PALETTES.setdefault('gilt', [(52, 26, 14), (92, 50, 18), (138, 84, 22), (182, 122, 30), (218, 162, 44), (238, 198, 72), (250, 226, 120), (254, 244, 180)])
+
+
+SAT = lambda c: max(c) - min(c)
+LIGHT = lambda c: min(c) > 115 and SAT(c) < 50
+ORANGE = lambda c: c[0] > 150 and c[0] > c[2] + 60
+GLINT = lambda c: c[2] > c[0] + 25 and c[2] > 110
+GOLD = lambda c: c[0] > 120 and c[0] > c[2] + 45 and c[1] > c[2] + 15
+ANY = lambda c: True
+
+
+def _exe(paints, parts):
+    hosts(); _set_materials()
+    import flatfix
+    v = Variant('executioner', rows=96)
+    parts(v)
+    v.recolor(paints, keep=0.25, include_added=True)
+    flatfix.fix_all(v)
+    return v
+
+
+def rime_executioner():
+    """Rime Executioner (Frozen): bone frosted to glacier white, armour rime-dark iron, its blue glints a cold rune light; packed-ice spurs on
+    the pauldrons, a crown of blue-ice icicles down its back and a frozen rune heart."""
+    def parts(v):
+        v.pair('leftArmor', 'rightArmor', [-13, 37, -2], [3, 7, 3], 'blk/packed_ice')
+        v.pair('leftArmor', 'rightArmor', [-10, 38, 2], [2, 5, 2], 'blk/packed_ice')
+        for i, x in enumerate((-5, -1.5, 2)):
+            v.cube('body', [x, 26 + (i % 2) * 2, 4.5], [3, 9 - (i % 2) * 2, 3], 'blk/blue_ice')
+        v.cube('body', [-2.5, 30, -8.2], [5, 5, 1.6], 'rune/lens')
+    return _exe([(None, GLINT, 'rune'), (None, LIGHT, 'glacier'), (None, ANY, 'iron_hs')], parts)
+
+
+def tesla_executioner():
+    """Tesla Executioner (Magnetic): armour to galena, bone to steel, glints to arc light; two lightning-rod masts on its back, copper coils
+    on the pauldrons and a lit tesla core."""
+    def parts(v):
+        v.cube('body', [-5.5, 26, 4.5], [2, 18, 2], 'blk/lightning_rod')
+        v.cube('body', [3.5, 26, 4.5], [2, 18, 2], 'blk/lightning_rod')
+        v.cube('body', [-6, 25, 4], [12, 3, 3], 'blk/copper_block')
+        v.pair('leftArmor', 'rightArmor', [-12.5, 36.5, -2.5], [3, 4, 4], 'blk/exposed_copper')
+        v.cube('body', [-3, 30, -8.2], [6, 6, 1.6], 'tesla/lens')
+    return _exe([(None, GLINT, 'tesla'), (None, LIGHT, 'steel_hs'), (None, ANY, 'galena_hs')], parts)
+
+
+def soul_executioner():
+    """Soul Executioner (Sanctum): bone ashen, armour a soot shroud, glints soul fire; a soul-soil reliquary on its back with a soul flame in
+    it, bone spurs on the pauldrons, a soul heart."""
+    def parts(v):
+        v.cube('body', [-4, 26, 4.5], [8, 10, 5], 'blk/soul_soil')
+        v.cube('body', [-2.5, 28, 9.4], [5, 6, 0.4], 'soulfire/lens')
+        v.pair('leftArmor', 'rightArmor', [-13, 37, -1.5], [2, 7, 2], 'blk/bone_block_side')
+        v.cube('body', [-3, 30, -8.2], [6, 6, 1.6], 'soulfire/lens')
+    return _exe([(None, GLINT, 'soulfire'), (None, LIGHT, 'bone_hs'), (None, ANY, 'shroud_hs')], parts)
+
+
+def _apt(paints, parts):
+    hosts(); _set_materials()
+    import flatfix
+    v = Variant('aptrgangr', rows=96)
+    parts(v)
+    v.recolor(paints, keep=0.25, include_added=True)
+    flatfix.fix_all(v)
+    return v
+
+
+ARMOR = ('armor', 'helmet', 'chestplate', 'axe', 'emblem', 'belt')
+
+
+def _by_bone(armor, cloth, flesh, eyes=None):
+    r = [(None, lambda c: SAT(c) > 60 and max(c) > 150, eyes)]       # its lit eyes and gems
+    r += [(b, ANY, armor) for b in ARMOR] + [('cloth', ANY, cloth)] + [(None, ANY, flesh)]
+    return r
+
+
+def mummified_aptrgangr():
+    """Mummified Aptrgangr (Tomb): armour gilded, cloth to grave linen, the body bound in sand-dry wraps; a lapis-and-gold nemes over the
+    helmet, a gold scarab on the chestplate, linen wraps on the arms."""
+    def parts(v):
+        v.cube('helmet', [-6, 44, -1], [12, 9, 3], 'blk/lapis')
+        v.cube('helmet', [-6.5, 52, -1.5], [13, 2, 4], 'blk/gold')
+        v.cube('chestplate', [-3, 28, -8.8], [6, 5, 1], 'blk/gold')
+        v.pair('l_arm', 'r_arm', [-17.5, 27, -4.5], [9, 3, 9], 'blk/linen')
+    return _apt(_by_bone('gilt', 'grave_linen', 'sand_shell', 'amber'), parts)
+
+
+def mossbound_aptrgangr():
+    """Mossbound Aptrgangr (Stone Labyrinth): armour weathered granite, cloth gone to moss, its body mossed over; moss heaped on the
+    pauldrons and helmet, a mossy-brick shoulder slab."""
+    def parts(v):
+        v.pair('l_arm_armor', 'r_arm_armor', [-25, 39.5, -6], [10, 3, 10], 'blk/moss_block')
+        v.cube('helmet', [-5, 54, -7], [10, 2, 7], 'blk/moss_block')
+        v.cube('chestplate', [-8, 33, 4], [16, 5, 3], 'blk/mossy_stone_bricks')
+    return _apt(_by_bone('granite', 'moss', 'moss', 'vein_glow'), parts)
+
+
+def barrow_aptrgangr():
+    """Barrow Aptrgangr (Draugr): armour black barrow iron, cloth old hide, its body grave-grey, its eyes rune-lit; a carved barrow-stone slab
+    across its back, bone horns on the helmet."""
+    def parts(v):
+        v.cube('chest', [-7, 24, 6], [14, 12, 3], 'blk/chiseled_deepslate')
+        v.cube('chest', [-2, 27, 8.8], [4, 6, 0.4], 'rune/lens')
+        v.pair('helmet', 'helmet', [-11.5, 49, -5], [3, 7, 3], 'blk/bone_block_side')
+    return _apt(_by_bone('iron_hs', 'leather_hs', 'deepslate_hs', 'rune'), parts)
+
+
+def _kob(paints, parts):
+    hosts(); _set_materials()
+    import flatfix
+    v = Variant('kobolediator', rows=96)
+    parts(v)
+    v.recolor(paints, keep=0.25, include_added=True)
+    flatfix.fix_all(v)
+    return v
+
+
+def petrified_gladiator():
+    """Petrified Gladiator (Stone Labyrinth): bone turned to granite, its gold to weathered bronze-stone; chiseled-brick pauldrons and
+    cracked slabs grown on its back, moss in the seams."""
+    def parts(v):
+        v.pair('left_shoulder', 'right_shoulder', [-27, 58, -6], [12, 4, 12], 'blk/chiseled_stone_bricks')
+        v.cube('body', [-8, 44, 9], [16, 10, 4], 'blk/cracked_stone_bricks')
+        v.cube('body', [-8.5, 53, 8.5], [17, 2, 5], 'blk/moss_block')
+    return _kob([(None, GOLD, 'mazesteel'), (None, LIGHT, 'granite'), (None, ANY, 'deepslate')], parts)
+
+
+def lodestone_gladiator():
+    """Lodestone Gladiator (Magnetic): bone to galena, its gold to iron; a scarlet pole on one shoulder and an azure one on the other, a
+    galena-brick yoke across its back."""
+    def parts(v):
+        v.cube('left_shoulder', [-27, 58, -6], [12, 4, 12], 'scarlet_hs')
+        v.cube('right_shoulder', [15, 58, -6], [12, 4, 12], 'azure_hs')
+        v.cube('body', [-10, 46, 9], [20, 6, 4], 'blk/galena_bricks')
+    return _kob([(None, GOLD, 'iron_hs'), (None, LIGHT, 'galena_hs'), (None, ANY, 'deepslate_hs')], parts)
+
+
+def sculkbound_gladiator():
+    """Sculkbound Gladiator (Archaion): bone to deepslate, its gold to dulled steel, its dark parts overgrown teal; sculk heaped on the
+    shoulders and back with lit sensor tendrils."""
+    def parts(v):
+        v.pair('left_shoulder', 'right_shoulder', [-26, 58, -5], [10, 3, 10], 'blk/sculk')
+        v.cube('body', [-7, 42, 9], [14, 12, 3], 'blk/sculk')
+        v.pair('body', 'body', [-5, 54, 9], [2, 7, 2], 'soulfire/lens')
+    return _kob([(None, GOLD, 'steel_hs'), (None, LIGHT, 'deepslate_hs'), (None, ANY, 'sculk')], parts)
+
+
+def _prow(paints, parts):
+    hosts(); _set_materials(); ac_host('prowler')
+    import flatfix
+    v = Variant('ac_prowler', rows=96, width=256)
+    parts(v)
+    v.recolor(paints, keep=0.25, include_added=True)
+    flatfix.fix_all(v)
+    return v
+
+
+def brazen_prowler():
+    """Brazen Prowler (Asterion): the labyrinth's bronze war engine: steel to bronze, iron to brick-dark; bull horns on its chest, a bronze
+    shield plate on its back, its forge glow kept."""
+    def parts(v):
+        v.pair('upperbody', 'upperbody', [6, 36, -11], [6, 3, 3], 'bronze_hs@chestplate')
+        v.pair('upperbody', 'upperbody', [11, 38, -11], [2, 6, 2], 'blk/bone_block_side')
+        v.cube('upperbody', [-8, 24, 11], [16, 14, 2], 'blk/raw_gold_block')
+    return _prow([(None, ORANGE, None), (None, lambda c: min(c) > 110, 'bronze_hs'), (None, ANY, 'brick_hs')], parts)
+
+
+def brass_prowler():
+    """Brass Prowler (Dwemer): Dwemer brass and dark steel; two steam stacks and a copper gear housing on its back, its furnace glow kept."""
+    def parts(v):
+        v.pair('upperbody', 'upperbody', [3, 30, 11], [4, 16, 4], 'blk/copper_block')
+        v.pair('upperbody', 'upperbody', [2.5, 45, 10.5], [5, 2, 5], 'blk/iron_block')
+        v.cube('upperbody', [-3, 23, 11], [6, 8, 4], 'blk/exposed_copper')
+    return _prow([(None, ORANGE, None), (None, lambda c: min(c) > 110, 'brass_hs'), (None, ANY, 'steel_hs')], parts)
+
+
+for _f in (rime_executioner, tesla_executioner, soul_executioner, mummified_aptrgangr, mossbound_aptrgangr, barrow_aptrgangr,
+           petrified_gladiator, lodestone_gladiator, sculkbound_gladiator, brazen_prowler, brass_prowler):
+    MODELS[_f.__name__] = _f
+HOST.update({n: 'executioner' for n in ('rime_executioner', 'tesla_executioner', 'soul_executioner')})
+HOST.update({n: 'aptrgangr' for n in ('mummified_aptrgangr', 'mossbound_aptrgangr', 'barrow_aptrgangr')})
+HOST.update({n: 'kobolediator' for n in ('petrified_gladiator', 'lodestone_gladiator', 'sculkbound_gladiator')})
+HOST.update({n: 'ac_prowler' for n in ('brazen_prowler', 'brass_prowler')})
