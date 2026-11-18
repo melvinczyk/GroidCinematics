@@ -117,20 +117,32 @@ Each calamity pays **both**: a **Prime** gem of its element (top purity, fusable
 Eight unique gems are Fallen's Cataclysm boss gems, repurposed: they no longer drop from the Cataclysm bosses (the fork removes their loot modifiers) and are re-themed to the calamity they are given to,
 keeping their art and a bonus that fits it. Twelve more come from the dead Iron's Spellbooks and Celestisynth gem art, re-themed.
 
-| Calamity | Unique gem (from) | Fits because |
-|---|---|---|
-| Vissiyah | Infernal Overlord | blazing brand, permanent fire |
-| Titanoserpant | Howling Storm | wetness, speed, storm sea |
-| Kraken | Ruler of the Abyss | abyssal curse and fear |
-| Grugantuar | Void Guardian | toughness, knockback resistance |
-| Anguirus | Withered Sentinel | armor, damage reduction, shell |
-| Kinghog | Guardian of Hell | monstrous, damage reduction, health |
-| Caligan | Blood Tyrant | bone fracture, stun, all stats |
-| Dragan | Fallen Warrior | cold damage, dodge, current-health damage |
+| Calamity | Unique gem (renamed) | Source gem and art | Fits because |
+|---|---|---|---|
+| Vissiyah | Brood Ember of Vissiyah | Infernal Overlord | blazing brand, permanent fire |
+| Titanoserpant | Coil-Storm Pearl | Howling Storm | wetness, speed, storm sea |
+| Kraken | Kraken's Ink Stone | Ruler of the Abyss | abyssal curse and fear |
+| Grugantuar | Grugantuar Core | Void Guardian | toughness, knockback resistance |
+| Anguirus | Amethyst Shellheart | Withered Sentinel | armor, damage reduction, shell |
+| Kinghog | Blackstone Heart of Kinghog | Guardian of Hell | monstrous, damage reduction, health |
+| Caligan | Fossil Marrow of Caligan | Blood Tyrant | bone fracture, stun, all stats |
+| Dragan | Dragan's Saberstone | Fallen Warrior | cold damage, dodge, current-health damage |
+| Lucimus | Starfall Core of Lucimus | Divine Stone | Holy, the star |
+| Nostarion | Blossom Singularity | Nyxite Crystal | cherry grove, black hole |
+| Nectra | Royal Honeycomb | Verdanite Shard | honey and mana, the swarm |
+| Nectra (fish) | Nectra's Royal Pearl | Abyssal Pearl | the sea form |
+| Titano Salmon | Tidal Heart of the Salmon | Thunderheart Fragment | geysers, tidal wall |
+| Skewdan | Skewdan's Watching Eye | Voidmancer's Eye | (Skewdan's own kit to confirm) |
+| Grumpzilla | Sculk Resonator | Power Eldritch | sculk, sonic roar |
+| Anglopine | Lure Amber of Anglopine | Emberheart Shard | lure, quills, sand |
+| King Gumborah | Gumdrop Core of Gumborah | Spell General | gum, three colours |
+| Jet Oxuwar | Afterburner Core of Oxuwar | Spell Fire | rockets, afterburner |
+| King (Antarchy) | Sovereign's Frostvein | Frostvein Crystal | frost and fire crown |
+| Queen (Antarchy) | Queen's Tear | Hemolith Shard | her tears, the hive |
 
-The other twelve (Lucimus, Nostarion, Nectra, Nectra (fish), Titano Salmon, Skewdan, Grumpzilla, Anglopine, King Gumborah, Jet Oxuwar, King and Queen of Antarchy) take re-themed dead-pool art:
-the assignment and each bonus are still to design (Lucimus is the natural home for the Holy element). The mapping above is the proposer's; the owner's "two pairs of Cataclysm boss gems" may mean
-Apotheotic Additions' separate Cataclysm gems, which stay for the Cataclysm bosses.
+The first eight are Fallen's Cataclysm boss gems; the other twelve are the dead Iron's Spellbooks and Celestisynth gems, kept for their art (matched by colour and theme). **Renamed in the fork**
+(lang only, commit `8912a0b`). **Not done:** the twelve dead-pool gems still carry their original conditions (Iron's Spellbooks and Additional Attributes), so they do not load; each needs its
+conditions removed and a bonus rewritten from what this pack has (list to be shown first). The Cataclysm bosses' own gems from Apotheotic Additions (Ignis, Leviathan and others) are untouched.
 
 ### Fusion Altar
 
