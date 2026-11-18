@@ -10626,7 +10626,7 @@
 2	barroth.animation.json
 2	barroth.geo.json
 1	barrow
-2	barrow_aptrgangr
+3	barrow_aptrgangr
 1	barrow_line
 1	bars
 1	bartle
@@ -11323,7 +11323,7 @@
 2	branch_share
 3	branches
 7	brand
-2	brass_prowler
+3	brass_prowler
 4	brass_roller
 6	brave
 1	brave_ambient
@@ -11331,7 +11331,7 @@
 1	brave_hurt
 1	brave_jump
 1	brawlers
-2	brazen_prowler
+3	brazen_prowler
 1	brazier_fire
 1	brb
 1	brb afk
@@ -19372,7 +19372,7 @@
 1	lod_step
 1	lod_warn_archaics
 1	lodestone_battery
-2	lodestone_gladiator
+3	lodestone_gladiator
 2	lodestone_maneater
 2	lodestone_shulker
 1	log
@@ -20757,7 +20757,7 @@
 1	moss_block
 1	moss_coat
 1	moss_python
-2	mossbound_aptrgangr
+3	mossbound_aptrgangr
 1	mossiness
 1	mossy_ancient_stone
 1	most
@@ -20816,7 +20816,7 @@
 2	multiply_total
 1	multishot
 1	multishot_enchantable
-2	mummified_aptrgangr
+3	mummified_aptrgangr
 1	mummified_caligan
 1	mummy-awake
 1	mummy_spawn
@@ -21928,7 +21928,7 @@
 10	pet
 1	petal
 1	petals
-2	petrified_gladiator
+3	petrified_gladiator
 2	ph
 7	phantom
 1	phantom_bloom
@@ -23018,7 +23018,7 @@
 1	rim_
 1	rime_cloak
 1	rime_crystal
-2	rime_executioner
+3	rime_executioner
 10	ring
 1	ring (x power)
 1	ring_%d
@@ -23461,7 +23461,7 @@
 1	sculk_eruption
 2	sculk_hand
 2	sculk_mound
-2	sculkbound_gladiator
+3	sculkbound_gladiator
 1	scum
 15	scylla
 1	scylla_death
@@ -24394,7 +24394,7 @@
 1	soul_clone
 3	soul_dimmed
 1	soul_drawn
-2	soul_executioner
+3	soul_executioner
 2	soul_explosion
 2	soul_explosion_red
 1	soul_fire_flame
@@ -25513,7 +25513,7 @@
 1	terrible
 5	tesla
 1	tesla_burst,homing_missiles,grab_slam,energy_shield
-2	tesla_executioner
+3	tesla_executioner
 3	test
 2	test_bonus
 1	tetsu_wa_hitbox
