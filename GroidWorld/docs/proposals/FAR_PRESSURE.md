@@ -1,6 +1,6 @@
 # Far Pressure: making the far lands dangerous, fair and worth the trip
 
-Draft, 2026-11-14. Design only; nothing here is built. Companions: `POST_AZAZEL.md` (tiers, orbs, the trip), `BEAST_ECOLOGY.md` (dens, calamities, cracks),
+Draft, 2026-11-14. Design; **the border, its look and the stat cap are built (0.283.0, section 9)**, the rest is not. Companions: `POST_AZAZEL.md` (tiers, orbs, the trip), `BEAST_ECOLOGY.md` (dens, calamities, cracks),
 `../delve/MEMORY_HALL.md` (the Duel clamp this reuses), `../DAMAGE_CAPS.md`.
 
 ## 0. The problem, from the pack's own files
@@ -138,3 +138,21 @@ Thirty per beast across 51 beasts is about 1,500 clips; that is not the goal, bu
 
 Reuse `memory/Duel` clamp and `DuelMath` for the zone clamp; the `core/caps/DamageCaps` `setHealth` mixin as the backstop; Auto Leveling is switched off past the border by a per-mob override;
 a new behavior pool alongside `ecology/Temper`; the Revenant and grave belong in `ecology/` or `boss/`.
+
+## 9. Built: the border, the warp and the stat cap (0.283.0, 2026-11-18)
+
+Package `farland/` (`FarMath` pure and unit tested, `FarPressure` server, `client/FarClient|FarVeil|FarWarp`).
+
+- **Border.** A *square* at `farBorderOverworld` (25,000, `groidcinematics-common.toml` group `far`; the larger of |x| and |z|), Overworld only; `farBorder` turns it all off.
+  The server sends the player `CineNetwork.FarBorder(dist, ramp)` when it changes (0 = none in this level); everything else the client works out from its own position.
+  Orbs still use the *circle* `orbFarOverworld`; the two settings are separate on purpose.
+- **Look.** `FarVeil` draws four walls (non-solid, you walk through) right after the weather, depth-tested, with the core shader `far_veil`: a violet membrane of domain-warped noise,
+  rifts of cold light crawling through it, curtains rising up it, a slow swell. They fade with distance and can be seen from 320 blocks. Particles along the wall (`FarClient`): witch and dragon-breath motes,
+  end rods, reverse-portal and spark arcs drawn into the wall; a portal hum near it.
+- **Warp.** `FarWarp` runs `shaders/post/far_warp.json` after the world (the hud stays clean): a rippling, swelling lens, split colour, a cold violet grade and vignette, from 220 blocks out, full on
+  the border, easing to a faint ripple 160 blocks inside; camera roll/shake and an FOV breath; a flash plus a sound when the border is crossed either way.
+- **Cap.** `FarPressure` (twice a second, per player): a transient MULTIPLY_TOTAL modifier per attribute, eased in over `farRampBlocks` (2,000) before the border, full past it, gone on leaving.
+  `config/groidcinematics-far.json` (written on first use, re-read when it changes): `hard_ceiling` (crit, lifesteal, healing, pierce, shred, dodge, fire/cold, attack speed, overheal, ghost health, current-HP damage)
+  and `soft_curve` (attack damage knee 400 span 400, armor knee 400 span 300: never past knee + span, gear still ordered). Gear is never changed. Action bar says when it binds and releases.
+- **Not done:** Auto Leveling is still on past the border (far mobs are still 15x damage sponges: turn it off past the border next, or the cap makes players weaker against them), max health is not capped,
+  Nether and End borders, rings, the Revenant, Far-only behaviours.

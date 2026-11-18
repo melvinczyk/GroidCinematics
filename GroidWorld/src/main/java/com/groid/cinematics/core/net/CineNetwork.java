@@ -117,6 +117,10 @@ public final class CineNetwork {
             b.writeVarInt(m.ticks());
         }, b -> new WeaponCd(b.readUtf(), b.readByte(), b.readVarInt()), WeaponCd::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(28, SealBoxes.class, (m, b) -> b.writeVarIntArray(m.boxes()), b -> new SealBoxes(b.readVarIntArray()), SealBoxes::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(73, FarBorder.class, (m, b) -> {
+            b.writeVarInt(m.dist());
+            b.writeVarInt(m.ramp());
+        }, b -> new FarBorder(b.readVarInt(), b.readVarInt()), FarBorder::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(29, ConfigData.class, (m, b) -> {
             b.writeBoolean(m.canEdit());
             b.writeVarInt(m.entries().size());
@@ -733,6 +737,14 @@ public final class CineNetwork {
     public record SealBoxes(int[] boxes) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.compat.azazel.client.SealVeil.set(boxes)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The receiver's far border: its distance from the origin on the square norm (0: this level has none) and how many blocks before it the cap fades in. The client draws the border and the warp. */
+    public record FarBorder(int dist, int ramp) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.farland.client.FarClient.set(dist, ramp)));
             ctx.get().setPacketHandled(true);
         }
     }
