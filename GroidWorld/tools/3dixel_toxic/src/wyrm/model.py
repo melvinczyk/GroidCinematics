@@ -1,5 +1,5 @@
-"""Sump Wyrm: huge ringed waste-worm reared out of its coil. Rings of black plate with glowing joints, flank vents, a back of spikes,
-rusted containment collars, a lamprey maw. Faces +z (head toward the viewer's default camera)."""
+"""Sump Wyrm: huge ringed waste-worm, a column bursting out of the floor (the tail stays buried, as Bosses Rise's sandworm). Rings of black
+plate with glowing joints, flank vents, a back of spikes, rusted containment collars, a lamprey maw. Faces +z."""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -25,8 +25,7 @@ def catmull(pts, per=24):
     return np.array(out)
 
 
-PATH = [(-120, 0, -130), (-92, 0, -96), (-52, 0, -86), (-14, 0, -108), (30, 0, -104), (66, 0, -66), (72, 0, -14), (52, 0, 34), (12, 0, 52),
-        (-10, 8, 62), (-16, 40, 80), (-12, 84, 100), (-4, 126, 120), (0, 156, 146), (0, 168, 178)]
+PATH = [(0, -80, 0), (0, -20, 0), (0, 40, 0), (0, 100, 4), (0, 150, 16), (0, 184, 40), (0, 200, 70), (0, 204, 100)]
 LINE = catmull(PATH)
 SEG = np.linalg.norm(np.diff(LINE, axis=0), axis=1)
 CUM = np.concatenate([[0], np.cumsum(SEG)])
@@ -151,8 +150,8 @@ BONES_RAW = {}
 
 def ring(k, s0, th):
     D.set_bone('ring%d' % k)
-    L = th * 0.85
-    gap = th * 0.2
+    L = th * 0.5
+    gap = th * 0.12
     S = pos(s0)
     BONES_RAW['ring%d' % k] = ('ring%d' % (k - 1) if k else None, (float(S[0]), float(S[1]), float(S[2])))
     U, Y, F = axes(pos(s0 + L) - S)
@@ -280,43 +279,114 @@ def build_parts():
         s += adv
         k += 1
         LAST[0] = 'ring%d' % (k - 1)
-    D.set_bone('ring0')
-    t0 = pos(0.0)
-    parts += crossed_spike(t0 + np.array([0, 4, 0]), unit(pos(0) - pos(18)), 9, 30, 950, 4, pal_=SPIKE)
     parts += maw(pos(s), pos(TOTAL) - pos(s), thick(s / TOTAL))
-    import render
-    SH[0] = -float(render.points(parts)[:, 1].min())
-    return G.drop_to_ground(parts)
+    SH[0] = 0.0                                    # the floor is y 0: the tail stays buried, like the sandworm's
+    return parts
 
 
 def ANIMS():
+    """Sandworm-style clips: the whole column bends (every ring takes a share, so the arc is the sum), waves travel up it from the floor,
+    the root (ring0) sinks under the floor to dive and bursts out to emerge. Editor degrees and pixels; -x bends the head forward (+z)."""
     sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
     from dwemer_anims import A, wave, pose
     Z = [0, 0, 0]
     K = sum(1 for n in BONES_RAW if n.startswith("ring"))
-    neck = list(range(K - 6, K))
+    DEEP = -330
+    V0 = min(k for k in range(K) if BONES_RAW["ring%d" % k][1][1] > -15)     # the first ring above the floor: buried rings never bend
+    U = lambda k: max(0.0, (k - V0) / (K - 1 - V0))
 
-    def petals(open_by):
+    def body(keys, head=None, root=None, mouth=None):
+        """keys: [(t, fn(u) -> [x, y, z])] with u 0 (floor) .. 1 (neck); head/root/mouth: key lists."""
         out = {}
-        for n, (ox, oy, oz) in PETAL_O.items():
-            out["petal%d" % n] = {"rotation": open_by(-oy, ox)}
+        for k in range(V0, K):
+            u = U(k)
+            out["ring%d" % k] = {"rotation": [(t, [round(v, 2) for v in fn(u)]) for t, fn in keys]}
+        out.setdefault("ring0", {})
+        if head:
+            out["head"] = {"rotation": head}
+        if root:
+            out["ring0"]["position"] = root
+        if mouth:
+            for n, (ox, oy, oz) in PETAL_O.items():
+                out["petal%d" % n] = {"rotation": [(t, [round(-oy * a, 2), 0, round(ox * a, 2)]) for t, a in mouth]}
         return out
 
-    idle = {"ring%d" % k: {"rotation": wave([0.6 if k in neck else 0, 2.2, 0], 3.2, 1, k * 0.5)} for k in range(K)}
-    idle["head"] = {"rotation": wave([2, 4, 0], 3.2, 1, K * 0.5)}
-    idle.update(petals(lambda lx, lz: wave([5 * lx, 0, 5 * lz], 3.2, 2)))
-    writhe = {"ring%d" % k: {"rotation": wave([1.2 if k in neck else 0, 7, 0], 2.0, 1, k * 0.7)} for k in range(K)}
-    writhe["head"] = {"rotation": wave([3, 8, 0], 2.0, 1, K * 0.7)}
-    writhe.update(petals(lambda lx, lz: wave([8 * lx, 0, 8 * lz], 2.0, 2)))
-    strike = {}
-    for i, k in enumerate(neck):
-        f = (i + 1) / len(neck)
-        strike["ring%d" % k] = {"rotation": pose((0, Z), (0.55, [9 * f, 0, 0]), (0.85, [-16 * f, 0, 0]), (1.1, [-14 * f, 0, 0]), (1.8, Z))}
-    strike["head"] = {"rotation": pose((0, Z), (0.55, [12, 0, 0]), (0.85, [-22, 0, 0]), (1.1, [-16, 0, 0]), (1.8, Z))}
-    strike.update(petals(lambda lx, lz: pose((0, Z), (0.55, [20 * lx, 0, 20 * lz]), (0.85, [-4 * lx, 0, -4 * lz]), (1.1, [-2 * lx, 0, -2 * lz]), (1.8, Z))))
-    roar = {"ring%d" % k: {"rotation": pose((0, Z), (0.6, [7 * (1 if k in neck else 0.2), 0, 0]), (1.6, [7 * (1 if k in neck else 0.2), 0, 0]), (2.2, Z))} for k in neck}
-    roar["head"] = {"rotation": pose((0, Z), (0.6, [16, 0, 0]), (1.6, [16, 0, 0]), (2.2, Z))}
-    roar.update(petals(lambda lx, lz: pose((0, Z), (0.6, [28 * lx, 0, 28 * lz]), (1.0, [34 * lx, 0, 34 * lz]), (1.6, [30 * lx, 0, 30 * lz]), (2.2, Z))))
-    for k in range(K):
-        roar.setdefault("ring%d" % k, {"rotation": wave([0, 1.5, 0], 2.2, 3, k * 0.3)})
-    return [A("idle", 3.2, True, idle), A("writhe", 2.0, True, writhe), A("strike", 1.8, False, strike), A("roar", 2.2, False, roar)]
+    def travel(amp_x, amp_z, length, cycles, lag, grow=1.0):
+        """A wave climbing the body: each ring a phase later, bigger toward the head."""
+        out = {}
+        out["ring0"] = {}
+        for k in range(V0, K):
+            u = U(k)
+            g = (0.35 + 0.65 * u) ** grow
+            out["ring%d" % k] = {"rotation": wave([amp_x * g, 0, amp_z * g], length, cycles, -k * lag)}
+        return out
+
+    def mouth_wave(base, amp, length, cycles):
+        return {"petal%d" % n: {"rotation": wave([-oy * amp, 0, ox * amp], length, cycles, n * 0.4, [-oy * base, 0, ox * base])}
+                for n, (ox, oy, oz) in PETAL_O.items()}
+
+    # ---- idle: a big slow sway climbing the column, the head hunting, the maw breathing
+    idle = travel(5, 7, 4.0, 1, 0.55)
+    idle["ring0"]["position"] = wave([0, 6, 0], 4.0, 2)
+    idle["head"] = {"rotation": wave([10, 28, 6], 4.0, 1, -K * 0.55 - 0.6)}
+    idle.update(mouth_wave(10, 10, 2.0, 2))
+    # ---- crawl (moving surfaced): half sunk, ploughing, a fast S travelling up it, head low and forward
+    crawl = travel(6, 13, 1.2, 1, 0.75)
+    for k in range(V0, K):
+        crawl["ring%d" % k]["rotation"] = [(t, [v[0] - 2.5, v[1], v[2]]) for t, v in crawl["ring%d" % k]["rotation"]]
+    crawl["ring0"]["position"] = wave([0, 10, 0], 1.2, 2, 0, [0, -120, 0])
+    crawl["head"] = {"rotation": wave([8, 20, 0], 1.2, 1, -K * 0.75, [-10, 0, 0])}
+    crawl.update(mouth_wave(14, 14, 0.6, 1))
+    # ---- submerged: under the floor, hidden
+    sub = {"ring0": {"position": [(0, [0, DEEP, 0]), (2.0, [0, DEEP, 0])]}}
+    # ---- strike: coil back into an S, hold quivering, whip forward and down, bite, recoil
+    S = lambda u: [14 * (1 - u) - 18 * u, 0, 0]          # rest of the coil: base leans back, neck hooks forward (an S)
+    strike = body([(0, lambda u: Z), (0.55, lambda u: [4 + 4 * u, 0, 0]), (0.8, lambda u: [5 + 5 * u, 2 * u, 0]),
+                   (0.9, lambda u: [5 + 5 * u, -2 * u, 0]), (1.05, lambda u: [-3 - 6 * u, 0, 0]), (1.25, lambda u: [-2 - 5 * u, 0, 0]),
+                   (1.6, lambda u: [2 * u, 0, 0]), (2.2, lambda u: Z)],
+                  head=pose((0, Z), (0.55, [34, 0, 0]), (0.9, [40, 0, 0]), (1.05, [-30, 0, 0]), (1.25, [-18, 0, 0]), (1.6, [6, 0, 0]), (2.2, Z)),
+                  root=pose((0, Z), (0.55, [0, 18, -14]), (0.9, [0, 22, -16]), (1.05, [0, -10, 40]), (1.25, [0, -14, 46]), (1.7, [0, 0, 10]), (2.2, Z)),
+                  mouth=[(0, 0), (0.5, 30), (0.9, 52), (1.02, 60), (1.1, -10), (1.3, 6), (2.2, 0)])
+    # ---- spew: rear tall, swell and lean back, three jerking spits forward and down
+    sp = [(0, lambda u: Z), (0.8, lambda u: [3 + 3 * u, 0, 0]), (1.6, lambda u: [4 + 4 * u, 0, 0])]
+    for i, t0 in enumerate((1.7, 2.0, 2.3)):
+        sp += [(t0, lambda u, i=i: [-2 - 4 * u, (i - 1) * 4 * u, 0]), (t0 + 0.15, lambda u: [3 + 2 * u, 0, 0])]
+    sp += [(3.0, lambda u: Z)]
+    head_sp = [(0, Z), (0.8, [26, 0, 0]), (1.6, [32, 0, 0])]
+    mouth_sp = [(0, 0), (0.8, 20), (1.6, 40)]
+    for t0 in (1.7, 2.0, 2.3):
+        head_sp += [(t0, [-28, 0, 0]), (t0 + 0.15, [14, 0, 0])]
+        mouth_sp += [(t0, 64), (t0 + 0.15, 18)]
+    head_sp += [(3.0, Z)]
+    mouth_sp += [(3.0, 0)]
+    spew = body(sp, head=head_sp, root=pose((0, Z), (0.8, [0, 26, -10]), (1.6, [0, 30, -14]), (2.4, [0, 24, 0]), (3.0, Z)), mouth=mouth_sp)
+    # ---- shriek: thrust to full height, head thrown up, maw flared wide, the whole column shuddering side to side
+    sh = [(0, lambda u: Z), (0.6, lambda u: [10 * u, 0, 0])]
+    for i in range(10):
+        sh.append((0.75 + i * 0.17, lambda u, s=(1 if i % 2 else -1): [10 * u, 0, s * 4 * (0.4 + u)]))
+    sh += [(2.6, lambda u: [6 * u, 0, 0]), (3.2, lambda u: Z)]
+    shriek = body(sh, head=pose((0, Z), (0.6, [46, 0, 0]), (1.6, [52, 12, 0]), (2.5, [48, -10, 0]), (3.2, Z)),
+                  root=pose((0, Z), (0.6, [0, 48, 0]), (2.5, [0, 44, 0]), (3.2, Z)),
+                  mouth=[(0, 0), (0.6, 60), (0.8, 72), (2.5, 66), (3.2, 0)])
+    # ---- dive: rise, arch right over (the arc runs up the body), head first into the floor ahead, the column pours in after it
+    dive = body([(0, lambda u: Z), (0.45, lambda u: [6 * u, 0, 0]), (0.85, lambda u: [-9 - 9 * u, 0, 0]), (1.25, lambda u: [-14 - 12 * u, 0, 0]),
+                 (2.0, lambda u: [-14 - 12 * u, 0, 0])],
+                head=pose((0, Z), (0.45, [24, 0, 0]), (0.85, [-30, 0, 0]), (2.0, [-40, 0, 0])),
+                root=pose((0, Z), (0.45, [0, 34, -8]), (0.85, [0, 20, 30]), (1.25, [0, -110, 70]), (1.8, [0, DEEP, 90]), (2.0, [0, DEEP, 90])),
+                mouth=[(0, 0), (0.45, 40), (0.85, -12), (2.0, -12)])
+    # ---- emerge: bursts straight up from under the floor past full height, maw blown open, whips down and settles
+    emerge = body([(0, lambda u: [4 * u, 0, 0]), (0.5, lambda u: [4 * u, 0, 0]), (1.0, lambda u: [5 * u, 0, 0]), (1.3, lambda u: [-6 - 8 * u, 0, 0]),
+                   (1.6, lambda u: [4 + 3 * u, 0, 0]), (1.9, lambda u: [-2 * u, 0, 0]), (2.3, lambda u: Z)],
+                  head=pose((0, [30, 0, 0]), (1.0, [44, 0, 0]), (1.3, [-24, 0, 0]), (1.6, [10, 0, 0]), (2.3, Z)),
+                  root=pose((0, [0, DEEP, 0]), (0.5, [0, DEEP * 0.6, 0]), (1.0, [0, 64, 0]), (1.3, [0, 36, 10]), (1.6, [0, -6, 0]), (2.3, Z)),
+                  mouth=[(0, -10), (0.85, 30), (1.05, 70), (1.3, 40), (1.6, 12), (2.3, 0)])
+    # ---- death: thrashes, shrieks, topples sideways (the bend climbs the column) and crashes along the floor, then sinks
+    death = body([(0, lambda u: Z), (0.35, lambda u: [6 * u, 0, 10 * u]), (0.7, lambda u: [-4 * u, 0, -12 * u]), (1.05, lambda u: [6 * u, 0, 10 * u]),
+                  (1.4, lambda u: [4 * u, 0, -2 * u]), (2.2, lambda u: [-2, 0, -9 - 4 * u]), (2.5, lambda u: [-1, 0, -8 - 3 * u]),
+                  (3.5, lambda u: [-2, 0, -9 - 4 * u])],
+                 head=pose((0, Z), (0.35, [30, 20, 0]), (0.7, [20, -24, 0]), (1.4, [50, 0, 0]), (2.2, [-20, 0, -20]), (3.5, [-30, 0, -24])),
+                 root=pose((0, Z), (1.4, [0, 20, 0]), (2.2, [0, -6, 0]), (2.5, [0, 2, 0]), (3.5, [0, -40, 0])),
+                 mouth=[(0, 0), (0.35, 50), (0.7, 20), (1.4, 70), (2.2, 30), (3.5, -15)])
+    return [A("idle", 4.0, True, idle), A("crawl", 1.2, True, crawl), A("submerged", 2.0, True, sub), A("strike", 2.2, False, strike),
+            A("spew", 3.0, False, spew), A("shriek", 3.2, False, shriek), A("dive", 2.0, "hold", dive), A("emerge", 2.3, False, emerge),
+            A("death", 3.5, "hold", death)]

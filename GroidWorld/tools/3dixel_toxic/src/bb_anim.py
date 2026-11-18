@@ -23,12 +23,14 @@ if __name__ == "__main__":
     d = max(hi[1] - lo[1], hi[0] - lo[0], hi[2] - lo[2]) * float(os.environ.get("ZOOM", 1.5)) + 6
     cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2
     cam = [cx + 0.75 * d, mid + 0.3 * d, cz - 0.75 * d]
+    if os.environ.get('SIDE'):
+        cam = [cx + d, mid, cz]
     D.view("dw", 230, 230)
     tiles = []
     for cname, length, loop, _ in cs:
         if only and cname not in only:
             continue
-        for f in (0.12, 0.3, 0.5, 0.7, 0.88):
+        for f in [float(x) for x in os.environ.get('FR', '0.12,0.3,0.5,0.7,0.88').split(',')]:
             t = round(length * f, 3)
             D.pose(cname, t)
             tiles.append(("%s %.2f" % (cname, t), D.shot(cam, [cx, mid, cz])))
