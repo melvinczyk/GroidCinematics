@@ -189,6 +189,17 @@ beast('grugantuar',
                glow(2.5, 200, 0, color='#ff6a4a', grow=(0.9, 1.1))),
       smash=fx(ring('shock', (0.5, 9), (2.4, 0.3), 12, 'tint2:0.4'), debris(30, speed=(0.4, 0.9), r=3), smoke(16, '#8a7f70', (24, 40), (2.4, 3.6), (0.12, 0.3), 'out', 0.4, 3.0, 0.7, 2.0),
                decal('crack', 9, 120, 'alpha', '#202020', 0.8)),
+      # Signature moves (docs/beasts/KOTM_OVERHAUL.md), all from the library: no models of their own.
+      # Siege Stride: a foot coming down, a ring of heat running out of it and the iron dust it throws
+      stamp=fx(flash(5, 'cf_starburst', 4, 0.3, color=[[0, 'white'], [1, 'tint2']]), ring('shock', (0.5, 8), (2.2, 0.3), 12, [[0, 'tint2:0.7'], [1, 'tint2*0.3']]),
+               smoke(14, IRON, (22, 36), (2.2, 3.2), (0.12, 0.3), 'out', 0.3, 2.6, 0.7, 2.0), debris(20, speed=(0.4, 0.9), r=2.5), sparks(18, (0.4, 1.0), mode='rand', up=1.5, color=[[0, 'white'], [1, 'tint2*0.4']]),
+               decal('crack', 8, 140, 'alpha', '#201814', 0.85)),
+      # Slag Sweep: molten iron flung off the fist along its swing, then the slag lying where it fell
+      slag_arc=fx(arc(150, 4.5, 2.2, 8, 0, [[0, 'white'], [1, 'tint2']], up=1.4), sparks(30, (0.4, 1.0), 80, mode='dir', color=[[0, 'white'], [0.3, 'tint2'], [1, 'tint2*0.3']], life=(10, 22), gravity=0.08),
+                  smoke(6, IRON, (16, 26), (1, 1.6), (0.05, 0.12), 'dir', spread=40)),
+      slag_pool=fx(decal('scorch', 3.5, 160, 'alpha', 'white', 0.95), glow(3, 90, 0.1, color='tint2', grow=(0.8, 1.0)),
+                   motes(3, 80, 'ember', 1.4, (0.02, 0.06), 'up', (14, 24), (0.15, 0.3), color=[[0, 'white'], [0.4, 'tint2'], [1, 'tint2*0.2']]),
+                   smoke(0, IRON, (16, 26), (1, 1.6), (0.05, 0.1), 'up', 0.3, 1.5, 0.5, 2.0, emit=dict(rate=2), dur=80)),
       )
 
 # Grumpzilla: it does not watch, it listens. Sound made visible (nested arcs, ripples running over the ground), sculk souls, and darkness.

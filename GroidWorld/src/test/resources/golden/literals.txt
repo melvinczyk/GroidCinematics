@@ -11008,7 +11008,7 @@
 1	blangoroar
 5	blangtheme
 2	blank
-34	blast
+35	blast
 1	blast_protection
 1	blazing_edict
 1	blazing_fire_ball
@@ -11642,6 +11642,7 @@
 1	care about you so much
 1	carnager
 1	carol
+2	carpet_bomb
 1	carrie
 5	carried
 1	carried_dead
@@ -15268,6 +15269,7 @@
 4	g_bleed_idle
 1	g_break_
 1	g_break_reel
+1	g_carpet_bomb
 1	g_charge_windup
 1	g_chest_beat
 1	g_circle
@@ -15355,6 +15357,7 @@
 1	g_nether_rend
 1	g_o_t
 1	g_overhand
+1	g_pile_driver
 1	g_pounce
 5	g_present
 5	g_prowl
@@ -15364,7 +15367,9 @@
 11	g_rest_down
 1	g_run
 1	g_shake_water
+1	g_siege_stride
 1	g_skullcrack
+1	g_slag_sweep
 4	g_sleep
 1	g_sonic_reel
 1	g_spin
@@ -22013,6 +22018,7 @@
 1	pig axe
 2	piglin
 1	piglins
+2	pile_driver
 3	pile_of_bones
 2	pilgrimChance
 2	pilgrims
@@ -23729,6 +23735,7 @@
 1	side_swipe_l
 1	side_swipe_r
 1	siege
+2	siege_stride
 2	sig
 1	sigil
 1	sigil_spikes
@@ -23894,6 +23901,9 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
+1	slag_arc
+1	slag_pool
+2	slag_sweep
 1	slagback
 35	slam
 1	slam_charge
@@ -24136,7 +24146,7 @@
 1	small_aoe
 1	small_end_islands
 4	small_lightning
-21	smash
+22	smash
 1	smash,crush,shove,roar,atomic,sprint
 1	smash,uppercut,push,sweep,launch,drive,jump,block,beam
 2	smashAt
@@ -24665,7 +24675,7 @@
 1	stalhrim
 4	stall
 1	stalwart
-2	stamp
+3	stamp
 1	stampede_pack
 3	stance
 1	stanch
