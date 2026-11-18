@@ -1630,7 +1630,7 @@
 2	22
 1	24
 1	26
-15	26000
+21	26000
 1	260e8172-4da2-3777-82a2-395195fefbb2
 8	27
 1	2D image dimensions
@@ -1677,7 +1677,7 @@
 1	5 1 5
 1	5 9 5
 1	50
-3	5000
+4	5000
 1	54
 1	540
 1	55629f0c-7c57-3c0d-9e71-27f4703ece1e
@@ -8979,6 +8979,7 @@
 15	abyss_to_nameless
 15	abyss_to_running
 3	abyss_to_stab
+1	abyss_trench
 5	abyss_watcher
 3	abyss_watcher_
 143	abyss_watcher_number
@@ -11186,6 +11187,7 @@
 1	blessed
 3	blighted_executioner
 2	blind
+1	blind_drip
 5	blind_listen
 2	blind_swing
 1	blinded
@@ -11733,6 +11735,7 @@
 1	calm
 1	calm bat
 1	calm down
+1	calving_ground
 2	cam
 1	camel_spider
 3	camera
@@ -15375,6 +15378,7 @@
 1	frost_stomp
 4	frost_volva
 1	frost_walker
+1	frost_wallow
 1	frost_ward
 1	frost_wolf
 8	frostbite
@@ -20545,7 +20549,7 @@
 1	minecraft:badlands
 1	minecraft:barrel
 2	minecraft:basalt_deltas
-1	minecraft:beach
+2	minecraft:beach
 20	minecraft:big_smoke_
 3	minecraft:birch_forest
 7	minecraft:block.amethyst_block.break
@@ -20801,7 +20805,7 @@
 3	minecraft:old_growth_birch_forest
 5	minecraft:old_growth_pine_taiga
 6	minecraft:old_growth_spruce_taiga
-21	minecraft:overworld
+27	minecraft:overworld
 27	minecraft:particle.soul_escape
 1	minecraft:plains
 1	minecraft:poison:3
@@ -20817,25 +20821,25 @@
 1	minecraft:slime_block
 1	minecraft:slowness:3
 1	minecraft:snowy_beach
-4	minecraft:snowy_plains
-4	minecraft:snowy_slopes
+6	minecraft:snowy_plains
+6	minecraft:snowy_slopes
 3	minecraft:snowy_taiga
 5	minecraft:soul
 12	minecraft:soul_
 44	minecraft:soul_fire_flame
 1	minecraft:soul_sand
-1	minecraft:soul_sand_valley
+2	minecraft:soul_sand_valley
 3	minecraft:spark_
 1	minecraft:stone
 4	minecraft:stony_peaks
 2	minecraft:stony_shore
 3	minecraft:stray
 7	minecraft:swamp
-5	minecraft:taiga
+6	minecraft:taiga
 3	minecraft:text_display
 1	minecraft:textures/block/magma.png
 1	minecraft:the_end
-6	minecraft:the_nether
+7	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 2	minecraft:warden
@@ -23459,6 +23463,7 @@
 4	root_skeleton
 3	root_skeleton2
 2	root_snare
+1	rooting_grounds
 3	roots
 1	rose_bush
 2	roster
@@ -24692,6 +24697,7 @@
 1	soul_chains
 2	soul_clerk
 1	soul_clone
+1	soul_crag
 3	soul_dimmed
 1	soul_drawn
 3	soul_executioner
@@ -27087,6 +27093,7 @@
 1	triple_hop
 1	triple_slam
 6	triune_sweep
+1	troop_hollow
 1	trophies
 1	trophies_all.png
 1	trophies_inventory.png

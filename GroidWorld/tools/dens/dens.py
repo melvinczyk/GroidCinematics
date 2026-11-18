@@ -91,14 +91,17 @@ WAYS = {
     'trample_clearing': (3.3, 7.0, 'coarse_dirt', [(22, 5, 26), (46, 5, 26)], None),
     'girros_warren': (2.8, 3.9, 'tuff', [(19, 3, 21), (32, 3, 21), (32, 10, 9), (32, 10, 6), (29, 10, 6), (8, 21, 6), (6, 21, 6), (6, 21, 9), (6, 28, 22), (-2, 28, 22)], None),
     'thunderhead_spire': (3.5, 5.0, 'coarse_dirt', [(19, 49, 19), (19, 49, 19)], (19, 49, 19)),
+    'blind_drip': (8.75, 6.1, 'mud', [(22, 4, 20), (22, 4, 47)], None),
+    'soul_crag': (3.7, 4.4, 'blackstone', None, None),       # its spiral ledge, as Storm Crag
 }
+SPIRALS = {'storm_crag': 26, 'soul_crag': 18}             # crag dens whose way is the ledge round them: the summit's height over the ground
 
 def beast_way(d, name):
     if name not in WAYS or getattr(d, 'way_done', False): return
     d.way_done = True
     w, h, floor, pts, home = WAYS[name]
-    if name == 'storm_crag':
-        c = d.N // 2; G = 4; TOP = G + 26
+    if name in SPIRALS:
+        c = d.N // 2; G = 4; TOP = G + SPIRALS[name]
         pts = [(c - 14, G + 1, c + 9)] + spiral_ledge(c, c - 2, G, TOP) + [(c, TOP + 1, c - 2)]
     hw = math.ceil(w) / 2 + (2 if w < 6 else 1); top = math.ceil(h) + 2
     for (a, b) in zip(pts, pts[1:]):
@@ -1649,8 +1652,501 @@ WAVE3 = ['tide_grotto', 'shadow_hollow', 'floe_hole', 'rubbing_rock', 'boulder_f
          'swallow_grove', 'storm_crag', 'girros_warren', 'glacier_slide', 'thunderhead_spire']
 
 
+# =====================================================================================================================
+# Wave 4: the M3H and Unnamed Monster beasts that had no den (Blangonga, Khezu, Deep Sea Somnacanth, Bulldrome, Popo, Jade Barroth, Stygian
+# Zinogre). Same rules: remains, not loot; the beast's body walks (swims) from its spot out to the land (reach.py).
+# =====================================================================================================================
+
+# Blangonga: Troop Hollow (snowy slopes, grove). A wide overhang in a snowbound hillside, its mouth to the south: the troop's nests of spruce
+# boughs along the walls, the big one at the back; Popo it brought home torn on the floor; ice boulders it throws heaped by the mouth.
+def troop_hollow(out, real):
+    rng = random.Random(201); N, H, c = 45, 28, 22; G = 4
+    d = Den(N, H, real)
+    fill_ground(d, G, 'snow_block', 'dirt')
+    ROCK = ['stone', 'andesite', 'stone', 'stone', 'tuff']
+    for x in range(N):
+        for z in range(N):
+            q = math.hypot((x - c) / 20, (z - c + 7) / 15.5)
+            if q < 1:
+                top = G + int(18 * sm(1, .3, q) + nz(x, z, 2.2) * 2)
+                for y in range(G, top + 1): d.put(x, y, z, clump(x, y, z, ROCK))
+                d.hm[(x, z)] = top
+    for (x, z), h in list(d.hm.items()):           # snow on the flats, bare rock on the steep faces
+        steep = h - min(d.hm.get((x + a, z + b), h) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        if h > G and steep < 2: d.put(x, h, z, 'snow_block')
+    FL = G
+    for x in range(N):                              # the hollow: a low wide vault, open south
+        for y in range(FL + 1, H):
+            for z in range(N):
+                q = ((x - c) / 13) ** 2 + ((y - FL) / 10) ** 2 + ((z - c + 3) / 11.5) ** 2 + nz3(x, y, z, 3.1) * .22
+                mouth = z > c + 2 and abs(x - c) < 11 - max(0, y - FL - 5) * 1.2 and y < FL + 10
+                if q < 1 or mouth: d.put(x, y, z, 'air')
+    for x in range(N):
+        for z in range(N):
+            if d.air(x, FL + 1, z) and math.hypot(x - c, z - c + 3) < 13:
+                roofed = any(not d.air(x, y, z) for y in range(FL + 2, H))
+                d.put(x, FL, z, 'packed_ice' if roofed and nz(x * 1.4, z * 1.4, 6) < -.25 else 'snow_block')
+                d.hm[(x, z)] = FL
+    # icicles off the lip of the overhang
+    for x in range(c - 10, c + 11):
+        for z in range(c + 3, c + 12):
+            ys = [y for y in range(FL + 3, H - 1) if d.air(x, y, z) and not d.air(x, y + 1, z)]
+            if ys and d.air(x, ys[0], z + 1) and hsh(x, z, 4) < .45:
+                for k in range(1 + int(hsh(x, z, 5) * 3)): d.put(x, ys[0] - k, z, 'ice' if k else 'packed_ice')
+    # the troop's nests: rings of spruce boughs against the walls, the big one at the back (the lane down the middle stays clear)
+    def nest(x0, z0, r, fur):
+        for x in range(int(x0 - r - 1), int(x0 + r + 2)):
+            for z in range(int(z0 - r - 1), int(z0 + r + 2)):
+                q = math.hypot(x - x0, z - z0)
+                if q < r and d.air(x, FL + 1, z) and not d.air(x, FL, z):
+                    d.put(x, FL + 1, z, fur if q < r - 1.3 else 'spruce_leaves[persistent=true]')
+                    if q > r - 1 and hsh(x, z, 9) < .5 and d.air(x, FL + 2, z): d.put(x, FL + 2, z, 'spruce_leaves[persistent=true]')
+    nest(c, c - 11, 3.6, 'white_carpet')
+    for (x0, z0) in ((c - 10, c - 6), (c + 10, c - 5), (c - 11, c + 1), (c + 10, c + 2)): nest(x0, z0, 2.2, 'light_gray_carpet')
+    # a Popo dragged home and torn open; brown fur, bones
+    ribcage(d, c - 6, FL + 1, c - 9, 3, 2.0, 3)
+    for _ in range(9):
+        x = c + rng.randint(-9, 9); z = c + rng.randint(-10, 4)
+        if abs(x - c) > 5 and d.air(x, FL + 1, z) and not d.air(x, FL, z): d.put(x, FL + 1, z, rng.choice(['brown_carpet', 'brown_carpet', 'bone_block', 'skeleton_skull[rotation=6]']))
+    # its throwing stock: boulders of packed ice heaped outside the mouth, a few already thrown down the slope
+    for (x0, z0, r) in ((c - 9, c + 13, 1.6), (c - 11, c + 15, 1.3), (c + 12, c + 14, 1.7), (c + 6, c + 19, 1.2), (c - 3, c + 20, 1.4)):
+        y0 = d.hm.get((x0, z0), G) + 1
+        d.ball(x0, y0, z0, r, lambda: 'packed_ice' if rng.random() < .75 else 'snow_block')
+    # spruce on the hill, snow over everything outside
+    for (tx, tz) in ((c - 13, c - 14), (c + 9, c - 17), (c + 15, c - 9), (4, 30), (39, 34)):
+        h = d.hm[(tx, tz)]
+        for y in range(h + 1, h + 9): d.put(tx, y, tz, 'spruce_log')
+        for y in range(h + 4, h + 11):
+            rr = (h + 11 - y) * .38
+            for a in range(-3, 4):
+                for b in range(-3, 4):
+                    if math.hypot(a, b) <= rr and (a or b): d.put(tx + a, y, tz + b, 'spruce_leaves[persistent=true]')
+        d.put(tx, h + 11, tz, 'snow[layers=2]')
+    for (x, z), h in d.hm.items():
+        if h >= G and d.air(x, h + 1, z) and d.get(x, h, z) == 'snow_block' and hsh(x, z, 11) < .35 and not (math.hypot(x - c, z - c + 3) < 13 and h == FL):
+            d.put(x, h + 1, z, f'snow[layers={1 + int(hsh(x, z, 12) * 2)}]')
+    for (x, z) in ((c - 15, c + 9), (c + 16, c + 8), (c - 4, c + 17)):
+        if (x, z) in d.hm: d.put(x, d.hm[(x, z)] + 1, z, 'sweet_berry_bush[age=3]')
+    d.player(c + 5, c + 15)
+    d.resident = (c, FL + 1, c - 3)
+    save(d, out, 'troop_hollow', ('se', 'sw', 'ne'), cut=(FL + 7, 'se'))
+
+# Khezu: Blind Drip (snowy slopes and plains, a cave). A big snowy knoll; a low mouth into a damp, lightless cavern of dripstone and pale calcite;
+# clutches of pale eggs on the back walls; scorch where its charge has struck the rock; a Popo drained and left.
+def blind_drip(out, real):
+    rng = random.Random(211); N, H, c = 45, 30, 22; G = 3; FL = 3
+    d = Den(N, H, real)
+    for x in range(N):
+        for z in range(N):
+            r = math.hypot(x - c, z - c + 2)
+            h = G + int(18 * sm(21, 7, r) + nz(x, z, 1.7) * 1.6) - (1 if r > 21 else 0)
+            for y in range(h + 1): d.put(x, y, z, 'deepslate' if y < 2 else 'stone' if y < h - 2 else 'dirt' if y < h else 'snow_block')
+            d.hm[(x, z)] = h
+            if hsh(x, z, 1) < .3: d.put(x, h + 1, z, f'snow[layers={1 + int(hsh(x, z, 2) * 2)}]')
+    PALE = ['dripstone_block', 'calcite', 'tuff', 'dripstone_block', 'diorite']
+    for x in range(N):
+        for y in range(FL + 1, H):
+            for z in range(N):
+                q = ((x - c) / 13.5) ** 2 + ((y - FL) / 10) ** 2 + ((z - c + 3) / 12) ** 2 + nz3(x, y, z, 4.2) * .25
+                if q < 1: d.put(x, y, z, 'air')
+    for x in range(N):                              # pale damp walls: every rock face of the cavern
+        for y in range(FL, H):
+            for z in range(N):
+                if not d.air(x, y, z) and math.hypot(x - c, z - c + 3) < 17 and y < FL + 12 and any(d.air(x + a, y + b, z + e) for a, b, e in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))):
+                    d.put(x, y, z, clump(x, y, z, PALE, 2, 5))
+    for x in range(N):
+        for z in range(N):
+            if d.air(x, FL + 1, z): d.put(x, FL, z, 'mud' if nz(x * 1.3, z * 1.3, 8) > .2 else 'clay' if hsh(x, z, 6) < .2 else 'dripstone_block')
+    beast_way(d, 'blind_drip')                      # the ramp: its way down from the snow, its own width
+    # dripstone: stalactites from the roof everywhere, stalagmites only off the lane
+    for _ in range(80):
+        x = rng.randint(c - 12, c + 12); z = rng.randint(c - 13, c + 8)
+        ys = [y for y in range(FL + 3, H - 1) if d.air(x, y, z) and not d.air(x, y + 1, z)]
+        if not ys: continue
+        y = ys[0]; L = rng.randint(1, 4)
+        if any(not d.air(x, y - k, z) for k in range(L + 1)): continue
+        if abs(x - c) < 7 and y - L < FL + 8: continue          # over its lane they hang no lower than its back
+        d.put(x, y + 1, z, 'dripstone_block')
+        for k in range(L):
+            th = 'tip' if k == L - 1 else 'frustum' if k else ('base' if L > 2 else 'middle')
+            d.put(x, y - k, z, f'pointed_dripstone[vertical_direction=down,thickness={th}]')
+    for _ in range(30):
+        x = rng.randint(c - 12, c + 12); z = rng.randint(c - 13, c + 6)
+        if abs(x - c) < 7 or not d.air(x, FL + 1, z) or d.air(x, FL, z): continue
+        L = rng.randint(1, 3)
+        for k in range(L): d.put(x, FL + 1 + k, z, f'pointed_dripstone[vertical_direction=up,thickness={"tip" if k == L - 1 else "frustum"}]')
+    # puddles in the low corners
+    for x in range(N):
+        for z in range(N):
+            if d.get(x, FL, z) == 'mud' and abs(x - c) > 7 and nz(x * 2, z * 2, 3) > .45: d.put(x, FL, z, 'water')
+    # the clutches: pale eggs along the back wall, the scorch of its charge on the rock
+    for (x0, z0) in ((c - 8, c - 12), (c + 7, c - 12), (c, c - 14), (c + 11, c - 6)):
+        for a in range(-1, 2):
+            for b in range(-1, 2):
+                x, z = x0 + a, z0 + b
+                if d.air(x, FL + 1, z) and not d.air(x, FL, z) and hsh(x, z, 7) < .7: d.put(x, FL + 1, z, f'turtle_egg[eggs={1 + int(hsh(x, z, 8) * 4)}]')
+    for _ in range(14):
+        x = rng.randint(c - 13, c + 13); z = rng.randint(c - 14, c + 6); y = rng.randint(FL + 1, FL + 6)
+        for k in range(3):
+            if not d.air(x, y + k, z) and d.get(x, y + k, z) in PALE: d.put(x, y + k, z, 'blackstone' if k != 1 else 'basalt')
+    ribcage(d, c - 9, FL + 1, c - 5, 3, 2.0, 2)
+    bones(d, rng, c + 8, c, 3, 6, y=FL + 1, extra=('brown_carpet',))
+    for _ in range(10):                             # a little light at the mouth only: further in it is black
+        x = rng.randint(c - 6, c + 6); z = rng.randint(c + 8, c + 14)
+        for y in range(H - 1, FL, -1):
+            if d.air(x, y, z) and not d.air(x, y + 1, z): d.put(x, y, z, 'glow_lichen[up=true]'); break
+    for (tx, tz) in ((5, 5), (38, 8), (6, 38), (37, 36)):
+        h = d.hm[(tx, tz)]
+        for y in range(h + 1, h + 8): d.put(tx, y, tz, 'spruce_log')
+        for y in range(h + 4, h + 10):
+            rr = (h + 10 - y) * .38
+            for a in range(-3, 4):
+                for b in range(-3, 4):
+                    if math.hypot(a, b) <= rr and (a or b): d.put(tx + a, y, tz + b, 'spruce_leaves[persistent=true]')
+    d.player(c + 5, c + 19)
+    d.resident = (c, FL + 1, c - 3)
+    save(d, out, 'blind_drip', ('se', 'sw', 'ne'), cut=(FL + 8, 'se'))
+
+# Deep Sea Somnacanth: Abyss Trench (beaches and stony shores by deep water). A rock shelf on the coast split by a deep flooded trench that runs
+# out to the sea through a channel; under the cliff at its head a sea cave; kelp forest, vents (magma under the water), its dream bubbles held in
+# glass; on a dry ledge at the back what it ate: fish bones and a drowned sailor's skull.
+def abyss_trench(out, real):
+    rng = random.Random(221); N, H, c = 47, 32, 23; G = 13; WL = G - 1
+    d = Den(N, H, real)
+    WAT = 'water' if real else 'blue_stained_glass'
+    ROCK = ['deepslate', 'tuff', 'deepslate', 'stone', 'cobbled_deepslate']
+    for x in range(N):
+        for z in range(N):
+            h = G + int(11 * sm(c - 1, c - 15, z) + nz(x, z, 3.7) * 1.8)
+            if z > c + 11: h = max(G - 2, int(G - (z - c - 11) * .4))
+            for y in range(h + 1): d.put(x, y, z, clump(x, y, z, ROCK) if y < h - 1 or h > G + 2 else 'sand' if z > c + 9 else 'stone')
+            d.hm[(x, z)] = h
+    for (x, z), h in d.hm.items():
+        k = nz(x * 1.2, z * 1.2, 5)
+        if h > G + 4: d.put(x, h, z, 'grass_block' if k > -.1 else 'stone')
+        elif z <= c + 9: d.put(x, h, z, 'gravel' if k > .3 else 'andesite' if k < -.3 else 'stone' if hsh(x, z, 6) < .5 else 'cobbled_deepslate')
+    # the trench: deep, its own water to the brim; the head of it runs under the cliff as a sea cave
+    def inside(x, z, pad=0): return ((x - c) / (9.5 + pad)) ** 2 + ((z - c + 3) / (14 + pad)) ** 2 + nz(x, z, 9.1) * .12 < 1 or (abs(x - c) < 7 + pad and z > c + 4)
+    for x in range(N):
+        for z in range(N):
+            if not inside(x, z): continue
+            for y in range(1, H):
+                if y <= WL: d.put(x, y, z, WAT)
+                elif z > c - 8 or y <= WL + 6: d.put(x, y, z, 'air')      # open trench; under the cliff a sea cave six high
+            d.put(x, 0, z, 'magma_block' if hsh(x // 2, z // 2, 3) < .12 else 'gravel' if hsh(x, z, 4) < .5 else 'sand')
+            d.hm[(x, z)] = WL
+    for x in range(N):        # the cliff left over the cave's head stays a roof; clear above the open trench
+        for z in range(N):
+            if inside(x, z) and z > c - 8:
+                for y in range(WL + 1, H): d.put(x, y, z, 'air')
+    for x in range(N):        # dark prismarine and sea lantern-less walls: the trench's rock skin
+        for z in range(N):
+            if inside(x, z, 1) and not inside(x, z):
+                for y in range(1, WL + 1):
+                    if not d.air(x, y, z) and not (d.get(x, y, z) or '').startswith(('water', 'blue_')): d.put(x, y, z, 'dark_prismarine' if hsh(x, y, z) < .35 else 'prismarine' if hsh(x, y, z) < .45 else d.get(x, y, z))
+    # the kelp forest, sea grass, pickles for a faint light; the dream bubbles held in glass along the walls
+    for _ in range(140):
+        x = rng.randint(c - 9, c + 9); z = rng.randint(c - 16, N - 1)
+        if not inside(x, z) or d.get(x, 0, z) == 'magma_block': continue
+        if abs(x - c) < 5 and rng.random() < .6: continue
+        if rng.random() < .55:
+            k = rng.randint(3, WL - 2)
+            for t in range(k): d.put(x, 1 + t, z, 'kelp_plant' if t < k - 1 else 'kelp[age=25]')
+        else: d.put(x, 1, z, 'seagrass' if rng.random() < .7 else 'sea_pickle[pickles=3,waterlogged=true]')
+    for (x0, y0, z0) in ((c - 8, 7, c - 6), (c + 8, 5, c - 1), (c - 7, 9, c + 4), (c + 7, 8, c - 12)):
+        for a in range(-2, 3):
+            for b in range(-2, 3):
+                for e in range(-2, 3):
+                    q = math.sqrt(a * a + b * b + e * e)
+                    if 1.2 < q < 2.2: d.put(x0 + a, y0 + b, z0 + e, 'glass')
+    # the ledge at the back of the sea cave: what it fed on
+    for x in range(c - 6, c + 7):
+        for z in range(c - 18, c - 13):
+            if math.hypot((x - c) * .7, z - c + 15.5) < 4.2:
+                for y in range(1, WL + 2): d.put(x, y, z, clump(x, y, z, ROCK))
+                for y in range(WL + 2, WL + 6): d.put(x, y, z, 'air')
+    bones(d, rng, c, c - 15, 3, 8, y=WL + 2, extra=('dried_kelp_block', 'prismarine'))
+    d.put(c + 2, WL + 2, c - 16, 'skeleton_skull[rotation=3]')
+    # wrack on the shore: driftwood, kelp washed up
+    for (x, z) in ((c - 14, c + 12), (c + 13, c + 13), (c + 16, c + 9)):
+        for k in range(3): d.put(x + k, d.hm[(x + k, z)] + 1, z, 'stripped_spruce_log[axis=x]')
+    vines(d, rng, (c, c - 3), 20, .45, WL)
+    d.player(c + 12, c + 15)
+    d.resident = (c, 2, c - 2)
+    save(d, out, 'abyss_trench', ('se', 'sw', 'ne'), cut=(WL, 'se'))
+
+# Bulldrome: Rooting Grounds (taigas). A clearing in the spruce rooted up into furrows; spruce torn out by the roots and thrown down; the herd's
+# beds of boughs, the big one in the middle; tusk scores stripped up every trunk round it; a boulder rubbed smooth.
+def rooting_grounds(out, real):
+    rng = random.Random(231); N, H, c = 41, 22, 20; G = 4
+    d = Den(N, H, real)
+    fill_ground(d, G, 'podzol', 'dirt')
+    for (x, z), h in d.hm.items():
+        k = nz(x * .9, z * .9, 2.4)
+        d.put(x, h, z, 'grass_block' if k > .3 else 'coarse_dirt' if k < -.3 else 'podzol')
+    # furrows: curving runs dug a block deep, the turned earth heaped beside
+    for i in range(8):
+        a0 = i * 45 + rng.uniform(-15, 15); L = rng.randint(9, 15)
+        for t in range(L):
+            a = math.radians(a0 + t * 3 * (1 if i % 2 else -1))
+            x = int(round(c + (5 + t) * math.cos(a))); z = int(round(c + (5 + t) * math.sin(a)))
+            if (x, z) not in d.hm: continue
+            d.put(x, G, z, 'air'); d.put(x, G - 1, z, 'rooted_dirt' if hsh(x, z, 1) < .5 else 'mud')
+            d.hm[(x, z)] = G - 1
+            sx, sz = x + int(round(math.sin(a))), z - int(round(math.cos(a)))
+            if d.hm.get((sx, sz)) == G and hsh(sx, sz, 2) < .6: d.put(sx, G + 1, sz, 'coarse_dirt' if hsh(sx, sz, 3) < .6 else 'rooted_dirt')
+    # the beds: a ring of boughs, gap to the south, the big one in the middle; three small ones for its Bullfango
+    def bed(x0, z0, r, gap):
+        for x in range(int(x0 - r - 1), int(x0 + r + 2)):
+            for z in range(int(z0 - r - 1), int(z0 + r + 2)):
+                q = math.hypot(x - x0, z - z0)
+                if q > r or (x, z) not in d.hm: continue
+                if q < r - 1.4: d.put(x, G, z, 'coarse_dirt'); d.hm[(x, z)] = G
+                elif not (z > z0 and abs(x - x0) <= gap):
+                    d.put(x, G + 1, z, 'spruce_leaves[persistent=true]')
+                    if hsh(x, z, 5) < .35: d.put(x, G + 2, z, 'spruce_leaves[persistent=true]')
+    bed(c, c, 5.6, 3)
+    for (x0, z0) in ((c - 10, c - 6), (c + 9, c - 8), (c + 8, c + 9)): bed(x0, z0, 2.4, 1)
+    for _ in range(14):
+        x = c + rng.randint(-3, 3); z = c + rng.randint(-3, 3)
+        if d.air(x, G + 1, z): d.put(x, G + 1, z, 'brown_carpet')
+    # spruce torn out by the roots: a root plate stood on edge, a crater, the trunk lying
+    for (x0, z0, ax) in ((c - 13, c + 4, 'z'), (c + 4, c - 14, 'x'), (c + 14, c + 2, 'z')):
+        for a in range(-2, 3):
+            for y in range(G + 1, G + 5):
+                if math.hypot(a, y - G - 2.5) < 2.6:
+                    p = (x0 + a, z0) if ax == 'z' else (x0, z0 + a)
+                    d.put(p[0], y, p[1], 'rooted_dirt' if hsh(a, y, 6) < .7 else 'mud')
+                    q = (p[0], p[1] - 1) if ax == 'z' else (p[0] - 1, p[1])
+                    if hsh(a, y, 7) < .5 and d.air(q[0], y, q[1]): d.put(q[0], y, q[1], 'hanging_roots')
+        for a in range(-1, 2):
+            for b in range(1, 3):
+                p = (x0 + a, z0 + b) if ax == 'z' else (x0 + b, z0 + a)
+                d.put(p[0], G, p[1], 'air'); d.put(p[0], G - 1, p[1], 'rooted_dirt')
+        for k in range(1, 10):
+            p = (x0, z0 - k) if ax == 'z' else (x0 - k, z0)
+            d.put(p[0], G + 2, p[1], f'spruce_log[axis={ax}]')
+        tip = (x0, z0 - 10) if ax == 'z' else (x0 - 10, z0)
+        for a in range(-2, 3):
+            for b in range(-2, 3):
+                for y in (G + 1, G + 2, G + 3):
+                    if math.hypot(a, b) < 2.6 and hsh(a, b, y) < .7: d.put(tip[0] + a, y, tip[1] + b, 'spruce_leaves[persistent=true]')
+    # the forest round it, every trunk tusk-scored: the bark stripped up to its shoulder on the side facing the clearing
+    for i in range(10):
+        a = math.radians(i * 36 + 10); r = 17 + hsh(i, 0, 1) * 2
+        tx, tz = int(round(c + r * math.cos(a))), int(round(c + r * math.sin(a)))
+        if (tx, tz) not in d.hm: continue
+        h = d.hm[(tx, tz)]; th = 11 + i % 4
+        for y in range(h + 1, h + th): d.put(tx, y, tz, 'stripped_spruce_log' if y <= h + 3 and i % 3 != 2 else 'spruce_log')
+        for y in range(h + 5, h + th + 2):
+            rr = (h + th + 2 - y) * .36
+            for a2 in range(-3, 4):
+                for b2 in range(-3, 4):
+                    if math.hypot(a2, b2) <= rr and (a2 or b2): d.put(tx + a2, y, tz + b2, 'spruce_leaves[persistent=true]')
+    d.ball(c + 10, G + 1, c - 1, 2.4, lambda: 'mossy_cobblestone' if rng.random() < .4 else 'cobblestone')
+    for y in range(G + 1, G + 4): d.put(c + 8, y, c - 1, 'smooth_stone') if not d.air(c + 8, y, c - 1) else None
+    for _ in range(18):
+        x = rng.randint(3, N - 4); z = rng.randint(3, N - 4)
+        if (x, z) in d.hm and d.air(x, d.hm[(x, z)] + 1, z) and math.hypot(x - c, z - c) > 7:
+            d.put(x, d.hm[(x, z)] + 1, z, rng.choice(['brown_mushroom', 'sweet_berry_bush[age=1]', 'fern', 'grass', 'bone_block']))
+    bones(d, rng, c - 6, c + 9, 2, 5)
+    d.player(c - 4, c + 12)
+    d.resident = (c, G + 1, c + 1)
+    save(d, out, 'rooting_grounds', ('se', 'sw', 'ne'))
+
+# Popo: Calving Ground (snowy plains, snowy taiga). A sheltered bowl in the snow ringed by drifts: patches grazed down to the moss under the
+# snow, tusk scrapes across it; a frozen pond; shed fur where the herd beds down; the bones of one the hunters took.
+def calving_ground(out, real):
+    rng = random.Random(241); N, H, c = 41, 18, 20; G = 4
+    d = Den(N, H, real)
+    fill_ground(d, G, 'snow_block', 'dirt')
+    for x in range(N):
+        for z in range(N):
+            r = math.hypot(x - c, (z - c) * 1.1)
+            h = d.hm[(x, z)]
+            if r < 12 + nz(x, z, 1) * 1.5: h = G - 1; d.put(x, G, z, 'air'); d.put(x, G - 1, z, 'snow_block')
+            elif r < 18 and not (abs(math.atan2(z - c, x - c) - 2.4) < .35 or abs(math.atan2(z - c, x - c) + .3) < .3):
+                top = G + int(3 * math.sin((r - 12) / 6 * math.pi) + nz(x, z, 2) * 1.2)
+                for y in range(G, top + 1): d.put(x, y, z, 'snow_block')
+                h = max(h, top)
+            d.hm[(x, z)] = h
+    # grazed patches: the snow pawed off down to the moss and grass, tusk scrapes through the snow
+    for (x0, z0, r) in ((c - 5, c + 3, 3.2), (c + 4, c + 6, 2.6), (c - 2, c - 6, 2.4), (c + 8, c - 1, 2.0)):
+        for x in range(int(x0 - r - 1), int(x0 + r + 2)):
+            for z in range(int(z0 - r - 1), int(z0 + r + 2)):
+                if math.hypot(x - x0, z - z0) < r + nz(x, z, 4) * .8 and d.hm.get((x, z)) == G - 1:
+                    d.put(x, G - 1, z, 'moss_block' if hsh(x, z, 5) < .5 else 'grass_block')
+                    if hsh(x, z, 6) < .3: d.put(x, G, z, 'grass' if hsh(x, z, 7) < .7 else 'fern')
+    for i in range(6):
+        x0 = c - 9 + rng.randint(0, 18); z0 = c - 8 + rng.randint(0, 16); a = rng.uniform(0, math.pi)
+        for t in range(rng.randint(3, 6)):
+            for s in (0, 2):
+                x = int(round(x0 + t * math.cos(a) + s * math.sin(a))); z = int(round(z0 + t * math.sin(a) - s * math.cos(a)))
+                if d.hm.get((x, z)) == G - 1 and d.get(x, G - 1, z) == 'snow_block': d.put(x, G - 1, z, 'dirt' if hsh(x, z, 8) < .5 else 'coarse_dirt')
+    # the frozen pond
+    for x in range(N):
+        for z in range(N):
+            if ((x - c - 7) / 4.5) ** 2 + ((z - c + 6) / 3.2) ** 2 < 1 and d.hm.get((x, z)) == G - 1:
+                d.put(x, G - 1, z, 'ice'); d.put(x, G - 2, z, 'water' if real else 'blue_stained_glass'); d.put(x, G, z, 'air')
+    # the herd's bed: trampled snow, shed fur
+    for _ in range(22):
+        x = c + rng.randint(-5, 3); z = c + rng.randint(-3, 5)
+        if d.hm.get((x, z)) == G - 1 and d.air(x, G, z) and d.get(x, G - 1, z) == 'snow_block': d.put(x, G, z, 'brown_carpet' if rng.random() < .7 else 'white_carpet')
+    # one the hunters took: a big skeleton, tusks curving up off the skull
+    ribcage(d, c - 7, G, c - 7, 3, 2.2, 3, axis='x')
+    for k in range(4):
+        d.put(c - 9 - (k > 1), G + k // 2, c - 7 - 1 - k // 2, 'bone_block[axis=y]'); d.put(c - 9 - (k > 1), G + k // 2, c - 7 + 1 + k // 2, 'bone_block[axis=y]')
+    d.put(c - 9, G, c - 7, 'skeleton_skull[rotation=4]')
+    # lichen boulders it rubs its tusks on
+    for (x0, z0) in ((c + 3, c - 9), (c - 10, c + 6)):
+        d.ball(x0, G, z0, 2.0, lambda: 'mossy_cobblestone' if rng.random() < .5 else 'stone', only_air=False)
+        for _ in range(4):
+            a, b = rng.randint(-2, 2), rng.randint(-2, 2)
+            if d.air(x0 + a, G + 3, z0 + b) and not d.air(x0 + a, G + 2, z0 + b): d.put(x0 + a, G + 3, z0 + b, 'snow[layers=1]')
+    for (tx, tz) in ((4, 6), (35, 4), (36, 33), (5, 35), (20, 38)):
+        h = d.hm[(tx, tz)]
+        for y in range(h + 1, h + 9): d.put(tx, y, tz, 'spruce_log')
+        for y in range(h + 4, h + 11):
+            rr = (h + 11 - y) * .36
+            for a in range(-3, 4):
+                for b in range(-3, 4):
+                    if math.hypot(a, b) <= rr and (a or b): d.put(tx + a, y, tz + b, 'spruce_leaves[persistent=true]')
+    for (x, z), h in d.hm.items():
+        if d.get(x, h, z) == 'snow_block' and d.air(x, h + 1, z) and hsh(x, z, 9) < .45: d.put(x, h + 1, z, f'snow[layers={1 + int(hsh(x, z, 10) * 3)}]')
+    d.player(c + 4, c + 9)
+    d.resident = (c, G, c)
+    save(d, out, 'calving_ground', ('se', 'sw', 'ne'))
+
+# Jade Barroth: Frost Wallow (snowy slopes, ice spikes, frozen peaks). Barroth's cold twin: a terraced bowl of snow and ice round a slush wallow
+# skinned with ice; an ice wall on the east rim with a V knocked through it; heaps of packed snow it flings; a carcass frozen into the slush.
+def frost_wallow(out, real):
+    rng = random.Random(251); N, H, c = 45, 20, 22
+    d = Den(N, H, real)
+    WAT = 'water' if real else 'blue_stained_glass'
+    BANDS = ['stone', 'packed_ice', 'snow_block', 'snow_block', 'stone', 'andesite', 'packed_ice', 'snow_block']
+    for x in range(N):
+        for z in range(N):
+            r = math.hypot((x - c) * 1.12, z - c); n = nz(x, z, 5.3)
+            if r < 9: h = 3
+            elif r < 20: h = 3 + int((r - 9) / 2.6 + n * 1.2)
+            else: h = max(0, int(7 + n * 1.5 - (r - 20) * 1.4))
+            for y in range(h + 1): d.put(x, y, z, 'stone' if y < h - 2 else BANDS[(y + int(n * 1.5)) % len(BANDS)])
+            d.put(x, h, z, 'snow_block' if nz(x * .6, z * .6, 2.6) > -.4 else 'packed_ice')       # broad patches, no speckle
+            d.hm[(x, z)] = h
+    # the wallow: slush (water skinned with ice, powder snow at the edges)
+    for x in range(N):
+        for z in range(N):
+            r = math.hypot((x - c) * 1.12, z - c)
+            if r < 9 + nz(x, z, 7):
+                d.put(x, 2, z, 'packed_ice')
+                k = nz(x * 1.6, z * 1.6, 9)
+                d.put(x, 3, z, ('ice' if k > 0 else WAT) if r < 6.5 else 'powder_snow' if k > .25 and r > 7.5 else 'snow_block')
+    # the split wall on the east rim: packed and blue ice, a V knocked through, ice rubble fanned below it
+    wx, wz = c + 14, c
+    for z in range(wz - 7, wz + 8):
+        for x in range(wx - 2, wx + 3):
+            top = 15 - abs(z - wz) // 3
+            for y in range(d.hm.get((x, z), 0), top): d.put(x, y, z, 'blue_ice' if hsh(x // 2, y, z // 2) < .3 else 'packed_ice')
+            d.hm[(x, z)] = max(d.hm.get((x, z), 0), top - 1)
+    for z in range(wz - 2, wz + 3):
+        for y in range(15 - 6 + abs(z - wz) * 2, 16):
+            for x in range(wx - 2, wx + 3): d.put(x, y, z, 'air')
+    for _ in range(30):
+        x = wx - rng.randint(3, 8); z = wz + rng.randint(-4, 4); h = d.hm.get((x, z), 3)
+        d.put(x, h + 1, z, rng.choice(['packed_ice', 'ice', 'snow_block', 'blue_ice']))
+    # its snowballs: packed snow heaped on the terraces
+    for (x0, z0) in ((c - 12, c - 6), (c - 10, c + 9), (c + 3, c - 13), (c + 1, c + 14)):
+        y0 = d.hm.get((x0, z0), 4) + 1
+        d.ball(x0, y0, z0, 1.6, 'snow_block')
+        d.put(x0, y0 + 2, z0, 'snow[layers=2]')
+    # a carcass frozen into the slush to its ribs
+    for k, x0 in enumerate(range(c - 6, c + 3, 3)):
+        span = 4 - k * .4; hgt = 6 - k
+        for side in (-1, 1):
+            for t in range(0, 21):
+                a = t / 20 * math.pi * .8
+                z = int(round(c - 3 + side * span * math.sin(a))); y = int(round(3 + hgt * (1 - math.cos(a * 1.1)) / 2))
+                d.put(x0, y, z, 'bone_block')
+                if t < 6: d.put(x0 + 1, y, z, 'ice')
+    for x in range(c - 7, c + 5): d.put(x, 3, c - 3, 'bone_block[axis=x]')
+    d.put(c - 8, 4, c - 3, 'skeleton_skull[rotation=12]')
+    for _ in range(40):
+        x = rng.randint(2, N - 3); z = rng.randint(2, N - 3); h = d.hm[(x, z)]
+        r = math.hypot((x - c) * 1.12, z - c)
+        if 10 < r < 22 and d.air(x, h + 1, z): d.put(x, h + 1, z, f'snow[layers={1 + int(hsh(x, z, 3) * 3)}]' if hsh(x, z, 8) < .6 else 'air')
+    for i in range(10):
+        x = c - 10 - i * 2; z = c + 3 - i % 2 * 3
+        if (x, z) in d.hm: d.put(x, d.hm[(x, z)], z, 'packed_ice')
+    d.player(c - 12, c + 6)
+    d.resident = (c - 2, 4, c + 4)
+    save(d, out, 'frost_wallow', ('se', 'sw', 'ne'))
+
+# Stygian Zinogre: Soul Crag (soul sand valley, Nether floor). Zinogre's crag gone to the Nether: a blackstone and basalt crag with a ledge path
+# round it to a summit burnt with soul fire; crying obsidian seams where its dragon charge has struck; red "dragonbugs" (pearlescent froglight)
+# in its faces; basalt columns and the great bones of the valley round its foot.
+def soul_crag(out, real):
+    rng = random.Random(261); N, H, c = 41, 30, 20; G = 4
+    d = Den(N, H, real)
+    fill_ground(d, G, 'soul_soil', 'soul_sand', 'blackstone')
+    for (x, z), h in d.hm.items():
+        k = nz(x * .7, z * .7, 3.3)
+        d.put(x, h, z, 'soul_sand' if k > .3 else 'basalt' if k < -.45 else 'blackstone' if k < -.3 else 'soul_soil')
+    BANDS = ['blackstone', 'basalt', 'blackstone', 'smooth_basalt', 'blackstone', 'basalt']
+    TOP = G + SPIRALS['soul_crag']
+    for x in range(N):
+        for z in range(N):
+            q = math.hypot((x - c) / 11, (z - c + 2) / 9.5)
+            if q < 1:
+                t = int(G + (TOP - G) * sm(1, .45, q) + nz(x, z, 6) * 2)
+                for y in range(G, t + 1): d.put(x, y, z, BANDS[int((y + nz(x * .4, z * .4, 2) * 2) / 3) % len(BANDS)])
+                d.hm[(x, z)] = t
+    for i in range(200):
+        a = math.radians(200 + i * 1.6)
+        y = G + 1 + int(i * (TOP - G - 2) / 200)
+        rr = 10.2 - i * .022
+        for w in (0, 1):
+            x = int(round(c + (rr - w) * math.cos(a))); z = int(round(c - 2 + (rr - w) * .86 * math.sin(a)))
+            d.put(x, y, z, 'soul_soil' if w == 0 or hsh(x, y, 1) < .5 else 'blackstone')
+            for k in range(1, 4): d.put(x, y + k, z, 'air')
+    beast_way(d, 'soul_crag')
+    for (x, z) in list(d.hm):
+        d.hm[(x, z)] = max([y for y in range(H) if not d.air(x, y, z)] + [0])
+    for (x, z), h in d.hm.items():                  # the summit: soul soil burnt black, soul fire, crying obsidian where it struck
+        if h >= TOP - 2:
+            r = math.hypot(x - c, z - c + 2)
+            d.put(x, h, z, 'soul_soil' if r < 3.5 + nz(x, z, 5) else 'blackstone')
+            if hsh(x, z, 6) < .12: d.put(x, h - 1, z, 'crying_obsidian'); d.put(x, h, z, 'crying_obsidian')
+            elif r > 3 and hsh(x, z, 7) < .12 and d.get(x, h, z) == 'soul_soil': d.put(x, h + 1, z, 'soul_fire')
+    sx, sz = c + 2, c - 3; sy = d.hm[(sx, sz)]          # a basalt spike split by its charge
+    for y in range(sy + 1, sy + 7):
+        sp = max(0, y - sy - 3) // 2
+        d.put(sx - sp, y, sz, 'basalt'); d.put(sx + 1 + sp, y, sz, 'basalt')
+    d.put(sx, sy + 1, sz + 1, 'crying_obsidian')
+    bones(d, rng, c - 5, c - 5, 2, 6, extra=('wither_skeleton_skull[rotation=4]',))
+    for _ in range(24):                             # dragonbugs in the faces
+        x = rng.randint(2, N - 3); z = rng.randint(2, N - 3)
+        for y in range(H - 1, G, -1):
+            if not d.air(x, y, z):
+                if y > G + 3: d.put(x, y, z, 'pearlescent_froglight')
+                break
+    # the valley at its foot: basalt columns, soul fire, the great bones
+    for (tx, tz, th) in ((4, 5, 9), (36, 6, 12), (5, 34, 7), (35, 35, 10), (20, 38, 6)):
+        h = d.hm[(tx, tz)]
+        for y in range(h + 1, h + th):
+            for a, b in ((0, 0), (1, 0), (0, 1)) if th > 8 else ((0, 0),): d.put(tx + a, y, tz + b, 'basalt')
+    ribcage(d, c - 12, G + 1, c + 8, 4, 3.0, 5, axis='x')
+    for _ in range(14):
+        x = rng.randint(2, N - 3); z = rng.randint(2, N - 3)
+        if (x, z) in d.hm and d.hm[(x, z)] == G and d.air(x, G + 1, z) and d.get(x, G, z) == 'soul_soil': d.put(x, G + 1, z, 'soul_fire')
+    d.player(c - 8, c + 9)
+    d.resident = (c - 1, d.hm[(c - 1, c)] + 1, c)
+    save(d, out, 'soul_crag', ('se', 'sw', 'ne'))
+
+WAVE4 = ['troop_hollow', 'blind_drip', 'abyss_trench', 'rooting_grounds', 'calving_ground', 'frost_wallow', 'soul_crag']
+
+
 if __name__ == '__main__':
     out = sys.argv[1]; real = '--nbt' in sys.argv
-    which = [a for a in sys.argv[2:] if not a.startswith('--')] or ['eyrie', 'kinghog', 'nostarion', 'honey_hollow', 'mud_wallow', 'fang_cave', 'ore_gnawings', 'under_roost'] + WAVE3
+    which = [a for a in sys.argv[2:] if not a.startswith('--')] or ['eyrie', 'kinghog', 'nostarion', 'honey_hollow', 'mud_wallow', 'fang_cave', 'ore_gnawings', 'under_roost'] + WAVE3 + WAVE4
     for w in which: globals()[w](out, real)
     print('ok')

@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:snowy_slopes",
+    "minecraft:frozen_peaks",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_plains"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/frost_wallow",
+  "placement": "ground",
+  "sink": 3,
+  "resident": "groidcinematics:um_jade_barroth",
+  "resident_pos": [
+    20,
+    4,
+    26
+  ]
+}

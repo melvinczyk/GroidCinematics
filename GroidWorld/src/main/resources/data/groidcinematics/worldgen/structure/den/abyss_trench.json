@@ -1,0 +1,20 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:beach",
+    "minecraft:stony_shore",
+    "minecraft:snowy_beach"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/abyss_trench",
+  "placement": "ground",
+  "sink": 13,
+  "resident": "groidcinematics:m3h_deep_sea_somnacanth",
+  "resident_pos": [
+    23,
+    2,
+    21
+  ]
+}
