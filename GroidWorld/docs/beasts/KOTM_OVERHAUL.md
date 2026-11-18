@@ -63,6 +63,19 @@ Signatures (4 new moves, all effects from our vfx library: **no prop models**: t
 
 Enrage: every chest beat adds a stack (existing); at 33% the gauntlets glow (a glow-mask texture swap) and the club is swung with both fists.
 
+### Grugantuar (0.281): `tools/grugantuar_fk.py`
+
+A different body from Kinghog: an **upright mech**, stance = every bone at 0 (not a hunch); arms hang from `upper_body`, forearm bones `*_middle_arm`; arms x -128 are overhead (its attack2), position y/z drives them into the ground; its legs are keyed only as its own `k_stomp` keys them (x -55, z +-10); the rails and lids as `k_mortar` (rail x 24.5 z +-10, lid z +-58). Clip files store `{"vector": [...]}` keys (Kinghog's are plain arrays). Nothing of the mod's is replaced: four clips are added, the 23 shipped ones are byte-for-byte as they were.
+
+| Move | What it does | Effects |
+|---|---|---|
+| **Pile Driver** (`g_pile_driver`) | both fists up (body leant back), driven into the ground three times, each blow reaching further (r 5/7/9, dmg 30/36/42), a great fourth (r 12, 60) | `smash`, `blast`, crater, dud set-off |
+| **Siege Stride** (`g_siege_stride`) | three stamps, right/left/right, a step further each; heat ring and iron dust under the quarry | `stamp` (new) |
+| **Slag Sweep** (`g_slag_sweep`) | the fist swung across the whole front (80 deg either side, 10 blocks), burning; seven slag pools burn on the ground 4 s | `slag_arc`, `slag_pool` (new) |
+| **Carpet Bombardment** (`g_carpet_bomb`) | rails up, seven shells walk down a line from its feet through the quarry and past it (the mod's mortar shells, so duds too) | `mortar_shell` prop (existing) |
+
+In game (bridge, survival + resistance): all four fire, 0 exceptions. Spectator players drop the target, so the move lambdas do nothing: test as a survival player.
+
 ### The others
 
 Designs: `KOTM.md`. Rigs are cut to each beast (the leg/arm/wing/tail joints the audit lists), movement from `tools/um_base.py`-style generators or per-beast ones, attacks authored pose by pose. New prop models each, in Blockbench via the 3dixel recipe (low cube count, hand-painted textures from the mods' own art, no flat paint: MOB_ART.md).
@@ -77,3 +90,4 @@ Designs: `KOTM.md`. Rigs are cut to each beast (the leg/arm/wing/tail joints the
 - A re-rig (chest/waist/pelvis, neck, arm/forearm/hand, leg/shin; the mod's hunch baked into binds) and a generated IK gait set were tried on Kinghog and **rejected and removed** (owner: originals stay; parts are single blocks; the generated walk/run were awful). The shipped geo and the mod's clips are untouched. What the attempt left that is useful for any KOTM work: `beastrig.bake_molang` (the mod's walks are Molang: a retarget read every expression as 0; PITFALLS P42), the chain tools reading `kotm/<sub>/<model>`, `new_beast.py` snapshotting KOTM originals.
 - Kinghog: 7 added clips in the animation file (`python tools/kinghog_fk.py`), `KinghogEntity` plays them. Compiles. Watched in game: `g_chest_beat` (rears, drums, effects fire). Next: watch the rest in game, the four signature moves with props, then the other beasts the same way.
 - Props and effects: a modelled prop per attack was the original plan (KOTM.md round two); the owner prefers the vfx library for new moves. New effects go in `tools/gen_kotm_vfx.py`.
+- Grugantuar (0.281): 4 clips + 4 signature moves, all watched firing in game (see its section). Next: Grumpzilla.
