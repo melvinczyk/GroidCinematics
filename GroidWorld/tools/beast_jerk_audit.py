@@ -68,7 +68,7 @@ if __name__ == '__main__':
         clips = {k: steps_of_clip(v) for k, v in mod.build().items() if isinstance(v, br.Clip) and (not only or k in only)}
     else:
         model = args[0]
-        fam, name = model.split('/')
+        fam, name = model.rsplit('/', 1)
         anim = os.path.join(br.RES, 'animations', fam, name + '.animation.json')
         A = json.load(open(anim))['animations']
         only = args[1:]

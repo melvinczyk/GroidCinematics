@@ -9656,9 +9656,12 @@
 1	antspringbug
 1	antstratoshark
 1	anvil
+1	anvil_burst
 1	anvil_cannon
 1	anvil_cannon_ammo
 1	anvil_rain
+2	anvil_toss
+1	anvil_trail
 9	any
 1	any bosses left
 1	any danger
@@ -14848,6 +14851,7 @@
 1	fishing fish
 1	fishing_rod
 6	fissure
+2	fissure_crack
 1	fissure_ring
 1	fist bump
 2	fist_slam
@@ -15220,11 +15224,14 @@
 1	g2g
 4	g_
 2	g_alert
+1	g_anvil_toss
 3	g_back
 1	g_bite_low
 4	g_bleed_idle
 1	g_break_
 1	g_break_reel
+1	g_charge_windup
+1	g_chest_beat
 1	g_circle
 1	g_circle_l
 1	g_circle_r
@@ -15233,6 +15240,7 @@
 1	g_claw_combo=Pincer Pair
 1	g_claw_l
 1	g_claw_r
+1	g_club
 3	g_death
 1	g_done
 1	g_double_slam
@@ -15252,6 +15260,7 @@
 8	g_gallop
 1	g_get_up
 1	g_god
+1	g_grab_beat
 5	g_harvest
 1	g_head_toss
 1	g_headbutt
@@ -15263,6 +15272,7 @@
 1	g_hop_slam
 1	g_hop_slam=Belly Drop
 1	g_hot_hop
+1	g_hurl
 1	g_idle
 2	g_idle_breathe
 1	g_idle_coil
@@ -15304,21 +15314,25 @@
 1	g_lunge_bite=Shark Lunge
 2	g_lunge_bite=Water Snap
 1	g_near
+1	g_nether_rend
 1	g_o_t
+1	g_overhand
 1	g_pounce
 5	g_present
 5	g_prowl
+1	g_quake_drum
 6	g_read
 1	g_rear_slam
 11	g_rest_down
 1	g_run
 1	g_shake_water
+1	g_skullcrack
 4	g_sleep
 1	g_sonic_reel
 1	g_spin
 3	g_stagger
 1	g_startle
-1	g_stomp
+2	g_stomp
 1	g_strafe
 2	g_strafe_l
 2	g_strafe_r
@@ -18151,7 +18165,6 @@
 2	k:
 1	k_antler
 1	k_backspines
-1	k_beat
 2	k_belly
 1	k_bite
 2	k_breach
@@ -18163,7 +18176,6 @@
 1	k_cast
 2	k_catch
 1	k_claws
-1	k_club
 1	k_coil
 1	k_command
 1	k_cross
@@ -18174,7 +18186,6 @@
 2	k_emerge
 1	k_fist_l
 1	k_fist_r
-1	k_grab
 1	k_guillotine
 1	k_heave
 1	k_hook
@@ -18183,7 +18194,7 @@
 1	k_jab
 1	k_jetpunch
 1	k_lower
-4	k_lunge
+3	k_lunge
 1	k_lungebite
 1	k_lure
 1	k_mend
@@ -18212,7 +18223,7 @@
 1	k_siege
 1	k_siege_fire
 1	k_sigil
-4	k_slam
+3	k_slam
 1	k_snap
 1	k_snare
 1	k_snatch
@@ -18225,14 +18236,13 @@
 2	k_stail_l
 2	k_stail_r
 2	k_stingdive
-19	k_stomp
+18	k_stomp
 1	k_strafe
 2	k_strand
 1	k_surface
 1	k_tail_l
 1	k_tail_r
 1	k_tailslap
-1	k_throw
 1	k_tipped
 1	k_tlash_l
 1	k_tlash_r
@@ -18756,6 +18766,7 @@
 1	laughroar
 5	launch
 13	lava
+2	lava_burst
 1	lava_eater
 1	lava_geyser
 1	lava_lizard
@@ -21030,6 +21041,7 @@
 1	nether/summon_wither
 3	nether_floor
 1	nether_keeper
+2	nether_rend
 1	nether_star
 1	nether_wart
 4	netherexp
@@ -22271,6 +22283,7 @@
 1	quad_size
 1	quads
 7	quake
+2	quake_drum
 1	quake_stomp
 1	quart
 9	queen
@@ -22782,6 +22795,7 @@
 1	riderMaxDebt
 2	riderMinHeat
 1	rider_rage
+1	rift
 1	rift_%d
 1	rift_break
 1	rift_crack
@@ -23803,6 +23817,7 @@
 1	skull_barrage
 6	skull_herald
 1	skull_herald: 
+2	skullcrack
 12	sky
 2	skyWheel
 1	sky_crush

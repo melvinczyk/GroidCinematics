@@ -32,7 +32,7 @@ def run(label, cmd, log):
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     model, gen = args[0], args[1]
-    fam, name = model.split('/')
+    fam, name = model.rsplit('/', 1)
     log = os.path.join(HERE, '..', 'run/review/regen_%s.log' % name)
     os.makedirs(os.path.dirname(log), exist_ok=True)
     open(log, 'w').write('')

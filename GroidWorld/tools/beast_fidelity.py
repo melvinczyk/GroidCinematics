@@ -323,13 +323,16 @@ def body_y(model, a, bone, n=12, pt=None):
 
 
 def run(fm, names=None, src_only=False):
-    fam, name = fm.split('/')
+    fam, name = fm.rsplit('/', 1)
     geo = os.path.join(SRC, name + '.geo.json') if src_only else os.path.join(RES, 'geo', fam, name + '.geo.json')
     anim = os.path.join(SRC, name + '.animation.json') if src_only else os.path.join(RES, 'animations', fam, name + '.animation.json')
     model = Model(geo)
     _, A = unprefix(json.load(open(anim))['animations'])
     smodel = Model(os.path.join(SRC, name + '.geo.json'))
     _, S = unprefix(json.load(open(os.path.join(SRC, name + '.animation.json')))['animations'])
+    if 'sleep' not in S and 'death' not in S and 'sit' in S:   # KOTM (Kinghog): no sleep or death in the mod; its sitting loop stands for both (restore_base_clips)
+        S = dict(S)
+        S['sleep'] = S['sit']
     ground = model.lows(({}, {}), 0, {b for b in model.bones if b.startswith('specialfx')})[0]
     sground = smodel.lows(({}, {}), 0, {b for b in smodel.bones if b.startswith('specialfx')})[0]
     body = next((b for b in ('body', 'torso', 'chest') if b in model.bones), None)

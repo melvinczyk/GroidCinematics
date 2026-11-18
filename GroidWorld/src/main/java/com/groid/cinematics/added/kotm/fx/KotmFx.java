@@ -142,12 +142,13 @@ public final class KotmFx {
     }
 
     /** One block flung (it is drawn as the block, spinning, and is gone when it lands: nothing is placed). */
-    public static void debris(ServerLevel level, Vec3 at, BlockState s, Vec3 motion) {
+    public static KotmDebrisEntity debris(ServerLevel level, Vec3 at, BlockState s, Vec3 motion) {
         KotmDebrisEntity d = new KotmDebrisEntity(DEBRIS.get(), level);
         d.setPos(at);
         d.block(s);
         d.setDeltaMovement(motion);
         level.addFreshEntity(d);
+        return d;
     }
 
     /** The block under {@code at}, or stone: what a spike or a slam throws up. */

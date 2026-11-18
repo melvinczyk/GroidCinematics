@@ -86,7 +86,7 @@ def clamp_clip(model, a, ground, neck):
 
 
 def run(fm, names=None):
-    fam, name = fm.split('/')
+    fam, name = fm.rsplit('/', 1)
     path = os.path.join(bf.RES, 'animations', fam, name + '.animation.json')
     model = bf.Model(os.path.join(bf.RES, 'geo', fam, name + '.geo.json'))
     S = json.load(open(os.path.join(bf.SRC, name + '.animation.json')))['animations']
