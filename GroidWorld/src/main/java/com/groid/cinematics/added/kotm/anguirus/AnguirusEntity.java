@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.anguirus;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -81,6 +82,8 @@ public class AnguirusEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("tectonic", () -> { LivingEntity t = getTarget(); if (t != null) tectonic(t); });
+        moves.put("spinestorm", () -> { LivingEntity t = getTarget(); if (t != null) spinestorm(t); });
         moves.put("wake", this::wake);
         moves.put("stomp", this::stomp);
         moves.put("slab_flip", () -> { LivingEntity t = getTarget(); if (t != null) slabFlip(t); });
@@ -99,6 +102,8 @@ public class AnguirusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("tectonic", 3, 22, 4, 300, 54, this::tectonic).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("spinestorm", 3, 12, 3, 300, 40, this::spinestorm).tag(KotmBeast.CROWD));
         a.add(blow("stomp", 4, 30, stompStrike()).when(t -> Math.abs(bearing(t)) < 70));      // GROID 0.206: its own bands, on its poses' contact frames
         a.add(blow("bash", 4, 50, bashStrike()).when(t -> Math.abs(bearing(t)) < 50).tag(KotmBeast.PUNISH));
         a.add(Attack.melee("back_spines", 10, 12, 50, 24, t -> backSpines()).when(t -> Math.abs(bearing(t)) > 115).tag(KotmBeast.CROWD|KotmBeast.GUARD));
@@ -494,5 +499,24 @@ public class AnguirusEntity extends KotmBeast {
         }
         strike(t, KotmStrike.of("k_stomp", 26, 13).band(-180, 180, 0, 6, -1, 5).live(2, false).damage(24).knock(1.8, 0.7, false).track(0, 0).impact("blast", 0.8F)
                 .onContact(b -> sound(SoundEvents.GENERIC_EXPLODE, 1.5F, 1.0F)));
+    }
+
+    /** Tectonic Heave: fault lines run out ahead then to both sides, and the ground tears open at its feet. (clip g_tectonic, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void tectonic(LivingEntity t) {
+        faceNow(t);
+        play("g_tectonic", 54);
+        root(52);
+        after(10, () -> { KotmSig.lane(this, 0, 24, 4, 2, 0, "tremor", 0.8F, 3, 28); });
+        after(26, () -> { KotmSig.lane(this, 0.45, 22, 4, 2, 0, "tremor", 0.8F, 3, 28);KotmSig.lane(this, -0.45, 22, 4, 2, 0, "tremor", 0.8F, 3, 28); });
+        after(45, () -> { KotmSig.slam(this, ahead(5, 0, 0), 9, 54, "tremor", 1.6F, 1.8, 1.0); });
+    }
+
+    /** Spine Storm: it bristles, then its spines go up in a ring round it, wide and then close. (clip g_spinestorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void spinestorm(LivingEntity t) {
+        faceNow(t);
+        play("g_spinestorm", 40);
+        root(38);
+        after(24, () -> { KotmSig.ring(this, 10, 8, 0, 1, "spine_burst", 1.0F, 3, 26); });
+        after(33, () -> { KotmSig.ring(this, 6, 4, 0, 1, "spine_burst", 1.0F, 3, 30); });
     }
 }

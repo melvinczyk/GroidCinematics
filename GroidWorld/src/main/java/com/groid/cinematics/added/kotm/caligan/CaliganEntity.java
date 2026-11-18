@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.caligan;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -57,6 +58,8 @@ public class CaliganEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("sawstorm", () -> { LivingEntity t = getTarget(); if (t != null) sawstorm(t); });
+        moves.put("scrapnel", () -> { LivingEntity t = getTarget(); if (t != null) scrapnel(t); });
         moves.put("roar", this::roar);
         moves.put("plate", this::plate);
     }
@@ -70,6 +73,8 @@ public class CaliganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("sawstorm", 3, 14, 4, 300, 48, this::sawstorm).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("scrapnel", 3, 12, 3, 300, 36, this::scrapnel).tag(KotmBeast.CROWD));
         a.add(blow("claw", 6, 20, clawStrike()).when(t -> Math.abs(bearing(t)) < 70).then("slash"));
         a.add(blow("slash", 5, 30, slashStrike()).when(t -> Math.abs(bearing(t)) < 60));
         a.add(Attack.melee("double_slash", 8.5, 4, 80, 60, this::doubleSlash).when(t -> Math.abs(bearing(t)) < 60));
@@ -347,5 +352,24 @@ public class CaliganEntity extends KotmBeast {
     @Override
     public void playStepSound(BlockPos pos, BlockState block) {
         playSound(CaliganReg.STEP.get(), 0.4F, 0.7F);
+    }
+
+    /** Sawstorm: a sweep of the saw, a line of cuts torn out ahead, and a last great blow. (clip g_sawstorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void sawstorm(LivingEntity t) {
+        faceNow(t);
+        play("g_sawstorm", 48);
+        root(46);
+        after(10, () -> { KotmSig.cone(this, 9, 80, 34, 1.4, 0.4, 0, "saw_arc", 4, 2); });
+        after(26, () -> { KotmSig.lane(this, 0, 20, 3, 1, 0, "saw_burst", 1.0F, 2.4, 22); });
+        after(41, () -> { KotmSig.slam(this, ahead(5, 0, 0), 6, 46, "saw_burst", 1.5F, 1.4, 0.9); });
+    }
+
+    /** Scrapnel: it throws shrapnel in a ring, then a wide sweep. (clip g_scrapnel, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void scrapnel(LivingEntity t) {
+        faceNow(t);
+        play("g_scrapnel", 36);
+        root(34);
+        after(10, () -> { KotmSig.ring(this, 8, 6, 0, 1, "scrap_burst", 1.0F, 3, 26); });
+        after(30, () -> { KotmSig.cone(this, 12, 100, 40, 2.0, 0.5, 0, "saw_arc", 4, 2); });
     }
 }

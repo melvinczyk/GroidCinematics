@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.dragan;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -69,6 +70,8 @@ public class DraganEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("tempest", () -> { LivingEntity t = getTarget(); if (t != null) tempest(t); });
+        moves.put("execution", () -> { LivingEntity t = getTarget(); if (t != null) execution(t); });
         moves.put("guillotine", () -> { LivingEntity t = getTarget(); if (t != null) guillotine(t); });
         moves.put("roar", this::roar);
         moves.put("wind", () -> wind(36));
@@ -83,6 +86,8 @@ public class DraganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("tempest", 3, 10, 4, 260, 46, this::tempest).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("execution", 4, 14, 3, 340, 42, this::execution).tag(KotmBeast.PUNISH));
         a.add(Attack.melee("string_impale", upper().reachFromEdge(getBbWidth() * 0.5), 6, 90, 74, t -> string(t, 0)).when(t -> !sabersOut));
         a.add(Attack.melee("string_whirl", upper().reachFromEdge(getBbWidth() * 0.5), 4, 160, 92, t -> string(t, 1)).when(t -> !sabersOut).tag(KotmBeast.CROWD));
         a.add(blow("upper_cross", 5, 30, upper()).when(t -> !sabersOut && Math.abs(bearing(t)) < 80).then("lower_scissor"));
@@ -549,5 +554,24 @@ public class DraganEntity extends KotmBeast {
     @Override
     protected SoundEvent getDeathSound() {
         return DraganReg.ROAR.get();
+    }
+
+    /** Saber Tempest: three cutting sweeps, the second throwing a line of cuts out ahead, the third wide. (clip g_tempest, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void tempest(LivingEntity t) {
+        faceNow(t);
+        play("g_tempest", 46);
+        root(44);
+        after(8, () -> { KotmSig.cone(this, 9, 70, 30, 1.2, 0.4, 0, "saber_arc", 4, 2); });
+        after(23, () -> { KotmSig.cone(this, 9, 70, 34, 1.2, 0.4, 0, "saber_arc", 4, 2);KotmSig.lane(this, 0, 16, 3, 1, 0, "saber_cut", 1.0F, 2, 16); });
+        after(37, () -> { KotmSig.cone(this, 11, 110, 44, 2.0, 0.6, 0, "saber_arc", 4, 2); });
+    }
+
+    /** Execution: a dash in on the quarry, then the guillotine blow. (clip g_execution, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void execution(LivingEntity t) {
+        faceNow(t);
+        play("g_execution", 42);
+        root(40);
+        after(10, () -> { setDeltaMovement(Vec3.directionFromRotation(0, getYRot()).scale(1.5).add(0, 0.2, 0)); hurtMarked = true; });
+        after(34, () -> { KotmSig.slam(this, ahead(3, 0, 0), 6, 60, "guillotine_burst", 1.6F, 1.5, 1.0); });
     }
 }

@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.titanosalmon;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -85,6 +86,8 @@ public class TitanosalmonEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("tide", () -> { LivingEntity t = getTarget(); if (t != null) tide(t); });
+        moves.put("maelstrom", () -> { LivingEntity t = getTarget(); if (t != null) maelstrom(t); });
         moves.put("bubble_net", () -> { LivingEntity t = getTarget(); if (t != null) bubbleNet(t); });
         moves.put("dance", this::dance);
         moves.put("strand", () -> { stranded = 80; play("k_strand", 80); root(80); });
@@ -99,6 +102,8 @@ public class TitanosalmonEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("tide", 3, 22, 4, 300, 56, this::tide).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("maelstrom", 4, 16, 3, 340, 40, this::maelstrom).tag(KotmBeast.CROWD));
         a.add(blow("snap", 6, 18, snapStrike()).when(t -> Math.abs(bearing(t)) < 50));
         a.add(blow("flop", 4, 70, flopStrike()).tag(KotmBeast.CROWD | KotmBeast.PUNISH));
         a.add(Attack.melee("tail_slap", 26, 5, 90, 28, this::tailSlap).tag(KotmBeast.CROWD));
@@ -512,5 +517,26 @@ public class TitanosalmonEntity extends KotmBeast {
     /** A record put in a jukebox close by sets it off ({@link TitanosalmonReg}). */
     private void dance() {
         play("dance", 81);
+    }
+
+    /** Tidal Surge: waves break out ahead and to both sides, then the great breach. (clip g_tide, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void tide(LivingEntity t) {
+        faceNow(t);
+        play("g_tide", 56);
+        root(54);
+        after(10, () -> { KotmSig.lane(this, 0, 22, 4, 2, 0, "tidal_burst", 1.0F, 3, 26); });
+        after(26, () -> { KotmSig.lane(this, 0.5, 20, 4, 2, 0, "tidal_burst", 1.0F, 3, 26);KotmSig.lane(this, -0.5, 20, 4, 2, 0, "tidal_burst", 1.0F, 3, 26); });
+        after(47, () -> { KotmSig.slam(this, ahead(5, 0, 0), 8, 46, "tidal_burst", 1.7F, 1.6, 1.0); });
+    }
+
+    /** Maelstrom: it drags everything toward it, whirlpools round it, and slams down. (clip g_maelstrom, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void maelstrom(LivingEntity t) {
+        faceNow(t);
+        play("g_maelstrom", 40);
+        root(38);
+        after(8, () -> { KotmSig.pull(this, 18, 0.4); });
+        after(14, () -> { KotmSig.pull(this, 18, 0.4); });
+        after(18, () -> { KotmSig.ring(this, 10, 5, 0, 1, "whirl_burst", 0.9F, 3, 22); });
+        after(34, () -> { KotmSig.slam(this, position(), 9, 50, "whirl_burst", 1.8F, 1.6, 1.0); });
     }
 }

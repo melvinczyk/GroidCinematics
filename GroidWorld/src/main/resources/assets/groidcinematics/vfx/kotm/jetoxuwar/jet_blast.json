@@ -1,0 +1,247 @@
+{
+ "layers": [
+  {
+   "tex": "cf_starburst",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    0.8,
+    0
+   ],
+   "life": 4,
+   "size": 6,
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.3,
+     1,
+     "out"
+    ],
+    [
+     1,
+     0.8
+    ]
+   ]
+  },
+  {
+   "tex": "cf_streak",
+   "emit": {
+    "burst": 10
+   },
+   "life": [
+    6,
+    9
+   ],
+   "size": [
+    3,
+    6
+   ],
+   "orient": "dir",
+   "rot": [
+    0,
+    360
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.8
+   }
+  },
+  {
+   "type": "ring",
+   "tex": "shock",
+   "dur": 8,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.3
+    ],
+    [
+     1,
+     5,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     1.4
+    ],
+    [
+     1,
+     0.1
+    ]
+   ],
+   "color": "tint2:0.7",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "axisDir": true
+  },
+  {
+   "tex": "smoke",
+   "blend": "alpha",
+   "emit": {
+    "burst": 10
+   },
+   "offset": [
+    0,
+    0.3,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 1.2
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.1,
+     0.25
+    ],
+    "spread": 40
+   },
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    1.2,
+    2.0
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     2.0,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#9a9a96",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.6
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 20
+   },
+   "life": [
+    6,
+    13
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.5,
+     1.1
+    ],
+    "spread": 40
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint*0.4"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

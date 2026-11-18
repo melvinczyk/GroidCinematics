@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.lucimus;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -77,6 +78,8 @@ public class LucimusEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("comet", () -> { LivingEntity t = getTarget(); if (t != null) comet(t); });
+        moves.put("astral", () -> { LivingEntity t = getTarget(); if (t != null) astral(t); });
         moves.put("orrery", () -> { LivingEntity t = getTarget(); if (t != null) orrery(t); });
     }
 
@@ -89,6 +92,8 @@ public class LucimusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("comet", 8, 40, 3, 400, 22, this::comet).tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("astral", 5, 30, 3, 380, 60, this::astral).tag(KotmBeast.CROWD));
         a.add(blow("bite", 6, 30, biteStrike()).when(t -> Math.abs(bearing(t)) < 50));
         a.add(blow("tentacle_lash", 4, 70, lash()).tag(KotmBeast.CROWD | KotmBeast.GUARD));
         a.add(Attack.melee("tentacles", 9, 5, 140, 50, this::tentacles).when(t -> Math.abs(bearing(t)) < 60).tag(KotmBeast.PUNISH));
@@ -383,5 +388,23 @@ public class LucimusEntity extends KotmBeast {
     @Override
     protected void playStepSound(BlockPos pos, BlockState block) {
         playSound(LucimusReg.WALK.get(), 0.15F, 1.0F);
+    }
+
+    /** Comet: it drops on the quarry like a falling star. (clip g_comet, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void comet(LivingEntity t) {
+        faceNow(t);
+        play("g_comet", 22);
+        root(20);
+        after(14, () -> { KotmSig.slam(this, t.position(), 8, 56, "comet_burst", 1.8F, 1.8, 1.2); });
+    }
+
+    /** Astral Fall: a blow, then twelve stars called down on the quarry, marked first, and a last ring. (clip g_astral, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void astral(LivingEntity t) {
+        faceNow(t);
+        play("g_astral", 60);
+        root(58);
+        after(6, () -> { KotmSig.slam(this, ahead(4, 0, 0), 5, 30, "star_burst", 1.0F, 1.0, 0.8); });
+        after(24, () -> { KotmSig.rain(this, t.position(), 12, 12, 0, 3, "star_mark", "star_burst", 1.0F, 3, 28); });
+        after(48, () -> { KotmSig.ring(this, 10, 8, 0, 1, "star_burst", 1.2F, 3, 30); });
     }
 }

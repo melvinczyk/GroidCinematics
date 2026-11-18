@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.anglopine;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -66,6 +67,8 @@ public class AnglopineEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("quillstorm", () -> { LivingEntity t = getTarget(); if (t != null) quillstorm(t); });
+        moves.put("spiral", () -> { LivingEntity t = getTarget(); if (t != null) spiral(t); });
         moves.put("antlion_pit", () -> { LivingEntity t = getTarget(); if (t != null) antlionPit(t); });
         moves.put("burst", this::burst);
         moves.put("flurry", this::flurry);
@@ -82,6 +85,8 @@ public class AnglopineEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("quillstorm", 5, 24, 3, 380, 76, this::quillstorm).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("spiral", 3, 14, 4, 280, 48, this::spiral).tag(KotmBeast.CROWD));
         a.add(blow("burst", 4, 40, burstStrike()));           // GROID 0.206: its quills thrown out all round it, a band of its own (it struck all within reach with no pose of its own)
         a.add(Attack.melee("flurry", 7, 3, 60, 71, this::stabs).when(t -> Math.abs(bearing(t)) < 50));
         a.add(Attack.melee("bristle", 9, 3, 200, 64, t -> bristle()).tag(KotmBeast.GUARD|KotmBeast.CROWD));
@@ -535,5 +540,25 @@ public class AnglopineEntity extends KotmBeast {
     protected void answerHug(LivingEntity t, boolean behind) {
         strike(t, KotmStrike.of("k_stomp", 26, 13).band(-180, 180, 0, 6.5, -1, 6).live(2, false).damage(24).knock(1.8, 0.6, false).track(0, 0)
                 .onContact(b -> level().playSound(null, getX(), getY(), getZ(), SoundEvents.THORNS_HIT, net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 0.5F)));
+    }
+
+    /** Quillstorm: it bristles, throws its quills out in a ring, rains them on the quarry and throws a last, wider ring. (clip g_quillstorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void quillstorm(LivingEntity t) {
+        faceNow(t);
+        play("g_quillstorm", 76);
+        root(74);
+        after(46, () -> { KotmSig.ring(this, 12, 9, 0, 0, "quill_burst", 1.0F, 3, 22); });
+        after(52, () -> { KotmSig.rain(this, t.position(), 10, 10, 0, 2, "quill_mark", "quill_burst", 1.0F, 2.6, 22); });
+        after(68, () -> { KotmSig.ring(this, 16, 12, 0, 0, "quill_burst", 1.2F, 3.5, 26); });
+    }
+
+    /** Spiral: it spins and its quills go out in widening rings, then a cone. (clip g_spiral, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void spiral(LivingEntity t) {
+        faceNow(t);
+        play("g_spiral", 48);
+        root(46);
+        after(10, () -> { KotmSig.ring(this, 8, 5, 0, 1, "quill_burst", 0.9F, 3, 22); });
+        after(26, () -> { KotmSig.ring(this, 12, 9, 0, 1, "quill_burst", 1.0F, 3, 24); });
+        after(41, () -> { KotmSig.cone(this, 12, 80, 38, 1.8, 0.6, 0, "quill_burst", 4, 1); });
     }
 }
