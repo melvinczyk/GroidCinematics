@@ -569,6 +569,108 @@ beast('fallingstar',
       enrage=fx(flash(2, 'star4', 4, 0)))
 
 
+# ---- signature move effects, all the beasts (docs/beasts/KOTM_OVERHAUL.md): built from the blocks above, each its own structure ----------------------------
+def erupt(col, smk, spr, up=7, w=(1.0, 1.7), twist=0, deb='#5a524a', spark=24, ringc='tint2:0.6', size=7):
+    """A burst out of the ground: flash, a scrolling column, smoke, debris, sparks, a ring."""
+    return fx(flash(size, spr, 6, 1.0, color=[[0, 'white'], [1, 'tint2']]),
+              column(col, w, (0, up), 16, color=[[0, 'white'], [1, 'tint2']], scroll=0.6, top=(0.4, 0.9), twist=twist),
+              smoke(10, smk, (24, 40), (1.6, 2.6), (0.08, 0.2), 'up', 0.3, 1.2, 0.65, 2.0, spread=15),
+              debris(10, deb, speed=(0.35, 0.8), r=1.2), sparks(spark, (0.4, 1.0), 30, mode='up', color=[[0, 'white'], [0.3, 'tint2'], [1, 'tint*0.4']], gravity=0.06, life=(12, 24)),
+              ring('shock', (0.4, 4.2), (1.6, 0.2), 9, ringc))
+
+
+def marker(tex='rune', size=3.5, life=16, color='tint2'):
+    """The warning on the ground before a burst."""
+    return fx(decal(tex, size, life, 'add', color, 0.85), glow(size * 0.7, life, 0.05, color='tint', grow=(0.5, 1.0)))
+
+
+def sig(name, **effects):
+    EFFECTS[name].update(effects)
+
+
+sig('grumpzilla',
+    chorus_ring=fx(ring('ripple', (0.5, 8), (1.6, 0.2), 14, 'tint', 0.1, axis=True), ring('ripple', (0.3, 5), (1.2, 0.2), 14, 'tint:0.6', 0.1, 'out', axis=True, delay=3),
+                   sprite('sonic', 1, life=8, size=5, orient='dir', rot=0, color='tint', alpha=POP, sizeLife=[[0, 0.4], [1, 1.6, 'out']]),
+                   smoke(8, '#10343c', (14, 24), (1.4, 2.4), (0.1, 0.2), 'out', 0.3, 1.4, 0.5, 2.0), debris(8, '#3a4244', speed=(0.3, 0.6), r=1.5)),
+    deafen_cone=fx(*[sprite('sonic', 1, delay=i * 3, life=9, size=3 + i * 1.6, orient='dir', rot=0, color=[[0, 'white'], [1, 'tint']], alpha=POP,
+                            offset=[0, 0, i * 1.6]) for i in range(5)],
+                   motes(0, 1, 'spore', 3, (0.2, 0.4), 'out', (14, 24), (0.25, 0.4), emit=dict(burst=24), color=[[0, 'tint'], [1, SCULK]])))
+sig('vissiyah',
+    pyre_burst=erupt('fire_scroll', '#2a1c18', 'cf_flame', 8, (1.1, 1.9), 40, '#3a2a22', 30, 'tint:0.6', 8),
+    gale_burst=fx(column('windlines', (1.2, 3.2), (0, 6), 18, color='tint2:0.5', scroll=0.4, twist=200), sprite('feather', 8, life=[16, 26], size=[0.5, 0.9], shape=dict(type='sphere', r=1.2),
+                  vel=dict(mode='out', speed=[0.15, 0.35], up=[0.05, 0.12]), color=[[0, 'white'], [1, 'tint']], alpha=FADE), ring('shock', (0.4, 6), (1.8, 0.2), 10, 'white'),
+                  smoke(6, '#c8c0b8', (16, 26), (1.4, 2.2), (0.1, 0.25), 'out', 0.4, 1.4, 0.4, 2.0)),
+    gale_cone=fx(sprite('cf_wind', 6, life=[8, 12], size=[3, 5], orient='dir', rot=[0, 360], color='white', alpha=POP, shape=dict(type='line', len=10)),
+                 sprite('cf_streak', 10, life=[6, 10], size=[3, 6], orient='dir', rot=[0, 360], color=[[0, 'white'], [1, 'tint']], alpha=POP, shape=dict(type='line', len=12)),
+                 sparks(20, (0.5, 1.0), 20, mode='dir', color=[[0, 'white'], [1, 'tint2']])))
+sig('jetoxuwar',
+    jet_blast=fx(flash(6, 'cf_starburst', 4, 0.8, color=[[0, 'white'], [1, 'tint']]), sprite('cf_streak', 10, life=[6, 9], size=[3, 6], orient='dir', rot=[0, 360], color='white', alpha=POP, shape=dict(type='sphere', r=0.8)),
+                 ring('shock', (0.3, 5), (1.4, 0.1), 8, 'tint2:0.7', 0, 'out', axis=True), smoke(10, '#9a9a96', (14, 24), (1.2, 2.0), (0.1, 0.25), 'out', 0.3, 1.2, 0.6, 2.0), sparks(20, (0.5, 1.1), 40, mode='rand', color=[[0, 'white'], [1, 'tint*0.4']])),
+    jet_flare=fx(glow(5, 24, 2, color='tint2'), sparks(20, (0.4, 0.9), 25, mode='up', color=[[0, 'white'], [1, 'tint*0.4']]), smoke(6, '#8a8a86', (14, 22), (1, 1.6), (0.08, 0.18), 'up', 1.5, 1, 0.5)),
+    rocket_mark=marker('rune', 3.2, 14, 'tint'),
+    rocket_burst=erupt('energy', '#3a3632', 'cfx_clash', 6, (0.8, 1.4), 0, '#6a6660', 30, 'tint2:0.6', 6))
+sig('dragan',
+    saber_arc=fx(arc(170, 5, 1.8, 8, 0, [[0, 'white'], [1, 'tint']], up=2.2), arc(170, 4, 1.0, 9, 12, [[0, 'tint2'], [1, 'tint']], up=2.0, delay=1),
+                 sprite('cfx_slash', 1, life=7, size=7, orient='dir', rot=0, color=[[0, 'white'], [1, 'tint']], alpha=POP, offset=[0, 2, 1.5]), sparks(18, (0.5, 1.1), 70, mode='dir', color=[[0, 'white'], [1, 'tint']])),
+    saber_cut=fx(decal('crack', 5, 40, 'add', [[0, 'white'], [1, 'tint']], 0.9), sprite('cf_streak', 6, life=[6, 9], size=[3, 5], orient='dir', rot=[0, 360], color='white', alpha=POP, shape=dict(type='sphere', r=0.6)),
+                 sparks(14, (0.4, 0.9), 50, mode='rand', color=[[0, 'white'], [1, 'tint']])),
+    guillotine_burst=fx(flash(8, 'cfx_cross', 6, 1.0, color=[[0, 'white'], [1, 'tint']]), column('energy', (0.3, 0.5), (0, 14), 12, color=[[0, 'white'], [1, 'tint']], scroll=0.9),
+                        ring('shock', (0.5, 7), (2, 0.2), 10, 'tint:0.7'), debris(12, '#4a3a50', speed=(0.4, 0.9), r=1.5), sparks(26, (0.5, 1.2), 70, mode='rand', color=[[0, 'white'], [1, 'tint']])))
+sig('anguirus',
+    tremor=fx(decal('crack', 9, 140, 'alpha', '#1a1410', 0.9), ring('shock', (0.5, 9), (2.6, 0.3), 14, 'tint2:0.5'), debris(24, '#6a5a48', speed=(0.4, 0.95), r=3),
+              smoke(16, '#8a7660', (26, 44), (2.4, 3.6), (0.12, 0.3), 'out', 0.3, 2.6, 0.7, 2.2), column('windlines', (1.5, 4), (0, 4), 14, color='tint2:0.3', scroll=0.3)),
+    spine_burst=fx(sprite('shard', 9, life=[10, 18], size=[0.8, 1.6], orient='dir', shape=dict(type='sphere', r=0.9), vel=dict(mode='up', speed=[0.3, 0.6], spread=25), color=[[0, 'white'], [1, 'tint']], alpha=FADE, gravity=0.04),
+                   smoke(6, '#8a7660', (14, 22), (1.2, 2), (0.1, 0.2), 'out', 0.3, 1.2, 0.5, 2.0), ring('shock', (0.3, 4), (1.2, 0.1), 8, 'tint:0.6')))
+sig('titanosalmon',
+    tidal_burst=fx(column('windlines', (1.4, 3.0), (0, 7), 18, color=[[0, 'white'], [1, 'tint']], scroll=0.5, top=(0.6, 1.4)), sprite('droplet', 16, life=[14, 24], size=[0.3, 0.6], shape=dict(type='sphere', r=1.2),
+                   vel=dict(mode='up', speed=[0.25, 0.55], spread=35), color=[[0, 'white'], [1, 'tint']], alpha=FADE, gravity=0.05), ring('ripple', (0.4, 6), (1.8, 0.2), 12, 'white', 0.1, axis=True),
+                   smoke(6, '#cfe8f0', (14, 22), (1.4, 2.2), (0.1, 0.25), 'up', 0.3, 1.4, 0.4, 2.0)),
+    whirl_burst=fx(sphere('band', (0.5, 7), 14, 'tint:0.5'), column('windlines', (4, 1.2), (0, 6), 22, color='tint2:0.5', scroll=0.6, twist=360), sprite('bubble', 10, life=[16, 28], size=[0.4, 0.9],
+                   shape=dict(type='sphere', r=2.5), vel=dict(mode='up', speed=[0.1, 0.25]), color='white', alpha=FADE), ring('ripple', (0.5, 8), (2, 0.2), 14, 'tint', 0.1, axis=True)))
+sig('anglopine',
+    quill_burst=fx(sprite('shard', 14, life=[8, 14], size=[0.7, 1.3], orient='dir', shape=dict(type='sphere', r=0.6), vel=dict(mode='out', speed=[0.35, 0.8], up=[0.1, 0.3]), color=[[0, 'white'], [1, 'tint']], alpha=FADE, gravity=0.04),
+                   flash(4, 'cf_star4', 4, 0.6, color=[[0, 'white'], [1, 'tint2']]), ring('shock', (0.3, 3.4), (1, 0.1), 7, 'tint:0.7'), smoke(5, '#7a6a48', (12, 20), (1, 1.6), (0.08, 0.18), 'out', 0.3, 1.2, 0.5, 2.0)),
+    quill_mark=marker('rune', 2.8, 12, 'tint'))
+sig('nostarion',
+    root_burst=fx(column('windlines', (0.8, 1.6), (0, 6), 18, color='tint:0.7', scroll=0.3, twist=120, top=(0.3, 1.0)), sprite('petal', 14, life=[18, 30], size=[0.4, 0.8], shape=dict(type='sphere', r=1.4),
+                  vel=dict(mode='up', speed=[0.15, 0.4], spread=40), color=[[0, 'white'], [1, 'tint']], alpha=FADE, gravity=0.02, spin=[-6, 6]), sprite('leaf', 6, life=[14, 22], size=[0.5, 0.9], shape=dict(type='sphere', r=1),
+                  vel=dict(mode='up', speed=[0.1, 0.3]), color='#5c8a3a', alpha=FADE, spin=[-8, 8]), ring('shock', (0.4, 4.4), (1.6, 0.2), 9, 'tint:0.6'), debris(8, '#4a3a2a', speed=(0.3, 0.7), r=1.2)))
+sig('nectra',
+    swarm_burst=fx(sprite('honey', 12, life=[12, 22], size=[0.4, 0.8], shape=dict(type='sphere', r=1.2), vel=dict(mode='out', speed=[0.2, 0.5], up=[0.1, 0.3]), color=[[0, 'white'], [1, 'tint']], alpha=FADE, gravity=0.04),
+                   sprite('hex', 3, life=[8, 12], size=[2, 4], rot=[0, 360], color='tint2', alpha=POP, shape=dict(type='sphere', r=0.8)), ring('shock', (0.4, 4.4), (1.4, 0.2), 9, 'tint:0.6'),
+                   smoke(5, '#6a5a2a', (12, 20), (1, 1.6), (0.08, 0.18), 'up', 0.3, 1.2, 0.5, 2.0)),
+    drone_burst=fx(motes(10, 16, 'streak', 2.5, (0.2, 0.5), 'rand', (8, 14), (0.3, 0.5), stretch=3, color=[[0, 'white'], [1, 'tint']]), sprite('hex', 2, life=[10, 14], size=[3, 5], rot=[0, 360], color='tint', alpha=POP),
+                   ring('band', (0.4, 5), (0.6, 1.6), 10, 'tint', 0.1, 'out', h=(1.4, 0.2))))
+sig('fishnectra',
+    sigil_burst=fx(decal('rune', 6, 40, 'add', [[0, 'white'], [1, 'tint']], 0.9), column('energy', (0.9, 1.2), (0, 9), 20, color=[[0, 'white'], [1, 'tint']], scroll=0.7), sprite('hex', 3, life=[8, 14], size=[2, 4], rot=[0, 360], color='tint2', alpha=POP),
+                   ring('shock', (0.4, 5), (1.4, 0.2), 10, 'tint:0.6'), sparks(16, (0.3, 0.8), 40, mode='up', color=[[0, 'white'], [1, 'tint']])),
+    sigil_mark=marker('rune', 4, 18, 'tint'),
+    pin_burst=fx(sprite('shard', 10, life=[8, 14], size=[0.8, 1.4], orient='dir', shape=dict(type='sphere', r=0.8), vel=dict(mode='up', speed=[0.3, 0.6], spread=20), color=[[0, 'white'], [1, 'tint']], alpha=FADE, gravity=0.03),
+                 flash(4, 'cf_star4', 4, 0.5, color=[[0, 'white'], [1, 'tint2']]), ring('shock', (0.3, 3.4), (1, 0.1), 7, 'tint:0.7')))
+sig('lucimus',
+    comet_burst=fx(flash(14, 'cf_star4', 8, 2, color=[[0, 'white'], [1, 'tint']]), sphere('band', (1, 8), 12, 'tint:0.5'), sprite('star4', 14, life=[10, 18], size=[0.6, 1.3], shape=dict(type='sphere', r=1.2),
+                   vel=dict(mode='out', speed=[0.3, 0.8], up=[0.1, 0.4]), color=[[0, 'white'], [1, 'tint2']], alpha=FADE), ring('shock', (0.5, 9), (2.4, 0.3), 14, 'white'), decal('scorch', 8, 140, 'alpha', '#101018', 0.9),
+                   debris(14, '#4a4a58', speed=(0.4, 0.9), r=2)),
+    star_mark=marker('rune', 3.5, 16, 'tint2'),
+    star_burst=fx(column('energy', (0.5, 0.9), (0, 12), 14, color=[[0, 'white'], [1, 'tint']], scroll=0.8), sprite('star4', 8, life=[8, 14], size=[0.5, 1.0], shape=dict(type='sphere', r=1), vel=dict(mode='out', speed=[0.2, 0.5]),
+                  color=[[0, 'white'], [1, 'tint2']], alpha=FADE), ring('shock', (0.3, 4), (1.2, 0.1), 8, 'tint2:0.7'), glow(4, 12, 0.5, color='tint2')))
+sig('caligan',
+    saw_arc=fx(arc(160, 4.5, 1.6, 7, 0, [[0, 'white'], [1, 'tint']], up=1.8), sprite('cfx_slash', 1, life=6, size=7, orient='dir', rot=0, color=[[0, 'white'], [1, 'tint']], alpha=POP, offset=[0, 1.8, 1.5]),
+               sparks(34, (0.5, 1.2), 70, mode='dir', color=[[0, 'white'], [0.3, 'tint'], [1, 'tint*0.3']], life=(8, 18), collide=True, bounce=0.3)),
+    saw_burst=fx(sparks(40, (0.5, 1.2), 50, mode='up', color=[[0, 'white'], [0.3, 'tint'], [1, 'tint*0.3']], gravity=0.07, life=(10, 22)), decal('scorch', 5, 100, 'alpha', '#101010', 0.9),
+                 ring('shock', (0.4, 4), (1.4, 0.2), 9, 'tint2:0.6'), smoke(8, '#4a4440', (16, 26), (1.4, 2.2), (0.1, 0.2), 'up', 0.3, 1.2, 0.6, 2.0), flash(4, 'cfx_spark', 4, 0.6)),
+    scrap_burst=fx(debris(20, '#6a6a66', speed=(0.5, 1.0), r=1.4, tex='rock'), sparks(24, (0.5, 1.1), 60, mode='rand', color=[[0, 'white'], [1, 'tint*0.4']], gravity=0.07), ring('shock', (0.3, 3.6), (1.2, 0.1), 8, 'tint2:0.6')))
+sig('skewdan',
+    tail_burst=fx(ring('shock', (0.5, 7), (2, 0.2), 11, 'tint2:0.5'), sprite('cf_wind', 4, life=[8, 12], size=[3, 5], orient='dir', rot=[0, 360], color='white', alpha=POP, shape=dict(type='sphere', r=1.2)),
+                  debris(14, '#5a4a3a', speed=(0.4, 0.9), r=2), smoke(10, '#8a8070', (20, 34), (1.8, 2.8), (0.1, 0.25), 'out', 0.3, 2.0, 0.65, 2.0)),
+    wing_burst=fx(column('windlines', (1.2, 4), (0, 8), 20, color=[[0, 'white'], [1, 'tint2']], scroll=0.5, twist=150), sprite('feather', 10, life=[16, 28], size=[0.5, 1.0], shape=dict(type='sphere', r=1.6),
+                  vel=dict(mode='out', speed=[0.2, 0.45], up=[0.1, 0.2]), color=[[0, 'white'], [1, 'tint']], alpha=FADE), ring('shock', (0.5, 8), (2, 0.2), 12, 'white'), smoke(8, '#b8aea0', (18, 30), (1.6, 2.6), (0.1, 0.25), 'out', 0.3, 1.6, 0.5, 2.0)))
+sig('titanoserpant',
+    coil_burst=fx(ring('ripple', (0.4, 6), (1.6, 0.2), 12, 'tint', 0.1, axis=True), column('windlines', (3, 1.0), (0, 5), 18, color='tint2:0.5', scroll=0.5, twist=300), sprite('droplet', 10, life=[12, 20], size=[0.3, 0.6],
+                  shape=dict(type='sphere', r=1.5), vel=dict(mode='up', speed=[0.2, 0.5], spread=30), color=[[0, 'white'], [1, 'tint']], alpha=FADE, gravity=0.05), smoke(6, '#a8c0c8', (14, 22), (1.2, 2), (0.08, 0.2), 'out', 0.3, 1.2, 0.4, 2.0)))
+
+
+
 if __name__ == '__main__':
     n = 0
     for b, effects in EFFECTS.items():

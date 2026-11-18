@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.jetoxuwar;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -61,6 +62,8 @@ public class JetOxuwarEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("barrage", () -> { LivingEntity t = getTarget(); if (t != null) barrage(t); });
+        moves.put("orbital", () -> { LivingEntity t = getTarget(); if (t != null) orbital(t); });
         moves.put("grapple_claw", () -> { LivingEntity t = getTarget(); if (t != null && !fistOut[0]) grapple(t); });
         moves.put("battle_cry", () -> play("battle_cry", 40));
     }
@@ -82,6 +85,8 @@ public class JetOxuwarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("barrage", 3, 10, 4, 260, 60, this::barrage).tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("orbital", 8, 36, 3, 400, 48, this::orbital).tag(KotmBeast.CROWD));
         a.add(blow("jab", 6, 20, jab()).when(t -> !fistOut[1] && Math.abs(bearing(t)) < 60).then("cross"));
         a.add(blow("cross", 3, 30, cross()).when(t -> !fistOut[0] && Math.abs(bearing(t)) < 60).then("uppercut"));
         a.add(blow("kick", 5, 30, kick()).when(t -> Math.abs(bearing(t)) < 70));
@@ -580,5 +585,26 @@ public class JetOxuwarEntity extends KotmBeast {
         entityData.set(RUNNING, run);
         // the pilot's oxuwar_air template (6 wide, 10 tall), through the chassis
         if (isAggressive() && !inWater && tickCount % 10 == 0) carve(3, 10, 3.0F);
+    }
+
+    /** Rocket Barrage: four jet punches, each landing further out and harder, the last a full burst. (clip g_barrage, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void barrage(LivingEntity t) {
+        faceNow(t);
+        play("g_barrage", 60);
+        root(58);
+        after(9, () -> { KotmSig.slam(this, ahead(4.5, 0, 0), 4, 24, "jet_blast", 0.9F, 1.0, 0.6); });
+        after(24, () -> { KotmSig.slam(this, ahead(5.7, 0, 0), 4, 28, "jet_blast", 1.0F, 1.1, 0.6); });
+        after(37, () -> { KotmSig.slam(this, ahead(6.9, 0, 0), 4.5, 32, "jet_blast", 1.1F, 1.2, 0.7); });
+        after(53, () -> { KotmSig.slam(this, ahead(8, 0, 0), 6, 44, "jet_blast", 1.6F, 1.8, 0.9); });
+    }
+
+    /** Orbital Drop: it lights its jets and calls down eight rockets on the quarry, marked on the ground first, then one great one. (clip g_orbital, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void orbital(LivingEntity t) {
+        faceNow(t);
+        play("g_orbital", 48);
+        root(46);
+        after(8, () -> { fxOn("jet_flare", 0, 2, 0).send(); });
+        after(14, () -> { KotmSig.rain(this, t.position(), 8, 9, 0, 3, "rocket_mark", "rocket_burst", 1.0F, 3.5, 30); });
+        after(38, () -> { KotmSig.slam(this, t.position(), 8, 40, "rocket_burst", 1.6F, 1.5, 1.0); });
     }
 }

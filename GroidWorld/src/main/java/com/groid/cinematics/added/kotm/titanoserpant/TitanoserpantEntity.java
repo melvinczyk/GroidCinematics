@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.titanoserpant;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -59,6 +60,8 @@ public class TitanoserpantEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("constrict", () -> { LivingEntity t = getTarget(); if (t != null) constrict(t); });
+        moves.put("whiplash", () -> { LivingEntity t = getTarget(); if (t != null) whiplash(t); });
         moves.put("roar", this::roar);
     }
 
@@ -70,6 +73,8 @@ public class TitanoserpantEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("constrict", 4, 18, 4, 340, 76, this::constrict).tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("whiplash", 3, 14, 4, 300, 52, this::whiplash).tag(KotmBeast.CROWD));
         a.add(blow("bite", 6, 16, biteStrike()).when(t -> Math.abs(bearing(t)) < 50).then("claw"));
         a.add(blow("claw", 4, 30, clawStrike()).when(t -> Math.abs(bearing(t)) < 60));
         a.add(blow("strike", 5, 50, lungeBite()).when(t -> Math.abs(bearing(t)) < 35).tag(KotmBeast.GAP));
@@ -248,5 +253,26 @@ public class TitanoserpantEntity extends KotmBeast {
     @Override
     public void playStepSound(BlockPos pos, BlockState block) {
         playSound(SoundEvents.RAVAGER_STEP, 0.4F, 0.8F);
+    }
+
+    /** Constrict: a strike, then it coils, drags everything in and crushes. (clip g_constrict, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void constrict(LivingEntity t) {
+        faceNow(t);
+        play("g_constrict", 76);
+        root(74);
+        after(10, () -> { KotmSig.slam(this, ahead(4, 0, 0), 4, 30, "coil_burst", 0.9F, 0.8, 0.6); });
+        after(50, () -> { KotmSig.pull(this, 12, 0.5); });
+        after(58, () -> { KotmSig.ring(this, 10, 3, 0, 1, "coil_burst", 0.9F, 3, 24); });
+        after(69, () -> { KotmSig.slam(this, position(), 8, 50, "coil_burst", 1.6F, 1.4, 1.0); });
+    }
+
+    /** Whiplash: the tail cracks twice, then the claw drives down. (clip g_whiplash, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void whiplash(LivingEntity t) {
+        faceNow(t);
+        play("g_whiplash", 52);
+        root(50);
+        after(10, () -> { KotmSig.cone(this, 14, 40, 30, 1.6, 0.4, 0, "coil_burst", 5, 1); });
+        after(26, () -> { KotmSig.cone(this, 14, 40, 34, 1.6, 0.4, 0, "coil_burst", 5, 1); });
+        after(45, () -> { KotmSig.slam(this, ahead(5, 0, 0), 7, 46, "coil_burst", 1.5F, 1.4, 0.9); });
     }
 }

@@ -92,3 +92,26 @@ Designs: `KOTM.md`. Rigs are cut to each beast (the leg/arm/wing/tail joints the
 - Props and effects: a modelled prop per attack was the original plan (KOTM.md round two); the owner prefers the vfx library for new moves. New effects go in `tools/gen_kotm_vfx.py`.
 - Grugantuar (0.282): 4 clips + 4 signature moves, all watched firing in game (see its section). Next: Grumpzilla.
 - 0.283 polish pass (owner: "you didn't make new animations or polish the ones we made"): every added clip of Kinghog and Grugantuar now goes through `tools/fk_polish.py`: the head lags the body 0.08 s, each blow is preceded by a small wind the other way (anticipation) and followed by an overshoot that settles (the body, arms and body drop ring through the contact frame; hit times unchanged). New: Grugantuar `g_enrage` (its own roar: rocks back, arms flung wide, rails and lids open, shudders, fists into the ground; it had reused its 3.25 s spawn clip). Rule for every next beast: block the poses in `<beast>_fk.py`, let `polish` add the follow-through, watch the sheet before calling a clip done.
+
+## All the other beasts (0.285): composed from their own clips
+
+Posing 14 different rigs by hand risks wrong geometry (the Kinghog lesson), so the rest are built from **the beast's own clips**: `tools/kotm_blend.py` slices the mod's attack clips around their strike frame (`python tools/kotm_blend.py info <beast>`), mirrors, amplifies, chains and holds them, and adds the ring-down after each contact; the geometry is right because every key is one the mod's author wrote for that rig. The recipes are in `tools/kotm_clips.py` (`python tools/kotm_blend.py build <beast>`); new clips are `g_<name>`; **no original clip changed** (checked against HEAD for every file). Two signature moves per beast, in `KotmSig` blocks (`KotmSig.java`: `slam`, `cone`, `lane`, `ring`, `rain`, `pull`: effects from the beast's own vfx folder plus direct blows, never harmful projectiles: KotmRosterTest) written into each Entity by `tools/add_sig_moves.py`. Effects in `tools/gen_kotm_vfx.py` (`sig(...)` block), each its own structure and sprites.
+
+| Beast | Moves (clip) | What makes it its own |
+|---|---|---|
+| Grumpzilla | Chorus (3 stomps and the belly, rings of sound growing), Deafening Roar (pulls everything in, then a cone that throws, blinds, slows) | sound as a weapon |
+| Vissiyah | Firestorm (three lanes of pyre bursts, a last pillar), Wingstorm (two gale rings, a cone) | fire and wings |
+| Jet Oxuwar | Rocket Barrage (four jet punches, each further and harder), Orbital Drop (eight marked rockets, then one great) | boxing with rockets |
+| Dragan | Saber Tempest (three sweeps, the second throwing cuts ahead), Execution (dash, guillotine) | blades |
+| Anguirus | Tectonic Heave (fault lines ahead and to both sides, the ground tears open), Spine Storm (rings of spines) | the ground |
+| Titanosalmon | Tidal Surge (waves ahead and to the sides, the breach), Maelstrom (drag in, whirlpools, slam) | water |
+| Anglopine | Quillstorm (ring, rain, wider ring), Spiral (widening rings, a cone) | quills |
+| Nostarion | Stampede (burst, lane of roots, great burst), Grove Burst (roots in two rings and under the quarry) | the grove |
+| Nectra | Swarm (sting, cone, plunge), Royal Decree (drones in a ring and over the quarry) | the hive |
+| Fish Nectra | Sigil Storm (marked sigils, a ring, a last great ring), Pinning Sting (the second slows what it catches) | sigils |
+| Lucimus | Comet (drops on the quarry like a star), Astral Fall (twelve marked stars, a ring) | the sky |
+| Caligan | Sawstorm (sweep, line of cuts, blow), Scrapnel (shrapnel ring, wide sweep) | the saw |
+| Skewdan | Tailstorm (two sweeps, a slam), Wingdrop (wings draw in, close like a hammer) | tail and wings |
+| Titanoserpant | Constrict (strike, coil, drag, crush), Whiplash (two tail cracks, the claw) | coils |
+
+All 28 watched firing in game on a survival player (`groid kotm move <name>`; a spectator drops the target), 0 exceptions. Gumborah (its own baked port) is not done. Not yet done: a second look at the blends by eye in Blockbench (they are the mod's poses, but a few contact times are the strike-frame heuristic), and enraged variants.

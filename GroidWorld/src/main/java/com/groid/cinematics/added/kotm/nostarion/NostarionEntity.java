@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.nostarion;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -86,6 +87,8 @@ public class NostarionEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("stampede", () -> { LivingEntity t = getTarget(); if (t != null) stampede(t); });
+        moves.put("groveburst", () -> { LivingEntity t = getTarget(); if (t != null) groveburst(t); });
         moves.put("bramble_wall", () -> { LivingEntity t = getTarget(); if (t != null) brambleWall(t); });
         moves.put("gore", this::gore);
         moves.put("roar", this::roar);
@@ -105,6 +108,8 @@ public class NostarionEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("stampede", 3, 22, 4, 300, 54, this::stampede).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("groveburst", 3, 16, 3, 300, 32, this::groveburst).tag(KotmBeast.CROWD));
         a.add(blow("gore", 3, 40, goreStrike()).when(t -> Math.abs(bearing(t)) < 45));       // GROID 0.206: its antlers' own band, on its pose's contact (it struck any range at once)
         a.add(blow("punch", 3, 30, hoofStrike()).when(t -> Math.abs(bearing(t)) < 60));
         a.add(Attack.melee("antler_toss", 9, 6, 60, 24, this::antlerToss).tag(KotmBeast.PUNISH|KotmBeast.ANTI_AIR));
@@ -574,5 +579,24 @@ public class NostarionEntity extends KotmBeast {
     protected void answerHug(LivingEntity t, boolean behind) {
         strike(t, KotmStrike.of("k_rear", 36, 15).band(-180, 180, 0, 7, -1, 6).live(2, false).damage(30).knock(1.8, 0.7, false).track(0, 0).impact("blast", 1.0F)
                 .onContact(b -> sound(SoundEvents.GENERIC_EXPLODE, 2F, 0.8F)));
+    }
+
+    /** Stampede: it rears and the roots answer: a burst at its feet, a lane of them tearing out ahead, and a great one under the quarry. (clip g_stampede, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void stampede(LivingEntity t) {
+        faceNow(t);
+        play("g_stampede", 54);
+        root(52);
+        after(15, () -> { KotmSig.slam(this, ahead(4, 0, 0), 6, 34, "root_burst", 1.0F, 1.2, 0.8); });
+        after(31, () -> { KotmSig.lane(this, 0, 20, 4, 2, 0, "root_burst", 1.0F, 2.6, 28); });
+        after(46, () -> { KotmSig.slam(this, ahead(5, 0, 0), 9, 48, "root_burst", 1.6F, 1.6, 1.0); });
+    }
+
+    /** Grove Burst: roots erupt in a ring round it, then in a wider ring and under the quarry. (clip g_groveburst, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void groveburst(LivingEntity t) {
+        faceNow(t);
+        play("g_groveburst", 32);
+        root(30);
+        after(10, () -> { KotmSig.ring(this, 8, 4, 0, 1, "root_burst", 0.9F, 3, 26); });
+        after(25, () -> { KotmSig.ring(this, 12, 8, 0, 1, "root_burst", 1.2F, 3, 30);KotmSig.rain(this, t.position(), 6, 6, 0, 2, null, "root_burst", 1.0F, 2.6, 24); });
     }
 }

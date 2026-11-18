@@ -10038,6 +10038,7 @@
 1	asterion_sheathe_swords
 1	asterion_smoke_belch
 1	asteroid_impact_crater
+2	astral
 26	at
 1	at 10 hits; this is about 3x that.
 1	at 6 hits; this is about 3x that, since a Minecraft boss is hit more
@@ -10614,7 +10615,7 @@
 5	baritheme
 2	barks
 1	barracks,cell_block,archive,cistern,smeltery,chapel
-5	barrage
+7	barrage
 6	barrel
 1	barrel roll
 3	barrel_door
@@ -11928,6 +11929,8 @@
 3	chop_l
 1	chop_r
 1	chore
+2	chorus
+3	chorus_ring
 1	chorusent
 1	chunk
 1	church
@@ -12180,6 +12183,7 @@
 4	codex
 2	coffer_mimic
 8	coil
+6	coil_burst
 1	coil_charge
 2	coil_wisp
 1	cold
@@ -12230,7 +12234,8 @@
 1	come out of there
 1	come with me
 1	comeon
-3	comet
+5	comet
+1	comet_burst
 1	comin
 2	coming
 12	command
@@ -12281,6 +12286,7 @@
 6	conjure
 1	connected_side
 1	constellation,tentacles,gate,eclipse
+2	constrict
 2	construct
 2	consts
 1	consumeSummonItem
@@ -12861,6 +12867,8 @@
 1	dead_wood_slab
 1	dead_wood_stairs
 3	deadgargo
+2	deafen
+1	deafen_cone
 1	deal
 1	dear
 142	death
@@ -12912,7 +12920,7 @@
 1	decoration2
 1	decorationtail
 1	decorationtail2
-1	decree
+3	decree
 2	decree.antarchy.close_quarters
 1	decree.antarchy.come_no_closer
 1	decree.antarchy.do_not_run
@@ -13506,6 +13514,7 @@
 1	drives me crazy
 1	driving_wind_particle
 1	drobs
+2	drone_burst
 1	drone_column
 1	drone_ring
 1	drone_ring,drone_column,comb_cell,sting_dive
@@ -14442,7 +14451,7 @@
 2	execute_slam
 18	executed
 1	executing
-2	execution
+4	execution
 1	executionerhurt
 1	executioners_table
 2	exile_wing_animation
@@ -14878,6 +14887,7 @@
 1	fires the blue gravity beam (grab and throw)
 1	fires the purple gravity beam (grab, throw and burn)
 1	fires the red gravity beam
+2	firestorm
 7	firework
 3	fireworks
 7	first
@@ -15264,7 +15274,9 @@
 4	g_
 2	g_alert
 1	g_anvil_toss
+1	g_astral
 3	g_back
+1	g_barrage
 1	g_bite_low
 4	g_bleed_idle
 1	g_break_
@@ -15272,6 +15284,7 @@
 1	g_carpet_bomb
 1	g_charge_windup
 1	g_chest_beat
+1	g_chorus
 1	g_circle
 1	g_circle_l
 1	g_circle_r
@@ -15281,7 +15294,11 @@
 1	g_claw_l
 1	g_claw_r
 1	g_club
+1	g_comet
+1	g_constrict
+1	g_deafen
 3	g_death
+1	g_decree
 1	g_done
 1	g_double_slam
 4	g_down_struggle
@@ -15289,8 +15306,10 @@
 1	g_eat
 1	g_enrage
 15	g_enrage_roar
+1	g_execution
 4	g_exhausted
 2	g_fall
+1	g_firestorm
 2	g_fist
 4	g_flee_start
 2	g_flinch
@@ -15302,6 +15321,7 @@
 1	g_get_up
 1	g_god
 1	g_grab_beat
+1	g_groveburst
 5	g_harvest
 1	g_head_toss
 1	g_headbutt
@@ -15354,32 +15374,43 @@
 1	g_lunge_bite=Night Lunge
 1	g_lunge_bite=Shark Lunge
 2	g_lunge_bite=Water Snap
+1	g_maelstrom
 1	g_near
 1	g_nether_rend
 1	g_o_t
+1	g_orbital
 1	g_overhand
 1	g_pile_driver
+1	g_pinning
 1	g_pounce
 5	g_present
 5	g_prowl
 1	g_quake_drum
+1	g_quillstorm
 6	g_read
 1	g_rear_slam
 11	g_rest_down
 1	g_run
+1	g_sawstorm
+1	g_scrapnel
 1	g_shake_water
 1	g_siege_stride
+1	g_sigilstorm
 1	g_skullcrack
 1	g_slag_sweep
 4	g_sleep
 1	g_sonic_reel
 1	g_spin
+1	g_spinestorm
+1	g_spiral
 3	g_stagger
+1	g_stampede
 1	g_startle
 2	g_stomp
 1	g_strafe
 2	g_strafe_l
 2	g_strafe_r
+1	g_swarm
 1	g_tail_l
 1	g_tail_r
 1	g_tail_slam
@@ -15388,6 +15419,10 @@
 1	g_tail_slam=Tail Smash
 2	g_tail_slam=Tail Splash
 1	g_tail_slam=Tail Swat
+1	g_tailstorm
+1	g_tectonic
+1	g_tempest
+1	g_tide
 7	g_toward
 2	g_trip
 4	g_trot
@@ -15399,6 +15434,9 @@
 2	g_wade
 1	g_wake
 1	g_walk
+1	g_whiplash
+1	g_wingdrop
+1	g_wingstorm
 49	gael
 8	gael2
 3	gael3
@@ -15425,6 +15463,8 @@
 1	gait_swing
 1	gaitlog
 10	gale
+2	gale_burst
+1	gale_cone
 1	gallery
 2	gallop
 1	galloping
@@ -16710,6 +16750,7 @@
 1	group_b
 1	groups
 1	grove
+2	groveburst
 6	grow
 5	growl
 2	growth
@@ -16801,6 +16842,7 @@
 2	gui:void_slash
 1	guide
 2	guillotine
+1	guillotine_burst
 23	gum
 1	gum_
 1	gum_beams
@@ -18135,6 +18177,8 @@
 1	jerboa
 1	jest
 5	jet
+4	jet_blast
+1	jet_flare
 1	jet_jag
 1	jet_jag_e
 1	jet_oxuwar
@@ -19749,7 +19793,7 @@
 1	mad respect
 2	made
 1	madness
-3	maelstrom
+5	maelstrom
 1	maelstromRiftsEnabled
 1	magenta
 1	mageslayer
@@ -21689,6 +21733,7 @@
 5	orbit
 3	orbit_cast
 1	orbit_radius
+2	orbital
 1	orbs
 1	ore_gnawings
 1	organ eyes
@@ -22037,6 +22082,7 @@
 1	pin this
 1	pin this spot
 1	pin_bite
+2	pin_burst
 2	pin_maul
 11	pincer
 2	pinch
@@ -22048,6 +22094,7 @@
 1	pink_petals
 1	pink_tulip
 1	pinned to the edge rather than dropped.
+2	pinning
 1	pioneer
 2	pipe
 1	pipe down
@@ -22332,6 +22379,7 @@
 1	pvp_hit
 1	pvp_kill
 1	pyramid
+4	pyre_burst
 2	pyre_snatch
 1	q
 1	quad
@@ -22381,11 +22429,14 @@
 3	quickslash
 9	quiet
 1	quiet down
+6	quill_burst
 1	quill_call
+1	quill_mark
 1	quill_storm
 2	quill_volley
 2	quillback
 1	quills
+2	quillstorm
 1	quint
 1	quip
 1	quipping
@@ -23147,8 +23198,10 @@
 1	rock_spit
 2	rock_throw
 5	rocket
+2	rocket_burst
 1	rocket_fist
 1	rocket_fist,gun_run,sentry,lightning_rod
+1	rocket_mark
 1	rockets
 2	rod1
 2	rod2
@@ -23178,6 +23231,7 @@
 1	roomtool
 71	root
 2	root2
+6	root_burst
 2	root_fling
 4	root_skeleton
 3	root_skeleton2
@@ -23302,7 +23356,9 @@
 2	s_power
 2	s_take
 1	saber
+3	saber_arc
 1	saber_boomerang
+1	saber_cut
 1	saber_dash
 1	sabre
 1	sabre_stab
@@ -23386,10 +23442,13 @@
 1	saved_what
 1	saving
 3	saw
+2	saw_arc
+2	saw_burst
 1	saw_disc
 1	saw_frenzy
 1	saw_lunge
 1	saw_throw
+2	sawstorm
 6	say
 3	say CHECK 
 1	say cheese
@@ -23435,7 +23494,9 @@
 1	scout_side
 1	scram
 2	scrap
+1	scrap_burst
 1	scrape
+2	scrapnel
 2	scratch
 1	scratch,sting,spin,cloud,roar
 2	scratch_combo
@@ -23739,8 +23800,11 @@
 2	siege_stride
 2	sig
 1	sigil
+3	sigil_burst
+1	sigil_mark
 1	sigil_spikes
 1	sigils,antenna_rays,mirror,hex
+2	sigilstorm
 1	sigkill
 1	sign
 6	silence
@@ -24586,8 +24650,10 @@
 18	spine1
 23	spine2
 2	spine3
+2	spine_burst
 1	spine_recall
 1	spines
+2	spinestorm
 24	spinning
 3	spinning/leaf_5_effects_0
 11	spinning_active
@@ -24599,6 +24665,7 @@
 2	spinning_strike_miracle
 1	spinning_trail
 1	spinning_trail_rotation
+2	spiral
 1	spirit
 1	spiritcaller
 10	spit
@@ -24677,6 +24744,7 @@
 4	stall
 1	stalwart
 3	stamp
+2	stampede
 1	stampede_pack
 3	stance
 1	stanch
@@ -24701,8 +24769,10 @@
 1	star_3
 1	star_4
 1	star_5
+3	star_burst
 1	star_crystal
 1	star_idle
+1	star_mark
 1	star_mini
 1	star_node
 2	starfall
@@ -25040,7 +25110,8 @@
 2	swap_held
 2	swap_none
 1	swap_ok
-1	swarm
+3	swarm
+3	swarm_burst
 23	sweep
 1	sweep up
 1	sweep,slam,skyblasts,beam,quake
@@ -25197,6 +25268,7 @@
 6	tail_anchor
 6	tail_b
 1	tail_base
+3	tail_burst
 6	tail_cut
 1	tail_fan
 6	tail_flail_l
@@ -25226,6 +25298,7 @@
 11	tails
 1	tailspin_first
 1	tailspin_first2
+2	tailstorm
 12	tailswipe
 9	take
 1	take a bow
@@ -25448,6 +25521,7 @@
 1	team_zaevorath
 2	tear
 1	tear_controller
+2	tectonic
 1	tectonic_crest
 1	tectonic_rift_destroyable
 26	teil1
@@ -25496,7 +25570,7 @@
 3	temper
 1	temperature
 1	temperatureInc
-1	tempest
+3	tempest
 3	template
 1	temple_duality
 1	temple_of_duality
@@ -26284,8 +26358,9 @@
 1	ticks
 2	ticksExisted
 4	ticks_existed
+4	tidal_burst
 13	tidal_lock
-5	tide
+7	tide
 1	tide_grotto
 2	tide_one
 2	tide_two
@@ -26686,7 +26761,7 @@
 1	tree_of_light_top/2
 1	tree_of_light_top/3
 1	tree_of_light_top/4
-11	tremor
+15	tremor
 1	tremor_
 7	tremor_ash
 1	tremor_awaken
@@ -27660,8 +27735,10 @@
 3	while
 1	whip
 1	whip_bite
+2	whiplash
 1	whips
 4	whirl
+2	whirl_burst
 1	whisk
 1	whiskey
 4	whisp
@@ -27743,6 +27820,7 @@
 1	wing2
 9	wing_action
 8	wing_buffet
+1	wing_burst
 1	wing_clap
 12	wing_flap
 1	wing_grab
@@ -27758,6 +27836,7 @@
 3	wing_stretch
 1	wing_swat
 1	wing_sweep
+2	wingdrop
 10	winged
 1	winged.animation.attack
 1	winged.animation.attack2
@@ -27768,6 +27847,7 @@
 2	winged_attack
 1	winged_attack2
 1	wings
+2	wingstorm
 1	winning_raid_1
 6	wins
 4	wip

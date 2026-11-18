@@ -1,0 +1,135 @@
+{
+ "layers": [
+  {
+   "tex": "cf_wind",
+   "emit": {
+    "burst": 6
+   },
+   "life": [
+    8,
+    12
+   ],
+   "size": [
+    3,
+    5
+   ],
+   "orient": "dir",
+   "rot": [
+    0,
+    360
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "shape": {
+    "type": "line",
+    "len": 10
+   }
+  },
+  {
+   "tex": "cf_streak",
+   "emit": {
+    "burst": 10
+   },
+   "life": [
+    6,
+    10
+   ],
+   "size": [
+    3,
+    6
+   ],
+   "orient": "dir",
+   "rot": [
+    0,
+    360
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "shape": {
+    "type": "line",
+    "len": 12
+   }
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 20
+   },
+   "life": [
+    6,
+    13
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.5,
+     1.0
+    ],
+    "spread": 20
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint2"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

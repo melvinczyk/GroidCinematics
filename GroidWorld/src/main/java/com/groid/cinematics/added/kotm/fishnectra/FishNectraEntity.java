@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.fishnectra;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -57,6 +58,8 @@ public class FishNectraEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("sigilstorm", () -> { LivingEntity t = getTarget(); if (t != null) sigilstorm(t); });
+        moves.put("pinning", () -> { LivingEntity t = getTarget(); if (t != null) pinning(t); });
         moves.put("roar", this::roar);
     }
 
@@ -69,6 +72,8 @@ public class FishNectraEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("sigilstorm", 6, 22, 3, 380, 56, this::sigilstorm).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("pinning", 3, 12, 3, 300, 32, this::pinning).tag(KotmBeast.PUNISH));
         if (decoy) return;
         a.add(blow("sting", 6, 25, stingStrike()).when(t -> Math.abs(bearing(t)) < 60));
         a.add(Attack.melee("double", 6.5, 5, 30, 18, this::doubleHit).when(t -> Math.abs(bearing(t)) < 70).then("sting"));
@@ -398,5 +403,24 @@ public class FishNectraEntity extends KotmBeast {
     @Override
     protected SoundEvent getDeathSound() {
         return FishNectraReg.ROAR.get();
+    }
+
+    /** Sigil Storm: sigils flare on the ground, marked first, then in a ring and a last great ring. (clip g_sigilstorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void sigilstorm(LivingEntity t) {
+        faceNow(t);
+        play("g_sigilstorm", 56);
+        root(54);
+        after(14, () -> { KotmSig.rain(this, t.position(), 8, 8, 0, 3, "sigil_mark", "sigil_burst", 1.0F, 3, 24); });
+        after(26, () -> { KotmSig.ring(this, 8, 6, 0, 1, "sigil_burst", 1.0F, 3, 26); });
+        after(52, () -> { KotmSig.ring(this, 14, 11, 0, 0, "sigil_burst", 1.3F, 3.5, 30); });
+    }
+
+    /** Pinning Sting: two stings, the second pinning (slowing) whatever it catches. (clip g_pinning, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void pinning(LivingEntity t) {
+        faceNow(t);
+        play("g_pinning", 32);
+        root(30);
+        after(8, () -> { KotmSig.slam(this, ahead(4, 0, 0), 3, 30, "pin_burst", 0.9F, 0.6, 0.5); });
+        after(24, () -> { KotmSig.slam(this, ahead(5, 0, 0), 5, 40, "pin_burst", 1.3F, 0.8, 0.6);for (LivingEntity v : com.groid.cinematics.added.kotm.fx.KotmFx.around(level(), this, position(), 6)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 3, false, true)); });
     }
 }

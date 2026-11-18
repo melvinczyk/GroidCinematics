@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.skewdan;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -55,6 +56,8 @@ public class SkewdanEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("tailstorm", () -> { LivingEntity t = getTarget(); if (t != null) tailstorm(t); });
+        moves.put("wingdrop", () -> { LivingEntity t = getTarget(); if (t != null) wingdrop(t); });
         moves.put("roar", this::roar);
     }
 
@@ -66,6 +69,8 @@ public class SkewdanEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("tailstorm", 3, 14, 4, 300, 54, this::tailstorm).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("wingdrop", 4, 16, 3, 340, 38, this::wingdrop).tag(KotmBeast.CROWD));
         java.util.function.Predicate<LivingEntity> ground = t -> !flying(), air = t -> flying();
         a.add(blow("claw", 6, 20, clawStrike()).then("swipe").when(ground.and(t -> Math.abs(bearing(t)) < 70)));
         a.add(blow("swipe", 5, 30, swipeStrike()).when(ground.and(t -> Math.abs(bearing(t)) < 70)));
@@ -390,5 +395,24 @@ public class SkewdanEntity extends KotmBeast {
     @Override
     public void playStepSound(BlockPos pos, BlockState block) {
         playSound(SoundEvents.HOGLIN_STEP, 0.5F, 0.6F);
+    }
+
+    /** Tailstorm: two sweeps of the tail and a great slam. (clip g_tailstorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void tailstorm(LivingEntity t) {
+        faceNow(t);
+        play("g_tailstorm", 54);
+        root(52);
+        after(9, () -> { KotmSig.cone(this, 12, 100, 30, 1.8, 0.5, 0, "tail_burst", 4, 1); });
+        after(24, () -> { KotmSig.cone(this, 12, 100, 34, 1.8, 0.5, 0, "tail_burst", 4, 1); });
+        after(47, () -> { KotmSig.slam(this, ahead(5, 0, 0), 9, 48, "tail_burst", 1.6F, 1.6, 1.0); });
+    }
+
+    /** Wingdrop: the wings draw everything in, then close like a hammer. (clip g_wingdrop, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void wingdrop(LivingEntity t) {
+        faceNow(t);
+        play("g_wingdrop", 38);
+        root(36);
+        after(10, () -> { KotmSig.pull(this, 14, 0.45); });
+        after(32, () -> { KotmSig.slam(this, position(), 8, 52, "wing_burst", 1.7F, 1.6, 1.0); });
     }
 }

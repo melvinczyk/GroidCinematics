@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.grumpzilla;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.SlowRotMoveControl;
 import java.util.List;
@@ -67,6 +68,8 @@ public class GrumpzillaEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("chorus", () -> { LivingEntity t = getTarget(); if (t != null) chorus(t); });
+        moves.put("deafen", () -> { LivingEntity t = getTarget(); if (t != null) deafen(t); });
         moves.put("sculk_bells", () -> { LivingEntity t = getTarget(); if (t != null) sowBells(t); });
         moves.put("shove", this::shove);
         moves.put("roar", this::roar);
@@ -83,6 +86,8 @@ public class GrumpzillaEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("chorus", 3, 14, 4, 300, 54, this::chorus).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("deafen", 6, 18, 3, 360, 58, this::deafen).tag(KotmBeast.PUNISH));
         a.add(blow("claw_rake", 5, 30, rake()).when(this::ahead).then("lunge_bite"));
         a.add(blow("lunge_bite", 5, 50, lungeBite()).when(this::ahead).tag(KotmBeast.GAP));
         a.add(blow("belly_slam", 3, 120, bellySlam()).when(this::ahead).tag(KotmBeast.PUNISH | KotmBeast.CROWD));
@@ -565,5 +570,25 @@ public class GrumpzillaEntity extends KotmBeast {
         play("roar", 80);
         sound(GrumpzillaReg.ROAR.get(), 1.0F);
         root(95);
+    }
+
+    /** Chorus: three stomps and the belly, each a ring of sound that runs further and hits harder than the last. (clip g_chorus, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void chorus(LivingEntity t) {
+        faceNow(t);
+        play("g_chorus", 54);
+        root(52);
+        after(10, () -> { KotmSig.slam(this, ahead(4, 0, 0), 5, 32, "chorus_ring", 0.9F, 1.0, 0.7); });
+        after(26, () -> { KotmSig.slam(this, ahead(7, 0, 0), 7, 36, "chorus_ring", 1.2F, 1.2, 0.8); });
+        after(47, () -> { KotmSig.slam(this, ahead(3, 0, 0), 10, 50, "chorus_ring", 1.7F, 1.6, 1.0); });
+    }
+
+    /** Deafening Roar: the roar drags everything in, then a cone of sound that throws, blinds and slows. (clip g_deafen, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void deafen(LivingEntity t) {
+        faceNow(t);
+        play("g_deafen", 58);
+        root(56);
+        after(26, () -> { KotmSig.pull(this, 18, 0.3); });
+        after(32, () -> { KotmSig.pull(this, 18, 0.35); });
+        after(43, () -> { KotmSig.cone(this, 16, 55, 46, 2.2, 0.5, 0, "deafen_cone", 4, 3);for (LivingEntity v : com.groid.cinematics.added.kotm.fx.KotmFx.around(level(), this, position(), 16)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 70, 0, false, true));for (LivingEntity v : com.groid.cinematics.added.kotm.fx.KotmFx.around(level(), this, position(), 16)) v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 70, 2, false, true)); });
     }
 }
