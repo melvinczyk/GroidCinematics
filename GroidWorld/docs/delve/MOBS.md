@@ -420,3 +420,14 @@ a face light, folds and soft domes as small offsets through a tight twelve-tone 
 Z-fighting: `python tools/copper_redesign/zfight.py <mob ...>` poses every face (rotated parts and cards too) and lists same-plane overlaps,
 counting planes closer than 0.15 (a card 0.01 in front of a face flickers in game as badly as a shared plane). Every model in
 `tools/copper_redesign` passes it as of 0.277.0; run it before any export.
+
+### The Toxic Caves, round four (0.279.0)
+
+| id | look | role (cost) | mechanic |
+|---|---|---|---|
+| sump_wyrm | (rebuilt, `tools/3dixel_toxic/src/wyrm/model.py`, `bb_export_wyrm.py`) a ringed waste-worm as a column out of the floor, Bosses Rise's sandworm way: the tail stays buried, 12 rings, a six-petal maw | miniboss (`toxic_sump_wyrm`) | every clip redone and dynamic: a sway climbing the column, a half-sunk ploughing crawl, coil-and-whip strike, three-jerk spew, shriek at full height, arch-over **dive** head first into the floor, **tunnel** (untouchable, churned trail, a ring where it breaks out) and burst **emerge**; dives every 7 s or so. Bending runs only through the rings above the floor (buried rings never bend), so arcs stay sane. Sounds are Bosses Rise's (`block_factorys_bosses:sandworm_*`). |
+| quillback | (new, `tools/copper_redesign/quillback.py`) mutated cave porcupine: low moss hide, high haunch, a fan of moss quills with acid tips, bone incisors, a sludge club tail with acid crystals | ranged (3) | **volley**: bristles (quills stand, five lanes of acid dust draw out from it, melee hits on it prick back for 3), then quills fly down the lanes to 13 blocks (5, poison, a wall stops a lane). **swipe**: spins round with the club up close. Answer: stand between lanes; hit it from range while it bristles. |
+
+The redesigned minibosses went into the game: Fallout Incarnation's geo carries its acid sac and shoulder growths; the Blighted Executioner and the
+Containment Prowler are Java-model hosts, so only their skins change (cropped to the host's atlas: added cubes such as the Prowler's drums do
+not render on a Java host), and the Prowler's lava glow layer is swapped for a recoloured acid one (`containment_prowler_layer.png`).

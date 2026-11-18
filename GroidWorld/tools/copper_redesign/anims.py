@@ -253,7 +253,38 @@ def isotope_beetle():
     }
 
 
-MOBS = {"rad_tick": rad_tick, "sludge_toad": sludge_toad, "isotope_beetle": isotope_beetle, "wallwright": wallwright, "rubble_mimic": rubble_mimic, "pillar_sentinel": pillar_sentinel, "lodestone_maneater": maneater, "degausser": degausser, "magpie_drone": magpie_drone, "ferro_spiker": ferro_spiker}
+def quillback():
+    Z = [0, 0, 0]
+    gait = lambda T, a: {"leg_fl": {"rotation": {0: [a, 0, 0], T / 2: [-a, 0, 0], T: [a, 0, 0]}}, "leg_br": {"rotation": {0: [a, 0, 0], T / 2: [-a, 0, 0], T: [a, 0, 0]}},
+                         "leg_fr": {"rotation": {0: [-a, 0, 0], T / 2: [a, 0, 0], T: [-a, 0, 0]}}, "leg_bl": {"rotation": {0: [-a, 0, 0], T / 2: [a, 0, 0], T: [-a, 0, 0]}}}
+    return {
+        "idle": clip(2.4, {"body": {"position": {0: Z, 1.2: [0, 0.4, 0], 2.4: Z}},
+                           "quills": {"rotation": {0: Z, 1.2: [4, 0, 0], 2.4: Z}},
+                           "head": {"rotation": {0: Z, 0.6: [-8, 10, 0], 1.0: [-10, 10, 0], 1.3: [4, 0, 0], 1.8: [-6, -12, 0], 2.4: Z}},
+                           "tail": {"rotation": {0: [0, 6, 0], 1.2: [0, -6, 0], 2.4: [0, 6, 0]}}}),
+        "walk": clip(0.7, {**gait(0.7, 28), "body": {"rotation": {0: [0, 0, 3], 0.35: [0, 0, -3], 0.7: [0, 0, 3]},
+                                                       "position": {0: Z, 0.17: [0, 0.6, 0], 0.35: Z, 0.52: [0, 0.6, 0], 0.7: Z}},
+                           "quills": {"rotation": {0: [3, 0, 0], 0.35: [-3, 0, 0], 0.7: [3, 0, 0]}},
+                           "tail": {"rotation": {0: [0, 14, 0], 0.35: [0, -14, 0], 0.7: [0, 14, 0]}},
+                           "head": {"rotation": {0: [4, 4, 0], 0.35: [4, -4, 0], 0.7: [4, 4, 0]}}}),
+        "volley": clip(1.4, {"quills": {"rotation": {0: Z, 0.35: [38, 0, 0], 0.5: [34, 0, 0], 0.6: [40, 0, 0], 0.7: [36, 0, 0], 0.8: [40, 0, 0],
+                                                     0.95: [42, 0, 0], 1.0: [-16, 0, 0], 1.15: [6, 0, 0], 1.4: Z},
+                                        "scale": {0: [1, 1, 1], 0.35: [1.15, 1.25, 1.15], 0.95: [1.2, 1.3, 1.2], 1.0: [1, 0.8, 1], 1.4: [1, 1, 1]}},
+                             "body": {"rotation": {0: Z, 0.35: [-10, 0, 0], 0.95: [-12, 0, 0], 1.0: [8, 0, 0], 1.4: Z},
+                                      "position": {0: Z, 0.35: [0, -1, -1], 0.95: [0, -1.2, -1], 1.0: [0, 0.5, 1], 1.4: Z}},
+                             "head": {"rotation": {0: Z, 0.35: [20, 0, 0], 0.95: [22, 0, 0], 1.0: [-10, 0, 0], 1.4: Z}},
+                             "tail": {"rotation": {0: Z, 0.35: [-30, 0, 0], 1.0: [10, 0, 0], 1.4: Z}}}, loop=False),
+        "swipe": clip(0.9, {"body": {"rotation": {0: Z, 0.25: [0, -40, 0], 0.45: [0, 150, 0], 0.65: [0, 170, 0], 0.9: [0, 360, 0]}},
+                            "tail": {"rotation": {0: Z, 0.25: [0, 30, 0], 0.45: [0, -40, 0], 0.6: [0, -20, 0], 0.9: Z}},
+                            "quills": {"rotation": {0: Z, 0.3: [20, 0, 0], 0.7: [20, 0, 0], 0.9: Z}}}, loop=False),
+        "death": clip(1.2, {"body": {"rotation": {0: Z, 0.4: [0, 0, 40], 1.2: [0, 0, 180]}, "position": {0: Z, 0.4: [0, 3, 0], 1.2: [0, 9, 0]}},
+                            "quills": {"rotation": {0: Z, 0.3: [40, 0, 0], 1.2: [-20, 0, 0]}},
+                            "leg_fl": {"rotation": {0: Z, 1.2: [-40, 0, 0]}}, "leg_fr": {"rotation": {0: Z, 1.2: [-30, 0, 0]}},
+                            "leg_bl": {"rotation": {0: Z, 1.2: [30, 0, 0]}}, "leg_br": {"rotation": {0: Z, 1.2: [40, 0, 0]}}}, loop="hold_on_last_frame"),
+    }
+
+
+MOBS = {"quillback": quillback, "rad_tick": rad_tick, "sludge_toad": sludge_toad, "isotope_beetle": isotope_beetle, "wallwright": wallwright, "rubble_mimic": rubble_mimic, "pillar_sentinel": pillar_sentinel, "lodestone_maneater": maneater, "degausser": degausser, "magpie_drone": magpie_drone, "ferro_spiker": ferro_spiker}
 
 if __name__ == "__main__":
     for m in (sys.argv[1:] or list(MOBS)):

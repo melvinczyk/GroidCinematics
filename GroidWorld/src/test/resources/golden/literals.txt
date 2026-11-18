@@ -8979,12 +8979,18 @@
 28	alexscaves
 1	alexscaves:
 1	alexscaves:acid
+1	alexscaves:acid_burn
+1	alexscaves:acid_idle
+1	alexscaves:acid_submerge
+1	alexscaves:acid_unsubmerge
 1	alexscaves:boundroid
 1	alexscaves:corrodent
 1	alexscaves:extinction_spear|minecraft:fire_charge
 1	alexscaves:ferrouslime
 1	alexscaves:fissile_core|minecraft:magma_cream
 1	alexscaves:gammaroach
+1	alexscaves:gammaroach_hurt
+1	alexscaves:gammaroach_idle
 1	alexscaves:large_nuclear_explosion
 3	alexscaves:luxtructosaurus
 1	alexscaves:luxtructosaurus_
@@ -9015,10 +9021,11 @@
 1	alexscaves:tremorzilla_bite
 1	alexscaves:tremorzilla_charge_complete
 2	alexscaves:tremorzilla_charge_normal
+1	alexscaves:tremorzilla_death
 1	alexscaves:tremorzilla_eat
 1	alexscaves:tremorzilla_idle
-3	alexscaves:tremorzilla_roar
-3	alexscaves:tremorzilla_stomp
+4	alexscaves:tremorzilla_roar
+4	alexscaves:tremorzilla_stomp
 1	alexscaves:tremorzilla_stomp_attack
 1	alexscaves:tremorzilla_tail_attack
 1	alexscaves:underzealot
@@ -9386,6 +9393,7 @@
 2	animation.roaring_knight.swing2
 1	animation.roaring_knight.teleport
 2	animation.roaring_knight.ultra_slash_prepare
+1	animation.sump_wyrm.
 1	animation.thurst
 1	animation.vaska.attack
 1	animation.vaska.fly
@@ -10909,7 +10917,7 @@
 3	birth
 4	bit
 2	bitch
-75	bite
+77	bite
 1	bite and body contact. Turning this off makes the fight friendlier to
 1	bite,claw,tail_whip,spin,sonar,roar_shove
 1	bite,shove,burst,stars
@@ -11043,7 +11051,7 @@
 10	block_attack
 44	block_factorys_bosses
 1	block_factorys_bosses.helvar
-2	block_factorys_bosses:
+3	block_factorys_bosses:
 1	block_factorys_bosses:anchor|minecraft:anvil
 1	block_factorys_bosses:dagger|minecraft:echo_shard
 1	block_factorys_bosses:entity.knight.combo
@@ -12253,7 +12261,8 @@
 1	contactKnockback
 1	contagion
 2	container
-2	containment_prowler
+3	containment_prowler
+1	containment_prowler_layer
 1	continue
 1	continuous_laser_barrage
 24	controller
@@ -12366,6 +12375,7 @@
 3	crash
 3	crate
 1	crave
+1	crawl
 1	crayfish
 2	creaking
 1	creaking_attack
@@ -12825,7 +12835,7 @@
 3	deadgargo
 1	deal
 1	dear
-141	death
+142	death
 1	death count
 1	death.attack.mob
 1	death.sub
@@ -13165,7 +13175,7 @@
 2	dist
 2	distance
 2	distortion_orb
-25	dive
+28	dive
 1	dive_bite
 4	dive_bomb
 2	dive_bomb_end
@@ -13858,7 +13868,7 @@
 1	ember_ward
 1	embers
 2	emerald
-10	emerge
+14	emerge
 1	emerge_attack
 2	emergency
 2	emit
@@ -17682,7 +17692,7 @@
 1	identify this item
 3	idiot
 1	idk
-236	idle
+238	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -22329,6 +22339,7 @@
 1	quill_call
 1	quill_storm
 2	quill_volley
+2	quillback
 1	quills
 1	quint
 1	quip
@@ -23292,9 +23303,17 @@
 1	sandstone
 9	sandworm
 1	sandworm_
-3	sandworm_bite
+1	sandworm_ambient
+4	sandworm_bite
+1	sandworm_death
 2	sandworm_dive
 3	sandworm_emerge
+1	sandworm_hurt
+1	sandworm_in
+1	sandworm_knocked
+1	sandworm_out
+1	sandworm_poison_spit
+1	sandworm_screech
 3	sandworm_spit
 1	sapling
 1	sapling,antler_toss,root_snare,petal_drift
@@ -23642,7 +23661,7 @@
 1	showa_caligan
 2	shownNight
 1	shred
-8	shriek
+11	shriek
 1	shriek_spotters
 2	shriekwing
 2	shrine
@@ -24481,7 +24500,7 @@
 1	speedTenths
 8	spellLevel
 1	spell_resistant_boss
-2	spew
+4	spew
 1	spewer
 2	sphere
 2	sphere_mode_idle
@@ -24833,7 +24852,7 @@
 2	stretch
 1	stride
 1	strider
-22	strike
+24	strike
 1	strike_rush
 1	string
 1	string_impale
@@ -24864,6 +24883,7 @@
 4	stygian_zinogre
 2	stymphalian_harpy
 3	sub
+1	submerged
 2	subsonic
 1	subtitles by the amara.org community
 5	succession_wall
@@ -24924,6 +24944,7 @@
 2	summonerscrolls:zombie_summon
 4	summoning
 1	sumn
+2	sump_wyrm
 1	sumthin
 6	sun
 1	sun_spirit
@@ -25013,7 +25034,7 @@
 9	swing_left
 8	swing_right
 2	swing_swords_combo
-11	swipe
+13	swipe
 1	swipe,impale,buzzsaw,whirl,laser,roar,charge
 1	swipeCooldown
 3	swipe_l
@@ -26709,6 +26730,7 @@
 1	tumble
 1	tunic
 1	tuning
+3	tunnel
 6	turbo
 4	turn
 3	turn 
@@ -27146,7 +27168,7 @@
 1	voidstrike_reaper_bonus_damage
 1	volatile_glob
 1	volatile_glob_particle
-25	volley
+28	volley
 1	volleyCount
 1	vomitCooldown
 4	vomitEnd
@@ -27218,7 +27240,7 @@
 3	wake_up
 1	wakes
 1	wakes up
-98	walk
+99	walk
 1	walk1
 3	walk2
 1	walk_P2
@@ -27662,7 +27684,7 @@
 6	window_ticks
 1	window_ticks ticks (20 ticks = 1 second; false: only the per-hit cap). enabled: false turns this boss's caps off. Edits here apply within seconds.
 1	windswept
-6	windup
+7	windup
 1	wine
 5	wing
 1	wing2

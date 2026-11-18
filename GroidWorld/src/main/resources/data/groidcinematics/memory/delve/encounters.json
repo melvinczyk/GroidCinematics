@@ -1452,6 +1452,28 @@
       ]
     },
     {
+      "id": "toxic_sump_wyrm",
+      "name": "Sump Wyrm",
+      "title": "What the Sump Fed",
+      "entity": "groidcinematics:sump_wyrm",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It rears higher.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
       "id": "frozen_sentinel",
       "name": "Prison Sentinel",
       "title": "The Gaol's Last Warden",
@@ -5144,6 +5166,7 @@
       "element": "toxic",
       "minibosses": [
         "toxic_fallout",
+        "toxic_sump_wyrm",
         "blighted_executioner",
         "containment_prowler",
         "cave_brainiac",
@@ -5152,6 +5175,7 @@
       ],
       "guardians": [
         "toxic_fallout",
+        "toxic_sump_wyrm",
         "blighted_executioner",
         "containment_prowler",
         "cave_brainiac",
