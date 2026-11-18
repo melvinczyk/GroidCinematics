@@ -87,6 +87,15 @@ public final class MemoryCommands {
                             return d == null ? 0 : 1;
                         }))
                         .then(Commands.literal("build").executes(c -> delve(c.getSource(), d -> d.buildScreen(c.getSource().getPlayer()), "Build.")))
+                        // dev: a named foe waiting in a room of that kind (miniboss, guardian, nemesis), walked into: /groid memory delve foe guardian draugr_overlord
+                        .then(Commands.literal("foe").then(Commands.argument("kind", StringArgumentType.word()).then(Commands.argument("variant", StringArgumentType.word()).executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            var d = MemoryRealm.delve(p);
+                            if (d == null) return 0;
+                            String r = d.devRoom(p, com.groid.cinematics.memory.delve.RoomKind.valueOf(StringArgumentType.getString(c, "kind").toUpperCase(java.util.Locale.ROOT)), StringArgumentType.getString(c, "variant"));
+                            c.getSource().sendSuccess(() -> Component.literal(r), false);
+                            return 1;
+                        }))))
                         .then(Commands.literal("relic").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
                             ServerPlayer p = c.getSource().getPlayerOrException();
                             var d = MemoryRealm.delve(p);

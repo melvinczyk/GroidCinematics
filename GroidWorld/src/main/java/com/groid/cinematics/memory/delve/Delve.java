@@ -2928,6 +2928,12 @@ public final class Delve {
     public void bossNow(ServerPlayer p) {
         Floor.Chamber c = floor.rooms.get(1);
         c.visited = true;
+        {                                                                                           // the last floor's pick, here: its headliner gate and room fit
+            c.kind = RoomKind.BOSS;
+            c.foe = null;
+            assignFoe(c, new HashSet<>());
+            GroidCinematics.LOG.info("[delve] dev boss: {} in {} (headliner run {})", c.foe, c.piece == null ? "?" : c.piece.id(), headlinerRun());
+        }
         go(p, c.center);
         bossIn(p, c);
     }

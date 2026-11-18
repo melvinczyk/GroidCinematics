@@ -315,10 +315,36 @@ variants = [
 
 # ---- The Dungeon Guardian: Zaevorath's clone, coloured and armed by the set it guards (GuardianProfile). A headliner: it takes the last
 #      boss's place only on the Esoteric orb or at Pact 5+ (docs/proposals/DELVE_BOSS_LADDER.md). No moves of ours: it keeps Zaevorath's kit.
-GUARDIAN_SETS = {"toxic": ("toxic", "The Toxic Caves"), "copper": ("forge", "The Copper Works"), "draugr": ("frost", "The Draugr Barrow"),
-                 "dwemer": ("forge", "The Dwemer Ruin"), "sanctum": ("soul", "The Soul Sanctum")}
-GUARDIANS = [v("guardian_" + sid, "Dungeon Guardian", "Guardian of " + where, G + "dungeon_guardian", "boss", el, [], [], bar=False, headliner=True)
-             for sid, (el, where) in GUARDIAN_SETS.items()]
+# Each set's Keeper fights its own way on top of Zaevorath's kit (its pools and weights are GuardianProfile's): its own telegraphed moves in the
+# set's element, its own phase events (the set's own mobs as adds, wardstones, the room's hazard, the storm), its own pace.
+# set: (element, where, moves, every, phases)
+GUARDIAN_SETS = {
+    "toxic": ("toxic", "The Toxic Caves", ["field", "barrage"], 120,
+              [ph(0.66, "The air turns to acid.", hazard=True), ph(0.33, "The sump gives up its dead.", adds=3)]),
+    "frozen": ("frost", "The Frozen Prison", ["nova", "lance"], 110,
+               [ph(0.6, "The cold closes in.", ["storm"]), ph(0.3, "Ice seals it in.", ward=True)]),
+    "tomb": ("curse", "The Cursed Tomb", ["pull", "field"], 120,
+             [ph(0.5, "It calls the entombed.", ["rite"], adds=2), ph(0.25, "The sand runs.", hazard=True)]),
+    "copper": ("forge", "The Copper Works", ["lance", "storm"], 130,
+               [ph(0.5, "The rods ring.", ward=True), ph(0.25, "Everything arcs.", ["barrage"], every=90)]),
+    "stone_labyrinth": ("stone", "The Stone Labyrinth", ["slam", "nova"], 100,
+                        [ph(0.5, "The walls come down.", hazard=True), ph(0.25, "It roots itself.", ["pull"], ward=True)]),
+    "magnetic": ("magnetic", "The Magnetic Caves", ["pull", "lance"], 100,
+                 [ph(0.5, "The field turns.", ["storm"]), ph(0.25, "Iron flies.", ["barrage"], every=80)]),
+    "archaion": ("sculk", "The Ancient Keep", ["nova", "field"], 120,
+                 [ph(0.5, "It listens.", ["rite"]), ph(0.25, "The keep goes dark.", hazard=True)]),
+    "asterion": ("bronze", "The Labyrinth of Asterion", ["slam", "barrage"], 90,
+                 [ph(0.5, "The maze sends its champions.", adds=3), ph(0.25, "Greek fire runs the floor.", hazard=True)]),
+    "draugr": ("frost", "The Draugr Barrow", ["lance", "nova"], 110,
+               [ph(0.66, "The barrow wakes.", adds=3), ph(0.33, "Rime grows over it.", ward=True)]),
+    "dwemer": ("forge", "The Dwemer Ruin", ["barrage", "storm"], 120,
+               [ph(0.5, "The ruin's machines answer.", adds=2), ph(0.25, "Steam fills the hall.", hazard=True)]),
+    "sanctum": ("soul", "The Soul Sanctum", ["rite", "pull", "field"], 110,
+                [ph(0.5, "The candles gutter.", adds=3), ph(0.25, "Souls storm the hall.", ["storm"])]),
+}
+GUARDIANS = [v("guardian_" + sid, "Keeper of the " + where[4:], "Dungeon Guardian", G + "dungeon_guardian", "boss", el, moves, phases,
+               every=every, bar=False, headliner=True)
+             for sid, (el, where, moves, every, phases) in GUARDIAN_SETS.items()]
 variants += GUARDIANS
 # Confluct, the lab's fox (Zaevorath's arena port, 0.27x): a Toxic miniboss with its own moves only.
 variants.append(v("lab_confluct", "Confluct", "The Statue's Fox", G + "confluct", "miniboss", "toxic", [], []))

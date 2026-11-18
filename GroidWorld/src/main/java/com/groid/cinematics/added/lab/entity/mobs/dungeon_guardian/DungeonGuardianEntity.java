@@ -17,8 +17,8 @@ import org.joml.Vector3f;
 
 /**
  * The Dungeon Guardian (docs/delve/ENCOUNTERS.md): Zaevorath's body, AI and fight under its own id, given a {@link GuardianProfile} by the delve set it
- * guards. The profile reorders which element pool each phase fights with (its shield, its mini-ultimate and its attacks follow), recolours every effect
- * that takes the boss's colour, reweighs its attacks, and picks its skin. No music, no speech. Zaevorath himself is the Memory Hall's boss.
+ * guards (named for it: Keeper of the Toxic Caves). The profile reorders which element pool each phase fights with (its shield, its mini-ultimate and its attacks follow), recolours every effect
+ * that takes the boss's colour, reweighs its attacks, and picks its skin. Zaevorath's own sounds and music, pitched for the set; no speech. Zaevorath himself is the Memory Hall's boss.
  */
 public class DungeonGuardianEntity extends ZaevorathBossEntity {
     private static final EntityDataAccessor<String> PROFILE = SynchedEntityData.defineId(DungeonGuardianEntity.class, EntityDataSerializers.STRING);
@@ -99,9 +99,16 @@ public class DungeonGuardianEntity extends ZaevorathBossEntity {
         return this.getShieldColorHex();
     }
 
+    /** Zaevorath's own sounds, pitched for its set (a deep Asterion bull, a high Sanctum soul). */
     @Override
-    protected boolean playsMusic() {
-        return false;
+    public void playSound(net.minecraft.sounds.SoundEvent sound, float volume, float pitch) {
+        super.playSound(sound, volume, pitch * this.profile().pitch());
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide && this.tickCount % 20 == 1) this.renameBars(this.getDisplayName());   // however it came into the world
     }
 
     @Override
@@ -111,7 +118,7 @@ public class DungeonGuardianEntity extends ZaevorathBossEntity {
 
     @Override
     protected Component getTypeName() {
-        return Component.translatable("entity.groidcinematics.dungeon_guardian");
+        return Component.literal(this.profile().name());
     }
 
     @Override
@@ -124,6 +131,7 @@ public class DungeonGuardianEntity extends ZaevorathBossEntity {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("GuardianProfile")) this.entityData.set(PROFILE, tag.getString("GuardianProfile"));
+        if (this.isPhase(Phase.FIRST)) this.setShieldElement(this.profile().pool(0));   // summoned with a profile in its NBT: open on its set's element
         this.renameBars(this.getDisplayName());
     }
 }
