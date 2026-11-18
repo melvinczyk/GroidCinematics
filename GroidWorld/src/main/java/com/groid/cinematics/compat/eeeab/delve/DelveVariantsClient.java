@@ -30,6 +30,10 @@ final class DelveVariantsClient {
             }
         });
         e.registerEntityRenderer(DelveVariants.BLIGHTED_EXECUTIONER.get(), ctx -> new RenderImmortalExecutioner(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "blighted_executioner", () -> getModel().root()));   // canisters, core, spikes
+            }
+
             @Override
             public ResourceLocation getTextureLocation(EntityImmortalExecutioner mob) {
                 return VariantTypes.skin("blighted_executioner");
