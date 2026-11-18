@@ -1261,7 +1261,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-58	-
+59	-
 1	- 
 1	- the closed eye
 1	--:--:---
@@ -1630,7 +1630,7 @@
 2	22
 1	24
 1	26
-21	26000
+31	26000
 1	260e8172-4da2-3777-82a2-395195fefbb2
 8	27
 1	2D image dimensions
@@ -1677,7 +1677,7 @@
 1	5 1 5
 1	5 9 5
 1	50
-4	5000
+5	5000
 1	54
 1	540
 1	55629f0c-7c57-3c0d-9e71-27f4703ece1e
@@ -1908,7 +1908,7 @@
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
 1	><
-49	?
+50	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -4826,6 +4826,17 @@
 1	Keep going. I dare you.
 1	Keep the pylon standing until the time is up.
 1	Keep them above three, please.
+1	Keeper of the Ancient Keep
+1	Keeper of the Copper Works
+1	Keeper of the Cursed Tomb
+1	Keeper of the Draugr Barrow
+1	Keeper of the Dwemer Ruin
+1	Keeper of the Frozen Prison
+1	Keeper of the Labyrinth of Asterion
+1	Keeper of the Magnetic Caves
+1	Keeper of the Soul Sanctum
+1	Keeper of the Stone Labyrinth
+1	Keeper of the Toxic Caves
 2	Kept
 1	Kept with each world (serverconfig/); put a copy in defaultconfigs/ for every new world. A server sends
 2	Key
@@ -8284,6 +8295,7 @@
 1	[delve] could not give back {}'s skill tree; trying again
 1	[delve] could not {} a skill tree; no more holds until restart
 1	[delve] curio pool: {} items from the mods that are loaded
+1	[delve] dev boss: {} in {} (headliner run {})
 1	[delve] door {} of room {} ({}) at {} is wrong ({})
 1	[delve] floor of {} has {} rooms that cannot be walked to; building another (try {})
 1	[delve] floor of {} rooms ({}): {} doors joined, {} sealed, {} wrong
@@ -8399,6 +8411,7 @@
 1	[memory-test] delve boss {} at {} {}
 1	[memory-test] delve light: emitters {} ceiling {} above, block light at feet {} sky {}, state {}
 1	[memory-test] delve {} {}
+1	[memory-test] guardian {} profile {} shield {} hp {}/{} target {}
 1	[memory-test] lineup {} {}x{}
 1	[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}
 1	[memory-test] nemesis slain: {}
@@ -10143,7 +10156,7 @@
 1	artemis.dash
 1	artemis.laser
 1	artemis.thermal_beam
-3	artifact
+4	artifact
 1	artifact_material
 1	artifacts
 1	arzu_wa_hitbox
@@ -11294,6 +11307,7 @@
 1	blood_tyrant
 1	bloodletting
 1	bloom.frag
+1	bloom_ambush
 1	blossom
 5	blow
 2	blows
@@ -11356,6 +11370,7 @@
 2	bone2
 1	bone_block_side
 1	bone_block_top
+1	bone_gully
 1	bone_meal
 22	bones
 1	bonfire
@@ -12987,6 +13002,7 @@
 4	dark
 2	dark in here
 1	dark_crystal
+1	dark_fissure
 1	dark_forest
 1	dark_moon_greatsword
 1	dark_oak_sapling
@@ -14308,7 +14324,6 @@
 1	entity.groidcinematics.
 2	entity.groidcinematics.abyssal_corrupter
 1	entity.groidcinematics.devourer_head
-1	entity.groidcinematics.dungeon_guardian
 2	entity.groidcinematics.hierophant
 2	entity.groidcinematics.kaizo_knight
 1	entity.groidcinematics.mb_draugr_overlord
@@ -15196,7 +15211,7 @@
 1	flytrap_swallow
 2	focus
 1	focused_laser_bursts
-6	foe
+7	foe
 1	foe:
 1	foes_%s_%d.png
 3	foes_lineup
@@ -15397,6 +15412,7 @@
 1	frostling_throw
 1	frostmaw
 1	frostvein
+1	froth_bank
 1	froze
 11	frozen
 1	frozen_chains
@@ -16442,6 +16458,7 @@
 5	groidcine.debug
 1	groidcine.delvesteps
 2	groidcine.delvetheme
+1	groidcine.delvetier
 1	groidcine.densonly
 1	groidcine.duelnew
 8	groidcine.fightlog
@@ -17173,6 +17190,7 @@
 2	hang
 1	hang around
 4	hanging
+1	hanging_grotto
 1	hanging_moss
 1	hanging_moss_plant
 1	happy
@@ -18697,7 +18715,7 @@
 12	kills
 2	kiln
 2	kiln_of_the_first_flame
-10	kind
+12	kind
 1	kind_
 1	kind_cure
 1	kind_gift
@@ -20551,12 +20569,12 @@
 1	minecraft:ambient.underwater.loop.additions
 1	minecraft:ambient.underwater.loop.additions.ultra_rare
 3	minecraft:ash
-1	minecraft:badlands
+2	minecraft:badlands
 1	minecraft:barrel
 2	minecraft:basalt_deltas
-2	minecraft:beach
+3	minecraft:beach
 20	minecraft:big_smoke_
-3	minecraft:birch_forest
+4	minecraft:birch_forest
 7	minecraft:block.amethyst_block.break
 17	minecraft:block.amethyst_block.chime
 11	minecraft:block.amethyst_block.resonate
@@ -20639,8 +20657,8 @@
 3	minecraft:cherry_grove
 1	minecraft:chest[facing=north]{Items:[{Slot:0b,id:\\"minecraft:diamond\\",Count:3b}]}
 1	minecraft:chests/simple_dungeon
-4	minecraft:crimson_forest
-7	minecraft:dark_forest
+5	minecraft:crimson_forest
+8	minecraft:dark_forest
 1	minecraft:darkness:3
 4	minecraft:decorated_pot
 1	minecraft:deep_cold_ocean
@@ -20648,7 +20666,7 @@
 2	minecraft:deep_frozen_ocean
 1	minecraft:deep_lukewarm_ocean
 1	minecraft:deep_ocean
-10	minecraft:desert
+11	minecraft:desert
 3	minecraft:dripstone_caves
 1	minecraft:elder_guardian
 1	minecraft:end_barrens
@@ -20746,7 +20764,7 @@
 4	minecraft:event.raid.horn
 1	minecraft:evoker
 56	minecraft:flame
-3	minecraft:flower_forest
+4	minecraft:flower_forest
 6	minecraft:forest
 1	minecraft:frozen_ocean
 4	minecraft:frozen_peaks
@@ -20799,7 +20817,7 @@
 1	minecraft:lukewarm_ocean
 2	minecraft:lush_caves
 1	minecraft:magma_block
-6	minecraft:mangrove_swamp
+7	minecraft:mangrove_swamp
 3	minecraft:meadow
 1	minecraft:mining_fatigue:3
 1	minecraft:mob_spawner
@@ -20810,7 +20828,7 @@
 3	minecraft:old_growth_birch_forest
 5	minecraft:old_growth_pine_taiga
 6	minecraft:old_growth_spruce_taiga
-27	minecraft:overworld
+37	minecraft:overworld
 27	minecraft:particle.soul_escape
 1	minecraft:plains
 1	minecraft:poison:3
@@ -20839,12 +20857,12 @@
 4	minecraft:stony_peaks
 2	minecraft:stony_shore
 3	minecraft:stray
-7	minecraft:swamp
+8	minecraft:swamp
 6	minecraft:taiga
 3	minecraft:text_display
 1	minecraft:textures/block/magma.png
 1	minecraft:the_end
-7	minecraft:the_nether
+8	minecraft:the_nether
 3	minecraft:ui.toast.challenge_complete
 2	minecraft:villager
 2	minecraft:warden
@@ -20857,7 +20875,7 @@
 1	minecraft:white_wool
 2	minecraft:windswept_forest
 3	minecraft:windswept_gravelly_hills
-3	minecraft:windswept_hills
+5	minecraft:windswept_hills
 1	minecraft:windswept_savanna
 3	minecraft:wither
 1	minecraft:wither:3
@@ -22796,6 +22814,7 @@
 10	rathalos
 1	rathalos.animation.json
 1	rathalos.geo.json
+1	rathalos_eyrie
 1	rather
 2	ratio
 3	rattle
@@ -23627,6 +23646,7 @@
 1	sanctums
 6	sand
 1	sand maw: state {} -> {} at {} (phase {}, hp {})
+1	sand_burrow
 1	sand_column
 1	sand_fast
 1	sand_grotto
@@ -23649,6 +23669,7 @@
 1	sandworm_poison_spit
 1	sandworm_screech
 3	sandworm_spit
+1	sap_tree
 1	sapling
 1	sapling,antler_toss,root_snare,petal_drift
 2	sarcophagus_bearer
@@ -24192,6 +24213,7 @@
 1	sky_flash
 7	sky_lance
 1	sky_lightning
+1	sky_stack
 1	skyfall
 1	skyfire.off
 1	skyfire.prof
@@ -25129,6 +25151,7 @@
 1	stone_brick_stairs
 2	stone_bricks
 4	stone_crack
+1	stone_garden
 2	stone_hoe
 10	stone_labyrinth
 1	stone_pickaxe
@@ -26589,6 +26612,7 @@
 1	tho
 1	thoraxis
 1	thoraxis_portal_frames
+1	thorn_ledge
 1	thorn_tendril
 2	thorns
 1	thorw
@@ -27467,7 +27491,7 @@
 1	vanilla
 6	vanish
 1	vanishing_curse
-3	variant
+5	variant
 1	variant of 
 7	variants
 2	vars
