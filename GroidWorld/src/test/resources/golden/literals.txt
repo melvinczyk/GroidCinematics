@@ -15287,6 +15287,7 @@
 4	g_down_struggle
 2	g_drink
 1	g_eat
+1	g_enrage
 15	g_enrage_roar
 4	g_exhausted
 2	g_fall
@@ -24986,7 +24987,7 @@
 1	summonWeather
 1	summon_charge
 1	summonableDimensions
-2	summoned
+1	summoned
 3	summoned_entity_stats_config.json
 7	summonerscrolls
 1	summonerscrolls.summon
