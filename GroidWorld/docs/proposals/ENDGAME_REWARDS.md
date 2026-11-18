@@ -60,3 +60,64 @@ what a point buys, and whether Remembrance's Echoes feed it or stay separate.
 Already designed, to be built in this order of value: player-built outposts (safe zone and extraction), Hunters' Outposts (a map to the nearest den), natural landmarks
 (Fossil Ridge, Beast Graveyard, the Sinkhole, Calving Grounds), calamity signs and landmarks, ring rules, the Revenant on an unsecured haul and the totem lockout, contracts
 (Bountiful) and the first-discovery ledger. See `FAR_PRESSURE.md` sections 1-5 and `BEAST_ECOLOGY.md` section 6.
+
+## 8. Beast classes and the part table (decided 2026-11-18)
+
+Classified by the owner from the model sheets (Beast Classifier artifact). Unmarked rows kept the suggested class. 56 creatures.
+
+| Class | Count | Pays |
+|---|---|---|
+| **Lesser** | 7: Bulldrome, Popo, Springbug, Spit Bug, Hercules Beetle, Mantis, Basilisk | Two common parts (a hide and a fang or claw). No gem. |
+| **Beast** | 29 | Four to five parts by kind, plus its **element gem** (purity by variant and difficulty). A full set of one beast's parts unlocks its Primordial affix. |
+| **Calamity** | 20 | Three to four unique parts and its **own gem**. Never roams: signs, a landmark, a fight of rounds. |
+
+**Parts are by kind, per body plan** (HUNT.md section 1.1). Item name is `<Beast> <Kind>`; the **Signature** part is the special kind and is what Attunement leans on.
+Body plans: quadruped (head, foreleg, hindleg, tail), biped (head, arm or claw, leg, tail), winged (adds wing), serpent or aquatic (head, fin or coil, tail), arthropod (head, claw or pincer, carapace).
+
+### Beasts: element and signature part
+
+| Beast | Dim | Element | Signature part |
+|---|---|---|---|
+| Arzuros | OW | Nature | Honey Gland |
+| Great Jagras | OW | Nature | Gullet Sac |
+| Rhenokaika | OW | Nature | Horn |
+| Anjanath | OW | Fire | Nose Crest |
+| Rathalos | OW | Fire | Wing Membrane |
+| Uragaan | Nether | Fire | Jaw Slab |
+| Zinogre | OW | Lightning | Thunder Sac |
+| Khezu | OW | Lightning | Shock Gland |
+| Barioth | OW | Ice | Ice Fang |
+| Blangonga | OW | Ice | Fang Tusk |
+| Leivekilth | OW | Ice | Frost Heart |
+| Zamtrios | OW | Ice | Ice Crest |
+| Plesioth | OW | Water | Tail Fin |
+| Somnacanth | OW | Water | Dream Gland |
+| Basarios | OW | Stone | Ore Core |
+| Tetsucabra | Nether | Stone | Tusk |
+| Rakoth | OW | Stone | Hammer Claw |
+| Barroth | OW | Swamp | Mud Crown |
+| Jade Barroth | OW | Swamp | Jade Crown |
+| Jyuratodus | OW | Swamp | Mud Fin |
+| Great Girros | OW | Swamp | Venom Fang |
+| Emperor Scorpion | OW | Swamp | Venom Stinger |
+| Torvosaurus | OW | Blood | Maw Plate |
+| Manticore | Nether | Blood | Barbed Tail |
+| Skrythe | OW | Wind | Wing Spine |
+| Stratoshark | OW | Wind | Dorsal Blade |
+| Nargacuga | OW | Shadow | Tail Spike |
+| Rhyza | OW | Shadow | Burrow Claw |
+| Nightmare | End | Ender | Void Pearl |
+
+Eleven element gems for Beasts (Nature, Fire, Lightning, Ice, Water, Stone, Swamp, Blood, Wind, Shadow, Ender). **Holy** is held back for Calamities. The ~38 gems dead in this pack are re-themed
+onto these, reusing their art. Beast and part names above are placeholders for the owner's review.
+
+### Calamities (20)
+
+Lucimus, Titanoserpant, Vissiyah, Caligan, Nostarion, Dragan, Nectra, Nectra (fish), Titano Salmon, Skewdan, Grumpzilla, Anguirus, Jet Oxuwar, Anglopine, Grugantuar, Kinghog, King Gumborah, Kraken,
+King (Antarchy), Queen (Antarchy). Each pays its own gem plus three or four of its own parts, named in its own terms. Open: 20 unique gems is real art; the cheaper alternative is a top-purity
+"Prime" of its element, with its own gem kept for the five or six with the strongest identity.
+
+### Fusion Altar
+
+A new station (decided 2026-11-18), not the Gem Cutting Table. Two element gems of the same purity fuse into a curated hybrid (Fire + Ice = Steam, Lightning + Water = Storm, Fire + Stone = Magma,
+Swamp + Blood = Plague, Ice + Ender = Void-frost, Nature + Holy = Bloom ...). Hybrids have no other source. Open: where the altar is built (a far-lands outpost, the Memory Hall, or crafted anywhere), and the fusion list.
