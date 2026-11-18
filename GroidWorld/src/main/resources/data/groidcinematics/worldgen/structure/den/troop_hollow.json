@@ -1,0 +1,20 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:snowy_slopes",
+    "minecraft:grove",
+    "minecraft:snowy_taiga"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/troop_hollow",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:m3h_blangonga",
+  "resident_pos": [
+    22,
+    5,
+    19
+  ]
+}
