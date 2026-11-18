@@ -342,6 +342,7 @@ final class Fight {
      */
     static Fight variant(ServerLevel level, Floor.Chamber c, Theme theme, Director director, int depth, boolean unquiet, RandomSource r, Host host, ServerPlayer p, Mob mob,
                          Encounters.Variant v, double strength, List<BossRule> rules, double escort) {
+        if (mob instanceof com.groid.cinematics.added.lab.entity.mobs.dungeon_guardian.DungeonGuardianEntity g) g.setProfile(theme.id());   // its set's colours and attacks
         Fight f = boss(level, c, theme, director, depth, unquiet, r, host, p, mob, rules, 0);
         f.kit = new BossKit(level, c, mob, v, depth, r, f.kitHost(), p, strength, director.boost());
         Norm.fight(mob, Norm.stats(c.kind, v, Encounters.form(v.element(), c.form), depth, director.boost(), unquiet));   // docs/delve/FIGHTS.md

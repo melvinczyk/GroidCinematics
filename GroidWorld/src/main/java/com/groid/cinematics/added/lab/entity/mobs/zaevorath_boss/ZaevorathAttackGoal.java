@@ -1458,7 +1458,9 @@ extends WarlockAttackGoal {
             return AttackType.RIFT_OF_THE_WANING_MOON;
         }
         List<WeightedAttack> pool = this.buildPool(distance, isNature, isFire, isAqua);
-        return this.rollWeighted(pool);
+        AttackType pick = this.rollWeighted(pool);
+        for (int i = 0; i < 4 && this.zaevorath.attackWeight(pick, 100) <= 0; i++) pick = this.rollWeighted(pool);   // a paired pick it bans
+        return pick;
     }
 
     private List<WeightedAttack> buildPool(double distance, boolean isNature, boolean isFire, boolean isAqua) {
@@ -1551,6 +1553,7 @@ extends WarlockAttackGoal {
     }
 
     private void add(List<WeightedAttack> pool, AttackType attack, int weight) {
+        weight = this.zaevorath.attackWeight(attack, weight);
         if (weight <= 0) {
             return;
         }

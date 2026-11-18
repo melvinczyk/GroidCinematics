@@ -84,6 +84,7 @@ public final class LabClient {
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer((EntityType)LabEntities.ZAEVORATH_BOSS.get(), ZaevorathBossRenderer::new);
+        event.registerEntityRenderer((EntityType)LabEntities.DUNGEON_GUARDIAN.get(), com.groid.cinematics.added.lab.entity.mobs.dungeon_guardian.DungeonGuardianRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.CONFLUCT_ACID.get(), ConfluctAcidRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.AQUA_VORTEX_ENTITY.get(), AquaVortexRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.SUPERMASSIVE_BLACK_HOLE.get(), SupermassiveBlackHoleRenderer::new);

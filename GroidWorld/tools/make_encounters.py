@@ -53,7 +53,7 @@ def ph(at, say, moves=(), every=0, adds=0, ward=False, hazard=False, speed=0.0):
     if speed: o["speed"] = speed
     return o
 
-def v(id, name, title, entity, tier, element, moves, phases, every=80, health=1.0, damage=1.0, speed=1.0, armor=0, bar=True, adds=(), requires=None, hard=False):
+def v(id, name, title, entity, tier, element, moves, phases, every=80, health=1.0, damage=1.0, speed=1.0, armor=0, bar=True, adds=(), requires=None, hard=False, headliner=False):
     o = {"id": id, "name": name, "title": title, "entity": entity, "tier": tier, "element": element, "moves": moves, "every": every, "phases": phases}
     if health != 1.0: o["health"] = health
     if damage != 1.0: o["damage"] = damage
@@ -63,6 +63,7 @@ def v(id, name, title, entity, tier, element, moves, phases, every=80, health=1.
     if adds: o["adds"] = list(adds)
     if requires: o["requires"] = requires
     if hard: o["hard"] = True
+    if headliner: o["headliner"] = True
     return o
 
 G = "groidcinematics:"
@@ -196,6 +197,7 @@ variants = [
    [ph(0.5, "It lowers its horns.", ["nova"], hazard=True, speed=0.15)], bar=False),
  v("maze_minoshroomtaur", "Minoshroomtaur", "The Bull Reborn", "better_minoshroomtaur:better_minoshroomtaur", "boss", "bronze", ["charge", "slam", "nova"],
    [ph(0.5, "The maze closes in.", ["storm"], hazard=True)], bar=False),
+
  # ---- Sanctum (rosters only: the set's rooms are not built yet) ----
  v("soul_gladiator", "Soul Gladiator", "Champion of the Candles", G + "soul_gladiator", "boss", "soul", ["nova", "barrage", "lance"],
    [ph(0.66, "Souls pour from the walls.", ["field"], hazard=True, adds=3), ph(0.33, "The candles ward it.", ["storm"], ward=True, every=60)]),
@@ -311,6 +313,16 @@ variants = [
    [ph(0.5, "Its head looks on from above.", ["barrage"], hazard=True)], every=160),
 ]
 
+# ---- The Dungeon Guardian: Zaevorath's clone, coloured and armed by the set it guards (GuardianProfile). A headliner: it takes the last
+#      boss's place only on the Esoteric orb or at Pact 5+ (docs/proposals/DELVE_BOSS_LADDER.md). No moves of ours: it keeps Zaevorath's kit.
+GUARDIAN_SETS = {"toxic": ("toxic", "The Toxic Caves"), "copper": ("forge", "The Copper Works"), "draugr": ("frost", "The Draugr Barrow"),
+                 "dwemer": ("forge", "The Dwemer Ruin"), "sanctum": ("soul", "The Soul Sanctum")}
+GUARDIANS = [v("guardian_" + sid, "Dungeon Guardian", "Guardian of " + where, G + "dungeon_guardian", "boss", el, [], [], bar=False, headliner=True)
+             for sid, (el, where) in GUARDIAN_SETS.items()]
+variants += GUARDIANS
+# Confluct, the lab's fox (Zaevorath's arena port, 0.27x): a Toxic miniboss with its own moves only.
+variants.append(v("lab_confluct", "Confluct", "The Statue's Fox", G + "confluct", "miniboss", "toxic", [], []))
+
 def sq(name, say, slots, rooms=(), elite=False):
     o = {"name": name, "say": say, "slots": [{"role": r, "min": a, "max": b} for r, a, b in slots]}
     if rooms: o["rooms"] = list(rooms)
@@ -361,22 +373,22 @@ MORE = {
 # pack mobs that are a set's families were demoted to its elites (themes.json); their v() lines stay for re-use.
 rosters = {
  "frozen": {"element": "frost", "minibosses": ["rime_executioner", "frozen_mutant", "frozen_sentinel"], "guardians": ["rime_executioner", "frozen_mutant", "frozen_sentinel"],
-            "bosses": ["frost_sentinel", "rime_yeti", "frostbitten_colossus", "malkuth_frozen"], "nemeses": ["frostbitten_warden", "rime_yeti"],
+            "bosses": ["frost_sentinel", "rime_yeti", "frostbitten_colossus"], "nemeses": ["frostbitten_warden", "rime_yeti"],
             "squads": common(["Ice Wall", "Cell Keeper", "Wolf Pack", "Frost-Mended", "Cold Snare", "Prisoners", "Watch Tower", "Warden's Guard"])},
  "tomb": {"element": "curse", "minibosses": ["tomb_crab", "mummified_aptrgangr", "tomb_gladiator", "tomb_wadjet", "tomb_trawler", "tomb_emperor_scorpion"], "guardians": ["tomb_crab", "mummified_aptrgangr", "tomb_gladiator", "tomb_wadjet"],
           "bosses": ["dune_sentinel_tomb", "cursed_pharaoh", "sirok_tomb"], "nemeses": ["sand_husk"],
           "squads": common(["Shield Bearers", "Embalmer's Rite", "Raptor Hunt", "Linen-Mended", "Curse Snare", "Grave Robbers", "Gallery Archers", "Pharaoh's Guard"])},
  "copper": {"element": "forge", "minibosses": ["copper_patina", "forge_prowler", "forge_wrought"], "guardians": ["copper_patina", "forge_prowler", "forge_wrought"],
-            "bosses": ["forge_annihilator"], "nemeses": ["forge_earthshaker"],
+            "bosses": ["forge_annihilator", "guardian_copper"], "nemeses": ["forge_earthshaker"],
             "squads": common(["Iron Line", "Shaman's Circle", "Flank Crew", "Repair Crew", "Spark Trap", "Work Gang", "Catwalk Guns", "Foreman's Guard"])},
  "stone_labyrinth": {"element": "stone", "minibosses": ["mossbound_aptrgangr", "petrified_gladiator", "labyrinth_garhold", "stone_jungle_zombie"], "guardians": ["mossbound_aptrgangr", "petrified_gladiator", "labyrinth_garhold"],
                      "bosses": ["ancient_guardian_stone", "unbreakable_stone", "ouros_hard"], "nemeses": ["overgrown_colossus"],
                      "squads": common(["Goblin Line", "Carrier Swarm", "Kobold Raid", "Mended Dead", "Chain Snare", "Hollow Pack", "Ballista Nest", "Goblin Knight's Guard"])},
  "magnetic": {"element": "magnetic", "minibosses": ["magnetic_array", "lodestone_gladiator", "tesla_executioner", "cave_magnetron", "magnetic_amethyst_crab"], "guardians": ["magnetic_array", "lodestone_gladiator", "cave_magnetron", "tesla_executioner"],
-              "bosses": ["polarized_prowler", "chesed_magnetic"], "nemeses": ["lodestone_golem"],
+              "bosses": ["polarized_prowler"], "nemeses": ["lodestone_golem"],
               "squads": common(["Slime Wall", "Coil Caller", "Drone Sweep", "Field-Mended", "Polar Snare", "Ferrous Swarm", "Teletor Perch", "Pole Guard"])},
- "toxic": {"element": "toxic", "minibosses": ["toxic_fallout", "toxic_sump_wyrm", "blighted_executioner", "containment_prowler", "cave_brainiac", "toxic_mutant_zombie"], "guardians": ["toxic_fallout", "blighted_executioner", "containment_prowler", "cave_brainiac"],
-           "bosses": ["irradiated_creeper"], "nemeses": ["breached_prowler"],
+ "toxic": {"element": "toxic", "minibosses": ["toxic_fallout", "toxic_sump_wyrm", "blighted_executioner", "containment_prowler", "cave_brainiac", "toxic_mutant_zombie", "lab_confluct"], "guardians": ["toxic_fallout", "toxic_sump_wyrm", "blighted_executioner", "containment_prowler", "cave_brainiac", "lab_confluct"],
+           "bosses": ["irradiated_creeper", "guardian_toxic"], "nemeses": ["breached_prowler", "irradiated_creeper"],
            "squads": common(["Hazmat Line", "Breeder", "Roach Rush", "Gene-Mended", "Gas Snare", "Swarm", "Raycat Ledge", "Containment Guard"])},
  "archaion": {"element": "sculk", "minibosses": ["keep_hollowmaw", "sculkbound_gladiator", "keep_sentinel", "keep_forsaken", "keep_wretch"], "guardians": ["keep_hollowmaw", "sculkbound_gladiator", "keep_sentinel"], "bosses": [],
               "nemeses": ["keep_warden_old", "keep_warden"],
@@ -384,11 +396,11 @@ rosters = {
  "asterion": {"element": "bronze", "minibosses": ["maze_arachne", "brazen_prowler", "maze_beheaded", "maze_mutant_skeleton", "maze_hercules"], "guardians": ["maze_arachne", "brazen_prowler", "maze_beheaded"], "bosses": [],
               "nemeses": ["maze_minoshroom", "maze_minoshroomtaur"],
               "squads": common(["Goblin Line", "Acolyte's Rite", "Revenant Raid", "Shaman's Host", "Chain Snare", "Ghoul Pack", "Archer Lofts", "Knight's Guard"])},
- "draugr": {"element": "frost", "minibosses": ["barrow_aptrgangr", "draugr_overlord", "draugr_jarl", "draugr_wraith_lord", "draugr_frost_volva", "draugr_skull_herald", "draugr_ghastly_general"], "guardians": ["barrow_aptrgangr", "draugr_overlord"], "bosses": [], "nemeses": ["barrow_king"],
+ "draugr": {"element": "frost", "minibosses": ["barrow_aptrgangr", "draugr_overlord", "draugr_jarl", "draugr_wraith_lord", "draugr_frost_volva", "draugr_skull_herald", "draugr_ghastly_general"], "guardians": ["barrow_aptrgangr", "draugr_overlord"], "bosses": ["guardian_draugr"], "nemeses": ["barrow_king"],
             "squads": common(["Shield Line", "Barrow Rite", "Hunting Pack", "Mended Dead", "Frost Snare", "Barrow Guard", "Crypt Archers", "Overlord's Guard"])},
- "dwemer": {"element": "forge", "minibosses": ["dwemer_brass_prowler", "dwemer_sphere_prime", "dwemer_spider_queen", "dwemer_steam_ballista", "dwemer_arbiter"], "guardians": ["dwemer_brass_prowler", "dwemer_sphere_prime"], "bosses": [], "nemeses": ["dwemer_prime_prowler"],
+ "dwemer": {"element": "forge", "minibosses": ["dwemer_brass_prowler", "dwemer_sphere_prime", "dwemer_spider_queen", "dwemer_steam_ballista", "dwemer_arbiter"], "guardians": ["dwemer_brass_prowler", "dwemer_sphere_prime"], "bosses": ["guardian_dwemer"], "nemeses": ["dwemer_prime_prowler"],
             "squads": common(["Brass Line", "Forge Rite", "Spider Swarm", "Tinker Crew", "Steam Snare", "Worker Gang", "Gallery Guns", "Automaton's Guard"])},
- "sanctum": {"element": "soul", "minibosses": ["soul_executioner", "soul_abomination", "soul_skeletosaurus", "soul_mutant_wither", "soul_mutant_skeleton", "soul_mutant_knight"], "guardians": ["soul_executioner"], "bosses": ["soul_gladiator", "sanctum_spiritcaller"],
+ "sanctum": {"element": "soul", "minibosses": ["soul_executioner", "soul_abomination", "soul_skeletosaurus", "soul_mutant_wither", "soul_mutant_skeleton", "soul_mutant_knight"], "guardians": ["soul_executioner"], "bosses": ["soul_gladiator", "sanctum_spiritcaller", "guardian_sanctum"],
              "nemeses": ["sanctum_spiritcaller"],
              "squads": common(["Bone Wall", "Spiritcaller's Rite", "Wraith Raid", "Candle-Mended", "Soul Snare", "Ember Pack", "Reliquary Lofts", "Vigil Guard"])},
 }

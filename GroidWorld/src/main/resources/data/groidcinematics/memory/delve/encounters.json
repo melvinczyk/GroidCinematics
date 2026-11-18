@@ -3036,16 +3036,69 @@
       ]
     },
     {
-      "id": "zaevorath",
-      "name": "Zaevorath",
-      "title": "BMSL-01, Unbound",
-      "entity": "groidcinematics:zaevorath",
+      "id": "guardian_toxic",
+      "name": "Dungeon Guardian",
+      "title": "Guardian of The Toxic Caves",
+      "entity": "groidcinematics:dungeon_guardian",
       "tier": "boss",
       "element": "toxic",
       "moves": [],
       "every": 80,
       "phases": [],
-      "bar": false
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_copper",
+      "name": "Dungeon Guardian",
+      "title": "Guardian of The Copper Works",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [],
+      "every": 80,
+      "phases": [],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_draugr",
+      "name": "Dungeon Guardian",
+      "title": "Guardian of The Draugr Barrow",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [],
+      "every": 80,
+      "phases": [],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_dwemer",
+      "name": "Dungeon Guardian",
+      "title": "Guardian of The Dwemer Ruin",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [],
+      "every": 80,
+      "phases": [],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_sanctum",
+      "name": "Dungeon Guardian",
+      "title": "Guardian of The Soul Sanctum",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "soul",
+      "moves": [],
+      "every": 80,
+      "phases": [],
+      "bar": false,
+      "headliner": true
     },
     {
       "id": "lab_confluct",
@@ -3635,8 +3688,7 @@
       "bosses": [
         "frost_sentinel",
         "rime_yeti",
-        "frostbitten_colossus",
-        "malkuth_frozen"
+        "frostbitten_colossus"
       ],
       "nemeses": [
         "frostbitten_warden",
@@ -4253,7 +4305,8 @@
         "forge_wrought"
       ],
       "bosses": [
-        "forge_annihilator"
+        "forge_annihilator",
+        "guardian_copper"
       ],
       "nemeses": [
         "forge_earthshaker"
@@ -4869,8 +4922,7 @@
         "tesla_executioner"
       ],
       "bosses": [
-        "polarized_prowler",
-        "chesed_magnetic"
+        "polarized_prowler"
       ],
       "nemeses": [
         "lodestone_golem"
@@ -5182,7 +5234,8 @@
         "lab_confluct"
       ],
       "bosses": [
-        "zaevorath"
+        "irradiated_creeper",
+        "guardian_toxic"
       ],
       "nemeses": [
         "breached_prowler",
@@ -6102,7 +6155,9 @@
         "barrow_aptrgangr",
         "draugr_overlord"
       ],
-      "bosses": [],
+      "bosses": [
+        "guardian_draugr"
+      ],
       "nemeses": [
         "barrow_king"
       ],
@@ -6406,7 +6461,9 @@
         "dwemer_brass_prowler",
         "dwemer_sphere_prime"
       ],
-      "bosses": [],
+      "bosses": [
+        "guardian_dwemer"
+      ],
       "nemeses": [
         "dwemer_prime_prowler"
       ],
@@ -6712,7 +6769,8 @@
       ],
       "bosses": [
         "soul_gladiator",
-        "sanctum_spiritcaller"
+        "sanctum_spiritcaller",
+        "guardian_sanctum"
       ],
       "nemeses": [
         "sanctum_spiritcaller"
