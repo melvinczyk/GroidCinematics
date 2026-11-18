@@ -1,0 +1,138 @@
+{
+ "layers": [
+  {
+   "type": "arc",
+   "tex": "arc",
+   "span": 160,
+   "radius": 4.5,
+   "width": 1.6,
+   "dur": 7,
+   "tilt": 0,
+   "tail": 110,
+   "offset": [
+    0,
+    1.8,
+    0
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.6,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "cfx_slash",
+   "emit": {
+    "burst": 1
+   },
+   "life": 6,
+   "size": 7,
+   "orient": "dir",
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    1.8,
+    1.5
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 34
+   },
+   "life": [
+    8,
+    18
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.5,
+     1.2
+    ],
+    "spread": 70
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.3,
+     "tint"
+    ],
+    [
+     1,
+     "tint*0.3"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "collide": true,
+   "bounce": 0.3
+  }
+ ]
+}

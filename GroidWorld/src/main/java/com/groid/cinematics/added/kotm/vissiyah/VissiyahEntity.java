@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.vissiyah;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -63,6 +64,8 @@ public class VissiyahEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("firestorm", () -> { LivingEntity t = getTarget(); if (t != null) firestorm(t); });
+        moves.put("wingstorm", () -> { LivingEntity t = getTarget(); if (t != null) wingstorm(t); });
         moves.put("pyre_snatch", () -> { LivingEntity t = getTarget(); if (t != null) pyreSnatch(t); });
         moves.put("roar", this::roar);
     }
@@ -76,6 +79,8 @@ public class VissiyahEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("firestorm", 3, 20, 4, 300, 50, this::firestorm).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("wingstorm", 3, 14, 4, 300, 50, this::wingstorm).tag(KotmBeast.CROWD));
         a.add(blow("pounce", 5, 70, pounce()).when(t -> Math.abs(bearing(t)) < 60).tag(KotmBeast.GAP));
         a.add(Attack.melee("claws", clawRight().reachFromEdge(getBbWidth() * 0.5), 6, 30, 26, this::claws).when(t -> Math.abs(bearing(t)) < 70));
         a.add(blow("wing_slam", 4, 80, wingSlam()).when(t -> Math.abs(bearing(t)) < 80).tag(KotmBeast.CROWD | KotmBeast.GUARD));
@@ -587,5 +592,25 @@ public class VissiyahEntity extends KotmBeast {
     @Override
     protected void playStepSound(BlockPos pos, BlockState block) {
         playSound(VissiyahReg.WALK.get(), 0.15F, 1.0F);
+    }
+
+    /** Firestorm: three lanes of pyre bursts run out from it (ahead, then both sides), and a last great pillar of fire where it lands. (clip g_firestorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void firestorm(LivingEntity t) {
+        faceNow(t);
+        play("g_firestorm", 50);
+        root(48);
+        after(10, () -> { KotmSig.lane(this, 0, 22, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26); });
+        after(26, () -> { KotmSig.lane(this, 0.5, 20, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26);KotmSig.lane(this, -0.5, 20, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26); });
+        after(41, () -> { KotmSig.slam(this, ahead(6, 0, 0), 7, 44, "pyre_burst", 1.8F, 1.4, 0.9); });
+    }
+
+    /** Wingstorm: its wings beat out two rings of gale bursts, then a cone that throws. (clip g_wingstorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void wingstorm(LivingEntity t) {
+        faceNow(t);
+        play("g_wingstorm", 50);
+        root(48);
+        after(10, () -> { KotmSig.ring(this, 8, 6, 0, 1, "gale_burst", 0.9F, 3, 26); });
+        after(26, () -> { KotmSig.ring(this, 12, 10, 0, 1, "gale_burst", 1.2F, 3.5, 30); });
+        after(41, () -> { KotmSig.cone(this, 14, 90, 40, 2.5, 0.6, 0, "gale_cone", 4, 3); });
     }
 }

@@ -1,6 +1,7 @@
 package com.groid.cinematics.added.kotm.nectra;
 
 import com.groid.cinematics.added.kotm.KotmBeast;
+import com.groid.cinematics.added.kotm.KotmSig;
 import com.groid.cinematics.added.kotm.KotmStrike;
 import com.groid.cinematics.added.kotm.fx.FxPalette;
 import com.groid.cinematics.added.kotm.fx.KotmFx;
@@ -65,6 +66,8 @@ public class NectraEntity extends KotmBeast {
 
     @Override
     protected void registerMoves(Map<String, Runnable> moves) {
+        moves.put("swarm", () -> { LivingEntity t = getTarget(); if (t != null) swarm(t); });
+        moves.put("decree", () -> { LivingEntity t = getTarget(); if (t != null) decree(t); });
         moves.put("hive_mound", () -> { LivingEntity t = getTarget(); if (t != null) hiveMound(t); });
         moves.put("roar", this::roar);
     }
@@ -78,6 +81,8 @@ public class NectraEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(Attack.ranged("swarm", 3, 16, 4, 300, 54, this::swarm).tag(KotmBeast.PUNISH));
+        a.add(Attack.ranged("decree", 6, 20, 3, 360, 44, this::decree).tag(KotmBeast.CROWD));
         a.add(blow("rake", 6, 20, rakeStrike()).when(t -> Math.abs(bearing(t)) < 70).then("sting"));
         a.add(blow("sting", 5, 40, jabStrike()).when(t -> stinger == null && Math.abs(bearing(t)) < 45));
         a.add(blow("buffet", 3, 80, buffetStrike()).tag(KotmBeast.CROWD | KotmBeast.GUARD));
@@ -436,5 +441,24 @@ public class NectraEntity extends KotmBeast {
     @Override
     protected SoundEvent getDeathSound() {
         return NectraReg.HURT.get();
+    }
+
+    /** Swarm: a sting, a cone of the swarm and a plunge, the drones bursting at each. (clip g_swarm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void swarm(LivingEntity t) {
+        faceNow(t);
+        play("g_swarm", 54);
+        root(52);
+        after(9, () -> { KotmSig.slam(this, ahead(4, 0, 0), 4, 26, "swarm_burst", 0.9F, 1.0, 0.6); });
+        after(25, () -> { KotmSig.cone(this, 10, 70, 30, 1.4, 0.5, 0, "swarm_burst", 4, 2); });
+        after(46, () -> { KotmSig.slam(this, ahead(5, 0, 0), 6, 44, "swarm_burst", 1.5F, 1.4, 0.9); });
+    }
+
+    /** Royal Decree: the queen commands, and the drones erupt in a ring round her and over the quarry. (clip g_decree, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    private void decree(LivingEntity t) {
+        faceNow(t);
+        play("g_decree", 44);
+        root(42);
+        after(32, () -> { KotmSig.ring(this, 10, 7, 0, 1, "drone_burst", 1.0F, 3, 24); });
+        after(38, () -> { KotmSig.rain(this, t.position(), 6, 6, 0, 2, null, "drone_burst", 1.0F, 2.6, 26); });
     }
 }
