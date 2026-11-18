@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:soul_sand_valley",
+    "minecraft:crimson_forest"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/thorn_ledge",
+  "placement": "nether_floor",
+  "sink": 4,
+  "resident": "groidcinematics:antarchy_manticore",
+  "resident_pos": [
+    18,
+    5,
+    14
+  ]
+}

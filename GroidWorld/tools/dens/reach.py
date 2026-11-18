@@ -21,7 +21,10 @@ BODY = {'m3h_plesioth': (13.3, 10.5, 'swim'), 'm3h_nargacuga': (8.0, 8.8, ''), '
         'um_barroth': (3.3, 5.1, ''), 'm3h_uragaan': (10.5, 10.5, ''), 'antarchy_nightmare': (3.2, 3.8, 'fly'), 'kinghog': (5.0, 7.5, ''), 'kotm_kinghog': (5.0, 7.5, ''), 'kotm_nostarion': (4.0, 5.0, 'fly'),
         'nostarion': (4.0, 5.0, 'fly'),
         'm3h_blangonga': (8.75, 4.4, ''), 'm3h_khezu': (8.75, 6.1, ''), 'm3h_deep_sea_somnacanth': (10.5, 7.9, 'swim'), 'm3h_bulldrome': (3.5, 3.5, ''),
-        'm3h_popo': (5.25, 5.25, ''), 'um_jade_barroth': (3.3, 5.1, ''), 'um_stygian_zinogre': (3.7, 4.4, '')}
+        'm3h_popo': (5.25, 5.25, ''), 'um_jade_barroth': (3.3, 5.1, ''), 'um_stygian_zinogre': (3.7, 4.4, ''),
+        'antarchy_hercules_beetle': (3.0, 4.0, ''), 'antarchy_mantis': (3.125, 2.5, ''), 'antarchy_basilisk': (3.0, 3.5, ''), 'antarchy_spit_bug': (2.5, 3.0, ''),
+        'antarchy_stratoshark': (2.4, 0.9, 'fly'), 'antarchy_emperor_scorpion': (6.0, 3.0, ''), 'rakoth': (3.5, 4.0, ''), 'antarchy_springbug': (3.0, 6.0, ''),
+        'rhyza': (2.0, 3.0, ''), 'antarchy_manticore': (1.95, 2.75, '')}
 SOFT = ('air', 'grass', 'fern', 'dead_bush', 'carpet', 'snow[', 'vine', 'lichen', 'skull', 'flower', 'roots', 'bush', 'daisy', 'dandelion',
         'mushroom', 'lily_pad', 'kelp', 'seagrass', 'pickle', 'chorus_flower', 'end_rod', 'cave_vines', 'hanging_roots', 'amethyst_bud',
         'amethyst_cluster', 'fungus', 'weeping_vines', 'pointed_dripstone', 'light')

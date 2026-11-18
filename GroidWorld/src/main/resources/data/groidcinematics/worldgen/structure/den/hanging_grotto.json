@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:jungle",
+    "minecraft:lush_caves"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/hanging_grotto",
+  "placement": "ground",
+  "sink": 3,
+  "resident": "groidcinematics:antarchy_springbug",
+  "resident_pos": [
+    21,
+    4,
+    20
+  ]
+}

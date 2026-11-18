@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:stony_shore",
+    "minecraft:beach"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/sky_stack",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:antarchy_stratoshark",
+  "resident_pos": [
+    20,
+    35,
+    19
+  ]
+}

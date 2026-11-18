@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:stony_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:dripstone_caves"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/dark_fissure",
+  "placement": "ground",
+  "sink": 3,
+  "resident": "groidcinematics:rhyza",
+  "resident_pos": [
+    20,
+    4,
+    18
+  ]
+}
