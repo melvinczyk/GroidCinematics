@@ -1,6 +1,6 @@
 # Far Pressure: making the far lands dangerous, fair and worth the trip
 
-Draft, 2026-11-14. Design; **the border, its look and the stat cap are built (0.283.0, section 9)**, the rest is not. Companions: `POST_AZAZEL.md` (tiers, orbs, the trip), `BEAST_ECOLOGY.md` (dens, calamities, cracks),
+Draft, 2026-11-14. Design; **the border, its look and the stat cap are built (0.285.0, section 9)**, the rest is not. Companions: `POST_AZAZEL.md` (tiers, orbs, the trip), `BEAST_ECOLOGY.md` (dens, calamities, cracks),
 `../delve/MEMORY_HALL.md` (the Duel clamp this reuses), `../DAMAGE_CAPS.md`.
 
 ## 0. The problem, from the pack's own files
@@ -139,7 +139,7 @@ Thirty per beast across 51 beasts is about 1,500 clips; that is not the goal, bu
 Reuse `memory/Duel` clamp and `DuelMath` for the zone clamp; the `core/caps/DamageCaps` `setHealth` mixin as the backstop; Auto Leveling is switched off past the border by a per-mob override;
 a new behavior pool alongside `ecology/Temper`; the Revenant and grave belong in `ecology/` or `boss/`.
 
-## 9. Built: the border, the warp and the stat cap (0.283.0, 2026-11-18)
+## 9. Built: the border, the warp and the stat cap (0.285.0, 2026-11-18)
 
 Package `farland/` (`FarMath` pure and unit tested, `FarPressure` server, `client/FarClient|FarVeil|FarWarp`).
 

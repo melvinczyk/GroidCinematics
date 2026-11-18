@@ -1,0 +1,103 @@
+{
+ "texture": [
+  256,
+  272
+ ],
+ "glow": false,
+ "cubes": [
+  {
+   "chain": [
+    "everything",
+    "mid_root",
+    "pelvis",
+    "lower_body",
+    "body"
+   ],
+   "box": [
+    -8.2168,
+    -19.0,
+    1.0513000000000003,
+    16,
+    10,
+    4
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    48,
+    256
+   ]
+  },
+  {
+   "chain": [
+    "everything",
+    "mid_root",
+    "pelvis",
+    "lower_body",
+    "body"
+   ],
+   "box": [
+    -8.7168,
+    -20.0,
+    0.5513000000000003,
+    17,
+    2,
+    5
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    88,
+    256
+   ]
+  },
+  {
+   "chain": [
+    "everything",
+    "mid_root",
+    "pelvis",
+    "lower_body",
+    "body",
+    "right_shoulder"
+   ],
+   "box": [
+    -14.2168,
+    -7.0,
+    -5.9487,
+    12,
+    4,
+    12
+   ],
+   "inflate": 0,
+   "mirror": true,
+   "uv": [
+    0,
+    256
+   ]
+  },
+  {
+   "chain": [
+    "everything",
+    "mid_root",
+    "pelvis",
+    "lower_body",
+    "body",
+    "left_shoulder"
+   ],
+   "box": [
+    2.2169000000000008,
+    -7.0,
+    -5.9487,
+    12,
+    4,
+    12
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    0,
+    256
+   ]
+  }
+ ]
+}

@@ -16,12 +16,20 @@ final class DelveVariantsClient {
 
     static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(DelveVariants.PETRIFIED_GLADIATOR.get(), ctx -> new Kobolediator_Renderer(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "petrified_gladiator", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(Kobolediator_Entity mob) {
                 return VariantTypes.skin("petrified_gladiator");
             }
         });
         e.registerEntityRenderer(DelveVariants.MUMMIFIED_APTRGANGR.get(), ctx -> new Aptrgangr_Renderer(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "mummified_aptrgangr", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(Aptrgangr_Entity mob) {
                 return VariantTypes.skin("mummified_aptrgangr");
@@ -75,36 +83,60 @@ final class DelveVariantsClient {
             }
         });
         e.registerEntityRenderer(DelveVariants.MOSSBOUND_APTRGANGR.get(), ctx -> new Aptrgangr_Renderer(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "mossbound_aptrgangr", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(Aptrgangr_Entity entity) {
                 return VariantTypes.skin("mossbound_aptrgangr");
             }
         });
         e.registerEntityRenderer(DelveVariants.LODESTONE_GLADIATOR.get(), ctx -> new Kobolediator_Renderer(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "lodestone_gladiator", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(Kobolediator_Entity entity) {
                 return VariantTypes.skin("lodestone_gladiator");
             }
         });
         e.registerEntityRenderer(DelveVariants.SCULKBOUND_GLADIATOR.get(), ctx -> new Kobolediator_Renderer(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "sculkbound_gladiator", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(Kobolediator_Entity entity) {
                 return VariantTypes.skin("sculkbound_gladiator");
             }
         });
         e.registerEntityRenderer(DelveVariants.BRAZEN_PROWLER.get(), ctx -> new The_Prowler_Renderer(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "brazen_prowler", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(The_Prowler_Entity entity) {
                 return VariantTypes.skin("brazen_prowler");
             }
         });
         e.registerEntityRenderer(DelveVariants.BARROW_APTRGANGR.get(), ctx -> new Aptrgangr_Renderer(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "barrow_aptrgangr", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(Aptrgangr_Entity entity) {
                 return VariantTypes.skin("barrow_aptrgangr");
             }
         });
         e.registerEntityRenderer(DelveVariants.BRASS_PROWLER.get(), ctx -> new The_Prowler_Renderer(ctx) {
+            {
+                addLayer(new com.groid.cinematics.memory.delve.client.VariantAddonLayer<>(this, "brass_prowler", () -> getModel().root()));
+            }
+
             @Override
             public ResourceLocation getTextureLocation(The_Prowler_Entity entity) {
                 return VariantTypes.skin("brass_prowler");

@@ -1,0 +1,116 @@
+{
+ "texture": [
+  128,
+  144
+ ],
+ "glow": true,
+ "cubes": [
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body"
+   ],
+   "box": [
+    -4.0,
+    -14.5,
+    4.5,
+    8,
+    10,
+    5
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    0,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body"
+   ],
+   "box": [
+    -2.5,
+    -12.5,
+    9.4,
+    5,
+    6,
+    0.4
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    26,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body"
+   ],
+   "box": [
+    -3.0,
+    -14.5,
+    -8.2,
+    6,
+    6,
+    1.6
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    46,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body",
+    "leftArmor"
+   ],
+   "box": [
+    5.5,
+    -7.9410000000000025,
+    -0.1398999999999999,
+    2,
+    7,
+    2
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    38,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body",
+    "rightArmor"
+   ],
+   "box": [
+    -7.5,
+    -7.9410000000000025,
+    -0.1398999999999999,
+    2,
+    7,
+    2
+   ],
+   "inflate": 0,
+   "mirror": true,
+   "uv": [
+    38,
+    128
+   ]
+  }
+ ]
+}

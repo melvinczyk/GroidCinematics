@@ -46,6 +46,7 @@ def export(vid):
     im = Image.open(tp)
     tex = os.path.join(RES, 'textures', 'entity', 'delve')
     im.save(os.path.join(tex, vid + '_parts.png'))
+    im.crop((0, 0) + tuple(v.p.base_size)).save(os.path.join(tex, vid + '.png'))   # the host's own renderer: its atlas size
     gl = Image.open(os.path.join(tmp, vid + '_glowmask.png'))
     glow = bool(gl.getbbox())
     if glow:

@@ -664,7 +664,7 @@ public class GrugantuarEntity extends KotmBeast {
 
     @Override
     protected String roarAnim() {
-        return "summoned";
+        return "g_enrage";
     }
 
     @Override
