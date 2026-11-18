@@ -111,11 +111,26 @@ Body plans: quadruped (head, foreleg, hindleg, tail), biped (head, arm or claw, 
 Eleven element gems for Beasts (Nature, Fire, Lightning, Ice, Water, Stone, Swamp, Blood, Wind, Shadow, Ender). **Holy** is held back for Calamities. The ~38 gems dead in this pack are re-themed
 onto these, reusing their art. Beast and part names above are placeholders for the owner's review.
 
-### Calamities (20)
+### Calamities (20): a Prime gem and a unique gem (decided 2026-11-18)
 
-Lucimus, Titanoserpant, Vissiyah, Caligan, Nostarion, Dragan, Nectra, Nectra (fish), Titano Salmon, Skewdan, Grumpzilla, Anguirus, Jet Oxuwar, Anglopine, Grugantuar, Kinghog, King Gumborah, Kraken,
-King (Antarchy), Queen (Antarchy). Each pays its own gem plus three or four of its own parts, named in its own terms. Open: 20 unique gems is real art; the cheaper alternative is a top-purity
-"Prime" of its element, with its own gem kept for the five or six with the strongest identity.
+Each calamity pays **both**: a **Prime** gem of its element (top purity, fusable like any element gem) and its **own unique gem**, plus three or four unique parts.
+Eight unique gems are Fallen's Cataclysm boss gems, repurposed: they no longer drop from the Cataclysm bosses (the fork removes their loot modifiers) and are re-themed to the calamity they are given to,
+keeping their art and a bonus that fits it. Twelve more come from the dead Iron's Spellbooks and Celestisynth gem art, re-themed.
+
+| Calamity | Unique gem (from) | Fits because |
+|---|---|---|
+| Vissiyah | Infernal Overlord | blazing brand, permanent fire |
+| Titanoserpant | Howling Storm | wetness, speed, storm sea |
+| Kraken | Ruler of the Abyss | abyssal curse and fear |
+| Grugantuar | Void Guardian | toughness, knockback resistance |
+| Anguirus | Withered Sentinel | armor, damage reduction, shell |
+| Kinghog | Guardian of Hell | monstrous, damage reduction, health |
+| Caligan | Blood Tyrant | bone fracture, stun, all stats |
+| Dragan | Fallen Warrior | cold damage, dodge, current-health damage |
+
+The other twelve (Lucimus, Nostarion, Nectra, Nectra (fish), Titano Salmon, Skewdan, Grumpzilla, Anglopine, King Gumborah, Jet Oxuwar, King and Queen of Antarchy) take re-themed dead-pool art:
+the assignment and each bonus are still to design (Lucimus is the natural home for the Holy element). The mapping above is the proposer's; the owner's "two pairs of Cataclysm boss gems" may mean
+Apotheotic Additions' separate Cataclysm gems, which stay for the Cataclysm bosses.
 
 ### Fusion Altar
 
