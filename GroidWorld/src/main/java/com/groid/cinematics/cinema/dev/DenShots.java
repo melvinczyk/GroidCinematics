@@ -141,7 +141,13 @@ final class DenShots {
                 {"troop_hollow", "minecraft:overworld", "26000", "minecraft:snowy_slopes"}, {"blind_drip", "minecraft:overworld", "26000", "minecraft:snowy_plains"},
                 {"abyss_trench", "minecraft:overworld", "26000", "minecraft:beach"}, {"rooting_grounds", "minecraft:overworld", "26000", "minecraft:taiga"},
                 {"calving_ground", "minecraft:overworld", "26000", "minecraft:snowy_plains"}, {"frost_wallow", "minecraft:overworld", "26000", "minecraft:snowy_slopes"},
-                {"soul_crag", "minecraft:the_nether", "5000", "minecraft:soul_sand_valley"}};
+                {"soul_crag", "minecraft:the_nether", "5000", "minecraft:soul_sand_valley"},
+                {"sap_tree", "minecraft:overworld", "26000", "minecraft:dark_forest"}, {"bloom_ambush", "minecraft:overworld", "26000", "minecraft:flower_forest"},
+                {"stone_garden", "minecraft:overworld", "26000", "minecraft:swamp"}, {"froth_bank", "minecraft:overworld", "26000", "minecraft:mangrove_swamp"},
+                {"sky_stack", "minecraft:overworld", "26000", "minecraft:beach"}, {"sand_burrow", "minecraft:overworld", "26000", "minecraft:desert"},
+                {"bone_gully", "minecraft:overworld", "26000", "minecraft:badlands"}, {"hanging_grotto", "minecraft:overworld", "26000", "minecraft:birch_forest"},
+                {"dark_fissure", "minecraft:overworld", "26000", "minecraft:windswept_hills"}, {"thorn_ledge", "minecraft:the_nether", "5000", "minecraft:crimson_forest"},
+                {"rathalos_eyrie", "minecraft:overworld", "26000", "minecraft:windswept_hills"}};
         String only = System.getProperty("groidcine.densonly", "");
         if (only.isEmpty() || only.contains("entomb"))       // never stuck: a small beast (soil only), a middling one, a big one (digs stone)
             for (String t : new String[]{"groidcinematics:m3h_basarios", "groidcinematics:m3h_arzuros", "groidcinematics:um_great_jagras"}) entomb(t);

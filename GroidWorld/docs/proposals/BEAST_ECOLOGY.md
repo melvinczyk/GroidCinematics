@@ -269,6 +269,28 @@ den's resident spot into its worldgen file, so the two never drift.
 `beast_way` takes any crag in `SPIRALS` (its ledge is its way). A ramp is no way for a big body (a 9-long beast cannot climb 1:1), so cave dens
 keep the cavern floor level with the land outside (Blind Drip).
 
+## Built (wave 5): every roaming beast has a den; Trample Clearing and the Eyrie reworked
+
+| Den | Beast | Dim, biomes | What it is |
+|---|---|---|---|
+| Sap Tree | Hercules Beetle | dark forest, jungles | a colossal dark oak with buttress roots, its south face horn-gouged and bleeding sap (honey) into a pool; rotting logs with shelf fungus; rivals' cracked black shells; torn wrestling ground |
+| Bloom Ambush | Mantis | flower forest, meadow, cherry grove | a ring of tall bloom it hides in round a trodden killing floor; a bleached dead tree its perch, husks hung in webs, its egg case on a bough |
+| Stone Garden | Basilisk | swamps | a mire of things its gaze turned to stone (a man mid-step, a deer, a wolf, herons); grey dead mangroves; its burrow in a mud bank, shed skin at the mouth |
+| Froth Bank | Spit Bug | swamps | a reedy pool with froth hung in the reeds; boulders pitted by acid, bones dissolving in slime; willows |
+| Sky Stack | Stratoshark | stony shore, beach | a sea stack the pack lands on: guano-white top and streaks, a whale's ribs picked clean, shed teeth |
+| Sand Burrow | Emperor Scorpion | desert, badlands | a dune over a burrow with its floor level with the sand; moulted shells inside; brood holes round the dune; drag furrow |
+| Bone Gully | Rakoth | desert, badlands | a winding dry wash between banded cliffs, a huge skeleton half buried in its bed, claw rakes in the walls, a shade overhang at the head where it lies up |
+| Hanging Grotto | Springbug | forests, jungle | a mossy knoll with a tall ground-level cave; its nest of roots and silk hung from the roof, cave vines and glow berries, husks below |
+| Dark Fissure | Rhyza | stony peaks, windswept hills | a deepslate outcrop split by a fissure into a black cave; sculk grown in, an ambush ledge over the way in, glass fused by its flash |
+| Thorn Ledge | Manticore | soul sand valley, crimson forest (Nether floor) | a netherrack crag with a cleft it sleeps in, tail spines (bone) driven into every face, piglin remains, crimson fungus on its roof |
+
+Reworked (owner, 2026-11-18): **Trample Clearing** (Anjanath) is rolling jungle floor in broad patches, real 2x2 jungle trees with wide crowns round it,
+a bigger nest outcrop, its breath now long burnt swathes, three-toed tracks out south. **Rathalos Eyrie**: no planks, bricks, candle or lantern
+(a beast made it): the bowl scorched in broad patches, the perch bare rock worn pale with talon scrapes, fireball scars down the inner walls.
+`dens.py eyrie` now writes `rathalos_eyrie` itself (the resident spot follows it).
+
+Cave beasts (Khezu, Springbug, Rhyza) get `knoll_cave`: a cave whose floor is level with the land, never a ramp.
+
 Known limits: water dens (Tide Grotto, Floe Hole, Mud Mire) carry their own water; the ground rule (no site with more than a block of water)
 keeps them off open water, so they sit at the shore. Girros Warren is the first buried den: its surface is only a sinkhole.
 

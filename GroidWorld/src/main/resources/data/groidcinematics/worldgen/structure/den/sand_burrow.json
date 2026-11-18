@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/sand_burrow",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:antarchy_emperor_scorpion",
+  "resident_pos": [
+    21,
+    5,
+    18
+  ]
+}
