@@ -38,6 +38,7 @@ public final class GroidCinematics {
         com.groid.cinematics.helvar.Brand.init(bus);
         com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.view.BattleView::devCommand);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.Brand.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.farland.FarPressure.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.compat.bark.BarkDirector.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.lore.LoreEvents.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.SanctumWatcher.class);

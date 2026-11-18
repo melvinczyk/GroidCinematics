@@ -51,7 +51,8 @@ public final class CineConfig {
     public static final ForgeConfigSpec.BooleanValue NULL_CRACKS, BEAST_ROAMING;
     public static final ForgeConfigSpec.DoubleValue NULL_CRACK_CHANCE, BEAST_ROAM_CHANCE;
     public static final ForgeConfigSpec.IntValue NULL_CRACK_COOLDOWN, BEAST_ROAM_NEARBY;
-    public static final ForgeConfigSpec.IntValue ORB_FAR_OVERWORLD, ORB_FAR_NETHER, ORB_FAR_END, ORB_RATING_MAX;
+    public static final ForgeConfigSpec.IntValue ORB_FAR_OVERWORLD, ORB_FAR_NETHER, ORB_FAR_END, ORB_RATING_MAX, FAR_BORDER_OVERWORLD, FAR_RAMP;
+    public static final ForgeConfigSpec.BooleanValue FAR_BORDER;
     public static final ForgeConfigSpec.DoubleValue ORB_RATING_STEP;
     public static final ForgeConfigSpec.DoubleValue LABYRINTH_CHANCE, DELVE_CHANCE, ORB_CHEST_CHANCE, ORB_UNQUIET_CHANCE, ORB_BOSS_CHANCE_MYTHIC, ORB_BOSS_CHANCE_ANCIENT, ORB_BOSS_CHANCE_ARTIFACT;
     public static final ForgeConfigSpec.BooleanValue IGNIS;
@@ -370,6 +371,12 @@ public final class CineConfig {
         b.push("diagnostics");
         DEATH_TRACE = b.comment("Write one line to the log for every player death: what killed them, what it was holding, what its attack damage really was, and the victim's health and armour going into the blow. It is what tells a one-shot apart from the mod's own army (whose blows are capped) and points at whatever outside hand did it. Off: a quiet log.")
                 .define("deathTrace", true);
+        b.pop();
+        b.push("far");
+        FAR_BORDER = b.comment("The far lands (docs/proposals/FAR_PRESSURE.md): a square border in the Overworld, a warped screen near it, and past it the player's stats are capped (config/groidcinematics-far.json). Off: no border, no cap.")
+                .define("farBorder", true);
+        FAR_BORDER_OVERWORLD = b.comment("Blocks from the origin (the larger of |x| and |z|) where the Overworld's far lands begin.").defineInRange("farBorderOverworld", 25000, 1000, 1000000);
+        FAR_RAMP = b.comment("Blocks before the border over which the stat cap fades in (no cliff to step over). 0: it starts on the border.").defineInRange("farRampBlocks", 2000, 0, 100000);
         b.pop();
         b.push("memory");
         MEMORY_REQUIRE_AZAZEL = b.comment("The memory realm and its orbs do not exist in the world until the True Azazel has fallen: no orb drops or lies in a chest, and none can be used. Off: always open (testing).")

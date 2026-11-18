@@ -1007,6 +1007,7 @@
 1	(.+?)(?: up)?(?: anymore| any more| ever| for me)?$
 1	(.+?)(?: up)?(?: anymore| any more| for me)?$
 1	(.+?),? (?:i|actually i|cause i|because i) (?:want|need|like|use) (?:it|them|those|that|em|these)(?: back| after all)?$
+1	(0 takes it all; leave an attribute out to leave it alone). soft_curve: attribute id -> {knee, span}: untouched up to knee, then each point counts for less, never past knee + span. 
 1	(?: (.+?))?(?: make| be| take| fill)?$
 1	(?: (.+?))?(?: make| give me| be)?$
 1	(?: (?:around|nearby|near me|near us|near here|close|close by|close to me|around me|around here|around us|here|out there|in the area|in this area|in the vicinity|left|in here|still|in range|within range|around rn|near me rn))*
@@ -1763,6 +1764,7 @@
 1	90% under 5 s, 130% to 8 s, 200% to 15 s, 300% to 22 s, 450% beyond (an ultimate x1.25)
 1	9000
 1	9513569b-57b6-41f5-814e-bdc49b81799f
+1	9a4e7c12-5b63-4d08-b1f7-2c8d03e6a954
 1	9fan_mad
 1	9nova_red
 1	9sweep_mad
@@ -2451,8 +2453,10 @@
 4	BlockState
 1	Blocks above the terrain he tries to stay. He can still dip below it
 1	Blocks around a Dirge Drummer within which everything of Helvar's fights harder to its drums.
+1	Blocks before the border over which the stat cap fades in (no cliff to step over). 0: it starts on the border.
 1	Blocks between segments along his path. Applies to a newly summoned boss only.
 1	Blocks from the origin (Nether coordinates) past which Nether chests can hold a Heirloom Memory Orb.
+1	Blocks from the origin (the larger of |x| and |z|) where the Overworld's far lands begin.
 1	Blocks from the origin past which End chests can hold an Esoteric Memory Orb.
 1	Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.
 2	Boar Charge
@@ -3365,6 +3369,7 @@
 1	Fang Charge
 5	Fang Rush
 1	Fang Snap
+1	FarTime
 1	Farming! Peaceful. Suspiciously peaceful.
 1	Farron Greatsword Damage
 1	Farron Greatsword Durability
@@ -6480,6 +6485,7 @@
 1	Stratoshark
 3	Streak
 1	Stream mesh capacity/layout
+1	Strength
 1	Strength of that edge darkening. 1.0 is the intended look.
 1	Strength of the glow around the boss bar. 0 removes the halo and
 2	Strike
@@ -6912,6 +6918,7 @@
 1	The boss armors' moves deal a share of the wearer's real hit, after every buff, enchantment, affix and critical (the middle of their last few blows in the past five minutes): a move written as 8 is 100% of a real hit, 18 is 225%. A wearer whose real hit is 25 does 25 and 56. Off: the moves deal their written numbers flat.
 1	The brand breaks.
 1	The burnt clearings where the Skarrn grazes.
+1	The cap fades in over farRampBlocks (groidcinematics-common.toml) before the border. Gear is never changed: only the effective value.
 1	The captain's last voyage is over.
 1	The chance, each dawn after Helvar is gone, that a caravan comes (one at a time).
 1	The chance, each dawn after Helvar is gone, that the cult plants an altar near a player under open sky (0 turns it off).
@@ -6941,6 +6948,8 @@
 1	The end of the road.
 1	The eye is warm. It should not be.
 1	The failed Wither is down.
+1	The far lands (docs/proposals/FAR_PRESSURE.md): a square border in the Overworld, a warped screen near it, and past it the player's stats are capped (config/groidcinematics-far.json). Off: no border, no cap.
+1	The far lands' stat cap (docs/proposals/FAR_PRESSURE.md), re-read when this file changes. hard_ceiling: attribute id -> the most a player past the border has of it 
 1	The farthest a Watcher sees a player, in blocks.
 1	The first Ward is at rest.
 1	The first ward of the Overworld went mad, and a Builder's blade holds it in a dark world.
@@ -7110,7 +7119,7 @@
 1	Tidying you out. Books with books, ores with ores.
 1	Tiers: artifact, heirloom, esoteric
 1	Tiers: legionaries and zombies, then a Drummer and cavalry, then Charred Knights, then revenants and mutants.
-4	Time
+5	Time
 1	Time 
 1	Time Eraser
 1	Time of day he arrives at, in vanilla ticks.
@@ -8188,6 +8197,10 @@
 1	[exo] {} t{}: player hp {} / {}, mechs {}:{}
 1	[facing=south
 1	[facing=south]
+1	[far] rules read: {} hard ceilings, {} soft curves
+1	[far] the warp shader failed to load: {}
+1	[far] {} could not be read ({}): the far rules stay as they were
+1	[far] {} could not be written ({})
 1	[fixtest] {}
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
 1	[gait] %d t%d %s -> %s %.1fb/s turn %.1f rate %.2f proc %s
@@ -8655,7 +8668,7 @@
 1	_green
 1	_happy
 1	_head_
-4	_help
+5	_help
 2	_hurt
 1	_ice
 1	_inner
@@ -9935,7 +9948,7 @@
 2	armor_left_boot
 2	armor_left_leg
 1	armor_low
-3	armor_pierce
+4	armor_pierce
 3	armor_powers
 3	armor_powers.powerReference
 2	armor_powers.powerScaling
@@ -9944,7 +9957,7 @@
 2	armor_right_arm
 2	armor_right_boot
 2	armor_right_leg
-2	armor_shred
+3	armor_shred
 1	armor_spare
 1	armor_test
 1	armor_variant
@@ -10113,7 +10126,7 @@
 1	attribute.name.generic.scale
 1	attributes
 1	attributesetter/entity/
-15	attributeslib
+29	attributeslib
 3	attrs
 1	audioCtx
 1	audit/
@@ -11506,6 +11519,7 @@
 1	c'mon
 1	c...
 1	c...c
+1	c1d86f3b-7e24-4a95-8b0c-e5a2194d7f60
 1	c3a7e9de-3a63-4c7b-9b57-5d9a1f2e6b01
 1	c4a3b2e7-8b0c-4e1a-9f2b-8a1d7c3b2e7d
 1	c:
@@ -12188,7 +12202,7 @@
 2	coil_wisp
 1	cold
 1	cold down
-1	cold_damage
+2	cold_damage
 3	collapse
 4	collapsed
 2	collar
@@ -12467,8 +12481,8 @@
 1	crisp
 7	crit
 1	crit_burst
-3	crit_chance
-3	crit_damage
+4	crit_chance
+4	crit_damage
 1	crit_effect
 1	critter
 1	critter_cage_blacklist
@@ -12720,7 +12734,7 @@
 1	curios replace feet 0 @s with cataclysm:sturdy_boots
 1	curios replace hands 0 @s with cataclysm:blazing_grips
 820	current_animation
-1	current_hp_damage
+2	current_hp_damage
 8	curse
 1	curse_power
 1	cursed
@@ -13272,7 +13286,7 @@
 1	do your voice
 1	doctor
 3	dodge
-3	dodge_chance
+4	dodge_chance
 2	dodo/
 2	dodo_cm_falling_block
 3	dodo_dead_horn
@@ -14638,9 +14652,14 @@
 1	fang_cave
 1	fang_charge
 1	fang_snap
-5	far
+6	far
+1	far lands
 1	far out: 
 1	far view: viewing 
+1	farBorder
+1	farBorderOverworld
+1	farRampBlocks
+1	far_veil
 2	farewell
 1	farm farming crops wheat
 2	farmer
@@ -14849,7 +14868,7 @@
 1	fire_charge
 3	fire_cracks_backwards
 3	fire_cracks_combo
-1	fire_damage
+2	fire_damage
 5	fire_fly
 2	fire_gargoyle
 1	fire_key2
@@ -15526,11 +15545,11 @@
 1	gem_idle
 2	gems
 4	generic.
-5	generic.armor
+6	generic.armor
 3	generic.armor_toughness
-13	generic.attack_damage
+14	generic.attack_damage
 1	generic.attack_knockback
-1	generic.attack_speed
+2	generic.attack_speed
 1	generic.follow_range
 1	generic.knockback_resistance
 1	generic.luck
@@ -15758,7 +15777,7 @@
 1	ghast ghasts blaze blazes piglin piglins
 2	ghastly_general
 2	ghost
-1	ghost_health
+2	ghost_health
 1	ghostie
 1	ghostly_soul_red
 1	giant
@@ -16269,6 +16288,7 @@
 1	groidcinematics-devourer-client.toml
 1	groidcinematics-devourer.toml
 1	groidcinematics-duel.json
+1	groidcinematics-far.json
 1	groidcinematics-moves.json
 1	groidcinematics-soulslike.toml
 1	groidcinematics/memory
@@ -16982,6 +17002,7 @@
 3	harbinger_laser
 1	harbringer
 1	hard
+3	hard_ceiling
 1	hard_difficulty_damage
 1	hard_difficulty_health
 1	hard_difficulty_spell_power
@@ -17094,6 +17115,7 @@
 1	healing me
 1	healing potion
 1	healing you when you're hurt
+1	healing_received
 1	heall
 1	heals
 23	health
@@ -18537,7 +18559,7 @@
 1	kiryu
 1	kit
 3	kk
-1	knee
+3	knee
 8	kneel
 1	kneel_broken
 3	kneeleft
@@ -19238,7 +19260,7 @@
 1	life is hard
 1	life sucks
 2	lifeTime
-3	life_steal
+4	life_steal
 1	lifesaver
 1	lifespan
 2	lifesteal
@@ -20312,7 +20334,7 @@
 2	mind
 7	mine
 1	mine_barrages
-57	minecraft
+60	minecraft
 4	minecraft:
 6	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -21788,7 +21810,7 @@
 1	overgrown_colossus
 2	overhand
 3	overhead
-1	overheal
+2	overheal
 1	overlapped segment deal damage, multiplying melee damage by the number
 5	overlay
 4	overpressure
@@ -22333,8 +22355,8 @@
 1	projector_world_behind.png
 1	projector_world_close.png
 1	prop
-2	prot_pierce
-2	prot_shred
+3	prot_pierce
+3	prot_shred
 3	protected
 1	protection
 2	proud of you
@@ -23655,6 +23677,7 @@
 1	shaded_shale_tarnished_gold_ore
 1	shaded_shale_wall
 1	shaders/post/distortion_field.json
+1	shaders/post/far_warp.json
 1	shaders/post/impact_frame.json
 1	shaders/post/paimon_last_garden.json
 1	shaders/post/paimon_monochrome_edict.json
@@ -24383,6 +24406,7 @@
 1	soc_running_lightning_throw
 4	soc_special_attack
 3	soc_thrust
+3	soft_curve
 4	solar
 1	soldier
 1	solid_bolt
@@ -24520,7 +24544,7 @@
 1	space_fracture
 1	spacing
 1	spade
-2	span
+4	span
 1	spare
 1	spared
 3	spark
@@ -28436,6 +28460,8 @@
 1	~trail
 1	~whirl
 2	~wobble
+1	§5The far lands bind your strength.
+1	§7Your strength returns.
 1	§e[Ember and Icicle] Inventory full! Free up space to receive your remaining Fire Gargoyle rewards.
 2	«
 6	« 
