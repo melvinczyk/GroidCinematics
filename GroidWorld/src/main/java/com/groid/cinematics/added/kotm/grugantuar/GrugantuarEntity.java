@@ -68,6 +68,10 @@ public class GrugantuarEntity extends KotmBeast {
     protected void registerMoves(Map<String, Runnable> moves) {
         moves.put("jump", this::jump);
         moves.put("block", this::block);
+        moves.put("pile_driver", () -> { LivingEntity t = getTarget(); if (t != null) pileDriver(t); });
+        moves.put("siege_stride", () -> { LivingEntity t = getTarget(); if (t != null) siegeStride(t); });
+        moves.put("slag_sweep", () -> { LivingEntity t = getTarget(); if (t != null) slagSweep(t); });
+        moves.put("carpet_bomb", () -> { LivingEntity t = getTarget(); if (t != null) carpetBomb(t); });
         // states that are not the brain's to pick, for /groid kotm move and the autoshot
         moves.put("vent", this::vent);
         moves.put("spotter_flare", () -> { LivingEntity t = getTarget(); if (t != null) spotterFlare(t); });
@@ -89,6 +93,10 @@ public class GrugantuarEntity extends KotmBeast {
         a.add(blow("smash", 5, 30, smashStrike()).tag(KotmBeast.CROWD | KotmBeast.PUNISH));
         a.add(blow("uppercut", 4, 50, uppercutStrike()).when(this::inFront).tag(KotmBeast.PUNISH | KotmBeast.ANTI_AIR));
         a.add(blow("shove", 3, 60, shoveStrike()).when(this::inFront).tag(KotmBeast.GUARD));
+        a.add(Attack.ranged("pile_driver", 3, 40, 6, 300, 76, this::pileDriver).tag(KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(Attack.ranged("siege_stride", 4, 40, 6, 320, 64, this::siegeStride).tag(KotmBeast.CROWD | KotmBeast.GAP));
+        a.add(Attack.ranged("slag_sweep", 3, 22, 4, 260, 48, this::slagSweep).when(this::inFront).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("carpet_bomb", 10, 60, 5, 420, 90, this::carpetBomb).when(t -> heat < 55));
         a.add(Attack.ranged("piston_fist", 3, 13, 6, 80, 32, this::pistonFist).tag(KotmBeast.PUNISH | KotmBeast.GAP));
         a.add(Attack.ranged("shoulder_charge", 6, 26, 6, 120, 46, this::overrun).when(this::inFront).then("smash").tag(KotmBeast.GAP));
         a.add(Attack.ranged("dud_punt", 6, 40, 7, 60, 31, this::dudPunt).when(t -> nearDud() != null));
@@ -469,6 +477,94 @@ public class GrugantuarEntity extends KotmBeast {
                 heat = 100;
             });
         });
+    }
+
+    // ---- signature moves (docs/beasts/KOTM_OVERHAUL.md): clips added in tools/grugantuar_fk.py, effects from the vfx library ------------------------
+
+    /** One blow of the pile driver or a stamp at {@code at}: the ring, the crater, whoever is within {@code r} struck and thrown. */
+    private void slam(Vec3 at, double r, float damage, String effect, float scale) {
+        fx(effect, at).scale(scale).send();
+        KotmFx.crater(server(), at, r * 0.4, (int) (r * 2.5));
+        KotmFx.shake(server(), at, 30, 1.2F, 14);
+        sound(SoundEvents.GENERIC_EXPLODE, 3.5F, 0.6F);
+        for (LivingEntity v : KotmFx.around(level(), this, at, r)) if (KotmFx.hit(this, v, dmg(damage), true)) KotmFx.fling(v, at, 0.9, 0.7);
+        setOff(at, r + 3);
+    }
+
+    /** Pile Driver: both fists raised and driven down into the ground three times, each blow reaching further, then one great blow to end. */
+    private void pileDriver(LivingEntity t) {
+        faceNow(t);
+        play("g_pile_driver", 76);
+        root(74);
+        double[] r = {5, 7, 9, 12};
+        float[] d = {30, 36, 42, 60};
+        int[] at = {18, 30, 42, 58};
+        for (int i = 0; i < 4; i++) {
+            int k = i;
+            after(at[i], () -> slam(ahead(3.5 + k, 0, 0), r[k], d[k], k == 3 ? "blast" : "smash", 0.8F + 0.25F * k));
+        }
+    }
+
+    /** Siege Stride: three great stamps, right, left, right, each a step further on; every one throws a ring of heat and iron out under the quarry's feet. */
+    private void siegeStride(LivingEntity t) {
+        faceNow(t);
+        play("g_siege_stride", 64);
+        root(62);
+        int[] at = {14, 28, 42};
+        for (int i = 0; i < 3; i++) {
+            int k = i;
+            after(at[i], () -> {
+                if (t.isAlive()) faceSlow(t, 10F);
+                Vec3 foot = ahead(2.5 + k * 2.2, 0, k % 2 == 0 ? -2.2 : 2.2);
+                slam(foot, 6 + 2 * k, 34 + 6 * k, "stamp", 1.0F + 0.25F * k);
+            });
+        }
+    }
+
+    /** Slag Sweep: the fist swung across its whole front, flinging molten slag that lies burning where it falls. */
+    private void slagSweep(LivingEntity t) {
+        faceNow(t);
+        play("g_slag_sweep", 48);
+        root(46);
+        after(18, () -> {
+            float yaw = getYRot();
+            fxOn("slag_arc", 3.5, 6, 0).send();
+            sound(SoundEvents.BLAZE_SHOOT, 3F, 0.5F);
+            for (LivingEntity v : KotmFx.around(level(), this, position(), 10)) {
+                Vec3 off = v.position().subtract(position());
+                double ang = Math.abs(Mth.wrapDegrees((float) (Math.toDegrees(Math.atan2(-off.x, off.z)) - yaw)));
+                if (ang < 80 && KotmFx.hit(this, v, dmg(40), true)) { KotmFx.fling(v, position(), 1.4, 0.4); v.setSecondsOnFire(6); }
+            }
+            for (int i = 0; i < 7; i++) {
+                double a = Math.toRadians(yaw + (i - 3) * 22), dist = 4.5 + (i % 2) * 3.5;
+                Vec3 p = position().add(-Math.sin(a) * dist, 0, Math.cos(a) * dist);
+                Vec3 g = new Vec3(p.x, KotmFx.groundY(level(), p.x, p.y + 3, p.z), p.z);
+                after(2 + i, () -> {
+                    fx("slag_pool", g).send();
+                    for (int tick = 0; tick < 80; tick += 10)
+                        after(tick, () -> { for (LivingEntity v : KotmFx.around(level(), this, g, 1.9)) if (KotmFx.hit(this, v, dmg(6), false)) v.setSecondsOnFire(3); });
+                });
+            }
+        });
+    }
+
+    /** Carpet Bombardment: seven shells from the raised rails walk down a line from its own feet through the quarry and past it. */
+    private void carpetBomb(LivingEntity t) {
+        faceNow(t);
+        play("g_carpet_bomb", 90);
+        root(88);
+        heat += 28;
+        firingUntil = age() + 90;
+        Vec3 dir = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize();
+        double run = Math.max(8, Math.sqrt(distanceToSqr(t)));
+        for (int i = 0; i < 7; i++) {
+            int k = i;
+            after(16 + i * 8, () -> {
+                double dist = 5 + (run + 6 - 5) * k / 6.0;
+                double x = getX() + dir.x * dist, z = getZ() + dir.z * dist;
+                shellAt(new Vec3(x, KotmFx.groundY(level(), x, t.getY(), z), z), k);
+            });
+        }
     }
 
     // ---- heat, the vent, the siege -----------------------------------------------------------------------------------------------------------
