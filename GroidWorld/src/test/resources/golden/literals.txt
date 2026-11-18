@@ -1404,7 +1404,7 @@
 2	.idle
 1	.ingredients
 2	.jar
-12	.json
+13	.json
 1	.khHk...........
 1	.kk.............
 3	.m3h.
@@ -8154,6 +8154,7 @@
 1	[delve] the Minotaur is gone ({})
 1	[delve] the floor's life could not be laid out
 1	[delve] the run broke
+1	[delve] variant parts {}: {}
 1	[delve] {}
 1	[delve] {} cells walled where the floor showed the outside
 1	[delve] {} could not be made; {} is an elite fight
@@ -8668,6 +8669,8 @@
 1	_outer
 2	_p
 1	_pale.png
+1	_parts
+1	_parts_glow
 1	_phase2.png
 1	_phase2_emissive.png
 1	_pickaxe
@@ -11016,7 +11019,7 @@
 1	bless up
 1	bless you
 1	blessed
-2	blighted_executioner
+3	blighted_executioner
 2	blind
 5	blind_listen
 2	blind_swing
@@ -11304,7 +11307,7 @@
 15	bow
 1	bow_sub
 1	bows
-7	box
+8	box
 2	boxes
 1	boyo
 1	bozo
@@ -11498,7 +11501,7 @@
 1	bypasses_adaptation
 1	bypasses_bloodglass
 1	bypasses_hurt_time
-2	c
+3	c
 1	c'mon
 1	c...
 1	c...c
@@ -11818,7 +11821,7 @@
 1	cfg_5_legendary.png
 2	cfg_tab_
 1	cfx_
-2	chain
+3	chain
 1	chain_grapple
 2	chain_owner
 2	chain_side
@@ -12285,7 +12288,7 @@
 1	contactKnockback
 1	contagion
 2	container
-3	containment_prowler
+4	containment_prowler
 1	containment_prowler_layer
 1	continue
 1	continuous_laser_barrage
@@ -12689,7 +12692,7 @@
 2	cube_r97
 2	cube_r98
 2	cube_r99
-6	cubes
+7	cubes
 1	cubic
 1	cuck
 2	cuddle
@@ -13001,6 +13004,7 @@
 1	delve:mob:
 2	delveChance
 1	delve_%02d.png
+1	delve_addons/
 1	delve_anchored
 2	delve_elite
 1	delve_exposed
@@ -15788,7 +15792,7 @@
 1	glimmer_augment_ouranwood_deer
 2	glitch
 1	global
-19	glow
+20	glow
 2	glow_berries
 2	glow_color_override
 2	glow_ink_sac
@@ -16210,7 +16214,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-785	groidcinematics
+786	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -17871,7 +17875,7 @@
 1	infinity_spell
 1	infinitygolem
 1	infinitygolem_layer
-7	inflate
+8	inflate
 1	inflation
 1	info
 1	info on {k}
@@ -20642,7 +20646,7 @@
 2	minutes
 1	mirage
 1	mire_adder
-5	mirror
+6	mirror
 2	mirror_chariot
 3	mirrors
 2	misc.angry_roar
@@ -22050,7 +22054,7 @@
 2	pitch_steps
 1	pitcher_plant
 2	pits
-8	pivot
+10	pivot
 2	pix
 1	pk
 14	place
@@ -23175,7 +23179,7 @@
 1	rose_bush
 2	roster
 2	rosters
-8	rot
+10	rot
 1	rotate_y
 18	rotation
 1	rotationLead
@@ -25518,7 +25522,7 @@
 3	tex
 19	text
 1	text_reveal
-7	texture
+8	texture
 3	textures
 5	textures/
 1	textures/abyssal/entity/abyssal_corrupter.png
@@ -27080,7 +27084,7 @@
 1	usually
 7	uuid
 2	uuids
-7	uv
+8	uv
 1	uv_height
 1	uv_size
 1	uv_width
