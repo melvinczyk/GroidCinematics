@@ -43,9 +43,9 @@ def send(lines, timeout=3700):
             out = []
             while True:
                 r = f.readline()
-                if not r or r.rstrip("\n") == ".":
+                if not r or r.rstrip("\r\n") == ".":          # the bridge's println ends lines in \r\n on Windows
                     break
-                out.append(r.rstrip("\n"))
+                out.append(r.rstrip("\r\n"))
             if len(lines) > 1:
                 print(f"> {line}")
             print("\n".join(out))

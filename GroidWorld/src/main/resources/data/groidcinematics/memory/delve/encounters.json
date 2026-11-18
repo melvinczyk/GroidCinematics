@@ -3036,16 +3036,322 @@
       ]
     },
     {
-      "id": "zaevorath",
-      "name": "Zaevorath",
-      "title": "BMSL-01, Unbound",
-      "entity": "groidcinematics:zaevorath",
+      "id": "guardian_toxic",
+      "name": "Keeper of the Toxic Caves",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
       "tier": "boss",
       "element": "toxic",
-      "moves": [],
-      "every": 80,
-      "phases": [],
-      "bar": false
+      "moves": [
+        "field",
+        "barrage"
+      ],
+      "every": 120,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "The air turns to acid.",
+          "hazard": true
+        },
+        {
+          "at": 0.33,
+          "say": "The sump gives up its dead.",
+          "adds": 3
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_frozen",
+      "name": "Keeper of the Frozen Prison",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "nova",
+        "lance"
+      ],
+      "every": 110,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The cold closes in.",
+          "moves": [
+            "storm"
+          ]
+        },
+        {
+          "at": 0.3,
+          "say": "Ice seals it in.",
+          "ward": true
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_tomb",
+      "name": "Keeper of the Cursed Tomb",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "curse",
+      "moves": [
+        "pull",
+        "field"
+      ],
+      "every": 120,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It calls the entombed.",
+          "moves": [
+            "rite"
+          ],
+          "adds": 2
+        },
+        {
+          "at": 0.25,
+          "say": "The sand runs.",
+          "hazard": true
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_copper",
+      "name": "Keeper of the Copper Works",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "storm"
+      ],
+      "every": 130,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The rods ring.",
+          "ward": true
+        },
+        {
+          "at": 0.25,
+          "say": "Everything arcs.",
+          "moves": [
+            "barrage"
+          ],
+          "every": 90
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_stone_labyrinth",
+      "name": "Keeper of the Stone Labyrinth",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "nova"
+      ],
+      "every": 100,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The walls come down.",
+          "hazard": true
+        },
+        {
+          "at": 0.25,
+          "say": "It roots itself.",
+          "moves": [
+            "pull"
+          ],
+          "ward": true
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_magnetic",
+      "name": "Keeper of the Magnetic Caves",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "magnetic",
+      "moves": [
+        "pull",
+        "lance"
+      ],
+      "every": 100,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The field turns.",
+          "moves": [
+            "storm"
+          ]
+        },
+        {
+          "at": 0.25,
+          "say": "Iron flies.",
+          "moves": [
+            "barrage"
+          ],
+          "every": 80
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_archaion",
+      "name": "Keeper of the Ancient Keep",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "sculk",
+      "moves": [
+        "nova",
+        "field"
+      ],
+      "every": 120,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It listens.",
+          "moves": [
+            "rite"
+          ]
+        },
+        {
+          "at": 0.25,
+          "say": "The keep goes dark.",
+          "hazard": true
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_asterion",
+      "name": "Keeper of the Labyrinth of Asterion",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "bronze",
+      "moves": [
+        "slam",
+        "barrage"
+      ],
+      "every": 90,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The maze sends its champions.",
+          "adds": 3
+        },
+        {
+          "at": 0.25,
+          "say": "Greek fire runs the floor.",
+          "hazard": true
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_draugr",
+      "name": "Keeper of the Draugr Barrow",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "lance",
+        "nova"
+      ],
+      "every": 110,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "The barrow wakes.",
+          "adds": 3
+        },
+        {
+          "at": 0.33,
+          "say": "Rime grows over it.",
+          "ward": true
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_dwemer",
+      "name": "Keeper of the Dwemer Ruin",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [
+        "barrage",
+        "storm"
+      ],
+      "every": 120,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The ruin's machines answer.",
+          "adds": 2
+        },
+        {
+          "at": 0.25,
+          "say": "Steam fills the hall.",
+          "hazard": true
+        }
+      ],
+      "bar": false,
+      "headliner": true
+    },
+    {
+      "id": "guardian_sanctum",
+      "name": "Keeper of the Soul Sanctum",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "soul",
+      "moves": [
+        "rite",
+        "pull",
+        "field"
+      ],
+      "every": 110,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The candles gutter.",
+          "adds": 3
+        },
+        {
+          "at": 0.25,
+          "say": "Souls storm the hall.",
+          "moves": [
+            "storm"
+          ]
+        }
+      ],
+      "bar": false,
+      "headliner": true
     },
     {
       "id": "lab_confluct",
@@ -3635,8 +3941,7 @@
       "bosses": [
         "frost_sentinel",
         "rime_yeti",
-        "frostbitten_colossus",
-        "malkuth_frozen"
+        "frostbitten_colossus"
       ],
       "nemeses": [
         "frostbitten_warden",
@@ -4253,7 +4558,8 @@
         "forge_wrought"
       ],
       "bosses": [
-        "forge_annihilator"
+        "forge_annihilator",
+        "guardian_copper"
       ],
       "nemeses": [
         "forge_earthshaker"
@@ -4869,8 +5175,7 @@
         "tesla_executioner"
       ],
       "bosses": [
-        "polarized_prowler",
-        "chesed_magnetic"
+        "polarized_prowler"
       ],
       "nemeses": [
         "lodestone_golem"
@@ -5182,7 +5487,8 @@
         "lab_confluct"
       ],
       "bosses": [
-        "zaevorath"
+        "irradiated_creeper",
+        "guardian_toxic"
       ],
       "nemeses": [
         "breached_prowler",
@@ -6102,7 +6408,9 @@
         "barrow_aptrgangr",
         "draugr_overlord"
       ],
-      "bosses": [],
+      "bosses": [
+        "guardian_draugr"
+      ],
       "nemeses": [
         "barrow_king"
       ],
@@ -6406,7 +6714,9 @@
         "dwemer_brass_prowler",
         "dwemer_sphere_prime"
       ],
-      "bosses": [],
+      "bosses": [
+        "guardian_dwemer"
+      ],
       "nemeses": [
         "dwemer_prime_prowler"
       ],
@@ -6712,7 +7022,8 @@
       ],
       "bosses": [
         "soul_gladiator",
-        "sanctum_spiritcaller"
+        "sanctum_spiritcaller",
+        "guardian_sanctum"
       ],
       "nemeses": [
         "sanctum_spiritcaller"

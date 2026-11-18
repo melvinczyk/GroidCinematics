@@ -37,6 +37,7 @@ public final class LabMod {
 
     private static void attributes(net.minecraftforge.event.entity.EntityAttributeCreationEvent e) {
         e.put(LabEntities.ZAEVORATH_BOSS.get(), com.groid.cinematics.added.lab.entity.mobs.zaevorath_boss.ZaevorathBossEntity.prepareAttributes().build());
+        e.put(LabEntities.DUNGEON_GUARDIAN.get(), com.groid.cinematics.added.lab.entity.mobs.zaevorath_boss.ZaevorathBossEntity.prepareAttributes().build());
         e.put(LabEntities.CONFLUCT_ACID.get(), com.groid.cinematics.added.lab.entity.mobs.confluct.ConfluctAcidEntity.prepareAttributes().build());
     }
 

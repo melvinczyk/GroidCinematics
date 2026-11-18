@@ -1001,6 +1001,21 @@ public final class Delve {
      * its old guardian and boss.
      */
     /** A hard run (docs/delve/ENCOUNTERS.md): the top orb, or Difficulty 6 and up. Only a hard run may meet a tier 4 boss. */
+    /** A run that meets the set's headliner in place of its last boss: the top orb, or Pact 5 and up (docs/proposals/DELVE_BOSS_LADDER.md). */
+    private boolean headlinerRun() {
+        return tier == OrbTier.ESOTERIC || pact >= 5;
+    }
+
+    /** The last boss's pool for this run: only its headliners in a headliner run (when the set has one), none of them otherwise. */
+    private List<String> headliners(List<String> pool) {
+        List<String> top = new ArrayList<>(), rest = new ArrayList<>();
+        for (String id : pool) {
+            Encounters.Variant v = Encounters.variant(id);
+            if (v != null) (v.headliner() ? top : rest).add(id);
+        }
+        return headlinerRun() && !top.isEmpty() ? top : rest;
+    }
+
     private boolean hard() {
         return tier == OrbTier.ESOTERIC || pact >= 6;
     }
@@ -1058,6 +1073,7 @@ public final class Delve {
                 default -> null;
             };
             if (pool == null) return;
+            if (c.kind == RoomKind.BOSS) pool = headliners(pool);
             List<String> fresh = new ArrayList<>(pool);
             fresh.removeAll(used);                                                                  // two big rooms of a floor never hold the same foe
             Arena.Space room = c.piece == null || c.piece.id().equals(theme.bossRoom()) ? Arena.Space.UNKNOWN : c.piece.space();   // a set's own boss room was built for its boss (Zaevorath's lab): no fit check
@@ -2912,6 +2928,12 @@ public final class Delve {
     public void bossNow(ServerPlayer p) {
         Floor.Chamber c = floor.rooms.get(1);
         c.visited = true;
+        {                                                                                           // the last floor's pick, here: its headliner gate and room fit
+            c.kind = RoomKind.BOSS;
+            c.foe = null;
+            assignFoe(c, new HashSet<>());
+            GroidCinematics.LOG.info("[delve] dev boss: {} in {} (headliner run {})", c.foe, c.piece == null ? "?" : c.piece.id(), headlinerRun());
+        }
         go(p, c.center);
         bossIn(p, c);
     }

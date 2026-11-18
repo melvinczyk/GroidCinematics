@@ -859,7 +859,8 @@ final class MemoryShots {
             p.getInventory().clearContent();
             p.getInventory().setItem(0, new ItemStack(Items.NETHERITE_SWORD));
             flag = false;
-            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            OrbTier tier = OrbTier.valueOf(System.getProperty("groidcine.delvetier", "artifact").toUpperCase(java.util.Locale.ROOT));   // -Pdelvetier=esoteric: the set's headliner
+            server(p, () -> flag = MemoryRealm.enter(p, tier, false, true, MemoryRealm.Kind.DELVE));
             return true;
         });
         AutoShot.step((mc, p) -> MemoryRealm.delve(p) != null);                                        // a big floor can take longer than 10 s to build
@@ -876,6 +877,10 @@ final class MemoryShots {
             AutoShot.step((mc, p) -> {
                 var d = MemoryRealm.delve(p);
                 GroidCinematics.LOG.info("[memory-test] delve boss {} at {} {}", n, p.blockPosition(), d == null ? "-" : d.describe());
+                server(p, () -> {
+                    for (var g : p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.lab.entity.mobs.dungeon_guardian.DungeonGuardianEntity.class, p.getBoundingBox().inflate(120)))
+                        GroidCinematics.LOG.info("[memory-test] guardian {} profile {} shield {} hp {}/{} target {}", g.blockPosition(), g.profile().id(), g.getShieldElement(), g.getHealth(), g.getMaxHealth(), g.getTarget() == null ? "-" : g.getTarget().getName().getString());
+                });
                 server(p, () -> {
                     for (var e : p.serverLevel().getEntitiesOfClass(com.groid.cinematics.added.asterion.entity.MinotaurEntity.class, p.getBoundingBox().inflate(120)))
                         GroidCinematics.LOG.info("[memory-test] minotaur at {} alive {} target {} hp {} phase {} ticking {} noai {} age {}", e.blockPosition(), e.isAlive(), e.getTarget() == null ? "-" : e.getTarget().getName().getString(), e.getHealth(), e.behaviorPhase(), p.serverLevel().isPositionEntityTicking(e.blockPosition()), e.isNoAi(), e.tickCount + " door " + e.doorEntryTicks());

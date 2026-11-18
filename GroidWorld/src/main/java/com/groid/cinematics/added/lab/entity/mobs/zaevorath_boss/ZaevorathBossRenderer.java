@@ -42,8 +42,13 @@ extends GeoEntityRenderer<ZaevorathBossEntity> {
     private int currentTick = -1;
 
     public ZaevorathBossRenderer(EntityRendererProvider.Context renderManager) {
-        super(renderManager, (GeoModel)new ZaevorathBossModel());
+        this(renderManager, new ZaevorathBossModel());
         this.addRenderLayer(new ZaevorathEmissiveLayer((GeoRenderer<ZaevorathBossEntity>)this));
+    }
+
+    /** With another model and no element glow layer: the Dungeon Guardian brings its own tinted layers. */
+    protected ZaevorathBossRenderer(EntityRendererProvider.Context renderManager, GeoModel<ZaevorathBossEntity> model) {
+        super(renderManager, model);
         this.shadowRadius = 3.5f;
     }
 

@@ -62,7 +62,8 @@ public final class Encounters {
 
     /** {@code entity}: what is made: a variant type of ours ({@link VariantTypes}: its own id and skin) or a pack mob as it is, given a kit. */
     public record Variant(String id, String name, String title, ResourceLocation entity, Tier tier, String element, double health,
-                          double damage, double speed, double armor, List<Move> moves, int every, List<Phase> phases, List<ResourceLocation> adds, boolean bar, boolean hard) {}
+                          double damage, double speed, double armor, List<Move> moves, int every, List<Phase> phases, List<ResourceLocation> adds, boolean bar, boolean hard,
+                          boolean headliner) {}
 
     /** One slot of a squad: {@code min}-{@code max} foes of a role. */
     public record Slot(Theme.Role role, int min, int max) {}
@@ -129,7 +130,7 @@ public final class Encounters {
         if (f.phase() != null) phases.add(f.phase());
         phases.sort((a, b) -> Float.compare(b.at(), a.at()));
         return new Variant(v.id(), f.prefix() + " " + v.name(), v.title(), v.entity(), v.tier(), v.element(), v.health() * f.health(), v.damage() * f.damage(),
-                v.speed() * f.speed(), v.armor() + f.armor(), moves, Math.max(30, (int) Math.round(v.every() * f.every())), phases, v.adds(), v.bar(), v.hard());
+                v.speed() * f.speed(), v.armor() + f.armor(), moves, Math.max(30, (int) Math.round(v.every() * f.every())), phases, v.adds(), v.bar(), v.hard(), v.headliner());
     }
 
     /** A form of {@code v}'s element not in {@code used} whose moves {@code room} can hold (any when the room is of no known size), or null. */
@@ -262,7 +263,8 @@ public final class Encounters {
         }
         return new Variant(o.get("id").getAsString(), o.get("name").getAsString(), str(o, "title", ""), base, Tier.valueOf(str(o, "tier", "miniboss").toUpperCase(Locale.ROOT)),
                 str(o, "element", "plain"), dbl(o, "health", 1), dbl(o, "damage", 1),
-                dbl(o, "speed", 1), dbl(o, "armor", 0), moves(o), num(o, "every", 80), phases, adds, !o.has("bar") || o.get("bar").getAsBoolean(), bool(o, "hard"));
+                dbl(o, "speed", 1), dbl(o, "armor", 0), moves(o), num(o, "every", 80), phases, adds, !o.has("bar") || o.get("bar").getAsBoolean(), bool(o, "hard"),
+                bool(o, "headliner"));
     }
 
     static Roster roster(JsonObject o) {

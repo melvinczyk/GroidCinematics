@@ -351,7 +351,7 @@ IDamageCappedEntity {
                 break;
             }
             case 3: {
-                ZaevorathMusicManager.createOrResumeInstance(this);
+                if (this.playsMusic()) ZaevorathMusicManager.createOrResumeInstance(this);
                 break;
             }
             case 4: {
@@ -601,6 +601,21 @@ IDamageCappedEntity {
         return (Integer)this.entityData.get(PHASE) == phase.value;
     }
 
+    /** Zaevorath's own boss music; the Dungeon Guardian has none. */
+    protected boolean playsMusic() {
+        return true;
+    }
+
+    /** An attack's weight in this boss's pools; the Dungeon Guardian reweighs them by its dungeon (0 bans one). */
+    public int attackWeight(ZaevorathAttackGoal.AttackType attack, int weight) {
+        return weight;
+    }
+
+    /** Names both boss bars (health and shield). */
+    public void renameBars(Component name) {
+        this.bossEvent.setName(name);
+    }
+
     public boolean isNaturePhase() {
         return this.isPhase(Phase.FIRST);
     }
@@ -767,13 +782,13 @@ IDamageCappedEntity {
     }
 
     public boolean isCurrentShieldLayerBroken() {
-        if (this.isNaturePhase()) {
+        if (this.isPhase(Phase.FIRST)) {                // by phase, not by element: the Dungeon Guardian reorders its elements
             return this.isPhase1ShieldLayerBroken();
         }
-        if (this.isFirePhase()) {
+        if (this.isPhase(Phase.SECOND)) {
             return this.isPhase2ShieldLayerBroken();
         }
-        if (this.isAquaPhase()) {
+        if (this.isPhase(Phase.THIRD)) {
             return this.isPhase3ShieldLayerBroken();
         }
         return true;
@@ -788,11 +803,11 @@ IDamageCappedEntity {
             return;
         }
         this.removeElementalShield();
-        if (this.isNaturePhase()) {
+        if (this.isPhase(Phase.FIRST)) {
             this.entityData.set(PHASE1_SHIELD_LAYER_BROKEN, true);
-        } else if (this.isFirePhase()) {
+        } else if (this.isPhase(Phase.SECOND)) {
             this.entityData.set(PHASE2_SHIELD_LAYER_BROKEN, true);
-        } else if (this.isAquaPhase()) {
+        } else if (this.isPhase(Phase.THIRD)) {
             this.entityData.set(PHASE3_SHIELD_LAYER_BROKEN, true);
         }
         this.serverTriggerEvent((byte)2);

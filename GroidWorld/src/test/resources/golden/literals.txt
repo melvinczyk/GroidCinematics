@@ -1432,7 +1432,7 @@
 1	.part
 4	.passive
 1	.pdb
-193	.png
+194	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -3999,6 +3999,7 @@
 4	GrowthLevel
 1	Guardian
 1	Guardian 
+3	GuardianProfile
 2	GumEagleDrop
 1	GumEagleDropT
 1	GumEagleDropYaw
@@ -9951,7 +9952,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-13	archaion
+14	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -10183,7 +10184,7 @@
 2	asshole
 2	assists
 1	assume
-12	asterion
+13	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -12496,7 +12497,7 @@
 1	coopScaling
 2	coordinates
 1	coords
-13	copper
+14	copper
 3	copper_monstrosity
 2	copper_reanimate
 2	coppersmith
@@ -13645,7 +13646,7 @@
 1	drake_shatter
 1	drake_sting
 1	drake_stream
-11	draugr
+12	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -13734,6 +13735,7 @@
 1	dune
 1	dune_sentinel
 1	dung_beetle
+1	dungeon_guardian
 9	dungeonnowloading
 1	dungeonnowloading:ballista_golem
 1	dungeonnowloading:chaotic_hexahedron|dungeonnowloading:spawner_fragment|minecraft:redstone
@@ -13820,7 +13822,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-11	dwemer
+12	dwemer
 1	dwemer_
 1	dwemer_axe
 1	dwemer_dagger
@@ -14306,6 +14308,7 @@
 1	entity.groidcinematics.
 2	entity.groidcinematics.abyssal_corrupter
 1	entity.groidcinematics.devourer_head
+1	entity.groidcinematics.dungeon_guardian
 2	entity.groidcinematics.hierophant
 2	entity.groidcinematics.kaizo_knight
 1	entity.groidcinematics.mb_draugr_overlord
@@ -15395,7 +15398,7 @@
 1	frostmaw
 1	frostvein
 1	froze
-10	frozen
+11	frozen
 1	frozen_chains
 1	fuck
 1	fuck off
@@ -16456,7 +16459,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-794	groidcinematics
+797	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -16586,6 +16589,7 @@
 2	groidcinematics:dino_torvosaurus
 3	groidcinematics:dirge_drummer
 1	groidcinematics:distortion_orb
+1	groidcinematics:dungeon_guardian
 1	groidcinematics:dwarven_bellows
 1	groidcinematics:exo_geometry_effect
 1	groidcinematics:exo_hologram
@@ -17278,6 +17282,7 @@
 2	headbutt_right
 1	heading out
 1	headless_walk
+1	headliner
 1	headmain
 2	heads
 1	headspin
@@ -20037,7 +20042,7 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-10	magnetic
+11	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
 1	magnetic_caves_ambience_mood
@@ -23616,7 +23621,7 @@
 3	salvo
 1	sample
 1	samurai
-15	sanctum
+16	sanctum
 2	sanctumEnvoyChanceMultiplier
 2	sanctumEnvoyCooldownMinutes
 1	sanctums
@@ -25125,7 +25130,7 @@
 2	stone_bricks
 4	stone_crack
 2	stone_hoe
-9	stone_labyrinth
+10	stone_labyrinth
 1	stone_pickaxe
 1	stone_shovel
 2	stone_sword
@@ -26063,6 +26068,9 @@
 1	textures/entity/draugr_scourge/draugr_scourge_cold.png
 1	textures/entity/draugr_scourge/draugr_scourge_hot.png
 1	textures/entity/draugr_scourge/draugr_scourge_temperate.png
+1	textures/entity/dungeon_guardian/
+1	textures/entity/dungeon_guardian/glow.png
+1	textures/entity/dungeon_guardian/plates.png
 1	textures/entity/dwarven_arrow.png
 1	textures/entity/dwarven_centurion/dwarven_centurion_new.png
 1	textures/entity/dwarven_sphere/dwarven_sphere_texture.png
@@ -26798,7 +26806,7 @@
 2	token_type_ids
 3	told
 2	toll
-10	tomb
+11	tomb
 1	tomb_guard
 1	tomb_mummy
 2	tomorrow
@@ -26896,7 +26904,7 @@
 6	tower
 2	tower_attack
 1	town
-10	toxic
+12	toxic
 1	toxic_caves_ambience
 1	toxic_caves_ambience_additions
 1	toxic_caves_ambience_mood
