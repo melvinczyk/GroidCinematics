@@ -745,6 +745,7 @@
 1	 summon 
 2	 t
 1	 t=
+1	 tag was carried over (slow 
 1	 taken anyway
 1	 takes 
 1	 takes (vanilla magic, and every damage type
@@ -754,8 +755,8 @@
 1	 thanks timed right (a thanks counts within 
 1	 that I can feel.
 1	 the boss weapon is in hand: 
-1	 the dummy
-1	 the socketed power (
+1	 the old 
+1	 the stack kept its own data (name \\"
 1	 the weapon takes awakening (its profile is registered)
 1	 thing
 2	 throw
@@ -1093,13 +1094,12 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-86	)
+88	)
 1	)  <- '
 1	) \\u2500\\u2500
 1	) and no bonus
 1	) has no speech library to download (Vosk supports x86-64 Linux/Windows, and macOS).
 1	) is taken where it lay
-1	) landed: slow 
 1	) loaded from 
 1	)(?![a-z0-9])
 1	)(?![a-z])
@@ -1210,6 +1210,7 @@
 1	, starting at 
 1	, state 
 1	, surfaces=
+1	, tag 
 1	, the Hunt is on
 1	, the Hunt is over
 1	, the gate is shut
@@ -3327,7 +3328,7 @@
 1	Eyes on. I've put a glow on the nearest one.
 8	F
 1	FA233E1C-4180-4865-B01B-BCCE9785ACA3
-6	FAIL
+7	FAIL
 1	FAIL could not set the awakening level: 
 1	FAIL no dummy to strike
 1	FAILED
@@ -3609,6 +3610,7 @@
 1	Groid twisted warden
 1	GroidAlpha
 1	GroidAlphaLaser
+1	GroidAwakened
 1	GroidBanner
 1	GroidBarkLast
 1	GroidBarkLow
@@ -4733,6 +4735,7 @@
 1	Keep going. I dare you.
 1	Keep the pylon standing until the time is up.
 1	Keep them above three, please.
+2	Kept
 1	Kept with each world (serverconfig/); put a copy in defaultconfigs/ for every new world. A server sends
 2	Key
 1	Keyed
@@ -5676,7 +5679,7 @@
 3	OwnerUuid
 9	P
 1	PARTIAL
-6	PASS
+7	PASS
 1	PATTERN MATCH ... WITHER 0%
 1	PERMISSION DENIED
 4	PET
@@ -5904,7 +5907,6 @@
 1	RITUAL
 1	RMB
 2	ROCKETy
-1	RUNEFUSED
 1	RUSH
 2	R_foot
 1	R_head
@@ -8294,6 +8296,7 @@
 1	[sealveil] no Traphive texture, using the force field: {}
 1	[simplyswords] could not carry over the old power {}
 1	[simplyswords] could not read the weapon's sockets
+1	[simplyswords] could not read whether the weapon takes awakening
 1	[simplyswords] could not register the boss weapons for awakening
 1	[simplyswords] could not socket the gem
 1	[simplyswords] gem sockets and awakening on {} boss weapons
@@ -8334,6 +8337,7 @@
 1	[wisp] {}
 9	\\"
 1	\\" 
+1	\\", sharpness 
 1	\\",Count:1b},Tags:[\\"caried_item\\"],transformation:{scale:[0.4f,0.4f,0.4f]},interpolation_duration:10}
 3	\\",\\"durationMs\\":75123,\\"participants\\":{\\"
 2	\\":{\\"damage\\":100,\\"share\\":1.0}}}
@@ -10383,6 +10387,7 @@
 32	aw_walking
 2	awake
 5	awaken
+1	awakened/tempest/void
 1	awakening_four
 1	awakening_one
 1	awakening_three
@@ -15851,7 +15856,7 @@
 1	goldenblack
 2	golem
 2	golems2
-5	gone
+6	gone
 1	goneSeconds
 3	gonna
 8	good
@@ -23240,7 +23245,7 @@
 3	rung
 1	runic
 1	runicPower
-2	runic_power
+3	runic_power
 111	running
 1	running out of air
 3	running_long_sword
@@ -24763,6 +24768,7 @@
 1	sticks
 2	still
 1	still in the delve or home
+1	still there
 1	still>slump
 16	sting
 2	sting_dive
