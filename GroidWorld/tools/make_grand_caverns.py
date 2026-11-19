@@ -109,9 +109,6 @@ def acid_sump(dry=False):
     c.hill(58, 88, 9, 3)
     c.relief()
     rm = ground_remap(AC + "radrock")
-    c.site("ac/toxic_ruins_11.nbt", 22, 29, G + 7, remap=rm)
-    c.site("ac/toxic_ruins_9.nbt", 80, 14, G + 13, rot=2, remap=rm)
-    c.site("ac/toxic_ruins_7.nbt", 86, 77, G + 6, rot=1, remap=rm)
     c.ramp([(34, 50, G), (30, 43, G + 7)], 4)                       # up onto the west terrace
     c.ramp([(30, 45, G + 1), (44, 40, G + 4), (54, 31, G + 9), (58, 25, G + 13)], 4)   # the long climb to the overlook
     c.ramp([(70, 82, G), (77, 79, G + 6)], 4)                       # onto the mound
@@ -251,16 +248,9 @@ def ossuary_hollow(dry=False):
     c.hill(28, 22, 12, 4); c.hill(60, 86, 11, 3)
     c.relief()
     rm = ground_remap("soul_soil")
-    c.site("netherexp/mega_fossil/camp_1.nbt", 52, 50, G + 4, remap=rm)
-    c.site("netherexp/chapel.nbt", 18, 64, G + 12, rot=1, remap=rm)
-    c.site("netherexp/street/roof_brazier_fort.nbt", 86, 12, G + 9, pad=1, remap=rm)
-    c.site("netherexp/mega_fossil/fossil_2.nbt", 30, 36, G, pad=0, sink=2, remap=rm)
-    c.site("netherexp/mega_fossil/fossil_4.nbt", 74, 40, G, pad=0, sink=2, rot=1, remap=rm)
-    c.site("netherexp/mega_fossil/fossil_3.nbt", 44, 82, G, pad=0, sink=1, remap=rm)
     c.ramp([(52, 68, G), (52, 61, G + 4)], 4); c.ramp([(36, 50, G), (40, 50, G + 4)], 4)
     c.ramp([(46, 74, G), (36, 76, G + 6), (30, 76, G + 9), (28, 70, G + 12)], 4)
     c.ramp([(66, 34, G), (70, 26, G + 5), (72, 21, G + 9)], 4)
-    lamp_posts(c, [(46, 76), (38, 79), (68, 32)])
     c.door("west", 30); c.door("east", 40); c.door("south", 74); c.door("north", 30)
     c.find(52, 46, "uncommon", y=None)                                # under the ribs
     c.find(94, 14, "common")
@@ -286,17 +276,10 @@ def brazier_terraces(dry=False):
     c.hill(30, 86, 13, 3)
     c.relief()
     rm = ground_remap("soul_soil")
-    c.site("netherexp/staircase.nbt", 20, 18, G + 14, remap=rm)
-    c.site("netherexp/street/roof_brazier_fort_secret.nbt", 70, 16, G + 14, remap=rm)
-    c.site("netherexp/street/roof_brazier.nbt", 30, 52, G + 7, remap=rm)
-    c.site("netherexp/devils_bluff.nbt", 30, 84, G, remap=rm)
-    c.site("netherexp/street/horned_gazebo.nbt", 50, 52, G + 7, pad=1, remap=rm)
-    c.site("netherexp/street/fountain_gazebo.nbt", 54, 82, G, pad=1, remap=rm)
     c.ramp([(14, 80, G), (12, 71, G + 7)], 4)
     c.ramp([(52, 68, G + 7), (52, 58, G + 7)], 3)
     c.ramp([(44, 40, G + 7), (44, 36, G + 11), (48, 35, G + 14)], 3)
     c.ramp([(88, 80, G), (90, 60, G + 7), (90, 44, G + 14)], 4)
-    lamp_posts(c, [(16, 74), (40, 38), (86, 70), (88, 50)])
     c.door("south", 50); c.door("west", 52); c.door("east", 20); c.door("north", 46)
 
     def bridge(cave):
@@ -359,10 +342,6 @@ def lodestone_chasm(dry=False):
     c.hill(20, 76, 12, 3)
     c.relief()
     rm = ground_remap(AC + "galena")
-    c.site("ac/magnetic_ruins_5.nbt", 20, 26, G + 6, remap=rm)
-    c.site("ac/magnetic_ruins_7.nbt", 81, 30, G + 8, remap=rm)
-    c.site("ac/magnetic_ruins_8.nbt", 78, 77, G + 3, rot=1, remap=rm)
-    c.site("ac/magnetic_ruins_6.nbt", 22, 76, G, remap=rm)
     c.ramp([(30, 44, G), (24, 39, G + 6)], 4)
     c.ramp([(66, 54, G), (72, 48, G + 4), (76, 45, G + 8)], 4)
     c.ramp([(66, 72, G), (70, 74, G + 3)], 4)
@@ -402,10 +381,6 @@ def field_hollow_deep(dry=False):
         elif r < 26: c.h[(x, z)] = G + 2
     c.relief()
     rm = ground_remap(AC + "galena")
-    c.site("ac/magnetic_ruins_0.nbt", 47, 31, G + 6, pad=1, remap=rm)
-    c.site("ac/magnetic_ruins_2.nbt", 33, 52, G + 6, pad=1, rot=1, remap=rm)
-    c.site("ac/magnetic_ruins_1.nbt", 18, 20, G, pad=1, remap=rm)
-    c.site("ac/magnetic_ruins_3.nbt", 78, 74, G, pad=1, remap=rm)
     c.ramp([(70, 47, G + 2), (64, 47, G + 6)], 3)
     c.ramp([(47, 63, G + 6), (54, 58, G + 9), (56, 52, G + 12)], 3)
     c.ramp([(14, 47, G), (22, 47, G + 2)], 4); c.ramp([(80, 47, G), (72, 47, G + 2)], 4)
@@ -478,12 +453,10 @@ def buried_pyramid(dry=False):
     c.hill(86, 22, 11, 3)
     c.relief()
     rm = ground_remap("sand", TOMB_SWAP)
-    x0, oy, z0, sx, sy, sz = c.site("de/desert_temple__main.nbt", 62, 46, G + 1, remap=rm)
     for k in range(5):
         obelisk(c, 52, 70 + k * 5); obelisk(c, 72, 70 + k * 5)
     c.ramp([(28, 50, G), (22, 46, G + 7)], 4)
     c.ramp([(30, 86, G), (24, 82, G + 4), (20, 76, G + 7)], 3)
-    c.site("de/deep_crypt__tombs.nbt", 13, 30, G + 7, pad=0, remap=rm)
     c.door("south", 62); c.door("east", 46); c.door("north", 40); c.door("west", 60)
     c.find(62, 64, "uncommon")                                        # before the pyramid's door
     c.find(10, 84, "common")
@@ -506,9 +479,6 @@ def necropolis_steps(dry=False):
     c.hill(70, 80, 12, 3)
     c.relief()
     rm = ground_remap("sand", TOMB_SWAP)
-    c.site("de/deep_crypt__large_tomb.nbt", 26, 13, G + 18, pad=0, remap=rm)
-    c.site("de/deep_crypt__tombs.nbt", 70, 30, G + 12, pad=0, remap=rm)
-    c.site("de/deep_crypt__treasure.nbt", 30, 45, G + 6, pad=0, remap=rm)
     for x in (14, 50, 62, 88): obelisk(c, x, 48, 6)
     for x in (52, 84): obelisk(c, x, 18, 8)
     c.ramp([(60, 62, G), (60, 53, G + 6)], 4)
@@ -726,7 +696,72 @@ def fallen_keep(dry=False):
     return GC.finish(c, "fallen_keep", dry=dry)
 
 
-ROOMS = {"acid_sump": acid_sump, "fallout_crater": fallout_crater, "ossuary_hollow": ossuary_hollow, "brazier_terraces": brazier_terraces,
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# Asterion and the Frozen Prison: built caverns, no ported structure (2026-11-18: the ported landmark rooms read as a block in a cave and were cut).
+def _rubble(c, blocks, n=40, cold=False):
+    def drop(cave, x, y, z):
+        cave.R.set(x, y, z, cave.rng.choice(blocks))
+    c.scatter(n, drop, 1)
+
+
+def bull_pit(dry=False):
+    """The Minotaur's old fighting pit, caved in: a round sunken ring in the floor (the crowd's steps rise round it on three sides), a broken stone tower on a
+    crag, a gallery of cells along the west terrace, three ways down into the pit and a hidden store under the crag."""
+    c = Cave("asterion", 101, 97, 48, seed=9101, G=8)
+    G = c.G
+    c.basin(52, 50, 20, 18, 6, "water", surface=G - 5)
+    c.plateau(18, 22, 13, 12, G + 8)                                  # the crag
+    c.rect(4, 56, 20, 92, G + 6)                                      # the west gallery
+    c.plateau(84, 28, 10, 11, G + 4)
+    c.hill(80, 76, 11, 3)
+    c.relief()
+    tower(c, 18, 22, 5, 15, [("stone_bricks", 3), ("cracked_stone_bricks", 2), ("mossy_stone_bricks", 2)], "stone_bricks", "uncommon")
+    c.ramp([(34, 40, G), (28, 34, G + 4), (24, 28, G + 8)], 4)
+    c.ramp([(34, 62, G), (26, 66, G + 4), (20, 70, G + 6)], 3)
+    c.ramp([(70, 40, G), (76, 36, G + 4)], 4)
+    c.ramp([(52, 76, G), (52, 66, G - 3), (52, 62, G - 5)], 4)     # down into the pit
+    c.door("north", 50); c.door("south", 48); c.door("east", 56); c.door("west", 30)
+    c.find(52, 50, "uncommon")                                        # the pit's floor
+    c.find(12, 86, "common")                                          # the gallery's far cell
+    c.find(90, 22, "common")                                          # behind the east crag
+    c.grotto(84, 80, 7, 6, "west", tier="rare")
+    c.columns(4, 2, 3, avoid=[(52, 50), (18, 22)])
+    _rubble(c, ["cracked_stone_bricks", "mossy_cobblestone", "cobblestone", "gravel"], 50)
+    c.lair(86, 72, "rare", 8)
+    c.camp(60, 14, "lantern", ["hay_block", "barrel", "chain"], tier="common")
+    return GC.finish(c, "bull_pit", dry=dry)
+
+
+def glacier_gorge(dry=False):
+    """A gorge in the prison's ice: a frozen lake in the bottom with a cold fume over it, a ledge round the north wall, a collapsed watch-tower in packed ice
+    on the south rise, a crevasse of stairs of ice between the levels, a sealed cell in the far wall."""
+    c = Cave("frozen", 99, 99, 50, seed=9202, G=7)
+    G = c.G
+    c.basin(50, 52, 24, 17, 5, "water", surface=G - 4)
+    c.rect(40, 4, 94, 20, G + 9)                                     # the north ledge
+    c.plateau(24, 78, 13, 12, G + 6)
+    c.plateau(82, 70, 10, 11, G + 4)
+    c.hill(14, 44, 9, 3)
+    c.relief()
+    tower(c, 24, 78, 5, 16, [("packed_ice", 3), ("stone_bricks", 2), ("cracked_stone_bricks", 2)], "stone_bricks", "uncommon")
+    c.ramp([(62, 34, G), (62, 28, G + 5), (62, 22, G + 9)], 5)
+    c.ramp([(40, 70, G), (34, 74, G + 6)], 4)
+    c.ramp([(66, 64, G), (74, 66, G + 4)], 4)
+    c.ramp([(30, 50, G), (36, 52, G - 4)], 3)                         # onto the lake's ice
+    c.door("north", 18); c.door("south", 50); c.door("east", 40); c.door("west", 56)
+    c.find(50, 52, "uncommon")                                        # the lake's middle
+    c.find(86, 10, "common")                                          # the ledge's east end
+    c.find(10, 92, "common")
+    c.grotto(82, 70, 7, 6, "north", tier="rare")
+    c.hazard(40, 60, "cold", 6); c.hazard(64, 46, "cold", 5)
+    c.columns(4, 2, 3, avoid=[(50, 52), (24, 78)])
+    _rubble(c, ["packed_ice", "snow_block", "blue_ice", "cracked_stone_bricks"], 50)
+    c.lair(14, 14, "rare", 8)
+    c.camp(60, 84, "lantern", ["barrel", "chain", "snow_block"], tier="common")
+    return GC.finish(c, "glacier_gorge", dry=dry)
+
+
+ROOMS = {"bull_pit": bull_pit, "glacier_gorge": glacier_gorge, "acid_sump": acid_sump, "fallout_crater": fallout_crater, "ossuary_hollow": ossuary_hollow, "brazier_terraces": brazier_terraces,
          "lodestone_chasm": lodestone_chasm, "field_hollow_deep": field_hollow_deep, "buried_pyramid": buried_pyramid,
          "necropolis_steps": necropolis_steps, "copper_vein": copper_vein, "broken_maze": broken_maze, "fallen_keep": fallen_keep}
 

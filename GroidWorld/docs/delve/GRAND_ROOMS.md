@@ -210,3 +210,14 @@ set's rock), fills every empty column, the air outside the shell and every pocke
 as a tunnel straight in to the first floor inside. `wrap` (a cave round the piece) stays only for outdoor buildings (the Mebahel forts, churches,
 towers, stone circle) and the multi-piece ice clusters (frost_pits, glacier_halls). Rooms that lost floor this way lost the roles they can no
 longer measure for (themes.json). Zaevorath's lab is exempt from the boss-room size test: he never moves.
+
+## 0.290.0 (2026-11-18): crater-style caverns only, loot on fixed spots, nothing glows
+
+- **Cut** every ported landmark room that was not the crater's kind: prison_cavern, deepslate_crossvault/rotunda, basilisk_lair, toreterror_arena, copper_workshop,
+  frost_pits, glacier_halls, ruined_prison, zaevorath_lab. The Mebahel sets' own rooms (Dwemer, Draugr) stay.
+- **Rebuilt without ported structures** (the references are not on every machine and the landmarks read as a block in a cave): acid_sump, ossuary_hollow,
+  brazier_terraces, lodestone_chasm, field_hollow_deep, buried_pyramid, necropolis_steps: terrain, basin, ramps, dressing, hazards, lairs, camps stay.
+  New: `bull_pit` (Asterion), `glacier_gorge` (Frozen). `fallout_crater` is untouched (the model for the rest).
+- **Loot spots are authored.** A grand room's `find` markers are its loot (ledges, grottos, a crag's top); `Delve.hunt`'s random far-corner scatter now runs
+  only for a grand room with no markers. Taking every spot raises the hoard on the highest one.
+- **Nothing glows.** No glowing outline or full-bright on a reward, no beams, particles and chimes only within 6 blocks, secrets shimmer within 7, the key no longer glows.

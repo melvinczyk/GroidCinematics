@@ -2274,18 +2274,42 @@ public final class Delve {
 
     /** Room {@code c}'s markers come into play: its hazards when it is first entered, its finds when {@code finds} (a fight room's once it is won). */
     private void features(Floor.Chamber c, boolean finds) {
+        List<RoomEvents.Mark> spots = new ArrayList<>();
         for (RoomEvents.Mark m : c.events) {
             if (m.kind().equals("hazard") && !c.visitedHazards) hazards.add(new Hazard(m.pos(), m.s("kind", "fumes"), Math.max(2, Math.min(10, m.i("r", 4)))));
             if (m.kind().equals("lair") && !c.visitedHazards) lairs.add(new Lair(m.pos(), Shrines.Tier.of(m.s("tier", "rare")), Math.max(4, Math.min(14, m.i("r", 8)))));
             if (!finds || !m.kind().equals("find")) continue;
             Shrines.Tier t = Shrines.Tier.of(m.s("tier", "common"));
+            if (c.grand()) { spots.add(m); continue; }
             if (m.i("secret", 0) == 1) secrets.add(new Secret(m.pos(), t));
             else find(m.pos(), t);
         }
+        if (finds && c.grand()) hoardSpots(spots);
         c.visitedHazards = true;
         if (finds) c.events.removeIf(m -> m.kind().equals("find"));
-        if (finds && c.grand() && !c.hunted && c.kind != RoomKind.BOSS) hunt(c);
+        if (finds && c.grand() && !c.hunted && c.kind != RoomKind.BOSS && spots.isEmpty()) hunt(c);
         if (finds && !c.grand() && !c.hunted && c.idx > 1 && c.kind != RoomKind.BOSS && c.kind != RoomKind.GUARDIAN && c.low.size() >= 30 && rnd.nextInt(100) < 35) secretCorner(c);
+    }
+
+    /**
+     * A grand room's loot sits on the spots its builder set (the room's {@code find} markers: a ledge, a grotto, the crag's top), never at random. Taking every
+     * one raises the hoard on the highest spot. Nothing glows: they are found by knowing the room.
+     */
+    private void hoardSpots(List<RoomEvents.Mark> spots) {
+        int[] left = {spots.size()};
+        BlockPos hoard = spots.get(0).pos();
+        for (RoomEvents.Mark m : spots) if (m.pos().getY() > hoard.getY()) hoard = m.pos();
+        BlockPos top = hoard;
+        Runnable taken = () -> {
+            if (--left[0] > 0) return;
+            level.playSound(null, top, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.5f, 1f);
+            find(top, Shrines.Tier.MAJOR);
+        };
+        for (RoomEvents.Mark m : spots) {
+            Shrines.Tier t = Shrines.Tier.of(m.s("tier", "common"));
+            if (m.i("secret", 0) == 1) secrets.add(new Secret(m.pos(), t, taken));
+            else find(m.pos(), t, taken);
+        }
     }
 
     /** An ordinary room's hidden cache (a third of them): in the corner furthest from its centre; it shimmers when you come near and rises when you stand on it. */
@@ -2343,9 +2367,9 @@ public final class Delve {
             Secret s = it.next();
             double d2 = s.at().distSqr(p.blockPosition());
             if (d2 > 25) {
-                if (d2 < 18 * 18 && age % 20 == 0) {                                          // a shimmer a careful eye catches
+                if (d2 < 7 * 7 && age % 20 == 0) {                                          // a shimmer a careful eye catches
                     level.sendParticles(ParticleTypes.ENCHANT, s.at().getX() + 0.5, s.at().getY() + 0.8, s.at().getZ() + 0.5, 6, 0.4, 0.5, 0.4, 0.3);
-                    if (d2 < 10 * 10) level.playSound(null, s.at(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.4f, 0.6f);
+                    if (d2 < 6 * 6) level.playSound(null, s.at(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.4f, 0.6f);
                 }
                 continue;
             }
@@ -2606,7 +2630,7 @@ public final class Delve {
         ItemEntity e = new ItemEntity(level, at.x, at.y + 0.6, at.z, s, (rnd.nextDouble() - 0.5) * 0.25, 0.25 + rnd.nextDouble() * 0.15, (rnd.nextDouble() - 0.5) * 0.25);
         e.setPickUpDelay(32767);                                           // never picked up by the game: collect() takes it
         e.setUnlimitedLifetime();
-        e.setGlowingTag(key);
+        
         level.addFreshEntity(e);
         pickups.add(new Pick(e, value, key, age));
     }
