@@ -509,7 +509,7 @@ public final class Delve {
             com.google.gson.JsonObject o = new com.google.gson.JsonObject();
             o.addProperty("id", c.id());
             o.addProperty("name", c.name());
-            o.addProperty("icon", c.icon());
+            o.addProperty("icon", Classes.stack(Classes.signature(c)).isEmpty() ? c.icon() : Classes.signature(c));       // the class's real signature weapon
             o.addProperty("desc", c.desc());
             o.addProperty("lean", c.lean());
             boolean open = c.unlock().isEmpty() || mem.has(c.unlock());

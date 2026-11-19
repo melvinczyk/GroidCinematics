@@ -1,10 +1,10 @@
-1067	
+1072	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-426	 
+427	 
 14	  
-4	   
+5	   
 1	    
 1	      
 1	          
@@ -94,7 +94,7 @@
 1	 %s=%.2f@%.2f
 1	 %s=(%.1f %.1f %.1f)
 2	 '
-32	 (
+33	 (
 1	 ( $1 / 100 ) * 
 1	 (0 Helvar reigns, 1 the Closed Door, 2 the Gilding, 3 the Hand Opens). Helvar gone: 
 1	 (1000 per hit, 1000 per second to start; change them below)
@@ -686,7 +686,8 @@
 1	 places in my head. Say 'forget <name>' first.
 1	 player(s) seen.
 1	 player=%.1f,%.1f
-2	 points
+3	 point
+4	 points
 1	 points (you have 
 1	 points left; 
 1	 pools
@@ -855,9 +856,12 @@
 1	##  # ## #  ##
 1	### # ## # ###
 2	########
+6	#########
 17	##.##
 1	##.##.##
+2	##.....##
 1	#%06X
+2	#...#....
 3	#GIB#
 1	#c:is_cold/overworld
 1	#ff8a3d
@@ -1119,6 +1123,7 @@
 1	(?i)[,\\\\s]+(for me|pls|please|plz|thanks|thx|ty)[.!?\\\\s]*$
 1	(?is).*\\\\b(then|after that|afterwards|also|plus|next)\\\\b.*|\\\\s*[.;!?]+\\\\s*
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
+1	([+-]?)(\\\\d+)(%?)\\\\s*(.*)
 1	(broken)
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
@@ -1348,8 +1353,11 @@
 1	. You hold the crown.
 1	. You told me 
 1	. Your body is safe. /view stop to return
+4	.#######.
 2	.######.
+2	.##...##.
 1	.#.##.#.
+2	.#...#...
 1	.)
 1	.* (?:here|around|around here|nearby|out there|now|tonight|outside)$
 1	.*(arm|claw|blade|front|fin|wing).*
@@ -1362,8 +1370,14 @@
 1	.*lvl:[1-9].*
 1	.*~ ~ ~(\\\\d+).*
 6	..
+2	..#####..
+3	..##.##..
+2	..#...#..
 5	...
 1	... 
+4	...###...
+1	...#...#.
+2	....#....
 1	.........oEERDo.
 1	........khHdRDo.
 1	........odCCDo..
@@ -2188,6 +2202,7 @@
 1	Also: 
 1	Altar
 1	Altars ended: 
+1	Always on
 1	Ambush
 1	Ambush Leap
 1	Ambush!
@@ -2265,7 +2280,7 @@
 1	Arm_left
 1	Arm_right
 2	ArmedAfterLanding
-1	Armor
+2	Armor
 3	Armor & weapons
 1	Armor & weapons > 
 1	Armor & weapons > Damage scaling
@@ -2534,6 +2549,7 @@
 1	Bonus: clear it fast
 1	Bonus: take no damage
 2	Boon
+1	Boons
 1	Boots on the road, %s of here. A lot of them. Wear something thick.
 1	Bored? Ask me for a joke. I have jokes. Allegedly funny ones.
 1	Bored? Wanna hear a fun fact? I'm mostly glow.
@@ -2601,6 +2617,7 @@
 1	Busy. 
 2	Button 
 1	Buy
+1	Buy a rung to start. Every run, every class.
 1	By the way, you told me to stop 
 2	Bye for now.
 3	C
@@ -2744,6 +2761,7 @@
 1	Close. When he falls, his revenants rise.
 1	Cluster
 1	Coffers: 
+1	Coin
 1	Cold out. I'd shiver, if I had anything to shiver with.
 2	Collapsing
 1	Collecting everything.
@@ -4125,6 +4143,7 @@
 12	HasSpawnedIndicator
 2	HasSpawnedTargetingArea
 3	HasTakenDamage
+2	Haste
 1	Haunted
 1	He also reads names in battle. Your soul first, in a big host any name in the book.
 1	He arrives asking to be let in, like Cortés to the Papons. Don't let him.
@@ -4435,7 +4454,7 @@
 1	Hurt. And I'm good at holding it. It's the glow, it traps heat.
 1	HurtByTimestamp
 2	HurtTime
-3	I
+4	I
 1	I admire the commitment.
 1	I already brought 
 1	I also warn you of danger, comment on fights and crafts, and drop lore hints unprompted.
@@ -4635,8 +4654,8 @@
 1	I've lost you. Ask me again when you're ready.
 1	I've told you about: 
 132	IA
-3	II
-3	III
+4	II
+4	III
 1	IN CHAINS
 1	INFO
 1	INSTANCE
@@ -4645,7 +4664,7 @@
 1	INTERRUPT 
 4	INVOKE
 1	ISATKIcebeamloop
-3	IV
+4	IV
 1	IX
 1	Ice
 1	Ice Chunk Barrage
@@ -4978,7 +4997,7 @@
 1	LeftWingEdge
 1	LegLeft
 1	LegRight
-2	Legend
+3	Legend
 1	Legs
 12	Leivekilth
 6	Length
@@ -5213,6 +5232,7 @@
 1	Mhm.
 1	Mhm. You're very sweet. Also very repetitive.
 1	Microphone: 
+2	Might
 1	Might want a plan. Or a door.
 1	Milk won't cure it.
 1	Millennia in the cold. Madness is no surprise.
@@ -5554,6 +5574,7 @@
 1	None of it would fit. Everything's back in your pack.
 2	None of the pack's 
 1	None of the pack's minibosses are within 
+1	None yet
 1	None. No 
 1	Nope.
 1	Nope. And not even a little sorry.
@@ -6162,6 +6183,7 @@
 3	Resident
 2	ResidentPos
 1	Resistance to knockback, 0 to 1. 1 is Minecraft's ceiling.
+1	Resolve
 1	Respec (free)
 1	Rest
 1	Rest in pieces.
@@ -6626,6 +6648,7 @@
 1	Standard-Bearer of Helvar
 1	Standings
 2	Starfall Chain
+1	Start
 1	Start with my name: 'wisp, ...'. Plain sentences work.
 5	Stasis
 104	State
@@ -6715,7 +6738,7 @@
 1	Sure. Nothing happened.
 1	Sure. Shout if you need me.
 1	Sure. Whatever.
-1	Survive
+2	Survive
 1	Survive 
 1	Swamps. Everything squelches and half of it watches.
 4	Sweep
@@ -7352,6 +7375,7 @@
 1	Tougher Elites
 1	Toughness
 3	TracingLaserBreathCooldown
+1	Trade
 1	Trading? Keep them safe. His host loves a village.
 1	Trample
 1	TransferCooldown
@@ -7440,7 +7464,7 @@
 1	Unlock the class first
 3	UnlockTime
 2	UnlockedImmediate
-1	Unlocks
+2	Unlocks
 1	Unquiet: harder, double rewards
 2	Until
 1	Untouchable at each threshold until the wardstones are struck apart.
@@ -7496,7 +7520,7 @@
 2	Visual
 1	Visual darkness strength used by the altar entrance sequence.
 3	VisualSpawned
-1	Vitality
+3	Vitality
 1	Voice chat: sound that is not a voice (keystrokes, clicks, bumps on the desk) is thrown away before speech-to-text, which would otherwise turn it into words. Off: everything goes through.
 1	Voice debug off.
 1	Voice debug on: everything the Wisp hears you say aloud is shown here, with what it made of it. 
@@ -8624,13 +8648,14 @@
 1	\\\\s+$
 1	\\\\u%04x
 12	\\\\|
-21	\\n
+22	\\n
 2	\\n    
 2	\\n+
 1	\\nAllowed: 
 1	\\nClick to take it off the list
 1	\\nHarder foes, one more elite\\nThe bank keeps 
 1	\\nMicrophone is live (loudest so far: 
+1	\\nNeeds 
 1	\\nRicher: a treasure room, double Fragments
 1	\\nThe microphone is giving only silence (loudest sound so far: 
 1	\\n\\nDefault: 
@@ -11760,6 +11785,7 @@
 3	busy
 2	but
 1	butterfly_breeding_foods
+1	buy
 1	buzz
 1	buzz off
 1	buzz-saw
@@ -12388,7 +12414,7 @@
 2	clash_detonation
 8	class
 4	class_
-5	classes
+6	classes
 1	classxp
 10	claw
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
@@ -12452,7 +12478,7 @@
 5	cloud
 1	cloud_golem
 2	clown
-9	cls
+10	cls
 10	club
 2	cluster
 1	clutch
@@ -12660,7 +12686,7 @@
 2	cosmic_worm_ritual
 3	cosmicentropy:output
 4	cosmicentropy:scene
-13	cost
+14	cost
 12	could
 1	could not copy Groid Tags.zip: 
 1	could not learn skills: 
@@ -13036,6 +13062,7 @@
 63	cutscene_timer
 1	cutwing_barrage
 1	cuz
+1	cx
 1	cxp.
 1	cya
 7	cyan
@@ -13058,7 +13085,7 @@
 1	dagonzilla_spawn_distance
 1	dagonzilla_stomp
 2	dagonzillaevolved
-20	damage
+21	damage
 2	damage 
 2	damage @e[type=
 1	damage @e[type=groidcinematics:gem_copy,limit=1] 50 minecraft:generic
@@ -13349,7 +13376,7 @@
 1	des_three_e
 1	des_twotex
 1	des_twotex_e
-27	desc
+30	desc
 1	descend
 1	descent over
 3	descent_dive
@@ -13515,7 +13542,7 @@
 1	diver
 1	dk
 3	dm
-4	dmg
+5	dmg
 2	dnt
 12	do
 1	do a backflip
@@ -13993,7 +14020,7 @@
 4	echo_star
 1	echo_star_blast
 3	echo_volley
-13	echoes
+14	echoes
 5	eclipse
 1	eclipse_slam
 1	ecsort
@@ -15459,7 +15486,7 @@
 3	frenzy_start
 5	friend
 6	friends
-15	from
+16	from
 1	from moving them. Ignored when musicReactiveVfx is false.
 2	fromMs
 9	front
@@ -16242,7 +16269,7 @@
 3	golden_apple
 1	golden_axe
 1	golden_hoe
-2	golden_key2
+1	golden_key2
 1	golden_pickaxe
 1	golden_shovel
 1	golden_sword
@@ -17454,7 +17481,7 @@
 1	healing_received
 1	heall
 1	heals
-23	health
+24	health
 1	health potion
 1	health the boss loses to one blow / in one second (0: no limit). bosses: entity id -> 
 1	health untouched
@@ -17910,7 +17937,7 @@
 1	hows it going
 1	hows my health
 1	hows {k}
-12	hp
+13	hp
 1	hp 
 1	hp %.0f
 1	hp = min(hp, max(20, maxHp / 2));  absorption = 0;
@@ -18119,9 +18146,9 @@
 1	icespikeleft2
 1	icespikemarkermodel
 2	icicle
-23	icon
+19	icon
 2	icons
-88	id
+94	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -18371,7 +18398,6 @@
 1	iron_
 1	iron_golem
 1	iron_ingot
-1	iron_ring
 1	iron_sword
 1	ironforged
 1	irons_spellbooks
@@ -19722,6 +19748,7 @@
 1	lily_pad
 1	lime
 1	line
+1	line_
 2	line_width
 6	linear
 2	lines
@@ -19762,7 +19789,7 @@
 2	lockX
 2	lockY
 2	lockZ
-1	locked
+2	locked
 1	locker
 1	locomotion
 2	lod
@@ -21394,7 +21421,7 @@
 3	naga
 1	nagging
 5	nah
-116	name
+117	name
 1	named
 55	nameless
 9	nameless2
@@ -21487,7 +21514,7 @@
 1	need help
 1	need you
 1	needed
-8	needs
+9	needs
 3	needsId
 1	negative
 2	nehemoth
@@ -21808,7 +21835,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
-2	nodes
+4	nodes
 2	noise
 45	none
 1	nonexistent
@@ -21980,7 +22007,7 @@
 2	oil_drop
 2	oil_engineer
 1	oil_fire
-20	ok
+21	ok
 1	ok  
 10	okay
 1	oke
@@ -22292,7 +22319,6 @@
 2	palmr
 1	panorama_
 1	pants
-1	paper
 2	papon
 2	papons
 1	paradox
@@ -22321,9 +22347,9 @@
 2	pat
 2	patch
 1	patch me up
-8	path
+10	path
 2	pathetic
-2	paths
+3	paths
 2	patina
 2	patina_warden
 2	patrols
@@ -22572,11 +22598,11 @@
 11	plz
 1	pog
 1	poggers
-13	point
+12	point
 1	point that out
 1	pointed_dripstone
 1	pointer
-7	points
+8	points
 12	poison
 1	poison_area
 1	poison_spit_pr
@@ -23708,6 +23734,7 @@
 3	rune_blank
 1	rune_burst
 2	rune_carve
+1	rune_normal
 1	rune_normal1
 3	rune_wake
 5	rune_wall
@@ -25009,6 +25036,7 @@
 1	spawnpoint @s 8 -60 -140
 1	spawns
 2	spct
+1	spd
 6	spear
 1	spear_burst
 1	spear_cast
@@ -25040,7 +25068,7 @@
 1	spectral_blink_blacklist
 1	spectral_blink_success
 1	spectral_shift_blacklist
-15	speed
+16	speed
 1	speedShown
 1	speedTenths
 8	spellLevel
@@ -25246,7 +25274,7 @@
 1	stass
 2	stat
 1	stat_resetters
-19	state
+25	state
 1	state                     player, dimension, screen, running scene, queue
 1	state FIGHT
 1	statistics
@@ -25283,7 +25311,6 @@
 1	stick
 1	stick around
 1	stick2
-1	stick3
 1	sticks
 2	still
 1	still in the delve or home
@@ -25651,6 +25678,8 @@
 2	t_refuse2
 1	t_root
 2	t_whole
+1	tab
+1	tab_
 4	table
 1	tableau
 1	tableau_0_throne.png
@@ -26964,7 +26993,7 @@
 1	tkae
 1	tmrw
 1	tnt_cannon
-28	to
+29	to
 2	to 
 1	to carry him underground and keep him there. Raise if he still spends
 1	to know 
@@ -27554,7 +27583,7 @@
 5	unlock
 3	unlocked
 2	unlockedWithKey
-4	unlocks
+6	unlocks
 2	unmark
 1	unpin
 7	unquiet
@@ -28504,7 +28533,7 @@
 1	wusp
 1	wut
 1	wyd
-27	x
+26	x
 4	x 
 1	x..
 2	x.x.x
@@ -28520,7 +28549,7 @@
 1	xd
 1	xes
 2	xo...
-2	xp
+3	xp
 2	xpLevel
 2	xpProgress
 2	xpTotal
