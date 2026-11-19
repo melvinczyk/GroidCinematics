@@ -1263,7 +1263,7 @@
 "clear": 12,
 "d": 97,
 "doors": 4,
-"floor": 7981,
+"floor": 7980,
 "h": 48,
 "head": 28,
 "sx": 50,
@@ -4284,15 +4284,15 @@
 "w": 19
 },
 "groidcinematics:frozen/delve/glacier_gorge": {
-"clear": 12,
+"clear": 11,
 "d": 99,
 "doors": 4,
-"floor": 8078,
+"floor": 8124,
 "h": 50,
-"head": 10,
-"sx": 45,
+"head": 14,
+"sx": 63,
 "sy": 16,
-"sz": 12,
+"sz": 14,
 "w": 99
 },
 "groidcinematics:frozen/delve/glacier_heart": {
@@ -5100,15 +5100,15 @@
 "w": 51
 },
 "groidcinematics:magnetic/delve/field_hollow_deep": {
-"clear": 13,
+"clear": 10,
 "d": 95,
 "doors": 4,
-"floor": 7522,
+"floor": 7539,
 "h": 52,
-"head": 27,
-"sx": 47,
-"sy": 21,
-"sz": 47,
+"head": 31,
+"sx": 75,
+"sy": 9,
+"sz": 75,
 "w": 95
 },
 "groidcinematics:magnetic/delve/field_ring": {
@@ -5292,14 +5292,14 @@
 "w": 17
 },
 "groidcinematics:magnetic/delve/lodestone_chasm": {
-"clear": 19,
+"clear": 15,
 "d": 99,
 "doors": 4,
-"floor": 8312,
+"floor": 8337,
 "h": 54,
-"head": 6,
-"sx": 20,
-"sy": 19,
+"head": 5,
+"sx": 79,
+"sy": 21,
 "sz": 24,
 "w": 101
 },
@@ -5772,15 +5772,15 @@
 "w": 9
 },
 "groidcinematics:sanctum/delve/brazier_terraces": {
-"clear": 22,
+"clear": 14,
 "d": 101,
 "doors": 4,
-"floor": 8260,
+"floor": 8263,
 "h": 56,
-"head": 4,
-"sx": 61,
+"head": 12,
+"sx": 57,
 "sy": 21,
-"sz": 15,
+"sz": 14,
 "w": 99
 },
 "groidcinematics:sanctum/delve/brazier_vault": {
@@ -6348,15 +6348,15 @@
 "w": 37
 },
 "groidcinematics:sanctum/delve/ossuary_hollow": {
-"clear": 13,
+"clear": 12,
 "d": 97,
 "doors": 4,
-"floor": 8379,
+"floor": 8380,
 "h": 52,
-"head": 4,
-"sx": 84,
-"sy": 16,
-"sz": 12,
+"head": 19,
+"sx": 18,
+"sy": 19,
+"sz": 64,
 "w": 105
 },
 "groidcinematics:sanctum/delve/ossuary_spire": {
@@ -8028,10 +8028,10 @@
 "w": 48
 },
 "groidcinematics:tomb/delve/buried_pyramid": {
-"clear": 18,
+"clear": 17,
 "d": 103,
 "doors": 4,
-"floor": 8891,
+"floor": 8907,
 "h": 52,
 "head": 4,
 "sx": 13,
@@ -8427,10 +8427,10 @@
 "clear": 17,
 "d": 97,
 "doors": 4,
-"floor": 7834,
+"floor": 7854,
 "h": 58,
 "head": 4,
-"sx": 41,
+"sx": 72,
 "sy": 25,
 "sz": 14,
 "w": 99
@@ -9300,15 +9300,15 @@
 "w": 35
 },
 "groidcinematics:toxic/delve/acid_sump": {
-"clear": 16,
+"clear": 12,
 "d": 97,
 "doors": 4,
-"floor": 8432,
+"floor": 8424,
 "h": 50,
-"head": 30,
-"sx": 24,
-"sy": 14,
-"sz": 26,
+"head": 38,
+"sx": 71,
+"sy": 7,
+"sz": 31,
 "w": 103
 },
 "groidcinematics:toxic/delve/apartment_chasm": {
@@ -10162,5 +10162,17 @@
 "sy": 3,
 "sz": 8,
 "w": 27
+},
+"groidcinematics:toxic/delve/zaevorath_lab": {
+"clear": 31,
+"d": 105,
+"doors": 4,
+"floor": 5841,
+"h": 49,
+"head": 22,
+"sx": 48,
+"sy": 22,
+"sz": 52,
+"w": 105
 }
 }
