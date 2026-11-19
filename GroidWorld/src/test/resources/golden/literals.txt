@@ -10699,7 +10699,7 @@
 1	babble
 1	babbling
 2	baby
-29	back
+30	back
 1	back off
 1	back on
 1	back to normal
@@ -15385,7 +15385,7 @@
 13	from
 1	from moving them. Ignored when musicReactiveVfx is false.
 2	fromMs
-8	front
+9	front
 3	front_bite
 1	front_bite_end
 2	front_cloth1
@@ -27583,7 +27583,8 @@
 1	vfx/
 1	vfx/_sprites.json
 3	victory
-3	view
+4	view
+1	view first|back|front     the camera: first person, third person behind (to see the player's own auras), or in front
 2	view stop
 1	view_1_pov.png
 1	view_1b_swing.png

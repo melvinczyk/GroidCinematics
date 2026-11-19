@@ -54,7 +54,7 @@
    "rejitter": 2
   },
   {
-   "tex": "droplet",
+   "tex": "gem_bubbles",
    "emit": {
     "burst": 10
    },

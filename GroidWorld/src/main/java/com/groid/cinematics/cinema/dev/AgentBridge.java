@@ -47,6 +47,7 @@ final class AgentBridge {
             "state                     player, dimension, screen, running scene, queue",
             "ents [radius] [match]     entities near the player: type, id, pos, hp, target, running AI goals",
             "ent <id>                  one entity in full (attributes, effects, tags, NBT size)",
+            "view first|back|front     the camera: first person, third person behind (to see the player's own auras), or in front",
             "shot <name> [gui]         a screenshot to run/screenshots/<name>.png (gui: with HUD)",
             "reload                    reload resource packs (textures, models, lang, sounds)",
             "datareload                /reload (datapacks, loot, recipes, tags)",
@@ -126,6 +127,11 @@ final class AgentBridge {
                 return onServer(p -> ents(p, r, match));
             }
             case "ent": return onServer(p -> ent(p, Integer.parseInt(arg)));
+            case "view": return onClient(() -> {
+                var t = arg.startsWith("back") ? net.minecraft.client.CameraType.THIRD_PERSON_BACK : arg.startsWith("front") ? net.minecraft.client.CameraType.THIRD_PERSON_FRONT : net.minecraft.client.CameraType.FIRST_PERSON;
+                mc.options.setCameraType(t);
+                return t.name();
+            });
             case "shot": return shot(mc, arg);
             case "close": return onClient(() -> { mc.setScreen(null); return "closed"; });
             case "respawn": return onClient(() -> {   // a test player killed by what it was testing: back up, the death screen shut

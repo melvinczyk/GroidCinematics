@@ -75,7 +75,7 @@
    ]
   },
   {
-   "tex": "droplet",
+   "tex": "gem_bubbles",
    "emit": {
     "burst": 26
    },
@@ -172,7 +172,7 @@
    ]
   },
   {
-   "tex": "smoke",
+   "tex": "cf_smoke",
    "blend": "alpha",
    "emit": {
     "burst": 6

@@ -1,46 +1,33 @@
 {
  "layers": [
   {
-   "tex": "cf_lightning",
+   "tex": "gem_aura",
    "emit": {
-    "rate": 0.7
+    "burst": 1
    },
-   "dur": 32,
+   "dur": 1,
+   "life": 34,
    "offset": [
     0,
-    1.0,
+    1.1,
     0
    ],
-   "shape": {
-    "type": "ring",
-    "r": 0.9
-   },
-   "vel": {
-    "mode": "up",
-    "speed": [
-     0.01,
-     0.04
-    ],
-    "spread": 15
-   },
-   "swirl": 0.35,
-   "life": [
-    5,
-    8
-   ],
-   "size": [
-    0.5,
-    0.9
-   ],
-   "color": "tint:0.6",
+   "size": 1.9,
+   "rot": 0,
+   "anim": "loop:12",
+   "color": "tint",
    "alpha": [
     [
      0,
      0
     ],
     [
-     0.1,
-     1
+     0.15,
+     0.2
+    ],
+    [
+     0.85,
+     0.2
     ],
     [
      1,
@@ -50,9 +37,9 @@
    "local": true
   },
   {
-   "tex": "star4",
+   "tex": "gem_lightning",
    "emit": {
-    "rate": 1.6
+    "rate": 1.3
    },
    "dur": 32,
    "offset": [
@@ -61,126 +48,35 @@
     0
    ],
    "shape": {
-    "type": "ring",
-    "r": 0.8
+    "type": "box",
+    "box": [
+     0.9,
+     1.6,
+     0.9
+    ]
    },
    "vel": {
     "mode": "up",
-    "speed": [
-     0.01,
-     0.04
-    ],
-    "spread": 15
-   },
-   "swirl": 0.35,
-   "life": [
-    10,
-    18
-   ],
-   "size": [
-    0.12,
-    0.26
-   ],
-   "color": [
-    [
-     0,
-     "white"
-    ],
-    [
-     1,
-     "tint2"
-    ]
-   ],
-   "alpha": [
-    [
-     0,
-     0
-    ],
-    [
-     0.1,
-     1
-    ],
-    [
-     1,
-     0
-    ]
-   ],
-   "local": true
-  },
-  {
-   "tex": "streak",
-   "emit": {
-    "rate": 1.6
-   },
-   "dur": 32,
-   "offset": [
-    0,
-    0.9,
-    0
-   ],
-   "shape": {
-    "type": "sphere",
-    "r": 0.35
-   },
-   "vel": {
-    "mode": "out",
     "speed": [
      0.0,
-     0.02
-    ]
+     0.0
+    ],
+    "spread": 10
    },
    "life": [
-    6,
-    10
+    7,
+    11
    ],
    "size": [
-    0.2,
-    0.45
+    1.0,
+    1.7
    ],
-   "color": [
-    [
-     0,
-     "white"
-    ],
-    [
-     1,
-     "tint"
-    ]
-   ],
-   "alpha": [
-    [
-     0,
-     0
-    ],
-    [
-     0.1,
-     1
-    ],
-    [
-     1,
-     0
-    ]
-   ],
-   "trail": {
-    "len": 6,
-    "width": 0.12
-   }
-  },
-  {
-   "tex": "glow",
-   "emit": {
-    "rate": 0.5
-   },
-   "dur": 32,
-   "orient": "flat",
-   "offset": [
+   "anim": "life",
+   "rot": [
     0,
-    0.05,
-    0
+    360
    ],
-   "life": 34,
-   "size": 2.4,
-   "color": "tint*0.6",
+   "color": "tint2:0.7",
    "alpha": [
     [
      0,
@@ -188,11 +84,11 @@
     ],
     [
      0.2,
-     0.4
+     0.8
     ],
     [
-     0.85,
-     0.4
+     0.7,
+     0.8
     ],
     [
      1,

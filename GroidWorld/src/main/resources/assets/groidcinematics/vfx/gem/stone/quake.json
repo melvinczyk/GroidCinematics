@@ -140,7 +140,7 @@
    ]
   },
   {
-   "tex": "smoke",
+   "tex": "cf_smoke",
    "blend": "alpha",
    "emit": {
     "burst": 14

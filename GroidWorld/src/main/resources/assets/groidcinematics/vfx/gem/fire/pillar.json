@@ -158,7 +158,7 @@
    ]
   },
   {
-   "tex": "ember",
+   "tex": "gem_fire_spec",
    "emit": {
     "burst": 24
    },
@@ -213,7 +213,7 @@
    ]
   },
   {
-   "tex": "smoke",
+   "tex": "cf_smoke",
    "blend": "alpha",
    "emit": {
     "burst": 6
