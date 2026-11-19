@@ -135,7 +135,7 @@ class Room:
 
     # -- doorways and markers
     def door(self, face, along, y, main=False):
-        """A doorway on {face} at {along} (x for north/south, z for west/east), its floor at {y}: a 3 wide, 3 high way through the wall with a
+        """A doorway on {face} at {along} (x for north/south, z for west/east), its floor at {y}: a 3 wide, 4 high way through the wall (was 3 high until 2026-11-18) with a
         frame of pillars and a lintel, and the jigsaw in the floor (the delve's floor builder joins rooms on these)."""
         D = self.P.door
         pillar = D["pillar"]; lintel = D["lintel"]
@@ -143,17 +143,17 @@ class Room:
         side = (1, 0) if face in ("north", "south") else (0, 1)
         inward = INWARD[face]
         for s in (-1, 0, 1):
-            for up in (1, 2, 3):
+            for up in (1, 2, 3, 4):
                 for d in (0, 1):
                     self.air(x + side[0] * s + inward[0] * d, y + up, z + side[1] * s + inward[1] * d)
             for d in (0, 1):                                                                     # something under the threshold
                 xx, zz = x + side[0] * s + inward[0] * d, z + side[1] * s + inward[1] * d
                 if self.is_air(xx, y, zz): self.set(xx, y, zz, D["final"])
         for s in (-2, 2):
-            for up in (1, 2, 3):
+            for up in (1, 2, 3, 4):
                 self.set(x + side[0] * s, y + up, z + side[1] * s, pillar[0], **pillar[1])
         for s in (-2, -1, 0, 1, 2):
-            self.set(x + side[0] * s, y + 4, z + side[1] * s, lintel)
+            self.set(x + side[0] * s, y + 5, z + side[1] * s, lintel)
         self.doorway(x, y, z, face, D["final"], D["pool"], main)
         self.doors.append((face, along, y))
 
