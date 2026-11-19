@@ -48,11 +48,34 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
         boolean any = false;
         for (byte b : s.parts) any |= b > 0;
         if (!any) return;
+        bleed(e, bp, s, p.blood());
         ResourceLocation base = this.getTextureResource(e);
         ResourceLocation tex = texture(base, model, bp, s.parts, p.blood());
         if (tex == null) return;
         RenderType rt = RenderType.entityTranslucent(tex);
         this.getRenderer().reRender(model, pose, buffers, e, rt, buffers.getBuffer(rt), partialTick, packedLight, OverlayTexture.NO_OVERLAY, 1F, 1F, 1F, 1F);
+    }
+
+    private static final Map<Integer, Integer> LAST = new HashMap<>();
+
+    /** Blood drips and sprays from every hurt part (client particles, once a tick; more and harder with each state). */
+    private static void bleed(Mob e, BeastParts bp, Hunt.State s, int blood) {
+        int t = e.tickCount;
+        Integer last = LAST.put(e.getId(), t);
+        if (last != null && last == t) return;
+        if (LAST.size() > 256) LAST.clear();
+        var dust = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(((blood >> 16) & 255) / 255F * 0.9F, ((blood >> 8) & 255) / 255F * 0.3F, (blood & 255) / 255F * 0.3F), 1.3F);
+        for (int i = 0; i < s.parts.length; i++) {
+            int st = s.parts[i];
+            if (st <= 0 || t % (st >= 3 ? 1 : st == 2 ? 2 : 4) != 0) continue;
+            net.minecraft.world.phys.Vec3 at = bp.at(bp.spec(i).name());
+            if (at == null) continue;
+            var r = e.getRandom();
+            int n = st >= 3 ? 4 : 2;
+            for (int k = 0; k < n; k++)
+                e.level().addParticle(dust, at.x + (r.nextDouble() - 0.5) * 0.4, at.y + (r.nextDouble() - 0.5) * 0.4, at.z + (r.nextDouble() - 0.5) * 0.4,
+                        (r.nextDouble() - 0.5) * 0.05, st >= 3 ? 0.04 : -0.01, (r.nextDouble() - 0.5) * 0.05);
+        }
     }
 
     // ------------------------------------------------------------------------------------------------------------------------------- the texture
@@ -147,11 +170,11 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
         for (int[] r : rects) area += (r[2] - r[0]) * (double) (r[3] - r[1]);
         // wounds for the whole part by its state; each state keeps the last's (same seed, first n)
         int n = switch (state) {
-            case 1 -> (int) Math.max(2, area / 260);
-            case 2 -> (int) Math.max(5, area / 110);
-            default -> (int) Math.max(8, area / 70);
+            case 1 -> (int) Math.max(4, area / 90);
+            case 2 -> (int) Math.max(10, area / 45);
+            default -> (int) Math.max(16, area / 28);
         };
-        n = Math.min(n, 90);
+        n = Math.min(n, 220);
         Random rnd = new Random(part * 7919L + 104729L);
         int br = (blood >> 16) & 255, bg = (blood >> 8) & 255, bb = blood & 255;
         // a wound is red: a beast's own dark or black blood is pulled toward red so it never reads as black
@@ -161,7 +184,7 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
             String[] cut = CUTS[rnd.nextInt(CUTS.length)];
             int x = r[0] + rnd.nextInt(Math.max(1, r[2] - r[0] - cut[0].length() + 1));
             int y = r[1] + rnd.nextInt(Math.max(1, r[3] - r[1] - cut.length + 1));
-            draw(out, skin, cut, x, y, r, br, bg, bb, i < n / 3 || state >= 2);
+            draw(out, skin, cut, x, y, r, br, bg, bb, i < n / 2 || state >= 2);
         }
         if (state >= 3) {
             Random cr = new Random(part * 31L + 7L);
