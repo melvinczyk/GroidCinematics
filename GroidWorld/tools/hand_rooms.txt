@@ -5,6 +5,11 @@ archaion/delve/flow_court_b
 archaion/delve/flow_court_c
 archaion/delve/flow_entrance
 archaion/delve/flow_guardian
+asterion/delve/flow_court
+asterion/delve/flow_court_b
+asterion/delve/flow_court_c
+asterion/delve/flow_entrance
+asterion/delve/flow_guardian
 frozen/delve/boss_arena
 frozen/delve/boss_arena_b
 frozen/delve/flow_boss
