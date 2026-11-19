@@ -55,7 +55,7 @@ class DelveContentTest {
             classes.add(c.icon());
         }
         for (Oaths.Oath o : Oaths.all()) check(seen, o.icon(), "trade-off " + o.id());
-        for (Remembrance.Unlock u : Remembrance.unlocks()) if (!classes.contains(u.icon()) && !u.id().startsWith("oath_")) check(seen, u.icon(), "unlock " + u.id());
+        for (Remembrance.Unlock u : Remembrance.unlocks()) if (!classes.contains(u.icon()) && !u.id().startsWith("oath_") && !u.id().matches(".*_[2-9]")) check(seen, u.icon(), "unlock " + u.id());      // the ranks of a line share its icon
         for (Deeds.Deed d : Deeds.all()) if (!classes.contains(d.icon())) check(seen, d.icon(), "goal " + d.id());
         for (Events.Event e : Events.all()) check(seen, e.icon(), "event " + e.id());
     }

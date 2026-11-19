@@ -119,4 +119,18 @@ public final class CurioPool {
             return false;
         }).orElse(false);
     }
+
+    /** Takes off the worn curios a class kit gave (tagged {@link Classes#KIT_TAG}); every other curio stays. */
+    public static void removeKit(Player p) {
+        if (!CURIOS) return;
+        top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).ifPresent(h -> {
+            for (var e : h.getCurios().entrySet()) {
+                var stacks = e.getValue().getStacks();
+                for (int i = 0; i < stacks.getSlots(); i++) {
+                    ItemStack s = stacks.getStackInSlot(i);
+                    if (!s.isEmpty() && s.hasTag() && s.getTag().getBoolean(Classes.KIT_TAG)) stacks.setStackInSlot(i, ItemStack.EMPTY);
+                }
+            }
+        });
+    }
 }

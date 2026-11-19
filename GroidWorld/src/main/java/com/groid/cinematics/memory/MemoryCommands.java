@@ -70,6 +70,30 @@ public final class MemoryCommands {
                             c.getSource().sendSuccess(() -> Component.literal(rec.echoes + " Echoes; pact " + rec.pact + "; owned " + rec.owned), false);
                             return 1;
                         })))
+                        // dev: /groid memory delve classxp <class> <n>: class XP for the talents (rank 10 = 1350)
+                        .then(Commands.literal("classxp").then(Commands.argument("class", StringArgumentType.word()).then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0)).executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
+                            String cls = StringArgumentType.getString(c, "class");
+                            rec.add(com.groid.cinematics.memory.delve.Talents.XP + cls, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"));
+                            com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
+                            c.getSource().sendSuccess(() -> Component.literal(cls + ": " + com.groid.cinematics.memory.delve.Talents.xp(rec, cls) + " XP, rank " + com.groid.cinematics.memory.delve.Talents.rank(com.groid.cinematics.memory.delve.Talents.xp(rec, cls))), false);
+                            return 1;
+                        }))))
+                        // dev: /groid memory delve screen <0 unlocks|1 class pick|2 trade-off>: the entrance's screens
+                        .then(Commands.literal("screen").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 2)).executes(c -> delve(c.getSource(), d -> d.devEntrance(c.getSource().getPlayer(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n")), "Opened."))))
+                        // dev: /groid memory delve equip <class>: the class kit as a class pick gives it (tests that the run's own gear stays)
+                        .then(Commands.literal("equip").then(Commands.argument("class", StringArgumentType.word()).executes(c -> {
+                            var cl = com.groid.cinematics.memory.delve.Classes.of(StringArgumentType.getString(c, "class"));
+                            com.groid.cinematics.memory.delve.Classes.equip(c.getSource().getPlayerOrException(), cl);
+                            return 1;
+                        })))
+                        // dev: /groid memory delve kitstats: every item a class kit, evolution or path names, with its real attributes, to run/kit_stats.json (tools/audit_kits.py reads it)
+                        .then(Commands.literal("kitstats").executes(c -> {
+                            String r = com.groid.cinematics.memory.delve.KitStats.dump(c.getSource().getServer());
+                            c.getSource().sendSuccess(() -> Component.literal(r), false);
+                            return 1;
+                        }))
                         .then(Commands.literal("pact").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, com.groid.cinematics.memory.delve.Pact.MAX)).executes(c -> {
                             ServerPlayer p = c.getSource().getPlayerOrException();
                             int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n");

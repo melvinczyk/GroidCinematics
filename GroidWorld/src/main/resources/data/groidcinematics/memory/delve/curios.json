@@ -527,13 +527,6 @@
    ]
   },
   {
-   "id": "cataclysm:aptrgangr_head",
-   "tier": 3,
-   "tags": [
-    "guard"
-   ]
-  },
-  {
    "id": "cataclysm:belt_of_beginner",
    "tier": 0,
    "tags": [
@@ -569,20 +562,6 @@
    ]
   },
   {
-   "id": "cataclysm:draugr_head",
-   "tier": 3,
-   "tags": [
-    "guard"
-   ]
-  },
-  {
-   "id": "cataclysm:kobolediator_skull",
-   "tier": 3,
-   "tags": [
-    "guard"
-   ]
-  },
-  {
    "id": "cataclysm:ring_of_grudged",
    "tier": 3,
    "tags": [
@@ -602,13 +581,6 @@
    "tags": [
     "guard",
     "fast"
-   ]
-  },
-  {
-   "id": "cataclysm:unbreakable_skull",
-   "tier": 3,
-   "tags": [
-    "guard"
    ]
   },
   {

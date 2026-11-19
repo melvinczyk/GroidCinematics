@@ -1,4 +1,4 @@
-1061	
+1067	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -47,6 +47,7 @@
 1	  '
 1	  (
 1	  (SOURCE FILE MISSING)
+1	  (locked)
 1	  (not addressed: it would ignore this without 'wisp')
 1	  (the datapack has no entry for it)
 12	  ->  
@@ -59,6 +60,7 @@
 1	  Difficulty 
 2	  GOT 
 1	  NO PART SYSTEM
+1	  Rank 
 2	  [
 1	  [remove]
 1	  \\u00d7
@@ -277,6 +279,8 @@
 1	 They vanish in about 
 1	 Trophy
 1	 Wisp exchanges
+1	 XP to rank 
+1	 XP, rank 
 1	 You are in the far-out lands.
 1	 You are inside the orb distance: nothing roams here.
 1	 You won't get it at a table: books from loot or trades only.
@@ -541,6 +545,7 @@
 1	 is... a choice.
 1	 isn't anywhere near. 
 2	 item
+1	 items (
 2	 items.
 1	 iterations, closedSet=
 1	 iterations. Closest: 
@@ -630,10 +635,11 @@
 1	 never touched you. I'd clap.
 1	 noai 
 1	 not beat
+1	 not installed) to 
 1	 now (no target, or no such move: 
 1	 now): add force if that is meant
 1	 null mobs from this dimension.
-21	 of 
+22	 of 
 1	 of 36.
 2	 of 6)
 1	 of 8 still alive; resident 
@@ -658,6 +664,7 @@
 1	 online. Near you: 
 1	 open
 1	 or better) and right-click the altar.
+1	 or its variants earns XP, won or lost.
 1	 orb or better.
 1	 orig
 2	 other
@@ -679,7 +686,8 @@
 1	 places in my head. Say 'forget <name>' first.
 1	 player(s) seen.
 1	 player=%.1f,%.1f
-1	 points
+2	 points
+1	 points (you have 
 1	 points left; 
 1	 pools
 1	 pts
@@ -1115,7 +1123,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-88	)
+89	)
 1	)  <- '
 1	) \\u2500\\u2500
 1	) and no bonus
@@ -1161,7 +1169,7 @@
 1	+1 heart
 1	+=
 39	,
-95	, 
+96	, 
 2	, IN BLOCKS
 1	, Paladin third (untouched) 
 1	, a player's 50 took 
@@ -1301,6 +1309,7 @@
 1	. Chat listening: 
 1	. Don't actually say it.
 1	. Eat something. Sit down.
+1	. Every run as 
 1	. Everything else is on.
 1	. Extra for later.
 1	. Fashion, solved.
@@ -1331,6 +1340,7 @@
 1	. Something that glows? A flower? A cookie?
 1	. Speak; a pause ends a sentence. Ctrl+C to stop.\\n
 1	. Spend it on something good. Or hoard it. I'd hoard it.
+1	. Talents unlock with the class.
 2	. The nearest is 
 1	. This world is 
 1	. Time to enchant something, before a creeper spends it for you.
@@ -1507,6 +1517,7 @@
 1	/data/groidcinematics/memory/delve/oaths.json
 1	/data/groidcinematics/memory/delve/remembrance.json
 1	/data/groidcinematics/memory/delve/room_meta.json
+1	/data/groidcinematics/memory/delve/talents.json
 1	/data/groidcinematics/memory/hall.json
 1	/delve/
 1	/entities/
@@ -1797,7 +1808,7 @@
 1	9sweep_mad
 1	9x5
 34	:
-48	: 
+49	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: \\"
@@ -2695,7 +2706,8 @@
 2	Circular
 2	City
 3	ClaimedRewardKeys
-4	Class
+6	Class
+1	Classes
 1	Claw Clutch
 2	Claw Rake
 3	Claw Swipe
@@ -4940,6 +4952,7 @@
 1	LayerGlow
 1	Lead on. I'll float behind. Supportively.
 3	Leader
+1	Leans 
 3	Leap Cheque Attack (End)
 4	Leap Cheque Attack (Loop)
 4	Leap Cheque Attack (Start)
@@ -4948,6 +4961,7 @@
 1	LeapTimerATK
 1	Leaping Cutwing
 2	LeapingTicks
+1	Learn
 1	Learns a new trait at each threshold.
 2	LeashReturning
 4	Leashable
@@ -5396,7 +5410,7 @@
 25	Neck2
 27	Neck3
 8	Need 
-1	Needs 
+3	Needs 
 1	Needs a key
 1	Needs the Remains mod; without it there are never any either way.
 7	Nerves
@@ -5757,6 +5771,7 @@
 1	Ooh. Proper tools. Please don't hit your thumb. Mine are imaginary.
 1	Opacity of the trace. It sits over the middle of the screen, so this
 1	OpenGL core supports one polygon mode for FRONT_AND_BACK
+1	Opened.
 1	Opening: 
 1	Opens one room set.
 1	Operators only
@@ -5805,7 +5820,7 @@
 1	Overrun/duplicate attribute
 2	Overworld
 1	Ow. Back. Don't ask what happened.
-1	Owned
+3	Owned
 72	Owner
 4	OwnerDamage
 6	OwnerId
@@ -5917,6 +5932,7 @@
 3	PhaseTwoTexture
 1	Phi
 1	Pi
+1	Pick a talent to read it. Each rank is one point; a whole path costs ten.
 1	Pick items in the other tabs.
 1	Pick items to declare junk from a menu
 1	Picture time. I'll stand beside you.
@@ -6145,6 +6161,7 @@
 3	Resident
 2	ResidentPos
 1	Resistance to knockback, 0 to 1. 1 is Minecraft's ceiling.
+1	Respec (free)
 1	Rest
 1	Rest in pieces.
 1	Rest\\nHeal 60%, lift a curse
@@ -6767,6 +6784,7 @@
 1	Take reward\\n
 1	Take the banners first, and fight off its ground.
 1	Takes 
+1	Talents change at the door
 1	Talk to the wall. It has better manners.
 2	Talking to me
 2	Talon Dive
@@ -7316,7 +7334,7 @@
 4	Told
 1	Told 
 1	Too far for me to light up. Get closer.
-1	Too late
+2	Too late
 1	Too late, 
 1	Too much? It was too much.
 1	Took 
@@ -7417,9 +7435,11 @@
 1	Unknown move, or no player near it.
 1	Unknown skill: 
 1	Unknown world material 
+1	Unlock
+1	Unlock the class first
 3	UnlockTime
 2	UnlockedImmediate
-3	Unlocks
+1	Unlocks
 1	Unquiet: harder, double rewards
 2	Until
 1	Untouchable at each threshold until the wardstones are struck apart.
@@ -7427,6 +7447,7 @@
 1	Up high. Nice view. A lot of wind for something that can't feel it.
 1	Up to level 
 1	Up to three rounds. Take your reward after any, or fight on for more.
+2	Upgrades
 1	UpperAt
 2	Uppercut
 30	Upperleg
@@ -7453,6 +7474,7 @@
 1	VIII
 1	VITALITY ......... 
 21	Variant
+1	Variants: 
 1	Vaskar's community. Each one also follows your own choice in ~/.vaskar/prefs.properties, which modpacks do not ship.
 1	Vaskars Bestiary - every creature, one section each. The defaults are the numbers the mod is made with.
 1	Veiled 
@@ -8330,6 +8352,7 @@
 1	[delve] cannot read oaths.json
 1	[delve] cannot read remembrance.json
 1	[delve] cannot read room_meta.json
+1	[delve] cannot read talents.json
 1	[delve] cannot read {}
 1	[delve] could not give back {}'s skill tree; trying again
 1	[delve] could not {} a skill tree; no more holds until restart
@@ -8570,7 +8593,7 @@
 1	\\"somemod:true_ender_dragon\\". Always used, even when
 1	\\"twilightforest:naga\\":[{\\"time\\":\\"
 1	\\"},Time:1,Motion:[0.0,0.2,0.0]}
-2	\\\\*
+3	\\\\*
 4	\\\\.
 1	\\\\.$
 1	\\\\.\\\\d{8}-\\\\d{6}\\\\.nbt
@@ -8830,7 +8853,7 @@
 1	^return 
 1	^where is 
 1	^you gave me 
-64	_
+65	_
 1	_%s
 9	_0
 2	_1
@@ -9073,7 +9096,7 @@
 1	activeBars
 1	activity
 5	actually
-3	add
+5	add
 1	add waypoint
 1	addition
 1	additive_glow_triangles
@@ -10337,7 +10360,7 @@
 1	attribute.groidcinematics.mech_mmm
 1	attribute.groidcinematics.mech_monstrosity_data
 1	attribute.name.generic.scale
-1	attributes
+2	attributes
 1	attributesetter/entity/
 31	attributeslib
 3	attrs
@@ -11554,7 +11577,7 @@
 2	bounties
 1	bouquet
 1	bout
-15	bow
+16	bow
 1	bow_sub
 1	bows
 8	box
@@ -11861,6 +11884,7 @@
 1	can't sit while flying
 1	can't toss while flying
 1	canActivateWeaponAbility
+2	canBuy
 1	can_cast_reversal
 6	cancel
 1	cancel my timers
@@ -11873,6 +11897,7 @@
 1	candy
 1	cannot
 1	cannot tell the event type of 
+1	cannot write: 
 1	cannt
 5	cant
 1	cant breathe
@@ -12359,9 +12384,10 @@
 1	clamp
 8	clap
 2	clash_detonation
-3	class
+8	class
 4	class_
-2	classes
+5	classes
+1	classxp
 10	claw
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
@@ -12424,7 +12450,7 @@
 5	cloud
 1	cloud_golem
 2	clown
-7	cls
+9	cls
 10	club
 2	cluster
 1	clutch
@@ -12504,7 +12530,7 @@
 1	commenting
 1	commenting on fights and crafts
 2	comments
-5	common
+4	common
 1	common_material
 1	community
 1	companionship
@@ -12632,7 +12658,7 @@
 2	cosmic_worm_ritual
 3	cosmicentropy:output
 4	cosmicentropy:scene
-7	cost
+13	cost
 12	could
 1	could not copy Groid Tags.zip: 
 1	could not learn skills: 
@@ -13008,6 +13034,7 @@
 63	cutscene_timer
 1	cutwing_barrage
 1	cuz
+1	cxp.
 1	cya
 7	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
@@ -13042,6 +13069,7 @@
 1	damageCaps.enabled
 1	damageMultiplier
 1	damageShift
+1	damageShown
 1	damage_audit.txt
 97	damage_mode
 1	damage_multiplier
@@ -13319,7 +13347,7 @@
 1	des_three_e
 1	des_twotex
 1	des_twotex_e
-19	desc
+27	desc
 1	descend
 1	descent over
 3	descent_dive
@@ -13968,7 +13996,7 @@
 1	eclipse_slam
 1	ecsort
 1	ecto
-1	edge
+2	edge
 1	edges
 8	edict
 2	edicts
@@ -14551,7 +14579,7 @@
 1	epic_material
 2	epoch
 1	equality
-2	equip
+3	equip
 1	equipped
 2	er
 2	erase
@@ -14915,7 +14943,7 @@
 7	false
 2	fam
 1	families
-11	family
+12	family
 2	fan
 1	fancy_smoke_%d
 1	fang_cave
@@ -15429,7 +15457,7 @@
 3	frenzy_start
 5	friend
 6	friends
-13	from
+15	from
 1	from moving them. Ignored when musicReactiveVfx is false.
 2	fromMs
 9	front
@@ -15517,7 +15545,7 @@
 1	fuse_train
 1	fw_caligan
 1	fwoosh
-10	fx
+12	fx
 1	fx_anglopine
 1	fx_anguirus
 1	fx_arc
@@ -16527,6 +16555,7 @@
 1	groid_helvar_souls
 3	groid_home
 2	groid_kept
+1	groid_kit
 1	groid_ladder_awake
 1	groid_last_hit
 1	groid_ledger
@@ -17248,7 +17277,7 @@
 1	hall: the win brings you back to the Flame
 1	hall: the win is recorded
 1	hall: won, the orb spent, the trophy paid
-1	hall_
+2	hall_
 2	hall_ascended.png
 2	hall_every
 1	hall_fight.png
@@ -17310,6 +17339,7 @@
 1	hard_difficulty_spell_power
 1	harden
 1	harden_state
+1	hardy
 2	harm
 2	harmless
 1	harmless, mostly
@@ -18087,8 +18117,8 @@
 1	icespikeleft2
 1	icespikemarkermodel
 2	icicle
-15	icon
-73	id
+23	icon
+88	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -18338,6 +18368,7 @@
 1	iron_
 1	iron_golem
 1	iron_ingot
+1	iron_ring
 1	iron_sword
 1	ironforged
 1	irons_spellbooks
@@ -18874,6 +18905,8 @@
 1	kings_tree
 1	kiryu
 1	kit
+1	kit_stats.json
+1	kitstats
 3	kk
 3	knee
 8	kneel
@@ -19189,7 +19222,7 @@
 1	latcher.animation.move
 1	latcher.animation.spawn
 3	latcher_bite
-1	late
+5	late
 2	later
 1	laters
 1	latter
@@ -19248,7 +19281,7 @@
 3	lead
 1	leader down; {} crumble
 4	leaf
-3	lean
+5	lean
 2	lean_in
 2	lean_out
 53	leap
@@ -20337,6 +20370,7 @@
 1	maxBeamTime
 1	maxBeamsPerVolley
 1	maxConcurrentFireballs
+1	maxDamage
 1	maxGroup
 3	maxHealth
 2	maxHp
@@ -20876,7 +20910,10 @@
 1	minecraft:frozen_ocean
 4	minecraft:frozen_peaks
 1	minecraft:frozen_river
-1	minecraft:generic.max_health
+1	minecraft:generic.armor
+1	minecraft:generic.attack_damage
+2	minecraft:generic.max_health
+1	minecraft:generic.movement_speed
 40	minecraft:generic_
 1	minecraft:generic_0
 3	minecraft:generic_2
@@ -21069,7 +21106,7 @@
 1	missile_squid_hurt
 1	missile_tail_snaps
 1	missileidle
-1	missing
+2	missing
 1	missing 
 1	missing model file
 1	mist_stag
@@ -21206,7 +21243,7 @@
 2	multiplayer.player.left
 6	multiplayer_chest_config.json
 1	multiple
-2	multiply_base
+4	multiply_base
 2	multiply_total
 1	multishot
 1	multishot_enchantable
@@ -21343,7 +21380,7 @@
 2	myth_automaton
 12	mythic
 2	mythic_material
-32	n
+36	n
 1	n unquiet
 2	n:
 1	nThreads
@@ -21354,7 +21391,7 @@
 3	naga
 1	nagging
 5	nah
-102	name
+116	name
 1	named
 55	nameless
 9	nameless2
@@ -21447,7 +21484,8 @@
 1	need help
 1	need you
 1	needed
-7	needs
+8	needs
+3	needsId
 1	negative
 2	nehemoth
 1	neighbours
@@ -21767,6 +21805,7 @@
 1	nobody likes me
 2	nobody likes you
 1	nocine
+2	nodes
 2	noise
 45	none
 1	nonexistent
@@ -22035,7 +22074,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-18	open
+21	open
 1	open, sections 
 1	open: an Ancient Apotheosis boss killed by a player drops an orb (
 1	open: far chests hold an Artifact orb (
@@ -22279,8 +22318,9 @@
 2	pat
 2	patch
 1	patch me up
-5	path
+8	path
 2	pathetic
+2	paths
 2	patina
 2	patina_warden
 2	patrols
@@ -22533,7 +22573,7 @@
 1	point that out
 1	pointed_dripstone
 1	pointer
-3	points
+7	points
 12	poison
 1	poison_area
 1	poison_spit_pr
@@ -22910,7 +22950,8 @@
 305	range_type
 4	ranged
 1	ranger
-1	rank
+5	rank
+1	ranks
 1	rapier
 2	rappidCutActive
 1	rappidCutFieldActive
@@ -23155,11 +23196,12 @@
 2	reset_to_idle/leaf_3_effects_0
 1	resident
 1	resident_pos
-1	resolve
+2	resolve
 2	resonant_custodian
 8	respawn
 1	respawned
 2	respawning
+3	respec_
 1	respect
 1	respiration
 2	response
@@ -23869,7 +23911,7 @@
 7	scream
 1	scream/leaf_126_effects_0
 3	scream/leaf_12_effects_0
-2	screen
+3	screen
 1	screen 
 1	screen.groidcinematics.ledger
 1	screen.groidcinematics.ledger.count
@@ -24574,7 +24616,7 @@
 2	slopstrocity_splooge
 2	slopstrocity_step
 2	slopstrocity_topsy_turvy
-6	slot
+7	slot
 1	slots
 3	slow
 1	slow danc
@@ -24996,9 +25038,11 @@
 1	spectral_blink_success
 1	spectral_shift_blacklist
 15	speed
+1	speedShown
 1	speedTenths
 8	spellLevel
 1	spell_resistant_boss
+2	spent
 4	spew
 1	spewer
 2	sphere
@@ -25080,7 +25124,7 @@
 2	spore_blossom
 1	spore_puff
 1	sport
-7	spot
+10	spot
 1	spot 
 1	spotlight
 2	spotter_flare
@@ -25199,7 +25243,7 @@
 1	stass
 2	stat
 1	stat_resetters
-14	state
+19	state
 1	state                     player, dimension, screen, running scene, queue
 1	state FIGHT
 1	statistics
@@ -25511,7 +25555,7 @@
 1	sweetBerryBush
 2	sweet_berries
 2	swell
-7	swift
+8	swift
 1	swift_sneak
 1	swiftcall
 14	swim
@@ -25708,6 +25752,8 @@
 1	takes off
 1	takes to the sky
 1	taking the goal sends the hunter to the noise (mode 
+5	tal_
+1	talents
 2	talk
 1	talk later
 1	talk less
@@ -26785,7 +26831,7 @@
 2	tidy
 1	tidy's
 1	tie dee
-23	tier
+24	tier
 2	tier.
 1	tier1
 1	tier2
@@ -26915,7 +26961,7 @@
 1	tkae
 1	tmrw
 1	tnt_cannon
-26	to
+28	to
 2	to 
 1	to carry him underground and keep him there. Raise if he still spends
 1	to know 
@@ -27502,10 +27548,10 @@
 1	unknown function 
 3	unleash
 1	unloaded
-2	unlock
+5	unlock
 3	unlocked
 2	unlockedWithKey
-3	unlocks
+4	unlocks
 2	unmark
 1	unpin
 7	unquiet
@@ -27608,7 +27654,7 @@
 1	vanishing_curse
 5	variant
 1	variant of 
-7	variants
+9	variants
 2	vars
 12	vector
 1	vegetables/garlic
@@ -28206,7 +28252,7 @@
 1	whr
 1	wht
 1	whts
-5	why
+8	why
 1	why does {k} matter
 2	wick
 1	wid
@@ -28455,7 +28501,7 @@
 1	wusp
 1	wut
 1	wyd
-26	x
+27	x
 4	x 
 1	x..
 2	x.x.x
@@ -28471,6 +28517,7 @@
 1	xd
 1	xes
 2	xo...
+2	xp
 2	xpLevel
 2	xpProgress
 2	xpTotal
@@ -28795,7 +28842,7 @@
 1	{} {}
 1	{}: state {} -> {} at {} (phase {}, hp {})
 1	{}: winded for {} (hp {})
-42	|
+45	|
 1	|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?
 1	|(?:how )?(?:dangerous|safe) is it
 1	|(?:is there |are there |anything |any )(?:dangerous|hostile|bad|scary|deadly)(?: things| mobs| stuff)?
@@ -28804,6 +28851,7 @@
 1	|(?:whats|what is) (?:going on|happening|up) (?:around|near|nearby)(?: me| us| here)?
 1	|(?:whats|what is) (?:in|on) (?:my|the) (?:area|surroundings|vicinity)|my surroundings|(?:describe|tell me about) (?:my|the) (?:area|surroundings))(?: (?:please|now|right now|for me))?
 1	|(?:your )?(?:thoughts|opinions?) (?:on|about) (.+)|how do you (?:see|view|rate) (.+)|(?:rate|judge) (.+?)(?: out of 10| out of ten)?$|how (?:is|was) (.+) in your opinion
+4	|ADDITION
 1	|\\\\b(fucking|fuckin|fucken|fkn|goddamn|damn)\\\\s+(\\\\w+\\\\s+)?(useless|stupid|dumb|trash|garbage|worthless|pathetic|annoying|terrible|awful|idiot|moron|retarded|retard|bitch|loser|failure)\\\\b
 1	|\\\\b(kys|kill yourself|go die|drop dead|go to hell|rot in hell)\\\\b
 1	|\\\\bpiss\\\\s*off\\\\b|\\\\bpissoff\\\\b

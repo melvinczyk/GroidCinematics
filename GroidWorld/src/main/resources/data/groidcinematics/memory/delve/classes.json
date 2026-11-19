@@ -179,6 +179,12 @@
      "attr": "minecraft:generic.movement_speed",
      "op": "multiply_base",
      "v": 0.08
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 4.0
     }
    ],
    "icon": "twisted_wood",
@@ -246,6 +252,12 @@
      "attr": "minecraft:generic.movement_speed",
      "op": "multiply_base",
      "v": 0.04
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 4.0
     }
    ],
    "parent": "ranger",
@@ -843,10 +855,10 @@
    "lean": "Guard",
    "desc": "Anchor and spikes: reflect most hits",
    "kit": {
-    "head": "immersive_armors:heavy_helmet",
-    "chest": "immersive_armors:heavy_chestplate",
-    "legs": "immersive_armors:heavy_leggings",
-    "feet": "immersive_armors:heavy_boots",
+    "head": "immersive_armors:warrior_helmet",
+    "chest": "immersive_armors:warrior_chestplate",
+    "legs": "immersive_armors:warrior_leggings",
+    "feet": "immersive_armors:warrior_boots",
     "offhand": "minecraft:shield",
     "items": [
      "legendary_monsters:anchor_handle",
@@ -1056,8 +1068,8 @@
    "fx": [
     {
      "t": "crit",
-     "chance": 0.2,
-     "v": 2.4
+     "chance": 0.17,
+     "v": 2.2
     },
     {
      "t": "frag_mult",
@@ -1066,6 +1078,12 @@
     {
      "t": "taken_mult",
      "v": 0.15
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 3.0
     }
    ],
    "icon": "emerald_ring",
@@ -1073,7 +1091,7 @@
     {
      "t": "crit",
      "chance": 0.05,
-     "v": 2.4
+     "v": 2.2
     }
    ],
    "branches": [
@@ -1118,12 +1136,18 @@
    "fx": [
     {
      "t": "crit",
-     "chance": 0.25,
-     "v": 3.0
+     "chance": 0.2,
+     "v": 2.8
     },
     {
      "t": "taken_mult",
      "v": 0.2
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 2.0
     }
    ],
    "parent": "gambler",
@@ -1167,6 +1191,12 @@
      "attr": "minecraft:generic.movement_speed",
      "op": "multiply_base",
      "v": 0.05
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 4.0
     }
    ],
    "parent": "gambler",
@@ -1271,6 +1301,12 @@
      "effect": "minecraft:regeneration",
      "dur": 100,
      "amp": 0
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 3.0
     }
    ],
    "parent": "alchemist",
@@ -1315,6 +1351,12 @@
     {
      "t": "heal_mult",
      "v": 0.1
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 4.0
     }
    ],
    "parent": "alchemist",
@@ -1353,6 +1395,12 @@
     {
      "t": "kill_heal",
      "v": 0.5
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 3.0
     }
    ],
    "icon": "summonerscrolls:skeleton_summoner_scroll",
