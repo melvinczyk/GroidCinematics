@@ -3,7 +3,8 @@ A pre-war wash hall: two long acid troughs where the wash water went, scrap-plat
 booths (cinder partitions, benches, lockers) along both side walls, the control gantry up a stair at the north-east with its console of dead lamps; the south-west
 has given way (a radrock cave-in with sulfur and a seep). Light only from uranium, acid and waste: no lanterns."""
 import sys; sys.path.insert(0, 'C:/Users/Nick/Documents/GroidCinematics/.claude/worktrees/delve-dungeons-audit-d39fd6/GroidWorld/tools')
-from hand_kit import *
+sys.path.insert(0, 'C:/Users/Nick/Documents/GroidCinematics/.claude/worktrees/delve-dungeons-audit-d39fd6/GroidWorld/tools/rooms')
+from toxic_kit import *
 OUT = sys.argv[1]
 E, jig, SRC = start("toxic", "flow_court")
 s, f, g = E.s, E.fill, E.g

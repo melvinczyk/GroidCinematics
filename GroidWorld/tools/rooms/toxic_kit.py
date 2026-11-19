@@ -20,3 +20,15 @@ def gate(E, side, c, n, T=None):
         s(x1, 6, c - 2, BST + "[facing=south,half=top]"); s(x1, 6, c + 2, BST + "[facing=north,half=top]"); f(x1, 7, c - 2, x1, 7, c + 2, CH)
 def markers(E, spots):
     for (x, y, z, c) in spots: E.s(x, y, z, c + "_concrete")
+
+# Toxic Caves rule (owner, 2026-11-19): nothing out of an office or a library in a cave: no lecterns, no redstone lamps, no brick stairs, no cauldrons.
+_SWAP = {"minecraft:lectern": (CINL, {"type": "bottom"}), "minecraft:redstone_lamp": (ORE, {}), "minecraft:cauldron": (RBARREL, {"facing": "up"}),
+         "minecraft:stone_brick_stairs": (CINS, None), "minecraft:chest": (BARREL, {"facing": "up"})}
+_hand_finish = finish
+def finish(E, out):
+    for k, (n, p) in list(E.R.b.items()):
+        if n in _SWAP:
+            nn, pp = _SWAP[n]
+            E.R.b[k] = (nn, dict(p) if pp is None else dict(pp))
+            E.R.nbt.pop(k, None)
+    return _hand_finish(E, out)
