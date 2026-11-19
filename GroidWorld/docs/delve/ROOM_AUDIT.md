@@ -226,3 +226,7 @@ rock fell; cave dressing in `magnetic_dress_all.py`. In-game shots still owed. N
 **0.307.0 / 0.308.0**: Archaion (Parade Ground, Stelae Hall, Catacomb Crossing, Keep Gate, Silent Vault; it has no boss files) and Asterion (Bull Ring, Thread Hall, Minos Garden,
 Labyrinth Gate, Hall of Horns; no boss files) by hand, scripts `tools/rooms/archaion_*.py`, `asterion_*.py`. Draugr: only `flow_court` (the Moot Ring) is done; `draugr_kit.py` is
 written. Next: the rest of Draugr (court_b, court_c, entrance, guardian, boss), then Dwemer, Copper, Sanctum, Tomb; then every set's non-arena rooms; in-game shots owed for all.
+
+**0.309.0**: Draugr finished (Moot Ring, Longhouse, Ship Grave, Barrow Mouth, Barrow-Lord's Chamber, Great Barrow) and Dwemer done (Gear Court, Forge Row, Steam Cistern, Gear Gate,
+Automaton Hall, Great Engine), scripts `tools/rooms/draugr_*.py`, `dwemer_*.py`. **Renders of every hand-built room (two cutaway views each)**: `C:/Users/Nick/minecraft-structures/renders/audit/<set>__<room>.png`,
+contact sheets in `.../audit/sheets/`; made by `batch_render.py` (headless MCP renderer, reads `tools/hand_rooms.txt`). Next: Copper, Sanctum, Tomb, then the non-arena rooms; in-game shots owed.

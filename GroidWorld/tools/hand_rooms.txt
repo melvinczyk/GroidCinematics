@@ -16,6 +16,12 @@ draugr/delve/flow_court_b
 draugr/delve/flow_court_c
 draugr/delve/flow_entrance
 draugr/delve/flow_guardian
+dwemer/delve/flow_boss
+dwemer/delve/flow_court
+dwemer/delve/flow_court_b
+dwemer/delve/flow_court_c
+dwemer/delve/flow_entrance
+dwemer/delve/flow_guardian
 frozen/delve/boss_arena
 frozen/delve/boss_arena_b
 frozen/delve/flow_boss
