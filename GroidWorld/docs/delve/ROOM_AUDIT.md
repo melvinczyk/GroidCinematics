@@ -200,7 +200,12 @@ during each room's audit, checking that the corner the game makes is the one the
 | set | arenas rebuilt | rest audited |
 |---|---|---|
 | Stone Labyrinth | flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena, boss_arena_b (8 of 8) | 0 of ~60 ours (wrd_/epic_ ported) |
-| Frozen | flow_court (Exercise Yard), flow_court_b (Question Hall), flow_court_c (Frozen Cistern) (3 of 8) | 0 |
+| Frozen | all 8 arena files by hand: flow_court (Exercise Yard), flow_court_b (Question Hall), flow_court_c (Frozen Cistern), flow_entrance (Intake Hall), flow_guardian (Wardens' Hall), flow_boss (Frozen Chapel), boss_arena + boss_arena_b (Reforged Reservoir, and fallen) | 0 of ~60 ours; no in-game shot yet |
 | Archaion, Asterion, Toxic, Tomb, Copper, Magnetic, Sanctum, Dwemer, Draugr | 0 | 0 |
 
 Not merged into `master` yet: the Stone Labyrinth batch is the first to merge once built and checked in game.
+
+### Order the owner set (2026-11-19, third pass)
+Frozen, Toxic, Magnetic, Archaion (the keep), Asterion, Draugr, Dwemer, then the rest. **Every room gets its own script** in `tools/rooms/<set>_<room>.py`
+(design in the header, built with `hand_kit.py`); a *palette re-skin of one layout across sets was tried and thrown away on 2026-11-19: the owner called it bland.*
+Each room needs its own story and plan, not a template.
