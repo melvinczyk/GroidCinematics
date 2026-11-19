@@ -459,7 +459,7 @@ public final class Delve {
             o.addProperty("family", b.duo() ? String.join(" + ", b.needs()) : b.family());
             o.addProperty("rarity", b.rarity().name().toLowerCase(java.util.Locale.ROOT));
             o.addProperty("desc", seen ? b.desc() : "");
-            o.addProperty("icon", "groidcinematics:rune_" + b.family().toLowerCase(java.util.Locale.ROOT));
+            o.addProperty("icon", "groidcinematics:" + DelveItems.iconOf(b.id(), false, b.family()));
             cx.add(o);
         }
         for (String name : List.of("Shatter", "Overload", "Stasis", "Fester", "Rupture")) {
@@ -891,6 +891,7 @@ public final class Delve {
     private void evolveNow(ServerPlayer p, Classes.Cls cl, int step) {
         String from = step == 0 ? sigItem : (cl.path(evolvePath).size() > 0 ? cl.path(evolvePath).get(step - 1) : "");
         ItemStack evolved = Classes.evolve(p, cl, evolvePath, step, from, mem.has("trial_" + cl.base() + "_2"), rnd);
+        Classes.temper(p, step, mem.has("trial_" + cl.base() + "_2"), rnd);
         if (!evolved.isEmpty()) {
             discover(p, evolved);
             say(p, evolved.getHoverName().getString());
@@ -1879,7 +1880,7 @@ public final class Delve {
         }
         int cost = perk("favour") && freeRerollFloor != floorNo ? 0 : Pact.price(pact, Math.min(40, 10 + 5 * rerolls));
         List<CineNetwork.PickCard> cards = new ArrayList<>();
-        for (Boon b : offer) cards.add(PickCards.boon(b, build.stack(b), DelveItems.rune(b.family())));
+        for (Boon b : offer) cards.add(PickCards.boon(b, build.stack(b), DelveItems.boonIcon(b)));
         openPick(p, "Choose a boon", cards, cost, -1, i -> {
             if (i == -2) {
                 if (fragments < cost) {
@@ -1929,7 +1930,7 @@ public final class Delve {
                 t.append(boonText(d.get(0)));
                 if (frags > 0) t.append(Component.literal("\n+" + frags + " Fragments").withStyle(net.minecraft.ChatFormatting.GOLD));
             }
-            ped(g, spots.get(i), t, DelveItems.rune(sev == 2 ? "Edge" : d.get(0).family()), () -> {
+            ped(g, spots.get(i), t, sev == 2 ? DelveItems.curseIcon(k.id()) : DelveItems.boonIcon(d.get(0)), () -> {
                 build.curses.add(k);
                 if (frags > 0) award(frags, p.position());
                 c.cleared = true;

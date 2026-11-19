@@ -138,8 +138,12 @@ public final class Classes {
                 case "feet" -> EquipmentSlot.FEET;
                 default -> EquipmentSlot.OFFHAND;
             };
-            if (p.getItemBySlot(slot).isEmpty()) p.setItemSlot(slot, s);                    // a piece the run already found in that slot stays; the kit's goes to the pack
-            else give(p, s);
+            ItemStack worn = p.getItemBySlot(slot);
+            if (!worn.isEmpty()) {                                                          // never two sets: whatever stands in the slot goes to the pack, the class's piece is worn
+                p.setItemSlot(slot, ItemStack.EMPTY);
+                give(p, worn);
+            }
+            p.setItemSlot(slot, s);
         }
         boolean first = true;
         for (String i : c.items()) {
@@ -221,6 +225,21 @@ public final class Classes {
             return up;
         }
         return ItemStack.EMPTY;
+    }
+
+    /**
+     * Armour progression: the class's worn kit tempers with its weapon. Each guardian ({@code step} 0, 1, ...) lifts every worn kit piece to a rarer Apotheosis form
+     * (rare, then epic; one rank higher after the class's second trial), so the set a class starts with is the set it ends in.
+     */
+    public static void temper(ServerPlayer p, int step, boolean boost, net.minecraft.util.RandomSource r) {
+        String[] rar = boost ? new String[]{"epic", "mythic"} : new String[]{"rare", "epic"};
+        for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack s = p.getItemBySlot(slot);
+            if (!isKit(s)) continue;
+            ItemStack up = GearPool.affix(s.copy(), rar[Math.min(step, 1)], r);
+            if (up != s) p.setItemSlot(slot, kit(up));
+        }
+        p.inventoryMenu.broadcastChanges();
     }
 
     /** {@code mod:item} or {@code mod:item*count}; empty when not installed. */

@@ -1517,6 +1517,7 @@
 1	/data/groidcinematics/memory/delve/oaths.json
 1	/data/groidcinematics/memory/delve/remembrance.json
 1	/data/groidcinematics/memory/delve/room_meta.json
+1	/data/groidcinematics/memory/delve/rune_icons.json
 1	/data/groidcinematics/memory/delve/talents.json
 1	/data/groidcinematics/memory/hall.json
 1	/delve/
@@ -3302,7 +3303,7 @@
 2	Easy. I've got you.
 1	Eat something. I'd offer, but I can't hold things. Not even a spoon.
 1	Eclipse Slam
-2	Edge
+1	Edge
 1	Edict on the Undead Army
 1	Effect ids that never apply to him, from any source. Defaults to his
 1	EffectBlock
@@ -8352,6 +8353,7 @@
 1	[delve] cannot read oaths.json
 1	[delve] cannot read remembrance.json
 1	[delve] cannot read room_meta.json
+1	[delve] cannot read rune_icons.json
 1	[delve] cannot read talents.json
 1	[delve] cannot read {}
 1	[delve] could not give back {}'s skill tree; trying again
@@ -8857,7 +8859,7 @@
 1	_%s
 9	_0
 2	_1
-7	_2
+8	_2
 6	_3
 1	_5
 3	_a
@@ -11272,7 +11274,7 @@
 2	blangongawildassault
 1	blangoroar
 5	blangtheme
-2	blank
+3	blank
 35	blast
 1	blast_protection
 2	blaze
@@ -11466,7 +11468,7 @@
 2	bookmark
 1	bookmark this
 5	boon
-1	boons
+3	boons
 1	boons.json
 2	boop
 1	boost
@@ -13008,14 +13010,14 @@
 1	curios replace hands 0 @s with cataclysm:blazing_grips
 820	current_animation
 2	current_hp_damage
-8	curse
+9	curse
 1	curse_power
 1	cursed
 1	cursed5_clears
 1	cursed_clears
 1	cursed_locked
 1	cursed_pharaoh
-4	curses
+6	curses
 2	curved
 1	custom
 12	cut
@@ -14575,7 +14577,7 @@
 1	envoyHealthMultiplier
 1	envoyKnockbackResistance
 1	envoySpeedBonus
-13	epic
+15	epic
 1	epic_material
 2	epoch
 1	equality
@@ -16621,7 +16623,7 @@
 1	groidcinematics/memory
 2	groidcinematics/memory/
 1	groidcinematics/specialmobs
-9	groidcinematics:
+10	groidcinematics:
 1	groidcinematics:abyss_watcher
 2	groidcinematics:abyssal_corrupter
 1	groidcinematics:altar_statue
@@ -16929,7 +16931,7 @@
 1	groidcinematics:rhyza_part
 1	groidcinematics:rhyza_tail
 1	groidcinematics:rod_sentry
-2	groidcinematics:rune_
+1	groidcinematics:rune_
 2	groidcinematics:sarcophagus_bearer
 1	groidcinematics:scroll_binder
 1	groidcinematics:seeping
@@ -18118,6 +18120,7 @@
 1	icespikemarkermodel
 2	icicle
 23	icon
+2	icons
 88	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
@@ -21378,7 +21381,7 @@
 1	mysteriousmex21
 2	myth/robotic_voice
 2	myth_automaton
-12	mythic
+13	mythic
 2	mythic_material
 36	n
 1	n unquiet
@@ -22956,7 +22959,7 @@
 2	rappidCutActive
 1	rappidCutFieldActive
 2	rappidCutTimer
-9	rare
+10	rare
 1	rare_material
 1	rarely
 22	rarity
@@ -23702,7 +23705,7 @@
 1	run_start
 3	rune
 3	rune_
-2	rune_blank
+3	rune_blank
 1	rune_burst
 2	rune_carve
 1	rune_normal1
@@ -27273,7 +27276,7 @@
 1	trial1.
 1	trial2.
 1	trial3.
-2	trial_
+3	trial_
 1	trials.json
 2	trials_
 1	trick

@@ -35,7 +35,43 @@ public final class DelveItems {
         reg("fragment_cluster", Rarity.UNCOMMON);
         reg("fragment_hoard", Rarity.RARE);
         for (String k : KEYS) reg("delve_key_" + k, k.equals("mythic") ? Rarity.EPIC : Rarity.UNCOMMON);
-        for (String r : RUNES) reg("rune_" + r, Rarity.UNCOMMON);
+        reg("rune_blank", Rarity.UNCOMMON);
+        for (String n : icons()) reg(n, Rarity.UNCOMMON);                                  // the school emblems and every boon and curse motif (tools/gen_boon_icons.py)
+    }
+
+    private static com.google.gson.JsonObject runeIcons;
+
+    private static synchronized com.google.gson.JsonObject runeIcons() {
+        if (runeIcons == null) {
+            try (var in = DelveItems.class.getResourceAsStream("/data/groidcinematics/memory/delve/rune_icons.json")) {
+                runeIcons = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            } catch (Exception e) {
+                GroidCinematics.LOG.error("[delve] cannot read rune_icons.json", e);
+                runeIcons = new com.google.gson.JsonObject();
+            }
+        }
+        return runeIcons;
+    }
+
+    private static java.util.List<String> icons() {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (runeIcons().has("icons")) for (var e : runeIcons().getAsJsonArray("icons")) out.add(e.getAsString());
+        return out;
+    }
+
+    /** The icon item id (no namespace) of a boon ({@code curse} false) or a curse: its school's stone with the motif of what it does. */
+    public static String iconOf(String id, boolean curse, String family) {
+        var m = runeIcons().has(curse ? "curses" : "boons") ? runeIcons().getAsJsonObject(curse ? "curses" : "boons") : null;
+        if (m != null && m.has(id)) return m.get(id).getAsString();
+        return "rune_" + (family == null ? "blank" : family.toLowerCase(java.util.Locale.ROOT));
+    }
+
+    public static ItemStack boonIcon(Boon b) {
+        return stack(iconOf(b.id(), false, b.family()));
+    }
+
+    public static ItemStack curseIcon(String id) {
+        return stack(iconOf(id, true, "curse"));
     }
 
     private DelveItems() {}

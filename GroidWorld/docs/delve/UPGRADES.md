@@ -56,3 +56,9 @@ their expected damage was +50% against peers' +15-25%. Left for the weapon dump:
 ## Dev
 
 `/groid memory delve classxp <class> <n>` gives class XP; `/groid memory delve echoes <n>`; the Classes tab opens from the pedestal in the first entrance (`delveverbs` plan: `devEntrance(p, 0)`). Tests: `TalentTest`.
+
+## Gear and icons (0.299.0)
+
+- **One kit, set once.** `Kit.give` (the old Warrior-only kit) used to put a leather/iron set on every delve player *before* `Classes.equip`, so the Warrior wore that set and carried the knight set in the pack, and every other class's armour fell into the pack. `Kit.give` now only heals and feeds; `Classes.equip` is the only thing that hands out gear, and a piece already in an armour slot goes to the pack so the class's own is worn.
+- **Armour progression:** the worn kit set tempers with the weapon. Each guardian (`Classes.temper`, called with the weapon's evolution) lifts every worn kit piece to Apotheosis rare, then epic (epic, then mythic after the class's second trial). Start tier 1-2 set, same set at the end of the run, better affixes.
+- **Boon and curse icons** (`tools/gen_boon_icons.py`): each school has its own stone shape, palette and animation (Edge red kite with a sweeping glint, Guard blue bastion that shimmers, Step green hexagon that bobs, Spark amber burst with flickering sparks, Mind violet orb with a turning ring, Tide teal drop with a rising wave, Curse a black thorn ring with climbing wisps), and each boon or curse wears a motif from what it does (sword, star, target, wing, shield, heart, spikes, drop, flame, eye, coin, bolt, spiral, halo, cross, skull, chain). The ids are in `rune_icons.json` (boon id -> item), read by `DelveItems` and the Remembrance codex.
