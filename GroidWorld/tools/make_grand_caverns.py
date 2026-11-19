@@ -418,6 +418,9 @@ def field_hollow_deep(dry=False):
     ruin_hall(c, 70, 70, 14, 12, 7, MX, AC + "scrap_metal_plate", "common", "s")
     ruin_hall(c, 12, 70, 14, 12, 7, MX, AC + "scrap_metal_plate", "rare", "s")
     colonnade(c, 24, 47, 72, 47, 6, 8, AC + "galena_pillar", AC + "galena_spire")
+    tower(c, 47, 14, 4, 14, MX, AC + "scrap_metal_plate", "uncommon")
+    colonnade(c, 22, 47, 22, 80, 6, 9, AC + "galena_pillar", AC + "galena_spire")
+    colonnade(c, 72, 20, 72, 52, 6, 9, AC + "galena_pillar", AC + "galena_spire")
     return GC.finish(c, "field_hollow_deep", dry=dry)
 
 
@@ -496,6 +499,10 @@ def buried_pyramid(dry=False):
     ruin_hall(c, 8, 20, 14, 12, 7, TW, "smooth_sandstone", "uncommon", "e")
     ruin_hall(c, 8, 70, 14, 12, 7, TW, "smooth_sandstone", "common", "e")
     ruin_hall(c, 80, 76, 14, 12, 7, TW, "smooth_sandstone", "rare", "s")
+    colonnade(c, 50, 64, 50, 98, 5, 9, "cut_sandstone_slab" if False else "sandstone_wall", "chiseled_sandstone")
+    colonnade(c, 74, 64, 74, 98, 5, 9, "sandstone_wall", "chiseled_sandstone")
+    tower(c, 92, 56, 4, 14, TW, "smooth_sandstone", "uncommon")
+    c.find(40, 96, "common"); c.find(96, 96, "common")
     return GC.finish(c, "buried_pyramid", dry=dry)
 
 
@@ -529,6 +536,10 @@ def necropolis_steps(dry=False):
     ruin_hall(c, 60, 26, 16, 10, 7, TW, "smooth_sandstone", "uncommon", "s")
     ruin_hall(c, 10, 42, 14, 8, 6, TW, "smooth_sandstone", "common", "s")
     stepped_pyramid(c, 40, 78, 11, 6, TW, "special")
+    tower(c, 84, 12, 4, 14, TW, "smooth_sandstone", "uncommon")
+    colonnade(c, 30, 37, 90, 37, 5, 8, "sandstone_wall", "chiseled_sandstone")
+    colonnade(c, 30, 50, 90, 50, 5, 8, "sandstone_wall", "chiseled_sandstone")
+    c.find(90, 90, "common")
     return GC.finish(c, "necropolis_steps", dry=dry)
 
 
