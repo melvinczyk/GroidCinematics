@@ -115,7 +115,7 @@ public final class Delve {
     private final List<Pick> pickups = new ArrayList<>();
     private final Map<Integer, List<Entity>> signs = new HashMap<>();
     /** Foes that wander the empty rooms between fights (docs/delve/FLOW.md): no doors bar, and each pays Fragments when it falls. */
-    private record Wander(Mob m, int value) {}
+    private record Wander(Mob m, int value, boolean garrison) {}
 
     private final List<Wander> wanderers = new ArrayList<>();
 
@@ -1255,6 +1255,7 @@ public final class Delve {
         c.cleared = true;
         if (c.calm) return;                                                                         // a breather (FloorLife)
         if (c.low.isEmpty()) return;
+        if (c.grand() && c.kind != RoomKind.BOSS) { garrison(p, c); return; }                      // a grand room is full of foes (GRAND_ROOMS.md, 0.297)
         boolean passage = c.kind == RoomKind.PASSAGE;
         if (!passage && c.low.size() > 60 && rnd.nextInt(100) < 18) {                             // a lair (Lair): something sleeps on a find at the room's far side
             BlockPos far = c.low.get(0);
@@ -1269,6 +1270,37 @@ public final class Delve {
         if (rnd.nextInt(100) < (passage ? 15 : 50)) cache(p, c);
     }
 
+    /**
+     * A grand room's garrison (0.297.0): packs of three posted over the room's whole ground, every one at least 22 from the door you came in by, a couple of
+     * elites among them. They hold their post until you come within 24 blocks, then hunt, so the room is cleared pack by pack, never all at once.
+     */
+    private void garrison(ServerPlayer p, Floor.Chamber c) {
+        List<BlockPos> cells = new ArrayList<>(c.low);
+        cells.addAll(c.high);
+        cells.removeIf(b -> b.distSqr(p.blockPosition()) < 22 * 22);
+        if (cells.isEmpty()) return;
+        int packs = Math.min(8, 4 + depth() / 4);
+        int made = 0;
+        for (int k = 0; k < packs; k++) {
+            BlockPos post = cells.get(rnd.nextInt(cells.size()));
+            List<Director.Spawn> pack = new ArrayList<>(director.adds(theme, Math.max(0, depth() - 1), Director.budget(depth(), unquiet) * 0.4, rnd));
+            if (pack.size() > 3) pack = pack.subList(0, 3);
+            for (Director.Spawn sp : pack) {
+                BlockPos at = post.offset(rnd.nextInt(5) - 2, 0, rnd.nextInt(5) - 2);
+                Mob m = Spawner.spawn(level, cells.contains(at) ? at : post, sp, Math.max(0, depth() - 1), null, unquiet, p, director.boost());
+                if (m == null) continue;
+                wanderers.add(new Wander(m, 4 + depth() / 2, true));
+                made++;
+            }
+        }
+        for (int k = 0; k < 2; k++) {
+            Director.Spawn sp = director.hunter(theme, depth(), rnd);
+            Mob m = sp == null ? null : Spawner.spawn(level, cells.get(rnd.nextInt(cells.size())), sp, depth(), null, unquiet, p, director.boost());
+            if (m != null) { wanderers.add(new Wander(m, 12 + depth(), true)); made++; }
+        }
+        if (made > 0) level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_NEARBY_CLOSER, SoundSource.HOSTILE, 0.8f, 0.7f);
+    }
+
     /** A pack that roams: {@code n} foes of the set at the far side of the room, hunting the player, each worth Fragments. */
     private void roam(ServerPlayer p, Floor.Chamber c, int n) {
         List<Director.Spawn> pack = director.adds(theme, depth(), Director.budget(depth(), unquiet) * 0.3, rnd);
@@ -1281,7 +1313,7 @@ public final class Delve {
         for (Director.Spawn sp : pack) {
             Mob m = Spawner.spawn(level, cells.get(rnd.nextInt(cells.size())), sp, depth(), null, unquiet, p, director.boost());
             if (m == null) continue;
-            wanderers.add(new Wander(m, 3 + depth() / 2 + (sp.elite() ? 6 : 0)));
+            wanderers.add(new Wander(m, 3 + depth() / 2 + (sp.elite() ? 6 : 0), false));
             made++;
         }
         if (made > 0) level.playSound(null, p.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.HOSTILE, 0.8f, 0.7f);
@@ -1293,7 +1325,7 @@ public final class Delve {
         for (var it = wanderers.iterator(); it.hasNext(); ) {
             Wander w = it.next();
             if (w.m().isAlive()) {
-                if (age % 40 == 0 && w.m().getTarget() == null) w.m().setTarget(p);
+                if (age % 40 == 0 && w.m().getTarget() == null && (!w.garrison() || w.m().distanceToSqr(p) < 24 * 24)) w.m().setTarget(p);   // a garrison sleeps on its post till you come near
                 continue;
             }
             it.remove();
@@ -2241,9 +2273,13 @@ public final class Delve {
     // ---- what a room holds besides its fight (docs/delve/GRAND_ROOMS.md): finds and hazards, data markers its builder set ----
 
     /** A find waiting to be seen: it rises when the player comes near. */
-    private record Secret(BlockPos at, Shrines.Tier tier, @Nullable Runnable taken) {
+    private record Secret(BlockPos at, Shrines.Tier tier, @Nullable Runnable taken, int mult) {
+        Secret(BlockPos at, Shrines.Tier tier, @Nullable Runnable taken) {
+            this(at, tier, taken, 1);
+        }
+
         Secret(BlockPos at, Shrines.Tier tier) {
-            this(at, tier, null);
+            this(at, tier, null, 1);
         }
     }
 
@@ -2278,15 +2314,16 @@ public final class Delve {
         for (RoomEvents.Mark m : c.events) {
             if (m.kind().equals("hazard") && !c.visitedHazards) hazards.add(new Hazard(m.pos(), m.s("kind", "fumes"), Math.max(2, Math.min(10, m.i("r", 4)))));
             if (m.kind().equals("lair") && !c.visitedHazards) lairs.add(new Lair(m.pos(), Shrines.Tier.of(m.s("tier", "rare")), Math.max(4, Math.min(14, m.i("r", 8)))));
-            if (!finds || !m.kind().equals("find")) continue;
+            if (!finds || !(m.kind().equals("find") || m.kind().equals("spot"))) continue;
             Shrines.Tier t = Shrines.Tier.of(m.s("tier", "common"));
             if (c.grand()) { spots.add(m); continue; }
+            if (m.kind().equals("spot")) continue;
             if (m.i("secret", 0) == 1) secrets.add(new Secret(m.pos(), t));
             else find(m.pos(), t);
         }
         if (finds && c.grand()) hoardSpots(spots);
         c.visitedHazards = true;
-        if (finds) c.events.removeIf(m -> m.kind().equals("find"));
+        if (finds) c.events.removeIf(m -> m.kind().equals("find") || m.kind().equals("spot"));
         if (finds && c.grand() && !c.hunted && c.kind != RoomKind.BOSS && spots.isEmpty()) hunt(c);
         if (finds && !c.grand() && !c.hunted && c.idx > 1 && c.kind != RoomKind.BOSS && c.kind != RoomKind.GUARDIAN && c.low.size() >= 30 && rnd.nextInt(100) < 35) secretCorner(c);
     }
@@ -2295,7 +2332,18 @@ public final class Delve {
      * A grand room's loot sits on the spots its builder set (the room's {@code find} markers: a ledge, a grotto, the crag's top), never at random. Taking every
      * one raises the hoard on the highest spot. Nothing glows: they are found by knowing the room.
      */
-    private void hoardSpots(List<RoomEvents.Mark> spots) {
+    private void hoardSpots(List<RoomEvents.Mark> pool) {
+        if (pool.isEmpty()) return;
+        List<RoomEvents.Mark> all = new ArrayList<>(pool);
+        java.util.Collections.shuffle(all, new java.util.Random(rnd.nextLong()));
+        int want = Math.min(all.size(), 6 + rnd.nextInt(3));                                    // six to eight of the room's many spots, a different set every run
+        List<RoomEvents.Mark> spots = new ArrayList<>();
+        for (RoomEvents.Mark m : all)
+            if (spots.size() < want && spots.stream().allMatch(q -> q.pos().distSqr(m.pos()) >= 12 * 12)) spots.add(m);
+        for (RoomEvents.Mark m : all) if (spots.size() < want && !spots.contains(m)) spots.add(m);
+        List<Shrines.Tier> tiers = new ArrayList<>(List.of(Shrines.Tier.RARE, Shrines.Tier.SPECIAL, Shrines.Tier.RARE, Shrines.Tier.UNCOMMON, Shrines.Tier.UNCOMMON,
+                Shrines.Tier.UNCOMMON, Shrines.Tier.COMMON, Shrines.Tier.COMMON));
+        java.util.Collections.shuffle(tiers, new java.util.Random(rnd.nextLong()));
         int[] left = {spots.size()};
         BlockPos hoard = spots.get(0).pos();
         for (RoomEvents.Mark m : spots) if (m.pos().getY() > hoard.getY()) hoard = m.pos();
@@ -2303,12 +2351,13 @@ public final class Delve {
         Runnable taken = () -> {
             if (--left[0] > 0) return;
             level.playSound(null, top, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1.5f, 1f);
-            find(top, Shrines.Tier.MAJOR);
+            find(top, Shrines.Tier.MAJOR, null, 2);
         };
-        for (RoomEvents.Mark m : spots) {
-            Shrines.Tier t = Shrines.Tier.of(m.s("tier", "common"));
-            if (m.i("secret", 0) == 1) secrets.add(new Secret(m.pos(), t, taken));
-            else find(m.pos(), t, taken);
+        for (int i = 0; i < spots.size(); i++) {
+            RoomEvents.Mark m = spots.get(i);
+            Shrines.Tier t = tiers.get(i);
+            if (m.i("secret", 0) == 1 || rnd.nextInt(100) < 40) secrets.add(new Secret(m.pos(), t, taken, 2));
+            else find(m.pos(), t, taken, 2);
         }
     }
 
@@ -2375,7 +2424,7 @@ public final class Delve {
             }
             it.remove();
             level.playSound(null, s.at(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5f, 0.5f);
-            find(s.at(), s.tier(), s.taken());
+            find(s.at(), s.tier(), s.taken(), s.mult());
             if (!secretKeyGiven && floor.rooms.stream().anyMatch(c -> c.kind == RoomKind.TREASURE && !c.cleared)) {   // the first secret of a floor with a vault keeps its key
                 secretKeyGiven = true;
                 dropKey(Vec3.atCenterOf(s.at()).add(0, 0.5, 0));
@@ -2392,6 +2441,11 @@ public final class Delve {
     }
 
     private void find(BlockPos at, Shrines.Tier t, @Nullable Runnable taken) {
+        find(at, t, taken, 1);
+    }
+
+    /** {@code mult}: 2 for a grand room's spots (twice the Fragments; its hoard also gives a relic). */
+    private void find(BlockPos at, Shrines.Tier t, @Nullable Runnable taken, int mult) {
         int g = ++groups;
         ItemStack icon = switch (t) {
             case COMMON, CHOICE -> DelveItems.fragment(3);
@@ -2405,20 +2459,20 @@ public final class Delve {
             if (p == null) return false;
             Vec3 v = Vec3.atCenterOf(at);
             switch (t) {
-                case COMMON, CHOICE -> award(6 + depth(), v);
-                case UNCOMMON -> award(14 + depth() * 2, v);
+                case COMMON, CHOICE -> award((6 + depth()) * mult, v);
+                case UNCOMMON -> award((14 + depth() * 2) * mult, v);
                 case RARE -> {
-                    award(10 + depth(), v);
+                    award((10 + depth()) * mult, v);
                     gearPick(p, last != null ? last : floor.rooms.get(0), RunLoot.Source.ELITE, () -> { });
                 }
                 case SPECIAL -> {
-                    award(10 + depth(), v);
+                    award((10 + depth()) * mult, v);
                     relicPick(p, () -> { });
                 }
                 case MAJOR -> {
-                    award(25 + depth() * 2, v);
+                    award((25 + depth() * 2) * mult, v);
                     Floor.Chamber c = last != null ? last : floor.rooms.get(0);
-                    draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.VAULT, () -> { }));
+                    draft(p, c, 1, () -> gearPick(p, c, RunLoot.Source.VAULT, () -> { if (mult > 1) relicPick(p, () -> { }); }));
                 }
             }
             if (taken != null) taken.run();
