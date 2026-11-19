@@ -96,12 +96,15 @@ final class Shrines {
     /** What a standing shrine breathes, every half second ({@code age}: the run's ticks). The rarer, the further it is seen. */
     static void breathe(ServerLevel level, BlockPos at, Tier t, int age) {
         double x = at.getX() + 0.5, y = at.getY(), z = at.getZ() + 0.5;
+        boolean near = false;                                                                  // nothing shows from afar: a find is found by looking, not by its glow
+        for (net.minecraft.server.level.ServerPlayer sp : level.players()) if (sp.distanceToSqr(x, y, z) < 36) near = true;
+        if (!near) return;
         switch (t) {
             case CHOICE -> level.sendParticles(ParticleTypes.ENCHANT, x, y + 1.2, z, 3, 0.3, 0.3, 0.3, 0.4);
             case COMMON -> level.sendParticles(ParticleTypes.WAX_ON, x, y + 0.4, z, 2, 0.35, 0.2, 0.35, 0.02);
             case UNCOMMON -> level.sendParticles(dust(0x6CE06C, 1.1f), x, y + 0.3, z, 4, 0.35, 0.5, 0.35, 0);
             case RARE -> {
-                beam(level, x, y, z, dust(0x6FD8FF, 1.3f), 7);
+                
                 level.sendParticles(ParticleTypes.END_ROD, x, y + 1, z, 1, 0.25, 0.3, 0.25, 0.01);
                 if (age % 80 == 0) level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.9f, 1.4f);
             }
@@ -111,7 +114,7 @@ final class Shrines {
                 if (age % 100 == 0) level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.7f, 0.6f);
             }
             case MAJOR -> {
-                beam(level, x, y, z, dust(0xFFD24A, 1.6f), 14);
+                
                 level.sendParticles(ParticleTypes.GLOW, x, y + 0.8, z, 2, 0.4, 0.4, 0.4, 0.01);
                 if (age % 60 == 0) level.playSound(null, at, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 1.0f, 1.3f);
             }

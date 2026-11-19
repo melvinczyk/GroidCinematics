@@ -71,9 +71,7 @@ final class Reliquary {
             t.putString("id", "minecraft:item_display");
             t.put("item", icon.save(new CompoundTag()));
             t.putString("item_display", "fixed");
-            t.putInt("glow_color_override", l.glow);
-            t.put("brightness", light());
-            add(level, s, t, x, y + 1.45, z, true);
+            add(level, s, t, x, y + 1.45, z, false);
         }
         CompoundTag core = block(l.core);
         add(level, s, core, x, y + 0.45, z, false);
@@ -147,7 +145,6 @@ final class Reliquary {
         CompoundTag t = new CompoundTag();
         t.putString("id", "minecraft:block_display");
         t.put("block_state", NbtUtils.writeBlockState(b.defaultBlockState()));
-        t.put("brightness", light());
         return t;
     }
 
