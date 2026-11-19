@@ -59,3 +59,5 @@ copper/delve/flow_court_b
 copper/delve/flow_court_c
 copper/delve/flow_entrance
 copper/delve/flow_guardian
+copper/delve/flow_boss
+copper/delve/boss_arena

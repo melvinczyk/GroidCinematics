@@ -114,7 +114,10 @@ def connect(E, names=("iron_bars", "polished_deepslate_wall")):
 
 
 def finish(E, out):
-    connect(E); shell(E, keep=2); trim_base(E); E.save(out); return out
+    connect(E); shell(E, keep=2); trim_base(E)
+    lk = leaks(E)
+    if lk: seal(E, lambda c: DB)
+    E.save(out); return out
 
 
 def round_hall(E, cx, cz, R, top, floor=PA, roof=DT, wall_top=None):
@@ -141,8 +144,8 @@ def facing_in(cx, cz, x, z):
 
 def panel(E, cx, cz, R, deg, half, y0, y1, blk, fn=None):
     """replace the wall face (cells just outside radius R) within +-half degrees of deg, y0..y1, with blk (or fn(x,y,z,facing))"""
-    for x in range(cx - R - 3, cx + R + 4):
-        for z in range(cz - R - 3, cz + R + 4):
+    for x in range(cx - int(R) - 4, cx + int(R) + 5):
+        for z in range(cz - int(R) - 4, cz + int(R) + 5):
             r = math.hypot(x - cx, z - cz)
             if R < r <= R + 1.2:
                 a = math.degrees(math.atan2(z - cz, x - cx)) % 360
