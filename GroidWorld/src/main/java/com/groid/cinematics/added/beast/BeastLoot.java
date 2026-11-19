@@ -75,6 +75,7 @@ public final class BeastLoot {
         ITEMS.register(modBus);
         modBus.addListener(BeastLoot::tab);
         MinecraftForge.EVENT_BUS.register(BeastLoot.class);
+        MinecraftForge.EVENT_BUS.register(BeastAddon.class);
     }
 
     private static SmithingTemplateItem template(String id) {
@@ -97,10 +98,10 @@ public final class BeastLoot {
 
     // ------------------------------------------------------------------------------------------------------------------------ parts
 
-    /** A part broke (server): it drops into the breaker's hands. No part for a body break, an unknown beast, or a break no player made. */
+    /** A part broke (server): it drops into the breaker's hands. No part for an unknown beast, or a break no player made. */
     static void partBroken(Mob mob, String part, Entity by) {
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (!(by instanceof ServerPlayer player) || id == null || !TABLE.containsKey(id) || Hunt.kind(part) == Hunt.Kind.BODY) return;
+        if (!(by instanceof ServerPlayer player) || id == null || !TABLE.containsKey(id)) return;
         ItemStack s = new ItemStack(PART.get());
         CompoundTag t = s.getOrCreateTag();
         t.putString("beast", id.toString());

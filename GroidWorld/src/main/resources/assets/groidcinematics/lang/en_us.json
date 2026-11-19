@@ -3332,5 +3332,12 @@
   "item.groidcinematics.calamity_upgrade.additions_slot": "Add Artifact material",
   "item.groidcinematics.beast_part": "Beast Part",
   "item.groidcinematics.beast_part.named": "%s %s",
-  "beast_part.broke": "Broke: %s"
+  "beast_part.broke": "Broke: %s",
+  "beast_addon.line": "Beast addon: %s",
+  "beast_addon.crit": "+%s%% crit chance",
+  "beast_addon.health": "+%s max health",
+  "beast_addon.speed": "+%s%% movement speed",
+  "beast_addon.dodge": "+%s%% dodge chance",
+  "beast_addon.taken": "This piece already carries a beast part",
+  "beast_addon.wrong": "That part does not fit this armor piece"
 }
