@@ -280,6 +280,7 @@
 1	 Trophy
 1	 Wisp exchanges
 1	 XP to rank 
+1	 XP, rank 
 1	 You are in the far-out lands.
 1	 You are inside the orb distance: nothing roams here.
 1	 You won't get it at a table: books from loot or trades only.
@@ -544,6 +545,7 @@
 1	 is... a choice.
 1	 isn't anywhere near. 
 2	 item
+1	 items (
 2	 items.
 1	 iterations, closedSet=
 1	 iterations. Closest: 
@@ -633,6 +635,7 @@
 1	 never touched you. I'd clap.
 1	 noai 
 1	 not beat
+1	 not installed) to 
 1	 now (no target, or no such move: 
 1	 now): add force if that is meant
 1	 null mobs from this dimension.
@@ -1805,7 +1808,7 @@
 1	9sweep_mad
 1	9x5
 34	:
-48	: 
+49	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: \\"
@@ -5768,6 +5771,7 @@
 1	Ooh. Proper tools. Please don't hit your thumb. Mine are imaginary.
 1	Opacity of the trace. It sits over the middle of the screen, so this
 1	OpenGL core supports one polygon mode for FRONT_AND_BACK
+1	Opened.
 1	Opening: 
 1	Opens one room set.
 1	Operators only
@@ -8589,7 +8593,7 @@
 1	\\"somemod:true_ender_dragon\\". Always used, even when
 1	\\"twilightforest:naga\\":[{\\"time\\":\\"
 1	\\"},Time:1,Motion:[0.0,0.2,0.0]}
-2	\\\\*
+3	\\\\*
 4	\\\\.
 1	\\\\.$
 1	\\\\.\\\\d{8}-\\\\d{6}\\\\.nbt
@@ -10356,7 +10360,7 @@
 1	attribute.groidcinematics.mech_mmm
 1	attribute.groidcinematics.mech_monstrosity_data
 1	attribute.name.generic.scale
-1	attributes
+2	attributes
 1	attributesetter/entity/
 31	attributeslib
 3	attrs
@@ -11573,7 +11577,7 @@
 2	bounties
 1	bouquet
 1	bout
-15	bow
+16	bow
 1	bow_sub
 1	bows
 8	box
@@ -11893,6 +11897,7 @@
 1	candy
 1	cannot
 1	cannot tell the event type of 
+1	cannot write: 
 1	cannt
 5	cant
 1	cant breathe
@@ -12379,9 +12384,10 @@
 1	clamp
 8	clap
 2	clash_detonation
-4	class
+8	class
 4	class_
 5	classes
+1	classxp
 10	claw
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
@@ -13063,6 +13069,7 @@
 1	damageCaps.enabled
 1	damageMultiplier
 1	damageShift
+1	damageShown
 1	damage_audit.txt
 97	damage_mode
 1	damage_multiplier
@@ -14572,7 +14579,7 @@
 1	epic_material
 2	epoch
 1	equality
-2	equip
+3	equip
 1	equipped
 2	er
 2	erase
@@ -18111,7 +18118,7 @@
 1	icespikemarkermodel
 2	icicle
 23	icon
-86	id
+88	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -18898,6 +18905,8 @@
 1	kings_tree
 1	kiryu
 1	kit
+1	kit_stats.json
+1	kitstats
 3	kk
 3	knee
 8	kneel
@@ -20361,6 +20370,7 @@
 1	maxBeamTime
 1	maxBeamsPerVolley
 1	maxConcurrentFireballs
+1	maxDamage
 1	maxGroup
 3	maxHealth
 2	maxHp
@@ -21096,7 +21106,7 @@
 1	missile_squid_hurt
 1	missile_tail_snaps
 1	missileidle
-1	missing
+2	missing
 1	missing 
 1	missing model file
 1	mist_stag
@@ -21370,7 +21380,7 @@
 2	myth_automaton
 12	mythic
 2	mythic_material
-32	n
+36	n
 1	n unquiet
 2	n:
 1	nThreads
@@ -21381,7 +21391,7 @@
 3	naga
 1	nagging
 5	nah
-115	name
+116	name
 1	named
 55	nameless
 9	nameless2
@@ -23901,7 +23911,7 @@
 7	scream
 1	scream/leaf_126_effects_0
 3	scream/leaf_12_effects_0
-2	screen
+3	screen
 1	screen 
 1	screen.groidcinematics.ledger
 1	screen.groidcinematics.ledger.count
@@ -24606,7 +24616,7 @@
 2	slopstrocity_splooge
 2	slopstrocity_step
 2	slopstrocity_topsy_turvy
-6	slot
+7	slot
 1	slots
 3	slow
 1	slow danc
@@ -25028,6 +25038,7 @@
 1	spectral_blink_success
 1	spectral_shift_blacklist
 15	speed
+1	speedShown
 1	speedTenths
 8	spellLevel
 1	spell_resistant_boss
@@ -28831,7 +28842,7 @@
 1	{} {}
 1	{}: state {} -> {} at {} (phase {}, hp {})
 1	{}: winded for {} (hp {})
-42	|
+45	|
 1	|(?:anything|anyone|anybody|something|someone|stuff|things|any) (?:around|nearby|near|close|out there)(?: me| us| here)?
 1	|(?:how )?(?:dangerous|safe) is it
 1	|(?:is there |are there |anything |any )(?:dangerous|hostile|bad|scary|deadly)(?: things| mobs| stuff)?
@@ -28840,6 +28851,7 @@
 1	|(?:whats|what is) (?:going on|happening|up) (?:around|near|nearby)(?: me| us| here)?
 1	|(?:whats|what is) (?:in|on) (?:my|the) (?:area|surroundings|vicinity)|my surroundings|(?:describe|tell me about) (?:my|the) (?:area|surroundings))(?: (?:please|now|right now|for me))?
 1	|(?:your )?(?:thoughts|opinions?) (?:on|about) (.+)|how do you (?:see|view|rate) (.+)|(?:rate|judge) (.+?)(?: out of 10| out of ten)?$|how (?:is|was) (.+) in your opinion
+4	|ADDITION
 1	|\\\\b(fucking|fuckin|fucken|fkn|goddamn|damn)\\\\s+(\\\\w+\\\\s+)?(useless|stupid|dumb|trash|garbage|worthless|pathetic|annoying|terrible|awful|idiot|moron|retarded|retard|bitch|loser|failure)\\\\b
 1	|\\\\b(kys|kill yourself|go die|drop dead|go to hell|rot in hell)\\\\b
 1	|\\\\bpiss\\\\s*off\\\\b|\\\\bpissoff\\\\b

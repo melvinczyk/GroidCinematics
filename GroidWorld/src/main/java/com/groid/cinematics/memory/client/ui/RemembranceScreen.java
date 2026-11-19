@@ -232,25 +232,25 @@ public class RemembranceScreen extends Screen {
         JsonArray all = v.getAsJsonArray("classes");
         JsonObject cur = find(selectedClass);
         if (cur == null) return;
-        float lx = X + 6, rowH = 17;
+        float lx = X + 6, rowH = 17, lw = 92;
         for (int i = 0; i < all.size(); i++) {                                        // the class list
             JsonObject c = all.get(i).getAsJsonObject();
             float y = top + i * rowH;
-            boolean open = c.get("open").getAsBoolean(), sel = c == cur, hov = over(lx, y, lx + 80, y + rowH - 1);
-            fill(g, lx, y, lx + 80, y + rowH - 1, sel ? PLATE_HI : hov ? PLATE_HI : PLATE, 1);
-            frame(g, lx, y, 80, rowH - 1, 1, sel ? GOLD : SEAM, 1);
+            boolean open = c.get("open").getAsBoolean(), sel = c == cur, hov = over(lx, y, lx + lw, y + rowH - 1);
+            fill(g, lx, y, lx + lw, y + rowH - 1, sel ? PLATE_HI : hov ? PLATE_HI : PLATE, 1);
+            frame(g, lx, y, lw, rowH - 1, 1, sel ? GOLD : SEAM, 1);
             draw(g, c.get("icon").getAsString(), lx + 2, y + 1, 14);
-            text(g, cut(c.get("name").getAsString(), 46), lx + 19, y + 4, open ? (sel ? HOT : ASH) : FAINT, 1);
-            if (open) textR(g, String.valueOf(c.get("rank").getAsInt()), lx + 77, y + 4, c.get("points").getAsInt() > 0 ? GOOD : DIM, 1);
-            else text(g, "x", lx + 70, y + 4, FAINT, 1);
+            text(g, cut(c.get("name").getAsString(), 64), lx + 19, y + 4, open ? (sel ? HOT : ASH) : FAINT, 1);
+            if (open) textR(g, String.valueOf(c.get("rank").getAsInt()), lx + lw - 3, y + 4, c.get("points").getAsInt() > 0 ? GOOD : DIM, 1);
+            else text(g, "x", lx + lw - 10, y + 4, FAINT, 1);
             String id = c.get("id").getAsString();
-            click(lx, y, lx + 80, y + rowH - 1, () -> {
+            click(lx, y, lx + lw, y + rowH - 1, () -> {
                 selectedClass = id;
                 selectedTalent = "";
             });
         }
         // the middle: rank, XP bar and the three paths
-        float mxL = X + 94, mxR = X + W - 114;
+        float mxL = X + 106, mxR = X + W - 114;
         boolean open = cur.get("open").getAsBoolean();
         text(g, cur.get("name").getAsString() + (open ? "  Rank " + cur.get("rank").getAsInt() : "  (locked)"), mxL, top, HOT, 1);
         if (open) {
