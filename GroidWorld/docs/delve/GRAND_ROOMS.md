@@ -236,3 +236,9 @@ more big rooms. Refined: towers in ossuary_hollow and acid_sump, extra loot spot
 ## 0.293.0
 
 Buried Pyramid, Necropolis Steps and Field Hollow Deep gained colonnades and sandstone/galena towers. Blackreach (Dwemer) is owner-approved: do not touch it.
+
+## 0.295.0: entrances and doorways
+
+`make_flow_arenas.py` entrances are flat and mirrored (`mirrored()`: four daises with pillars, lamp posts at the doors, no random patches, no terrace);
+`delve_kit.Room.door` is 3 wide x 4 high (lintel at +5). Only generated rooms got it (entrances, guardian, courts, bosses); the saved ports keep 3 high.
+Door-to-floor audit (2026-11-18): in every set, doorway floor == interior floor in the saved rooms, so no systematic one-block offset there.
