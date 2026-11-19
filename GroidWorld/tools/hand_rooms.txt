@@ -18,3 +18,4 @@ frozen/delve/boss_arena
 frozen/delve/boss_arena_b
 toxic/delve/flow_court
 toxic/delve/flow_court_b
+toxic/delve/flow_court_c
