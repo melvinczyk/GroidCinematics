@@ -11,3 +11,4 @@ stone_labyrinth/delve/boss_arena_b
 frozen/delve/flow_court
 frozen/delve/flow_court_b
 frozen/delve/flow_court_c
+frozen/delve/flow_entrance
