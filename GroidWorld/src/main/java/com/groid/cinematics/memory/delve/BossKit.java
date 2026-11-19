@@ -38,6 +38,9 @@ import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -205,6 +208,7 @@ final class BossKit {
     // ---- moves ----
 
     private void move(ServerPlayer p) {
+        if (devSignatures) com.groid.cinematics.GroidCinematics.LOG.info("[delve] kit move {} t={} sig={} dist={} los={}", v.id(), t, nextSig, (int) mob.distanceTo(p), mob.hasLineOfSight(p));
         List<Encounters.Move> can = new ArrayList<>(known);
         if (can.size() > 1 && last != null) can.remove(last);
         double d = mob.distanceTo(p);
@@ -216,6 +220,13 @@ final class BossKit {
         });
         if (can.isEmpty()) {
             nextMove = t + 20;
+            return;
+        }
+        if (t >= nextSig && SIGNATURES.containsKey(v.id()) && mob.hasLineOfSight(p) && (devSignatures || r.nextFloat() < 0.5f)) {
+            int end = signature(p, dmg());
+            busyUntil = end;
+            nextSig = end + every * 2;
+            nextMove = end + Math.round((every - Math.min(every / 2, depth * 2)) * haste);
             return;
         }
         Encounters.Move m = can.get(r.nextInt(can.size()));
@@ -293,6 +304,163 @@ final class BossKit {
         nextMove = end + Math.round((every - Math.min(every / 2, depth * 2)) * haste);
     }
 
+    // ---- signature moves: one of a variant's own, its set's idea in a shape no other foe uses (docs/delve/ENCOUNTERS.md, "Signatures") ----
+
+    /** variant id: the move's name, said as it starts. */
+    static final Map<String, String> SIGNATURES = Map.ofEntries(
+            Map.entry("rime_executioner", "Icicle Gallows"), Map.entry("tesla_executioner", "Arc Cage"), Map.entry("soul_executioner", "Reaping Tide"),
+            Map.entry("mummified_aptrgangr", "Sandfall Curse"), Map.entry("mossbound_aptrgangr", "Overgrowth"), Map.entry("barrow_aptrgangr", "Barrow Spiral"),
+            Map.entry("barrow_king", "Barrow Spiral"), Map.entry("petrified_gladiator", "Rockfall Spin"), Map.entry("lodestone_gladiator", "Polarity Flip"),
+            Map.entry("sculkbound_gladiator", "Silent Hunt"), Map.entry("brazen_prowler", "Bull Rush"), Map.entry("dwemer_brass_prowler", "Steam Vents"),
+            Map.entry("dwemer_prime_prowler", "Steam Vents"));
+
+    private final List<Map.Entry<Integer, Runnable>> later = new ArrayList<>();
+    private final Map<Strike, Consumer<ServerPlayer>> marks = new HashMap<>();
+    private int nextSig = INTRO + 100;
+
+    private Strike add(Strike s, @Nullable Consumer<ServerPlayer> after) {
+        strikes.add(s);
+        if (after != null) marks.put(s, after);
+        return s;
+    }
+
+    private void at(int tick, Runnable run) {
+        later.add(Map.entry(tick, run));
+    }
+
+    private static Consumer<ServerPlayer> effect(net.minecraft.world.effect.MobEffect e, int ticks, int amp) {
+        return p -> p.addEffect(new MobEffectInstance(e, ticks, amp));
+    }
+
+    private static Vec3 flat(Vec3 v) {
+        Vec3 f = v.multiply(1, 0, 1);
+        return f.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : f.normalize();
+    }
+
+    /** Dev (-Pautoshot=signatures): every move a signature while one is ready. */
+    public static boolean devSignatures;
+
+    private int signature(ServerPlayer p, float dmg) {
+        com.groid.cinematics.GroidCinematics.LOG.info("[delve] signature {} ({})", SIGNATURES.get(v.id()), v.id());
+        host.say(p, SIGNATURES.get(v.id()));
+        level.playSound(null, mob.blockPosition(), fx.charge(), SoundSource.HOSTILE, 2f, 0.6f);
+        Vec3 me = mob.position(), you = p.position();
+        switch (v.id()) {
+            case "rime_executioner" -> {         // a cross of icicles falls along both axes through you, arm by arm outward; each leaves rime that slows
+                for (int i = 0; i < 5; i++)
+                    for (Vec3 d : new Vec3[]{new Vec3(1, 0, 0), new Vec3(-1, 0, 0), new Vec3(0, 0, 1), new Vec3(0, 0, -1)}) {
+                        if (i == 0 && d.x < 0) continue;
+                        if (i == 0 && d.z != 0) continue;
+                        Vec3 at = you.add(d.scale(i * 2.2));
+                        add(new Strike(Shape.CIRCLE, at, null, 1.3, t + i * 5, t + 26 + i * 5, t + 26 + i * 5, dmg * 0.8f, 0.2),
+                                effect(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+                        if (i % 2 == 0) field(at, 1.2, 26 + i * 5, 100, dmg * 0.15f);
+                    }
+                return t + 56;
+            }
+            case "tesla_executioner" -> {        // four arcs close a square round you; one gap (the side away from it) stays open a moment longer
+                Vec3 f = flat(you.subtract(me)), s = new Vec3(-f.z, 0, f.x);
+                Vec3[] k = {you.add(f.scale(3.5)).add(s.scale(3.5)), you.add(f.scale(3.5)).add(s.scale(-3.5)), you.add(f.scale(-3.5)).add(s.scale(-3.5)),
+                        you.add(f.scale(-3.5)).add(s.scale(3.5))};
+                for (int i = 0; i < 4; i++) {
+                    int arm = t + (i == 0 ? 44 : 28);
+                    add(new Strike(Shape.LINE, k[i], k[(i + 1) % 4], 1.1, t, arm, arm, dmg, 0.4), effect(MobEffects.MOVEMENT_SLOWDOWN, 30, 4));
+                }
+                add(new Strike(Shape.CIRCLE, you, null, 2.2, t + 10, t + 48, t + 48, dmg * 1.3f, 0.8), null);    // then the cage's heart: get out the far side
+                return t + 52;
+            }
+            case "soul_executioner" -> {         // three soul rings roll out from it in quick time; each one that finds you feeds it
+                for (int i = 0; i < 3; i++)
+                    add(new Strike(Shape.RING, me, null, 12, t + i * 14, t + 34 + i * 14, t + 34 + i * 14, dmg * 0.7f, 0.4), q -> mob.heal(mob.getMaxHealth() * 0.03f));
+                return t + 66;
+            }
+            case "mummified_aptrgangr" -> {      // sand pours in a ring round you, then the middle caves: be on the ring's far side once it has fallen
+                for (int i = 0; i < 6; i++) {
+                    double a = i * Math.PI / 3;
+                    add(new Strike(Shape.CIRCLE, you.add(Math.cos(a) * 4, 0, Math.sin(a) * 4), null, 1.6, t, t + 24, t + 24, dmg * 0.6f, 0.3), null);
+                }
+                add(new Strike(Shape.CIRCLE, you, null, 3.6, t + 10, t + 48, t + 48, dmg * 1.2f, 0.5),
+                        q -> { q.addEffect(new MobEffectInstance(MobEffects.HUNGER, 120, 1)); q.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0)); });
+                return t + 52;
+            }
+            case "mossbound_aptrgangr" -> {      // roots tear up the floor from it to you, patch by patch; they hold whoever stands in them
+                Vec3 d = flat(you.subtract(me));
+                double len = Math.min(16, me.distanceTo(you) + 3);
+                for (double s = 1.5; s <= len; s += 2.2) {
+                    int at = (int) (s * 1.6);
+                    field(me.add(d.scale(s)), 1.5, 14 + at, 120, dmg * 0.2f);
+                    add(new Strike(Shape.CIRCLE, me.add(d.scale(s)), null, 1.5, t + at, t + 14 + at, t + 14 + at, dmg * 0.5f, 0),
+                            effect(MobEffects.MOVEMENT_SLOWDOWN, 50, 5));
+                }
+                return t + 40;
+            }
+            case "barrow_aptrgangr", "barrow_king" -> {   // grave-frost wheels in on you: eight barrow marks spiralling inward, the last on you
+                for (int i = 0; i < 8; i++) {
+                    double a = i * 0.9, rad = 7.5 - i * 0.9;
+                    add(new Strike(Shape.CIRCLE, you.add(Math.cos(a) * rad, 0, Math.sin(a) * rad), null, 1.6, t + i * 4, t + 22 + i * 4, t + 22 + i * 4, dmg * 0.75f, 0.3),
+                            effect(MobEffects.WEAKNESS, 80, 0));
+                }
+                return t + 56;
+            }
+            case "petrified_gladiator" -> {      // it spins with the greatsword out: three stone shock rings at three reaches; stand between them
+                mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 9, false, false));
+                add(new Strike(Shape.CIRCLE, me, null, 3.5, t, t + 22, t + 22, dmg * 1.2f, 1.0), null);
+                add(new Strike(Shape.RING, me, null, 8, t + 12, t + 34, t + 34, dmg, 0.6), null);
+                add(new Strike(Shape.RING, me, null, 13, t + 24, t + 46, t + 46, dmg, 0.6), null);
+                return t + 50;
+            }
+            case "lodestone_gladiator" -> {      // north pole: it drags you in; south: it throws you clear and lances where you will land
+                pullAt = t + 20;
+                at(t + 34, () -> {
+                    if (mob.distanceToSqr(p) < 64) {
+                        Vec3 push = flat(p.position().subtract(mob.position())).scale(1.6).add(0, 0.55, 0);
+                        p.setDeltaMovement(push);
+                        p.hurtMarked = true;
+                        Vec3 land = p.position().add(flat(push).scale(6));
+                        add(new Strike(Shape.CIRCLE, land, null, 2.4, t, t + 18, t + 18, dmg, 0.4), null);
+                    }
+                    burst(mob.position(), 4, 40);
+                });
+                return t + 56;
+            }
+            case "sculkbound_gladiator" -> {     // it shrieks: your sight goes dark, and three blows fall where you WERE, a beat behind you
+                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
+                for (int i = 0; i < 4; i++) {
+                    int k = i;
+                    at(t + 10 + i * 14, () -> add(new Strike(Shape.CIRCLE, p.position(), null, 2.0, t, t + 16, t + 16, dmg * (k == 3 ? 1.3f : 0.8f), 0.4), null));
+                }
+                return t + 76;
+            }
+            case "brazen_prowler" -> {           // three charges, each aimed afresh where you stand as the last one ends
+                for (int i = 0; i < 3; i++)
+                    at(t + i * 22, () -> {
+                        Vec3 a = mob.position(), to = p.position().add(flat(p.position().subtract(a)).scale(3));
+                        add(new Strike(Shape.LINE, a, to, 1.6, t, t + 16, t + 16, dmg, 1.0), null);
+                        chargeAt = t + 14;
+                        chargeTo = to;
+                    });
+                return t + 70;
+            }
+            case "dwemer_brass_prowler", "dwemer_prime_prowler" -> {   // vents blow in a ring round it while four jets fire outward on the diagonals, then square
+                for (int i = 0; i < 8; i++) {
+                    double a = i * Math.PI / 4;
+                    field(me.add(Math.cos(a) * 5, 0, Math.sin(a) * 5), 1.8, 20, 140, dmg * 0.25f);
+                }
+                for (int w = 0; w < 2; w++)
+                    for (int i = 0; i < 4; i++) {
+                        double a = i * Math.PI / 2 + (w == 0 ? Math.PI / 4 : 0);
+                        Vec3 d = new Vec3(Math.cos(a), 0, Math.sin(a));
+                        add(new Strike(Shape.LINE, me, me.add(d.scale(14)), 1.2, t + w * 22, t + 24 + w * 22, t + 24 + w * 22, dmg, 0.6),
+                                q -> q.setRemainingFireTicks(60));
+                    }
+                return t + 50;
+            }
+            default -> {
+                return t + 20;
+            }
+        }
+    }
+
     private int pullAt = -1, chargeAt = -1;
     @Nullable private Vec3 chargeTo;
 
@@ -315,6 +483,13 @@ final class BossKit {
     // ---- blows landing ----
 
     private void strikes(ServerPlayer p) {
+        for (Iterator<Map.Entry<Integer, Runnable>> it = later.iterator(); it.hasNext(); ) {
+            Map.Entry<Integer, Runnable> e = it.next();
+            if (t >= e.getKey()) {
+                it.remove();
+                e.getValue().run();
+            }
+        }
         if (pullAt >= 0 && t >= pullAt) {
             pullAt = -1;
             if (mob.distanceToSqr(p) < 324 && mob.hasLineOfSight(p)) {
@@ -338,6 +513,7 @@ final class BossKit {
             if (t > s.until()) {
                 it.remove();
                 hit.remove(s);
+                marks.remove(s);
                 continue;
             }
             if (t < s.from()) continue;
@@ -444,6 +620,8 @@ final class BossKit {
         if (p.isCreative() || p.isSpectator()) return;
         p.hurt(source(), s.dmg());
         fx.bite(p, 1f);
+        Consumer<ServerPlayer> after = marks.get(s);
+        if (after != null) after.accept(p);
         if (s.knock() > 0) {
             Vec3 away = p.position().subtract(from).multiply(1, 0, 1);
             if (away.lengthSqr() < 1e-3) away = new Vec3(r.nextGaussian(), 0, r.nextGaussian());
