@@ -258,7 +258,7 @@ Order of work after sign-off (each its own branch, `master` after each):
 6. **Names**: "Crypt Keeper", the Descents, "mastered".
 7. **Existing Pact progress**: keep what is earned (recommended) or reset.
 8. **The hub** (section 10): the layout, the galleries' groups, the pedestal design and the Portal's place are for approval before building.
-9. **The Portal's pick**: uniform among all dungeons you own, or **weighted towards the ones you have not beaten** so discovery is not buried (recommended: 60% of the weight on unbeaten ones while any exist)? And at which Descent does a pick land on an attuned dungeon: your highest, or Descent 1?
+9. **The Portal's pick (decided 2026-11-19): 60% of the weight on dungeons you have not beaten** (split evenly among them) **while any exist**, the other 40% on the ones you have (completed ones included). Still open: at which Descent a pick lands on an attuned dungeon, your highest or Descent 1.
 10. **Facets**: confirmed to stay beside the Influences? (Assumed.)
 11. **Influence tuning**: are Scorched and Void-touched the right flavours, and should the Overworld's Plain get a small flavour of its own?
 
