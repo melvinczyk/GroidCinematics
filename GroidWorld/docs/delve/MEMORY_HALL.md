@@ -211,7 +211,7 @@ Code: `memory/Duel.java` (rules, boss fix, clamp, summons), `memory/DuelMath.jav
 - **Handcrafted (the mods ship none we have), second pass:** `tools/memory_hall/handcrafted.py` (stdlib structure writer `canvas.py`): each its own architecture in two or three materials laid in bands, rings and grids, never random speckle: Draugr barrel-vault crypt (dragon ribs, skull), Tide cruciform Reliquary, Skarrn round timber lodge, Ice Colossus Glacier Cathedral, Sand Maw columned hypostyle, Deep Mother octagonal sanctum, Ember Heart terraced foundry caldera, Trap Crown hollow stump. Props stay off the player/boss spots.
 - `tools/memory_hall/audit.py`: flood-fills each arena from its start (area, roof, leaks). Its soft-block list calls snow/grass blocks soft, so ice and swamp domes over-report leaks.
 
-## 0.311.0: the hub (2026-11-19): one block per altar, a portal for the dungeons
+## 0.312.0: the hub (2026-11-19): one block per altar, a portal for the dungeons
 
 The hall is the schematic's own, untouched: only single blocks were placed (`tools/memory_hall/hub2.py`, reads the pristine `hall.nbt` and `hall.json` from `origin/master`, so a rerun never stacks). No altar may narrow a path or a stair: each block is tried against the hall's walking map (`sites.py`) and refused if it costs a standing cell or puts any cell more than 2 steps farther from the Flame.
 

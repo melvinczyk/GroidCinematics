@@ -67,6 +67,12 @@ Registered in Claude Code (`~/.claude.json`, server `minecraft-structure`, `pyth
 - `lint`: chain open above, lantern hanging from air or floating, floating carpets/candles/pots/plants, pressure plates, fences/walls/bars
   connecting to air or not joined to a neighbour, doorway blocked within 3 of a jigsaw, leaks. `python tools/hand_room.py set <set>` lints
   a whole set (the 2026-11-19 run: 93 Stone Labyrinth files, 21 clean; similar elsewhere; Dwemer 1 of 26 clean).
+  **Stair shapes**: for every stair, `lint` works out the shape the game itself would give it from its neighbours (`H.stair_shape`, a
+  copy of `StairBlock.getStairsShape` 1.20.1: straight, inner_left/right, outer_left/right) and reports `stair shape (has -> game makes)`
+  when the written shape differs. Rooms are placed with no shape updates (Floor.java flag 2; `placeInWorld` only updates the template's
+  outer edge), so a stair written `straight` in a bend stays straight in game. Fix each by deciding what the design wants: a cornice or a
+  dome ring bending round a corner takes the game's corner (`pr["shape"] = H.stair_shape(E, x, y, z)`); a stair meant to stand alone next
+  to another stair (an armrest beside a seat) becomes another block (a slab, a full block) so no corner forms.
   False positives: leaves on a pillar's side, the stair tops of broken columns.
 - `cut <room> <out> [--near ne|sw] [--top Y]`: cutaway copy for the MCP render.
 
@@ -130,6 +136,100 @@ generator never loses hand work. `GROID_REGEN_HAND=1` overrides it (use only to 
 - An "outside air" flood from the box edges got into the room through a hole and deleted the room's own air; `trim_base` then dropped floor
   under it. Repair: restore air from the room's designed volumes, then `seal` the real holes. Run `leaks` before any flood.
 - `Room.write` on Windows rewriting a .py with CRLF: edit tools with the Edit tool, not `open(...,"w")`.
+
+## 4b. The build-script workflow, exactly as done (Frozen, 2026-11-19)
+
+This is the procedure that produced every Frozen arena now on master (0.311.0). Follow it step by step for each remaining room.
+
+### Step 0: set up
+- Work on the audit branch (`claude/delve-dungeons-audit-0efc19`, or a new `claude/<task>` from `origin/master`). `git fetch` and merge
+  `origin/master` first: other sessions change rooms too.
+- Load the structure MCP tools (`ToolSearch` "select:mcp__minecraft-structure__open_structure,mcp__minecraft-structure__render,
+  mcp__minecraft-structure__render_layer").
+- Scratch work goes in the session's scratchpad (`<scratch>/w/`); only finished rooms and their build scripts go in the repo.
+
+### Step 1: get the room's template (only its jigsaws, size and floor row are kept)
+- Take the file **from before any earlier hand pass** you are replacing:
+  `git show 07d331048:GroidWorld/src/main/resources/data/groidcinematics/structures/<set>/delve/<room>.nbt > <scratch>/w/o_<room>.nbt`
+  (07d331048 = 0.302.0, before the parallel session's pass). For a room never touched, the file on master is the template.
+- Print its size, its jigsaws (position, `orientation`, the `name`/`target`/`pool` NBT) and the air extents per layer:
+  `E = H.Ed(path)`, `E.R.sx, E.R.sy, E.R.sz`, `[(p, E.R.b[p][1]) for p, (n, _) in E.R.b.items() if n.endswith("jigsaw")]`.
+  `E.R.nbt[p]` is a tagged tuple `(10, {...})`: read it with `str()` or `[1]`, not `.get`.
+- `render_layer` the floor layer (y=2) and a mid layer to see the doors. The old layout is thrown away; the door floor is the jigsaw's row.
+
+### Step 2: write the room's story before any block
+One paragraph, in the build script's docstring: what the place was, what happened to it, one thing per corner or bay. Examples: Intake
+Hall (each corner one step of intake), Wardens' Hall (where the guardian holds court; one chandelier fallen), Frozen Chapel (the glacier
+came through the altar window), Binding Hall (twelve chains held one prisoner; he broke free). Every court in a set must be a different
+kind of place (yard, interrogation hall, cistern...); the entrance, guardian and boss rooms tell the floor's arrival, lair and heart.
+
+### Step 3: the build script, `tools/hand_builds/<set>_<room>.py`
+One script per room, run from `GroidWorld/` as `python tools/hand_builds/<set>_<room>.py <template.nbt> <out.nbt> [b]`. It is the record
+of every coordinate chosen; rerunning it rebuilds the room exactly. Write it as a file (the Write tool), never as a shell heredoc. Its
+sections, in this order (`frozen_flow_guardian.py` is a complete example):
+1. **Keep the jigsaws, clear the rest**: `jig = {p: (R.b[p], R.nbt.get(p)) ...}`, `R.b.clear(); R.nbt.clear()`. Put the jigsaws back
+   *after* the gates are cut (item 4), so nothing paves over them.
+2. **The shell**: for each column inside, the floor block at y=1, air up to the ceiling, the roof above; walls exactly **two cells** thick
+   round the open cells and nothing beyond (cells outside stay absent = never placed). Shaped rooms (apse, round hall, vault) first build
+   `open_cells[(x, z)] = ceiling height` from the plan (a circle, a curve `top(x)`), then wrap every open cell's neighbours within 2 in
+   wall up to that ceiling + 2.
+3. **Wall composition**: a frost line (the set's weathered brick) at the wall foot whose height changes bay by bay (a short list of
+   heights indexed by `i // bay_width`, never one band); pilasters (`cataclysm:stone_pillar`, chiseled capital) on the lines that answer
+   the piers and ribs; one or two bays with a story (a niche with a chained skeleton, a warders' alcove, snow through a crack).
+4. **Gates**: 3 wide, 4-5 high, floor = the jigsaw row. Cut the corridor to the box edge, then **jambs and a lintel out to the box edge**
+   (x=0, z=0, z=max too), or the corridor's sides are open to outside and `leaks` reports them. Frame the inner mouth with chiseled
+   pilasters and a row of upside-down stairs as the head; a raised portcullis (iron bars) in the wall above on the main gate.
+5. **Structure**: piers (pillar block, chiseled capital), ribs or beams under the roof on the pier lines (`stone_pillar[axis=x|z]`),
+   haunches (upside-down stairs facing the pier) where ribs meet piers. Big arenas: a nave on arcades with low aisles (an aisle roof at
+   y~9 and a clerestory wall over each arcade line up to the nave roof, so no air touches absent cells), a domed round hall, a vaulted
+   cistern. Vaults: ceiling height as a function of position, the steps smoothed with upside-down stairs, then the stair-shape pass.
+6. **The story pieces**, each in its own commented block, cell by cell: cages, a fallen chandelier under its snapped chain, a dais one
+   step up (arenas keep one fighting floor: one step only), the warden's seat, braziers in black-steel cages, desks, racks (fences under
+   trapdoor shelves), pews, graves, confessionals, a fallen pillar as drums across the floor, a split binding post.
+7. **The set's nature, by hand** (Frozen: the glacier). A breach in one wall turned to packed ice up to the roof, and the ice inside as a
+   **dict of (x, z) -> top height written out by hand** with lumps, dips and outliers. Never `top = a - b * distance` (it comes out as a
+   stepped pyramid). Blue ice only as one or two veins (a fixed band of z, the cells under a cascade), never `(x+y+z) % n` (a
+   checkerboard). Snow layers on a few tops and in the lee of things, chosen cells or a sparse rule like `(x*7 + z*3) % 11 == 0` (a `% 3`
+   rule speckles a whole slope white). Icicles (`cataclysm:pointed_icicle[thickness=tip,vertical_direction=down,waterlogged=false]`) only
+   under a solid cell: search down from the roof for the first air below a block.
+8. **Light**: soul lanterns on chains that end on a beam, rib or roof block; pick lantern spots on the rib lines so the chain has
+   something to hang from (`lint` reports a chain open above).
+9. **Spawn markers**: the eight concretes on open floor one above the floor row (`white` x2, `light_gray` x2, `black`, `gray`, `cyan`,
+   `yellow`), spread over the fighting floor, never in props or ice.
+10. **Joins**: a last pass sets every fence and bars cell's `north/south/east/west` from what is really next to it (true for another
+    fence or bars, or a full block: bricks, tiles, pillars, ice, planks, concrete), `waterlogged=false`.
+11. **Stair shapes**: in vaults and domes, a pass setting `shape = H.stair_shape(E, x, y, z)` on the ring stairs only (chosen by y).
+12. `E.save(out)`.
+A variant (`boss_arena_b`) is the same script with a flag: every coordinate mirrored (`mx(x) = size - 1 - x`), east/west facings swapped,
+plus the variant's own story (a quarter of the dome down as a slope of rubble and ice, the glacier further in).
+
+### Step 4: check, look, fix, repeat
+- `python tools/hand_room.py lint <scratch>/w/<out>.nbt` must print `ok`: no open chains, nothing floating, no pressure plates,
+  fences and bars joined, doorways clear, no leaks, no stair the game would reshape.
+- `python tools/hand_room.py cut <out> <cut> --near ne --pad 3 --top <just under the roof>`, and the same with `--near sw`; open each in
+  the MCP and `render` with `view="ne"` and `view="sw"` respectively (`scale` 20-26 for a 29-45 room, 11-12 for 75-81). Raise `--pad`
+  past the wall thickness or the near walls hide the room.
+- Look at the render as the owner would and fix what reads as generated. In this pass that was: a checkerboard glacier, a stepped-pyramid
+  ice mound (twice), snow speckled over a whole slope, striped rubble from a `% 3` rule, a chapel's aisles too empty (graves, a toppled
+  statue, stacked pews added). Edit the script, rerun, lint, render again until it reads as a place.
+
+### Step 5: install, record, commit
+- `cp <scratch>/w/<out>.nbt src/main/resources/data/groidcinematics/structures/<set>/delve/<room>.nbt`; make sure the room is listed
+  in `tools/hand_rooms.txt` (the lock).
+- Write the room into section 6 or 9 here: its name, story and parts.
+- Commit the .nbt and its script together: `Delve audit: <Set> <Room Name> redone by hand (<parts>)`.
+
+### Step 6: merge per set (the owner's choice)
+When every arena of a set is done: `git fetch`, read `origin/master`'s `mod_version` and bump past it in the root `gradle.properties`,
+`./gradlew build` from the repo root, commit `Version <v>: ...`. Master is checked out in another folder, so merge detached:
+`git switch --detach origin/master && git merge --no-ff <branch> -m "Merge delve room audit <v> (...)" && git push origin HEAD:master`,
+then `git tag -a v<v> -m "Groid Cinematics <v>" && git push origin v<v>`, `git switch <branch>`, fast-forward it to `origin/master`.
+Still owed for every set: an in-game shot of each room through the agent bridge (section 3).
+
+### Mistakes in this pass
+- A parallel session's pass (bookshelves set in outer walls, flat brick boxes, no story) had to be redone. Always start from the pre-pass
+  template and this method, never from another pass's output.
+- Shell heredocs containing an apostrophe broke the command: build scripts and doc edits go through the Write and Edit tools.
 
 ## 5. References (what to study, where)
 
@@ -227,6 +327,20 @@ rock fell; cave dressing in `magnetic_dress_all.py`. In-game shots still owed. N
 Labyrinth Gate, Hall of Horns; no boss files) by hand, scripts `tools/rooms/archaion_*.py`, `asterion_*.py`. Draugr: only `flow_court` (the Moot Ring) is done; `draugr_kit.py` is
 written. Next: the rest of Draugr (court_b, court_c, entrance, guardian, boss), then Dwemer, Copper, Sanctum, Tomb; then every set's non-arena rooms; in-game shots owed for all.
 
-**0.309.0**: Draugr finished (Moot Ring, Longhouse, Ship Grave, Barrow Mouth, Barrow-Lord's Chamber, Great Barrow) and Dwemer done (Gear Court, Forge Row, Steam Cistern, Gear Gate,
-Automaton Hall, Great Engine), scripts `tools/rooms/draugr_*.py`, `dwemer_*.py`. **Renders of every hand-built room (two cutaway views each)**: `C:/Users/Nick/minecraft-structures/renders/audit/<set>__<room>.png`,
-contact sheets in `.../audit/sheets/`; made by `batch_render.py` (headless MCP renderer, reads `tools/hand_rooms.txt`). Next: Copper, Sanctum, Tomb, then the non-arena rooms; in-game shots owed.
+## 9. Redo of the other session's arenas (2026-11-19)
+
+The owner did not like a parallel session's hand pass over 33 arena files (Frozen except the Exercise Yard; Toxic, Magnetic, Archaion,
+Asterion; Draugr's flow_court): bookshelves set into outer walls, flat brick boxes, no story. Each is being rebuilt again by this method,
+from the room's template before that pass (`git show 07d331048:<path>` keeps the jigsaws). Each rebuild's script is kept in
+`tools/hand_builds/<set>_<room>.py` so the coordinates chosen are on record. Done: Frozen flow_court_b (Question Hall), flow_court_c
+(Frozen Cistern: a pillared cistern whose lake froze, a fallen pillar in drums, a well chain to a frozen bucket, the north inlet frozen
+mid-fall, the glacier through the east wall). Then the rest of Frozen: flow_entrance (Intake Hall: four gates under a cross vault, the warders' counter round a caged fire, a
+corner for each step of intake: holding pen, shackling bench and anvil, the wash with a frozen trough, confiscated belongings under a
+cracked vault), flow_guardian (Wardens' Hall: a tall nave on two arcades with low aisles, the warden's seat on a one-step dais with
+caged braziers, one chandelier hanging and one fallen, the armoury aisle, the long-table aisle crushed by the glacier), flow_boss
+(Frozen Chapel: a vaulted nave, an apse up one step whose window the glacier came through as a frozen cascade onto the altar, pews
+only at the back, a fallen vault bay, graves in the west aisle, confessionals and a toppled saint in the east), boss_arena/_b (the
+Binding Hall: a domed round hall, twelve piers whose chains held one prisoner to a centre post, the post split and the chains
+snapped, two piers torn down, the glacier at the north-west with the guard frozen in it; _b mirrored, a quarter of the dome down).
+The dome's ring of stairs takes the game's corner shapes (`H.stair_shape`) so the bends join. Left: Toxic, Magnetic, Archaion,
+Asterion, Draugr flow_court.
