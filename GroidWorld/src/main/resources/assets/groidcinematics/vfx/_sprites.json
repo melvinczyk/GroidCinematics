@@ -71,5 +71,7 @@
  "gem_blood_mist": 5,
  "gem_leaf": 4,
  "gem_blood_drop": 5,
- "gem_petal": 2
+ "gem_petal": 2,
+ "beast_blood_splat": 7,
+ "beast_blood_drop": 1
 }

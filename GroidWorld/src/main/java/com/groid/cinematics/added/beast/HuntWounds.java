@@ -125,7 +125,7 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
 
     /**
      * Hand-drawn marks: {@code X} the open wound's dark core, {@code x} raw flesh, {@code o} the bruised rim (the skin darkened), {@code c} a crack
-     * (near black, for a broken part).
+     * (dark red, for a broken part).
      */
     private static final String[][] CUTS = {
             {"..o", ".xo", "Xx.", "x.."},                       // a stab, angled
@@ -154,6 +154,8 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
         n = Math.min(n, 90);
         Random rnd = new Random(part * 7919L + 104729L);
         int br = (blood >> 16) & 255, bg = (blood >> 8) & 255, bb = blood & 255;
+        // a wound is red: a beast's own dark or black blood is pulled toward red so it never reads as black
+        br = (br * 35 + 190 * 65) / 100; bg = bg * 35 / 100 + 14; bb = bb * 35 / 100 + 18;
         for (int i = 0; i < n; i++) {
             int[] r = pick(rects, rnd, area);
             String[] cut = CUTS[rnd.nextInt(CUTS.length)];
@@ -195,10 +197,10 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
                 int sr = s & 255, sg = (s >> 8) & 255, sb = (s >> 16) & 255;
                 int r, g, b, a;
                 switch (ch) {
-                    case 'X' -> { r = br * 45 / 100; g = bg * 35 / 100; b = bb * 35 / 100; a = deep ? 240 : 200; }
+                    case 'X' -> { r = br * 75 / 100; g = bg * 60 / 100; b = bb * 60 / 100; a = deep ? 245 : 210; }
                     case 'x' -> { r = (br * 7 + sr * 3) / 10; g = (bg * 7 + sg * 3) / 10; b = (bb * 7 + sb * 3) / 10; a = deep ? 225 : 170; }
                     case 'o' -> { r = sr * 50 / 100; g = sg * 45 / 100; b = sb * 45 / 100; a = deep ? 150 : 100; }
-                    default -> { r = sr * 15 / 100; g = sg * 15 / 100; b = sb * 15 / 100; a = 235; }   // a crack
+                    default -> { r = br * 55 / 100 + sr * 8 / 100; g = bg * 40 / 100; b = bb * 40 / 100; a = 235; }   // a crack: dried dark blood, still red
                 }
                 int prev = out.getPixelRGBA(x, y);
                 if (((prev >>> 24) & 255) >= a) continue;   // the deeper mark wins

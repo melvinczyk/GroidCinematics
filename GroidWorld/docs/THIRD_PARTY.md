@@ -254,3 +254,4 @@ Travel Optics' own (its `en_us.json`), appended to ours.
   mixins are ported. **Not ported:** natural spawning and the vanilla-mob replacer (nothing spawns these in the world: the Delve spawns them by id), the
   drowned and zombified piglin families and every unpicked species, spawn eggs, loot tables, the bestiary's advancements, datagen, Jade/Tinkers/Ryoamic compat,
   the infested blocks, fishing rods and mob boats. The ported code stays under the GPLv3; its licence text ships in the jar (`assets/specialmobs/LICENSE.txt`).
+- **Beast blood** (2026-11-19): `textures/vfx/beast_blood_splat.png` from Majrusz's Difficulty (`particle/blood_0..6`), `beast_blood_drop.png` from Jaden's Nether Expansion (`particle/blood`). Not yet licence-checked for a public release.

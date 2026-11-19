@@ -96,10 +96,34 @@ public final class BeastLoot {
         TEMPLATES.values().forEach(e::accept);
     }
 
+    /** Dev: {@code /groid beastpart break <part>} breaks that part of the nearest beast (16 blocks) as the caller; {@code parts} lists them. */
+    public static void command(com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> root) {
+        var arg = net.minecraft.commands.Commands.argument("part", com.mojang.brigadier.arguments.StringArgumentType.word());
+        root.then(net.minecraft.commands.Commands.literal("beastpart")
+                .then(net.minecraft.commands.Commands.literal("parts").executes(c -> run(c.getSource(), null)))
+                .then(net.minecraft.commands.Commands.literal("break").then(arg.executes(c -> run(c.getSource(), c.getArgument("part", String.class))))));
+    }
+
+    private static int run(net.minecraft.commands.CommandSourceStack src, String part) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        Mob best = null;
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), BeastParts::isBeast))
+            if (best == null || m.distanceToSqr(p) < best.distanceToSqr(p)) best = m;
+        BeastParts bp = best == null ? null : BeastParts.get(best);
+        if (bp == null) {
+            src.sendFailure(Component.literal("[beastpart] no beast within 16 blocks"));
+            return 0;
+        }
+        String r = bp.devBreak(part == null ? "?" : part, p);
+        src.sendSuccess(() -> Component.literal("[beastpart] " + (r == null ? "broken" : r)), false);
+        return r == null ? 1 : 0;
+    }
+
     // ------------------------------------------------------------------------------------------------------------------------ parts
 
     /** A part broke (server): it drops into the breaker's hands. No part for an unknown beast, or a break no player made. */
-    static void partBroken(Mob mob, String part, Entity by) {
+    static void partBroken(Mob mob, BeastParts.Spec spec, Entity by) {
+        String part = spec.name();
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
         if (!(by instanceof ServerPlayer player) || id == null || !TABLE.containsKey(id)) return;
         ItemStack s = new ItemStack(PART.get());
@@ -107,6 +131,7 @@ public final class BeastLoot {
         t.putString("beast", id.toString());
         t.putString("part", part);
         t.putString("class", TABLE.get(id).cls());
+        t.putString("bones", String.join(",", spec.bones()));   // the icon is these bones of the beast's own model (PartRenderer)
         ItemHandlerHelper.giveItemToPlayer(player, s);
         player.displayClientMessage(Component.translatable("beast_part.broke", PartItem.name(s)).withStyle(ChatFormatting.GOLD), true);
     }
@@ -115,6 +140,19 @@ public final class BeastLoot {
     public static final class PartItem extends Item {
         public PartItem(Properties p) {
             super(p);
+        }
+
+        @Override
+        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> c) {
+            c.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                private PartRenderer renderer;
+
+                @Override
+                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                    if (this.renderer == null) this.renderer = new PartRenderer();
+                    return this.renderer;
+                }
+            });
         }
 
         static Component name(ItemStack s) {

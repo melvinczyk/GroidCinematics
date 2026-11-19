@@ -1,4 +1,4 @@
-1058	
+1059	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -953,6 +953,7 @@
 1	'.
 1	'. I have: 
 1	'. There are: 
+1	'; it has:
 1	'; known: 
 1	'? Say yes and I'll do it.
 1	'Collect the drops' sweeps up after a kill. I do that on my own too; 'stop picking up drops' pauses it.
@@ -1109,6 +1110,7 @@
 1	(?i)[,\\\\s]+(for me|pls|please|plz|thanks|thx|ty)[.!?\\\\s]*$
 1	(?is).*\\\\b(then|after that|afterwards|also|plus|next)\\\\b.*|\\\\s*[.;!?]+\\\\s*
 1	(?m)^#include \\\\\\"([^\\\\\\"]+)\\\\\\"\\\\s*$
+1	(broken)
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
@@ -1157,7 +1159,7 @@
 1	+-*/^
 1	+1 heart
 1	+=
-37	,
+39	,
 95	, 
 2	, IN BLOCKS
 1	, Paladin third (untouched) 
@@ -1737,6 +1739,8 @@
 2	6a102cb4-d735-4cb7-8ab2-3d383219a44e
 1	6a1f3c52-0e7d-4b8a-9c41-5d2e7f80a913
 1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e01
+1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e02
+1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e03
 1	6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a02
@@ -1914,7 +1918,7 @@
 1	> UNIT ................ RW-01
 1	> UNIT ................. PROTOTYPE 01
 1	><
-50	?
+51	?
 1	? I see 
 1	? No. Treats, flowers, shiny things.
 6	???
@@ -8126,10 +8130,13 @@
 1	[azazelfx] {} p{}
 1	[beast] a later move step failed
 1	[beast] no rig for {}: {}
+1	[beastkit]   breaks cut {} to x{}
 1	[beastkit]   contact {} by {} ({} b/t)
 1	[beastkit]   hit {} by {} ({})
 1	[beastkit]   thrown clear {} ({} deep)
 1	[beastkit] {} {} total={} hit={} target={}
+1	[beastpart] 
+1	[beastpart] no beast within 16 blocks
 1	[bond] 
 1	[bossdmg] {} could not be read ({}): every boss at 1
 1	[bossdmg] {} could not be written: {}
@@ -9282,6 +9289,7 @@
 3	alpha_roar
 1	alpha_yeti
 1	alr
+1	already broken
 3	alright
 6	also
 5	alt
@@ -10963,10 +10971,13 @@
 1	beams
 1	bear_hug
 8	bearer
-24	beast
+26	beast
 2	beast.
 1	beast.colossus_
 1	beast/
+1	beast/bleed
+1	beast/bleed_heavy
+1	beast/gush
 2	beastRoamChance
 1	beastRoamNearby
 2	beastRoaming
@@ -11002,7 +11013,8 @@
 1	beast_spray
 1	beast_thick_smoke
 1	beast_ward
-4	beastkit
+5	beastkit
+1	beastpart
 3	beasts
 4	beat
 1	beat in
@@ -11405,7 +11417,7 @@
 1	bone_block_top
 1	bone_gully
 1	bone_meal
-22	bones
+25	bones
 1	bonfire
 1	bonusDamage
 1	boogie
@@ -11557,7 +11569,7 @@
 11	breach
 2	breaching
 1	bread
-5	break
+6	break
 1	break danc
 1	breakdanc
 4	breakdance
@@ -11599,7 +11611,7 @@
 2	brodie
 1	broke up
 2	brokeAt
-17	broken
+18	broken
 1	broken portal
 1	broken: he is open
 1	broken_bone
@@ -12365,7 +12377,7 @@
 1	cleaving_leap
 16	clerk
 1	clever wisp
-2	client
+3	client
 1	client gait %s clip %s proc %s pos %.2f,%.2f yaw %.0f | server pos %.2f,%.2f nav %s
 2	client_stunned
 1	cliff_collapse
@@ -16342,6 +16354,7 @@
 2	groid azazel quiet on
 1	groid azazel trial
 2	groid bosses fixstats heal @e[type=
+1	groid break
 1	groid config
 1	groid dagon hp 49
 1	groid dagon move 
@@ -21692,6 +21705,7 @@
 1	no one to (?:talk|play) (?:to|with)
 1	no onnxruntime.jar / model.onnx / vocab.txt in 
 1	no part 
+1	no part '
 1	no reward standing; hidden left 
 1	no room left
 1	no selectable attack for 
@@ -22217,14 +22231,14 @@
 2	park
 2	parry
 1	parryTicks
-16	part
+18	part
 2	participants
 1	particle.soul_escape
 2	particleCount
 1	particleQuality
 1	particle_refraction
 5	particles
-3	parts
+4	parts
 5	party
 2	pas
 5	pass
@@ -22885,7 +22899,7 @@
 3	rattle
 1	ravager
 1	rave
-15	rawtypes
+16	rawtypes
 1	ray
 1	ray_
 2	ray_end
@@ -27423,7 +27437,7 @@
 3	unbreakable
 1	unbreaking
 1	unchanged  
-55	unchecked
+56	unchecked
 4	uncommon
 1	uncommon_material
 84	undefined

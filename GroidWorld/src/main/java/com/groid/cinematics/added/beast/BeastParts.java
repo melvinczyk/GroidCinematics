@@ -489,6 +489,20 @@ public final class BeastParts {
         return true;
     }
 
+    /** Dev (/groid beastpart break): breaks the part named {@code name} as {@code by} would, or says why not. */
+    String devBreak(String name, Entity by) {
+        if (!(this.mob.level() instanceof ServerLevel level)) return "client";
+        for (BeastPart p : this.parts)
+            if (p.spec.name().equals(name)) {
+                if (this.broken(p.spec)) return "already broken";
+                this.breakPart(p, level, p.getBoundingBox().getCenter(), by);
+                return null;
+            }
+        StringBuilder b = new StringBuilder("no part '" + name + "'; it has:");
+        for (BeastPart p : this.parts) b.append(' ').append(p.spec.name()).append(this.broken(p.spec) ? "(broken)" : "");
+        return b.toString();
+    }
+
     /** GROID (the Hunt): breaks a part whose wounds have run out (a leg, a wing, the tail: parts with no break share of their own). */
     void forceBreak(Spec s) {
         if (!(this.mob.level() instanceof ServerLevel level) || this.broken(s)) return;
@@ -508,7 +522,7 @@ public final class BeastParts {
         com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.CLASH, at, 0xFFE8B0, 5F, 0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_BREAK, SoundSource.HOSTILE, 1.2F, 0.6F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 0.7F);
-        BeastLoot.partBroken(this.mob, part.spec.name(), by);   // the part drops to whoever broke it
+        BeastLoot.partBroken(this.mob, part.spec, by);   // the part drops to whoever broke it
         if (Hunt.enabled(this.mob)) {   // the Hunt reels it, limps it, takes the part's moves away
             this.mob.getPersistentData().putInt("BeastRage", RAGE);
             Hunt.broke(this.mob, part.spec);
