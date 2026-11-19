@@ -17,6 +17,10 @@ public final class MemoryEntities {
     public static final RegistryObject<EntityType<ShyGuy>> SHY_GUY = ENTITIES.register("shy_guy", () -> EntityType.Builder.<ShyGuy>of(ShyGuy::new, MobCategory.MONSTER)
             .sized(0.9F, 3.0F).fireImmune().noSave().clientTrackingRange(12).updateInterval(2).build("groidcinematics:shy_guy"));
 
+    /** The hall's portal (Tempad's Timedoor, ported): a picture only. */
+    public static final RegistryObject<EntityType<MemoryPortal>> PORTAL = ENTITIES.register("memory_portal", () -> EntityType.Builder.<MemoryPortal>of(MemoryPortal::new, MobCategory.MISC)
+            .sized(0.4F, 2.3F).fireImmune().noSave().clientTrackingRange(10).updateInterval(20).build("groidcinematics:memory_portal"));
+
     private static final DeferredRegister<net.minecraft.world.effect.MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, GroidCinematics.MOD_ID);
     /** A Memory Hall fight's daylight (docs/delve/MEMORY_HALL.md): no icon, no effect of its own; the client lights the world as by day while it lasts. */
     public static final RegistryObject<net.minecraft.world.effect.MobEffect> DAYLIGHT = EFFECTS.register("memory_daylight",
@@ -34,5 +38,6 @@ public final class MemoryEntities {
         EFFECTS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(SHY_GUY.get(), ShyGuy.attributes().build()));
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ShyGuyRenderer.register(bus));
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.PortalFx.register(bus));
     }
 }

@@ -10231,5 +10231,13 @@
     "sounds": [
       "specialmobs:entity/creeper/implode"
     ]
+  },
+  "memory_portal": {
+    "sounds": [
+      {
+        "name": "groidcinematics:memory_portal",
+        "stream": false
+      }
+    ]
   }
 }

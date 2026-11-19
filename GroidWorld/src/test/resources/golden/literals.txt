@@ -1,4 +1,4 @@
-1074	
+1078	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -540,6 +540,7 @@
 1	 is nearly gone. Mend it, or say goodbye.
 1	 is on its last legs. It has legs?
 1	 is our 
+1	 is sealed. 
 1	 is sealed: defeat 
 1	 is still out there.
 1	 is the 
@@ -642,7 +643,7 @@
 1	 now (no target, or no such move: 
 1	 now): add force if that is meant
 1	 null mobs from this dimension.
-22	 of 
+23	 of 
 1	 of 36.
 2	 of 6)
 1	 of 8 still alive; resident 
@@ -921,6 +922,7 @@
 1	%02x
 2	%03d
 1	%03d_
+1	%06X
 1	%1$s, %2$s, y %3$d. You're facing %4$s, in case you wondered.
 1	%=
 1	%\\n
@@ -1351,6 +1353,7 @@
 1	. Saving will not work.
 1	. Say 'turn red' and I will. Right now I'm 
 1	. Say 'undo' within five minutes to take it back.
+1	. Sneak-use: Descent.
 1	. Something that glows? A flower? A cookie?
 1	. Speak; a pause ends a sentence. Ctrl+C to stop.\\n
 1	. Spend it on something good. Or hoard it. I'd hoard it.
@@ -1835,6 +1838,7 @@
 50	: 
 1	: +
 1	: 3D field attachment must be 0
+1	: Descent 
 1	: \\"
 1	: a particle's life is a number or a range, not a curve
 1	: absorption (
@@ -1854,6 +1858,7 @@
 1	: health (
 2	: history sampler not allocated 
 1	: hold a memory orb (
+1	: hold a memory orb and right-click the altar.
 1	: in a delve
 1	: in the overworld, alive
 1	: its arena is cleared (
@@ -2462,6 +2467,8 @@
 1	BeastReactDrink
 1	BeastReactTurf
 1	BeastReactWet
+1	Beat its floor 3 boss: the Portal may lead there.
+1	Beat the floor 3 boss of the dungeon before it first.
 1	Beds are brilliant. I never get one.
 1	Begin with a relic pick. More relic rooms. No boon shrines.
 1	Behind
@@ -3211,6 +3218,7 @@
 3	Difficulty 
 1	Difficulty 0.
 1	Difficulty normal; target is a cow with 10,000,000 health. Datapack: 
+1	DiffuseDepthSampler
 1	Digging again. Mind the lava.
 3	DilationFieldUuid
 6	Dim
@@ -4375,6 +4383,7 @@
 1	Hmph.
 1	Hold 
 1	Hold a boss record to take the crown
+1	Hold a memory orb and right-click the altar.
 1	Hold on! Regeneration, coming right up.
 1	Hold on, I'm still on the last one.
 1	Hold on, hold on. Do you need me? Say 'wisp, heal me'. Or just stay alive, I'll notice.
@@ -4980,6 +4989,7 @@
 3	LaunchOwner
 2	LaunchedFromSquidzooka
 2	Lava! Don't. Please. I can't carry anything out.
+1	Lay an orb here.
 1	LayerGlow
 1	Lead on. I'll float behind. Supportively.
 3	Leader
@@ -5604,6 +5614,7 @@
 1	Not allowed here (0 to 100)
 1	Not allowed here (0 to 1000000000)
 1	Not allowed here (1 to 12000)
+1	Not an altar.
 1	Not an entity id (like mod:boss_name)
 1	Not changed: 
 1	Not even in this dimension.
@@ -6238,6 +6249,7 @@
 1	Right-Click in Offhand: Unleash Flame Wave
 1	Right-click
 1	Right-click an altar with a memory orb to challenge its boss
+1	Right-click the altar again to take the orb back.
 1	Right.
 1	Right. Back where I found it.
 1	Right. Carry on.
@@ -7261,6 +7273,7 @@
 1	The village at the river's mouth
 1	The villain is dead. All those souls he kept: they're free of him now.
 1	The way in
+1	The way would not open. Your orb is kept.
 1	The weight of their blows; everything they do is scaled by it over the default.
 1	The whole Nether just shook! That's not Ignis, the Sanctums still hold him. I think the Enforcer's last word got somewhere: 'tell the King the gate held.'
 1	The word's 'sorry'. I'll wait. I'm good at waiting.
@@ -7505,6 +7518,7 @@
 1	Use blockedEffects below to block specific ids.
 1	Use: enter the dungeon
 3	UseEyeHeight
+1	Used.
 1	Usual junk
 4	V
 2	VERTICAL
@@ -7763,6 +7777,7 @@
 1	World events > The Hunt
 1	World events > Titans
 1	World events > Wilds
+1	WorldDepthSampler
 1	Wow indeed. What did I miss?
 1	Wow. Okay.
 1	Wow. That was uncalled for.
@@ -8546,6 +8561,7 @@
 3	[memory-test] {} {}: {}
 2	[memory-test] {}: {}
 1	[memory-test] {}; reactions {} -> {}
+1	[memory] cannot promote {}'s journal
 1	[memory] cannot read {}
 1	[memory] cannot read {}'s journal; kept at {}
 1	[memory] cannot settle {}'s journal
@@ -8559,6 +8575,8 @@
 1	[note] 
 1	[obl] t={} state={} ticks={} death={} hp={}
 1	[paimon] music {}
+1	[portal] cannot load its blur pass
+1	[portal] cannot load its shader
 1	[porttest] {}
 1	[pose] 
 1	[powers] grasp {} -> {}
@@ -8620,10 +8638,12 @@
 1	[wisp] read '%s' as %s slot='%s' (%.1f)
 1	[wisp] tells '{}'
 1	[wisp] {}
-9	\\"
+10	\\"
 1	\\" 
 1	\\", sharpness 
 1	\\",Count:1b},Tags:[\\"caried_item\\"],transformation:{scale:[0.4f,0.4f,0.4f]},interpolation_duration:10}
+1	\\",\\"bold\\":true}
+1	\\",\\"color\\":\\"#
 3	\\",\\"durationMs\\":75123,\\"participants\\":{\\"
 2	\\":{\\"damage\\":100,\\"share\\":1.0}}}
 1	\\":{\\"damage\\":100,\\"share\\":1.0}}},
@@ -10814,7 +10834,7 @@
 2	back_step_1
 2	back_step_2
 4	backflip
-4	background
+5	background
 1	background_core_lasers
 2	backhand
 1	backhop_quills
@@ -11240,7 +11260,7 @@
 1	big_dust_particle
 1	big_flame_ball_particle
 1	big_laser_hit
-6	billboard
+8	billboard
 2	bin
 1	bind
 12	binder
@@ -11344,7 +11364,7 @@
 1	blizzard_damage
 1	blizzard_spin
 1	bloat_toad
-13	block
+17	block
 1	block.
 2	block.anvil.break
 2	block.anvil.place
@@ -11451,6 +11471,7 @@
 1	blue_orchid
 1	bluestone_components
 1	bluestone_connectable
+1	blur_target
 1	blush_moss_replaceable
 1	bmiss
 1	boar_ambient
@@ -11679,7 +11700,7 @@
 1	briefly during a charge; the deeper he goes the harder he climbs out.
 1	brig
 1	bright
-5	brightness
+7	brightness
 1	brign
 11	bring
 1	bring it
@@ -12094,7 +12115,7 @@
 4	celebrate
 1	cell
 2	cell_empty
-4	center
+5	center
 1	center_head
 11	centeredbod
 1	cerberus
@@ -12532,7 +12553,7 @@
 1	collectin
 2	collecting
 1	collide
-11	color
+13	color
 1	colossus
 4	colour
 6	column
@@ -13712,7 +13733,7 @@
 1	dont vanish
 1	donut
 1	doomsday
-1	door
+2	door
 1	door began
 2	door_answer
 4	door_doom
@@ -15277,7 +15298,7 @@
 1	fitch
 5	five
 2	fix_test
-6	fixed
+8	fixed
 1	fixstats
 1	fl_
 9	flag
@@ -15872,7 +15893,7 @@
 1	gate_hall,threshing_floor,bull_gate
 3	gated
 1	gatehouse,crucible,gear_hall
-2	gates
+4	gates
 6	gather
 1	gatherin
 2	gathering
@@ -16661,7 +16682,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-798	groidcinematics
+799	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -16946,6 +16967,7 @@
 3	groidcinematics:mech_monstrosity
 4	groidcinematics:mech_walk
 1	groidcinematics:melkor
+1	groidcinematics:memory_portal
 2	groidcinematics:mhef_anjanath
 2	groidcinematics:mhef_rathalos
 1	groidcinematics:mirror_chariot
@@ -17113,7 +17135,9 @@
 1	groidcinematics_ears
 1	groidcinematics_hunt
 1	groidcinematics_memory_hall
+1	groidcinematics_memory_portal
 1	groidcinematics_memory_records
+1	groidcinematics_portal_target
 1	groidcinematics_seal_veil_
 1	groidcinematics_soulslike_trees
 1	groidcinematics_trophies_owed
@@ -17305,7 +17329,7 @@
 14	halberd
 1	hale
 5	half
-2	hall
+3	hall
 1	hall: a loss gives the orb back
 1	hall: an Esoteric altar will not take an Artifact orb
 1	hall: at the Flame (
@@ -17453,7 +17477,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-1000	head
+1002	head
 2	head_
 30	head_anchor
 1	head_bite
@@ -18175,7 +18199,7 @@
 2	icicle
 19	icon
 2	icons
-95	id
+97	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -18520,7 +18544,7 @@
 1	it up
 1	it walks (moved 
 1	it won't come off until you die.
-50	item
+51	item
 1	item info
 2	item replace entity @s armor.chest with minecraft:diamond_chestplate
 1	item replace entity @s armor.chest with minecraft:diamond_chestplate{affix_data:{gems:[{id:\\"minecraft:emerald\\",Count:1b,tag:{affix_data:{rarity:\\"apotheosis:epic\\"}}},{id:\\"minecraft:amethyst_shard\\",Count:1b}]}}
@@ -18573,7 +18597,7 @@
 1	itemGroup.groidcinematics.cinder
 1	itemGroup.groidcinematics.devourer
 1	itemGroup.groidcinematics.soulslike
-5	item_display
+6	item_display
 10	items
 2	its
 1	its been forever
@@ -19203,7 +19227,7 @@
 1	lab_zaevorath_short_roar2
 1	lab_zaevorath_stomp
 1	lab_zaevorath_very_short_growl
-2	label
+4	label
 4	labyrinth
 1	labyrinth/shy_guy
 2	labyrinthChance
@@ -19457,7 +19481,7 @@
 4	left_pelvis
 3	left_puncture
 2	left_puncture_end
-9	left_rotation
+10	left_rotation
 3	left_slam
 1	left_spikes_1
 104	left_tail
@@ -19778,7 +19802,7 @@
 1	lime
 1	line
 1	line_
-2	line_width
+3	line_width
 6	linear
 2	lines
 2	linger
@@ -20595,6 +20619,8 @@
 1	memory_orb_artifact
 1	memory_orb_esoteric
 1	memory_orb_heirloom
+3	memory_portal
+1	memory_portal_filter
 24	memory_test
 10	mend
 1	mended_mind
@@ -20755,7 +20781,7 @@
 2	mind
 7	mine
 1	mine_barrages
-62	minecraft
+63	minecraft
 4	minecraft:
 6	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -21011,7 +21037,7 @@
 2	minecraft:item.trident.riptide_3
 2	minecraft:item.trident.throw
 2	minecraft:item.trident.thunder
-4	minecraft:item_display
+5	minecraft:item_display
 3	minecraft:jagged_peaks
 2	minecraft:jigsaw
 1	minecraft:jungle
@@ -21062,7 +21088,7 @@
 3	minecraft:stray
 8	minecraft:swamp
 6	minecraft:taiga
-3	minecraft:text_display
+4	minecraft:text_display
 1	minecraft:textures/block/magma.png
 1	minecraft:the_end
 8	minecraft:the_nether
@@ -21450,7 +21476,7 @@
 3	naga
 1	nagging
 5	nah
-117	name
+118	name
 1	named
 55	nameless
 9	nameless2
@@ -22247,7 +22273,7 @@
 3	overworld
 1	overworld/earth
 1	overworld/royalty
-3	own
+4	own
 1	own Cosmic Flame. Add ids here to block anything that trivialises the
 2	own_boss
 4	owned
@@ -22686,7 +22712,7 @@
 3	portednew
 1	portedshow
 1	portion
-14	pos
+17	pos
 2	posX
 2	posY
 2	posZ
@@ -23142,7 +23168,7 @@
 1	reforge_red_small1
 2	reform
 1	refrooms
-5	refund
+6	refund
 2	refuse
 1	refuse_cool
 1	refuse_fed_up
@@ -23455,7 +23481,7 @@
 4	right_pelvis
 3	right_puncture
 2	right_puncture_end
-9	right_rotation
+10	right_rotation
 1	right_shoulder
 6	right_slam
 3	right_slash
@@ -23924,7 +23950,7 @@
 1	saying 
 1	says 
 1	sbm2
-19	scale
+20	scale
 2	scales_shed
 4	scan
 1	scan me
@@ -24071,7 +24097,7 @@
 3	server
 1	server_scripts
 1	servus_colossus
-16	set
+18	set
 1	set a timer
 1	set a waypoint
 1	set an alarm
@@ -24128,11 +24154,12 @@
 1	shaders/post/distortion_field.json
 1	shaders/post/far_warp.json
 1	shaders/post/impact_frame.json
+1	shaders/post/memory_portal_blur.json
 1	shaders/post/paimon_last_garden.json
 1	shaders/post/paimon_monochrome_edict.json
 1	shaders/post/tunnel_blur.json
 2	shaders/program/
-1	shadow
+2	shadow
 1	shadowRadius
 1	shadow_hollow
 1	shadow_radius
@@ -24422,7 +24449,7 @@
 6	skull_herald
 1	skull_herald: 
 2	skullcrack
-12	sky
+14	sky
 2	skyWheel
 1	sky_crush
 2	sky_dive
@@ -26103,7 +26130,7 @@
 1	tetsuroar
 5	tetsutheme
 3	tex
-19	text
+20	text
 1	text_reveal
 8	texture
 3	textures
@@ -27261,11 +27288,11 @@
 3	transform_backward
 2	transform_monster
 1	transform_roll
-12	transformation
+14	transformation
 1	transforming
 5	transition_walk
 4	translate
-9	translation
+10	translation
 9	trap_crown
 1	trap_crown_hollow
 3	trash
@@ -27680,7 +27707,7 @@
 6	urghast
 2	urself
 8	us
-4	use
+5	use
 1	used
 3	used_fire_cracks
 4	used_swing_pose
@@ -27762,7 +27789,7 @@
 1	view_5_mob.png
 1	view_6_far.png
 1	view_6b_far_behind.png
-5	view_range
+7	view_range
 1	view_test
 1	viewer killed: 
 1	viewing 
@@ -28591,7 +28618,7 @@
 2	yank
 1	yapping
 1	yass
-9	yaw
+10	yaw
 1	yaw_span
 2	yaw_steps
 1	yay
@@ -28842,6 +28869,7 @@
 1	{ForgeData:{Soloist:\\"melvin0czyk\\",SoloMs:83412L}}
 1	{NoAI:1b,PersistenceRequired:1b,Silent:1b}
 1	{\\"minecraft:husk\\":[]
+1	{\\"text\\":\\"
 1	{\\"time\\":\\"r1\\",\\"finisher\\":\\"Zeroeight\\",\\"durationMs\\":70250,\\"participants\\":{\\"Zeroeight\\":{\\"damage\\":99,\\"share\\":0.99}}},
 1	{\\"time\\":\\"r2\\",\\"finisher\\":\\"blindhustler\\",\\"durationMs\\":81904,\\"participants\\":{\\"blindhustler\\":{\\"damage\\":100,\\"share\\":1.0}}},
 1	{\\"time\\":\\"r3\\",\\"finisher\\":\\"KaizoMain\\",\\"durationMs\\":99010,\\"participants\\":{\\"KaizoMain\\":{\\"damage\\":70,\\"share\\":0.7},\\"melvin0czyk\\":{\\"damage\\":30,\\"share\\":0.3}}},

@@ -152,6 +152,12 @@ public final class MemoryCommands {
                             return ok ? 1 : 0;
                         }))))
                 .then(rooms("rooms"))
+                .then(Commands.literal("hall").then(Commands.literal("use").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
+                    var pl = c.getSource().getPlayerOrException();
+                    boolean used = Hall.use(pl, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"));
+                    c.getSource().sendSuccess(() -> Component.literal(used ? "Used." : "Not an altar."), false);
+                    return used ? 1 : 0;
+                }))))
                 .then(Commands.literal("leave").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     if (MemoryRealm.leave(p)) return 1;

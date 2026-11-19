@@ -75,14 +75,25 @@ public final class Hall {
      */
     record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss, @Nullable ResourceLocation anchor) {}
 
-    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale, String terrain) {
+    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale, String terrain, @Nullable Vec3 head, @Nullable Vec3 label) {
         public boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
     }
 
+    /**
+     * A dungeon's altar in the bowl, or the Portal ({@code set} null: a random dungeon). {@code at} is the altar's block (the click), {@code door} where the portal opens
+     * (feet), {@code yaw} its turn, {@code color} the altar's glow (the dungeon's accent).
+     */
+    public record Gate(@Nullable String set, String name, BlockPos at, Vec3 door, float yaw, int color, String block) {}
+
     private static final class Visit {
         final UUID player;
+        @Nullable Gate gate;                 // the altar of a dungeon the player's orb lies on: its portal is open
+        @Nullable UUID portal;
+        final Map<Gate, Integer> shownId = new HashMap<>();      // the floating block or chain sent to this player over each pedestal
+        final Map<Gate, Boolean> shownOpen = new HashMap<>();
+        final Map<String, Integer> pick = new HashMap<>();   // the Descent chosen at each dungeon's altar (sneak-use); the highest by default
         @Nullable Shrine fighting, staked;   // staked: the altar the player's orb lies on, waiting for them to step onto it
         ItemStack stake = ItemStack.EMPTY;   // that orb: owed back until a paying win spends it
         @Nullable UUID stakeShown;           // the orb's display over the altar
@@ -105,6 +116,7 @@ public final class Hall {
 
     private static final Map<UUID, Visit> VISITS = new HashMap<>();
     private static List<Shrine> shrines;
+    private static List<Gate> gates;
     private static BlockPos flame;
     private static int clock;
 
@@ -115,6 +127,7 @@ public final class Hall {
     private static void data() {
         if (shrines != null) return;
         shrines = new ArrayList<>();
+        gates = new ArrayList<>();
         flame = ORIGIN;
         try (var in = Hall.class.getResourceAsStream("/data/groidcinematics/memory/hall.json")) {
             JsonObject o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
@@ -127,7 +140,15 @@ public final class Hall {
                         s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("kind") ? own(s.getAsJsonObject("arena")) : null,
-                        s.has("mood") && "pale".equals(s.get("mood").getAsString()), s.has("terrain") ? s.get("terrain").getAsString() : ""));
+                        s.has("mood") && "pale".equals(s.get("mood").getAsString()), s.has("terrain") ? s.get("terrain").getAsString() : "",
+                        s.has("head") ? vec(s.getAsJsonArray("head")) : null, s.has("label") ? vec(s.getAsJsonArray("label")) : null));
+            }
+            if (o.has("gates")) for (var e : o.getAsJsonArray("gates")) {
+                JsonObject g = e.getAsJsonObject();
+                var d = g.getAsJsonArray("door");
+                gates.add(new Gate(g.has("set") ? g.get("set").getAsString() : null, g.get("name").getAsString(), rel(g.getAsJsonArray("pos")),
+                        new Vec3(ORIGIN.getX() + d.get(0).getAsDouble(), ORIGIN.getY() + d.get(1).getAsDouble(), ORIGIN.getZ() + d.get(2).getAsDouble()),
+                        g.get("yaw").getAsFloat(), g.has("color") ? g.get("color").getAsInt() : 0xFF6F00, g.has("block") ? g.get("block").getAsString() : ""));
             }
         } catch (Exception ex) {
             GroidCinematics.LOG.error("[hall] cannot read memory/hall.json", ex);
@@ -160,8 +181,22 @@ public final class Hall {
                 bo.get(0).getAsInt(), bo.get(1).getAsInt());
     }
 
+    private static Vec3 vec(com.google.gson.JsonArray a) {
+        return new Vec3(ORIGIN.getX() + a.get(0).getAsDouble(), ORIGIN.getY() + a.get(1).getAsDouble(), ORIGIN.getZ() + a.get(2).getAsDouble());
+    }
+
+    /** Where a shrine's head floats: high over a stele's pillar, or the old height over the altar. */
+    public static Vec3 headAt(Shrine s) {
+        return s.head != null ? s.head : new Vec3(s.at.getX() + 0.5, s.at.getY() + HEAD_Y, s.at.getZ() + 0.5);
+    }
+
     private static BlockPos rel(com.google.gson.JsonArray a) {
         return ORIGIN.offset(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt());
+    }
+
+    public static List<Gate> gates() {
+        data();
+        return gates;
     }
 
     public static List<Shrine> shrines() {
@@ -186,7 +221,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 7;
+    private static final int VERSION = 13;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
@@ -202,7 +237,9 @@ public final class Hall {
         for (Entity e : mem.getEntities((Entity) null, box.inflate(40), e -> e.getTags().contains(LABEL_TAG))) e.discard();
         if (st.version > 0) clearBox(mem, BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ));
         template.get().placeInWorld(mem, ORIGIN, ORIGIN, new StructurePlaceSettings(), mem.random, 2);
-        for (Shrine s : shrines) head(mem, s);
+        for (Shrine s : shrines) {
+            head(mem, s);
+        }
         HEADS.clear();
         st.version = VERSION;
         st.setDirty();
@@ -227,7 +264,42 @@ public final class Hall {
         light.putInt("block", 15);
         if (!s.sealed()) t.put("brightness", light);
         EntityType.create(t, mem).ifPresent(e -> {
-            e.setPos(s.at.getX() + 0.5, s.at.getY() + HEAD_Y, s.at.getZ() + 0.5);
+            Vec3 h = headAt(s);
+            e.setPos(h.x, h.y, h.z);
+            e.addTag(LABEL_TAG);
+            mem.addFreshEntity(e);
+        });
+    }
+
+    /** A name over an altar, a stele or a dungeon's gate: plain white words on nothing, turned to whoever looks. */
+    private static void label(ServerLevel mem, Vec3 at, String name, int rgb, float size) {
+        CompoundTag t = new CompoundTag();
+        t.putString("id", "minecraft:text_display");
+        t.putString("text", "{\"text\":\"" + name.replace("\"", "") + "\",\"color\":\"#" + String.format(java.util.Locale.ROOT, "%06X", rgb) + "\",\"bold\":true}");
+        t.putString("billboard", "center");
+        t.putInt("background", 0);
+        t.putBoolean("shadow", true);
+        t.putFloat("view_range", 3f);
+        t.putInt("line_width", 400);
+        CompoundTag light = new CompoundTag();
+        light.putInt("sky", 15);
+        light.putInt("block", 15);
+        t.put("brightness", light);
+        net.minecraft.nbt.ListTag sc = new net.minecraft.nbt.ListTag(), tr = new net.minecraft.nbt.ListTag(), l = new net.minecraft.nbt.ListTag(), r = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < 3; i++) sc.add(net.minecraft.nbt.FloatTag.valueOf(size));
+        for (int i = 0; i < 3; i++) tr.add(net.minecraft.nbt.FloatTag.valueOf(0));
+        for (float f : new float[]{0, 0, 0, 1}) {
+            l.add(net.minecraft.nbt.FloatTag.valueOf(f));
+            r.add(net.minecraft.nbt.FloatTag.valueOf(f));
+        }
+        CompoundTag tf = new CompoundTag();
+        tf.put("translation", tr);
+        tf.put("scale", sc);
+        tf.put("left_rotation", l);
+        tf.put("right_rotation", r);
+        t.put("transformation", tf);
+        EntityType.create(t, mem).ifPresent(e -> {
+            e.setPos(at.x, at.y, at.z);
             e.addTag(LABEL_TAG);
             mem.addFreshEntity(e);
         });
@@ -238,7 +310,10 @@ public final class Hall {
 
     /** A head's pose: turned {@code turn} radians, lifted {@code bob} blocks; a trophy at 1.6 blocks wide, a sealed shrine's chain smaller. */
     private static CompoundTag transform(float turn, float bob, boolean sealed) {
-        float k = sealed ? 1.0f : 2.4f;
+        return transform(turn, bob, sealed, sealed ? 1.0f : 2.8f);
+    }
+
+    private static CompoundTag transform(float turn, float bob, boolean sealed, float k) {
         CompoundTag t = new CompoundTag();
         net.minecraft.nbt.ListTag tr = new net.minecraft.nbt.ListTag(), sc = new net.minecraft.nbt.ListTag(), l = new net.minecraft.nbt.ListTag(), r = new net.minecraft.nbt.ListTag();
         tr.add(net.minecraft.nbt.FloatTag.valueOf(0));
@@ -263,7 +338,7 @@ public final class Hall {
             UUID id = HEADS.get(s.at);
             Entity e = id == null ? null : mem.getEntity(id);
             if (e == null) {
-                var found = mem.getEntities((Entity) null, new AABB(s.at).inflate(0.5, 3, 0.5), x -> x.getTags().contains(LABEL_TAG) && x instanceof net.minecraft.world.entity.Display.ItemDisplay);
+                var found = mem.getEntities((Entity) null, new AABB(BlockPos.containing(headAt(s))).inflate(0.5, 3, 0.5), x -> x.getTags().contains(LABEL_TAG) && x instanceof net.minecraft.world.entity.Display.ItemDisplay);
                 if (found.isEmpty()) continue;
                 e = found.get(0);
                 HEADS.put(s.at, e.getUUID());
@@ -278,6 +353,29 @@ public final class Hall {
             t.putInt("interpolation_duration", 20);
             t.putInt("start_interpolation", 0);
             e.load(t);
+        }
+    }
+
+    /**
+     * Discards what the hall's markers left that no shrine owns now (earlier builds' heads and name plates, in chunks that were not loaded when the hall was
+     * replaced): every text display, and an item display that is neither over a current head spot nor an orb lying on an altar.
+     */
+    private static void sweep(ServerLevel mem) {
+        AABB box = new AABB(ORIGIN, ORIGIN.offset(117, 96, 155)).inflate(50);
+        java.util.Set<UUID> keep = new java.util.HashSet<>();
+        for (Visit v : VISITS.values()) if (v.stakeShown != null) keep.add(v.stakeShown);
+        for (Entity e : mem.getEntities((Entity) null, box, x -> x.getTags().contains(LABEL_TAG))) {
+            if (keep.contains(e.getUUID()) || !(e instanceof net.minecraft.world.entity.Display.ItemDisplay)) {
+                if (e instanceof net.minecraft.world.entity.Display.ItemDisplay) continue;
+            }
+            boolean owned = false;
+            if (e instanceof net.minecraft.world.entity.Display.ItemDisplay && !keep.contains(e.getUUID())) {
+                for (Shrine s : shrines()) {
+                    Vec3 h = headAt(s);
+                    if (Math.abs(e.getX() - h.x) < 0.6 && Math.abs(e.getZ() - h.z) < 0.6 && Math.abs(e.getY() - h.y) < 1.5) owned = true;
+                }
+                if (!owned) e.discard();
+            } else if (!(e instanceof net.minecraft.world.entity.Display.ItemDisplay)) e.discard();
         }
     }
 
@@ -381,7 +479,147 @@ public final class Hall {
             lay(p, v, s);
             return true;
         }
+        for (Gate g : gates()) {
+            if (!g.at.equals(pos)) continue;
+            layGate(p, v, g);
+            return true;
+        }
         return false;
+    }
+
+    // ---- the dungeons' altars and the Portal ----
+
+    private static boolean open(ServerPlayer p, Gate g) {
+        return g.set == null || com.groid.cinematics.memory.delve.Descents.attuned(com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID()), g.set);
+    }
+
+    /** Why a dungeon's altar is shut to this player: its floor 3 boss is not beaten (the Portal is how they find it), or the dungeon before it is not. */
+    private static Component sealed(ServerPlayer p, Gate g) {
+        var tree = com.groid.cinematics.memory.delve.Descents.tree();
+        var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
+        boolean reached = com.groid.cinematics.memory.delve.Descents.open(tree, rec, g.set);
+        return Component.literal(g.name + " is sealed. " + (reached ? "Beat its floor 3 boss: the Portal may lead there." : "Beat the floor 3 boss of the dungeon before it first.")).withStyle(ChatFormatting.GRAY);
+    }
+
+    /** An orb laid on an altar of a dungeon: its portal opens before it, and stepping into the portal begins the run. Sneak-use picks the Descent. */
+    private static void layGate(ServerPlayer p, Visit v, Gate g) {
+        ServerLevel mem = p.serverLevel();
+        ItemStack hand = p.getMainHandItem();
+        if (!open(p, g)) {
+            hint(p, sealed(p, g));
+            smoke(mem, g.at);
+            return;
+        }
+        if (g.set != null && p.isShiftKeyDown()) {
+            var tree = com.groid.cinematics.memory.delve.Descents.tree();
+            int hi = Math.max(1, com.groid.cinematics.memory.delve.Descents.highest(tree, com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID()), g.set));
+            int cur = Math.min(hi, v.pick.getOrDefault(g.set, hi)), next = cur >= hi ? 1 : cur + 1;
+            v.pick.put(g.set, next);
+            hint(p, Component.literal(g.name + ": Descent " + next + (hi > 1 ? " of " + hi : "")).withStyle(ChatFormatting.GOLD));
+            return;
+        }
+        if (!(hand.getItem() instanceof MemoryOrb o)) {
+            hint(p, Component.literal(g.set == null ? "Hold a memory orb and right-click the altar." : g.name + ": hold a memory orb and right-click the altar.").withStyle(ChatFormatting.YELLOW));
+            smoke(mem, g.at);
+            return;
+        }
+        if (v.gate == g) {                                                 // the orb is taken back: the portal closes
+            unstake(p, v);
+            mem.playSound(null, g.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
+            return;
+        }
+        unstake(p, v);
+        ItemStack one = hand.copyWithCount(1);
+        if (!p.getAbilities().instabuild) hand.shrink(1);
+        v.gate = g;
+        show(p, v, g.at, one);
+        MemoryPortal door = new MemoryPortal(MemoryEntities.PORTAL.get(), mem);
+        door.setPos(g.door);
+        door.setYRot(g.yaw);
+        door.setColor(o.tier.color);
+        mem.addFreshEntity(door);
+        v.portal = door.getUUID();
+        mem.playSound(null, BlockPos.containing(g.door), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(GroidCinematics.id("memory_portal")), SoundSource.BLOCKS, 1f, 1f);
+        hint(p, Component.literal("Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
+    }
+
+    /**
+     * What floats over each dungeon's pedestal, for this player alone (entities sent to them, never added to the world): the dungeon's own block once they have
+     * beaten its floor 3 boss, a chain until then. Resent only when it changes.
+     */
+    private static void gateShows(ServerPlayer p, Visit v) {
+        for (Gate g : gates()) {
+            if (g.set == null) continue;
+            boolean open = open(p, g);
+            Boolean was = v.shownOpen.get(g);
+            if (was != null && was == open) continue;
+            Integer old = v.shownId.remove(g);
+            if (old != null) p.connection.send(new net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket(old));
+            net.minecraft.world.item.Item item = open ? ForgeRegistries.ITEMS.getValue(new ResourceLocation("minecraft", g.block)) : net.minecraft.world.item.Items.CHAIN;
+            if (item == null || item == net.minecraft.world.item.Items.AIR) item = net.minecraft.world.item.Items.CHAIN;
+            CompoundTag t = new CompoundTag();
+            t.putString("id", "minecraft:item_display");
+            t.put("item", new ItemStack(item).save(new CompoundTag()));
+            t.putString("item_display", "fixed");
+            t.putString("billboard", "fixed");
+            t.putFloat("view_range", 2.5f);
+            t.put("transformation", transform(open ? 0.6f : 0f, 0f, !open ? false : false, open ? 1.1f : 1.6f));
+            CompoundTag light = new CompoundTag();
+            light.putInt("sky", 15);
+            light.putInt("block", 15);
+            t.put("brightness", light);
+            Entity e = EntityType.create(t, p.serverLevel()).orElse(null);
+            if (e == null) continue;
+            e.setPos(g.at.getX() + 0.5, g.at.getY() + 1.9, g.at.getZ() + 0.5);
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundAddEntityPacket(e));
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket(e.getId(), e.getEntityData().getNonDefaultValues()));
+            v.shownId.put(g, e.getId());
+            v.shownOpen.put(g, open);
+        }
+    }
+
+    private static void smoke(ServerLevel mem, BlockPos at) {
+        mem.sendParticles(ParticleTypes.SMOKE, at.getX() + 0.5, at.getY() + 1.1, at.getZ() + 0.5, 8, 0.2, 0.1, 0.2, 0.01);
+        mem.playSound(null, at, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS, 0.7f, 0.6f);
+    }
+
+    @Nullable
+    private static MemoryPortal portalOf(ServerLevel mem, Visit v) {
+        return v.portal != null && mem.getEntity(v.portal) instanceof MemoryPortal pt ? pt : null;
+    }
+
+    private static void closePortal(@Nullable ServerLevel mem, Visit v) {
+        MemoryPortal pt = mem == null ? null : portalOf(mem, v);
+        if (pt != null) pt.close();
+        v.portal = null;
+    }
+
+    /** The player stepped into the portal: the orb goes with them into a delve (the dungeon of this altar at its chosen Descent, or the Portal's pick). */
+    private static void descend(ServerPlayer p, Visit v) {
+        Gate g = v.gate;
+        if (g == null || v.stake.isEmpty() || !(v.stake.getItem() instanceof MemoryOrb o)) return;
+        ServerLevel mem = p.serverLevel();
+        var tree = com.groid.cinematics.memory.delve.Descents.tree();
+        if (g.set != null) {
+            int hi = Math.max(1, com.groid.cinematics.memory.delve.Descents.highest(tree, com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID()), g.set));
+            MemoryRealm.nextDungeon(p.getUUID(), g.set, Math.min(hi, v.pick.getOrDefault(g.set, hi)));
+        }
+        ItemStack orb = v.stake;
+        if (MemoryRealm.enterFromHall(p, o.tier, o.unquiet, com.groid.cinematics.memory.delve.Pact.of(orb), orb)) {
+            hideStake(mem, v);
+            closePortal(mem, v);
+            VISITS.remove(p.getUUID());
+            return;
+        }
+        MemoryRealm.clearNext(p.getUUID());
+        if (p.level().dimension().equals(MemoryRealm.DIM)) {                         // it could not start and the player is still here: the orb comes back
+            hint(p, Component.literal("The way would not open. Your orb is kept.").withStyle(ChatFormatting.RED));
+            unstake(p, v);
+        } else {                                                                     // the failed run sent them home with the orb: the visit is over
+            hideStake(mem, v);
+            closePortal(mem, v);
+            VISITS.remove(p.getUUID());
+        }
     }
 
     /** An orb laid on an altar: the one in hand, if the altar takes it. The boss's head turns to the player; stepping onto the altar begins the fight. */
@@ -417,10 +655,15 @@ public final class Hall {
     }
 
     private static void stake(ServerPlayer p, Visit v, Shrine s, ItemStack orb) {
+        v.staked = s;
+        show(p, v, s.at, orb);
+    }
+
+    /** The orb lies on the altar block {@code at}: owed back in the journal, shown above it. */
+    private static void show(ServerPlayer p, Visit v, BlockPos at, ItemStack orb) {
         ServerLevel mem = p.serverLevel();
         MemoryOrb o = (MemoryOrb) orb.getItem();
         v.stake = orb;
-        v.staked = s;
         Journal.stake(p, o.tier, o.unquiet, orb.getTag());
         CompoundTag t = new CompoundTag();
         t.putString("id", "minecraft:item_display");
@@ -428,13 +671,13 @@ public final class Hall {
         t.putString("item_display", "ground");
         t.putString("billboard", "fixed");
         EntityType.create(t, mem).ifPresent(e -> {
-            e.setPos(s.at.getX() + 0.5, s.at.getY() + 1.05, s.at.getZ() + 0.5);
+            e.setPos(at.getX() + 0.5, at.getY() + 1.05, at.getZ() + 0.5);
             e.addTag(LABEL_TAG);
             mem.addFreshEntity(e);
             v.stakeShown = e.getUUID();
         });
-        mem.playSound(null, s.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 1f, 0.8f);
-        mem.sendParticles(ParticleTypes.REVERSE_PORTAL, s.at.getX() + 0.5, s.at.getY() + 1.3, s.at.getZ() + 0.5, 30, 0.3, 0.3, 0.3, 0.05);
+        mem.playSound(null, at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 1f, 0.8f);
+        mem.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.3, at.getZ() + 0.5, 30, 0.3, 0.3, 0.3, 0.05);
     }
 
     /** The orb on an altar back in the bag (walked away, lost, left): nothing owed. */
@@ -448,6 +691,8 @@ public final class Hall {
         boolean had = !v.stake.isEmpty();
         v.stake = ItemStack.EMPTY;
         v.staked = null;
+        v.gate = null;
+        closePortal(p.serverLevel(), v);
         hideStake(p.serverLevel(), v);
         if (had) Journal.settle(p);
     }
@@ -872,6 +1117,11 @@ public final class Hall {
         if (VISITS.isEmpty()) return;
         clock++;
         ServerLevel mem = server.getLevel(MemoryRealm.DIM);
+        if (mem != null && clock % 100 == 1) sweep(mem);
+        if (mem != null && clock % 20 == 0) for (Visit v : VISITS.values()) {
+            ServerPlayer sp = server.getPlayerList().getPlayer(v.player);
+            if (sp != null && sp.level() == mem) gateShows(sp, v);
+        }
         long now = server.overworld().getGameTime();
         if (mem != null && clock % 20 == 0) spin(mem, now);                     // the heads turn while anyone is in the hall
         for (Visit v : new ArrayList<>(VISITS.values())) {
@@ -913,6 +1163,14 @@ public final class Hall {
                 if (v.gone >= 60 && own) lost(p, v, "");                    // gone without its own ending: never a win
                 else if (v.gone >= 60) won(p, v);                           // a death its event never showed: gone three seconds is a win
                 else if (now - v.start > FIGHT_LIMIT) lost(p, v, "");
+            } else if (v.gate != null) {                                      // an orb on a dungeon's altar, its portal open: step into it, or walk off and it closes
+                MemoryPortal pt = portalOf(mem, v);
+                if (pt == null) unstake(p, v);
+                else if (pt.inside(p)) descend(p, v);
+                else if (p.position().distanceToSqr(Vec3.atCenterOf(v.gate.at)) > 14 * 14) {
+                    mem.playSound(null, v.gate.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
+                    unstake(p, v);
+                }
             } else if (v.staked != null) {                                    // an orb on an altar: step onto it to go in, walk off and it comes back
                 if (onAltar(p, v.staked)) fight(p, v, v.staked);
                 else if (p.position().distanceToSqr(Vec3.atCenterOf(v.staked.at)) > 10 * 10) {
@@ -935,6 +1193,11 @@ public final class Hall {
      */
     /** Close to an altar with nothing laid down: what it is and what it takes, on the action bar. */
     private static void nearHint(ServerPlayer p) {
+        for (Gate g : gates()) {
+            if (p.position().distanceToSqr(Vec3.atCenterOf(g.at)) > 3.5 * 3.5) continue;
+            hint(p, open(p, g) ? (g.set == null ? Component.literal("Lay an orb here.").withStyle(ChatFormatting.YELLOW) : Component.literal(g.name + ". Sneak-use: Descent.").withStyle(ChatFormatting.YELLOW)) : sealed(p, g));
+            return;
+        }
         for (Shrine s : shrines()) {
             if (s.sealed() || p.position().distanceToSqr(Vec3.atCenterOf(s.at)) > 3.5 * 3.5) continue;
             hint(p, wants(s, p.getMainHandItem()));
