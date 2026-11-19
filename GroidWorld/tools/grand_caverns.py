@@ -179,6 +179,11 @@ class Cave:
         a {secret} one only when the player comes within a few blocks."""
         self.events.append((x, y, z, f"find tier={tier}" + (" secret=1" if secret else "")))
 
+    def spot(self, x, z, y=None, secret=False):
+        """A candidate loot spot (0.297.0): a grand room carries a dozen or more of them, hand-placed (ledges, nooks, crags, vaults); each run Delve
+        picks six to eight and gives each a random tier, so no two visits put the rewards in the same places. {secret}: always hidden till near."""
+        self.events.append((x, y, z, "spot" + (" secret=1" if secret else "")))
+
     def hazard(self, x, z, kind, r, y=None):
         """A place that hurts to stand in (fumes, cold, soul fire): Delve shows it and applies it while the player is within {r}."""
         self.events.append((x, y, z, f"hazard kind={kind} r={r}"))
@@ -277,6 +282,15 @@ class Cave:
             R.door(face, a, y)
         for fn in self.after: fn(self)
         for x, y, z, meta in self.events:
+            if meta.startswith("spot") and y is None:                                     # a candidate spot lands on the nearest dry ground
+                best = None
+                for a in range(-6, 7):
+                    for b in range(-6, 7):
+                        q = (x + a, z + b)
+                        if self.h.get(q) is None or q in self.fluid or not (3 <= q[0] < self.W - 3 and 3 <= q[1] < self.D - 3): continue
+                        if best is None or a * a + b * b < best[0]: best = (a * a + b * b, q)
+                if best is None: continue
+                x, z = best[1]
             yy = y if y is not None else self.h[(x, z)] + 1
             for u in range(yy, yy + 3):
                 if not R.is_air(x, u, z): R.air(x, u, z)
@@ -313,6 +327,10 @@ class Cave:
                 if self.h.get(c) is None or c in self.keep or c in self.fluid or self.R._near_door(*c): return False
         return True
 
+    def vault(self, cx, cz, w, d, face, dress=None):
+        """A hidden chamber behind a crack (see grotto) holding a candidate loot spot, not a fixed find."""
+        self.grotto(cx, cz, w, d, face, tier="spot", dress=dress)
+
     def grotto(self, cx, cz, w, d, face, tier="rare", dress=None):
         """A chamber hidden inside a terrace (cx, cz its middle), its floor at the ground outside, reached through a crack a body wide in the
         terrace's {face} cliff, hung with what grows in the set's caves. The find inside is a secret one."""
@@ -340,7 +358,7 @@ class Cave:
                 R.set(x, fy, z, cave.ground_at(x, fy, z))
                 if gy <= fy + 1 and R.is_air(x, fy + 3, z): break               # out on open ground
             if dress: dress(cave, cx, cz, w, d, fy)
-            cave.events.append((cx, fy + 1, cz, f"find tier={tier} secret=1"))
+            cave.events.append((cx, fy + 1, cz, "spot secret=1" if tier == "spot" else f"find tier={tier} secret=1"))
         self.after.append(go)
 
     def overlook(self, x, z, tier="uncommon"):
@@ -436,6 +454,8 @@ def dry_doors(R):
 
 
 def finish(cave, name, min_reach=0.6, max_open=0.6, dry=False, markers=8):
+    import grand_secrets
+    grand_secrets.author(cave, name)
     R = cave.build()
     DP.fix_hops(R)
     K.reach_lofts(R, label=name)
