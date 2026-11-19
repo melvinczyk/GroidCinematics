@@ -222,3 +222,7 @@ frames (`textures/block/frozen_water_still|flow`, built with the codixel core; *
 (`tools/rooms/frozen_pools.py`): the Cistern, both Reservoir arenas and the Chapel's font. (2) Acid sumps in more Toxic rooms (same tool). (3) **Magnetic**: all 8 arena
 files by hand (`tools/rooms/magnetic_*.py`): Lodestone Yard, Sorting Floor, Spindle Hall, Works Gate, Foundry (lava trough, sealed), Coil Works, the Pole and the Pole after the
 rock fell; cave dressing in `magnetic_dress_all.py`. In-game shots still owed. Next: Archaion (the keep), Asterion, Draugr, Dwemer, then Copper, Sanctum, Tomb.
+
+**0.307.0 / 0.308.0**: Archaion (Parade Ground, Stelae Hall, Catacomb Crossing, Keep Gate, Silent Vault; it has no boss files) and Asterion (Bull Ring, Thread Hall, Minos Garden,
+Labyrinth Gate, Hall of Horns; no boss files) by hand, scripts `tools/rooms/archaion_*.py`, `asterion_*.py`. Draugr: only `flow_court` (the Moot Ring) is done; `draugr_kit.py` is
+written. Next: the rest of Draugr (court_b, court_c, entrance, guardian, boss), then Dwemer, Copper, Sanctum, Tomb; then every set's non-arena rooms; in-game shots owed for all.
