@@ -115,3 +115,37 @@ def connect(E, names=("iron_bars", "polished_deepslate_wall")):
 
 def finish(E, out):
     connect(E); shell(E, keep=2); trim_base(E); E.save(out); return out
+
+
+def round_hall(E, cx, cz, R, top, floor=PA, roof=DT, wall_top=None):
+    """carve a round hall of radius R about (cx, cz): floor at y=1, air to top(r)-1, a roof block at top(r). The caller has filled the box with wall first."""
+    for x in range(cx - R, cx + R + 1):
+        for z in range(cz - R, cz + R + 1):
+            r = math.hypot(x - cx, z - cz)
+            if r <= R:
+                t = top(r)
+                E.s(x, 1, z, floor)
+                for y in range(2, t): E.s(x, y, z, "air")
+                E.s(x, t, z, roof)
+
+
+def polar(cx, cz, r, deg):
+    a = math.radians(deg); return int(round(cx + r * math.cos(a))), int(round(cz + r * math.sin(a)))
+
+
+def facing_in(cx, cz, x, z):
+    """cardinal facing of a block on the wall at (x, z) looking toward the room centre"""
+    dx, dz = cx - x, cz - z
+    return ("east" if dx > 0 else "west") if abs(dx) >= abs(dz) else ("south" if dz > 0 else "north")
+
+
+def panel(E, cx, cz, R, deg, half, y0, y1, blk, fn=None):
+    """replace the wall face (cells just outside radius R) within +-half degrees of deg, y0..y1, with blk (or fn(x,y,z,facing))"""
+    for x in range(cx - R - 3, cx + R + 4):
+        for z in range(cz - R - 3, cz + R + 4):
+            r = math.hypot(x - cx, z - cz)
+            if R < r <= R + 1.2:
+                a = math.degrees(math.atan2(z - cz, x - cx)) % 360
+                if abs((a - deg + 180) % 360 - 180) <= half:
+                    for y in range(y0, y1 + 1):
+                        E.s(x, y, z, fn(x, y, z, facing_in(cx, cz, x, z)) if fn else blk)

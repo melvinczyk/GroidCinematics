@@ -22,7 +22,7 @@ for (x, z) in ((19, 5), (18, 9), (20, 30), (19, 34)): s(x, 1, z, CDT)
 # --- the casting bed: x 11..27, z 14..24, one step down
 f(11, 1, 14, 27, 1, 24, "air"); f(11, 0, 14, 27, 0, 24, DT)
 for x in range(11, 28):
-    for z in (13, 25): s(x, 1, z, PD if x not in (18, 19, 20) else PSTAIR + "[facing=%s,half=bottom]" % ("south" if z == 13 else "north"))
+    for z in (13, 25): s(x, 1, z, PD if x not in (18, 19, 20) else PSTAIR + "[facing=%s,half=bottom]" % ("north" if z == 13 else "south"))
 for z in range(14, 25):
     for x in (10, 28): s(x, 1, z, PD)
 for z in (13, 25): s(10, 1, z, PD); s(28, 1, z, PD)
