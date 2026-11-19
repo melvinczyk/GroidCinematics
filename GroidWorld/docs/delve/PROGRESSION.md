@@ -65,13 +65,11 @@ Ranked by how much each one blocks a real difficulty ladder.
 - **Guard has no mitigation scaling**: only two boons reduce damage taken (Warded Pact -16% at 2 stacks, Fortress Heart -10%) and no Guard legendary. Defence in the
   pool is mostly healing; life steal alone sums to **63%** at every stack of every boon (Lifedrinker 16, Blood Feast 20, Bloodletter 15, Bloodtide 6, Vampire Tooth 6).
   There is no cap on it in code.
-- 42 of 49 procs have `cd` 0 (they rely on chance or radius). `OVERHAUL.md` §10 says every proc has a cooldown or a per-blow gate: check each one that fires on
-  a hit or a kill with a burst or nova (Searing Echo, Worldbreaker, Endless Waltz, Glass Crown).
+- 42 of 49 procs have `cd` 0. **Audited (done):** of the procs on a hit or a crit with no cooldown, every one applies a status (shock, bleed, chill, ignite, mark, poison) or an effect, gated by a chance or by the crit rate; the burst, nova and chain damage procs sit on kills or on `nth_hit`, and `DelveEvents.fire` stops a proc from setting off a proc past depth 2 and the run's own magic strikes set off nothing. The one damage proc without its own gate is Tempest Coil's crit chain (50% of the blow to up to three foes): it is a legendary and crit-gated, left as is.
 - Curses are all stat trades with a reward attached. Dire curses (Glass, Witch Mark, Famine) can be strictly good for a strong build; none scale with Descent.
 
 ### F4. Gear: ranged is starved, and the ladder stops at floor 3
-- **Ranged weapons: 31 of 440, none above tier 3.** One gear pick in four is ranged and the pool then holds only 3 tier 1 bows. Ranger, Sharpshooter, Trapper and
-  Summoner-adjacent paths depend on it.
+- **Ranged weapons: 31 of 440, none above tier 3.** One gear pick in four is ranged and the pool then holds only 3 tier 1 bows. **The pack's own dump lists just 34 ranged items in all** (31 are in the pool; the rest are in mods the generator skips), so more cannot be added from the pack: the fix is a bow mod in the pack (the owner's call) and, meanwhile, tier 4 for the two strongest unused finds (Cursed Bow, Diablow).
 - **Armour tier 3 has 53 pieces, tier 4 has 133**, so from floor 3 (where a third of picks reach tier 4) the pool is dominated by one wide band (Aether gravitite etc.). Weapons are balanced the other way (tier 4 has 62).
 - `RunLoot.gear` caps tier 4 and rarity at **epic on floor 3**; mythic only from the Smith (orb cap) or a final's cache. **A 4th or 5th floor would add no gear progression** unless the curve is extended (section 5.3).
 - The weapon evolves twice (floors 1 and 2) and armour tempers three times: nothing happens on floors 4-5.
@@ -113,14 +111,14 @@ Three dials, each answering one question. (Pact stays the voluntary dial; Rating
 
 ### 4.2 The tree
 
-One keystone kill opens one or two dungeons. A proposal using the 11 sets (placeholder, the owner to edit):
+One keystone kill opens one or two dungeons. A proposal using the 11 sets (placeholder, the owner to edit; the Keep moved under Asterion so both big headliners sit on the Stone branch and the wall plan in section 10 reads left to right):
 
 ```
 roots (open at the start):  Frozen Prison     Cursed Tomb      Stone Labyrinth
                                |       |         |      |          |        |
                            Copper   Toxic    Sanctum  Draugr   Asterion  Dwemer
-                              |                  |
-                          Magnetic          Ancient Keep
+                              |                                     |
+                          Magnetic                              Ancient Keep
 ```
 
 - Each dungeon has a **power** that scales its curve: roots 1.00, children 1.15, grandchildren 1.30. A dungeon deeper in the tree starts harder, so progression is the difficulty ladder and the orb tier only adds its small boost.
@@ -165,12 +163,12 @@ Pact keeps its levels as the opt-in dial for players who want more rules. It sto
 ## 5. Gear, skills, boons, curses, upgrades: what to change
 
 ### 5.1 Weapons
-- Add **ranged weapons**: target 12+ per tier 1-4 (about 50 total). Source: the pack's `weapons.json` dump (`/dumpweapons`) through `tools/gen_delve_gear.py`. Today ranged is 7% of the pool.
+- **Ranged weapons**: the pack has no more to add (F4). Done: Cursed Bow and Diablow to tier 4 (`RANGED_TIER` in `tools/gen_delve_gear.py`). Still open: a bow and crossbow mod in the pack, or hand-authored ranged weapons.
 - Re-tier weapons by the pack's real DPS (`tools/audit_kits.py` pattern), so tier is a power band, not a source mod. A tier 4 weapon from a pack with rebalanced stats (Hogfist 18 vs 33) is currently ranked by a jar default.
 - Gear roll: the weapon tier follows the **gear band** of the dungeon's power and Descent (5.3), not floor alone.
 
 ### 5.2 Armour
-- Re-tier 53 / 133: tier 3 needs about 90 pieces and tier 4 about 80 (move the weakest tier 4 down). Use armour value plus toughness, not material name.
+- **Done (0.309.0):** re-tiered by an effective score (defence capped at 30 plus three quarters of toughness capped at 24): 35 / 154 / 86 / 83 pieces (was 35 / 137 / 53 / 133). The pack's rebalance spans 7 to 65 total defence, so the old "over 20 is tier 4" lumped Gravitite (21) with Ignitium (65).
 - Keep the class kit rule: tier 1-2 start, tempering with guardians. Extend tempering to 5 steps for Descent 3 (rare, epic, mythic at the end; see 5.3).
 
 ### 5.3 Gear bands per floor, rising to 5 floors
@@ -270,6 +268,16 @@ Order of work after sign-off (each its own branch, `master` after each):
 - The Delve is not in the hall at all: it is reached by an orb used anywhere, which picks a set at random.
 - **The source is not on this machine.** `hubedit.py` rebuilds from `memory_hub_raw.nbt` (the voxeliser's file), which is not in `~/minecraft-structures`, and `hub_plan.png` is gone. The shipped `structures/memory/hall.nbt` already holds every earlier edit, so the rebuild below **edits that file in place** (load it, rewrite regions, write it back, update `hall.json`), not rerun `hubedit.py`.
 
+### The layout plan (rendered from the shipped `hall.nbt`)
+
+![Memory Hub layout plan](memory_hall/hub_layout_plan.png)
+
+Rendered from floor heights of every column of `hall.nbt` (1 block = 8 px, north up), with the 36 current altars as yellow dots. What the shipped hall gives us: the **bowl** is a circle about 32 blocks across round the Flame (64, 9, 71), stepped up to a rim at roughly 22 blocks; a cross of paths runs from the Flame; the **thrones** are a row at z 40 (x 59 to 69); the **old tower** (top left, a walled court with an inner cross, about 30 x 30) and the **far tower** (top right, a ring about 30 x 30) are two big rooms with nothing in them but a few altars; a lower **terrace** south of the bowl (z 90 to 118) is open ground; the arrival path runs south. The plan puts each part where the building already suggests it:
+- **Atlas wall**: the bowl's north rim, in the three steps, so the player at the Flame sees all 11 gates against the thrones' side.
+- **Portal**: on the arrival axis at the bowl's south rim.
+- **Legends' Court**: the old tower. **Wardens**: the far tower. **Thrones**: as built.
+- **Bestiary** (west) and **Works** (east): the two flanks south of the bowl. **The Wild and the Abyss**: the south terrace.
+
 ### The hub's four parts
 
 **A. The Atlas wall (the Delve's dungeons), along the bowl by the bonfire.**
@@ -319,3 +327,14 @@ Built as one reusable **structure template** (`memory/pedestal`) per gallery sto
 - The dungeon gates' art and banner designs (a sheet for approval first, per the standing rule: no new art unseen).
 - Whether the hall's music and the ashen dusk light shift as dungeons are cleared.
 - Where a new player first arrives: at the Flame, facing the Atlas, as now.
+
+## 11. Status (2026-11-19): what is built, what is not
+
+**Built and tested** (version 0.309.0, `./gradlew test`: 127 tests, 0 failures):
+- Life steal capped at 25% in total (`Build.LIFESTEAL_CAP`); the damage soft cap moved from x4 (a third counts) to x3 (a quarter counts) (`DelveEvents.softCap`, `BoonWebTest`).
+- 12 new boons: Guard (Padded Coat, Brace, Immovable, Hard Lessons, Reprisal Plate, Bastion Oath legendary) and Step (Lunge, Nimble Hands, Tailwind, Chase, Evasion, Phantom Stride legendary). Guard is now 20 boons (was 14) with a legendary, Step 16 (was 10) with a second legendary. Both legendaries sit behind the "Echo of the Fallen" unlock like the other rule-breakers. **They use their family's generic stone as an icon** until `tools/icons/delve_runes.js` makes them their own (it needs a preview approved first, per `PIXEL_ART.md`).
+- Gear: armour re-tiered; Cursed Bow and Diablow to tier 4; `tools/gen_delve_gear.py` updated (`RANGED_TIER`, `tier_armor`).
+- Proc audit done (F3).
+- The hub layout plan (section 10).
+
+**Not built** (each its own branch; order in section 8): measured boss health and fight lengths, Descents and floor counts, the tree, attuned dungeons, the Portal, the Atlas screen, the hub rebuild, per-dungeon Zaevorath, Endless, Influences, the material recipes (blocked on the pack), the meta budget pass, ranged weapons (blocked on the pack), the calibration playtest (nothing here has been played).

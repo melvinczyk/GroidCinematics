@@ -44,9 +44,9 @@ public final class DelveEvents {
         return Math.min(v.getMaxHealth(), 60 + 10f * depth);
     }
 
-    /** Pure: damage multipliers past x4 count for a third, so no stack of conditions runs away. */
+    /** Pure: damage multipliers past x3 count for a quarter, so no stack of conditions runs away (was x4 and a third: 20 boons add damage on a condition, +596% at full stacks). */
     static double softCap(double m) {
-        return m <= 4 ? m : 4 + (m - 4) / 3;
+        return m <= 3 ? m : 3 + (m - 3) / 4;
     }
 
     static Status status(Build b, LivingEntity e) {
