@@ -77,6 +77,10 @@ public final class MoveDamage {
         d("armor.realm.primary", 130F); d("armor.realm.ultimate", 450F); d("armor.realm.third", 100F);
         d("armor.nameless.primary", 40F); d("armor.nameless.ultimate", 45F);
         d("armor.harbinger.primary", 33F); d("armor.harbinger.ultimate", 22F);
+        // the element gems (gear/gem/ElementGems), percent of a real hit per blow: lightning 2 blows (130% to 8 s), fire 1 (200% to 12 s), ice 1 (130% to 8 s), water 1 (200% to 15 s),
+        // stone 1 (130% to 8 s), swamp 6 ticks (200% to 15 s), nature 1 (100%), blood 4 ticks (200% to 12 s), wind 12 pulses (200% to 10 s), shadow 3 (200% to 12 s), ender 1 (200% to 15 s)
+        d("gem.lightning", 65F); d("gem.fire", 200F); d("gem.ice", 130F); d("gem.water", 200F); d("gem.stone", 130F); d("gem.swamp", 33F);
+        d("gem.nature", 100F); d("gem.blood", 50F); d("gem.wind", 16F); d("gem.shadow", 66F); d("gem.ender", 200F);
         d("armor.paladin.primary", 26F); d("armor.holy.primary", 26F); d("armor.orion.primary", 22F);
         for (String l : new String[]{"paladin", "orion", "holy"}) {
             d("armor." + l + ".ultimate", 150F); d("armor." + l + ".third", 250F);
@@ -117,6 +121,7 @@ public final class MoveDamage {
         for (var e : Weapons.all().entrySet())
             for (int f = 0; f < e.getValue().forms(); f++)
                 for (int m = 0; m < Weapons.MOVES; m++) keys.add("weapon." + e.getKey().getPath() + "." + f + "." + m);
+        for (String g : DEFAULTS.keySet()) if (g.startsWith("gem.")) keys.add(g);   // the element gems
         return keys;
     }
 

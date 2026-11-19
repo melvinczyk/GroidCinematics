@@ -187,3 +187,26 @@ Owner: too much for one mechanic. **Deferred until the core is built and played:
 | Boots | tail, fin, wing | `attributeslib:dodge_chance` |
 
 The Signature part gives no stat: it is the Attune part. The beast's element is carried by its gem, not the addon. Calamity parts give a larger value of the same attribute. All addon values count against the Far Pressure clamp.
+
+## 12. Element gems as abilities (proposal, 2026-11-18; not decided)
+
+**Audit** (Apotheosis 7.4.8, Apotheotic Additions 2.2.2, Fallen 2.1.5: 137 gems, 22 bonus types). 193 gem lines are plain attributes (cold and fire damage, max health, armor, toughness lead), 58 are on-hit potion effects, 37 multi-attribute, 23 enchantments, 21 drop transforms. About a third of the attribute lines name attributes the pack lacks (Iron's Spellbooks, Eidolon, Ars Nouveau, Malum, Vampirism, Additional Attributes). Live attributes nobody uses well: crit chance and damage (7 lines), dodge (5), current-HP damage (5), overheal (2), life steal (6). No element except fire and cold has its own damage attribute, so Water, Stone, Swamp, Wind, Shadow, Ender and Lightning have no identity in data. **No gem gives the wearer an active, visible ability**; the Fallen fork's active bonuses (Blood Nova, Holy Wrath, Echoing Strike, Void Hunter) use Iron's Spellbooks and sit unused.
+**Proposal (revised, owner 2026-11-18: it must look cool, hit hard enough for endgame, and carry real stats).** A new gem bonus type in the fork, `fallen_gems_affixes:element_aura`, driven by a player tick handler. Every element gem gives three things: a **look** (an aura or trail on the wearer, drawn with the VFX library, `VFX.md`, not vanilla particles), an **ability** (a periodic or triggered move, its damage a share of the wearer's real hit like the armor powers, so it scales and the damage caps still hold) and **stats** (+10 / 15 / 20% attack damage on weapons at epic / mythic / ancient, plus an element stat on armor). More sockets of one element shorten its cooldown and widen it: resonance with no extra rule.
+
+| Element | Look | Ability | Armor stat |
+|---|---|---|---|
+| Lightning | crackling arcs around the body, a lightning trail when sprinting | Stormcaller: bolts strike foes near you every few seconds and chain | attack speed, crit chance |
+| Fire | embers and a heat shimmer | Pillars: columns of fire erupt under foes in a ring | fire damage, armor |
+| Ice | frost halo, icy breath, ice trail underfoot | Glacier: spikes erupt in a line and freeze what they hit | cold damage, toughness |
+| Water | a ring of water, a wet sheen | Tidal Wave: one huge wave sweeps forward, lifts and throws foes | max health, healing received |
+| Stone | orbiting rock shards | Quake: a ringed shockwave, rocks thrown up | armor, knockback resistance, damage reduction |
+| Swamp | green spore haze | Pestilence: a plague on foes in range that ticks a share of their health and spreads when one dies | max health, armor pierce |
+| Nature | petals and vines | Verdant Surge: roots erupt, hold foes fast, and mend you and allies | healing received, regeneration |
+| Blood | blood motes, a crimson streak | Crimson Tithe: drains foes near you, heals you, kills refill it | life steal, overheal |
+| Wind | spiralling gusts, a speed streak | Cyclone: a tornado that follows you, throws foes into the air; air dash | move speed, dodge |
+| Shadow | black afterimages when you move | Umbral Clones: afterimages strike with you; a dodge turns you unseen, the next blow crits | crit damage, dodge |
+| Ender | rift motes, purple distortion | Rift: portals open under foes and drag them in; a heavy hit blinks you away | armor pierce, max health |
+
+Open: the cooldown and damage share of each ability, the look of each (shown first), Far Pressure's cap on the +% damage.
+
+**Built (2026-11-18, `gear/gem/`, `tools/gen_gem_vfx.py`; the fork's `tools/element_gems.py`).** All eleven abilities run in Groid World (a worn gem is read from `affix_data.gems` of the armor and hands), each with its aura and 2 to 4 effect files (`vfx/gem/<element>/`). Cooldowns: lightning 8 s, fire 12, ice 8, water 15, stone 8, swamp 15, nature 15, blood 12, wind 10, shadow 12, ender 15; purity (epic, mythic, ancient) is +20% damage and -10% cooldown a step; each further gem of one element -8% cooldown (floor 40%) and +5% reach (cap 30%). **Damage is a percent of the wearer's real hit per blow, never a share of the foe's health** (`gem.<element>` in `groidcinematics-moves.json`, retune with `/groid moves set`); Pestilence ticks 33% of a hit a second for 6 s and spreads once. The gem JSONs give +10/15/20% attack damage on weapons (arrow damage on bows) beside the element's stat, and an element stat on chest and boots. Dev: `/groid gem give|cast|clear`. Tested on the bridge: all eleven fire, draw and hurt; lightning's cooldown measured at about 8 s. Not tested: with real socketed gems (Apotheosis is not in the dev client), Rift's escape, resonance.

@@ -298,11 +298,16 @@ public final class Powers {
 
     /** A blow by the wearer's move: counts as theirs (kills, loot, aggro), through the last blow's grace, pushed away from {@code from}. */
     public static boolean hit(Player p, LivingEntity v, float dmg, Vec3 from, double push, double lift) {
+        return hitAs(p, v, activeMove(p), 1F, dmg, from, push, lift);
+    }
+
+    /** {@link #hit} as the named move ({@code gem.<element>} for the element gems: their percent is in {@link MoveDamage}), the blow times {@code mult}. */
+    public static boolean hitAs(Player p, LivingEntity v, String move, float mult, float dmg, Vec3 from, double push, double lift) {
         v.invulnerableTime = 0;
         boolean hurt;
         MOVE_HIT = true;   // this blow is a move's, not the wearer's own swing: it must not be taken for how hard they hit
         try {
-            hurt = v.hurt(p.damageSources().playerAttack(p), damage(p, v, activeMove(p), dmg));
+            hurt = v.hurt(p.damageSources().playerAttack(p), damage(p, v, move, dmg) * mult);
         } finally {
             MOVE_HIT = false;
         }

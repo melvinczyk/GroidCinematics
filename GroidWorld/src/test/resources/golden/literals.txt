@@ -1,8 +1,8 @@
-1057	
+1058	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-422	 
+425	 
 14	  
 4	   
 1	    
@@ -130,6 +130,7 @@
 1	 (a boss in an unloaded chunk counts the same, in world time)
 1	 (already)
 1	 (also write logs/wisp_trace.log: run with -Dgroidcine.wisptrace=true)
+1	 (an aura, and a move that goes off by itself)
 1	 (an operator can run /wisp voice setup).
 1	 (auto fixes the rest as they load)
 2	 (base 
@@ -461,6 +462,8 @@
 1	 fx=
 1	 gait=
 1	 gate(s)
+1	 gem you wear shortens the rest and widens its reach.
+1	 gem(s): 
 1	 gift, 
 2	 goal=
 1	 goes into 
@@ -719,6 +722,7 @@
 1	 s ago.
 1	 s left, 
 1	 s of audio: too quiet, too short or only noise)
+1	 s while a foe is near; epic, mythic and ancient hit 20% harder and rest 10% less each step.
 1	 s)
 1	 saved, 
 1	 saved.
@@ -1450,7 +1454,7 @@
 2	.xXo.
 1	.xo
 1	.zip
-50	/
+51	/
 1	/8
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
@@ -1486,7 +1490,9 @@
 1	/assets/groidcinematics/wisp_lines_world.txt
 1	/assets/groidcinematics/wisp_whispers.txt
 1	/attack_type_decider
+1	/aura
 1	/close_range_attack_decider
+1	/data/groidcinematics/beast_loot.json
 1	/data/groidcinematics/memory/
 1	/data/groidcinematics/memory/delve/
 1	/data/groidcinematics/memory/delve/classes.json
@@ -2804,6 +2810,7 @@
 1	Crimson Horizon Max final explosion
 1	Crimson Horizon Maximum!
 1	Crimson Horizon eruption
+1	Crimson Tithe
 1	CrimsonHorizonHandler
 1	CrimsonHorizonMaximumHandler
 1	Crops are great. They never talk back.
@@ -2834,6 +2841,7 @@
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
 3	Cutwing Barrage
 1	Cyan again. It always felt right.
+1	Cyclone
 5	D
 1	DATA_
 1	DATA_IS_IGNITED
@@ -3259,6 +3267,7 @@
 3	ERROR
 11	EVENT
 1	Each favour rests: 
+1	Each further 
 1	Each hit of the 
 1	Each minute, each eligible player has a 1 in this chance of Dagonzilla rising near them once it is awake (0 turns natural spawns off).
 1	Each right-click spends one charge.
@@ -3347,6 +3356,7 @@
 1	Event
 2	EventTicks
 1	Ever been clicked? Right in the middle?
+1	Every 
 1	Every beam is sent to every nearby client, so this is bandwidth as well as work.
 1	Every creature's damage is multiplied by this, on top of its own setting.
 1	Every creature's health is multiplied by this, on top of its own setting.
@@ -3616,6 +3626,7 @@
 1	Give me a moment. Looking far makes me flicker.
 1	Give me some room.
 1	Giving to friends
+1	Glacier
 1	Glacier Cage
 1	Glacier Line
 1	Glacier Roll
@@ -5881,6 +5892,7 @@
 1	Permafrost Quake
 3	Permafrost Slam
 4	Persecution
+1	Pestilence
 1	Phantom Procession
 14	Phase
 3	Phase1ShieldLayerBroken
@@ -5901,6 +5913,7 @@
 1	Piglins like gold. Ghasts like you, apparently. Not in a good way.
 1	Pillar height must be 1..27
 3	Pillars
+1	Pillars of Cinder
 2	Pin Bite
 2	Pin and Maul
 1	Pipeline state
@@ -5995,6 +6008,7 @@
 1	Pylon  
 1	Pylon lost
 1	Pylon lost: finish them
+1	Quake
 3	Quake Cry
 3	Quake Stomp
 2	QueenChronosphereCooldownTicks
@@ -6146,6 +6160,7 @@
 1	RhenokaikaEntity
 1	Rho
 6	Rhyza
+1	Rift
 4	Right
 1	Right Button
 1	Right behind you. Always.
@@ -6621,6 +6636,7 @@
 1	Storm overhead. It lasts %s. Be less tall.
 1	StormFlash
 1	StormTime
+1	Stormcaller
 1	Stratoshark
 1	Stray
 3	Streak
@@ -7257,6 +7273,7 @@
 1	Ticks between uses. 400 is twenty seconds.
 2	TicksExisted
 3	Tidal Slam
+1	Tidal Wave
 1	Tide Sourcer
 1	Tidying you out. Books with books, ores with ores.
 1	Tiers: artifact, heirloom, esoteric
@@ -7359,6 +7376,7 @@
 3	UUID
 1	Ultimate move
 1	Ultra phase (half health); the Kaiju Rises (it joining the world), Ultra, and the Kaiju Falls (death).
+1	Umbral Clones
 2	Un-Doozy
 3	Unbreakable
 1	Unclaimed
@@ -7423,6 +7441,7 @@
 1	Veiled 
 2	Venom Lob
 2	Venom Volley
+1	Verdant Surge
 2	Version
 1	Vertex attribute
 1	Vertex must be exactly 
@@ -8363,6 +8382,10 @@
 1	[forge] the champion cannot be drawn with the player renderer; drawing the plain body
 1	[gait] %d t%d %s -> %s %.1fb/s turn %.1f rate %.2f proc %s
 1	[gaittick] %d %s %.1f %.2f%s yRot %.0f body %.0f head %.0f st0 %.3f st1 %.3f
+1	[gem] cleared
+1	[gem] element or rarity unknown
+1	[gem] no foes within 16 blocks
+1	[gem] wearing 
 1	[hall] arena piece {} is missing
 1	[hall] cannot read memory/hall.json
 1	[hall] the Memory Hall (v{}) is placed at {}
@@ -8864,8 +8887,8 @@
 3	_target
 4	_teleport_in
 1	_trophy
-1	_upgrade
-3	_upgrade_smithing_template
+2	_upgrade
+4	_upgrade_smithing_template
 2	_w
 1	_wa_hitbox
 1	_white
@@ -9062,7 +9085,7 @@
 1	affected_by_global_summon_count
 1	affectsTerrain
 1	affirmative
-19	affix_data
+23	affix_data
 2	affixes
 1	afraid
 1	after a blow from nothing
@@ -9344,7 +9367,7 @@
 1	anchor_x
 1	anchor_y
 1	anchoring
-6	ancient
+8	ancient
 1	ancient city
 2	ancient debris
 1	ancient_bone
@@ -9917,8 +9940,8 @@
 1	apologies
 2	apoth.boss
 2	apoth.rarity
-11	apotheosis
-2	apotheosis:
+12	apotheosis
+4	apotheosis:
 1	apotheosis:ancient
 1	apotheosis:gem_dust
 2	apotheosis_nova
@@ -10939,7 +10962,7 @@
 1	beams
 1	bear_hug
 8	bearer
-17	beast
+20	beast
 2	beast.
 1	beast.colossus_
 1	beast/
@@ -10958,7 +10981,10 @@
 1	beast_frost
 1	beast_fx
 1	beast_ink
+1	beast_loot.json unreadable: no beast drops
 1	beast_magma
+1	beast_part
+1	beast_part.broke
 1	beast_rift
 1	beast_sand
 1	beast_shard
@@ -10970,7 +10996,7 @@
 1	beast_thick_smoke
 1	beast_ward
 4	beastkit
-2	beasts
+3	beasts
 4	beat
 1	beat in
 1	beat it
@@ -11721,6 +11747,7 @@
 1	cairn_rite
 4	cairnbearer
 2	cake
+1	calamity
 1	calcite
 1	calculate
 1	calculateAnimationAngle
@@ -11839,7 +11866,7 @@
 1	carry on
 1	carry's
 1	cartographer
-17	cast
+20	cast
 1	cast_heavy
 1	cast_ice_ray_end
 2	cast_ice_ray_loop
@@ -12294,6 +12321,7 @@
 1	clamp
 8	clap
 2	clash_detonation
+2	class
 4	class_
 2	classes
 10	claw
@@ -12311,7 +12339,7 @@
 1	clean/
 3	cleanse
 2	cleanup
-8	clear
+9	clear
 4	clear @s
 1	clear off
 1	clear poison
@@ -12577,7 +12605,7 @@
 1	couldnt do (?:this|it) without you
 1	council
 1	counsel
-22	count
+25	count
 1	count as fighting, in blocks. Large by default, since he covers ground
 1	countdown
 3	counter
@@ -14052,7 +14080,7 @@
 1	elder_guardian
 3	electric_spark
 1	electric_supercharge
-8	element
+16	element
 1	element_fire
 1	elemental_projectile
 1	elemental_sword_sci-fi_attack_01
@@ -14472,7 +14500,7 @@
 1	envoyHealthMultiplier
 1	envoyKnockbackResistance
 1	envoySpeedBonus
-9	epic
+13	epic
 1	epic_material
 2	epoch
 1	equality
@@ -14823,6 +14851,8 @@
 1	fall_tree
 1	fallen
 1	fallen_caldera
+1	fallen_gems_affixes:
+2	fallen_gems_affixes:element/
 1	fallen_snap
 1	fallen_warrior
 3	falling
@@ -15727,7 +15757,27 @@
 13	geckolib
 1	geckolib/models/
 1	gehinnom_guard
-7	gem
+15	gem
+2	gem.
+1	gem.blood
+1	gem.ender
+1	gem.fire
+1	gem.ice
+1	gem.lightning
+1	gem.nature
+1	gem.shadow
+1	gem.stone
+1	gem.swamp
+1	gem.water
+1	gem.wind
+2	gem/
+1	gem/blood/drain
+1	gem/lightning/bolt
+1	gem/lightning/chain
+1	gem/nature/bloom
+3	gem/swamp/plague
+1	gem/water/crest
+1	gem/wind/cyclone
 1	gem_copy
 1	gem_copy/body_
 1	gem_copy/glow_
@@ -15737,7 +15787,7 @@
 1	gem_copy_speed
 1	gem_fly
 1	gem_idle
-2	gems
+3	gems
 4	generic.
 6	generic.armor
 3	generic.armor_toughness
@@ -16009,7 +16059,7 @@
 2	girros
 1	girros_warren
 1	giv
-14	give
+15	give
 2	give me
 1	give me a hint
 1	give me a minute
@@ -18098,6 +18148,7 @@
 1	impaling
 1	imperial_halo_barrage
 1	impersonate
+3	implode
 1	imploder
 1	imploding_creeper_implode
 2	impression
@@ -18348,7 +18399,13 @@
 1	item replace entity @s weapon.offhand with minecraft:shield
 1	item's
 3	item.armor.equip_iron
-2	item.groidcinematics.
+3	item.groidcinematics.
+1	item.groidcinematics.beast_part
+1	item.groidcinematics.beast_part.named
+1	item.groidcinematics.calamity_upgrade.additions_slot
+1	item.groidcinematics.calamity_upgrade.applies_to
+1	item.groidcinematics.calamity_upgrade.base_slot
+1	item.groidcinematics.calamity_upgrade.ingredients
 1	item.groidcinematics.cosmic_worm.already_summoned
 1	item.groidcinematics.cosmic_worm.consumed
 1	item.groidcinematics.cosmic_worm.lure
@@ -18368,8 +18425,8 @@
 18	item.shield.block
 36	item.shield.break
 1	item.trident.throw
-1	item/empty_armor_slot_
-1	item/empty_slot_amethyst_shard
+2	item/empty_armor_slot_
+2	item/empty_slot_amethyst_shard
 1	item/weapon/ember
 1	item/weapon/helvar_sword
 1	item/weapon/roaring_blade
@@ -19435,7 +19492,7 @@
 1	less relentless.
 1	less talking
 1	less than a minute ago
-2	lesser
+3	lesser
 3	let
 1	let me
 1	let me know in
@@ -20182,7 +20239,7 @@
 1	marbleguardshieldrepair
 2	marc
 4	march
-14	mark
+15	mark
 1	mark her
 1	mark here
 1	mark him
@@ -21234,7 +21291,7 @@
 1	mysteriousmex21
 2	myth/robotic_voice
 2	myth_automaton
-10	mythic
+12	mythic
 2	mythic_material
 32	n
 1	n unquiet
@@ -22152,7 +22209,7 @@
 2	park
 2	parry
 1	parryTicks
-8	part
+10	part
 2	participants
 1	particle.soul_escape
 2	particleCount
@@ -22314,7 +22371,7 @@
 2	pilgrims
 1	pillager
 3	pillager_outpost
-9	pillar
+10	pillar
 2	pillar (DagonAttacks)
 2	pillar ring
 4	pillar_latch
@@ -22631,7 +22688,7 @@
 1	quad
 1	quad_size
 1	quads
-7	quake
+8	quake
 2	quake_drum
 1	quake_stomp
 1	quart
@@ -22809,7 +22866,7 @@
 9	rare
 1	rare_material
 1	rarely
-18	rarity
+22	rarity
 1	rate
 10	rathalos
 1	rathalos.animation.json
@@ -23151,7 +23208,7 @@
 1	riderMaxDebt
 2	riderMinHeat
 1	rider_rage
-1	rift
+2	rift
 1	rift_%d
 1	rift_break
 1	rift_crack
@@ -23488,7 +23545,7 @@
 3	root_skeleton2
 2	root_snare
 1	rooting_grounds
-3	roots
+4	roots
 1	rose_bush
 2	roster
 2	rosters
@@ -24242,7 +24299,7 @@
 3	slam_down_tp_in_and_away
 4	slam_raise
 3	slap
-21	slash
+22	slash
 5	slashTimer
 6	slash_1
 6	slash_2
@@ -24896,7 +24953,7 @@
 1	spider_pack
 4	spider_queen
 2	spiders
-7	spike
+8	spike
 1	spike_field
 1	spike_four
 1	spike_line
@@ -25496,7 +25553,7 @@
 1	tableau_1_helvar.png
 1	tableau_2_behind.png
 1	tableau_3_side.png
-3	tag
+4	tag
 1	tag that
 1	tagging
 5	tags
@@ -25846,7 +25903,7 @@
 1	temperature
 1	temperatureInc
 3	tempest
-3	template
+5	template
 1	temple_duality
 1	temple_of_duality
 5	ten
@@ -27489,7 +27546,7 @@
 1	values
 1	vampiric
 1	vanilla
-6	vanish
+7	vanish
 1	vanishing_curse
 5	variant
 1	variant of 
