@@ -11,10 +11,11 @@ feels, and every target number in sections 4-6, is a hypothesis for the playtest
 ## 1. The owner's decisions (2026-11-19, second round; they replace the first round's rings)
 
 - **Dungeons unlock by what you beat, never by orb tier.** Any orb opens any dungeon you own. The first round's "ring = orb tier" is dropped.
+- **You choose a dungeon only once you have beaten its floor 3 boss.** Until then it is reached only through the **Portal** in the hall: place an orb, walk in, and a random dungeon is picked from every one you own, **completed ones included**.
 - **Per dungeon, a ladder of Descents.** Start with 3 floors. The **floor 3 boss is the keystone**: its first kill unlocks **a 4 floor Descent with a harder boss on floor 4** and **opens the next dungeon** in the tree. **Floor 5 is Zaevorath** (the "Crypt Keeper", working name). Killing him **masters** the dungeon and opens **Endless**, where every floor is harder.
 - **A completed dungeon stays worth entering**: Zaevorath, the unlocked Descents, Endless and Pact remain there.
 - **The unlock graph is a branching tree** (a few dungeons open at the start; a keystone opens one or two more; a new dungeon is a new leaf).
-- **Orb tier = rewards plus a small foe boost** (about +10% foe health and damage per step above Artifact).
+- **Orb tier does four jobs, none of them a gate** (4.4): its own **material** (every upgrade recipe needs all three tiers, no spill-down), an **Influence** that bends the dungeon, **scarcity and risk** (Esoteric is rare and about +20% foe strength), and a **loot lean**. Higher orbs add extras, never entry. Facets: kept as they are (assumed from the owner's "No" to replacing them, to confirm).
 - **Meta power stays small.** Permanent unlocks widen options, stats are a minor part.
 - **The Memory Hall becomes the complete hub for memories**: every dungeon is chosen there (an Atlas along the sunken bowl by the bonfire, locked ones shown too), every boss has a designed pedestal in an ordered gallery. Section 10.
 - This session: design only, then a hub layout for approval before any building.
@@ -94,7 +95,7 @@ Three dials, each answering one question. (Pact stays the voluntary dial; Rating
 |---|---|---|---|
 | **Dungeon** | where? | the Atlas: unlocked by keystone kills | the set, its elements, its base power |
 | **Descent** (1-3, then Endless) | how deep? | per dungeon, unlocked by clearing the one before | floors, rooms, bosses, Aspects, foe curve |
-| **Orb tier** | what is it worth? | the orb | materials, Smith ceiling, +10% foes a step, rating bonuses |
+| **Orb tier** | what is it worth, and how does it bend the dungeon? | the orb | the material it pays, an Influence, a loot lean, +10% foes a step, rating bonuses |
 
 ### 4.1 The Descents of one dungeon
 
@@ -125,7 +126,10 @@ roots (open at the start):  Frozen Prison     Cursed Tomb      Stone Labyrinth
 - Each dungeon has a **power** that scales its curve: roots 1.00, children 1.15, grandchildren 1.30. A dungeon deeper in the tree starts harder, so progression is the difficulty ladder and the orb tier only adds its small boost.
 - Reasons: the roots are the richest sets (3 finals, 76-106 rooms); the Keep and Asterion carry the biggest headliners (Last of Deepslate, the Minotaur) and sit deeper; Draugr and Dwemer have the fewest rooms (34 and 26), so their Descent 3 waits for the room audit (6.3).
 - A new dungeon is a node: `themes.json` gets `opens_from` (the parent), `power` and its Descent table. Nothing else changes.
-- A plain orb's old "mystery" gives way to the choice at the Atlas. The Atlas also offers **Surprise me**: a random dungeon you own, for a bonus.
+- **How a player enters a dungeon (decided 2026-11-19):**
+  - A dungeon whose **floor 3 boss you have beaten** is **attuned**: you choose it at its gate on the Atlas wall, and its Descent.
+  - A dungeon that is **open but not yet beaten** is reached only through the **Portal**: you place an orb, walk in, and it picks a random dungeon from every one you own, completed ones included. So the unknown is a surprise and a mastered dungeon is a choice.
+  - The Portal is the old plain orb's "mystery" made a place. A pick that lands on an attuned dungeon runs at your highest Descent of it (open question 9).
 
 ### 4.3 Why a finished dungeon stays alive
 
@@ -134,9 +138,25 @@ roots (open at the start):  Frozen Prison     Cursed Tomb      Stone Labyrinth
 - **Endless**, with its record row. **Pact** and **Facets** on top.
 - The class trials (`ROGUELIKE.md`) already count clears per class; the Atlas can show them per dungeon.
 
-### 4.4 Orb tier
+### 4.4 Orb tier: four jobs, no gate
 
-Reward tier plus a small foe boost: **Artifact x1.00, Heirloom x1.10, Esoteric x1.20** foe health and damage, on top of the dungeon's power and the Descent's curve. It joins `Rating.Boost` (rating 0-10 stays: +5% hp, +3% damage a point), so a far Esoteric orb is the hardest and richest way into the same dungeon. `Delve.hard()` stops reading the orb tier; tier 4 bosses come from the Descent (floor 4), not the orb.
+The point: no tier is the best orb. Each is the right orb for a different goal, and nothing is locked behind a tier.
+
+| | Artifact (Overworld) | Heirloom (Nether) | Esoteric (End) |
+|---|---|---|---|
+| **Pays** | Artifact materials | Heirloom materials | Esoteric materials |
+| **Influence** (the dungeon bent) | **Plain**: the dungeon as authored | **Scorched**: more fire and lava hazards, burning traits, a few Nether foes joining the pool | **Void-touched**: blink and vortex traits more common, void-edge and gravity twists, one hidden **Rift** room a floor with a mythic-rarity find |
+| **Loot lean** | boon drafts and gear picks (one more free reroll a floor) | relics and curios (relic rooms likelier), the Smith | gems and sockets, the second legendary pool, Zaevorath's cache |
+| **Foes** | x1.00 | x1.10 | x1.20 (health and damage) |
+| **Supply** | plentiful | scarcer | rare, far out |
+| **Best for** | learning, Echoes and class XP, ingredients | relic builds, forging | the top gear and the hardest runs |
+
+- **Materials are ingredients, not rungs.** Artifact gear needs Artifact materials. Heirloom gear needs Heirloom materials plus an Artifact piece. Esoteric gear needs Esoteric materials plus an Heirloom piece (and so the Artifact before that). **An orb pays only its own material, no spill-down**, or a higher orb would retire the lower ones. Echoes and class XP are the same at every tier, so the plentiful Artifact orb is still the efficient grind.
+- **The tiers stay open to every dungeon and every Descent.** Higher tiers add their Influence and extras, never entry. Endless has no cap per tier.
+- **Facets** (the random third of orbs, `Facet`) stay beside the Influence, so an orb can be, say, Scorched and Warlike. Overlaps to avoid: Haunted, Warlike and Mercantile already change the room mix, so tune the Influences not to duplicate them.
+- It joins `Rating.Boost` (rating 0-10 stays: +5% hp, +3% damage a point): a far Esoteric orb is the hardest and richest way into the same dungeon. `Delve.hard()` stops reading the orb tier; tier 4 bosses come from the Descent (floor 4), not the orb.
+- **Blocked on the pack**: the Artifact, Heirloom and Esoteric material items and the reforging table are not in the pack yet (`DELVE_DEPTH.md` §4). `rewards.json` already lists the ids with fallbacks; the recipe change lights up the day the jars arrive.
+- Influence is data: a list of mutators, trait weights and room weights per tier in `themes.json` or a new `influence.json`; the Rift room is one authored template per set reused.
 
 ### 4.5 Pact, reframed
 
@@ -207,8 +227,8 @@ Weapon evolution: **one step per guardian**, so five-floor runs need a **4th and
 
 1. New data in `themes.json`: per dungeon `opens_from` (a parent id or none), `power`, per room `descent` (default 1), per dungeon `descents` (floors, boss ladder, aspects). Zaevorath in `encounters.json` as a roster of per-dungeon move packs.
 2. New keys in the player's `Remembrance.Record`: `cleared.<set>.<descent>`, `keeper.<set>`, `endless.<set>` (best floor). The tree and "mastered" are derived from them. Nothing else persists.
-3. A run has `descent` and `endless`. `Plan.FLOORS` becomes a function of them; every reader (HUD, `Plan`, `Flow`, `Smith.cap`, `Spoils`, `Delve.depth`) takes the run's floor count. The orb tier stops choosing the set; the Atlas chooses.
-4. The Atlas is a hub feature (section 10): a player uses an orb on a gate, and the pick screen offers Descent, Pact and Surprise me.
+3. A run has `descent` and `endless`. `Plan.FLOORS` becomes a function of them; every reader (HUD, `Plan`, `Flow`, `Smith.cap`, `Spoils`, `Delve.depth`) takes the run's floor count. The orb tier stops choosing the set; the Atlas (attuned dungeons) or the Portal (random) chooses.
+4. The Atlas is a hub feature (section 10): a player uses an orb on an attuned dungeon's gate (the pick screen offers Descent and Pact), or places an orb in the Portal.
 5. Tests: `DescentTest` (every dungeon has a boss on every floor of every Descent, a Zaevorath pack, no orphan or cycle in the tree), `EconomySimTest` (payout grows with Descent, Endless pays slower than foes grow, a Wake never beats a clear), `NormTest` (fight lengths at every Descent), `TalentTest` (permanent budget).
 6. Docs: update `ROGUELIKE.md` §4 (Pact), `ENCOUNTERS.md` (Which bosses) and `MEMORY_HALL.md` when built. This file becomes the record.
 
@@ -222,7 +242,7 @@ Order of work after sign-off (each its own branch, `master` after each):
 1. **Data fixes with no new system**: ranged weapons, armour re-tier, Guard and Step boons, life steal cap, damage soft cap, proc cooldown audit.
 2. **Measured boss health** (`Norm.playerDps`), fight lengths.
 3. **Descents and floor count**, Descents 1 and 2 only, with the curve and the keystone unlock.
-4. **The tree and Atlas data** (records, `opens_from`, `power`, orb tier boost) with a dev command to unlock and enter; the hub comes after.
+4. **The tree and Atlas data** (records, `opens_from`, `power`, attuned = floor 3 beaten, the Portal's pick, orb tier boost and Influence) with a dev command to unlock and enter; the hub comes after.
 5. **The Memory Hub rebuild** (section 10): the bowl gates, the galleries, the pedestals.
 6. **Headliners and Aspects by Descent**, Descent 3, **Zaevorath's per-dungeon packs**.
 7. **Endless**.
@@ -237,7 +257,10 @@ Order of work after sign-off (each its own branch, `master` after each):
 5. **Measured boss health** (6.2): hidden adjustment of a boss's health to the player's measured damage, or fixed numbers per Descent?
 6. **Names**: "Crypt Keeper", the Descents, "mastered".
 7. **Existing Pact progress**: keep what is earned (recommended) or reset.
-8. **The hub** (section 10): the layout, the galleries' groups and the pedestal design are for approval before building.
+8. **The hub** (section 10): the layout, the galleries' groups, the pedestal design and the Portal's place are for approval before building.
+9. **The Portal's pick**: uniform among all dungeons you own, or **weighted towards the ones you have not beaten** so discovery is not buried (recommended: 60% of the weight on unbeaten ones while any exist)? And at which Descent does a pick land on an attuned dungeon: your highest, or Descent 1?
+10. **Facets**: confirmed to stay beside the Influences? (Assumed.)
+11. **Influence tuning**: are Scorched and Void-touched the right flavours, and should the Overworld's Plain get a small flavour of its own?
 
 ## 10. The Memory Hub: the Hall rebuilt as the home of every memory
 
@@ -255,8 +278,12 @@ Order of work after sign-off (each its own branch, `master` after each):
   - three **braziers** (Descent 1, 2, 3) that are lit once that Descent is cleared;
   - a **violet flame** over the arch when Zaevorath is down (mastered);
   - a **ring of soul fire** around the arch when Endless has a record.
-- **Locked dungeons are shown, not hidden**: the arch is there, **barred with chains**, dark, the plaque reads "?" and a one-line hint of what opens it ("Beat Frozen Prison's floor 3 boss"). A gate that has just been unlocked plays a short chain-break and lights up.
-- **Using a gate**: right-click with an orb, or stand on its threshold plate with an orb in the pack. The pick screen (the Atlas) offers: Descent (the unlocked ones), Pact, Surprise me, the orb's tier and its boost. Same two-step pattern as the boss altars.
+- **Every dungeon is shown in one of three states:**
+  - **Locked**: the arch is there, **barred with chains**, dark, the plaque reads "?" with a one-line hint of what opens it ("Beat Frozen Prison's floor 3 boss"). When its parent's keystone falls it plays a chain-break and becomes unattuned.
+  - **Open, unattuned**: the arch is lit but **veiled** (a hanging cloth of the set's colours), its plaque shows its name; the gate does not take an orb, a line says "Find it through the Portal". It becomes attuned the first time its floor 3 boss falls (the veil drops).
+  - **Attuned**: the gate takes an orb and carries the progress rail below.
+- **Using an attuned gate**: right-click with an orb, or stand on its threshold plate with an orb in the pack. The pick screen offers Descent (the unlocked ones), Pact, and the orb's tier, Influence and boost. Same two-step pattern as the boss altars.
+- **The Portal**: a free-standing gateway **at the bowl's rim opposite the Atlas wall**, so the player at the bonfire sees both: a ring of the hub's grey stone, a lectern-like plinth in front of it where the orb is placed, and a swirling membrane that stays dark until an orb is laid. Placing an orb and walking in picks a random dungeon from every one the player owns, completed ones included, and enters at once. The membrane's colour is the orb tier's (Artifact orange, Heirloom red, Esoteric violet) and shows the Influence in its particles.
 - 11 gates now, room for more: the wall is laid out in a plan with spare bays, and a new dungeon takes the next bay by a `bay` field.
 
 **B. The galleries: the bosses in order.** The 36 pedestals leave the random wall spots and move into **six named galleries**, each with its own stone, light and a doorway sign. Within a gallery the order is for the player (the easiest first, but we never say the tier). Proposed groups, from the roster in `hubedit.py`:
