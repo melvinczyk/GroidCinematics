@@ -145,102 +145,122 @@
   "kotm_vissiyah": {
    "class": "calamity",
    "gem": "boss_gems/infernal_overlord",
-   "template": "vissiyah"
+   "template": "vissiyah",
+   "element": "fire"
   },
   "kotm_titanoserpant": {
    "class": "calamity",
    "gem": "boss_gems/howling_storm",
-   "template": "titanoserpant"
+   "template": "titanoserpant",
+   "element": "water"
   },
   "antarchy_kraken": {
    "class": "calamity",
    "gem": "boss_gems/ruler_of_abyss",
-   "template": "kraken"
+   "template": "kraken",
+   "element": "water"
   },
   "kotm_grugantuar": {
    "class": "calamity",
    "gem": "boss_gems/void_guardian",
-   "template": "grugantuar"
+   "template": "grugantuar",
+   "element": "stone"
   },
   "kotm_anguirus": {
    "class": "calamity",
    "gem": "boss_gems/withered_sentinel",
-   "template": "anguirus"
+   "template": "anguirus",
+   "element": "stone"
   },
   "kotm_kinghog": {
    "class": "calamity",
    "gem": "boss_gems/guardian_of_hell",
-   "template": "kinghog"
+   "template": "kinghog",
+   "element": "fire"
   },
   "kotm_caligan": {
    "class": "calamity",
    "gem": "boss_gems/blood_tyrant",
-   "template": "caligan"
+   "template": "caligan",
+   "element": "blood"
   },
   "kotm_dragan": {
    "class": "calamity",
    "gem": "boss_gems/fallen_warrior",
-   "template": "dragan"
+   "template": "dragan",
+   "element": "ice"
   },
   "kotm_lucimus": {
    "class": "calamity",
    "gem": "compat/divine_stone",
-   "template": "lucimus"
+   "template": "lucimus",
+   "element": "holy"
   },
   "kotm_nostarion": {
    "class": "calamity",
    "gem": "compat/nyxite_crystal",
-   "template": "nostarion"
+   "template": "nostarion",
+   "element": "ender"
   },
   "kotm_nectra": {
    "class": "calamity",
    "gem": "compat/verdanite_shard",
-   "template": "nectra"
+   "template": "nectra",
+   "element": "nature"
   },
   "kotm_fish_nectra": {
    "class": "calamity",
    "gem": "compat/iceandfire/abyssal_pearl",
-   "template": "nectra"
+   "template": "nectra",
+   "element": "water"
   },
   "kotm_titanosalmon": {
    "class": "calamity",
    "gem": "compat/thunderheart_fragment",
-   "template": "titanosalmon"
+   "template": "titanosalmon",
+   "element": "lightning"
   },
   "kotm_skewdan": {
    "class": "calamity",
    "gem": "compat/voidmancers_eye",
-   "template": "skewdan"
+   "template": "skewdan",
+   "element": "shadow"
   },
   "kotm_grumpzilla": {
    "class": "calamity",
    "gem": "compat/power_eldritch",
-   "template": "grumpzilla"
+   "template": "grumpzilla",
+   "element": "shadow"
   },
   "kotm_anglopine": {
    "class": "calamity",
    "gem": "compat/emberheart_shard",
-   "template": "anglopine"
+   "template": "anglopine",
+   "element": "swamp"
   },
   "kotm_king_gumborah": {
    "class": "calamity",
    "gem": "compat/spell_general",
-   "template": "gumborah"
+   "template": "gumborah",
+   "element": "swamp"
   },
   "kotm_jet_oxuwar": {
    "class": "calamity",
    "gem": "compat/spell_fire",
-   "template": "jetoxuwar"
+   "template": "jetoxuwar",
+   "element": "wind"
   },
   "antarchy_king": {
    "class": "calamity",
    "gem": "compat/frostvein_crystal",
-   "template": "antarchy_king"
+   "template": "antarchy_king",
+   "element": "ice"
   },
   "antarchy_queen": {
    "class": "calamity",
    "gem": "compat/hemolith_shard",
-   "template": "antarchy_queen"
+   "template": "antarchy_queen",
+   "element": "blood"
   }
  }
 }

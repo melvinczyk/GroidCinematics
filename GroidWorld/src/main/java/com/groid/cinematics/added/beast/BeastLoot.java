@@ -14,6 +14,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -101,7 +102,42 @@ public final class BeastLoot {
         var arg = net.minecraft.commands.Commands.argument("part", com.mojang.brigadier.arguments.StringArgumentType.word());
         root.then(net.minecraft.commands.Commands.literal("beastpart")
                 .then(net.minecraft.commands.Commands.literal("parts").executes(c -> run(c.getSource(), null)))
+                .then(net.minecraft.commands.Commands.literal("audit").executes(c -> {
+                    for (String l : audit()) GroidCinematics.LOG.info("[loot] {}", l);
+                    return 1;
+                }))
+                .then(net.minecraft.commands.Commands.literal("selftest").executes(c -> selftest(c.getSource())))
                 .then(net.minecraft.commands.Commands.literal("break").then(arg.executes(c -> run(c.getSource(), c.getArgument("part", String.class))))));
+    }
+
+    /** Dev: spawn every table entry beside the caller, break every part, count the part items the caller got, discard it. Logs one line each. */
+    private static int selftest(net.minecraft.commands.CommandSourceStack src) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        ServerLevel level = p.serverLevel();
+        for (ResourceLocation id : TABLE.keySet()) {
+            var type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+            Entity en = type == null ? null : type.create(level);
+            if (!(en instanceof Mob m)) {
+                GroidCinematics.LOG.info("[loot] {} NOT A MOB", id.getPath());
+                continue;
+            }
+            m.moveTo(p.getX() + 3, p.getY(), p.getZ(), 0, 0);
+            level.addFreshEntity(m);
+            BeastParts bp = BeastParts.get(m);
+            p.getInventory().clearContent();
+            int specs = bp == null ? 0 : bp.size(), before = 0, done = 0;
+            for (int i = 0; i < specs; i++) if (bp.devBreak(bp.spec(i).name(), p) == null) done++;
+            GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={}{}", id.getPath(), TABLE.get(id).cls(), specs, done, count(p) - before, specs == 0 ? "  NO PART SYSTEM" : "");
+            m.discard();
+        }
+        p.getInventory().clearContent();
+        return 1;
+    }
+
+    private static int count(ServerPlayer p) {
+        int n = 0;
+        for (ItemStack s : p.getInventory().items) if (s.getItem() == PART.get()) n += s.getCount();
+        return n;
     }
 
     private static int run(net.minecraft.commands.CommandSourceStack src, String part) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -185,21 +221,50 @@ public final class BeastLoot {
         if (mob.level().isClientSide || !(e.getSource().getEntity() instanceof Player)) return;
         Entry en = TABLE.get(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()));
         if (en == null) return;
-        RandomSource rnd = mob.getRandom();
-        if (en.template() != null) drop(e, new ItemStack(TEMPLATES.get(en.template()).get()));
+        for (ItemStack st : kill(en, mob.getRandom())) drop(e, st);
+    }
+
+    /** What a kill pays: its template, its element gem (a beast) or unique gem (a calamity), a calamity's Prime gem. */
+    static List<ItemStack> kill(Entry en, RandomSource rnd) {
+        List<ItemStack> out = new ArrayList<>();
+        if (en.template() != null) out.add(new ItemStack(TEMPLATES.get(en.template()).get()));
         if (en.gem() != null && !en.cls().equals("lesser")) {
             String id = en.cls().equals("calamity") ? "fallen_gems_affixes:" + en.gem() : "fallen_gems_affixes:element/" + en.gem();
             ItemStack gem = gem(id, rnd);
-            if (!gem.isEmpty()) drop(e, gem);
+            if (!gem.isEmpty()) out.add(gem);
         }
+        if (en.cls().equals("calamity") && en.element() != null) {   // the Prime gem: its element, top purity
+            ItemStack prime = gem("fallen_gems_affixes:" + (en.element().equals("holy") ? "compat/spell_holy" : "element/" + en.element()), rnd, 2);
+            if (!prime.isEmpty()) out.add(prime);
+        }
+        return out;
+    }
+
+    /** Dev: every table entry with what a kill pays, and whether its entity exists. */
+    static List<String> audit() {
+        List<String> r = new ArrayList<>();
+        for (var e : TABLE.entrySet()) {
+            Entry en = e.getValue();
+            List<String> got = new ArrayList<>();
+            if (en.template() != null) got.add("template:" + en.template());
+            if (en.gem() != null && !en.cls().equals("lesser")) got.add("gem:" + (en.cls().equals("calamity") ? en.gem() : "element/" + en.gem()));
+            if (en.cls().equals("calamity") && en.element() != null) got.add("prime:" + en.element());
+            r.add(e.getKey().getPath() + " [" + en.cls() + "] " + (ForgeRegistries.ENTITY_TYPES.containsKey(e.getKey()) ? "" : "NO ENTITY ") + got);
+        }
+        return r;
     }
 
     /** An Apotheosis gem (empty without Apotheosis), its purity rolled. */
     static ItemStack gem(String gemId, RandomSource rnd) {
+        return gem(gemId, rnd, -1);
+    }
+
+    /** purity: 0 to 2 forces it, -1 rolls it. */
+    static ItemStack gem(String gemId, RandomSource rnd, int purity) {
         Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("apotheosis", "gem"));
         if (item == null || item == net.minecraft.world.item.Items.AIR) return ItemStack.EMPTY;
         float r = rnd.nextFloat();
-        int i = r < PURITY[0] ? 0 : r < PURITY[0] + PURITY[1] ? 1 : 2;
+        int i = purity >= 0 ? purity : r < PURITY[0] ? 0 : r < PURITY[0] + PURITY[1] ? 1 : 2;
         ItemStack s = new ItemStack(item);
         s.getOrCreateTag().putString("gem", gemId);
         CompoundTag af = new CompoundTag();
