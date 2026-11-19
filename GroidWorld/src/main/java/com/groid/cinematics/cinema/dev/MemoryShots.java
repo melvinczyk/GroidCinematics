@@ -327,7 +327,7 @@ final class MemoryShots {
             return true;
         });
         AutoShot.wait(25);
-        for (int tab = 0; tab < 4; tab++) {
+        for (int tab = 0; tab < 6; tab++) {
             final int t = tab;
             AutoShot.step((mc, p) -> {
                 com.groid.cinematics.memory.client.ui.RemembranceScreen.devTab(t);
