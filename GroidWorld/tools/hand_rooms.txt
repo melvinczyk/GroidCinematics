@@ -8,3 +8,4 @@ stone_labyrinth/delve/flow_guardian
 stone_labyrinth/delve/flow_boss
 stone_labyrinth/delve/boss_arena
 stone_labyrinth/delve/boss_arena_b
+frozen/delve/flow_court
