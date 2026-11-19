@@ -21,6 +21,7 @@ run `./gradlew` from the root and `python tools/...` from `GroidWorld/`.
 - At the end of every main fix, always merge back into master, always do this but if there are conflicts then notify the user.
 - **Ask with options.** When a choice is the user's, ask it up front with AskUserQuestion, batching every open question into one call with concrete
   options. Fewer round trips, fewer messages.
+- **Textures, icons, sprites, pixel animation: use the `codixel` skill** (`docs/PIXEL_ART.md`), preview first.
 - **Models, textures, animations, cinematics: check Blockbench first.** Before that kind of work, check that the Blockbench MCP plugin is up on
   port 3000 (`Test-NetConnection localhost -Port 3000`, or `GroidWorld/tools/bb_mcp.py`). If it is not, ask the user to open it.
 - Never push to or change the Groid server unattended. Copying the jar into the pack instance is a pack change: ask first.
@@ -50,7 +51,7 @@ Docs (in `GroidWorld/docs/` unless named). Read the one for the area you touch:
 - Helvar and after: `docs/world_mechanics.md`, `docs/post_enforcer.md`, `docs/HELVAR_ENDGAME.md`, `docs/AGE_OF_THE_OPEN_HAND.md`. The Wisp: `docs/WISP.md`.
 - The Delve and the Memory Hall (`docs/delve/`): `ENGINE.md` (the spec the code cites by section), `ROGUELIKE.md` (the loop, pacts, curses, kits, orb rating, the smith), `UPGRADES.md` (class talent trees and ranks, ranked Hall lines, the Upgrades screen, the kit audit), `FLOW.md` (how a floor is assembled; `-Pautoshot=delveflow`), `ROOMS.md` + `SETS.md` + `REFERENCES.md` (rooms: the rules, each set, the reference libraries), `GRAND_ROOMS.md`, `ENCOUNTERS.md` (bosses, minibosses, variants: no tier 5, tier 4 only in hard runs), `MOBS.md` (the mob waves), `FIGHTS.md` (fights, foe stats fit the run, the skill hold), `OVERHAUL.md` (verbs, relics, statuses), `MEMORY_HALL.md` (the hub, memory bosses, the 1v1 rules; `-Pautoshot=duel`).
 - Beasts (`docs/beasts/`): **`PITFALLS.md` (every way a beast went wrong, why, and the gate that catches it: read it first)**, **`BEAST_PLAYBOOK.md` (one beast from research to a merged, tested fight: the whole process, what every beast gets, wiring and hitboxes)**, **`ANIMATION_STYLE.md` (the approved animation style and recipe: re-rig, IK locomotion, idles; read it before animating any beast)**, `KOTM.md`, `ANTARCHY.md`, `GEMFED.md`, `MHEF.md`, `COMBAT.md`, `HUNT.md`.
-- Art and effects: **`docs/MOB_ART.md` (mob models, textures, animations: the rules, what never to do, Blockbench verification; read it before any art work)**, `docs/VFX.md` (the effect library and its editor).
+- **Pixel art, textures, icons, sprites and mob skins: invoke the `codixel` skill first (Skill tool) and read `docs/PIXEL_ART.md`.** Art and effects: **`docs/MOB_ART.md` (mob models, textures, animations: the rules, what never to do, Blockbench verification; read it before any art work)**, `docs/VFX.md` (the effect library and its editor).
 - Third parties: `docs/THIRD_PARTY.md`, `docs/notices/`. Not built yet: `docs/proposals/`.
 Record decisions there, not here.
 
