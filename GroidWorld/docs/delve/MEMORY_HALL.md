@@ -222,7 +222,7 @@ The hall is the schematic's own, untouched: only single blocks were placed (`too
 - A run from a pedestal takes over the hall's journal (`Journal.promote`, `MemoryRealm.enterFromHall`): the player returns where they first stood. `Hall.sweep` discards heads and labels that no shrine owns (earlier builds').
 - Dev: `/groid memory hall use <x y z>` right-clicks an altar block; `/groid memory dungeon unlock <set> 2` attunes a dungeon.
 
-## 0.314.0: the hub, symmetric (2026-11-19)
+## 0.315.0: the hub, symmetric (2026-11-19)
 
 The owner's verdict on 0.312: altars not symmetric, several on walkways and stairs, the Portal's pedestal on a slab and its portal opening in the air over the
 bowl. Redone by `tools/memory_hall/hub3.py` (reads `hall.nbt`/`hall.json` at 0.313.0, lifts hub2's blocks, places again). The hall is mirror-symmetric about

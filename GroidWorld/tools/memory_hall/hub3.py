@@ -167,7 +167,7 @@ def main():
             print(court[:12], boss or "thunder_king", (x, y, z))
     hall["shrines"] = shrines
     hall["gates"] = gates
-    hall["_comment"] = hall.get("_comment", "") + " 0.314: hub3.py: altars mirrored about x=64, dungeons and the Portal together in the north alcove."
+    hall["_comment"] = hall.get("_comment", "") + " 0.315: hub3.py: altars mirrored about x=64, dungeons and the Portal together in the north alcove."
     if "--plan" in sys.argv:
         plan(w, gates, shrines, sys.argv[sys.argv.index("--plan") + 1]); return
     g.save(HALL_NBT)
