@@ -40,8 +40,9 @@ SPEC = {
     drips=[(20, 30), (56, 30), (38, 24), (30, 52), (46, 52)]),
 }
 SPEC['boss_arena_b'] = SPEC['boss_arena']
-for room, spec in SPEC.items():
-    src = D + room + ".nbt"
-    if not os.path.exists(src): continue
-    if len(sys.argv) > 1 and room not in sys.argv[1:]: continue
-    dress(src, **spec); print("dressed", room)
+if __name__ == "__main__":
+  for room, spec in SPEC.items():
+      src = D + room + ".nbt"
+      if not os.path.exists(src): continue
+      if len(sys.argv) > 1 and room not in sys.argv[1:]: continue
+      dress(src, **spec); print("dressed", room)

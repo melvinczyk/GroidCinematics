@@ -24,3 +24,11 @@ toxic/delve/flow_court_b
 toxic/delve/flow_court_c
 toxic/delve/flow_entrance
 toxic/delve/flow_guardian
+magnetic/delve/flow_court
+magnetic/delve/flow_court_b
+magnetic/delve/flow_court_c
+magnetic/delve/flow_entrance
+magnetic/delve/flow_guardian
+magnetic/delve/flow_boss
+magnetic/delve/boss_arena
+magnetic/delve/boss_arena_b
