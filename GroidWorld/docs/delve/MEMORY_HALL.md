@@ -221,3 +221,19 @@ The hall is the schematic's own, untouched: only single blocks were placed (`too
 - **Bosses**: still one lodestone, its head now 2.8 times larger and floating 3.2 blocks up, moved to the flat floor nearest the Flame, 4 apart, in three courts (`court` in `hall.json`; the five Lords' thrones stay as built). No beams, no name plates.
 - A run from a pedestal takes over the hall's journal (`Journal.promote`, `MemoryRealm.enterFromHall`): the player returns where they first stood. `Hall.sweep` discards heads and labels that no shrine owns (earlier builds').
 - Dev: `/groid memory hall use <x y z>` right-clicks an altar block; `/groid memory dungeon unlock <set> 2` attunes a dungeon.
+
+## 0.314.0: the hub, symmetric (2026-11-19)
+
+The owner's verdict on 0.312: altars not symmetric, several on walkways and stairs, the Portal's pedestal on a slab and its portal opening in the air over the
+bowl. Redone by `tools/memory_hall/hub3.py` (reads `hall.nbt`/`hall.json` at 0.313.0, lifts hub2's blocks, places again). The hall is mirror-symmetric about
+x = 64 (the Flame's line), so every altar is a west cell and its mirror (128 - x), or on the axis.
+- **Rules** (`World.why_not`, `place`): a boss's lodestone stands against an edge, never mid-floor; never on a stair or slab nor beside one (a step is someone's
+  way up); three free blocks for its head; and the walking map (`sites.py`) may lose no other standing cell and no cell may get more than one step farther.
+- **The Portal**: an end portal frame set into the middle of the north alcove's back step (the stair there led into the wall), on the axis; the portal opens on the
+  alcove floor at (64.5, 12, 59.5), facing the Flame. It is larger: 4.2 by 6.5 blocks (`MemoryPortal.WIDTH/HEIGHT`, about 2.9 times Tempad's door).
+- **The dungeons**: one group round the Portal along the alcove's back and side walls, twelve slots in mirrored pairs (`DUNGEON_SLOTS`), clear of the bowl's north
+  stair. Every dungeon's pedestal opens the same portal. Eleven are used; the spare slot and any later ones take the next dungeons (add slots to the list).
+  The dungeon's block floats 1.6 over its pedestal (was 1.9).
+- **The bosses**, a court per group: the Bestiary on the twin terraces (an arc along each outer wall), the Works and the Deep on the landings south of the terraces
+  and the gallery over the avenue (the sealed Thunder King among them), the Court of Legends on the north gallery over the alcove (one on the axis) and the balconies.
+  The easiest of a court nearest the Flame. Heads float 2.2 over the lodestone's foot (was 3.2). The five thrones are untouched.
