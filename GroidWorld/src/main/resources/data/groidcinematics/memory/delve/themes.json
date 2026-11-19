@@ -1094,6 +1094,19 @@
       "ambush",
       "explore"
      ]
+    },
+    {
+     "id": "sunken_nave",
+     "template": "groidcinematics:archaion/ancient_keep/sunken_nave",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
+      "explore"
+     ]
     }
    ],
    "families": [
@@ -2078,6 +2091,19 @@
     {
      "id": "bull_pit",
      "template": "groidcinematics:asterion/delve/bull_pit",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
+      "explore"
+     ]
+    },
+    {
+     "id": "horn_court",
+     "template": "groidcinematics:asterion/delve/horn_court",
      "weight": 6,
      "max": 1,
      "kinds": [
@@ -5471,6 +5497,19 @@
       "smith",
       "explore"
      ]
+    },
+    {
+     "id": "smelter_gallery",
+     "template": "groidcinematics:copper/delve/smelter_gallery",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
+      "explore"
+     ]
     }
    ],
    "families": [
@@ -6584,6 +6623,19 @@
       "hall",
       "explore"
      ]
+    },
+    {
+     "id": "rime_hall",
+     "template": "groidcinematics:frozen/delve/rime_hall",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
+      "explore"
+     ]
     }
    ],
    "families": [
@@ -7540,6 +7592,19 @@
      "max": 1,
      "kinds": [
       "smith",
+      "explore"
+     ]
+    },
+    {
+     "id": "warders_court",
+     "template": "groidcinematics:stone_labyrinth/delve/warders_court",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
       "explore"
      ]
     }
