@@ -60,24 +60,38 @@ const SCHOOL_STONES = {
   mind: ["purple", "navy", "normal3"], tide: ["lime", "blue", "normal3"], curse: ["navy", "purple", "red"],
 };
 const ELEMS = Object.keys(ELEMENT);
-const GLYPH_OF = (e) => ELEMS.indexOf(e) % GL.length;
+// ---- runes: built from a stave and carved branches in the style of the originals (angular 1px strokes, 7 x 9), so each boon has its own bigger glyph ------------------
+const STAVE = [[[3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8]], [[3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6]], [[3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8]],
+  [[2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 6], [4, 7], [3, 4]]];
+const TOP = [[], [[4, 0], [5, 1]], [[2, 0], [1, 1]], [[2, 1], [4, 1]], [[1, 0], [2, 0], [4, 0], [5, 0]], [[4, 0], [5, 0], [5, 1]], [[2, 0], [4, 0], [1, 1], [5, 1]], [[3, -1]]];
+const MID = [[], [[4, 3], [5, 4]], [[2, 4], [1, 3]], [[2, 3], [1, 4], [4, 4], [5, 3]], [[4, 4], [5, 4], [6, 4]], [[0, 4], [1, 4], [2, 4], [4, 4], [5, 4], [6, 4]], [[4, 3], [5, 3], [5, 4], [5, 5]], [[2, 3], [1, 4], [2, 5]],
+  [[4, 3], [5, 4], [4, 5]], [[1, 3], [1, 4], [1, 5], [2, 4]], [[5, 3], [5, 4], [5, 5], [4, 4]], [[2, 5], [1, 6], [4, 3], [5, 2]]];
+const BOT = [[], [[4, 8], [5, 7]], [[2, 8], [1, 7]], [[2, 7], [4, 7]], [[1, 8], [2, 8], [4, 8], [5, 8]], [[4, 7], [5, 8]], [[2, 7], [1, 8], [4, 7], [5, 8]], [[4, 8], [5, 8], [6, 8]], [[0, 8], [1, 8], [2, 8]]];
+function glyphOf(k) {
+  const set = new Map();
+  for (const part of [STAVE[k[0]], TOP[k[1]], MID[k[2]], BOT[k[3]]]) for (const [x, y] of part) set.set(x + "," + y, [x, y]);
+  const px = [...set.values()], minx = Math.min(...px.map((p) => p[0])), maxx = Math.max(...px.map((p) => p[0])), miny = Math.min(...px.map((p) => p[1])), maxy = Math.max(...px.map((p) => p[1]));
+  return { px: px.map(([x, y]) => [x - minx, y - miny]), w: maxx - minx + 1, h: maxy - miny + 1 };
+}
+const DECOR = ["none", "crack", "gem", "rivets", "crack2"];
 
 function assign(items) {
   const seen = new Set(), out = [];
   for (const it of items) {
     const d = describe(it, it.curse);
-    const elem = d.element, trig = d.trig;
-    let shade = 0, o = 0, si = 0, fl = 0, gi = GLYPH_OF(elem), key;
+    const elem = d.element, trig = d.trig, ei = ELEMS.indexOf(elem), sh = hash(it.school);
+    let shade = 0, si = 0, fl = 0, dc = 0;
+    let k = [(ei + sh) % STAVE.length, 1 + (ei % (TOP.length - 1)), 1 + ((ei * 3 + (sh >>> 3)) % (MID.length - 1)), 0], key;
     for (let tries = 0; ; tries++) {
       const stone = SCHOOL_STONES[it.school][si];
-      key = [stone, gi, o, elem, shade, fl].join("|");
+      key = [stone, k.join("."), elem, shade, fl, dc].join("|");
       if (!seen.has(key)) break;
-      const s = tries % 5;                                          // collide: orientation, stone, glyph, the stone turned over, colour shade
-      if (s === 0) o = (o + 1) % 8; else if (s === 1) si = (si + 1) % 3; else if (s === 2) gi = (gi + 1) % GL.length; else if (s === 3) fl = 1 - fl; else shade = (shade + 1) % 3;
-      if (tries > 400) throw new Error("no free look for " + it.id);
+      const s = tries % 6;                                          // collide: base of the rune, its top, the stone, the stone turned over, the decoration, the colour shade
+      if (s === 0) k[3] = (k[3] + 1) % BOT.length; else if (s === 1) k[1] = (k[1] + 1) % TOP.length; else if (s === 2) si = (si + 1) % 3; else if (s === 3) fl = 1 - fl; else if (s === 4) dc = (dc + 1) % DECOR.length; else shade = (shade + 1) % 3;
+      if (tries > 800) throw new Error("no free look for " + it.id);
     }
     seen.add(key);
-    out.push({ ...it, elem, trig, shade, fl, o, stone: SCHOOL_STONES[it.school][si], gi, phase: hash(it.id + "p") % N, dir: hash(it.id + "d") & 1, key });
+    out.push({ ...it, elem, trig, shade, fl, k: k.slice(), dc, stone: SCHOOL_STONES[it.school][si], phase: hash(it.id + "p") % N, dir: hash(it.id + "d") & 1, key });
   }
   return out;
 }
@@ -92,6 +106,19 @@ const pulseOf = (it, t) => 0.5 + 0.5 * Math.sin(((t + it.phase / N) % 1) * 2 * M
 function tint(col, it) {                                   // the same lightness in the element's hue
   const [h, sat] = ELEMENT[it.elem], l = (col[0] + col[1] + col[2]) / 765;
   return P.hsl(h + (it.shade - 1) * 14, Math.min(0.62, sat * 0.62), Math.min(0.85, l * 1.05));
+}
+function stoneMotion(school, x, y, t, dir, ph) {       // 0..1 over the stone's lit face
+  const tt = (t + ph / N) % 1, a = tt * 2 * Math.PI, sg = dir ? -1 : 1;
+  switch (school) {
+    case "edge": { const g = (sg > 0 ? x + y : 16 - x + y) - (tt * 36 - 4); return Math.abs(g) < 1.6 ? 1 : Math.abs(g) < 3 ? 0.4 : 0; }                    // a bright band cuts across the stone
+    case "guard": { const g = y - tt * 22 + 4; return Math.abs(g) < 1.5 ? 0.8 : 0; }                                                                       // a shimmer sweeps down
+    case "step": { const g = ((sg > 0 ? y : 16 - y) + tt * 16) % 5; return g < 1 ? 0.7 : 0; }                                                              // stripes climb
+    case "spark": { const k = Math.floor(tt * 12); return k === 2 || k === 3 ? 0.7 : k === 7 ? 0.5 : 0; }                                                  // the whole stone flashes
+    case "mind": { const r = Math.hypot(x - 7.5, y - 7.5), g = r - tt * 11; return Math.abs(g) < 1.3 ? 0.8 : 0; }                                         // a ring spreads from the middle
+    case "tide": { const lvl = (sg > 0 ? 1 - tt : tt) * 20 - 2 + Math.sin(x * 0.9 + a) * 1.1; return y > lvl && y < lvl + 3 ? 0.6 : 0; }                    // a swell passes
+    case "curse": return 0.0;
+  }
+  return 0;
 }
 function motion(school, gx, gy, w, h, t, dir, ph) {      // 0..1 extra light at a glyph pixel (gx, gy relative to the glyph, w x h its size)
   const tt = (t + ph / N) % 1, cx = (w - 1) / 2, cy = (h - 1) / 2, a = tt * 2 * Math.PI;
@@ -142,7 +169,7 @@ function particles(it, f, box, G) {
 function frame(it, f) {
   const t = f / N, curse = it.school === "curse";
   const st = ST[stoneIdx(it.stone)], b = new P.Buf(16, 16), G = glowRamp(it.elem, it.shade, curse);
-  const og = orient(GL[it.gi], it.o), fb = faceBox(st);
+  const og = glyphOf(it.k), fb = faceBox(st);
   const ox = Math.round(fb.cx - (og.w - 1) / 2), oy = Math.round(fb.cy - (og.h - 1) / 2);
   const gp = og.px.map(([x, y]) => [x + ox, y + oy]), on = new Map(gp.map(([x, y], i) => [x + "," + y, og.px[i]]));
   for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
@@ -151,10 +178,11 @@ function frame(it, f) {
     let col = P.unpack(c);
     if (curse) col = [col[0] * 0.62, col[1] * 0.5, col[2] * 0.66];                                      // a darker, violet-cold stone
     col = P.mix(col, tint(col, it), curse ? 0.2 : 0.16);                                                // the stone takes a little of its element's colour (frost, ember, moss ...)
+    { const l = (col[0] + col[1] + col[2]) / 3; if (l > 90) { const m = stoneMotion(it.school, x, y, t, it.dir, it.phase); if (m > 0) col = P.mix(col, [255, 255, 255], m * 0.34); } }   // the whole stone takes the school's motion
     let spill = 0, near = 9;                                                                            // the glow of the rune spills onto the stone near it
-    for (const [gx, gy] of gp) { const dd = Math.hypot(gx - x, gy - y); near = Math.min(near, dd); if (dd < 3) spill += Math.exp(-dd * 1.0) * 0.34; }
+    for (const [gx, gy] of gp) { const dd = Math.hypot(gx - x, gy - y); near = Math.min(near, dd); if (dd < 2.6) spill += Math.exp(-dd * 1.2) * 0.3; }
     if (!on.has(x + "," + y) && near < 1.5) col = col.map((v) => v * 0.7);                              // the carved recess round the rune: darker, so the glyph stands out of it
-    if (spill > 0 && !on.has(x + "," + y)) col = P.mix(col, G[2], Math.min(0.62, spill * (0.8 + 0.6 * pulseOf(it, t))));
+    if (spill > 0 && !on.has(x + "," + y)) col = P.mix(col, G[2], Math.min(0.46, spill * (0.8 + 0.6 * pulseOf(it, t))));
     b.pset(x, y, P.col(col));
   }
   // the rune: lit inside its recess (light from above: the top edge brighter, the underside dimmer), animated per school
@@ -166,11 +194,19 @@ function frame(it, f) {
     b.pset(x, y, P.col(P.mix(G[k], G[4], Math.min(1, m * 0.9))));                                     // the motion brightens along the ramp, towards white-hot
   }
   for (const [x, y] of gp) if (!on.has(x + "," + (y + 1))) { const c = b.px[(y + 1) * 16 + x]; if (c >>> 24) b.pset(x, y + 1, P.col(P.mix(P.unpack(c), [0, 0, 0], 0.4))); }   // a dark lip: it is cut in
+  decorate(it, b, st, fb, G, t);
   extras(it, b, f, t);
   const box = (() => { let x0 = 16, x1 = 0, y0 = 16, y1 = 0; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (st.buf.px[y * 16 + x] >>> 24) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return { x0, x1, y0, y1 }; })();
   for (const [x, y, c] of particles(it, f, box, G)) if (x >= 0 && x < 16 && y >= 0 && y < 16) b.pset(x, y, P.col(c));
   if (it.fl) for (let y = 0; y < 16; y++) for (let x = 0; x < 8; x++) { const i = y * 16 + x, j = y * 16 + 15 - x, tmp = b.px[i]; b.px[i] = b.px[j]; b.px[j] = tmp; }   // the stone turned over: a mirrored cut
   return b;
+}
+function decorate(it, b, st, fb, G, t) {                 // cracks, a set gem or rivets: the stone's own marks, so two stones of one shape differ
+  const face = (x, y) => { const c = b.px[y * 16 + x]; return (c >>> 24) && P.unpack(c)[0] > 60; };
+  const x0 = Math.floor(fb.cx - 3), y0 = Math.floor(fb.cy - 4), d = DECOR[it.dc], h = hash(it.id);
+  if (d === "crack" || d === "crack2") { let x = x0 + 1 + (h % 3), y = y0; for (let i = 0; i < 6; i++) { if (face(x, y + i)) b.pset(x, y + i, P.col(P.mix(P.unpack(b.px[(y + i) * 16 + x]), [0, 0, 0], 0.5))); x += (i % 2 ? 0 : (d === "crack" ? 1 : -1)); } }
+  if (d === "gem") { const gx = x0 + 6 - (h & 1) * 5, gy = y0 - 1; for (const [dx, dy, k] of [[0, 0, 2], [1, 0, 3], [0, 1, 1], [1, 1, 2]]) if (face(gx + dx, gy + dy)) b.pset(gx + dx, gy + dy, P.col(G[k])); if (face(gx, gy)) b.pset(gx, gy, P.col([255, 255, 255])); }
+  if (d === "rivets") for (const [dx, dy] of [[0, 0], [7, 9]]) if (face(x0 + dx, y0 + dy)) b.pset(x0 + dx, y0 + dy, P.col(P.mix(P.unpack(b.px[(y0 + dy) * 16 + x0 + dx]), [255, 255, 255], 0.5)));
 }
 function extras(it, b, f, t) {
   const edge = [];
