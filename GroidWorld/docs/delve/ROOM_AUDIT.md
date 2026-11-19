@@ -215,3 +215,10 @@ Furnace Hall (guardian), Reactor Hall (boss), the Silo and the Silo after the bo
 **cave ground** (broad patches of a close tone, rock humps, wall bumps, stalactites: `tools/rooms/toxic_dress*.py`, hand coordinates per room) and **no office props in a cave**
 (no lecterns, redstone lamps, brick stairs, cauldrons: `toxic_kit.finish` swaps them). Not yet shot in game; the rest of Toxic (non-arena rooms) is untouched.
 Next in the owner's order: Magnetic, Archaion (the keep), Asterion, Draugr, Dwemer, then Copper, Sanctum, Tomb; then every set's non-arena rooms.
+
+**0.306.0**: (1) **Frozen water**, a new fluid only the Frozen Prison places (`memory/FrozenWater.java`; id `groidcinematics:frozen_water`): standing in it raises the freeze
+(powder-snow frostbite, damage when fully frozen), applies Slowness III and drags movement, thick (slow flow, short reach). Its textures are animated, made from the vanilla water
+frames (`textures/block/frozen_water_still|flow`, built with the codixel core; **v1, awaiting the owner's approval of the look**). Pools are sealed in the floor
+(`tools/rooms/frozen_pools.py`): the Cistern, both Reservoir arenas and the Chapel's font. (2) Acid sumps in more Toxic rooms (same tool). (3) **Magnetic**: all 8 arena
+files by hand (`tools/rooms/magnetic_*.py`): Lodestone Yard, Sorting Floor, Spindle Hall, Works Gate, Foundry (lava trough, sealed), Coil Works, the Pole and the Pole after the
+rock fell; cave dressing in `magnetic_dress_all.py`. In-game shots still owed. Next: Archaion (the keep), Asterion, Draugr, Dwemer, then Copper, Sanctum, Tomb.

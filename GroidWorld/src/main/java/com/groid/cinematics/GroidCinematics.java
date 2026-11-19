@@ -36,6 +36,7 @@ public final class GroidCinematics {
         com.groid.cine.scene.SceneManager.followers(com.groid.cinematics.view.BattleView::watchers);
         com.groid.cinematics.helvar.army.HostEntities.init(bus);
         com.groid.cinematics.helvar.Brand.init(bus);
+        com.groid.cinematics.memory.FrozenWater.init(bus);
         com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.view.BattleView::devCommand);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.helvar.Brand.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.farland.FarPressure.class);
