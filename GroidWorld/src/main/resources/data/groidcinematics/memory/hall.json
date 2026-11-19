@@ -15,7 +15,31 @@
     6,
     98
    ],
-   "summon": "groid mb summon copper_monstrosity"
+   "summon": "groid mb summon copper_monstrosity",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/copper_hall",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     100,
+     22,
+     78
+    ],
+    "player": [
+     50,
+     68
+    ],
+    "boss": [
+     50,
+     34
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:cf_injured_ancient_guard",
@@ -26,7 +50,31 @@
     6,
     98
    ],
-   "summon": "groid cf summon marble_guardian"
+   "summon": "groid cf summon marble_guardian",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/marble_forge",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     75,
+     61
+    ],
+    "player": [
+     30,
+     52
+    ],
+    "boss": [
+     30,
+     30
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:cf_agonysoul",
@@ -37,7 +85,31 @@
     6,
     98
    ],
-   "summon": "groid cf summon agony_soul"
+   "summon": "groid cf summon agony_soul",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/agony_court",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     62,
+     50,
+     72
+    ],
+    "player": [
+     31,
+     64
+    ],
+    "boss": [
+     31,
+     30
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:cf_deepdarkestspawn",
@@ -48,7 +120,31 @@
     6,
     104
    ],
-   "summon": "groid cf summon deep_darkest_spawn"
+   "summon": "groid cf summon deep_darkest_spawn",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/deepest_basin",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     70,
+     44,
+     72
+    ],
+    "player": [
+     35,
+     64
+    ],
+    "boss": [
+     35,
+     34
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:slopstrocity",
@@ -183,7 +279,31 @@
     6,
     104
    ],
-   "summon": ""
+   "summon": "",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/draugr_crypt",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     45,
+     28,
+     71
+    ],
+    "player": [
+     22,
+     62
+    ],
+    "boss": [
+     22,
+     30
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:ei_ice_sentinel",
@@ -355,7 +475,31 @@
     26,
     96
    ],
-   "summon": ""
+   "summon": "",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/reliquary",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     71,
+     34,
+     71
+    ],
+    "player": [
+     35,
+     58
+    ],
+    "boss": [
+     35,
+     28
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:soul_of_cinder",
@@ -628,7 +772,31 @@
     73,
     15,
     85
-   ]
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/skarrn_lodge",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     34,
+     61
+    ],
+    "player": [
+     30,
+     46
+    ],
+    "boss": [
+     30,
+     18
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:bs_ice_colossus",
@@ -638,7 +806,31 @@
     54,
     19,
     58
-   ]
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/glacier_cathedral",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     47,
+     36,
+     79
+    ],
+    "player": [
+     23,
+     62
+    ],
+    "boss": [
+     23,
+     24
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:bs_deep_mother",
@@ -649,7 +841,30 @@
     19,
     58
    ],
-   "terrain": "water"
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/drowned_sanctum",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     63,
+     46,
+     63
+    ],
+    "player": [
+     31,
+     50
+    ],
+    "boss": [
+     31,
+     31
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:bs_sand_maw",
@@ -660,7 +875,30 @@
     18,
     63
    ],
-   "terrain": "sand"
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/sand_hypostyle",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     34,
+     61
+    ],
+    "player": [
+     30,
+     48
+    ],
+    "boss": [
+     30,
+     28
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:bs_ember_heart",
@@ -670,7 +908,31 @@
     83,
     18,
     63
-   ]
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/foundry_caldera",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     63,
+     42,
+     63
+    ],
+    "player": [
+     31,
+     52
+    ],
+    "boss": [
+     31,
+     31
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:bs_trap_crown",
@@ -680,7 +942,31 @@
     45,
     16,
     72
-   ]
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/hollow_stump",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     40,
+     61
+    ],
+    "player": [
+     30,
+     50
+    ],
+    "boss": [
+     30,
+     20
+    ],
+    "boss_inside": false
+   }
   },
   {
    "boss": "groidcinematics:exo_stellar_mech",
