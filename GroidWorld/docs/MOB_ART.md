@@ -8,6 +8,8 @@ Tools (from `GroidWorld/`): `tools/bb_mcp.py` (talk to Blockbench), `tools/bb_dw
 (geometry, symmetry check), `tools/dwemer_paint.py` (hand-painted textures from source faces), `tools/dwemer_anims.py` (animations).
 Use them as the pattern for other families: copy, rename, point at the new source mod.
 
+**Any texture, animation or sprite work for a mob goes through the `codixel` skill first** (Skill tool; `~/.claude/skills/codixel`, linked to `~/Developer/tools/codixel`), following `docs/PIXEL_ART.md`. Start complex subjects from a reference image, preview before writing game files.
+
 ## The owner's standard, in one paragraph
 
 A new mob must look like the artist of the mod it extends made it. That means **hand-painted** textures with soft, many-step shading and
