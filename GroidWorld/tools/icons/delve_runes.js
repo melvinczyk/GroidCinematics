@@ -108,6 +108,36 @@ function motion(school, gx, gy, w, h, t, dir, ph) {      // 0..1 extra light at 
   return 0;
 }
 
+
+// ---- particles: what the ELEMENT does, drawn around and over the stone (so two boons of one school still move differently) -------------------------------
+function particles(it, f, box, G) {
+  const t = ((f / N) + it.phase / N) % 1, out = [], { x0, x1, y0, y1 } = box, w = x1 - x0 + 1, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const W = [255, 255, 255], r = (k) => P.hash(it.phase, k, 3);
+  const pt = (x, y, c) => out.push([Math.round(x), Math.round(y), c]);
+  const rise = (k, from, to, c, drift) => { const u = (t * 1 + r(k)) % 1; pt(x0 + 1 + r(k + 9) * (w - 2) + Math.sin(u * 6.28) * drift, from + (to - from) * u, u > 0.8 ? G[2] : c); };
+  switch (it.elem) {
+    case "fire": rise(1, y0 + 2, y0 - 4, G[4], 1); rise(2, y0 + 3, y0 - 3, G[3], 1.5); break;                                                     // embers lift off the top
+    case "frost": { const k = Math.floor(t * 3), sx = x0 + 2 + r(k) * (w - 4), sy = y0 + 2 + r(k + 5) * (y1 - y0 - 4), a = (t * 3) % 1; if (a < 0.7) { pt(sx, sy, W); if (a > 0.15 && a < 0.55) { pt(sx - 1, sy, G[3]); pt(sx + 1, sy, G[3]); pt(sx, sy - 1, G[3]); pt(sx, sy + 1, G[3]); } } break; }   // twinkling ice stars
+    case "shock": { const k = Math.floor(t * 6); if (k % 2 === 0) { let x = x0 - 1 + r(k) * (w + 2), y = y0 - 2; for (let i = 0; i < 5; i++) { pt(x, y + i * 1.4, i % 2 ? W : G[4]); x += (r(k + i) - 0.5) * 3; } } break; }   // a jagged arc jumps over the stone
+    case "poison": { for (const k of [1, 2]) { const u = (t + r(k)) % 1, x = x0 + 2 + r(k + 4) * (w - 4) + Math.sin(u * 9) * 0.8; pt(x, y1 - u * (y1 - y0 + 2), u > 0.85 ? W : G[3]); } break; }   // bubbles
+    case "blood": { const u = (t * 1 + r(1)) % 1, x = x0 + 2 + r(2) * (w - 4); pt(x, y1 + u * 3 - 1, G[3]); pt(x, y1 + u * 3 - 2, G[2]); break; }   // a drip off the underside
+    case "ward": { const n = 2 * (w + y1 - y0), u = Math.floor(t * n); for (let i = 0; i < 3; i++) { const q = (u + i) % n; pt(q < w ? x0 + q : q < w + (y1 - y0) ? x1 : q < 2 * w + (y1 - y0) ? x1 - (q - w - (y1 - y0)) : x0, q < w ? y0 : q < w + (y1 - y0) ? y0 + (q - w) : q < 2 * w + (y1 - y0) ? y1 : y1 - (q - 2 * w - (y1 - y0)), i === 2 ? W : G[3]); } break; }   // a light runs round the rim
+    case "swift": { for (const k of [0, 1, 2]) { const u = (t * 2 + r(k)) % 1, y = y0 + 2 + k * ((y1 - y0 - 3) / 2); pt(x0 - 1 + (1 - u) * 3, y, u < 0.5 ? G[3] : G[2]); pt(x0 - 2 + (1 - u) * 3, y, G[1]); } break; }   // speed lines
+    case "might": { const k = Math.floor(t * 4); if (k % 2 === 0) { for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pt(cx + dx * (w / 2 + 0.6), cy + dy * ((y1 - y0) / 2 + 0.6), G[4]); } break; }     // impact ticks at the corners
+    case "crit": { const k = Math.floor(t * 3), a = (t * 3) % 1, sx = x1 - 1 + (k % 2) * -((w) - 3), sy = y0 + 1; if (a < 0.8) { pt(sx, sy, W); if (a > 0.1 && a < 0.6) { pt(sx - 1, sy, G[4]); pt(sx + 1, sy, G[4]); pt(sx, sy - 1, G[4]); pt(sx, sy + 1, G[4]); } } break; }   // a star glints on a corner
+    case "coin": { const d = Math.floor(t * (w + y1 - y0)); pt(x0 + Math.min(d, w - 1), y0 + Math.max(0, d - w + 1), W); pt(x0 + Math.min(d, w - 1) - 1, y0 + Math.max(0, d - w + 1) + 1, G[4]); break; }   // a glint travels the face
+    case "thorn": { for (const sx of [x0 + 1, x1 - 1, cx]) { const a = Math.abs(Math.sin((t + r(sx)) * 3.14)); pt(sx, y0 - Math.round(a * 2), G[3]); } break; }     // spikes grow and shrink on the top
+    case "vital": { const beat = Math.max(0, Math.sin(t * 12.56)); if (beat > 0.5) { pt(cx, y0 - 1, G[4]); pt(cx - 1, y0, G[3]); pt(cx + 1, y0, G[3]); } break; }   // a double heartbeat
+    case "mark": { const k = Math.floor(t * 6); if (k % 3 === 0) for (const dx of [-2, 2]) pt(cx + dx, y0 - 1, G[4]); else if (k % 3 === 1) pt(cx, y0 - 1, W); break; }   // a blinking eye
+    case "mend": { for (const k of [1, 2]) { const u = (t + r(k)) % 1, x = x0 + 2 + r(k + 3) * (w - 4), y = y1 - u * (y1 - y0); pt(x, y, G[4]); pt(x - 1, y, G[3]); pt(x + 1, y, G[3]); pt(x, y - 1, G[3]); pt(x, y + 1, G[3]); } break; }   // little plus signs rise
+    case "rhythm": { const k = Math.floor(t * 4); for (let i = 0; i < 4; i++) pt(cx - 4.5 + i * 3, y1 + 1, i === k ? W : G[1]); break; }   // four ticks count under the stone
+    case "desperate": { const k = Math.floor(t * 12); if (P.hash(k, it.phase, 1) < 0.35) for (const dx of [-2, 0, 2]) pt(cx + dx, y0 - 1, G[3]); break; }   // sputtering sparks
+    case "arcane": { const a = t * 6.28; for (let i = 0; i < 2; i++) { const q = a + i * 3.14; pt(cx + Math.cos(q) * (w / 2 + 1), cy + Math.sin(q) * ((y1 - y0) / 2 + 1), i ? W : G[4]); } break; }   // two lights orbit
+    case "void": { const a = t * 6.28; for (let i = 0; i < 3; i++) { const q = a * 1.5 + i * 2.1, rr = (w / 2 + 2) * (1 - ((t + i / 3) % 1) * 0.7); pt(cx + Math.cos(q) * rr, cy + Math.sin(q) * rr, G[i]); } break; }   // dark motes spiral in
+  }
+  return out;
+}
+
 // ---- one frame ---------------------------------------------------------------------------------------------------------------------------------------
 function frame(it, f) {
   const t = f / N, curse = it.school === "curse";
@@ -120,11 +150,11 @@ function frame(it, f) {
     if (!(c >>> 24)) continue;
     let col = P.unpack(c);
     if (curse) col = [col[0] * 0.62, col[1] * 0.5, col[2] * 0.66];                                      // a darker, violet-cold stone
-    col = P.mix(col, tint(col, it), curse ? 0.34 : 0.46);                                                // the stone takes a little of its element's colour (frost, ember, moss ...)
+    col = P.mix(col, tint(col, it), curse ? 0.2 : 0.16);                                                // the stone takes a little of its element's colour (frost, ember, moss ...)
     let spill = 0, near = 9;                                                                            // the glow of the rune spills onto the stone near it
-    for (const [gx, gy] of gp) { const dd = Math.hypot(gx - x, gy - y); near = Math.min(near, dd); if (dd < 2.4) spill += Math.exp(-dd * 1.25) * 0.28; }
+    for (const [gx, gy] of gp) { const dd = Math.hypot(gx - x, gy - y); near = Math.min(near, dd); if (dd < 3) spill += Math.exp(-dd * 1.0) * 0.34; }
     if (!on.has(x + "," + y) && near < 1.5) col = col.map((v) => v * 0.7);                              // the carved recess round the rune: darker, so the glyph stands out of it
-    if (spill > 0 && !on.has(x + "," + y)) col = P.mix(col, G[2], Math.min(0.42, spill * (0.7 + 0.5 * pulseOf(it, t))));
+    if (spill > 0 && !on.has(x + "," + y)) col = P.mix(col, G[2], Math.min(0.62, spill * (0.8 + 0.6 * pulseOf(it, t))));
     b.pset(x, y, P.col(col));
   }
   // the rune: lit inside its recess (light from above: the top edge brighter, the underside dimmer), animated per school
@@ -137,6 +167,8 @@ function frame(it, f) {
   }
   for (const [x, y] of gp) if (!on.has(x + "," + (y + 1))) { const c = b.px[(y + 1) * 16 + x]; if (c >>> 24) b.pset(x, y + 1, P.col(P.mix(P.unpack(c), [0, 0, 0], 0.4))); }   // a dark lip: it is cut in
   extras(it, b, f, t);
+  const box = (() => { let x0 = 16, x1 = 0, y0 = 16, y1 = 0; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (st.buf.px[y * 16 + x] >>> 24) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return { x0, x1, y0, y1 }; })();
+  for (const [x, y, c] of particles(it, f, box, G)) if (x >= 0 && x < 16 && y >= 0 && y < 16) b.pset(x, y, P.col(c));
   if (it.fl) for (let y = 0; y < 16; y++) for (let x = 0; x < 8; x++) { const i = y * 16 + x, j = y * 16 + 15 - x, tmp = b.px[i]; b.px[i] = b.px[j]; b.px[j] = tmp; }   // the stone turned over: a mirrored cut
   return b;
 }
