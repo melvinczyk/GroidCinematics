@@ -395,7 +395,10 @@ class Room:
         out = os.path.join(STRUCTURES, folder) if path is None else os.path.dirname(path)
         os.makedirs(out, exist_ok=True)
         target = path or os.path.join(out, name + ".nbt")
-        for attempt in range(20):                                                                   # Windows: a file sync or scanner holding the file refuses the open for a moment
+        if _hand_locked(target):                                                                    # the 2026-11-19 hand audit: never regenerate over a hand-built room
+            print(f"  {os.path.relpath(target, STRUCTURES)}: hand-audited (tools/hand_rooms.txt), not overwritten")
+            return
+        for attempt in range(20):                                                                  # Windows: a file sync or scanner holding the file refuses the open for a moment
             try:
                 fo = open(target, "wb")
                 break
@@ -437,6 +440,18 @@ WORKSTATIONS = ("grindstone", "anvil", "chipped_anvil", "damaged_anvil", "smithi
 LOOSE_STORE = ("minecraft:barrel", "_crate", ":sack", "explosive_barrel")     # not Alex's Caves' drums: in the caves they are the cover and the spill
 BOOKS = ("book_pile",)
 BOOK_REST = ("bookshelf", "lectern", "_table", "desk", "shelf", "cabinet", "drawers")
+
+
+HAND_ROOMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hand_rooms.txt")
+
+
+def _hand_locked(target):
+    """Rooms rebuilt or fixed by hand in the structure MCP (tools/hand_rooms.txt, one path under structures/ per line, no extension):
+    a generator run skips them, so hand work is never lost. Set GROID_REGEN_HAND=1 to write them anyway."""
+    if os.environ.get("GROID_REGEN_HAND") or not os.path.exists(HAND_ROOMS): return False
+    rel = os.path.splitext(os.path.relpath(os.path.abspath(target), STRUCTURES))[0].replace(os.sep, "/")
+    with open(HAND_ROOMS, encoding="utf-8") as f:
+        return rel in {l.split("#")[0].strip() for l in f}
 
 
 def declutter(R):
