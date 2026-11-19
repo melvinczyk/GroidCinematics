@@ -2943,6 +2943,11 @@ public final class Delve {
 
     @Nullable private String devFoe;
 
+    /** Dev (-Pautoshot=signatures): every boss move a signature while one is ready. */
+    public static void devSignatures(boolean on) {
+        BossKit.devSignatures = on;
+    }
+
     /** Dev: as {@link #devRoom}, with this variant waiting there (a miniboss, guardian or optional boss). */
     public String devRoom(ServerPlayer p, RoomKind kind, String variant) {
         devFoe = variant;

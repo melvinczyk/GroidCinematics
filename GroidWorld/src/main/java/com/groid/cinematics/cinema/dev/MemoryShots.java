@@ -548,6 +548,38 @@ final class MemoryShots {
      * ground, still, for their skins ({@code foes_lineup_<n>.png}); then in a delve, a miniboss arena (its title, then the fight), the optional boss's
      * shrine (shown, then stood on) and a Defend room with its pylon; frames {@code foes_<what>_<n>.png}, the log's {@code [memory-test]} lines.
      */
+    /** The variant minibosses' signature moves (docs/delve/ENCOUNTERS.md, "Signatures"): each staged in a miniboss room, forced to its signature. */
+    static void planSignatures() {
+        String[] ids = {"rime_executioner", "tesla_executioner", "soul_executioner", "mummified_aptrgangr", "mossbound_aptrgangr", "barrow_aptrgangr",
+                "petrified_gladiator", "lodestone_gladiator", "sculkbound_gladiator", "brazen_prowler", "dwemer_brass_prowler"};
+        AutoShot.step((mc, p) -> {
+            CineConfig.MEMORY_REQUIRE_AZAZEL.set(false);
+            com.groid.cinematics.memory.delve.Delve.devSignatures(true);
+            server(p, () -> flag = MemoryRealm.enter(p, OrbTier.ARTIFACT, false, true, MemoryRealm.Kind.DELVE));
+            return true;
+        });
+        AutoShot.wait(600);
+        for (String id : ids) {
+            AutoShot.step((mc, p) -> {
+                server(p, () -> {
+                    var d = MemoryRealm.delve(p);
+                    if (d == null) return;
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 60, 4, false, false));
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 60, 3, false, false));
+                    GroidCinematics.LOG.info("[memory-test] {}: {}", id, d.devRoom(p, com.groid.cinematics.memory.delve.RoomKind.MINIBOSS, id));
+                });
+                return true;
+            });
+            AutoShot.wait(30);
+            await();
+            AutoShot.wait(400);
+            AutoShot.step((mc, p) -> {
+                shot(mc, "sig_" + id + ".png");
+                return true;
+            });
+        }
+    }
+
     static void planDelveFoes() {
         System.setProperty("groidcine.fightlog", "true");
         java.util.List<net.minecraft.resources.ResourceLocation> picked = new java.util.ArrayList<>(com.groid.cinematics.memory.delve.VariantTypes.ids());
