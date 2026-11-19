@@ -221,3 +221,9 @@ longer measure for (themes.json). Zaevorath's lab is exempt from the boss-room s
 - **Loot spots are authored.** A grand room's `find` markers are its loot (ledges, grottos, a crag's top); `Delve.hunt`'s random far-corner scatter now runs
   only for a grand room with no markers. Taking every spot raises the hoard on the highest one.
 - **Nothing glows.** No glowing outline or full-bright on a reward, no beams, particles and chimes only within 6 blocks, secrets shimmer within 7, the key no longer glows.
+
+## 0.291.0: built landmarks, zaevorath_lab restored
+
+Every grand cavern now carries built landmarks (`ruin_hall`, `stepped_pyramid`, `colonnade`, `bridge` in `tools/make_grand_caverns.py`): broken halls with a find
+inside, a stepped pyramid (Buried Pyramid, Necropolis), colonnades, a lake bridge (Glacier Gorge). `zaevorath_lab` is the Toxic boss room, not a grand room: it was
+wrongly cut in 0.290.0 and is back.

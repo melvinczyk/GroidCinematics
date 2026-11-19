@@ -3072,6 +3072,13 @@
       "hall",
       "explore"
      ]
+    },
+    {
+     "id": "zaevorath_lab",
+     "template": "groidcinematics:toxic/delve/zaevorath_lab",
+     "weight": 0,
+     "max": 0,
+     "kinds": []
     }
    ],
    "families": [
