@@ -109,9 +109,6 @@ def acid_sump(dry=False):
     c.hill(58, 88, 9, 3)
     c.relief()
     rm = ground_remap(AC + "radrock")
-    c.site("ac/toxic_ruins_11.nbt", 22, 29, G + 7, remap=rm)
-    c.site("ac/toxic_ruins_9.nbt", 80, 14, G + 13, rot=2, remap=rm)
-    c.site("ac/toxic_ruins_7.nbt", 86, 77, G + 6, rot=1, remap=rm)
     c.ramp([(34, 50, G), (30, 43, G + 7)], 4)                       # up onto the west terrace
     c.ramp([(30, 45, G + 1), (44, 40, G + 4), (54, 31, G + 9), (58, 25, G + 13)], 4)   # the long climb to the overlook
     c.ramp([(70, 82, G), (77, 79, G + 6)], 4)                       # onto the mound
@@ -137,6 +134,12 @@ def acid_sump(dry=False):
     _toxic_dress(c)
     c.lair(14, 22, "special", 9)                                    # behind the ruined block on the west terrace: something nests in the drums
     c.camp(20, 88, "lightning_rod", [AC + "waste_drum", AC + "rusty_scrap_metal", "iron_bars"])  # the last survey party, by the south shore
+    TX = [(AC + "radrock", 3), (AC + "rusty_scrap_metal_plate", 2), (AC + "radrock_wall", 1)]
+    ruin_hall(c, 12, 24, 14, 12, 7, TX, AC + "rusty_scrap_metal_plate", "uncommon", "e")
+    ruin_hall(c, 78, 70, 14, 12, 7, TX, AC + "rusty_scrap_metal_plate", "common", "s")
+    ruin_hall(c, 58, 7, 12, 10, 7, TX, AC + "rusty_scrap_metal_plate", None, "s")
+    colonnade(c, 30, 88, 74, 88, 6, 7, AC + "galena_pillar" if False else AC + "rusty_rebar", AC + "rusty_scrap_metal")
+    tower(c, 84, 52, 4, 13, TX, AC + "rusty_scrap_metal_plate", "uncommon")
     return GC.finish(c, "acid_sump", dry=dry)
 
 
@@ -251,16 +254,9 @@ def ossuary_hollow(dry=False):
     c.hill(28, 22, 12, 4); c.hill(60, 86, 11, 3)
     c.relief()
     rm = ground_remap("soul_soil")
-    c.site("netherexp/mega_fossil/camp_1.nbt", 52, 50, G + 4, remap=rm)
-    c.site("netherexp/chapel.nbt", 18, 64, G + 12, rot=1, remap=rm)
-    c.site("netherexp/street/roof_brazier_fort.nbt", 86, 12, G + 9, pad=1, remap=rm)
-    c.site("netherexp/mega_fossil/fossil_2.nbt", 30, 36, G, pad=0, sink=2, remap=rm)
-    c.site("netherexp/mega_fossil/fossil_4.nbt", 74, 40, G, pad=0, sink=2, rot=1, remap=rm)
-    c.site("netherexp/mega_fossil/fossil_3.nbt", 44, 82, G, pad=0, sink=1, remap=rm)
     c.ramp([(52, 68, G), (52, 61, G + 4)], 4); c.ramp([(36, 50, G), (40, 50, G + 4)], 4)
     c.ramp([(46, 74, G), (36, 76, G + 6), (30, 76, G + 9), (28, 70, G + 12)], 4)
     c.ramp([(66, 34, G), (70, 26, G + 5), (72, 21, G + 9)], 4)
-    lamp_posts(c, [(46, 76), (38, 79), (68, 32)])
     c.door("west", 30); c.door("east", 40); c.door("south", 74); c.door("north", 30)
     c.find(52, 46, "uncommon", y=None)                                # under the ribs
     c.find(94, 14, "common")
@@ -271,6 +267,12 @@ def ossuary_hollow(dry=False):
     _sanctum_dress(c)
     c.lair(60, 88, "rare", 8)                                       # among the half-sunk bones by the south hill
     c.camp(86, 30, NX + "ancient_candle", [NX + "stacked_bones", NX + "wither_bone_block"])   # a pilgrim who did not reach the chapel
+    SX = [(NX + "soul_slate_bricks", 4), ("polished_blackstone_bricks", 2), ("blackstone", 1)]
+    ruin_hall(c, 12, 58, 16, 14, 8, SX, "polished_blackstone", "uncommon", "e")
+    ruin_hall(c, 76, 14, 14, 12, 8, SX, "polished_blackstone", "common", "s")
+    ruin_hall(c, 40, 84, 14, 10, 7, SX, "polished_blackstone", "rare", "s")
+    colonnade(c, 24, 50, 84, 50, 6, 9, "polished_blackstone_wall", "soul_lantern")
+    tower(c, 52, 50, 5, 14, SX, "polished_blackstone", "uncommon")
     return GC.finish(c, "ossuary_hollow", dry=dry)
 
 
@@ -286,17 +288,10 @@ def brazier_terraces(dry=False):
     c.hill(30, 86, 13, 3)
     c.relief()
     rm = ground_remap("soul_soil")
-    c.site("netherexp/staircase.nbt", 20, 18, G + 14, remap=rm)
-    c.site("netherexp/street/roof_brazier_fort_secret.nbt", 70, 16, G + 14, remap=rm)
-    c.site("netherexp/street/roof_brazier.nbt", 30, 52, G + 7, remap=rm)
-    c.site("netherexp/devils_bluff.nbt", 30, 84, G, remap=rm)
-    c.site("netherexp/street/horned_gazebo.nbt", 50, 52, G + 7, pad=1, remap=rm)
-    c.site("netherexp/street/fountain_gazebo.nbt", 54, 82, G, pad=1, remap=rm)
     c.ramp([(14, 80, G), (12, 71, G + 7)], 4)
     c.ramp([(52, 68, G + 7), (52, 58, G + 7)], 3)
     c.ramp([(44, 40, G + 7), (44, 36, G + 11), (48, 35, G + 14)], 3)
     c.ramp([(88, 80, G), (90, 60, G + 7), (90, 44, G + 14)], 4)
-    lamp_posts(c, [(16, 74), (40, 38), (86, 70), (88, 50)])
     c.door("south", 50); c.door("west", 52); c.door("east", 20); c.door("north", 46)
 
     def bridge(cave):
@@ -310,6 +305,11 @@ def brazier_terraces(dry=False):
     _sanctum_dress(c)
     c.lair(86, 12, "special", 9)                                    # the top terrace's far end, past the brazier fort
     c.camp(20, 50, NX + "ancient_candle", [NX + "stacked_bones", "soul_lantern"], tier="common")
+    SX = [(NX + "soul_slate_bricks", 4), ("polished_blackstone_bricks", 2), ("blackstone", 1)]
+    ruin_hall(c, 14, 14, 16, 12, 8, SX, "polished_blackstone", "uncommon", "e")
+    ruin_hall(c, 66, 14, 16, 12, 8, SX, "polished_blackstone", "common", "s")
+    ruin_hall(c, 40, 74, 16, 12, 8, SX, "polished_blackstone", "rare", "s")
+    colonnade(c, 10, 62, 90, 62, 6, 9, "polished_blackstone_wall", "soul_lantern")
     return GC.finish(c, "brazier_terraces", dry=dry)
 
 
@@ -359,10 +359,6 @@ def lodestone_chasm(dry=False):
     c.hill(20, 76, 12, 3)
     c.relief()
     rm = ground_remap(AC + "galena")
-    c.site("ac/magnetic_ruins_5.nbt", 20, 26, G + 6, remap=rm)
-    c.site("ac/magnetic_ruins_7.nbt", 81, 30, G + 8, remap=rm)
-    c.site("ac/magnetic_ruins_8.nbt", 78, 77, G + 3, rot=1, remap=rm)
-    c.site("ac/magnetic_ruins_6.nbt", 22, 76, G, remap=rm)
     c.ramp([(30, 44, G), (24, 39, G + 6)], 4)
     c.ramp([(66, 54, G), (72, 48, G + 4), (76, 45, G + 8)], 4)
     c.ramp([(66, 72, G), (70, 74, G + 3)], 4)
@@ -386,6 +382,10 @@ def lodestone_chasm(dry=False):
     _magnetic_dress(c)
     c.lair(51, 12, "rare", 8)                                       # the chasm's floor at its north end, under the bridge
     c.camp(14, 58, "lantern", [AC + "scrap_metal", "iron_bars", AC + "galena_iron_ore"])
+    MX = [(AC + "galena", 3), (AC + "scrap_metal_plate", 2), (AC + "scrap_metal", 1)]
+    ruin_hall(c, 10, 18, 14, 12, 7, MX, AC + "scrap_metal_plate", "uncommon", "e")
+    ruin_hall(c, 14, 72, 14, 12, 7, MX, AC + "scrap_metal_plate", "rare", "s")
+    colonnade(c, 30, 12, 72, 12, 6, 8, AC + "galena_pillar", AC + "galena_spire")
     return GC.finish(c, "lodestone_chasm", dry=dry)
 
 
@@ -402,10 +402,6 @@ def field_hollow_deep(dry=False):
         elif r < 26: c.h[(x, z)] = G + 2
     c.relief()
     rm = ground_remap(AC + "galena")
-    c.site("ac/magnetic_ruins_0.nbt", 47, 31, G + 6, pad=1, remap=rm)
-    c.site("ac/magnetic_ruins_2.nbt", 33, 52, G + 6, pad=1, rot=1, remap=rm)
-    c.site("ac/magnetic_ruins_1.nbt", 18, 20, G, pad=1, remap=rm)
-    c.site("ac/magnetic_ruins_3.nbt", 78, 74, G, pad=1, remap=rm)
     c.ramp([(70, 47, G + 2), (64, 47, G + 6)], 3)
     c.ramp([(47, 63, G + 6), (54, 58, G + 9), (56, 52, G + 12)], 3)
     c.ramp([(14, 47, G), (22, 47, G + 2)], 4); c.ramp([(80, 47, G), (72, 47, G + 2)], 4)
@@ -417,6 +413,14 @@ def field_hollow_deep(dry=False):
     _magnetic_dress(c)
     c.lair(20, 75, "rare", 8)                                       # the outer ring's south-west, in the shadow of the shelf
     c.camp(76, 30, "lantern", [AC + "scrap_metal", "iron_bars"], tier="common")
+    MX = [(AC + "galena", 3), (AC + "scrap_metal_plate", 2), (AC + "scrap_metal", 1)]
+    ruin_hall(c, 12, 12, 14, 12, 7, MX, AC + "scrap_metal_plate", "uncommon", "e")
+    ruin_hall(c, 70, 70, 14, 12, 7, MX, AC + "scrap_metal_plate", "common", "s")
+    ruin_hall(c, 12, 70, 14, 12, 7, MX, AC + "scrap_metal_plate", "rare", "s")
+    colonnade(c, 24, 47, 72, 47, 6, 8, AC + "galena_pillar", AC + "galena_spire")
+    tower(c, 47, 14, 4, 14, MX, AC + "scrap_metal_plate", "uncommon")
+    colonnade(c, 22, 47, 22, 80, 6, 9, AC + "galena_pillar", AC + "galena_spire")
+    colonnade(c, 72, 20, 72, 52, 6, 9, AC + "galena_pillar", AC + "galena_spire")
     return GC.finish(c, "field_hollow_deep", dry=dry)
 
 
@@ -478,12 +482,10 @@ def buried_pyramid(dry=False):
     c.hill(86, 22, 11, 3)
     c.relief()
     rm = ground_remap("sand", TOMB_SWAP)
-    x0, oy, z0, sx, sy, sz = c.site("de/desert_temple__main.nbt", 62, 46, G + 1, remap=rm)
     for k in range(5):
         obelisk(c, 52, 70 + k * 5); obelisk(c, 72, 70 + k * 5)
     c.ramp([(28, 50, G), (22, 46, G + 7)], 4)
     c.ramp([(30, 86, G), (24, 82, G + 4), (20, 76, G + 7)], 3)
-    c.site("de/deep_crypt__tombs.nbt", 13, 30, G + 7, pad=0, remap=rm)
     c.door("south", 62); c.door("east", 46); c.door("north", 40); c.door("west", 60)
     c.find(62, 64, "uncommon")                                        # before the pyramid's door
     c.find(10, 84, "common")
@@ -492,6 +494,15 @@ def buried_pyramid(dry=False):
     _tomb_dress(c)
     c.lair(86, 22, "special", 9)                                    # on the north-east dune: the robbers' killer sleeps on their spoils
     c.camp(40, 90, "lantern", ["decorated_pot", "suspicious_sand", "candle"])   # the robbers' camp, before the avenue
+    TW = [("cut_sandstone", 3), ("sandstone", 2), ("smooth_sandstone", 1)]
+    stepped_pyramid(c, 62, 46, 16, 9, TW, "special")
+    ruin_hall(c, 8, 20, 14, 12, 7, TW, "smooth_sandstone", "uncommon", "e")
+    ruin_hall(c, 8, 70, 14, 12, 7, TW, "smooth_sandstone", "common", "e")
+    ruin_hall(c, 80, 76, 14, 12, 7, TW, "smooth_sandstone", "rare", "s")
+    colonnade(c, 50, 64, 50, 98, 5, 9, "cut_sandstone_slab" if False else "sandstone_wall", "chiseled_sandstone")
+    colonnade(c, 74, 64, 74, 98, 5, 9, "sandstone_wall", "chiseled_sandstone")
+    tower(c, 92, 56, 4, 14, TW, "smooth_sandstone", "uncommon")
+    c.find(40, 96, "common"); c.find(96, 96, "common")
     return GC.finish(c, "buried_pyramid", dry=dry)
 
 
@@ -506,9 +517,6 @@ def necropolis_steps(dry=False):
     c.hill(70, 80, 12, 3)
     c.relief()
     rm = ground_remap("sand", TOMB_SWAP)
-    c.site("de/deep_crypt__large_tomb.nbt", 26, 13, G + 18, pad=0, remap=rm)
-    c.site("de/deep_crypt__tombs.nbt", 70, 30, G + 12, pad=0, remap=rm)
-    c.site("de/deep_crypt__treasure.nbt", 30, 45, G + 6, pad=0, remap=rm)
     for x in (14, 50, 62, 88): obelisk(c, x, 48, 6)
     for x in (52, 84): obelisk(c, x, 18, 8)
     c.ramp([(60, 62, G), (60, 53, G + 6)], 4)
@@ -523,6 +531,15 @@ def necropolis_steps(dry=False):
     _tomb_dress(c)
     c.lair(20, 30, "rare", 8)                                       # the second step's west end, among the tombs
     c.camp(70, 60, "lantern", ["decorated_pot", "candle"], tier="common")
+    TW = [("cut_sandstone", 3), ("sandstone", 2), ("smooth_sandstone", 1)]
+    ruin_hall(c, 20, 8, 16, 10, 7, TW, "smooth_sandstone", "rare", "s")
+    ruin_hall(c, 60, 26, 16, 10, 7, TW, "smooth_sandstone", "uncommon", "s")
+    ruin_hall(c, 10, 42, 14, 8, 6, TW, "smooth_sandstone", "common", "s")
+    stepped_pyramid(c, 40, 78, 11, 6, TW, "special")
+    tower(c, 84, 12, 4, 14, TW, "smooth_sandstone", "uncommon")
+    colonnade(c, 30, 37, 90, 37, 5, 8, "sandstone_wall", "chiseled_sandstone")
+    colonnade(c, 30, 50, 90, 50, 5, 8, "sandstone_wall", "chiseled_sandstone")
+    c.find(90, 90, "common")
     return GC.finish(c, "necropolis_steps", dry=dry)
 
 
@@ -726,7 +743,321 @@ def fallen_keep(dry=False):
     return GC.finish(c, "fallen_keep", dry=dry)
 
 
-ROOMS = {"acid_sump": acid_sump, "fallout_crater": fallout_crater, "ossuary_hollow": ossuary_hollow, "brazier_terraces": brazier_terraces,
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# Asterion and the Frozen Prison: built caverns, no ported structure (2026-11-18: the ported landmark rooms read as a block in a cave and were cut).
+def _rubble(c, blocks, n=40, cold=False):
+    def drop(cave, x, y, z):
+        cave.R.set(x, y, z, cave.rng.choice(blocks))
+    c.scatter(n, drop, 1)
+
+
+def bull_pit(dry=False):
+    """The Minotaur's old fighting pit, caved in: a round sunken ring in the floor (the crowd's steps rise round it on three sides), a broken stone tower on a
+    crag, a gallery of cells along the west terrace, three ways down into the pit and a hidden store under the crag."""
+    c = Cave("asterion", 101, 97, 48, seed=9101, G=8)
+    G = c.G
+    c.basin(52, 50, 20, 18, 6, "water", surface=G - 5)
+    c.plateau(18, 22, 13, 12, G + 8)                                  # the crag
+    c.rect(4, 56, 20, 92, G + 6)                                      # the west gallery
+    c.plateau(84, 28, 10, 11, G + 4)
+    c.hill(80, 76, 11, 3)
+    c.relief()
+    tower(c, 18, 22, 5, 15, [("stone_bricks", 3), ("cracked_stone_bricks", 2), ("mossy_stone_bricks", 2)], "stone_bricks", "uncommon")
+    c.ramp([(34, 40, G), (28, 34, G + 4), (24, 28, G + 8)], 4)
+    c.ramp([(34, 62, G), (26, 66, G + 4), (20, 70, G + 6)], 3)
+    c.ramp([(70, 40, G), (76, 36, G + 4)], 4)
+    c.ramp([(52, 76, G), (52, 66, G - 3), (52, 62, G - 5)], 4)     # down into the pit
+    c.door("north", 50); c.door("south", 48); c.door("east", 56); c.door("west", 30)
+    c.find(52, 50, "uncommon")                                        # the pit's floor
+    c.find(12, 86, "common")                                          # the gallery's far cell
+    c.find(90, 22, "common")                                          # behind the east crag
+    c.grotto(84, 80, 7, 6, "west", tier="rare")
+    c.columns(4, 2, 3, avoid=[(52, 50), (18, 22)])
+    _rubble(c, ["cracked_stone_bricks", "mossy_cobblestone", "cobblestone", "gravel"], 50)
+    c.lair(86, 72, "rare", 8)
+    c.camp(60, 14, "lantern", ["hay_block", "barrel", "chain"], tier="common")
+    ruin_hall(c, 6, 60, 12, 10, 6, [("stone_bricks", 3), ("cracked_stone_bricks", 2), ("mossy_stone_bricks", 2)], "stone_bricks", "uncommon", "e")
+    ruin_hall(c, 6, 76, 12, 10, 6, [("stone_bricks", 3), ("cracked_stone_bricks", 2), ("mossy_stone_bricks", 2)], "stone_bricks", "common", "e")
+    ruin_hall(c, 70, 8, 14, 10, 7, [("stone_bricks", 3), ("cracked_stone_bricks", 2), ("mossy_stone_bricks", 2)], "stone_bricks", None, "s")
+    colonnade(c, 30, 70, 74, 70, 6, 7, "stone_brick_wall", "stone_brick_slab")
+    colonnade(c, 30, 30, 74, 30, 6, 8, "stone_brick_wall", "stone_brick_slab")
+    c.find(52, 12, "common")
+    return GC.finish(c, "bull_pit", dry=dry)
+
+
+def glacier_gorge(dry=False):
+    """A gorge in the prison's ice: a frozen lake in the bottom with a cold fume over it, a ledge round the north wall, a collapsed watch-tower in packed ice
+    on the south rise, a crevasse of stairs of ice between the levels, a sealed cell in the far wall."""
+    c = Cave("frozen", 99, 99, 50, seed=9202, G=7)
+    G = c.G
+    c.basin(50, 52, 24, 17, 5, "water", surface=G - 4)
+    c.rect(40, 4, 94, 20, G + 9)                                     # the north ledge
+    c.plateau(24, 78, 13, 12, G + 6)
+    c.plateau(82, 70, 10, 11, G + 4)
+    c.hill(14, 44, 9, 3)
+    c.relief()
+    tower(c, 24, 78, 5, 16, [("packed_ice", 3), ("stone_bricks", 2), ("cracked_stone_bricks", 2)], "stone_bricks", "uncommon")
+    c.ramp([(62, 34, G), (62, 28, G + 5), (62, 22, G + 9)], 5)
+    c.ramp([(40, 70, G), (34, 74, G + 6)], 4)
+    c.ramp([(66, 64, G), (74, 66, G + 4)], 4)
+    c.ramp([(30, 50, G), (36, 52, G - 4)], 3)                         # onto the lake's ice
+    c.door("north", 18); c.door("south", 50); c.door("east", 40); c.door("west", 56)
+    c.find(50, 52, "uncommon")                                        # the lake's middle
+    c.find(86, 10, "common")                                          # the ledge's east end
+    c.find(10, 92, "common")
+    c.grotto(82, 70, 7, 6, "north", tier="rare")
+    c.hazard(40, 60, "cold", 6); c.hazard(64, 46, "cold", 5)
+    c.columns(4, 2, 3, avoid=[(50, 52), (24, 78)])
+    _rubble(c, ["packed_ice", "snow_block", "blue_ice", "cracked_stone_bricks"], 50)
+    c.lair(14, 14, "rare", 8)
+    c.camp(60, 84, "lantern", ["barrel", "chain", "snow_block"], tier="common")
+    ruin_hall(c, 14, 36, 12, 10, 6, [("stone_bricks", 3), ("packed_ice", 3), ("cracked_stone_bricks", 1)], "packed_ice", "uncommon", "e")
+    ruin_hall(c, 72, 34, 14, 10, 7, [("stone_bricks", 3), ("packed_ice", 3), ("cracked_stone_bricks", 1)], "packed_ice", "common", "s")
+    ruin_hall(c, 46, 4, 12, 10, 6, [("stone_bricks", 2), ("blue_ice", 2), ("packed_ice", 2)], "packed_ice", "rare", "s")
+    colonnade(c, 10, 66, 40, 66, 6, 8, "packed_ice", "blue_ice")
+    bridge(c, 22, 50, 78, 50, G, "stone_bricks", "stone_brick_wall")
+    c.find(50, 90, "common")
+    return GC.finish(c, "glacier_gorge", dry=dry)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# Built landmarks (no ported structures): a broken hall, a stepped pyramid, a colonnade, a bridge. Each guards its footprint from the dressing.
+def _keep(c, x0, z0, x1, z1, m=1):
+    for x in range(x0 - m, x1 + m + 1):
+        for z in range(z0 - m, z1 + m + 1): c.keep.add((x, z))
+
+
+def ruin_hall(c, x0, z0, w, d, h, wall, floor, tier=None, door="s"):
+    """A hall of broken walls on its own level floor: doorways in two opposite sides, the crown notched, a tall pillar at each corner, a find inside."""
+    x1, z1 = x0 + w - 1, z0 + d - 1
+    def go(cave):
+        R = cave.R
+        cols = [(x, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1) if (x, z) in cave.h and cave.h[(x, z)] is not None]
+        if not cols: return
+        base = sorted(cave.h[q] for q in cols)[len(cols) // 2]
+        mx, mz = (x0 + x1) // 2, (z0 + z1) // 2
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                if cave.h.get((x, z)) is None: continue
+                edge = x in (x0, x1) or z in (z0, z1)
+                for y in range(cave.h[(x, z)] + 1, base + 1): R.set(x, y, z, floor)
+                if cave.h[(x, z)] > base:
+                    for y in range(base + 1, cave.h[(x, z)] + 1): R.air(x, y, z)
+                R.set(x, base, z, floor)
+                if not edge:
+                    for y in range(base + 1, base + h + 2): R.air(x, y, z)
+                    continue
+                corner = x in (x0, x1) and z in (z0, z1)
+                gate = (abs(x - mx) <= 1 and z in (z0, z1)) if door == "s" else (abs(z - mz) <= 1 and x in (x0, x1))
+                top = base + h + (3 if corner else -cave.rng.randint(0, 3))
+                for y in range(base + 1, top + 1):
+                    if gate and y <= base + 3: R.air(x, y, z)
+                    else: R.mix(x, y, z, wall)
+        if tier: cave.events.append((mx, base + 1, mz, f"find tier={tier}"))
+    _keep(c, x0, z0, x1, z1, 2)
+    c.after.append(go)
+
+
+def stepped_pyramid(c, cx, cz, r, steps, wall, tier="rare", cap="chiseled_sandstone"):
+    """A pyramid of {steps} terraces, each a block over the last and two narrower, stairs not needed (fix_hops softens each rise); a find on its top."""
+    def go(cave):
+        R = cave.R
+        g0 = cave.h[(cx, cz)]
+        for k in range(steps):
+            half = r - 2 * k
+            if half < 1: break
+            for x in range(cx - half, cx + half + 1):
+                for z in range(cz - half, cz + half + 1):
+                    if cave.h.get((x, z)) is None: continue
+                    for y in range(cave.h[(x, z)] + 1, g0 + 1 + k + 1):
+                        R.mix(x, y, z, wall) if isinstance(wall, list) else R.set(x, y, z, wall)
+        R.set(cx, g0 + steps, cz, cap)
+        cave.events.append((cx + 1, g0 + steps + 1, cz, f"find tier={tier}"))
+    _keep(c, cx - r, cz - r, cx + r, cz + r, 1)
+    c.after.append(go)
+
+
+def colonnade(c, x0, z0, x1, z1, gap, h, col, cap):
+    """A row of broken pillars from one point to another, one every {gap} cells."""
+    n = max(abs(x1 - x0), abs(z1 - z0)) // gap
+    for i in range(n + 1):
+        x, z = x0 + (x1 - x0) * i // max(n, 1), z0 + (z1 - z0) * i // max(n, 1)
+        def go(cave, x=x, z=z):
+            g = cave.h.get((x, z))
+            if g is None: return
+            top = g + h - cave.rng.randint(0, 4)
+            for y in range(g + 1, top + 1): cave.R.set(x, y, z, col)
+            if cave.rng.random() < 0.5: cave.R.set(x, top + 1, z, cap)
+        c.keep.add((x, z))
+        c.after.append(go)
+
+
+def bridge(c, x0, z0, x1, z1, y, deck, rail, width=3):
+    def go(cave):
+        GC.B.deck_line(cave.R, x0, z0, x1, z1, y, width, deck, rail=rail, legs=6, leg=(deck, {}))
+    c.after.append(go)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# Second variants (2026-11-18): one more big room for the sets that had one.
+def sunken_nave(dry=False):
+    """Archaion: a nave sunk between two aisles, colonnades down both sides, a hall at each end, a keep's broken wall across the aisles."""
+    c = Cave("archaion", 103, 95, 52, seed=9301, G=10)
+    G = c.G
+    c.rect(4, 4, 36, 90, G + 4)
+    c.rect(68, 4, 98, 90, G + 4)
+    for z in range(6, 90):
+        for x in range(40, 64):
+            if c.interior(x, z):
+                d = abs(x - 51) / 12.0
+                c.h[(x, z)] = G - int(round(5 * (1 - d * d))); c.soft.discard((x, z))
+    c.relief()
+    DS = [("deepslate_bricks", 3), ("cracked_deepslate_bricks", 2), ("deepslate_tiles", 1)]
+    ruin_hall(c, 10, 12, 16, 14, 8, DS, "polished_deepslate", "uncommon", "e")
+    ruin_hall(c, 76, 66, 16, 14, 8, DS, "polished_deepslate", "rare", "e")
+    ruin_hall(c, 10, 66, 14, 12, 7, DS, "polished_deepslate", "common", "e")
+    colonnade(c, 41, 14, 41, 80, 6, 9, "deepslate_brick_wall", "soul_lantern")
+    colonnade(c, 62, 14, 62, 80, 6, 9, "deepslate_brick_wall", "soul_lantern")
+    tower(c, 86, 24, 5, 16, DS, "polished_deepslate", "uncommon")
+    c.ramp([(36, 46, G + 4), (40, 46, G), (44, 46, G - 4)], 4)
+    c.ramp([(68, 46, G + 4), (64, 46, G), (60, 46, G - 4)], 4)
+    c.door("north", 51); c.door("south", 51); c.door("west", 46); c.door("east", 46)
+    c.find(51, 50, "uncommon"); c.find(20, 46, "common"); c.find(92, 80, "common")
+    c.grotto(8, 46, 6, 6, "east", tier="rare")
+    c.columns(3, 2, 3, avoid=[(86, 24)])
+    def lamp(cave, x, y, z, f):
+        dx, dz = {"west": (1, 0), "east": (-1, 0), "north": (0, 1), "south": (0, -1)}[f]
+        cave.R.set(x + dx, y, z + dz, "groidcinematics:soul_lamp")
+    c.on_walls(40, lamp, 2, 14)
+    c.lair(90, 50, "rare", 8)
+    c.camp(14, 40, "soul_lantern", ["cobweb", "chain", "polished_deepslate_slab"], tier="common")
+    return GC.finish(c, "sunken_nave", dry=dry)
+
+
+def horn_court(dry=False):
+    """Asterion: a court dug below two terraces, a ziggurat of the bull's stone at its middle, halls of the old stables on the terraces."""
+    c = Cave("asterion", 99, 95, 46, seed=9302, G=8)
+    G = c.G
+    c.rect(4, 4, 26, 90, G + 5)
+    c.rect(72, 4, 96, 90, G + 5)
+    c.rect(28, 4, 70, 18, G + 2)
+    c.rect(30, 30, 68, 64, G - 3, soft=False)
+    c.relief()
+    SB = [("stone_bricks", 3), ("cracked_stone_bricks", 2), ("mossy_stone_bricks", 2)]
+    stepped_pyramid(c, 49, 47, 13, 7, SB, "special", "chiseled_stone_bricks")
+    ruin_hall(c, 6, 12, 14, 12, 7, SB, "stone_bricks", "uncommon", "e")
+    ruin_hall(c, 6, 66, 14, 12, 7, SB, "stone_bricks", "common", "e")
+    ruin_hall(c, 78, 12, 14, 12, 7, SB, "stone_bricks", "rare", "e")
+    colonnade(c, 32, 74, 66, 74, 6, 8, "stone_brick_wall", "stone_brick_slab")
+    c.ramp([(22, 46, G + 5), (28, 46, G), (33, 46, G - 3)], 4)
+    c.ramp([(78, 46, G + 5), (72, 46, G), (66, 46, G - 3)], 4)
+    c.ramp([(49, 18, G + 2), (49, 24, G - 1), (49, 30, G - 3)], 4)
+    c.door("north", 49); c.door("south", 49); c.door("west", 46); c.door("east", 46)
+    c.find(36, 36, "uncommon"); c.find(90, 80, "common"); c.find(10, 90, "common")
+    c.grotto(90, 46, 6, 6, "west", tier="rare")
+    c.columns(3, 2, 3)
+    _rubble(c, ["cracked_stone_bricks", "mossy_cobblestone", "cobblestone", "gravel"], 50)
+    c.lair(86, 84, "rare", 8)
+    c.camp(48, 80, "lantern", ["hay_block", "barrel", "chain"], tier="common")
+    return GC.finish(c, "horn_court", dry=dry)
+
+
+def smelter_gallery(dry=False):
+    """Copper Works: the smelters' galleries cut in three steps down the cavern, quench pools on the floor, a smelter tower, copper halls."""
+    c = Cave("copper", 101, 97, 50, seed=9303, G=6)
+    G = c.G
+    c.rect(4, 4, 96, 20, G + 8)
+    c.rect(4, 21, 96, 34, G + 4)
+    c.basin(30, 70, 14, 11, 3, "water")
+    c.basin(76, 76, 10, 9, 3, "water")
+    c.hill(60, 52, 9, 3)
+    c.relief()
+    CB = [("bricks", 3), ("waxed_cut_copper", 2), ("waxed_oxidized_cut_copper", 2)]
+    tower(c, 84, 12, 5, 16, CB, "waxed_cut_copper", "uncommon")
+    ruin_hall(c, 10, 8, 16, 10, 7, CB, "cut_copper", "rare", "s")
+    ruin_hall(c, 40, 24, 16, 8, 6, CB, "cut_copper", "common", "s")
+    ruin_hall(c, 76, 44, 14, 12, 7, CB, "cut_copper", "uncommon", "e")
+    colonnade(c, 10, 56, 90, 56, 8, 7, "waxed_cut_copper_wall" if False else "stone_brick_wall", "lantern")
+    bridge(c, 18, 70, 42, 70, G, "waxed_cut_copper", "iron_bars")
+    c.ramp([(56, 44, G), (56, 38, G + 4)], 4)
+    c.ramp([(30, 40, G + 4), (30, 36, G + 4)], 3)
+    c.ramp([(70, 40, G), (70, 34, G + 4), (70, 28, G + 4)], 4)
+    c.ramp([(14, 40, G), (14, 34, G + 4)], 4)
+    c.ramp([(64, 32, G + 4), (64, 26, G + 6), (64, 20, G + 8)], 4)
+    c.door("north", 50); c.door("south", 40); c.door("west", 60); c.door("east", 60)
+    c.find(90, 90, "uncommon"); c.find(10, 92, "common"); c.find(50, 46, "common")
+    c.grotto(8, 54, 6, 6, "east", tier="rare")
+    c.columns(3, 2, 3)
+    _copper_dress(c)
+    c.lair(60, 86, "rare", 8)
+    c.camp(46, 62, "lantern", ["barrel", "exposed_copper", "chain"], tier="common")
+    return GC.finish(c, "smelter_gallery", dry=dry)
+
+
+def rime_hall(dry=False):
+    """Frozen Prison: a hall of ice pillars, a stepped dais of packed ice at its heart, two terraces of wardens' halls, cold in the low ground."""
+    c = Cave("frozen", 101, 97, 50, seed=9314, G=7)
+    G = c.G
+    c.rect(4, 4, 30, 92, G + 6)
+    c.rect(72, 4, 96, 92, G + 3)
+    c.relief()
+    IC = [("packed_ice", 3), ("stone_bricks", 2), ("blue_ice", 1)]
+    stepped_pyramid(c, 50, 48, 12, 6, IC, "special", "blue_ice")
+    ruin_hall(c, 8, 10, 14, 12, 7, IC, "packed_ice", "uncommon", "e")
+    ruin_hall(c, 8, 70, 14, 12, 7, IC, "packed_ice", "rare", "e")
+    ruin_hall(c, 78, 40, 14, 12, 7, IC, "packed_ice", "common", "e")
+    colonnade(c, 36, 16, 66, 16, 6, 9, "packed_ice", "blue_ice")
+    colonnade(c, 36, 80, 66, 80, 6, 9, "packed_ice", "blue_ice")
+    c.ramp([(30, 30, G + 6), (34, 30, G + 2), (38, 30, G)], 4)
+    c.ramp([(72, 60, G + 3), (68, 60, G)], 4)
+    c.door("north", 50); c.door("south", 50); c.door("west", 46); c.door("east", 46)
+    c.find(88, 88, "uncommon"); c.find(16, 46, "common"); c.find(50, 90, "common")
+    c.grotto(90, 20, 6, 6, "west", tier="rare")
+    c.hazard(40, 60, "cold", 6); c.hazard(64, 34, "cold", 5)
+    c.columns(6, 2, 3, avoid=[(50, 48)])
+    _rubble(c, ["packed_ice", "snow_block", "blue_ice", "cracked_stone_bricks"], 50)
+    c.lair(86, 84, "rare", 8)
+    c.camp(60, 70, "lantern", ["barrel", "chain", "snow_block"], tier="common")
+    return GC.finish(c, "rime_hall", dry=dry)
+
+
+def warders_court(dry=False):
+    """Stone Labyrinth: the warders' sunken court, a tower at its middle, the maze's broken walls on four corner terraces."""
+    c = Cave("stone_labyrinth", 101, 99, 46, seed=9305, G=6)
+    G = c.G
+    c.rect(4, 4, 34, 34, G + 6)
+    c.rect(66, 4, 96, 34, G + 3)
+    c.rect(4, 64, 34, 94, G + 3)
+    c.rect(66, 64, 96, 94, G + 6)
+    c.basin(50, 50, 10, 9, 3, "water")
+    c.relief()
+    maze_walls(c, 8, 8, 32, 32, G + 6, 5, 11)
+    maze_walls(c, 68, 8, 94, 32, G + 3, 6, 12)
+    maze_walls(c, 8, 66, 32, 92, G + 3, 6, 13)
+    maze_walls(c, 68, 66, 94, 92, G + 6, 5, 14)
+    SB = [("stone_bricks", 3), ("cracked_stone_bricks", 2), ("mossy_stone_bricks", 2)]
+    tower(c, 50, 22, 5, 16, SB, "stone_bricks", "uncommon")
+    ruin_hall(c, 40, 72, 20, 12, 7, SB, "stone_bricks", "rare", "s")
+    colonnade(c, 38, 50, 38, 80, 6, 8, "stone_brick_wall", "lantern")
+    c.ramp([(34, 20, G + 6), (38, 20, G + 3), (42, 20, G)], 4)
+    c.ramp([(66, 20, G + 3), (60, 20, G)], 4)
+    c.ramp([(34, 80, G + 3), (40, 80, G)], 4)
+    c.ramp([(66, 80, G + 6), (60, 80, G + 3), (56, 80, G)], 4)
+    c.door("north", 50); c.door("south", 50); c.door("west", 50); c.door("east", 50)
+    c.find(20, 20, "uncommon"); c.find(82, 20, "common"); c.find(82, 84, "common")
+    c.grotto(8, 84, 6, 6, "east", tier="rare")
+    c.columns(4, 1.5, 3, avoid=[(50, 22)])
+    def ivy(cave, x, y, z, f):
+        for i in range(cave.rng.randint(2, 6)):
+            if not cave.R.is_air(x, y - i, z): break
+            cave.R.set(x, y - i, z, "vine", **{ {"west": "east", "east": "west", "north": "south", "south": "north"}[f]: "true" })
+    c.on_walls(120, ivy, 3, 14)
+    c.lair(86, 86, "special", 9)
+    c.camp(70, 50, "lantern", ["cobblestone_slab", "cobweb", "chain"], tier="common")
+    return GC.finish(c, "warders_court", dry=dry)
+
+
+ROOMS = {"sunken_nave": sunken_nave, "horn_court": horn_court, "smelter_gallery": smelter_gallery, "rime_hall": rime_hall, "warders_court": warders_court, "bull_pit": bull_pit, "glacier_gorge": glacier_gorge, "acid_sump": acid_sump, "fallout_crater": fallout_crater, "ossuary_hollow": ossuary_hollow, "brazier_terraces": brazier_terraces,
          "lodestone_chasm": lodestone_chasm, "field_hollow_deep": field_hollow_deep, "buried_pyramid": buried_pyramid,
          "necropolis_steps": necropolis_steps, "copper_vein": copper_vein, "broken_maze": broken_maze, "fallen_keep": fallen_keep}
 

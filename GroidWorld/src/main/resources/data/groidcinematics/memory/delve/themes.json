@@ -1040,19 +1040,6 @@
      ]
     },
     {
-     "id": "prison_cavern",
-     "template": "groidcinematics:archaion/ancient_keep/prison_cavern",
-     "weight": 6,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "hall",
-      "explore"
-     ]
-    },
-    {
      "id": "fallen_keep",
      "template": "groidcinematics:archaion/ancient_keep/fallen_keep",
      "weight": 6,
@@ -1109,23 +1096,14 @@
      ]
     },
     {
-     "id": "deepslate_rotunda",
-     "template": "groidcinematics:archaion/ancient_keep/deepslate_rotunda",
-     "weight": 7,
+     "id": "sunken_nave",
+     "template": "groidcinematics:archaion/ancient_keep/sunken_nave",
+     "weight": 6,
      "max": 1,
      "kinds": [
       "combat",
       "elite",
-      "hall"
-     ]
-    },
-    {
-     "id": "deepslate_crossvault",
-     "template": "groidcinematics:archaion/ancient_keep/deepslate_crossvault",
-     "weight": 7,
-     "max": 1,
-     "kinds": [
-      "elite",
+      "ambush",
       "hall",
       "explore"
      ]
@@ -2101,39 +2079,38 @@
      ]
     },
     {
-     "id": "toreterror_arena",
-     "template": "groidcinematics:asterion/delve/toreterror_arena",
-     "weight": 6,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "miniboss",
-      "hall",
-      "explore"
-     ]
-    },
-    {
-     "id": "basilisk_lair",
-     "template": "groidcinematics:asterion/delve/basilisk_lair",
-     "weight": 6,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "hall",
-      "explore"
-     ]
-    },
-    {
      "id": "smith_shop",
      "template": "groidcinematics:asterion/delve/smith_shop",
      "weight": 1,
      "max": 1,
      "kinds": [
       "smith",
+      "explore"
+     ]
+    },
+    {
+     "id": "bull_pit",
+     "template": "groidcinematics:asterion/delve/bull_pit",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
+      "explore"
+     ]
+    },
+    {
+     "id": "horn_court",
+     "template": "groidcinematics:asterion/delve/horn_court",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
       "explore"
      ]
     }
@@ -3002,13 +2979,6 @@
      ]
     },
     {
-     "id": "zaevorath_lab",
-     "template": "groidcinematics:toxic/delve/zaevorath_lab",
-     "weight": 0,
-     "max": 0,
-     "kinds": []
-    },
-    {
      "id": "lab_radiation_hall",
      "template": "groidcinematics:toxic/delve/lab_radiation_hall",
      "weight": 14,
@@ -3128,6 +3098,13 @@
       "hall",
       "explore"
      ]
+    },
+    {
+     "id": "zaevorath_lab",
+     "template": "groidcinematics:toxic/delve/zaevorath_lab",
+     "weight": 0,
+     "max": 0,
+     "kinds": []
     }
    ],
    "families": [
@@ -5499,19 +5476,6 @@
      ]
     },
     {
-     "id": "copper_workshop",
-     "template": "groidcinematics:copper/delve/copper_workshop",
-     "weight": 6,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "hall",
-      "explore"
-     ]
-    },
-    {
      "id": "copper_vein",
      "template": "groidcinematics:copper/delve/copper_vein",
      "weight": 6,
@@ -5531,6 +5495,19 @@
      "max": 1,
      "kinds": [
       "smith",
+      "explore"
+     ]
+    },
+    {
+     "id": "smelter_gallery",
+     "template": "groidcinematics:copper/delve/smelter_gallery",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
       "explore"
      ]
     }
@@ -6625,39 +6602,38 @@
      ]
     },
     {
-     "id": "glacier_halls",
-     "template": "groidcinematics:frozen/delve/glacier_halls",
-     "weight": 6,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "hall",
-      "explore"
-     ]
-    },
-    {
-     "id": "frost_pits",
-     "template": "groidcinematics:frozen/delve/frost_pits",
-     "weight": 6,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "miniboss",
-      "hall",
-      "explore"
-     ]
-    },
-    {
      "id": "smith_shop",
      "template": "groidcinematics:frozen/delve/smith_shop",
      "weight": 1,
      "max": 1,
      "kinds": [
       "smith",
+      "explore"
+     ]
+    },
+    {
+     "id": "glacier_gorge",
+     "template": "groidcinematics:frozen/delve/glacier_gorge",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
+      "explore"
+     ]
+    },
+    {
+     "id": "rime_hall",
+     "template": "groidcinematics:frozen/delve/rime_hall",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
       "explore"
      ]
     }
@@ -7597,19 +7573,6 @@
      ]
     },
     {
-     "id": "ruined_prison",
-     "template": "groidcinematics:stone_labyrinth/delve/ruined_prison",
-     "weight": 6,
-     "max": 1,
-     "kinds": [
-      "combat",
-      "elite",
-      "ambush",
-      "hall",
-      "explore"
-     ]
-    },
-    {
      "id": "broken_maze",
      "template": "groidcinematics:stone_labyrinth/delve/broken_maze",
      "weight": 6,
@@ -7629,6 +7592,19 @@
      "max": 1,
      "kinds": [
       "smith",
+      "explore"
+     ]
+    },
+    {
+     "id": "warders_court",
+     "template": "groidcinematics:stone_labyrinth/delve/warders_court",
+     "weight": 6,
+     "max": 1,
+     "kinds": [
+      "combat",
+      "elite",
+      "ambush",
+      "hall",
       "explore"
      ]
     }

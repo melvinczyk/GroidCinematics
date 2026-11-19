@@ -55,7 +55,7 @@ def _cave_shape(m, r, seed, half=0):
     return f
 
 
-def arena(look, palette, S, H, doors, seed, set_, rise=3, need=0):
+def arena(look, palette, S, H, doors, seed, set_, rise=3, need=0, sym=False):
     """A hall {S} across and {H} high: floor block at y=1. {doors}: the faces with a way in; the first is the main one when there is only one.
     {rise}: the terrace round the open middle, in blocks (0: none)."""
     if look.rough:
@@ -80,7 +80,7 @@ def arena(look, palette, S, H, doors, seed, set_, rise=3, need=0):
             if abs(d - r * 0.72) < 0.6: R.set(x, 1, z, look.inlay)
             elif abs(d - r * 0.36) < 0.6: R.set(x, 1, z, look.inlay2)
             elif (x == m or z == m) and d > r * 0.36 and d < r * 0.72: R.set(x, 1, z, look.inlay2)
-    if look.patch:                                                                                # the set's own ground breaking through the floor in patches
+    if look.patch and not sym:                                                                    # the set's own ground breaking through the floor in patches
         import random as _r
         rng = _r.Random(seed * 7)
         for _ in range(S // 3):
@@ -90,6 +90,7 @@ def arena(look, palette, S, H, doors, seed, set_, rise=3, need=0):
                     if math.hypot(x - cx, z - cz) <= rr and R.inside(x, 1, z) and inside(look.shape, x, z, m, r) and max(abs(x - m), abs(z - m)) > (need + 2) / 2:
                         R.set(x, 1, z, look.patch)                                                 # bad ground only off the open middle
     if rise: terrace(R, look, S, H, m, r, doors, rise, seed, need)
+    if sym: mirrored(R, look, S, H, m, r)
     edge = []                                                                                     # the wall's face, walked round: cells of the floor with wall behind them
     for x in range(S):
         for z in range(S):
@@ -131,9 +132,36 @@ def arena(look, palette, S, H, doors, seed, set_, rise=3, need=0):
             sx, sz = (1, 0) if dz else (0, 1)
             for w in range(-2, 3):
                 R.set(x + sx * w, 1, z + sz * w, look.floor)
-                for y in range(2, 6): R.air(x + sx * w, y, z + sz * w)
+                for y in range(2, 7): R.air(x + sx * w, y, z + sz * w)
         R.door(f, m, 1, main=main)
     return R
+
+
+
+def mirrored(R, look, S, H, m, r):
+    """The entrance's kit, the same in all four quarters (the owner: every start room was lopsided): a paired pillar and a low dais with steps on the
+    diagonals, a lamp post by each doorway's side, nothing random."""
+    d = round(r * 0.55)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            cx, cz = m + sx * d, m + sz * d
+            for u in (-1, 0, 1):                                                                  # a 3x3 dais one block high, stairs climbing in from the middle
+                for v in (-1, 0, 1):
+                    R.set(cx + u, 2, cz + v, look.floor)
+            if look.stair:
+                for u in (-1, 0, 1):
+                    R.set(cx + u, 2, cz - sz * 2, look.stair, facing="south" if sz > 0 else "north", half="bottom", shape="straight")
+                for v in (-1, 0, 1):
+                    R.set(cx - sx * 2, 2, cz + v, look.stair, facing="east" if sx > 0 else "west", half="bottom", shape="straight")
+            for y in range(3, H - 3):
+                R.set(cx, y, cz, look.pillar, **({"axis": "y"} if "pillar" in look.pillar else {}))
+            R.set(cx, 3, cz, look.rib)
+    for f, (dx, dz) in FACE.items():                                                              # a lamp each side of every doorway, inside the hall
+        sx, sz = (1, 0) if dz else (0, 1)
+        for w in (-3, 3):
+            x, z = m + dx * (r - 2) + sx * w, m + dz * (r - 2) + sz * w
+            for y in range(2, 5): R.set(x, y, z, look.rib)
+            R.set(x, 5, z, look.lamp)
 
 
 STAIR_FACE = {"north": "north", "south": "south", "west": "west", "east": "east"}
@@ -395,7 +423,7 @@ def build(set_):
         if shape:                                                                                  # the same set's stone, another floor plan
             lk = copy.copy(look)
             lk.shape = shape[0]
-        R = arena(lk, palette, S, H, doors, seed, set_, rise=2 if H <= 12 else 4 if H >= 24 else 3, need=NEED[name])
+        R = arena(lk, palette, S, H, doors, seed, set_, rise=0 if name == "flow_entrance" else 2 if H <= 12 else 4 if H >= 24 else 3, need=NEED[name], sym=name == "flow_entrance")
         K.auto_markers(R, n=8)
         K.check(R, f"{set_}/{name}", min_reach=0.85, max_open=1.0, show=("flat", "quiet"))
         port_flow.glow(R, level=14, step=8)

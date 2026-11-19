@@ -210,3 +210,35 @@ set's rock), fills every empty column, the air outside the shell and every pocke
 as a tunnel straight in to the first floor inside. `wrap` (a cave round the piece) stays only for outdoor buildings (the Mebahel forts, churches,
 towers, stone circle) and the multi-piece ice clusters (frost_pits, glacier_halls). Rooms that lost floor this way lost the roles they can no
 longer measure for (themes.json). Zaevorath's lab is exempt from the boss-room size test: he never moves.
+
+## 0.290.0 (2026-11-18): crater-style caverns only, loot on fixed spots, nothing glows
+
+- **Cut** every ported landmark room that was not the crater's kind: prison_cavern, deepslate_crossvault/rotunda, basilisk_lair, toreterror_arena, copper_workshop,
+  frost_pits, glacier_halls, ruined_prison, zaevorath_lab. The Mebahel sets' own rooms (Dwemer, Draugr) stay.
+- **Rebuilt without ported structures** (the references are not on every machine and the landmarks read as a block in a cave): acid_sump, ossuary_hollow,
+  brazier_terraces, lodestone_chasm, field_hollow_deep, buried_pyramid, necropolis_steps: terrain, basin, ramps, dressing, hazards, lairs, camps stay.
+  New: `bull_pit` (Asterion), `glacier_gorge` (Frozen). `fallout_crater` is untouched (the model for the rest).
+- **Loot spots are authored.** A grand room's `find` markers are its loot (ledges, grottos, a crag's top); `Delve.hunt`'s random far-corner scatter now runs
+  only for a grand room with no markers. Taking every spot raises the hoard on the highest one.
+- **Nothing glows.** No glowing outline or full-bright on a reward, no beams, particles and chimes only within 6 blocks, secrets shimmer within 7, the key no longer glows.
+
+## 0.291.0: built landmarks, zaevorath_lab restored
+
+Every grand cavern now carries built landmarks (`ruin_hall`, `stepped_pyramid`, `colonnade`, `bridge` in `tools/make_grand_caverns.py`): broken halls with a find
+inside, a stepped pyramid (Buried Pyramid, Necropolis), colonnades, a lake bridge (Glacier Gorge). `zaevorath_lab` is the Toxic boss room, not a grand room: it was
+wrongly cut in 0.290.0 and is back.
+
+## 0.292.0: second variants
+
+`sunken_nave` (Archaion), `horn_court` (Asterion), `smelter_gallery` (Copper), `rime_hall` (Frozen), `warders_court` (Stone Labyrinth): every set now has two or
+more big rooms. Refined: towers in ossuary_hollow and acid_sump, extra loot spots in bull_pit and glacier_gorge.
+
+## 0.293.0
+
+Buried Pyramid, Necropolis Steps and Field Hollow Deep gained colonnades and sandstone/galena towers. Blackreach (Dwemer) is owner-approved: do not touch it.
+
+## 0.295.0: entrances and doorways
+
+`make_flow_arenas.py` entrances are flat and mirrored (`mirrored()`: four daises with pillars, lamp posts at the doors, no random patches, no terrace);
+`delve_kit.Room.door` is 3 wide x 4 high (lintel at +5). Only generated rooms got it (entrances, guardian, courts, bosses); the saved ports keep 3 high.
+Door-to-floor audit (2026-11-18): in every set, doorway floor == interior floor in the saved rooms, so no systematic one-block offset there.
