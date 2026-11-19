@@ -6,3 +6,5 @@ stone_labyrinth/delve/flow_court_c
 stone_labyrinth/delve/flow_entrance
 stone_labyrinth/delve/flow_guardian
 stone_labyrinth/delve/flow_boss
+stone_labyrinth/delve/boss_arena
+stone_labyrinth/delve/boss_arena_b
