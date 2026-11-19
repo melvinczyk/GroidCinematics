@@ -1438,7 +1438,7 @@
 1	.part
 4	.passive
 1	.pdb
-194	.png
+195	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -2242,6 +2242,7 @@
 1	Applies to ON_BITE and ANY_DAMAGE; INTERVAL uses its own timer.
 1	Applies to every wave regardless of its element - the element only decides
 2	ApproachSide
+1	Arc Cage
 1	Arc Leap
 3	AreaCooldown
 3	Arena
@@ -2394,6 +2395,7 @@
 7	BariothWATimer
 2	Barrage
 1	Barroth
+2	Barrow Spiral
 2	Basarios
 9	BasariosAttackTimer
 1	BasariosEntity
@@ -2569,7 +2571,7 @@
 1	Build the portal there and they'll link. Mostly. Portals have opinions.
 1	Build.
 1	Builder golems have slept thousands of years. Some were never meant to be woken.
-1	Bull Rush
+2	Bull Rush
 1	Bulldrome
 1	Bulwark 
 3	BurnDuration
@@ -4643,6 +4645,7 @@
 2	Ice Spike Line
 3	Ice Wave
 2	IceSpike
+1	Icicle Gallows
 1	Icy
 7	Id
 2	Idl
@@ -5794,6 +5797,7 @@
 2	Over
 1	Over 
 1	Overall scale on a host's size, on top of armySizeMultiplier: 1 = the old 100-250 soldiers a host marched with, 0.35 = about a third of that (default).
+1	Overgrowth
 1	Overhead trace of his body drawn around the crosshair, which stands
 5	Overload
 1	Overrun/duplicate attribute
@@ -5956,6 +5960,7 @@
 1	Poison
 1	Poison + Bleed: poison spreads
 1	Poison! Out, out, out. There. Cleaned.
+1	Polarity Flip
 1	Popo
 1	Popped out. Still shiny?
 2	PortalCooldown
@@ -6094,6 +6099,7 @@
 1	Realm Warden armor
 1	Realm blow x1 (RealmFight.strike)
 1	Reanimation. Watch for what he raises.
+1	Reaping Tide
 2	Rear Crash
 1	Rear Slam
 2	Rec
@@ -6212,6 +6218,7 @@
 1	Rock Leap
 2	Rock Salvo
 2	Rock Spit
+1	Rockfall Spin
 3	Rolling Blunder Attack
 2	Rolling Crush
 2	Root and Fling
@@ -6296,6 +6303,7 @@
 1	Sand
 1	Sand underfoot. Somewhere a cactus is waiting for you.
 1	Sand. Lots of it. I can't feel my glow.
+1	Sandfall Curse
 1	Sandworm (Sirok)
 1	Sandworm helm
 1	Save it. I'm still admiring the other one.
@@ -6433,6 +6441,7 @@
 1	Sigma
 1	Signature weapon
 1	Silent Ambush
+1	Silent Hunt
 1	Silent. On purpose.
 1	Silverfish
 2	Simple Voice Chat isn't installed on this server, so there is nothing to hear.
@@ -6608,6 +6617,7 @@
 1	Stay safe, okay? I like our little walks.
 1	Stay still.
 3	Stay unwritten.
+2	Steam Vents
 1	Steel: Leaping Ruin
 1	Steel: Rending Fissure
 1	Step onto the altar to begin the fight with 
@@ -8331,6 +8341,7 @@
 1	[delve] gear pool: {} items from the mods that are loaded
 1	[delve] grand room {} ({}): {} candle lights
 1	[delve] held {}'s skill tree: {} skills, {} points
+1	[delve] kit move {} t={} sig={} dist={} los={}
 1	[delve] no boss could be made for {}; the run is called off and the orb given back
 1	[delve] no clear ground for {} near {}
 1	[delve] no floor of {} could be walked after four tries: the last is used
@@ -8344,6 +8355,7 @@
 1	[delve] set {}: elite {} is not registered, left out
 1	[delve] set {}: mob {} is not registered, left out
 1	[delve] set {}: seal {} is not a block here, using stone bricks
+1	[delve] signature {} ({})
 1	[delve] the Minotaur could not be woken; the run is called off and the orb given back
 1	[delve] the Minotaur is gone ({})
 1	[delve] the floor's life could not be laid out
@@ -8463,7 +8475,7 @@
 1	[memory-test] {} a reward was paid (dummy items need Apotheosis, absent from this dev client: {})
 1	[memory-test] {} {}
 3	[memory-test] {} {}: {}
-1	[memory-test] {}: {}
+2	[memory-test] {}: {}
 1	[memory-test] {}; reactions {} -> {}
 1	[memory] cannot read {}
 1	[memory] cannot read {}'s journal; kept at {}
@@ -10836,7 +10848,8 @@
 2	barroth.animation.json
 2	barroth.geo.json
 1	barrow
-3	barrow_aptrgangr
+6	barrow_aptrgangr
+2	barrow_king
 1	barrow_line
 1	bars
 1	bartle
@@ -11562,7 +11575,7 @@
 1	brave_hurt
 1	brave_jump
 1	brawlers
-3	brazen_prowler
+6	brazen_prowler
 1	brazier_fire
 1	brb
 1	brb afk
@@ -13888,11 +13901,13 @@
 12	dwemer
 1	dwemer_
 1	dwemer_axe
+3	dwemer_brass_prowler
 1	dwemer_dagger
 1	dwemer_mace
 1	dwemer_metal_block
 1	dwemer_metal_pipe
 2	dwemer_metal_pipe_gear
+2	dwemer_prime_prowler
 1	dwemer_sword
 1	dwemer_war_axe
 1	dwemer_warhammer
@@ -14436,12 +14451,17 @@
 1	entity.ravager.roar
 2	entity.ravager.step
 1	entity.relicron.active
-1	entity.sandworm.ambient
-1	entity.sandworm.bite
+2	entity.sandworm.ambient
+2	entity.sandworm.bite
+1	entity.sandworm.charge
+1	entity.sandworm.death
 1	entity.sandworm.dive
-1	entity.sandworm.emerge
-1	entity.sandworm.impact
-1	entity.sandworm.poison_spit
+1	entity.sandworm.dive_long
+2	entity.sandworm.emerge
+1	entity.sandworm.hurt
+2	entity.sandworm.impact
+2	entity.sandworm.poison_spit
+1	entity.sandworm.screech
 1	entity.sculk_spawn.ambient
 1	entity.sculk_spawn.death
 1	entity.sculk_spawn.hurt
@@ -19731,7 +19751,7 @@
 1	lod_step
 1	lod_warn_archaics
 1	lodestone_battery
-3	lodestone_gladiator
+6	lodestone_gladiator
 2	lodestone_maneater
 2	lodestone_shulker
 1	log
@@ -20473,7 +20493,7 @@
 1	memory_orb_artifact
 1	memory_orb_esoteric
 1	memory_orb_heirloom
-23	memory_test
+24	memory_test
 10	mend
 1	mended_mind
 3	mending
@@ -21122,7 +21142,7 @@
 1	moss_block
 1	moss_coat
 1	moss_python
-3	mossbound_aptrgangr
+6	mossbound_aptrgangr
 1	mossiness
 1	mossy_ancient_stone
 1	most
@@ -21181,7 +21201,7 @@
 2	multiply_total
 1	multishot
 1	multishot_enchantable
-3	mummified_aptrgangr
+6	mummified_aptrgangr
 1	mummified_caligan
 1	mummy-awake
 1	mummy_spawn
@@ -22296,7 +22316,7 @@
 10	pet
 1	petal
 1	petals
-3	petrified_gladiator
+6	petrified_gladiator
 2	ph
 7	phantom
 1	phantom_bloom
@@ -23399,7 +23419,7 @@
 1	rim_
 1	rime_cloak
 1	rime_crystal
-3	rime_executioner
+6	rime_executioner
 10	ring
 1	ring (x power)
 1	ring_%d
@@ -23735,18 +23755,20 @@
 1	sand_wall
 1	sandstone
 9	sandworm
+1	sandworm.ambient
+1	sandworm.bite
+1	sandworm.charge
+1	sandworm.death
+1	sandworm.dive_long
+1	sandworm.emerge
+1	sandworm.hurt
+1	sandworm.impact
+1	sandworm.poison_spit
+1	sandworm.screech
 1	sandworm_
-1	sandworm_ambient
-4	sandworm_bite
-1	sandworm_death
+3	sandworm_bite
 2	sandworm_dive
 3	sandworm_emerge
-1	sandworm_hurt
-1	sandworm_in
-1	sandworm_knocked
-1	sandworm_out
-1	sandworm_poison_spit
-1	sandworm_screech
 3	sandworm_spit
 1	sap_tree
 1	sapling
@@ -23856,7 +23878,7 @@
 1	sculk_eruption
 2	sculk_hand
 2	sculk_mound
-3	sculkbound_gladiator
+6	sculkbound_gladiator
 1	scum
 15	scylla
 1	scylla_death
@@ -24136,6 +24158,7 @@
 1	siege
 2	siege_stride
 2	sig
+1	sig_
 1	sigil
 3	sigil_burst
 1	sigil_mark
@@ -24144,6 +24167,7 @@
 2	sigilstorm
 1	sigkill
 1	sign
+1	signatures
 6	silence
 1	silent
 1	silent_ambush
@@ -24806,7 +24830,7 @@
 1	soul_crag
 3	soul_dimmed
 1	soul_drawn
-3	soul_executioner
+6	soul_executioner
 2	soul_explosion
 2	soul_explosion_red
 1	soul_fire_flame
@@ -25941,7 +25965,7 @@
 1	terrible
 5	tesla
 1	tesla_burst,homing_missiles,grab_slam,energy_shield
-3	tesla_executioner
+6	tesla_executioner
 3	test
 2	test_bonus
 1	tetsu_wa_hitbox
