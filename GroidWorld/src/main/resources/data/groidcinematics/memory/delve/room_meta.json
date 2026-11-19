@@ -179,6 +179,18 @@
 "sz": 22,
 "w": 47
 },
+"groidcinematics:archaion/ancient_keep/sunken_nave": {
+"clear": 28,
+"d": 95,
+"doors": 4,
+"floor": 8089,
+"h": 52,
+"head": 22,
+"sx": 82,
+"sy": 15,
+"sz": 43,
+"w": 103
+},
 "groidcinematics:archaion/ancient_keep/tram_station": {
 "clear": 5,
 "d": 39,
@@ -1619,6 +1631,18 @@
 "sz": 7,
 "w": 15
 },
+"groidcinematics:asterion/delve/horn_court": {
+"clear": 14,
+"d": 95,
+"doors": 4,
+"floor": 7623,
+"h": 46,
+"head": 9,
+"sx": 13,
+"sy": 14,
+"sz": 34,
+"w": 99
+},
 "groidcinematics:asterion/delve/lamenters_crypt": {
 "clear": 9,
 "d": 19,
@@ -2734,6 +2758,18 @@
 "sy": 5,
 "sz": 4,
 "w": 21
+},
+"groidcinematics:copper/delve/smelter_gallery": {
+"clear": 16,
+"d": 97,
+"doors": 4,
+"floor": 8058,
+"h": 50,
+"head": 6,
+"sx": 33,
+"sy": 15,
+"sz": 12,
+"w": 101
 },
 "groidcinematics:copper/delve/smelter_row": {
 "clear": 7,
@@ -4498,6 +4534,18 @@
 "sy": 3,
 "sz": 17,
 "w": 13
+},
+"groidcinematics:frozen/delve/rime_hall": {
+"clear": 15,
+"d": 97,
+"doors": 4,
+"floor": 7924,
+"h": 50,
+"head": 32,
+"sx": 79,
+"sy": 10,
+"sz": 70,
+"w": 101
 },
 "groidcinematics:frozen/delve/smith_shop": {
 "clear": 4,
@@ -6351,7 +6399,7 @@
 "clear": 12,
 "d": 97,
 "doors": 4,
-"floor": 8380,
+"floor": 8416,
 "h": 52,
 "head": 19,
 "sx": 18,
@@ -7726,6 +7774,18 @@
 "sy": 2,
 "sz": 4,
 "w": 13
+},
+"groidcinematics:stone_labyrinth/delve/warders_court": {
+"clear": 14,
+"d": 99,
+"doors": 4,
+"floor": 8259,
+"h": 46,
+"head": 34,
+"sx": 52,
+"sy": 7,
+"sz": 64,
+"w": 101
 },
 "groidcinematics:stone_labyrinth/delve/warders_post": {
 "clear": 8,
@@ -9303,12 +9363,12 @@
 "clear": 12,
 "d": 97,
 "doors": 4,
-"floor": 8424,
+"floor": 8445,
 "h": 50,
-"head": 38,
-"sx": 71,
-"sy": 7,
-"sz": 31,
+"head": 14,
+"sx": 88,
+"sy": 20,
+"sz": 18,
 "w": 103
 },
 "groidcinematics:toxic/delve/apartment_chasm": {

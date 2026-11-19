@@ -227,3 +227,8 @@ longer measure for (themes.json). Zaevorath's lab is exempt from the boss-room s
 Every grand cavern now carries built landmarks (`ruin_hall`, `stepped_pyramid`, `colonnade`, `bridge` in `tools/make_grand_caverns.py`): broken halls with a find
 inside, a stepped pyramid (Buried Pyramid, Necropolis), colonnades, a lake bridge (Glacier Gorge). `zaevorath_lab` is the Toxic boss room, not a grand room: it was
 wrongly cut in 0.290.0 and is back.
+
+## 0.292.0: second variants
+
+`sunken_nave` (Archaion), `horn_court` (Asterion), `smelter_gallery` (Copper), `rime_hall` (Frozen), `warders_court` (Stone Labyrinth): every set now has two or
+more big rooms. Refined: towers in ossuary_hollow and acid_sump, extra loot spots in bull_pit and glacier_gorge.
