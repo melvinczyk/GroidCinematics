@@ -11546,7 +11546,7 @@
 1	briefly during a charge; the deeper he goes the harder he climbs out.
 1	brig
 1	bright
-7	brightness
+5	brightness
 1	brign
 11	bring
 1	bring it
@@ -12438,7 +12438,7 @@
 1	commenting
 1	commenting on fights and crafts
 2	comments
-4	common
+5	common
 1	common_material
 1	community
 1	companionship
@@ -16055,7 +16055,7 @@
 1	global
 20	glow
 2	glow_berries
-2	glow_color_override
+1	glow_color_override
 2	glow_ink_sac
 1	glow_newt
 66	glowing
@@ -23802,7 +23802,7 @@
 1	second_wind
 1	secondrot
 1	seconds
-6	secret
+7	secret
 1	secrets
 6	secs
 1	sedn
@@ -26670,7 +26670,7 @@
 2	tidy
 1	tidy's
 1	tie dee
-19	tier
+20	tier
 2	tier.
 1	tier1
 1	tier2
