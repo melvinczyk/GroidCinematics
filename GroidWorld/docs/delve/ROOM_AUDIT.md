@@ -1,0 +1,192 @@
+# The hand audit of the delve rooms (started 2026-11-19)
+
+The owner's brief: hand-audit **every** generated delve room, one by one, and fix and enrich it. No blanket script that "checks" or
+"fixes" rooms. Rooms ported from other mods are left alone. This file is the whole method, so another session can carry on exactly where
+the last one stopped: what to fix, how each room is rebuilt, the tools, the references, the mistakes already made, and what is done.
+
+Branch: `claude/delve-dungeons-audit-0efc19` (each finished set merges into `master`, below). Progress: the table at the end.
+
+## 1. What the owner asked for (keep every point)
+
+- Rooms that make no sense: **chains blocking doors, stairs leading nowhere, random blocks on floors, floating candles, random pressure
+  plates, things not symmetric, fences not connecting, floating objects, chains not connected to the ceiling.**
+- Every **miniboss arena** was bland, with a narrow 1×4 entrance. Arenas need a real entrance (a flared, arched gate) and a reason to exist.
+- **Large rooms** do not all have to be huge caves with a ceiling 50 up: "it could just be a large room or something, get creative".
+- **Verticality**: multi-area rooms, a hallway inside a room, more than one floor, things to explore. Exception: boss, guardian and
+  miniboss arenas stay one fighting floor (ROOMS.md "Arenas"); they get height from vaults, stands, daises and terraces instead.
+- **Don't over-texture** walls and floors (per-block mixes look messy). Broad patches of a close tone (memory: calm surfaces).
+- **Flavour per set**. The Stone Labyrinth is "a dungeon in the middle of a sprawling jungle": green, trees coming in from the ceiling,
+  stone cracking, nature breaking out, vines and moss.
+- **Don't touch ported rooms** (detailed, they make sense); fix the generated ones (clunky, bland, off).
+- **Render every room through the structure MCP** while making and checking it.
+- After the first rebuild, the owner corrected the method. This is the rule that matters most:
+  > a mass of stone bricks all in a line as a wall, no variation ... the tree and dirt behind it have no texture or lifelikeness, all the
+  > same dirt and all the same moss ... each room [in the reference mods] has its own story ... you just put stone blocks wrapping around
+  > the whole structure or you stack multiple blocks on top of each other (e.g. reinforced deepslate all on each other) and it looks lazy.
+  So: no filled box, no uniform wall band, no stacked single block, no terrain from a formula, and a story for every room.
+- The owner asked for the bar to be pushed further after the first arena: when a room "works", look for what is still flat (the floor
+  field, height, thin trees) and fix that before moving on.
+- Order chosen by the owner: **arenas in every set first** (miniboss courts, entrance, guardian, boss rooms, boss-arena variants), then the
+  grand rooms, then the rest. **Merge per set** when a set's batch is done (build, bump `mod_version`, merge, tag; CLAUDE.md).
+
+## 2. Which rooms are ours (audit) and which are ported (leave)
+
+- **Ported, leave alone**: `wrd_*` (When Dungeons Arise), `epic_*` (Epic Structures), the Archaion `ancient_keep` pieces, Asterion's own,
+  the Mebahel sets' pieces, the Sanctum's Nether Expansion pieces, the cave ports (`tools/make_cave_ports.py`), DNL ports in the Stone
+  Labyrinth (`six_pillars`, `hollow_chamber`, `ore_deposit`, `spike_checker`, `skeleton_bridge`, `prison_cell`, `spiral_tower`,
+  `sunken_court`: ported and re-dressed; judge by eye, fix only plain defects like a chain open above).
+- **Ours, audit**: `flow_court`, `flow_court_b`, `flow_court_c`, `flow_entrance`, `flow_guardian`, `flow_boss` in every set
+  (`tools/make_flow_arenas.py`: all one bland template, an octagon or square of cobble with a dais and lantern grid), `boss_arena`,
+  `boss_arena_b` (`tools/make_boss_arenas.py`), and everything `tools/make_<set>_rooms.py`, `make_grand_caverns.py`, `make_smithies.py`
+  write. To list what a generator writes without writing: patch `delve_kit.Room.write` to record names and run the script (the session
+  that started this did that; `make_toxic_rooms` etc. also touch `themes.json`, so `git checkout` it afterwards).
+- `docs/delve/rooms_index` style listing: `python - <<EOF` over `memory/delve/themes.json` (`themes[i].rooms[].id/template/kinds/variants`).
+
+## 3. Tools
+
+### The structure MCP (`mcp__minecraft-structure__*`)
+Registered in Claude Code (`~/.claude.json`, server `minecraft-structure`, `python -m mcstructure_mcp.server`, source
+`~/Documents/minecraft-structure-mcp`, textures from the vanilla jar + `MCSTRUCT_EXTRA_ASSETS` = our resources + the pack's mod jars).
+- `open_structure(path, name)` takes an absolute path. `save_structure(name, path)` round-trips a room **exactly** (checked: every block and
+  the jigsaw NBT identical), so editing in the MCP and saving back is safe.
+- `render(name, view, cut_y, max_size, scale)`: **the view names the far corner**: `view="ne"` looks from the south-west (near walls = low x,
+  high z); `view="sw"` looks from the north-east. Near walls hide the inside, so render a **cutaway** (below), from two opposite corners.
+- Close-ups: `new_structure` + `copy_region(source=..., box)` into a small structure, then `render` it with `scale` 30-40. Used for the
+  idol, the facade.
+- `layer_text(name, y)`: exact character map of a layer (cheap; use it to find coordinates). `structure_info`: the palette.
+- `transform_region(op="mirror_x")` mirrors a whole room with stairs and fences turned (how `boss_arena_b` was made from `boss_arena`).
+- The invisible `light` block renders as a small pale cube. It is not a prop.
+
+### `tools/hand_room.py` (the editor and the checks; report-only, it never fixes a room by itself)
+- `Ed(path)`: `E.s(x,y,z,"state[props]")`, `E.fill(...)`, `E.g(x,y,z)`, `E.save()`. **Absent cells stay absent** (never written as air):
+  a room file lists only what it places. It switches off `delve_kit.declutter` (a blanket pass).
+- `shell(E, keep=2)`: after carving a room out of a filled box, drop every solid cell more than 2 from the room's air, so walls are 2
+  thick and nothing wraps the room. `trim_base(E)`: drop the base slab outside the walls.
+- `leaks(E)`: absent cells next to the room's air or anything see-through (leaves, bars, slabs...): holes to outside.
+  `seal(E, pick)`: fill them with `pick(cell)`, chosen to match the wall it closes. `fill_interior(E)`: enclosed absent cells become air.
+- `lint`: chain open above, lantern hanging from air or floating, floating carpets/candles/pots/plants, pressure plates, fences/walls/bars
+  connecting to air or not joined to a neighbour, doorway blocked within 3 of a jigsaw, leaks. `python tools/hand_room.py set <set>` lints
+  a whole set (the 2026-11-19 run: 93 Stone Labyrinth files, 21 clean; similar elsewhere; Dwemer 1 of 26 clean).
+  False positives: leaves on a pillar's side, the stair tops of broken columns.
+- `cut <room> <out> [--near ne|sw] [--top Y]`: cutaway copy for the MCP render.
+
+### Other checks
+- `python tools/room_check.py <room.nbt> [--plan]`: the walk (reach %, unreached floor by height, doors, spawns). After a rebuild,
+  everything inside must be reached; roof and wall tops show as unreached now that rooms have no solid mass (that is expected).
+- **In game** (the bridge, docs/AGENT_TESTING.md): this worktree uses `GROID_AGENT_PORT=25641`.
+  `python tools/agent.py start --keep -- -Pagentport=25641` (needs `run/logs/` to exist, and `libs/` copied into the worktree: a link once
+  emptied the main `libs/`). Then: `cmd forceload add 190 -10 250 50`, `cmd place template groidcinematics:<set>/delve/<room> 200 -60 0`,
+  `cmd effect give @s night_vision 99999 0 true`, `cmd tp @s <x> <y> <z> <yaw> <pitch>`, `wait 60`, `shot <name>`. The in-game shot of
+  the Root Court found sky through its bank: a leak the renders did not show. **Every rebuilt room gets an in-game shot.**
+
+### The lock: `tools/hand_rooms.txt`
+Every hand-built room is listed there (`<set>/delve/<room>`). `delve_kit.Room.write` refuses to overwrite a listed file, so re-running a
+generator never loses hand work. `GROID_REGEN_HAND=1` overrides it (use only to save a deliberate repair through `Ed.save`).
+
+## 4. The method, room by room
+
+1. **Look**: copy the room to a work folder, `cut` it, render both corners in the MCP, `room_check` it, `lint` it. Read its doors
+   (`room_check` prints them; the jigsaws' positions and orientations must not change: variants must match).
+2. **Decide what it is**: a place with a story in the set's world, not "a hall with things in it". Write it in one line first:
+   "the Idol Hall: a colonnaded temple hall whose seated idol lost its head; the head rolled into the nave and is the cover".
+3. **Keep or rebuild**: a bland template (all `flow_*`, `boss_arena*`) is rebuilt from an empty box keeping only its jigsaws. A room
+   with a working idea gets fixed in place.
+4. **Carve**: fill the box with the wall block, carve the volumes (room, vault steps, gates, side chambers) as air, put the jigsaws back,
+   then `shell` + `trim_base` at once. Never dress a room while it is still a solid box.
+5. **Gates**: 3 wide × 4 high at the box face (the corridor's size), 5 wide inside the wall, 7 wide × 6 high where it meets the room, an
+   arch (upside-down stairs at the top corners), pilasters either side, a lintel or frieze over it.
+6. **Compose the walls bay by bay**, never one band all round: pilasters (the set's pillar block) at a rhythm that answers the room's
+   columns; a footing course *in* the wall face (not a kerb in the room); a frieze or string course **only between pilasters**; each bay
+   gets its own treatment: a niche with props, a tall blind lancet, a recessed panel, a collapsed bay with rough rock behind and its
+   courses heaped below as cover, roots through a joint, ivy. Leave one or two plain on purpose.
+7. **Ceiling**: ribs or transverse arches springing from the pilaster capitals (lanterns hang from where ribs cross), a stepped vault or
+   dome, never a flat lid over a big room.
+8. **Floor**: one main material and one accent (tiles + a polished runner on the gate axis); variety comes from things (cracked tiles round
+   a root, moss spreading in a broad patch from where water or earth is), never a per-block mix.
+9. **Height in arenas** without a second floor: a sunken ring with a slab rim, stepped stands round it, a raised dais up broad stairs,
+   a terrace, mounds of earth and rubble.
+10. **Terrain and nature by hand**: a bank of earth is a drawn height map (rows of numbers) plus a drawn material map
+    (moss, rooted dirt, coarse dirt, gravel, mud, stone boulders, a fallen wall chunk, a buried column drum, bones), plants placed per cell.
+    Trees are built limb by limb: a twisting trunk of `*_wood`, limbs of `*_log` along an axis, the canopy as **lobes at the limb ends**
+    with gaps (a disc of leaves looks generated), hanging roots and glow berries (`cave_vines` / `cave_vines_plant`) as light.
+11. **Props with intent**: a guard post has a trestle table, stools, racks, barrels, a hay bed; a map room a table with a cartography table,
+    shelves, a lectern; a shrine a skull and candles. One workstation of a kind per room.
+12. **Light**: lanterns on chains that reach the ceiling block (check `lint`), wall torches on pilasters, braziers (campfires on a
+    chiseled block), glow berries; the set's own light (Frozen: soul light only).
+13. **Spawn markers**: the eight concretes (white ×2, light grey ×2, black, grey, cyan, yellow) on open floor, never inside props.
+14. **Check**: `lint` clean, `leaks` 0, `room_check` reach (inside fully reached), cutaway renders from both corners, a close-up of the
+    centrepiece, then an in-game shot. Install to `src/main/resources/.../<set>/delve/`, add the line to `hand_rooms.txt`, commit.
+
+### Mistakes already made (do not repeat)
+- Filling the box and carving it, then dressing: the walls read as one slab. Fixed by `shell` right after carving.
+- A smooth-stone band at one height round the whole room, mossy bricks in a box-shaped region: blanket passes. Removed.
+- A bank of dirt whose height was a formula (terraces in straight diagonal lines) and whose top was "moss by radius". Redrawn by hand.
+- A canopy as a round disc of leaves. Rebuilt as lobes.
+- Hanging vines placed under leaves (`up=true`) and every-other-block greenery on pillars: they float. Use cave vines from a solid block,
+  vines against a wall face.
+- A pass over the floor (`abs(x-36)<=2 → polished andesite`) paved over the doorway's jigsaw. Never write over `jigsaw` cells; re-check
+  `room_check` doors after every pass.
+- Chains threaded "up to the first air" went through the dome, because absent cells read as air. Thread chains only through real air.
+- An "outside air" flood from the box edges got into the room through a hole and deleted the room's own air; `trim_base` then dropped floor
+  under it. Repair: restore air from the room's designed volumes, then `seal` the real holes. Run `leaks` before any flood.
+- `Room.write` on Windows rewriting a .py with CRLF: edit tools with the Edit tool, not `open(...,"w")`.
+
+## 5. References (what to study, where)
+
+Extract a mod's structures with Python into the scratchpad (`zipfile`, every `*.nbt`), `cut` them and render them in the MCP. Jars in
+`~/curseforge/minecraft/Instances/Test modpack/mods/`:
+
+| reference | file | what it teaches |
+|---|---|---|
+| Epic Jungle Temples | `data/epic/structure/epic_jungle_temple/temple1.nbt` (47×48×47) | the jungle palette: mossy cobble, cracked/mossy bricks, packed mud, rooted dirt, mangrove roots, moss carpet, dripstone, leaves over ruin |
+| lrdynamicdungeon | `swamp/standard/shallow_hub.nbt` | trees as architecture: trunks out of walls, branches spanning the room, leaves draped heavily, glowing fruit (shroomlight) |
+| lrdynamicdungeon | `stone_fort/standard/suspended_hub.nbt` | wall composition: a frame of pillars and a string course with rough panels between; platforms at many heights; framed doorways |
+| Dungeons Arise | `infested_temple/infested_temple_level_1.nbt` | plain walls, overhead beams, few strong props, a floor split into rooms by walls with doorways, the stair in a corner |
+| dungeons2 | `end_rooms/classic/large_boss_1.nbt` | a boss room with a roof structure and a pit |
+| Trials, Epic Dungeons, DungeonsArise, Lost Architects, Dungeons Enhanced, Mebahel draugr/dwarven, Travel Optics | (not yet studied close up) | study one per set before building it |
+| DNL (CC0) labyrinth and Temple of Duality | SETS.md "Stone Labyrinth" | the set's own language: coiling pillars, bordered stone, stone tiles, wall racks, book and ore piles |
+
+## 6. What has been built (the room log)
+
+**Stone Labyrinth** (a buried temple in a jungle: stone bricks on a cobble footing, DNL coiling pillars and bordered stone, stone tiles,
+and the jungle breaking in through every room):
+
+| file | room | story and parts |
+|---|---|---|
+| `flow_court` | **the Root Court** (miniboss) | a warders' duelling court. Sunken ring with a slab rim and the broken statue of the warden at its centre; stepped stone stands round the ring cut by aisles on the gate axes, heaved where roots came through; ribbed vault (ribs from the pilaster capitals, bosses where they cross, lanterns from the crossings); bays: practice racks in a niche (N-W), roots through a niche (N-E), a shrine with a skull (S-W), faded green banner (S-E), ivy (W), the warden's seat on a dais under a tall blind arch (W centre), recessed panels with torches; the north-east corner burst, an earth bank drawn by hand (boulders, a fallen wall chunk, a buried drum, bones), a tree come down through the vault as a twisting column with a branch under the vault, lobed leaves, glow berries; an old basin with a lily pad (S-W corner), broken column stumps as cover, fallen vault stones (N-W) |
+| `flow_court_b` | **the Idol Hall** (miniboss) | colonnaded hall, two rows of coiling pillars with a bordered architrave, the nave under pointed transverse arches, aisles with lower roofs; a seated headless idol on a throne against the north wall (thighs, shins to a footrest, arms with forearms on the thighs, belted waist, chest plates, snapped neck), an offering cauldron and candles between its feet up a short flight; roots through the aisle roof wrapping its right shoulder and arm; its head in the nave as the main cover (face to the west door: brow, eyes of polished blackstone, nose, open mouth, headdress band, a broken corner, moss on top), tiles cracked round it; the south aisle flooded in a channel with lily pads under vines and glow lichen; wall niches (urn, spear rack, a warder's bones, a banner); offerings at the idol's feet (N-W); a roof fall with earth and roots (S-E) |
+| `flow_court_c` | **the Warders' Garden** (miniboss) | a cloister: an arcaded walk round a sunken garden (slab step down), the arcade of coiling pillars with arches between, pilasters across the walk, stone benches in the walk, a gardeners' corner (composter, water cauldron, barrels, potted fern and bamboo, racks), a small shrine (S-W); the garden quartered by tiled paths to the three doors, a broken fountain with a pot-bearing column at the crossing; four beds drawn cell by cell: a bamboo grove (N-W), a jungle tree grown through the vault with buttress roots, cocoa, lobed canopy and glow berries (N-E), wild azaleas (S-W), an arcade arch and the walk roof fallen into the bed, drums and arch stones in it, a puddle and mushrooms (S-E) |
+| `flow_entrance` | **the Root-Split Vestibule** (start) | a cross of four barrel-vaulted arms with inner gate frames, meeting under a domed crossing; the dome's eye cracked, a curtain of roots down to a pool with lily pads; four corner chambers off the crossing: the warders' guard post (trestle table, stools, racks, barrels, hay bed), a corner the jungle filled (earth bank, a young tree), the warden's map room (stone table with a cartography table, shelves, a chiseled bookshelf, a lectern), a cistern with a wellhead and a chain into the water |
+| `flow_guardian` | **the Warden's Tomb** (guardian) | gatehouse with a wound-up portcullis and skulls on its posts; a nave of six compound piers (coiling pillars at the corners), one fallen into a heap with its drums rolled away; pilasters, a string course between them, blind lancets in the upper bays and niches below; broad stairs up to an apse with a balustrade, braziers and urns; the warden's sarcophagus open with its lid shoved off onto the steps; a carved mask on the apse wall (brow, soul-lit eye sockets, nose, open mouth, headdress) half taken by roots; the east wall burst by a tree that fell in from outside onto a mound of earth, its crown jammed under the vault |
+| `flow_boss` | **the Heart of the Labyrinth** (boss) | a round sanctum under a stepped dome; a raised round duelling floor with a ring and a seal; a broken colonnade round it; eight great roots of the jungle's oldest tree coming down through the dome like buttresses, splaying into buttress roots, the dome broken to earth where they enter; a knot of roots in the dome's eye with long glow-berry strands; braziers round the dais; lanterns on long chains; the north wall a temple front: two seated guardians (one cracked, one missing a forearm) flanking a giant face whose barred mouth is sealed with rubble |
+| `boss_arena` | **the Two Thrones** | a round hall split down the gate axis: the west half alive (stone tiles, a spring out of the wall feeding a stream to a pool, moss and grass along it, azaleas and ferns, a living jungle tree, warm lanterns, flowering pillars), the east half dead (polished blackstone, cracked, coarse dirt and soul soil, dead bushes, bones, a dead stripped tree, empty chains, soul lanterns, two pillars broken); a two-toned turning seal inlaid in the floor; the two thrones side by side on a dais up a broad flight (white with leaves and an azalea, black with cobwebs and a skull) |
+| `boss_arena_b` | **the Two Thrones, fallen** | the same hall mirrored, after the dark won: the light throne's back and canopy thrown down on its steps, the living tree fallen across its garden with its leaves gone |
+
+**Frozen Prison** (soul light only; frosted stone bricks, Cataclysm stone tiles and stone pillars, black steel; ice and snow):
+
+| file | room | story and parts |
+|---|---|---|
+| `flow_court` | **the Exercise Yard** (miniboss) | a prison yard under the glacier: cells in the east and west walls behind black-steel fronts (three torn open, the north-east ones filled by the glacier with a prisoner's skull in the ice), bunks and what each prisoner left; stone-pillar piers and cornices; the vault split at the north-east and a frozen fall of packed and blue ice down the corner onto an iced pool, icicles, snow drifted in the corners; a shackle line of posts with chains strung between and bones at its feet; a guard post by the south gate (desk, stool, barrels, lantern), black-steel-caged soul fires, soul lanterns from the vault |
+
+In progress (scratch, not installed): Frozen `flow_court_b` as **the Question Hall** (interrogation hall: three booths on the north side with
+chained chairs, tables and caged fires, done; still to build: iron cages hung over the nave on chains with one fallen and burst, the
+glacier tongue through the south-west wall, the warders' frozen records in the south-east, a drain grate, light, spawns). Restart it
+from the template if the scratch copy is gone.
+
+## 7. Ideas already worked out for the next arenas
+
+- Frozen `flow_court_c`: **the Frozen Cistern**: a pillared cistern hall whose lake froze, objects frozen into the ice, drifts as ramps,
+  the glacier's blue wall breaking in; one floor (ice), a stone walkway round it.
+- Frozen entrance/guardian/boss/boss arenas: the warden's hall (guardian), the frozen chapel (boss: Maledictus).
+- Every set's three courts must differ from each other (yard, hall, garden, cistern...), and the entrance, guardian and boss rooms tell
+  the floor's story: arrival, the guardian's lair, the set's heart.
+
+## 8. Progress
+
+| set | arenas rebuilt | rest audited |
+|---|---|---|
+| Stone Labyrinth | flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena, boss_arena_b (8 of 8) | 0 of ~60 ours (wrd_/epic_ ported) |
+| Frozen | flow_court (1 of 8) | 0 |
+| Archaion, Asterion, Toxic, Tomb, Copper, Magnetic, Sanctum, Dwemer, Draugr | 0 | 0 |
+
+Not merged into `master` yet: the Stone Labyrinth batch is the first to merge once built and checked in game.

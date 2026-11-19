@@ -52,6 +52,9 @@ left out with a warning.
 
 ## Designing a room
 
+The 2026-11-19 hand audit rebuilds the generated rooms one by one: docs/delve/ROOM_AUDIT.md has the method, the tools and the rules it
+added (no filled-and-carved boxes, walls composed bay by bay, terrain drawn by hand, a story per room). It overrides anything below that conflicts.
+
 Archaion's keep and Asterion's catacombs were read room by room before these were built (`tools/room_check.py --plan` on their templates); what
 makes theirs good, and what every room here keeps to:
 
