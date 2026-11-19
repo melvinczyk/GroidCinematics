@@ -1,0 +1,11 @@
+# Delve rooms rebuilt or fixed by hand in the structure MCP (the 2026-11-19 audit, docs/delve/ROOM_AUDIT.md).
+# delve_kit.Room.write skips these, so re-running a make_*.py never overwrites them (GROID_REGEN_HAND=1 to force).
+stone_labyrinth/delve/flow_court
+stone_labyrinth/delve/flow_court_b
+stone_labyrinth/delve/flow_court_c
+stone_labyrinth/delve/flow_entrance
+stone_labyrinth/delve/flow_guardian
+stone_labyrinth/delve/flow_boss
+stone_labyrinth/delve/boss_arena
+stone_labyrinth/delve/boss_arena_b
+frozen/delve/flow_court
