@@ -516,13 +516,13 @@
 "w": 45
 },
 "groidcinematics:archaion/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 628,
+"floor": 629,
 "h": 12,
-"head": 7,
-"sx": 10,
+"head": 8,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -1560,13 +1560,13 @@
 "w": 45
 },
 "groidcinematics:asterion/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 536,
+"floor": 541,
 "h": 12,
-"head": 7,
-"sx": 10,
+"head": 8,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -2424,13 +2424,13 @@
 "w": 45
 },
 "groidcinematics:copper/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 468,
+"floor": 469,
 "h": 12,
-"head": 7,
-"sx": 10,
+"head": 8,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -3576,13 +3576,13 @@
 "w": 45
 },
 "groidcinematics:draugr/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 544,
+"floor": 545,
 "h": 12,
-"head": 7,
-"sx": 10,
+"head": 8,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -3876,15 +3876,15 @@
 "w": 45
 },
 "groidcinematics:dwemer/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 652,
+"floor": 653,
 "h": 12,
-"head": 5,
-"sx": 22,
-"sy": 4,
-"sz": 5,
+"head": 8,
+"sx": 14,
+"sy": 2,
+"sz": 14,
 "w": 29
 },
 "groidcinematics:dwemer/delve/flow_guardian": {
@@ -4188,13 +4188,13 @@
 "w": 45
 },
 "groidcinematics:frozen/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 468,
+"floor": 469,
 "h": 12,
 "head": 7,
-"sx": 10,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -5220,13 +5220,13 @@
 "w": 45
 },
 "groidcinematics:magnetic/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 417,
+"floor": 414,
 "h": 12,
 "head": 7,
-"sx": 10,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -6228,13 +6228,13 @@
 "w": 45
 },
 "groidcinematics:sanctum/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 540,
+"floor": 541,
 "h": 12,
-"head": 7,
-"sx": 10,
+"head": 8,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -7416,13 +7416,13 @@
 "w": 45
 },
 "groidcinematics:stone_labyrinth/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 540,
+"floor": 541,
 "h": 12,
-"head": 7,
-"sx": 10,
+"head": 8,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -8364,13 +8364,13 @@
 "w": 45
 },
 "groidcinematics:tomb/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 652,
+"floor": 653,
 "h": 12,
 "head": 7,
-"sx": 10,
+"sx": 14,
 "sy": 2,
 "sz": 14,
 "w": 29
@@ -9708,15 +9708,15 @@
 "w": 45
 },
 "groidcinematics:toxic/delve/flow_entrance": {
-"clear": 7,
+"clear": 11,
 "d": 29,
 "doors": 4,
-"floor": 421,
+"floor": 418,
 "h": 12,
 "head": 8,
 "sx": 14,
 "sy": 2,
-"sz": 16,
+"sz": 14,
 "w": 29
 },
 "groidcinematics:toxic/delve/flow_guardian": {
