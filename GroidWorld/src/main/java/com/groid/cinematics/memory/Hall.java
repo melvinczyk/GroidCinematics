@@ -221,7 +221,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 13;
+    private static final int VERSION = 14;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
