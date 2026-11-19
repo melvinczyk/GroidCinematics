@@ -96,6 +96,8 @@
   "biome.groidcinematics.lethe": "Lethe",
   "biome.groidcinematics.limbo": "Styx",
   "biome.groidcinematics.phlegethon": "Phlegethon",
+  "block.groidcinematics.frozen_water": "Frozen Water",
+  "fluid_type.groidcinematics.frozen_water": "Frozen Water",
   "block.groidcinematics.abyssal_summoning_altar": "Abyssal Summoning Altar",
   "block.groidcinematics.aether_slider_trophy": "Slider Trophy",
   "block.groidcinematics.aether_sun_spirit_trophy": "Sun Spirit Trophy",
