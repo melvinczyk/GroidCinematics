@@ -19,9 +19,9 @@ const ST = SRC.stones, GL = SRC.glyphs;
 const stoneIdx = (n) => ST.findIndex((s) => s.name === n);
 
 // ---- what a boon does -> element (hue, saturation) and trigger --------------------------------------------------------------------------------
-const ELEMENT = {
-  fire: [22, 0.95], shock: [54, 0.95], frost: [192, 0.85], poison: [96, 0.85], blood: [352, 0.88], ward: [214, 0.78], swift: [140, 0.78], might: [6, 0.82],
-  crit: [318, 0.82], coin: [44, 0.92], thorn: [78, 0.62], vital: [336, 0.72], mark: [276, 0.72], mend: [164, 0.78], rhythm: [176, 0.7], desperate: [250, 0.7], arcane: [200, 0.5], void: [300, 0.6],
+const ELEMENT = {          // hue, saturation: spaced round the wheel so no two elements read alike
+  blood: [352, 1], might: [10, 1], fire: [28, 1], coin: [48, 1], shock: [62, 1], thorn: [80, 0.8], poison: [100, 1], swift: [130, 1], mend: [156, 0.9], rhythm: [176, 0.95],
+  frost: [194, 1], ward: [216, 1], arcane: [238, 0.9], desperate: [258, 0.9], mark: [280, 1], void: [298, 0.75], crit: [318, 1], vital: [338, 0.85],
 };
 function describe(b, isCurse) {
   const fx = b.fx || [], tags = new Set();
@@ -75,23 +75,29 @@ function glyphOf(k) {
 }
 const DECOR = ["none", "crack", "gem", "rivets", "crack2"];
 
+function pickMat(it, elem) {                               // a stone colour that does not match the rune's hue (so the rune reads), from the item's hash
+  const rh = ELEMENT[elem][0], order = [];
+  for (let i = 0; i < MATERIALS.length; i++) order.push((hash(it.id + "m") + i) % MATERIALS.length);
+  for (const m of order) { const [, h, sat] = MATERIALS[m]; const d = Math.abs(((h - rh + 540) % 360) - 180); if (!sat || d > 60) return m; }
+  return 0;
+}
 function assign(items) {
   const seen = new Set(), out = [];
   for (const it of items) {
     const d = describe(it, it.curse);
     const elem = d.element, trig = d.trig, ei = ELEMS.indexOf(elem), sh = hash(it.school);
-    let shade = 0, si = 0, fl = 0, dc = 0;
+    let shade = 0, si = 0, fl = 0, dc = 0, mat = pickMat(it, elem);
     let k = [(ei + sh) % STAVE.length, 1 + (ei % (TOP.length - 1)), 1 + ((ei * 3 + (sh >>> 3)) % (MID.length - 1)), 0], key;
     for (let tries = 0; ; tries++) {
       const stone = SCHOOL_STONES[it.school][si];
-      key = [stone, k.join("."), elem, shade, fl, dc].join("|");
+      key = [stone, k.join("."), elem, shade, fl, dc, mat].join("|");
       if (!seen.has(key)) break;
-      const s = tries % 6;                                          // collide: base of the rune, its top, the stone, the stone turned over, the decoration, the colour shade
-      if (s === 0) k[3] = (k[3] + 1) % BOT.length; else if (s === 1) k[1] = (k[1] + 1) % TOP.length; else if (s === 2) si = (si + 1) % 3; else if (s === 3) fl = 1 - fl; else if (s === 4) dc = (dc + 1) % DECOR.length; else shade = (shade + 1) % 3;
+      const s = tries % 7;                                          // collide: base of the rune, its top, the stone, the stone turned over, the decoration, the colour shade
+      if (s === 0) k[3] = (k[3] + 1) % BOT.length; else if (s === 1) k[1] = (k[1] + 1) % TOP.length; else if (s === 2) si = (si + 1) % 3; else if (s === 3) fl = 1 - fl; else if (s === 4) dc = (dc + 1) % DECOR.length; else if (s === 5) mat = (mat + 1) % MATERIALS.length; else shade = (shade + 1) % 3;
       if (tries > 800) throw new Error("no free look for " + it.id);
     }
     seen.add(key);
-    out.push({ ...it, elem, trig, shade, fl, k: k.slice(), dc, stone: SCHOOL_STONES[it.school][si], phase: hash(it.id + "p") % N, dir: hash(it.id + "d") & 1, key });
+    out.push({ ...it, elem, trig, shade, fl, mat, k: k.slice(), dc, stone: SCHOOL_STONES[it.school][si], phase: hash(it.id + "p") % N, dir: hash(it.id + "d") & 1, key });
   }
   return out;
 }
@@ -99,10 +105,17 @@ function assign(items) {
 // ---- colour and motion -------------------------------------------------------------------------------------------------------------------------
 function glowRamp(elem, shade, curse) {
   const [h, s] = ELEMENT[elem];
-  return P.hueRamp(5, { hue: h + (shade - 1) * 14, sat: Math.min(1, s + 0.05), light: curse ? [0.16, 0.74] : [0.24, 0.90], shift: 34 }).map(P.unpack);       // 0 deep .. 4 white-hot
+  return P.hueRamp(5, { hue: h + (shade - 1) * 9, sat: Math.min(1, s), light: curse ? [0.22, 0.80] : [0.30, 0.92], shift: 18 }).map(P.unpack);       // 0 deep .. 4 white-hot
 }
 const pulseOf = (it, t) => 0.5 + 0.5 * Math.sin(((t + it.phase / N) % 1) * 2 * Math.PI);
 
+const MATERIALS = [["slate", 0, 0, 1], ["sand", 38, 0.34, 1.1], ["moss", 96, 0.26, 1.0], ["iron", 212, 0.3, 1.0], ["clay", 10, 0.34, 1.0], ["basalt", 268, 0.22, 0.88], ["bone", 48, 0.16, 1.28], ["rust", 24, 0.4, 0.92]];
+function material(col, mi) {                              // the stone's grey ramp recoloured: its own lightness, another hue
+  const [, h, sat, lm] = MATERIALS[mi];
+  if (!sat) return col;
+  const l = Math.min(0.92, ((col[0] + col[1] + col[2]) / 765) * lm);
+  return P.hsl(h, sat, l);
+}
 function tint(col, it) {                                   // the same lightness in the element's hue
   const [h, sat] = ELEMENT[it.elem], l = (col[0] + col[1] + col[2]) / 765;
   return P.hsl(h + (it.shade - 1) * 14, Math.min(0.62, sat * 0.62), Math.min(0.85, l * 1.05));
@@ -177,12 +190,11 @@ function frame(it, f) {
     if (!(c >>> 24)) continue;
     let col = P.unpack(c);
     if (curse) col = [col[0] * 0.62, col[1] * 0.5, col[2] * 0.66];                                      // a darker, violet-cold stone
-    col = P.mix(col, tint(col, it), curse ? 0.2 : 0.16);                                                // the stone takes a little of its element's colour (frost, ember, moss ...)
+    if (!curse) col = material(col, it.mat);                                                          // the stone's own colour: slate, sand, moss, iron, clay ...
     { const l = (col[0] + col[1] + col[2]) / 3; if (l > 90) { const m = stoneMotion(it.school, x, y, t, it.dir, it.phase); if (m > 0) col = P.mix(col, [255, 255, 255], m * 0.34); } }   // the whole stone takes the school's motion
-    let spill = 0, near = 9;                                                                            // the glow of the rune spills onto the stone near it
-    for (const [gx, gy] of gp) { const dd = Math.hypot(gx - x, gy - y); near = Math.min(near, dd); if (dd < 2.6) spill += Math.exp(-dd * 1.2) * 0.3; }
-    if (!on.has(x + "," + y) && near < 1.5) col = col.map((v) => v * 0.7);                              // the carved recess round the rune: darker, so the glyph stands out of it
-    if (spill > 0 && !on.has(x + "," + y)) col = P.mix(col, G[2], Math.min(0.46, spill * (0.8 + 0.6 * pulseOf(it, t))));
+    let near = 9;
+    for (const [gx, gy] of gp) near = Math.min(near, Math.hypot(gx - x, gy - y));
+    if (!on.has(x + "," + y) && near < 1.3) col = col.map((v) => v * 0.74);                             // the carved recess round the rune: darker, so the rune stands out of it (no colour glow)
     b.pset(x, y, P.col(col));
   }
   // the rune: lit inside its recess (light from above: the top edge brighter, the underside dimmer), animated per school

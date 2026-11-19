@@ -47,7 +47,30 @@ function load() {
     glyphs.push({ name: n, px: px.map(([x, y]) => [x - minx, y - miny]), w: maxx - minx + 1, h: maxy - miny + 1, at: [minx, miny] });
   }
   for (const s of stones.slice(0, 3)) { s.face = s.buf.px[8 * 16 + 8]; }
+  for (const s of stones) s.buf = grow(s.buf);
   return { stones, glyphs };
+}
+
+// one pixel more stone all round (the rune gets room to be read): the old black outline becomes the stone's own edge, a new outline goes outside it
+function grow(buf) {
+  const out = new P.Buf(16, 16), has = (x, y) => x >= 0 && y >= 0 && x < 16 && y < 16 && A(buf.px[y * 16 + x]) > 200;
+  const isBlack = (c) => P.unpack(c).every((v) => v < 12);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    if (has(x, y)) {
+      let c = buf.px[y * 16 + x];
+      if (isBlack(c)) {                                              // the old outline: take the colour of the stone inside it, a little darker below, lighter above
+        let sum = [0, 0, 0], n = 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) if (has(x + dx, y + dy) && !isBlack(buf.px[(y + dy) * 16 + x + dx])) { const q = P.unpack(buf.px[(y + dy) * 16 + x + dx]); sum = [sum[0] + q[0], sum[1] + q[1], sum[2] + q[2]]; n++; }
+        c = n ? P.col([sum[0] / n * 0.82, sum[1] / n * 0.82, sum[2] / n * 0.82]) : c;
+      }
+      out.px[y * 16 + x] = c;
+    }
+  }
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    if (A(out.px[y * 16 + x])) continue;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (has(x + i, y + j)) { out.px[y * 16 + x] = P.rgb(0, 0, 0); }
+  }
+  return out;
 }
 
 // the face of a stone: the solid pixels whose colour is the face colour or lighter (not the outline or the dark underside); used to centre a glyph
