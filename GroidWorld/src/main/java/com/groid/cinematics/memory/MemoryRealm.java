@@ -129,9 +129,10 @@ public final class MemoryRealm {
         com.groid.cinematics.memory.delve.Facet facet = orb.isEmpty() ? null : com.groid.cinematics.memory.delve.Facet.of(orb);
         if (kind == null && (pact > 0 || facet != null) && com.groid.cinematics.memory.delve.Delve.available()) kind = Kind.DELVE;
         if (!force && !Unlock.open(server)) return no(p, "The memories do not stir.");
-        if (Hall.in(p)) return false;                                                           // in the hall an orb is laid on a shrine, not used
-        if (RUNS.containsKey(p.getUUID()) || p.level().dimension().equals(DIM)) return no(p, "You are already in a memory.");
-        if (Journal.exists(p)) return no(p, "Your last run has not finished closing. Log out and back in.");
+        boolean fromHall = HANDOFF.contains(p.getUUID());                                       // a hall altar's portal: the hall's own journal is taken over
+        if (Hall.in(p) && !fromHall) return false;                                              // in the hall an orb is laid on a shrine, not used
+        if (RUNS.containsKey(p.getUUID()) || p.level().dimension().equals(DIM) && !fromHall) return no(p, "You are already in a memory.");
+        if (Journal.exists(p) && !fromHall) return no(p, "Your last run has not finished closing. Log out and back in.");
         ServerLevel mem = server.getLevel(DIM);
         if (mem == null) return no(p, "The dungeon is not in this world.");
         Kind what = kind != null ? kind : roll(p);
@@ -142,7 +143,7 @@ public final class MemoryRealm {
         int slot = Plots.take();
         if (slot < 0) return no(p, "The memories are all taken. Try again in a moment.");
         boolean own = what == Kind.TRIAL;                                                       // a memory boss: one on one in your own gear, capped (docs/delve/MEMORY_HALL.md)
-        if (!Journal.save(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag(), own)) {
+        if (!(fromHall ? Journal.promote(p) : Journal.save(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag(), own))) {
             Plots.free(slot);
             return no(p, "Your gear could not be set aside. Nothing was taken.");
         }
@@ -153,6 +154,8 @@ public final class MemoryRealm {
             if (!own) Journal.strip(p);
             if (what == Kind.DELVE) {
                 run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
+                Object[] next = NEXT_DUNGEON.remove(p.getUUID());
+                if (next != null) run.delve.dungeon((String) next[0], (Integer) next[1]);
                 run.pact = pact;
                 run.found = orb.isEmpty() ? 0 : com.groid.cinematics.memory.delve.Rating.found(orb);
                 run.delve.rating(run.found);
@@ -185,6 +188,32 @@ public final class MemoryRealm {
         RUNS.put(p.getUUID(), run);
         p.displayClientMessage(Component.literal(unquiet ? "An Unquiet run." : "The run begins."), true);
         return true;
+    }
+
+    private static final java.util.Set<UUID> HANDOFF = new java.util.HashSet<>();
+
+    /**
+     * A portal in the Memory Hall (an altar of a dungeon, or the Portal): the player, who kept their own body there, goes into a delve with the orb they laid.
+     * The dungeon is the one set by {@link #nextDungeon}, else the Portal's pick. False (the player stays in the hall, or is sent home by the failed run) if it cannot start.
+     */
+    static boolean enterFromHall(ServerPlayer p, OrbTier tier, boolean unquiet, int pact, ItemStack orb) {
+        HANDOFF.add(p.getUUID());
+        try {
+            return enter(p, tier, unquiet, true, Kind.DELVE, pact, orb);       // forced: they are already in the hall, which the lock let them into
+        } finally {
+            HANDOFF.remove(p.getUUID());
+        }
+    }
+
+    /** Dev: the dungeon and Descent the player's next delve is built in (consumed by {@link #enter}). */
+    private static final Map<UUID, Object[]> NEXT_DUNGEON = new HashMap<>();
+
+    public static void nextDungeon(UUID player, String set, int descent) {
+        NEXT_DUNGEON.put(player, new Object[]{set, descent});
+    }
+
+    static void clearNext(UUID player) {
+        NEXT_DUNGEON.remove(player);
     }
 
     private static boolean no(ServerPlayer p, String why) {
@@ -273,6 +302,7 @@ public final class MemoryRealm {
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         rec.log(run.delve.theme().name() + "|" + run.delve.className() + "|" + run.pact + "|" + end + "|" + run.delve.floorReached() + "|" + paid + "|" + echoes + "|" + run.delve.boonsHeld());
         run.delve.tally(rec, end);
+        for (String news : run.delve.unlocked()) p.sendSystemMessage(Component.literal(news).withStyle(net.minecraft.ChatFormatting.GOLD));
         List<com.groid.cinematics.memory.delve.Deeds.Deed> deeds = com.groid.cinematics.memory.delve.Deeds.settle(rec);
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         List<ItemStack> payout = new ArrayList<>();

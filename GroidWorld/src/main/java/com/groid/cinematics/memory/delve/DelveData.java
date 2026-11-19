@@ -31,6 +31,14 @@ final class DelveData {
         }
     }
 
+    private static List<Descents.Node> tree;
+
+    /** The dungeon tree (opens_from, power, Descents) of every set in themes.json, whether or not its mods are loaded. */
+    static synchronized List<Descents.Node> tree() {
+        if (tree == null) tree = Descents.tree(load("themes.json"));
+        return tree;
+    }
+
     static synchronized List<Theme> themes() {
         if (themes != null) return themes;
         themes = new ArrayList<>();
@@ -64,7 +72,7 @@ final class DelveData {
                 List<ResourceLocation> variants = new ArrayList<>();
                 if (x.has("variants")) for (String v : strings(x.getAsJsonArray("variants"))) variants.add(new ResourceLocation(v));
                 pieces.add(new Theme.Piece(x.get("id").getAsString(), new ResourceLocation(x.get("template").getAsString()), x.has("weight") ? x.get("weight").getAsInt() : 10,
-                        x.has("max") ? x.get("max").getAsInt() : 1, kinds, variants, Arena.space(x.get("template").getAsString())));
+                        x.has("max") ? x.get("max").getAsInt() : 1, kinds, variants, Arena.space(x.get("template").getAsString()), x.has("descent") ? x.get("descent").getAsInt() : 1));
             }
             ResourceLocation boss = o.has("boss") ? new ResourceLocation(o.get("boss").getAsString()) : null;
             if (boss != null && !ForgeRegistries.ENTITY_TYPES.containsKey(boss)) {

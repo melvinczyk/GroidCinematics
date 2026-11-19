@@ -64,6 +64,12 @@ final class Journal {
             t.putBoolean("own", true);
             return where(p, t, tier, unquiet, orb);
         }
+        body(p, t);
+        return where(p, t, tier, unquiet, orb);
+    }
+
+    /** The player's body into {@code t}: inventory, curios, attribute modifiers and bases, effects, health, food, experience. */
+    private static void body(ServerPlayer p, CompoundTag t) {
         t.put("inventory", p.getInventory().save(new ListTag()));
         t.put("curios", Curios.save(p));
         ListTag mods = new ListTag();
@@ -99,7 +105,25 @@ final class Journal {
         t.putInt("xpLevel", p.experienceLevel);
         t.putFloat("xpProgress", p.experienceProgress);
         t.putInt("xpTotal", p.totalExperience);
-        return where(p, t, tier, unquiet, orb);
+    }
+
+    /**
+     * The player leaves the Memory Hall (where they kept their own body) for a run that strips them: the hall's journal keeps where they first stood and the orb,
+     * and now holds their body too, so the run's end puts everything back.
+     */
+    static boolean promote(ServerPlayer p) {
+        File f = file(p.server, p.getUUID());
+        try {
+            CompoundTag t = NbtIo.readCompressed(f);
+            t.remove("own");
+            body(p, t);
+            t.putBoolean("refund", true);
+            NbtIo.writeCompressed(t, f);
+            return true;
+        } catch (IOException e) {
+            GroidCinematics.LOG.error("[memory] cannot promote {}'s journal", p.getGameProfile().getName(), e);
+            return false;
+        }
     }
 
     /** Where they stood and what the orb was, then the file. */

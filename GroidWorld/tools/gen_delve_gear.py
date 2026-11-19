@@ -20,6 +20,21 @@ def tier_weapon(w):
     return 1 if d <= 6 else 2 if d <= 8 else 3 if d <= 11 else 4
 
 
+# Ranged items whose tier is set by hand: the pack's dump gives bows no damage, so their tier is the mod's class, and these two are the strongest finds that no kit uses.
+RANGED_TIER = {"cataclysm:cursed_bow": 4, "withersweapons:diablow": 4}
+
+
+def tier_armor(pieces):
+    """A set's tier from what it does in play, not its raw defence: the armour attribute stops counting at 30, and toughness (worth more than it looks: a 30-damage
+    hit at 18 armour is cut ~14% with no toughness, ~64% with 16) counts three quarters as much, up to 24. The pack's rebalance puts sets at 7 to 65 defence, so
+    the old 'over 20 is tier 4' put 133 pieces from Gravitite (21) to Ignitium (65) in one band. Bands: 13 or less 1, 20 or less 2, 36 or less 3, above 4."""
+    n = len(pieces)
+    d = sum(p["defense"] for p in pieces) * 4 / n
+    tg = sum((p.get("toughness") or 0) for p in pieces) * 4 / n
+    s = min(d, 30) + 0.75 * min(tg, 24)
+    return 1 if s <= 13 else 2 if s <= 20 else 3 if s <= 36 else 4
+
+
 def main(base):
     weapons, armor = [], []
     for w in json.load(open(os.path.join(base, "weapons.json"), encoding="utf-8")):
@@ -30,7 +45,8 @@ def main(base):
             if 3 <= d <= 20:
                 weapons.append({"id": w["id"], "tier": tier_weapon(w), "kind": "melee"})
         elif c in RANGED:
-            weapons.append({"id": w["id"], "tier": 2 if "simplybows" in w["id"] or "twilightforest" in w["id"] else 3 if w["id"] not in ("minecraft:bow", "minecraft:crossbow", "minecraft:trident") else 1, "kind": "ranged"})
+            base_tier = 2 if "simplybows" in w["id"] or "twilightforest" in w["id"] else 3 if w["id"] not in ("minecraft:bow", "minecraft:crossbow", "minecraft:trident") else 1
+            weapons.append({"id": w["id"], "tier": RANGED_TIER.get(w["id"], base_tier), "kind": "ranged"})
     sets = collections.defaultdict(list)
     for a in json.load(open(os.path.join(base, "armor.json"), encoding="utf-8")):
         if a["mod"] in SKIP_MODS or a.get("slot") not in ("head", "chest", "legs", "feet"):
@@ -39,8 +55,7 @@ def main(base):
     for (_, _), pieces in sets.items():
         if len(pieces) < 3:
             continue
-        total = sum(p["defense"] for p in pieces) * 4 / len(pieces)
-        t = 1 if total <= 12 else 2 if total <= 16 else 3 if total <= 20 else 4
+        t = tier_armor(pieces)
         for p in pieces:
             armor.append({"id": p["id"], "tier": t, "slot": p["slot"]})
     json.dump({"weapons": weapons, "armor": armor}, open(OUT, "w", encoding="utf-8"), separators=(",", ":"))
