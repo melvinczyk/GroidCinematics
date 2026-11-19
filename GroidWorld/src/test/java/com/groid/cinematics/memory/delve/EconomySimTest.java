@@ -20,6 +20,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class EconomySimTest {
     /** A floor as the plan gives it, with nine rooms: fights and quiet rooms. */
     private static List<Plan.Part> floor(int f, Plan.Mods mods, RandomSource r) {
+        return floor(f, mods, r, Plan.floors(1));
+    }
+
+    private static List<Plan.Part> floor(int f, Plan.Mods mods, RandomSource r, int floors) {
         int n = 11;
         List<List<RoomKind>> allowed = new ArrayList<>();
         boolean[] dead = new boolean[n];
@@ -29,15 +33,20 @@ class EconomySimTest {
             dead[i] = i % 3 == 0;
             dist[i] = i / 2;
         }
-        return Plan.assign(f, allowed, dead, dist, Plan.FIRST, mods, r);
+        return Plan.assign(f, floors, allowed, dead, dist, Plan.FIRST, mods, r);
     }
 
     /** One run by a player who clears {@code share} of the optional fights, dying per floor at {@code risk}. Answers the bank and how it ended. */
     private record Run(Spoils spoils, Spoils.End end, int floors) {}
 
     private static Run run(double share, double risk, boolean wakeAfterFirst, RandomSource r) {
+        return run(Plan.floors(1), share, risk, wakeAfterFirst, r);
+    }
+
+    /** As above over a run of {@code floors} floors (Descent 1 is 3, Descent 2 is 4, Descent 3 is 5). */
+    private static Run run(int floors, double share, double risk, boolean wakeAfterFirst, RandomSource r) {
         Spoils s = new Spoils();
-        for (int f = 0; f < Plan.FLOORS; f++) {
+        for (int f = 0; f < floors; f++) {
             List<Plan.Part> parts = floor(f, Plan.Mods.NONE, r);
             int fights = 0;
             for (Plan.Part p : parts) if (p.kind().fights && p.kind() != RoomKind.GUARDIAN && p.kind() != RoomKind.BOSS) fights++;
@@ -51,12 +60,12 @@ class EconomySimTest {
                 if (p.kind() == RoomKind.ELITE) s.elite();
             }
             if (r.nextDouble() < risk) return new Run(s, Spoils.End.LOST, f + 1);
-            if (f < Plan.FLOORS - 1) {
+            if (f < floors - 1) {
                 s.guardian();
                 if (wakeAfterFirst && f == 0) return new Run(s, Spoils.End.WOKE, f + 1);
             } else s.boss();
         }
-        return new Run(s, Spoils.End.WON, Plan.FLOORS);
+        return new Run(s, Spoils.End.WON, floors);
     }
 
     private static double meanPaid(double share, double risk, boolean wake, int pact, int n, RandomSource r) {
@@ -66,6 +75,36 @@ class EconomySimTest {
             t += x.spoils.paid(x.end, pact, false);
         }
         return t / n;
+    }
+
+    /** Descents (docs/delve/PROGRESSION.md 4.1): a longer run banks more, a Wake never beats a clear, and the plan puts the boss only on the last floor of any length. */
+    @Test
+    void payoutGrowsWithTheDescent() {
+        RandomSource r = RandomSource.create(31);
+        double prev = 0;
+        for (int d = 1; d <= Descents.MAX; d++) {
+            int floors = Plan.floors(d);
+            assertEquals(2 + d, floors);
+            double clear = 0, wake = 0;
+            int n = 2000;
+            for (int i = 0; i < n; i++) {
+                Run x = run(floors, 1, 0, false, r);
+                clear += x.spoils.paid(x.end, 0, false);
+                Run w = run(floors, 1, 0, true, r);
+                wake += w.spoils.paid(w.end, 0, false);
+            }
+            clear /= n;
+            wake /= n;
+            System.out.printf("[sim] Descent %d (%d floors): clear %.0f, wake after floor 1 %.0f%n", d, floors, clear, wake);
+            assertTrue(clear > prev, "Descent " + d + " must pay more than the one before");
+            assertTrue(clear > wake, "a Wake never beats a clear");
+            prev = clear;
+        }
+        for (int d = 1; d <= Descents.MAX; d++)
+            for (int f = 0; f < Plan.floors(d); f++) {
+                RoomKind second = floor(f, Plan.Mods.NONE, r, Plan.floors(d)).get(1).kind();
+                assertEquals(f == Plan.floors(d) - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN, second, "the boss only closes the last floor of Descent " + d);
+            }
     }
 
     @Test
@@ -83,14 +122,14 @@ class EconomySimTest {
     @Test
     void everyFloorPaysEnoughGearPicks() {
         RandomSource r = RandomSource.create(21);
-        double[] picks = new double[Plan.FLOORS];
+        double[] picks = new double[Plan.floors(1)];
         int n = 2000;
         for (int i = 0; i < n; i++)
-            for (int f = 0; f < Plan.FLOORS; f++)
+            for (int f = 0; f < Plan.floors(1); f++)
                 for (Plan.Part p : floor(f, Plan.Mods.NONE, r)) {
                     if (p.kind() == RoomKind.GUARDIAN || p.kind() == RoomKind.MINIBOSS || p.kind() == RoomKind.ELITE || p.reward() == Reward.GEAR) picks[f]++;
                 }
-        for (int f = 0; f < Plan.FLOORS; f++) {
+        for (int f = 0; f < Plan.floors(1); f++) {
             picks[f] /= n;
             System.out.printf("[sim] floor %d: %.2f free gear picks from the plan%n", f + 1, picks[f]);
             assertTrue(picks[f] >= 1.0, "floor " + (f + 1) + " pays too little gear: " + picks[f]);

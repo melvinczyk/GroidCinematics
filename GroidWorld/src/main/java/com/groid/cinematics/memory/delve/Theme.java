@@ -43,7 +43,18 @@ public record Theme(String id, String name, List<Piece> pieces, String start, St
      * A room template: how often and how many times a floor it is used, and what it may be used for (fights, or a quiet room: shrine, altar, rest, treasure).
      * {@code variants}: other templates of the same room (same size and doorways, other cover, traps and props), one drawn each time the room is placed.
      */
-    public record Piece(String id, ResourceLocation template, int weight, int max, List<RoomKind> kinds, List<ResourceLocation> variants, Arena.Space space) {}
+    public record Piece(String id, ResourceLocation template, int weight, int max, List<RoomKind> kinds, List<ResourceLocation> variants, Arena.Space space, int descent) {
+        /** A room used from the first Descent up. */
+        public Piece(String id, ResourceLocation template, int weight, int max, List<RoomKind> kinds, List<ResourceLocation> variants, Arena.Space space) {
+            this(id, template, weight, max, kinds, variants, space, 1);
+        }
+    }
+
+    /** This set as it is built in Descent {@code d}: a room with a higher {@code descent} number is not used (docs/delve/PROGRESSION.md section 4.1). */
+    public Theme forDescent(int d) {
+        List<Piece> keep = pieces.stream().filter(p -> p.descent() <= d).toList();
+        return keep.size() == pieces.size() ? this : new Theme(id, name, keep, start, guardian, rooms, families, elites, boss, seal, bars, bossRoom, flow, corridor);
+    }
 
     @Nullable
     Piece piece(String id) {

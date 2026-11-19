@@ -129,8 +129,8 @@ class EncountersTest {
                 dead[i] = i % 2 == 0;
                 dist[i] = 1 + i / 3;
             }
-            for (int floor = 0; floor < Plan.FLOORS; floor++) {
-                List<Plan.Part> parts = Plan.assign(floor, allowed, dead, dist, Plan.FIRST, new Plan.Mods(0, false, false, false, false, false, 2), r);
+            for (int floor = 0; floor < Plan.floors(1); floor++) {
+                List<Plan.Part> parts = Plan.assign(floor, Plan.floors(1), allowed, dead, dist, Plan.FIRST, new Plan.Mods(0, false, false, false, false, false, 2), r);
                 int nem = 0;
                 for (int i = 2; i < n; i++) {
                     RoomKind k = parts.get(i).kind();

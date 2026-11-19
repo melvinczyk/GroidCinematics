@@ -12,7 +12,10 @@ import java.util.List;
  * and rooms left empty to walk through. Pure logic: tested without a world.
  */
 public final class Plan {
-    public static final int FLOORS = 3;
+    /** Floors in a run of Descent {@code descent} (docs/delve/PROGRESSION.md section 4.1): 3, 4 or 5. Every reader takes the run's floor count, never a constant. */
+    public static int floors(int descent) {
+        return Descents.floors(descent);
+    }
 
     /** A way down after a floor: its name, the mutator every fight on the next floor carries, rooms added, and whether it pays more. */
     public record Route(String name, @Nullable Mutator mutator, int extra, boolean rich, boolean deep) {
@@ -38,11 +41,11 @@ public final class Plan {
     private Plan() {}
 
     /**
-     * Parts for a floor's rooms. Index 0 is the entrance, 1 the guardian room (the last floor's boss); for the others {@code allowed} lists what the room may
+     * Parts for a floor's rooms. Index 0 is the entrance, 1 the guardian room (the last of the run's {@code floors} floors has its boss); for the others {@code allowed} lists what the room may
      * be, {@code dead} whether it has one doorway, {@code dist} its rooms from the entrance.
      */
-    public static List<Part> assign(int floor, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, Route route, RandomSource r) {
-        return assign(floor, allowed, dead, dist, route, Mods.NONE, r);
+    public static List<Part> assign(int floor, int floors, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, Route route, RandomSource r) {
+        return assign(floor, floors, allowed, dead, dist, route, Mods.NONE, r);
     }
 
     /** How an orb's facet bends a floor (docs/delve/OVERHAUL.md section 6). */
@@ -56,10 +59,10 @@ public final class Plan {
     }
 
     /** As below, with no spine known: the rooms that are not dead ends, nearest the entrance first. */
-    public static List<Part> assign(int floor, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, Route route, Mods mods, RandomSource r) {
+    public static List<Part> assign(int floor, int floors, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, Route route, Mods mods, RandomSource r) {
         int[] spine = new int[allowed.size()];
         for (int i = 0; i < spine.length; i++) spine[i] = i >= 2 && !dead[i] ? dist[i] : -1;
-        return assign(floor, allowed, dead, dist, spine, route, mods, r);
+        return assign(floor, floors, allowed, dead, dist, spine, route, mods, r);
     }
 
     /** Of the stops on the way on, about this share is fought: the rest are for walking through (docs/delve/FLOW.md). */
@@ -70,11 +73,11 @@ public final class Plan {
      * on; the first stop past the entrance and the last before the end room are quiet; what must be there (shrine, rest) goes to side rooms first; an optional boss only
      * in a dead end; a miniboss on the way on past its middle, and only in a room that was measured to hold one. What is left is left empty, to walk through.
      */
-    public static List<Part> assign(int floor, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, int[] spine, Route route, Mods mods, RandomSource r) {
+    public static List<Part> assign(int floor, int floors, List<List<RoomKind>> allowed, boolean[] dead, int[] dist, int[] spine, Route route, Mods mods, RandomSource r) {
         int n = allowed.size();
         RoomKind[] kind = new RoomKind[n];
         kind[0] = RoomKind.START;
-        kind[1] = floor == FLOORS - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN;
+        kind[1] = floor == floors - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN;
         for (int i = 2; i < n; i++) if (allowed.get(i).equals(List.of(RoomKind.PASSAGE))) kind[i] = RoomKind.PASSAGE;
         List<Integer> way = new ArrayList<>(), side = new ArrayList<>();
         for (int i = 2; i < n; i++) if (kind[i] == null) (spine[i] >= 0 ? way : side).add(i);
@@ -133,7 +136,7 @@ public final class Plan {
                 }
         for (int i : fights) kind[i] = allowed.get(i).contains(RoomKind.AMBUSH) && r.nextInt(4) == 0 && dist[i] >= 2 ? RoomKind.AMBUSH : RoomKind.COMBAT;
         // elites: the furthest fights, from the second floor on
-        int elites = (floor == 0 ? 0 : floor == FLOORS - 1 ? 2 : 1) + mods.extraElites();
+        int elites = (floor == 0 ? 0 : floor == floors - 1 ? 2 : 1) + mods.extraElites();
         for (int e = 0; e < elites; e++) {
             int best = -1, score = -1;
             for (int i : fights) {
@@ -215,18 +218,18 @@ public final class Plan {
     }
 
     /** The ways down offered after {@code floor} is cleared: always a plain one, then a perilous and sometimes a long one. */
-    public static List<Route> routes(int floor, RandomSource r) {
-        return routes(floor, false, r);
+    public static List<Route> routes(int floor, int floors, RandomSource r) {
+        return routes(floor, floors, false, r);
     }
 
     /** {@code longWay}: the Cartographer unlock, the long way round is always offered. */
-    public static List<Route> routes(int floor, boolean longWay, RandomSource r) {
+    public static List<Route> routes(int floor, int floors, boolean longWay, RandomSource r) {
         List<Route> out = new ArrayList<>();
         out.add(new Route("The stair", null, 0, false));
         Mutator m = Mutator.values()[r.nextInt(Mutator.values().length)];
         out.add(new Route("The perilous way", m, 0, true));
         if (r.nextInt(2) == 0 || floor == 0 || longWay) out.add(new Route("The long way round", null, 3, false));
-        if (floor < FLOORS - 1) out.add(new Route("The deep stair", null, 0, false, true));   // depth by choice (docs/delve/GRAND_ROOMS.md §7): risk that pays into the bank
+        if (floor < floors - 1) out.add(new Route("The deep stair", null, 0, false, true));   // depth by choice (docs/delve/GRAND_ROOMS.md §7): risk that pays into the bank
         return out;
     }
 
