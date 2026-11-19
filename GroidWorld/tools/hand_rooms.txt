@@ -10,6 +10,18 @@ asterion/delve/flow_court_b
 asterion/delve/flow_court_c
 asterion/delve/flow_entrance
 asterion/delve/flow_guardian
+draugr/delve/flow_boss
+draugr/delve/flow_court
+draugr/delve/flow_court_b
+draugr/delve/flow_court_c
+draugr/delve/flow_entrance
+draugr/delve/flow_guardian
+dwemer/delve/flow_boss
+dwemer/delve/flow_court
+dwemer/delve/flow_court_b
+dwemer/delve/flow_court_c
+dwemer/delve/flow_entrance
+dwemer/delve/flow_guardian
 frozen/delve/boss_arena
 frozen/delve/boss_arena_b
 frozen/delve/flow_boss
@@ -42,4 +54,3 @@ toxic/delve/flow_court_b
 toxic/delve/flow_court_c
 toxic/delve/flow_entrance
 toxic/delve/flow_guardian
-draugr/delve/flow_court
