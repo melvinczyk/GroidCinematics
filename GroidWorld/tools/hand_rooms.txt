@@ -13,3 +13,4 @@ frozen/delve/flow_court_b
 frozen/delve/flow_court_c
 frozen/delve/flow_entrance
 frozen/delve/flow_guardian
+frozen/delve/flow_boss
