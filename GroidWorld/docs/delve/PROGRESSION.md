@@ -8,16 +8,16 @@ Branch `claude/delve-progression-balance-dc9948`. Design only: nothing here is i
 `encounters.json`) and from reading `Pact`, `Rating`, `Norm`, `Spawner`, `RunLoot`, `GearPool`, `Delve`. **Nothing was played.** Every statement about how a fight
 feels, and every target number in sections 4-6, is a hypothesis for the playtest in section 8, not a measurement.
 
-## 1. The owner's decisions (2026-11-19)
+## 1. The owner's decisions (2026-11-19, second round; they replace the first round's rings)
 
-- **Three rings plus Descents.** Sets are grouped in three rings; inside a set, difficulty is a ladder of **Descents** that get longer and harder: **3 floors, then 4,
-  then 5**, with different rooms and different last bosses per Descent. New dungeons will be added later, so rings and Descents are data, not code per set.
-- **Headliner = the top boss of the hardest Descent.** **Zaevorath is the "Crypt Keeper" (working name)**: seen only after a player has fully maxed a dungeon.
-  This supersedes `DELVE_BOSS_LADDER.md`'s "Zaevorath is Toxic's headliner" and its "Dungeon Guardian stands in any delve" (today `guardian_<set>` is in the final
-  roster of Copper, Toxic, Draugr, Dwemer and Sanctum; those move to the capstone).
-- **Orb tier sets difficulty** (Artifact = Ring 1, Heirloom = Ring 2, Esoteric = Ring 3). Pact stays the voluntary dial.
-- **Meta power stays small.** Permanent unlocks widen options; stats are a minor part.
-- This session: design document only.
+- **Dungeons unlock by what you beat, never by orb tier.** Any orb opens any dungeon you own. The first round's "ring = orb tier" is dropped.
+- **Per dungeon, a ladder of Descents.** Start with 3 floors. The **floor 3 boss is the keystone**: its first kill unlocks **a 4 floor Descent with a harder boss on floor 4** and **opens the next dungeon** in the tree. **Floor 5 is Zaevorath** (the "Crypt Keeper", working name). Killing him **masters** the dungeon and opens **Endless**, where every floor is harder.
+- **A completed dungeon stays worth entering**: Zaevorath, the unlocked Descents, Endless and Pact remain there.
+- **The unlock graph is a branching tree** (a few dungeons open at the start; a keystone opens one or two more; a new dungeon is a new leaf).
+- **Orb tier = rewards plus a small foe boost** (about +10% foe health and damage per step above Artifact).
+- **Meta power stays small.** Permanent unlocks widen options, stats are a minor part.
+- **The Memory Hall becomes the complete hub for memories**: every dungeon is chosen there (an Atlas along the sunken bowl by the bonfire, locked ones shown too), every boss has a designed pedestal in an ordered gallery. Section 10.
+- This session: design only, then a hub layout for approval before any building.
 
 ## 2. What the Delve has now (counts from the data)
 
@@ -41,7 +41,7 @@ feels, and every target number in sections 4-6, is a hypothesis for the playtest
 
 Ranked by how much each one blocks a real difficulty ladder.
 
-### F1. Nothing orders the content (blocks the ladder)
+### F1. Nothing orders the content (blocks any ladder)
 - The set is `all.get(rnd.nextInt(all.size()))` (`Delve.java` ctor). All 11 are open from run 1; a Draugr Barrow (26 to 34 rooms, one final) and the Keep are equally likely.
 - The **orb tier is not a difficulty**: Artifact, Heirloom and Esoteric runs have the same floors, foes and gear. The only effects are the payout, the Smith ceiling
   and `hard()` (Esoteric or Pact 6+, which allows tier 4 bosses). Gear tier depends on the floor alone (`RunLoot.gear`).
@@ -86,67 +86,72 @@ Ranked by how much each one blocks a real difficulty ladder.
 - Every final is drawn from 1 to 3 per set, one per run, avoiding the last seen. A third of the sets have one real final (Magnetic, Draugr, Dwemer) and the Dungeon Guardian is the only other one.
 - Run length: the run clock is 75 minutes and the hunter clock 15 minutes a floor. A 5 floor run at the current floor size is 60 to 90 minutes.
 
-## 4. The difficulty ladder
+## 4. Dungeons, the Atlas and Descents
 
-Four independent dials, each answering one question. Today two of them overlap (Pact and Rating both just inflate numbers).
+Three dials, each answering one question. (Pact stays the voluntary dial; Rating stays the orb's distance bonus.)
 
 | Dial | Question | Source | Changes |
 |---|---|---|---|
-| **Ring** | which dungeon kind? | orb tier (Artifact 1, Heirloom 2, Esoteric 3), unlocked by clears | the set list, gear tier band, foe element set, Smith ceiling |
-| **Descent** (1-4) | how deep? | per set, unlocked by clearing the one before | floors (3, 4, 5, 5), rooms in the pool, minibosses, the last boss, Aspects, foe curve |
-| **Pact** (0-10) | how many rules do I add? | orb, voluntary, unlocked by clears | opt-in modifiers and payout, never the structure |
-| **Rating** (0-10) | how far out was the orb found? | orb | +payout and +a little foe scaling (keep) |
+| **Dungeon** | where? | the Atlas: unlocked by keystone kills | the set, its elements, its base power |
+| **Descent** (1-3, then Endless) | how deep? | per dungeon, unlocked by clearing the one before | floors, rooms, bosses, Aspects, foe curve |
+| **Orb tier** | what is it worth? | the orb | materials, Smith ceiling, +10% foes a step, rating bonuses |
 
-Facets and Unquiet stay as they are.
+### 4.1 The Descents of one dungeon
 
-### 4.1 Rings (breadth)
+| Descent | Floors | Unlocked by | What is new | Boss ladder (floor: boss) |
+|---|---|---|---|---|
+| **1** | 3 | the dungeon is open | the set's core rooms | 1 miniboss, 2 lesser boss, **3 the keystone** (a final, tier 2-3) |
+| **2** | 4 | first clear of Descent 1 | large halls, a second grand room, an elite hall, a lesser boss closing floor 2, the nemesis door on floor 3 | 1 miniboss, 2 lesser, 3 final, **4 a harder boss** (a tier 3-4 boss of the set) |
+| **3** | 5 | first clear of Descent 2 | ambush halls, the nemesis on every floor from the second, tier 4 rooms, a second legendary boon pool | 1-3 as Descent 2 (stronger), **4 the headliner**, **5 Zaevorath** |
+| **Endless** | no end | **Zaevorath killed** (the dungeon is *mastered*) | each floor harder (below); a boss every 5th floor, Zaevorath's forms every 10th; the deepest floor is your record | looped |
 
-- **Ring 1 (Artifact orb, available from the start):** Frozen Prison, Cursed Tomb, Stone Labyrinth. The three sets with the richest rosters (3 finals, 76-106 rooms).
-- **Ring 2 (Heirloom orb):** Copper Works, Toxic Caves, Soul Sanctum, Draugr Barrow, Dwemer Ruin.
-- **Ring 3 (Esoteric orb):** Magnetic Caves, Ancient Keep, Labyrinth of Asterion.
-- Assignment is a proposal. The rule used: Ring 1 = the richest, most readable sets; Ring 3 = the ones whose headliner is the biggest named boss (Exo Stellar Mech, Last of Deepslate, the Minotaur). New dungeons join a ring by a field in `themes.json`.
-- **Unlock rule:** a ring opens when you clear any set of the previous ring at Descent 1. Until then, a higher orb opens a lower-ring set (never a locked one) and still pays its own tier's materials. Within a ring the orb picks at random among the sets you own, weighted towards the ones you have cleared least, so the player learns the whole ring and the pick is never a dead end.
-- A plain orb's mystery stays (the owner's earlier call): the player knows the ring, not the set or the Descent... Descent is chosen on the orb like Pact (sneak-use cycles it).
+- The floor 3 keystone is a first-clear event: **the first kill opens Descent 2 and the dungeon's children**; later kills pay as normal.
+- A Descent is a whole run of that many floors, not a continuation (a run is solo and ends at Wake, death or its last boss). Wake after each guardian stays, so a long run can bank.
+- "Different rooms per Descent": an optional `descent` number on each room in `themes.json` (a room is used from that Descent up, default 1), and `Flow.script` takes the Descent. Descents 1 and 2 need no new rooms; Descent 3 reuses ambush and elite rooms and the sets' grand halls.
+- **Endless** is the same engine looping: floor `n` uses the Descent 3 floor 5 numbers times `1.12^(n - 5)` health and `1.09^(n - 5)` damage (hypothesis), the Director's budget rising with it, the Dread starting earlier, and the gear rarity uncapped (mythic drops after floor 10). It pays Echoes per floor and a bank that grows slower than the foes, so it ends. A record row per dungeon (deepest floor, time) is the reason to return.
 
-### 4.2 Descents (depth)
+### 4.2 The tree
 
-| Descent | Name (working) | Floors | Unlock | Rooms | Last boss | Aspects |
-|---|---|---|---|---|---|---|
-| 1 | Shallows | 3 | the set is open | the set's core rooms | a final from the set's pool of 3 (tier 2-3) | 1 |
-| 2 | Depths | 4 | clear Descent 1 of that set | + large halls, a second grand room, an elite hall; a lesser boss closes floor 2 | final, tier 3, a form drawn | 1, a second at half health |
-| 3 | The Deep | 5 | clear Descent 2 of that set | + ambush halls, the nemesis dead end on every floor from the second, the set's tier 4 rooms | the set's **headliner** | 2 |
-| 4 | Sealed | 5 | clear Descent 3 of that set, then it is "maxed" | the Deep's rooms, the floors reordered, no Wake after floor 3 | **the Crypt Keeper** (Zaevorath clone, recoloured and re-moved per set) | 3 |
+One keystone kill opens one or two dungeons. A proposal using the 11 sets (placeholder, the owner to edit):
 
-- "Different rooms per Descent" is implemented as an optional `descent` number on each room entry in `themes.json` (a room is used from that Descent up, default 1) plus `Flow.script` taking the Descent for its stop list. No new room is needed to ship Descents 1 and 2: the sets' existing grand halls, elite and ambush rooms are the Descent 2 and 3 additions.
-- **The set's floors differ by Descent, not just length.** Descent 2 adds a lesser boss to floor 2; Descent 3 adds the headliner and one fully optional Deep Nemesis per floor; Descent 4 adds no new room but changes the order and the rules.
-- **Headliners** are the existing per-set candidates (`DELVE_BOSS_LADDER.md`: Leivekilth for Frozen, Promised Consort for Tomb, Ouros for Stone, Exo Stellar Mech for Magnetic, Last of Deepslate for the Keep, the Minotaur for Asterion; Copper, Draugr, Dwemer and Sanctum still open). Rule from there: a headliner is the **last** boss of Descent 3, never a floor 3 final, and is never tier 5.
-- **The Crypt Keeper** is one boss with a per-set move pack (the BOSS_LADDER's "Dungeon Guardian" decision stands for the model; its role changes). It is the capstone of every maxed set, a reason to max a favourite set, and a reason a new dungeon gets one more reward at its top. Its numbers: 300 s fight, four phases.
-- "Fully maxed" = clear Descent 3. Open question 3 below: whether Descent 4 also needs a minimum Pact.
+```
+roots (open at the start):  Frozen Prison     Cursed Tomb      Stone Labyrinth
+                               |       |         |      |          |        |
+                           Copper   Toxic    Sanctum  Draugr   Asterion  Dwemer
+                              |                  |
+                          Magnetic          Ancient Keep
+```
 
-### 4.3 What each dial costs and gives
+- Each dungeon has a **power** that scales its curve: roots 1.00, children 1.15, grandchildren 1.30. A dungeon deeper in the tree starts harder, so progression is the difficulty ladder and the orb tier only adds its small boost.
+- Reasons: the roots are the richest sets (3 finals, 76-106 rooms); the Keep and Asterion carry the biggest headliners (Last of Deepslate, the Minotaur) and sit deeper; Draugr and Dwemer have the fewest rooms (34 and 26), so their Descent 3 waits for the room audit (6.3).
+- A new dungeon is a node: `themes.json` gets `opens_from` (the parent), `power` and its Descent table. Nothing else changes.
+- A plain orb's old "mystery" gives way to the choice at the Atlas. The Atlas also offers **Surprise me**: a random dungeon you own, for a bonus.
 
-| Thing | Ring 1 D1 | Ring 2 D2 | Ring 3 D3 |
-|---|---|---|---|
-| Floors | 3 | 4 | 5 |
-| Gear tier band (section 5.3) | 1-3 | 2-4 | 3-4, mythic via Smith and finals |
-| Final tier | 2-3 | 3 | 3-4 (headliner) |
-| Run length target | 20-30 min | 35-45 min | 50-65 min |
+### 4.3 Why a finished dungeon stays alive
 
-(A Ring 3 set on Descent 1 is the 3-floor version of the hardest sets; a Ring 1 set on Descent 3 is the 5-floor version of the easiest. Ring changes what you fight, Descent how long and with what rules. Both multiply the foe curve; they are not interchangeable.)
+- **Zaevorath is per dungeon.** One boss with a per-dungeon move pack and element and a unique reward each (its trophy, the dungeon's own legendary boon, a Smith mythic step). He appears only on floor 5 of Descent 3.
+- **Descents 2 and 3 are different runs** (more floors, rooms, bosses), not only bigger numbers.
+- **Endless**, with its record row. **Pact** and **Facets** on top.
+- The class trials (`ROGUELIKE.md`) already count clears per class; the Atlas can show them per dungeon.
 
-### 4.4 Pact, reframed
-Pact keeps its levels but moves from a progression gate to a **post-game opt-in**: Pacts 1-5 open after your first Descent 2 clear, 6-10 after your first Descent 3 clear (clears at the highest Pact still advance it, as now). `hard()` stops reading Pact 6 and reads Descent 3 instead. Pact 8 (two rules) and Pact 10 (guardian trait and optional boss) become the Aspect counts of Descent 3 and 4, so they are removed from the Pact list (replaced by a rules pair that does not need those). Existing players: grandfather any Pact already earned.
+### 4.4 Orb tier
+
+Reward tier plus a small foe boost: **Artifact x1.00, Heirloom x1.10, Esoteric x1.20** foe health and damage, on top of the dungeon's power and the Descent's curve. It joins `Rating.Boost` (rating 0-10 stays: +5% hp, +3% damage a point), so a far Esoteric orb is the hardest and richest way into the same dungeon. `Delve.hard()` stops reading the orb tier; tier 4 bosses come from the Descent (floor 4), not the orb.
+
+### 4.5 Pact, reframed
+
+Pact keeps its levels as the opt-in dial for players who want more rules. It stops being an early gate: Pacts 1-5 open after your first Descent 2 clear, 6-10 after your first Descent 3 clear (a clear at the highest Pact still advances it). Pact 8 (two boss rules) and Pact 10 (guardian trait, optional boss every floor) overlap the Descents' Aspect counts, so they get other rules. Existing players keep any Pact already earned.
 
 ## 5. Gear, skills, boons, curses, upgrades: what to change
 
 ### 5.1 Weapons
 - Add **ranged weapons**: target 12+ per tier 1-4 (about 50 total). Source: the pack's `weapons.json` dump (`/dumpweapons`) through `tools/gen_delve_gear.py`. Today ranged is 7% of the pool.
 - Re-tier weapons by the pack's real DPS (`tools/audit_kits.py` pattern), so tier is a power band, not a source mod. A tier 4 weapon from a pack with rebalanced stats (Hogfist 18 vs 33) is currently ranked by a jar default.
-- Gear roll: the weapon tier follows the **gear band** of the ring and Descent (5.3), not floor alone.
+- Gear roll: the weapon tier follows the **gear band** of the dungeon's power and Descent (5.3), not floor alone.
 
 ### 5.2 Armour
 - Re-tier 53 / 133: tier 3 needs about 90 pieces and tier 4 about 80 (move the weakest tier 4 down). Use armour value plus toughness, not material name.
-- Keep the class kit rule: tier 1-2 start, tempering with guardians. Extend tempering to 5 steps for Descent 3 and 4 (rare, epic, mythic at the Deep; see 5.3).
+- Keep the class kit rule: tier 1-2 start, tempering with guardians. Extend tempering to 5 steps for Descent 3 (rare, epic, mythic at the end; see 5.3).
 
 ### 5.3 Gear bands per floor, rising to 5 floors
 
@@ -158,7 +163,7 @@ Apotheosis rarity and base-item tier together, replacing `min(4, 1 + floor + luc
 | 2 | 2-3 | rare (epic lucky) |
 | 3 | 3 | epic |
 | 4 | 3-4 | epic |
-| 5 | 4 | epic; mythic only from the final cache and the Smith at a Ring 3 orb |
+| 5 | 4 | epic; mythic only from Zaevorath's cache and the Smith at an Esoteric orb (Endless: from floor 10) |
 
 Weapon evolution: **one step per guardian**, so five-floor runs need a **4th and 5th form** per weapon (or a re-roll step: "Awakened", the same weapon at one rarity higher). The evolution path stays tier 3 at most except the Awakened step.
 
@@ -176,20 +181,20 @@ Weapon evolution: **one step per guardian**, so five-floor runs need a **4th and
 **Budget rule: all permanent stat bonuses combined stay at or under about 15% of a new player's effective strength** (damage, health, armour). Today's ceiling is roughly +24% damage and +20 health (F5), so:
 - Cap the Hall lines at Vitality +6 health, Might +6%, Haste +4%, Resolve +3 (one rank less on the top two).
 - Cap a class path's capstone at +10% damage, +8 health, -15% taken; the tier 3-4 talents give **options** (a new rule on a proc, a verb-like effect), not another +x%.
-- All new Echo sinks are **options**: ring and Descent unlocks (free), a codex, a second legendary pool, trophies, class cosmetics.
+- All new Echo sinks are **options**: dungeon and Descent unlocks (free), a codex, a second legendary pool, trophies, class cosmetics.
 - Foes are balanced for a player at **half** of the permanent ceiling, so a new player is one clear below and a maxed player a half clear above; Pact is the way to put the foes back.
 
 ## 6. Mobs and bosses
 
 ### 6.1 Ordinary foes
 - Keep the cost bands (3-9x hp, 0.5-2x damage). Make the **depth ramp per Descent**: a new field `curve` in `themes.json`: foe hp and damage multiplier at each floor, shared by every set, and no longer `floor x 6 + cleared`.
-- Targets (multiples of Descent 1 floor 1, hypothesis; calibrate in section 8): D1 `1.0 / 1.3 / 1.7`; D2 `1.5 / 1.9 / 2.4 / 3.0`; D3 `2.2 / 2.8 / 3.5 / 4.3 / 5.2`; D4 as D3 x 1.15. Today depth 17 is x2.0 hp, x1.7 damage.
+- Targets (multiples of Descent 1 floor 1, hypothesis; calibrate in section 8): D1 `1.0 / 1.3 / 1.7`; D2 `1.5 / 1.9 / 2.4 / 3.0`; D3 `2.2 / 2.8 / 3.5 / 4.3 / 5.2`; Endless continues from D3's last floor (4.1). All multiplied by the dungeon's `power` (4.2) and the orb's boost (4.4). Today depth 17 is x2.0 hp, x1.7 damage.
 - Budget (`19 + 2.3 x depth`, `sizeMult`, `alive()` cap): keep.
 
 ### 6.2 Bosses: fight length is the target, the build is measured
-- **Measure the player's real output instead of assuming it.** Replace `Norm.dps(depth)` with a rolling `playerDps` = the player's damage per second over their last three fights (floored at 60% and capped at 160% of the table), used **only** to size a big fight's health when the fight starts. A strong build gets a longer fight, a weak one a shorter; the target fight length stays in seconds. This is hidden rubber-banding: it needs the owner's yes (open question 4).
-- Fight lengths: miniboss 60 s, guardian 75 s, optional boss 120 s, final 150 s (Descent 1), **180 s** (Descent 2), **240 s** (headliner), **300 s** (Crypt Keeper). Longer fights mean more phases, not more health: finals gain a third phase (25%) and the Keeper a fourth.
-- Aspects by Descent, not Pact: 1, 1+1 at half, 2, 3. Pact 8 stops adding a rule.
+- **Measure the player's real output instead of assuming it.** Replace `Norm.dps(depth)` with a rolling `playerDps` = the player's damage per second over their last three fights (floored at 60% and capped at 160% of the table), used **only** to size a big fight's health when the fight starts. A strong build gets a longer fight, a weak one a shorter; the target fight length stays in seconds. This is hidden rubber-banding: it needs the owner's yes (open question 5).
+- Fight lengths: miniboss 60 s, guardian 75 s, optional boss 120 s, final 150 s (Descent 1), **180 s** (Descent 2), **240 s** (headliner), **300 s** (Zaevorath, the Crypt Keeper). Longer fights mean more phases, not more health: finals gain a third phase (25%) and Zaevorath a fourth.
+- Aspects by Descent, not Pact: Descent 1 one, Descent 2 one plus a second at half health, Descent 3 two, Zaevorath three. Pact 8 stops adding a rule.
 - Boss damage: express basic blows as a share of the player's **effective** health (max health after the armour and toughness the player wears), the same way health follows player damage. First target (hypothesis): a basic blow is 20-25% of effective health at Descent 1 and 30-35% at Descent 3; a telegraphed special is 40-55% and can be dodged completely.
 - Fixed damage that does not read the attack attribute (spells, projectiles, explosions) stays outside `Norm`: list them and clamp them case by case.
 
@@ -200,34 +205,90 @@ Weapon evolution: **one step per guardian**, so five-floor runs need a **4th and
 
 ## 7. Rules for the code (when it is built)
 
-1. New data in `themes.json`: per set `ring` (1-3), per room `descent` (default 1), per set `descents` (list of `{floors, curve, finals, headliner, aspects}`); the Keeper in `encounters.json` as a roster of per-set move packs.
-2. New per-player record keys in `Remembrance.Record`: `cleared.<set>.<descent>`, `ring` (derived), `keeper.<set>`. Nothing else persists; stored with the player's other Delve data.
-3. The orb carries `descent`, next to `groid_pact` (sneak-use cycles Pact then Descent, or a Hall pedestal sets it: open question 5).
-4. `Plan.FLOORS` becomes a function of Descent; every place that reads it (HUD, `Plan`, `Flow`, `Smith.cap`, `Spoils`) takes the run's floor count.
-5. Tests: `DescentTest` (every set has a final per Descent and a headliner, no ring orphan), `EconomySimTest` (payout grows with Descent; a Wake never beats a clear; a Descent 4 clear pays more than a Descent 3), `NormTest` (fight lengths at every Descent), `TalentTest` (permanent budget at the new ceiling).
-6. Docs: update `ROGUELIKE.md` §4 (Pact) and `ENCOUNTERS.md` (Which bosses) when built; this file becomes the record.
+1. New data in `themes.json`: per dungeon `opens_from` (a parent id or none), `power`, per room `descent` (default 1), per dungeon `descents` (floors, boss ladder, aspects). Zaevorath in `encounters.json` as a roster of per-dungeon move packs.
+2. New keys in the player's `Remembrance.Record`: `cleared.<set>.<descent>`, `keeper.<set>`, `endless.<set>` (best floor). The tree and "mastered" are derived from them. Nothing else persists.
+3. A run has `descent` and `endless`. `Plan.FLOORS` becomes a function of them; every reader (HUD, `Plan`, `Flow`, `Smith.cap`, `Spoils`, `Delve.depth`) takes the run's floor count. The orb tier stops choosing the set; the Atlas chooses.
+4. The Atlas is a hub feature (section 10): a player uses an orb on a gate, and the pick screen offers Descent, Pact and Surprise me.
+5. Tests: `DescentTest` (every dungeon has a boss on every floor of every Descent, a Zaevorath pack, no orphan or cycle in the tree), `EconomySimTest` (payout grows with Descent, Endless pays slower than foes grow, a Wake never beats a clear), `NormTest` (fight lengths at every Descent), `TalentTest` (permanent budget).
+6. Docs: update `ROGUELIKE.md` §4 (Pact), `ENCOUNTERS.md` (Which bosses) and `MEMORY_HALL.md` when built. This file becomes the record.
 
 ## 8. Calibration playtest (not done)
 
-All numbers marked "hypothesis" need real runs. Plan (agent bridge, `docs/AGENT_TESTING.md`): for each of three builds (a new player's: kit only; an average: 6 to 8 boons, no synergy; a strong one: a deliberate fire+chill or marks build) record per floor: damage per second, effective health, time to clear each fight, deaths, and the fight lengths against Norm's table.
+All numbers marked "hypothesis" need real runs. Plan (agent bridge, `docs/AGENT_TESTING.md`): for each of three builds (kit only; average, 6 to 8 boons, no synergy; strong, a deliberate fire+chill or marks build), per floor: damage a second, effective health, time to clear each fight, deaths, and the fight lengths against Norm's table.
 
-Targets: clear rate **new / average / strong build** = D1: 55 / 80 / 95%; D2: 25 / 55 / 85%; D3: 8 / 30 / 65%; D4: 2 / 10 / 35%. A kill takes 3-6 rooms of average-health fights per floor. These are the numbers to tune the curve to, not guesses to ship.
+Target clear rates (new / average / strong build): Descent 1 55 / 80 / 95%; Descent 2 25 / 55 / 85%; Descent 3 8 / 30 / 65%. Endless: median depth 3 / 8 / 15 floors past floor 5. A root dungeon at Descent 1 is the easy end; a grandchild at Descent 3 the hard end.
 
 Order of work after sign-off (each its own branch, `master` after each):
-1. **Data fixes with no new system**: ranged weapons, armour re-tier, Guard and Step boons, life steal cap, soft cap, proc cooldown audit.
+1. **Data fixes with no new system**: ranged weapons, armour re-tier, Guard and Step boons, life steal cap, damage soft cap, proc cooldown audit.
 2. **Measured boss health** (`Norm.playerDps`), fight lengths.
-3. **Descent field and floor count** (`Plan`, `Flow`, `Delve`), Descent 1 and 2 only, with the curve.
-4. **Rings and orb tier**: set pick by ring, unlock records, orb tooltip.
-5. **Headliners and Aspects by Descent**, Descent 3.
-6. **The Crypt Keeper** and the sealed Descent, with the capstone model per set.
-7. Meta budget pass (5.6) once the curve is measured.
+3. **Descents and floor count**, Descents 1 and 2 only, with the curve and the keystone unlock.
+4. **The tree and Atlas data** (records, `opens_from`, `power`, orb tier boost) with a dev command to unlock and enter; the hub comes after.
+5. **The Memory Hub rebuild** (section 10): the bowl gates, the galleries, the pedestals.
+6. **Headliners and Aspects by Descent**, Descent 3, **Zaevorath's per-dungeon packs**.
+7. **Endless**.
+8. Meta budget pass (5.6) once the curve is measured.
 
 ## 9. Open questions
 
-1. **Ring assignment** (4.1): is Frozen / Tomb / Stone / (Copper, Toxic, Sanctum, Draugr, Dwemer) / (Magnetic, Keep, Asterion) the right split? Draugr and Dwemer are thin on rooms.
-2. **Run length.** Descent 3 is five floors: is 50-65 minutes acceptable, or should floors shrink as floors increase (a smaller quota per floor)?
-3. **Maxed.** Does the Keeper need only a Descent 3 clear, or Descent 3 at a minimum Pact?
-4. **Measured boss health** (6.2): hidden adjustment of a boss's health to the player's measured damage. Yes, or fixed numbers per Descent?
-5. **Where the Descent is set**: sneak-use on the orb with Pact, or on a Hall pedestal per set (the Hall shows the set's cleared Descents there).
-6. **Naming.** "Crypt Keeper", Descent names, ring names.
-7. **Existing Pact progress.** Grandfather earned Pacts (recommended) or reset.
+1. **The tree** (4.2): is this the right shape and are these the roots? Draugr and Dwemer are thin on rooms.
+2. **Floor 4's boss** in Descent 2: a tier 3-4 boss of the set, with the headliner kept for Descent 3?
+3. **Endless**: a boss every 5 floors and Zaevorath every 10: right? A record row per dungeon (a data board, not a weekly seed)?
+4. **Run length**: Descent 3 is five floors (50-65 minutes). Shorter floors as they climb?
+5. **Measured boss health** (6.2): hidden adjustment of a boss's health to the player's measured damage, or fixed numbers per Descent?
+6. **Names**: "Crypt Keeper", the Descents, "mastered".
+7. **Existing Pact progress**: keep what is earned (recommended) or reset.
+8. **The hub** (section 10): the layout, the galleries' groups and the pedestal design are for approval before building.
+
+## 10. The Memory Hub: the Hall rebuilt as the home of every memory
+
+### What is there now (read from `MEMORY_HALL.md`, `hall.json`, `tools/memory_hall/hubedit.py`)
+- The owner's Firelink-style shrine schematic (117 x 96 x 155), a **sunken, stepped bowl** with the Memory Flame (soul campfire on magma) at its bottom (`flame` 64, 9, 71), halls, galleries, the Lords' thrones (five, Soul of Cinder in the middle), two towers, a gate and a path.
+- **36 shrines** in `hall.json`, each a **single lodestone** (`ALTAR`) with the boss's head floating above (shimmer, soul fire, violet = unbeaten, beaten, Ascended). `hubedit.walls()` placed each on any flat roofed wall spot, spread by its boss's difficulty; there is no grouping, no order, no nameplate, and the five thrones are the only designed altars.
+- The Delve is not in the hall at all: it is reached by an orb used anywhere, which picks a set at random.
+- **The source is not on this machine.** `hubedit.py` rebuilds from `memory_hub_raw.nbt` (the voxeliser's file), which is not in `~/minecraft-structures`, and `hub_plan.png` is gone. The shipped `structures/memory/hall.nbt` already holds every earlier edit, so the rebuild below **edits that file in place** (load it, rewrite regions, write it back, update `hall.json`), not rerun `hubedit.py`.
+
+### The hub's four parts
+
+**A. The Atlas wall (the Delve's dungeons), along the bowl by the bonfire.**
+- The dungeons are **gates cut into the wall of the sunken bowl**, in a ring round the Flame, so a player standing at the bonfire sees the whole Atlas. **The tree is laid out on the wall**: the three roots in the lowest row at the Flame's level, their children one tier up the stepped wall, the grandchildren on the top step, with a carved line and a lit brazier chain between a parent and the gate it opens.
+- **Each gate is an arch in its dungeon's own stone** (the set's `seal` and palette: ice and packed ice for Frozen, sandstone and gold for the Tomb, oxidised copper for the Works, sculk and deepslate for the Keep...), a banner, a plaque in a dark-iron frame, and a fixed **progress rail** over it:
+  - three **braziers** (Descent 1, 2, 3) that are lit once that Descent is cleared;
+  - a **violet flame** over the arch when Zaevorath is down (mastered);
+  - a **ring of soul fire** around the arch when Endless has a record.
+- **Locked dungeons are shown, not hidden**: the arch is there, **barred with chains**, dark, the plaque reads "?" and a one-line hint of what opens it ("Beat Frozen Prison's floor 3 boss"). A gate that has just been unlocked plays a short chain-break and lights up.
+- **Using a gate**: right-click with an orb, or stand on its threshold plate with an orb in the pack. The pick screen (the Atlas) offers: Descent (the unlocked ones), Pact, Surprise me, the orb's tier and its boost. Same two-step pattern as the boss altars.
+- 11 gates now, room for more: the wall is laid out in a plan with spare bays, and a new dungeon takes the next bay by a `bay` field.
+
+**B. The galleries: the bosses in order.** The 36 pedestals leave the random wall spots and move into **six named galleries**, each with its own stone, light and a doorway sign. Within a gallery the order is for the player (the easiest first, but we never say the tier). Proposed groups, from the roster in `hubedit.py`:
+
+| Gallery | Bosses |
+|---|---|
+| **The Thrones** (existing, kept as built) | Lothric, Abyss Watcher, Soul of Cinder (centre), Time Eraser, Nightlord |
+| **The Legends' Court** | Herobrine, Null, Entity 303, Notch, Naeus, BlackBone |
+| **The Bestiary** | Skarrn, Ice Colossus, The Deep Mother, The Sand Maw, The Ember Heart, The Trap Crown |
+| **The Wardens** | Marble Guardian, Ice Sentinel, Fire Gargoyle, Last of Deepslate, Abyssal Warden |
+| **The Works** | Copper Monstrosity, Mech Monstrosity, Slopstrocity, the Exo Mechs |
+| **The Wild and the Abyss** | Draugr Overlord, Dead Horn, Minotaur of Asterion, The Cruncher, Thunder King (no entity yet), Agony Soul, Deepest Spawn, Tide Sourcer, Devourer of Gods, Zaevorath |
+
+(5 + 6 + 6 + 5 + 4 + 10 = 36 with the Thunder King's empty slot.) Zaevorath keeps his Hall altar as the ported boss; the dungeon Keepers are a different fight.
+
+**C. The pedestal, redesigned.** Not a lodestone on the floor. Each pedestal is an **alcove** in the gallery wall:
+- a **plinth** (three steps, the gallery's stone, polished) with the **lodestone as the inset cap** (it must stay the interactive block; nothing else in the hub looks like one);
+- a **niche behind it**, arched, with a banner in the boss's colours and the boss's **nameplate** (an item frame with a named plaque; no text on a sign);
+- **four lights** at the plinth's corners that carry the state: not beaten (candle, cold), beaten (soul lantern, blue), Ascended (violet, set by the server);
+- the boss's **head** floats over the plinth as now, turning and bobbing, lit as by day;
+- a **floor inlay** in the gallery floor leads from the doorway to it, a different colour per gallery.
+Built as one reusable **structure template** (`memory/pedestal`) per gallery stone, set by a loop in the build script, so all 36 are identical in shape and a new boss is one more line.
+
+**D. The Flame stays the heart.** The bonfire and the bowl keep their look (the second pass, `MEMORY_HALL.md`). The Atlas wall sits against the bowl's rim, the galleries open off the halls, the thrones stay on their own terrace. A path of the same floor colour as each gallery's inlay runs from the Flame to its door.
+
+### How it is built (no game client needed for the first pass)
+1. **Plan**: lay the wall, the bays and the galleries on a top-down plan from the shipped `hall.nbt` (rendered with the structure tools), marked with every walkable cell; the owner approves it. **This is the next step.**
+2. **Edit in place** (`tools/memory_hall/hub2.py`): clear the old altar blocks, build the wall, the gates and the galleries, place the pedestals, check every one is reachable from the Flame and back (the existing `twoway` check), write `hall.nbt` and `hall.json` (positions, galleries, gates).
+3. **Code**: `Hall.java` reads the gates and the galleries, the Atlas screen and packet, the gate lights from the player's `Record`; the pedestal lights from the boss record; the chain-break on unlock.
+4. **Check** in the game client with the agent bridge: a walk of the hub, a screenshot per gallery, a gate in each state, one dungeon entered from its gate.
+
+### Not decided
+- The dungeon gates' art and banner designs (a sheet for approval first, per the standing rule: no new art unseen).
+- Whether the hall's music and the ashen dusk light shift as dungeons are cleared.
+- Where a new player first arrives: at the Flame, facing the Atlas, as now.
