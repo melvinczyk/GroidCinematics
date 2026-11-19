@@ -130,6 +130,11 @@ public final class GroidCinematics {
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.openhand.HandMobs.init(bus);
         if (ModList.get().isLoaded("illageandspillage")) com.groid.cinematics.compat.illage.IllageCompat.init(bus);
         if (ModList.get().isLoaded("holyhell")) com.groid.cinematics.compat.holyhell.HolyHellCompat.init(bus);
+        com.groid.cinematics.added.beast.BeastLoot.init(bus);   // beast parts, element gems, calamity templates (docs/proposals/ENDGAME_REWARDS.md)
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.gear.gem.ElementGems.class);   // the element gems' auras and abilities (docs/proposals/ENDGAME_REWARDS.md section 12)
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(com.groid.cinematics.gear.gem.ElementGemTooltip.class);
+        com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.gear.gem.ElementGems::command);
+        com.groid.cinematics.core.command.CineCommand.branch(com.groid.cinematics.added.beast.BeastLoot::command);
         com.groid.cinematics.gear.armor.ArmorVariantRecipe.init(bus);
         com.groid.cinematics.gear.armor.ApexSwapRecipe.init(bus);
         if (ModList.get().isLoaded("geckolib")) com.groid.cinematics.gear.armor.GroidArmors.init(bus);

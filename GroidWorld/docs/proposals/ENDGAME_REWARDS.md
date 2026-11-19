@@ -69,7 +69,7 @@ Classified by the owner from the model sheets (Beast Classifier artifact). Unmar
 |---|---|---|
 | **Lesser** | 7: Bulldrome, Popo, Springbug, Spit Bug, Hercules Beetle, Mantis, Basilisk | Two common parts (a hide and a fang or claw). No gem. |
 | **Beast** | 29 | Four to five parts by kind, plus its **element gem** (purity by variant and difficulty). A full set of one beast's parts unlocks its Primordial affix. |
-| **Calamity** | 20 | Three to four unique parts and its **own gem**. Never roams: signs, a landmark, a fight of rounds. |
+| **Calamity** | 20 | Three to four unique parts and its **own gem**. Some roam; others keep signs, a landmark and a fight of rounds. |
 
 **Parts are by kind, per body plan** (HUNT.md section 1.1). Item name is `<Beast> <Kind>`; the **Signature** part is the special kind and is what Attunement leans on.
 Body plans: quadruped (head, foreleg, hindleg, tail), biped (head, arm or claw, leg, tail), winged (adds wing), serpent or aquatic (head, fin or coil, tail), arthropod (head, claw or pincer, carapace).
@@ -148,3 +148,71 @@ conditions removed and a bonus rewritten from what this pack has (list to be sho
 
 A new station (decided 2026-11-18), not the Gem Cutting Table. Two element gems of the same purity fuse into a curated hybrid (Fire + Ice = Steam, Lightning + Water = Storm, Fire + Stone = Magma,
 Swamp + Blood = Plague, Ice + Ender = Void-frost, Nature + Holy = Bloom ...). Hybrids have no other source. Open: where the altar is built (a far-lands outpost, the Memory Hall, or crafted anywhere), and the fusion list.
+
+## 9. Beasts locked (owner, 2026-11-18)
+
+- **Every beast always drops its material** (element gem). Parts are a second, hunted layer on top, never a replacement.
+- **Part trait = kind x element** (kind sets the stat, element the flavor); Signature parts feed Attunement. Parts are not only a weakening: they are also addons, Attune fuel and calamity set pieces (open: exact use).
+- **Breaking is a meter, not a health bar.** Each part has a rupture meter that fills per hit (by damage) and **decays every tick**, so it breaks only under fast, sustained, aggressive attack; chip damage never breaks it. A part drops only on a deliberate break, to the player who broke it. Never on a plain kill.
+- **Fusion Altar is in the Memory Hall.** Fusion costs gem dust scaled by purity; top purity needs a Prime gem.
+- **No Gem Codex.** The gems themselves are the reward.
+- **Sockets (this pack's datapacks, not stock):** Ancient 3, Artifact 4, Heirloom 5, Esoteric 5, Fabled 6. Tiered sockets only on Artifact and above (the Ancient sockets are the old, untiered kind).
+- **Calamity slot:** its own section, separate from the sockets, takes only calamity gems: Artifact 1, Heirloom 1, Esoteric 2, Fabled 3.
+- **Each calamity gets an armor set** from its own parts, and still drops its Prime and unique gems (open: section below).
+- Open: the rupture numbers, kind-to-stat table, resonance thresholds (sockets are 4 to 6, so 2/4/6 may fit after all), the fusion list, calamity set rarity and models.
+- **Rupture meter (decided):** fills by damage, about 3 s of sustained pressure, a combo bonus for hits inside 2 s, decays each tick after a short grace period, scaled by beast tier.
+- **Calamity sets (decided):** an armor set like any boss set (`ARMOR_POWERS.md`, "Making a set"), no "base set". A full set gives that calamity's own 3 to 4 moves (X, Y, mouse 4, mouse 5). Made at a smithing table from **the calamity's upgrade template + Artifact material + netherite armor or any other calamity/boss armor piece**, so players swap between sets with a template and **keep every stat, gem and enchant**. The **template always drops**, as boss templates do. Not started: moves, recipes, models.
+
+## 10. Beasts: everything decided so far (2026-11-18)
+
+**Classes (56 creatures):** Lesser 7 (two common parts, no gem), Beast 29 (4 to 5 parts by kind + its element gem), Calamity 20 (3 to 4 unique parts, a Prime gem of its element and its unique gem, plus its upgrade template: no set drops, the set is crafted from the template).
+**Drops:** every kill pays the beast's material (element gem, purity by variant and difficulty); calamities also pay the template. Parts are a separate hunted layer, only from a deliberate break, to the breaker.
+**Breaking:** the rupture meter (section 9). Parts are by body plan and kind (`HUNT.md` 1.1); Signature part is the special kind.
+**Part uses:** armor addon, one per armor piece (head on helmet, hide on chest, hindleg on leggings, tail or foot on boots), trait = kind x element; four parts of one beast give a set bonus; Attune biases a reroll to the beast's affix family; a full set of one beast's parts unlocks its Primordial affix (far-only). A part may be spent at the Augmenting Table to steer an affix reroll to the beast's family (same as Attune; one mechanic, not two). No Field Guide completion.
+**Gems:** 11 element gems (Nature, Fire, Lightning, Ice, Water, Stone, Swamp, Blood, Wind, Shadow, Ender; Holy held for calamities); the Fusion Altar (Memory Hall) fuses two same-purity gems into a curated hybrid, dust scaled by purity, top purity needs a Prime gem. Resonance (matching sockets give a bonus) designed but numbers open. No Gem Codex.
+**Sockets:** Ancient 3, Artifact 4, Heirloom 5, Esoteric 5, Fabled 6 (tiered only on Artifact+). **Calamity slots** (separate, calamity gems only): Artifact 1, Heirloom 1, Esoteric 2, Fabled 3.
+**Open:** kind-to-stat table, rupture numbers in code, resonance thresholds, the fusion list, part-to-item table, each calamity's moves, whether the 12 dead-pool calamity gems get bonuses, Far Pressure clamp on addons.
+
+## 11. Scope cut and the stat table (2026-11-18)
+
+Owner: too much for one mechanic. **Deferred until the core is built and played:** Fusion Altar and hybrids, resonance, Primordial affix, set bonus from four parts. **Core now:** every kill pays the element gem; a deliberate break pays a part; a part is an armor addon (a stat) or Attune fuel at the Augmenting Table; calamities pay a template; calamity gems and slots as in section 9.
+
+**Addon stat by kind (Apothic Attributes and vanilla attributes; flat, small, scaled by class, Clean break only):**
+
+| Armor piece | Part kinds | Attribute |
+|---|---|---|
+| Helmet | head, horn | `attributeslib:crit_chance` |
+| Chestplate | hide, shell, back, body | `generic.max_health` |
+| Leggings | foreleg, hindleg, arm | `generic.movement_speed` |
+| Boots | tail, fin, wing | `attributeslib:dodge_chance` |
+
+The Signature part gives no stat: it is the Attune part. The beast's element is carried by its gem, not the addon. Calamity parts give a larger value of the same attribute. All addon values count against the Far Pressure clamp.
+
+## 12. Element gems as abilities (proposal, 2026-11-18; not decided)
+
+**Audit** (Apotheosis 7.4.8, Apotheotic Additions 2.2.2, Fallen 2.1.5: 137 gems, 22 bonus types). 193 gem lines are plain attributes (cold and fire damage, max health, armor, toughness lead), 58 are on-hit potion effects, 37 multi-attribute, 23 enchantments, 21 drop transforms. About a third of the attribute lines name attributes the pack lacks (Iron's Spellbooks, Eidolon, Ars Nouveau, Malum, Vampirism, Additional Attributes). Live attributes nobody uses well: crit chance and damage (7 lines), dodge (5), current-HP damage (5), overheal (2), life steal (6). No element except fire and cold has its own damage attribute, so Water, Stone, Swamp, Wind, Shadow, Ender and Lightning have no identity in data. **No gem gives the wearer an active, visible ability**; the Fallen fork's active bonuses (Blood Nova, Holy Wrath, Echoing Strike, Void Hunter) use Iron's Spellbooks and sit unused.
+**Proposal (revised, owner 2026-11-18: it must look cool, hit hard enough for endgame, and carry real stats).** A new gem bonus type in the fork, `fallen_gems_affixes:element_aura`, driven by a player tick handler. Every element gem gives three things: a **look** (an aura or trail on the wearer, drawn with the VFX library, `VFX.md`, not vanilla particles), an **ability** (a periodic or triggered move, its damage a share of the wearer's real hit like the armor powers, so it scales and the damage caps still hold) and **stats** (+10 / 15 / 20% attack damage on weapons at epic / mythic / ancient, plus an element stat on armor). More sockets of one element shorten its cooldown and widen it: resonance with no extra rule.
+
+| Element | Look | Ability | Armor stat |
+|---|---|---|---|
+| Lightning | crackling arcs around the body, a lightning trail when sprinting | Stormcaller: bolts strike foes near you every few seconds and chain | attack speed, crit chance |
+| Fire | embers and a heat shimmer | Pillars: columns of fire erupt under foes in a ring | fire damage, armor |
+| Ice | frost halo, icy breath, ice trail underfoot | Glacier: spikes erupt in a line and freeze what they hit | cold damage, toughness |
+| Water | a ring of water, a wet sheen | Tidal Wave: one huge wave sweeps forward, lifts and throws foes | max health, healing received |
+| Stone | orbiting rock shards | Quake: a ringed shockwave, rocks thrown up | armor, knockback resistance, damage reduction |
+| Swamp | green spore haze | Pestilence: a plague on foes in range that ticks a share of their health and spreads when one dies | max health, armor pierce |
+| Nature | petals and vines | Verdant Surge: roots erupt, hold foes fast, and mend you and allies | healing received, regeneration |
+| Blood | blood motes, a crimson streak | Crimson Tithe: drains foes near you, heals you, kills refill it | life steal, overheal |
+| Wind | spiralling gusts, a speed streak | Cyclone: a tornado that follows you, throws foes into the air; air dash | move speed, dodge |
+| Shadow | black afterimages when you move | Umbral Clones: afterimages strike with you; a dodge turns you unseen, the next blow crits | crit damage, dodge |
+| Ender | rift motes, purple distortion | Rift: portals open under foes and drag them in; a heavy hit blinks you away | armor pierce, max health |
+
+Open: the cooldown and damage share of each ability, the look of each (shown first), Far Pressure's cap on the +% damage.
+
+**Built (2026-11-18, `gear/gem/`, `tools/gen_gem_vfx.py`; the fork's `tools/element_gems.py`).** All eleven abilities run in Groid World (a worn gem is read from `affix_data.gems` of the armor and hands), each with its aura and 2 to 4 effect files (`vfx/gem/<element>/`). Cooldowns: lightning 8 s, fire 12, ice 8, water 15, stone 8, swamp 15, nature 15, blood 12, wind 10, shadow 12, ender 15; purity (epic, mythic, ancient) is +20% damage and -10% cooldown a step; each further gem of one element -8% cooldown (floor 40%) and +5% reach (cap 30%). **Damage is a percent of the wearer's real hit per blow, never a share of the foe's health** (`gem.<element>` in `groidcinematics-moves.json`, retune with `/groid moves set`); Pestilence ticks 33% of a hit a second for 6 s and spreads once. The gem JSONs give +10/15/20% attack damage on weapons (arrow damage on bows) beside the element's stat, and an element stat on chest and boots. Dev: `/groid gem give|cast|clear`. Tested on the bridge: all eleven fire, draw and hurt; lightning's cooldown measured at about 8 s. Not tested: with real socketed gems (Apotheosis is not in the dev client), Rift's escape, resonance.
+
+## 13. Parts built (2026-11-19)
+
+**Drops:** every broken part (head, body, arms, legs, tail, wing) pays one `beast_part` to the breaker; the stack carries the beast, the part, its class and its model `bones`. **Icon:** the part's own 3D model (`PartRenderer`: the beast's GeckoLib model cut to those bones, in its skin; a bone for a beast whose renderer is not GeckoLib's). **Addon:** armor on the left of an anvil, a part on the right (1 part, 3 levels), one addon a piece (`BeastAddon`): head to the helmet (crit chance), body to the chestplate (max health), legs and arms to the leggings (movement speed), tail and wing to the boots (dodge chance); +3/5/10% crit and dodge, +2/4/10 health, +2/4/8% speed for lesser/beast/calamity (placeholders; the Far Pressure clamp is not applied).
+**What a broken part costs the beast** (`BeastBreaks`, on top of the Hunt's reel, limp and lost moves): head: bites, grabs and charges 40% weaker, it fixes on whoever hurt it last (sight +50%) and its other blows hit 10% harder; fore leg or arm: claws, slams and strikes 35% weaker, 6% slower; hind leg: charges and pounces 40% weaker, 12% slower; tail: tail blows half, 3% slower; wing: wing claws 30% weaker, 8% slower; body: every blow 10% weaker, 5% slower. No blow under 35%, no slowing past 45%.
+**Blood:** wounds are red (a dark-blooded beast's too, never black); hurt, wounded and broken parts drip, steadier with each state, and a break gushes (`vfx/beast/bleed`, `bleed_heavy`, `gush`, the pixel blood of Majrusz's Difficulty and Jaden's Nether Expansion: `docs/THIRD_PARTY.md`). Dev: `/groid beastpart break <part>`.

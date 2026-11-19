@@ -253,8 +253,7 @@ public final class Hunt {
             wake(level, mob, s, by);
         }
         p.theme().hit(level, mob, s, spec, zone, dealt, event.getSource());
-        // a limb, wing or tail whose wounds run out breaks, whether or not its layout gives it a break share (BeastParts breaks the rest itself)
-        if (idx >= 0 && spec.breakAt() <= 0 && kind(spec.name()) != Kind.BODY && !bp.broken(spec) && s.wound[idx] >= pool(mob, spec)) bp.forceBreak(spec);
+        // a limb, wing or tail breaks only on a full rupture meter (BeastParts.fillRupture), not when its wounds run out
         byte after = idx < 0 ? 0 : partState(mob, bp, idx, s);
         float max = stanceMax(mob, s);
         if (s.stance >= max && s.act != Act.STAGGER && s.act != Act.DOWN && s.act != Act.GETUP) {
@@ -283,6 +282,7 @@ public final class Hunt {
         Kind k = kind(spec.name());
         if (k == Kind.LEG_FORE || k == Kind.LEG_HIND) s.limp = (k == Kind.LEG_FORE ? 0 : 2) + (side(spec.name()) > 0 ? 2 : 1);
         p.theme().broke(level, mob, s, spec);
+        BeastBreaks.gush(level, BeastParts.get(mob) == null ? null : BeastParts.get(mob).at(spec.name()));
         if (s.act == Act.FIGHT || s.act == Act.REACT) {
             BeastKit.cancel(mob);
             // GROID 0.255: a part's own break where it has one (a blade snapping, the tail cut), a trip when a leg goes at speed
@@ -416,6 +416,8 @@ public final class Hunt {
         // limp: a broken leg, or badly hurt (on its worst leg)
         if (s.limp == 0 && hp < 0.35F) s.limp = worstLeg(mob, bp, s);
         limpSpeed(mob, s.limp != 0);
+        BeastBreaks.tick(level, mob, bp);
+        BeastBreaks.bleed(level, mob, bp, s);
         if (s.act != Act.FIGHT && s.act != Act.FLEE) {   // held: no drifting on its feet (a hop, a push) through a reaction, a fall, a rest
             Vec3 v = mob.getDeltaMovement();
             mob.setDeltaMovement(v.x * 0.3, v.y, v.z * 0.3);

@@ -1,0 +1,101 @@
+{
+ "layers": [
+  {
+   "tex": "gem_aura",
+   "emit": {
+    "burst": 1
+   },
+   "dur": 1,
+   "life": 34,
+   "offset": [
+    0,
+    1.1,
+    0
+   ],
+   "size": 1.9,
+   "rot": 0,
+   "anim": "loop:12",
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.15,
+     0.3
+    ],
+    [
+     0.85,
+     0.3
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "local": true
+  },
+  {
+   "tex": "gem_blood_mist",
+   "emit": {
+    "rate": 0.9
+   },
+   "dur": 32,
+   "offset": [
+    0,
+    1.0,
+    0
+   ],
+   "shape": {
+    "type": "box",
+    "box": [
+     0.8,
+     1.4,
+     0.8
+    ]
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.0075,
+     0.015
+    ],
+    "spread": 10
+   },
+   "life": [
+    14,
+    20
+   ],
+   "size": [
+    0.45,
+    0.75
+   ],
+   "anim": "life",
+   "rot": [
+    0,
+    360
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.2,
+     0.5
+    ],
+    [
+     0.7,
+     0.5
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "local": true
+  }
+ ]
+}

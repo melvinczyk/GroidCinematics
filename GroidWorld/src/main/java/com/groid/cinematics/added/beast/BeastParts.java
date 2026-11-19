@@ -228,7 +228,11 @@ public final class BeastParts {
     private final Layout layout;
     private final BeastRig rig;
     private final BeastPart[] parts;
-    private final Map<Spec, Float> taken = new HashMap<>();
+    /** GROID: the rupture meters (docs/proposals/ENDGAME_REWARDS.md section 9): a part's meter fills with what it is hit for and drains every tick. */
+    private final Map<Spec, float[]> rupture = new HashMap<>();   // {meter, last tick it was hit}
+    /** Ticks a meter holds before it drains; the window in which a second blow counts as a combo; the combo's bonus. */
+    static final int RUPTURE_GRACE = 20, RUPTURE_COMBO = 40;
+    static final float RUPTURE_BONUS = 1.25F;
     private String anim = "";
     private int animStart;
 
@@ -462,11 +466,41 @@ public final class BeastParts {
             Vec3 f = BeastBody.forward(this.mob), to = by.position().subtract(this.mob.position()).multiply(1, 0, 1);
             if (to.lengthSqr() > 1.0E-3 && f.dot(to.normalize()) < -0.3) this.mob.getPersistentData().putInt("BeastPivot", 20);
         }
-        if (part.spec.breakAt() > 0 && !this.broken(part.spec)) {
-            float t = this.taken.merge(part.spec, dealt, Float::sum);
-            if (t >= part.spec.breakAt() * this.mob.getMaxHealth()) this.breakPart(part, level, at);
-        }
+        if (!this.broken(part.spec) && (part.spec.breakAt() > 0 || Hunt.kind(part.spec.name()) != Hunt.Kind.BODY) && this.fillRupture(part.spec, dealt))
+            this.breakPart(part, level, at, source.getEntity());
         return true;
+    }
+
+    /**
+     * The rupture meter: the reference is a beast that would die in 60 s (max health / 60 per second). A part's meter holds 4 seconds of it, drains half a
+     * second of it each second after a {@link #RUPTURE_GRACE} grace, and a blow within {@link #RUPTURE_COMBO} ticks of the last fills {@link #RUPTURE_BONUS} times
+     * as much: a part breaks only under fast, hard, unbroken pressure, never from chip damage over a long fight. True when this blow filled it.
+     */
+    private boolean fillRupture(Spec s, float dealt) {
+        float ref = this.mob.getMaxHealth() / 60F;
+        float[] r = this.rupture.computeIfAbsent(s, k -> new float[] {0F, -1000F});
+        int now = this.mob.tickCount;
+        float since = now - r[1];
+        if (since > RUPTURE_GRACE) r[0] = Math.max(0F, r[0] - (since - RUPTURE_GRACE) * ref * 0.5F / 20F);
+        r[0] += dealt * (since <= RUPTURE_COMBO ? RUPTURE_BONUS : 1F);
+        r[1] = now;
+        if (r[0] < ref * 4F) return false;
+        this.rupture.remove(s);
+        return true;
+    }
+
+    /** Dev (/groid beastpart break): breaks the part named {@code name} as {@code by} would, or says why not. */
+    String devBreak(String name, Entity by) {
+        if (!(this.mob.level() instanceof ServerLevel level)) return "client";
+        for (BeastPart p : this.parts)
+            if (p.spec.name().equals(name)) {
+                if (this.broken(p.spec)) return "already broken";
+                this.breakPart(p, level, p.getBoundingBox().getCenter(), by);
+                return null;
+            }
+        StringBuilder b = new StringBuilder("no part '" + name + "'; it has:");
+        for (BeastPart p : this.parts) b.append(' ').append(p.spec.name()).append(this.broken(p.spec) ? "(broken)" : "");
+        return b.toString();
     }
 
     /** GROID (the Hunt): breaks a part whose wounds have run out (a leg, a wing, the tail: parts with no break share of their own). */
@@ -474,12 +508,12 @@ public final class BeastParts {
         if (!(this.mob.level() instanceof ServerLevel level) || this.broken(s)) return;
         for (BeastPart p : this.parts)
             if (p.spec == s) {
-                this.breakPart(p, level, p.getBoundingBox().getCenter());
+                this.breakPart(p, level, p.getBoundingBox().getCenter(), null);
                 return;
             }
     }
 
-    private void breakPart(BeastPart part, ServerLevel level, Vec3 at) {
+    private void breakPart(BeastPart part, ServerLevel level, Vec3 at, Entity by) {
         var tag = this.mob.getPersistentData().getCompound("BeastBroken");
         tag.putBoolean(part.spec.name(), true);
         this.mob.getPersistentData().put("BeastBroken", tag);
@@ -488,6 +522,7 @@ public final class BeastParts {
         com.groid.cinematics.added.beast.fx.Cfx.spawn(level, com.groid.cinematics.added.beast.fx.Cfx.Kind.CLASH, at, 0xFFE8B0, 5F, 0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_BREAK, SoundSource.HOSTILE, 1.2F, 0.6F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 0.7F);
+        BeastLoot.partBroken(this.mob, part.spec, by);   // the part drops to whoever broke it
         if (Hunt.enabled(this.mob)) {   // the Hunt reels it, limps it, takes the part's moves away
             this.mob.getPersistentData().putInt("BeastRage", RAGE);
             Hunt.broke(this.mob, part.spec);

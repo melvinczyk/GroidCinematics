@@ -233,6 +233,11 @@ permission (recorded 2026-11-01); the notices are `docs/notices/NOTICE-<name>.tx
   (`tools/fx_kit.py`, `tools/king_props.py`, 2026-11-12) cut painted faces and sprites from five more of their textures (maximummeteor,
   lavahand, disasterflamespillars, whitesmoke, fire2) into `textures/antarchy/prop/king_*.png`; their models are read only to find those faces.
 
+- **The element gems' effect sprites (2026-11-18, `tools/port_gem_fx.py`, `textures/vfx/gem_*.png`).** Only PNGs, used on the owner's instruction for the private pack,
+  like the ports above, never code or models: **Saint's Dragons** (`saintsdragons-0.9.88`, the lightning aura, zap and burst, the fire and ember frames, ice burst,
+  stars, bubbles, splash, dust, smoke, rings, the poison flame and cloud, wind arcs), **Cursed Fate** (the cursed-energy aura silhouette, `cursedenergyaura`, and its wisps),
+  **Devourer of Gods** (the cosmic flame aura), **MARRelics** (blood mist and drops), **Living Wind** (leaves and petals). Not yet licence-checked for a public release.
+
 **The lab port's particles (2026-11-16).** Travel Optics' Zaevorath borrowed three particle sets from Iron's Spells 'n Spellbooks (ARR), which the
 pack does not have: `acid_bubble_1..5`, `blastwave_1..8`, `effect_0..7` copied from `irons_spellbooks-1.20.1-3.16.3.jar` into
 `assets/groidcinematics/textures/particle/lab/` (private pack, the owner's standing permission to copy from pack mods). The lab's lang lines are
@@ -249,3 +254,4 @@ Travel Optics' own (its `en_us.json`), appended to ours.
   mixins are ported. **Not ported:** natural spawning and the vanilla-mob replacer (nothing spawns these in the world: the Delve spawns them by id), the
   drowned and zombified piglin families and every unpicked species, spawn eggs, loot tables, the bestiary's advancements, datagen, Jade/Tinkers/Ryoamic compat,
   the infested blocks, fishing rods and mob boats. The ported code stays under the GPLv3; its licence text ships in the jar (`assets/specialmobs/LICENSE.txt`).
+- **Beast blood** (2026-11-19): `textures/vfx/beast_blood_splat.png` from Majrusz's Difficulty (`particle/blood_0..6`), `beast_blood_drop.png` from Jaden's Nether Expansion (`particle/blood`). Not yet licence-checked for a public release.

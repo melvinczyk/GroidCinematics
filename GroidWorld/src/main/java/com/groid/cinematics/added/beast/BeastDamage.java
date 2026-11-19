@@ -166,7 +166,7 @@ public final class BeastDamage {
 
     public static float amount(Entity mob, Move m) {
         if (!(mob instanceof LivingEntity l) || l.getAttribute(Attributes.ATTACK_DAMAGE) == null) return 0F;
-        return (float) l.getAttributeValue(Attributes.ATTACK_DAMAGE) * m.share * (BeastParts.enraged(mob) ? 1.1F : 1F);
+        return (float) l.getAttributeValue(Attributes.ATTACK_DAMAGE) * m.share * (BeastParts.enraged(mob) ? 1.1F : 1F) * BeastBreaks.damage(mob, m);
     }
 
     /**
