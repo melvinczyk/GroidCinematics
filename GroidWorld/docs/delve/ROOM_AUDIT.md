@@ -181,6 +181,12 @@ pillar (7,z24)'s base); the frozen records in the SE bay (bookshelves x22-26 on 
 ice crust); a 2x2 drain grate (iron trapdoor half=top) at x16-17, z21-22 over mud; soul lanterns hung under the ribs at z=17; spawn
 markers at y=2 like the Exercise Yard.
 
+Stair shapes (added 2026-11-19 at the owner's request): `hand_room.py lint` computes the shape the game gives each stair from its
+neighbours (StairBlock.getStairsShape: straight, inner/outer left/right) and reports every stair written with another shape. Rooms are
+placed with no shape updates, so a wrong corner stays wrong in game. Every set has some (tomb 236, toxic 172, magnetic 121, frozen 82,
+dwemer 70, stone_labyrinth 65, copper 56, asterion 47, draugr 44, sanctum 21, archaion 16, ported rooms included); fix them room by room
+during each room's audit, checking that the corner the game makes is the one the design wants.
+
 ## 7. Ideas already worked out for the next arenas
 
 - Frozen `flow_court_c`: **the Frozen Cistern**: a pillared cistern hall whose lake froze, objects frozen into the ice, drifts as ramps,
