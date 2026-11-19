@@ -11345,6 +11345,7 @@
 1	block.glass.step
 1	block.grass.step
 2	block.gravel.step
+1	block.groidcinematics.frozen_water
 7	block.iron_door.close
 2	block.iron_trapdoor.close
 1	block.snow.step
@@ -11358,6 +11359,8 @@
 1	block/fire_0
 1	block/fire_1
 1	block/floor_torch
+1	block/frozen_water_flow
+1	block/frozen_water_still
 1	block/greek_fire_torch
 2	block/labyrinth_vine
 1	block/labyrinth_vine_up
@@ -15310,6 +15313,7 @@
 1	flow_boss_%d.png
 1	flower
 1	flowers
+1	flowing_frozen_water
 1	fluid
 3	flurry
 44	fly
@@ -15550,6 +15554,7 @@
 1	froze
 11	frozen
 1	frozen_chains
+3	frozen_water
 1	fuck
 1	fuck off
 1	fuckin
@@ -16634,7 +16639,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-797	groidcinematics
+798	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -20726,7 +20731,7 @@
 2	mind
 7	mine
 1	mine_barrages
-60	minecraft
+62	minecraft
 4	minecraft:
 6	minecraft:air
 1	minecraft:ambient.basalt_deltas.additions
@@ -26519,7 +26524,7 @@
 1	textures/mechmonstrosity/fx/
 1	textures/misc/forcefield.png
 1	textures/misc/ink_overlay.png
-1	textures/misc/powder_snow_outline.png
+3	textures/misc/powder_snow_outline.png
 1	textures/misc/pumpkinblur.png
 1	textures/misc/soul.png
 1	textures/misc/trophy_gold_glint.png
