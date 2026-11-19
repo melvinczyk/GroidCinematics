@@ -828,6 +828,24 @@ public final class Hall {
             BlockPos at = c.offset(g.offsets().get(i));
             t.get().placeInWorld(mem, at, at, settings, mem.random, 2);
         }
+        seal(mem, c, g.size());
+    }
+
+    /** Backstop: an invisible barrier skin over every empty block on the arena box's six faces, so a boss can never leave it (cleared with the box). */
+    private static void seal(ServerLevel mem, BlockPos c, BlockPos size) {
+        BlockState barrier = Blocks.BARRIER.defaultBlockState();
+        int sx = size.getX(), sy = size.getY(), sz = size.getZ();
+        for (int x = 0; x < sx; x++)
+            for (int z = 0; z < sz; z++)
+                for (int y : new int[]{0, sy - 1}) put(mem, c.offset(x, y, z), barrier);
+        for (int y = 0; y < sy; y++) {
+            for (int x = 0; x < sx; x++) { put(mem, c.offset(x, y, 0), barrier); put(mem, c.offset(x, y, sz - 1), barrier); }
+            for (int z = 0; z < sz; z++) { put(mem, c.offset(0, y, z), barrier); put(mem, c.offset(sx - 1, y, z), barrier); }
+        }
+    }
+
+    private static void put(ServerLevel mem, BlockPos q, BlockState st) {
+        if (mem.getBlockState(q).isAir()) mem.setBlock(q, st, 2);
     }
 
     /** Where a player stands in the column at {@code at}: the arena's floor, the lowest solid block with room over it (never a wall's top). */
