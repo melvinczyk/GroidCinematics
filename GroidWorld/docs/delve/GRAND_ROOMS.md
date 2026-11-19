@@ -242,3 +242,13 @@ Buried Pyramid, Necropolis Steps and Field Hollow Deep gained colonnades and san
 `make_flow_arenas.py` entrances are flat and mirrored (`mirrored()`: four daises with pillars, lamp posts at the doors, no random patches, no terrace);
 `delve_kit.Room.door` is 3 wide x 4 high (lintel at +5). Only generated rooms got it (entrances, guardian, courts, bosses); the saved ports keep 3 high.
 Door-to-floor audit (2026-11-18): in every set, doorway floor == interior floor in the saved rooms, so no systematic one-block offset there.
+
+## 0.297.0: loot pools, garrisons, secrets
+
+- **Loot pool** (`Cave.spot`, `tools/grand_secrets.py`): each grand room carries 16+ hand-placed `spot` markers besides its authored `find`s (about 22 candidates). `Delve.hoardSpots`
+  picks six to eight each run (12+ apart where it can), rolls their tiers (two rare, one special, uncommon, common), hides about 40% till you come near. Spots pay double Fragments;
+  taking all of them raises the hoard (major: boon, vault gear and a relic pick).
+- **Garrison** (`Delve.garrison`): a grand room is entered full of foes: four to eight packs of three posted across the ground, two elites, all asleep on their posts until you come
+  within 24 blocks. Each foe pays Fragments.
+- **Secrets**: a vault (hidden chamber behind a body-wide crack in a terrace) in most rooms, a crypt (a chamber sunk four under the floor, stair down, bier and candles, two secret spots)
+  in every room, a second lair each. Re-run: `python tools/make_grand_caverns.py <rooms>` then `room_meta.py`. `fallout_crater` and the Dwemer/Draugr rooms are untouched.
