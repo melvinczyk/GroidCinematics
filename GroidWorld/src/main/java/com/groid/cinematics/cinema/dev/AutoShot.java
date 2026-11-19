@@ -94,6 +94,7 @@ public final class AutoShot {
         modes("memory_test", true, MemoryShots::planDelvePick, "delvepick");
         modes("memory_test", true, MemoryShots::planDelveFight, "delvefight");
         modes("memory_test", true, MemoryShots::planDelveFoes, "delvefoes");
+        modes("memory_test", true, MemoryShots::planSignatures, "signatures");
         modes("memory_test", true, MemoryShots::planKinFight, "kinfight");
         modes("memory_test", true, MemoryShots::planDelveSmith, "delvesmith");
         modes("memory_test", true, SkillHoldShots::plan, "delveskills");
