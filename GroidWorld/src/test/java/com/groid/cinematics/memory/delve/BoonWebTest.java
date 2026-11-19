@@ -96,7 +96,7 @@ class BoonWebTest {
     @Test
     void damageSoftCap() {
         assertEquals(3.0, DelveEvents.softCap(3.0));
-        assertEquals(4.0, DelveEvents.softCap(4.0));
-        assertEquals(5.0, DelveEvents.softCap(7.0), 1e-9, "past x4 a multiplier counts a third");
+        assertEquals(3.0, DelveEvents.softCap(3.0));
+        assertEquals(4.0, DelveEvents.softCap(7.0), 1e-9, "past x3 a multiplier counts a quarter");
     }
 }

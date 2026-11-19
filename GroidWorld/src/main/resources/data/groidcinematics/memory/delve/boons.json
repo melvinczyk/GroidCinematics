@@ -2385,6 +2385,288 @@
     }
    ],
    "unlock": "mastery_summoner_1"
+  },
+  {
+   "id": "padded_coat",
+   "name": "Padded Coat",
+   "family": "Guard",
+   "rarity": "common",
+   "max": 3,
+   "desc": "Take -4% damage",
+   "fx": [
+    {
+     "t": "taken_mult",
+     "v": -0.04
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "brace",
+   "name": "Brace",
+   "family": "Guard",
+   "rarity": "common",
+   "max": 2,
+   "desc": "Struck: 2 shield (every 5 s)",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "hurt",
+     "act": "absorb",
+     "v": 2,
+     "cd": 100
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "immovable",
+   "name": "Immovable",
+   "family": "Guard",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Hard to knock back, +2 armor",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.knockback_resistance",
+     "op": "add",
+     "v": 0.4
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 2
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "hard_lessons",
+   "name": "Hard Lessons",
+   "family": "Guard",
+   "rarity": "rare",
+   "max": 2,
+   "desc": "Take -7%, -5% attack speed",
+   "fx": [
+    {
+     "t": "taken_mult",
+     "v": -0.07
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": -0.05
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "reprisal_plate",
+   "name": "Reprisal Plate",
+   "family": "Guard",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Reflect 25%, take -5%",
+   "fx": [
+    {
+     "t": "thorns",
+     "v": 0.25
+    },
+    {
+     "t": "taken_mult",
+     "v": -0.05
+    }
+   ],
+   "tags": [
+    "guard"
+   ]
+  },
+  {
+   "id": "bastion_oath",
+   "name": "Bastion Oath",
+   "family": "Guard",
+   "rarity": "legendary",
+   "max": 1,
+   "unlock": "fallen",
+   "desc": "+6 armor, take -20%, reflect 30%; -15% speed, -10% damage",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.armor",
+     "op": "add",
+     "v": 6
+    },
+    {
+     "t": "taken_mult",
+     "v": -0.2
+    },
+    {
+     "t": "thorns",
+     "v": 0.3
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": -0.15
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": -0.1
+    }
+   ],
+   "tags": [
+    "guard",
+    "heavy"
+   ]
+  },
+  {
+   "id": "lunge",
+   "name": "Lunge",
+   "family": "Step",
+   "rarity": "common",
+   "max": 2,
+   "desc": "+25% to unhurt foes",
+   "fx": [
+    {
+     "t": "first_strike",
+     "v": 0.25
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "nimble_hands",
+   "name": "Nimble Hands",
+   "family": "Step",
+   "rarity": "common",
+   "max": 2,
+   "desc": "+6% attack speed",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": 0.06
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "tailwind",
+   "name": "Tailwind",
+   "family": "Step",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Fights start with Speed II (10 s)",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "room_start",
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:speed",
+     "dur": 200,
+     "amp": 1
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "chase",
+   "name": "Chase",
+   "family": "Step",
+   "rarity": "rare",
+   "max": 1,
+   "desc": "Kills give Haste",
+   "fx": [
+    {
+     "t": "proc",
+     "on": "kill",
+     "act": "effect",
+     "v": 0,
+     "effect": "minecraft:haste",
+     "dur": 60,
+     "amp": 1,
+     "cd": 60
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "evasion",
+   "name": "Evasion",
+   "family": "Step",
+   "rarity": "epic",
+   "max": 1,
+   "desc": "When hit, 25%: Speed IV; take -5%",
+   "fx": [
+    {
+     "t": "hurt_effect",
+     "effect": "minecraft:speed",
+     "dur": 20,
+     "amp": 3,
+     "chance": 0.25
+    },
+    {
+     "t": "taken_mult",
+     "v": -0.05
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
+  },
+  {
+   "id": "phantom_stride",
+   "name": "Phantom Stride",
+   "family": "Step",
+   "rarity": "legendary",
+   "max": 1,
+   "unlock": "fallen",
+   "desc": "+25% speed, +15% attack speed; take +25%",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.movement_speed",
+     "op": "multiply_base",
+     "v": 0.25
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": 0.15
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.25
+    }
+   ],
+   "tags": [
+    "fast"
+   ]
   }
  ],
  "curses": [

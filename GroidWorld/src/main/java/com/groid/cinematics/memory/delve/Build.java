@@ -287,7 +287,11 @@ public final class Build {
             }
             i++;
         }
+        lifesteal = Math.min(lifesteal, LIFESTEAL_CAP);                                         // boons sum to 63% at every stack: capped (docs/delve/PROGRESSION.md F3)
     }
+
+    /** Most of a blow's damage a run can heal back with life steal, all boons, curios and talents together. */
+    public static final double LIFESTEAL_CAP = 0.25;
 
     private void attr(ServerPlayer p, String id, String op, double v, String key) {
         Attribute a = ForgeRegistries.ATTRIBUTES.getValue(new ResourceLocation(id));
