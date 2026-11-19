@@ -116,16 +116,20 @@ public final class Classes {
         return out;
     }
 
-    /** Clears the run kit and gives {@code c}'s. Only run items are touched: the Journal already holds the player's own. */
+    /** NBT flag on every stack a class kit hands out: a class change takes back exactly these, never the run's own gear. */
+    public static final String KIT_TAG = "groid_kit";
+
+    /** Takes the previous kit back and gives {@code c}'s. Only kit stacks are touched (gear picks, shop buys, boon items and the rest of the run's gear stay). */
     public static void equip(ServerPlayer p, Cls c) {
         equip(p, c, "");
     }
 
     /** As above; {@code sig}: a namespaced item id to carry as the signature weapon instead of the kit's (the armory), "" the kit's. */
     public static void equip(ServerPlayer p, Cls c, String sig) {
-        p.getInventory().clearContent();
+        takeKit(p);
+        var inv = p.getInventory();
         for (Map.Entry<String, String> e : c.armour().entrySet()) {
-            ItemStack s = stack(e.getValue());
+            ItemStack s = kit(stack(e.getValue()));
             if (s.isEmpty()) continue;
             EquipmentSlot slot = switch (e.getKey()) {
                 case "head" -> EquipmentSlot.HEAD;
@@ -134,21 +138,50 @@ public final class Classes {
                 case "feet" -> EquipmentSlot.FEET;
                 default -> EquipmentSlot.OFFHAND;
             };
-            p.setItemSlot(slot, s);
+            if (p.getItemBySlot(slot).isEmpty()) p.setItemSlot(slot, s);                    // a piece the run already found in that slot stays; the kit's goes to the pack
+            else give(p, s);
         }
-        int slot = 0;
         boolean first = true;
         for (String i : c.items()) {
-            ItemStack s = stack(first && !sig.isEmpty() ? sig : i);
+            ItemStack s = kit(stack(first && !sig.isEmpty() ? sig : i));
+            if (s.isEmpty() && first && !sig.isEmpty()) s = kit(stack(i));                  // an armory weapon whose mod is gone: the kit's own, never an empty first slot
             first = false;
-            if (!s.isEmpty() && slot < 9) p.getInventory().setItem(slot++, s);
+            if (!s.isEmpty()) give(p, s);
         }
-        p.getInventory().selected = 0;
+        inv.selected = 0;
         for (String k : c.curios()) {                                                   // real accessories, worn from the start: their tags count for synergies
-            ItemStack s = stack(k);
-            if (!s.isEmpty() && !CurioPool.equip(p, s)) p.getInventory().add(s);
+            ItemStack s = kit(stack(k));
+            if (!s.isEmpty() && !CurioPool.equip(p, s)) give(p, s);
         }
         p.inventoryMenu.broadcastChanges();
+    }
+
+    private static ItemStack kit(ItemStack s) {
+        if (!s.isEmpty()) s.getOrCreateTag().putBoolean(KIT_TAG, true);
+        return s;
+    }
+
+    private static boolean isKit(ItemStack s) {
+        return !s.isEmpty() && s.hasTag() && s.getTag().getBoolean(KIT_TAG);
+    }
+
+    /** Hotbar first (so the signature weapon sits in slot 1 on a fresh run), then the rest of the pack, then at the player's feet: never lost. */
+    private static void give(ServerPlayer p, ItemStack s) {
+        var inv = p.getInventory();
+        for (int i = 0; i < 9; i++) {
+            if (inv.getItem(i).isEmpty()) {
+                inv.setItem(i, s);
+                return;
+            }
+        }
+        if (!inv.add(s)) p.drop(s, false);
+    }
+
+    /** Removes the stacks a kit gave (inventory, armour, offhand, worn curios). */
+    static void takeKit(ServerPlayer p) {
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) if (isKit(inv.getItem(i))) inv.setItem(i, ItemStack.EMPTY);
+        CurioPool.removeKit(p);
     }
 
     /** The default signature weapon's id (no count). */

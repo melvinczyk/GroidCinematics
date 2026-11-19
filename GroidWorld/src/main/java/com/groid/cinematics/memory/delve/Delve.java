@@ -230,6 +230,7 @@ public final class Delve {
         r.add("nemesis", nemeses);
         for (int i = 0; i <= pact; i++) r.add("nemesis.pact." + i, nemeses);
         r.add("bounties", bounties);
+        r.add(Talents.XP + (build.cls == null ? Classes.WARRIOR : build.cls.base()), (spoils == null ? 0 : spoils.echoes(pact)) + 10 * Math.max(1, floorNo + 1) + (end == Spoils.End.WON ? 30 : 0));          // the class's XP (talents)
         r.add("reactions", reactions);
         if (end == Spoils.End.WOKE) r.add("wakes", 1);
         if (end == Spoils.End.WON) {
@@ -445,6 +446,7 @@ public final class Delve {
             Remembrance.Unlock need = null;
             for (Remembrance.Unlock x : Remembrance.unlocks()) if (x.id().equals(u.needs())) need = x;
             o.addProperty("needs", need == null ? "" : need.name());
+            o.addProperty("needsId", u.needs());
             o.addProperty("state", mem.has(u.id()) ? 2 : mem.canBuy(u) ? 1 : 0);
             un.add(o);
         }
@@ -492,7 +494,67 @@ public final class Delve {
         com.google.gson.JsonArray h = new com.google.gson.JsonArray();
         for (String line : mem.history) h.add(line);
         v.add("history", h);
+        v.add("classes", classesView());
+        Classes.Cls now = Classes.of(mem.cls);
+        v.addProperty("cls", now == null ? Classes.WARRIOR : now.base());
+        v.addProperty("late", floorNo > 0 || clearedHere > 0);                                                // talents are chosen at the door only
         CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), new CineNetwork.OpenRemembrance(v.toString()));
+    }
+
+    /** The Classes tab: every base class with its rank, points and talent paths (docs/delve/UPGRADES.md). */
+    private com.google.gson.JsonArray classesView() {
+        com.google.gson.JsonArray out = new com.google.gson.JsonArray();
+        for (Classes.Cls c : Classes.all()) {
+            if (!c.parent().isEmpty()) continue;
+            com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+            o.addProperty("id", c.id());
+            o.addProperty("name", c.name());
+            o.addProperty("icon", c.icon());
+            o.addProperty("desc", c.desc());
+            o.addProperty("lean", c.lean());
+            boolean open = c.unlock().isEmpty() || mem.has(c.unlock());
+            o.addProperty("open", open);
+            for (Remembrance.Unlock u : Remembrance.unlocks()) if (u.id().equals(c.unlock())) {
+                o.addProperty("unlock", u.id());
+                o.addProperty("cost", u.cost());
+                o.addProperty("canBuy", mem.canBuy(u));
+            }
+            int xp = Talents.xp(mem, c.id()), rank = Talents.rank(xp);
+            o.addProperty("xp", xp);
+            o.addProperty("rank", rank);
+            o.addProperty("from", rank == 0 ? 0 : Talents.xpFor(rank));
+            o.addProperty("to", rank >= Talents.maxRank() ? -1 : Talents.xpFor(rank + 1));
+            o.addProperty("points", Talents.points(mem, c.id()));
+            o.addProperty("spent", Talents.spent(mem, c.id()));
+            com.google.gson.JsonArray vs = new com.google.gson.JsonArray();
+            for (Classes.Cls x : Classes.all()) if (x.parent().equals(c.id())) vs.add(x.name());
+            o.add("variants", vs);
+            com.google.gson.JsonArray paths = new com.google.gson.JsonArray();
+            for (String path : Talents.paths(c.id())) {
+                com.google.gson.JsonObject po = new com.google.gson.JsonObject();
+                po.addProperty("name", path);
+                com.google.gson.JsonArray ns = new com.google.gson.JsonArray();
+                for (Talents.Talent t : Talents.of(c)) {
+                    if (!t.path().equals(path)) continue;
+                    com.google.gson.JsonObject n = new com.google.gson.JsonObject();
+                    String why = Talents.why(mem, t);
+                    n.addProperty("id", t.key());
+                    n.addProperty("name", t.name());
+                    n.addProperty("desc", t.desc());
+                    n.addProperty("tier", t.tier());
+                    n.addProperty("cost", t.cost());
+                    n.addProperty("icon", t.icon());
+                    n.addProperty("state", mem.has(t.key()) ? 2 : why.isEmpty() ? 1 : 0);
+                    n.addProperty("why", why);
+                    ns.add(n);
+                }
+                po.add("nodes", ns);
+                paths.add(po);
+            }
+            o.add("paths", paths);
+            out.add(o);
+        }
+        return out;
     }
 
     private static String reactionText(String name) {
@@ -507,6 +569,10 @@ public final class Delve {
 
     /** From the Remembrance screen: buy {@code id}; the screen is sent again. */
     public void buy(ServerPlayer p, String id) {
+        if (id.startsWith("tal_") || id.startsWith("respec_")) {
+            talent(p, id);
+            return;
+        }
         for (Remembrance.Unlock u : Remembrance.unlocks()) {
             if (!u.id().equals(id)) continue;
             if (mem.buy(u)) {
@@ -517,6 +583,34 @@ public final class Delve {
                 if (u.id().startsWith("class_") && floorNo == 0 && clearedHere == 0) {
                     Classes.Cls c = Classes.of(u.id().substring(6));
                 }
+            }
+        }
+        remembrance(p);
+    }
+
+    /** A talent bought or a class respecced from the screen. Only before the first room is cleared: a build is chosen at the door, never in the middle of a fight. */
+    private void talent(ServerPlayer p, String id) {
+        if (floorNo > 0 || clearedHere > 0) {
+            say(p, "Too late");
+            remembrance(p);
+            return;
+        }
+        if (id.startsWith("respec_")) {
+            String cls = id.substring(7);
+            if (Talents.respec(mem, cls) > 0) {
+                build.unlocked.removeIf(k -> k.startsWith("tal_") && Talents.of(k.substring(4)) != null && Talents.of(k.substring(4)).cls().equals(cls));
+                Remembrance.changed(p.server);
+                build.apply(p);
+                level.playSound(null, p.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, .8f, 1.3f);
+            }
+        } else {
+            Talents.Talent t = Talents.of(id.substring(4));
+            if (t != null && Talents.buy(mem, t)) {
+                build.unlocked.add(t.key());
+                Remembrance.changed(p.server);
+                build.apply(p);
+                level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1.2f);
+                say(p, t.name());
             }
         }
         remembrance(p);

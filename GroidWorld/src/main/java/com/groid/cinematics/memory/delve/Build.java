@@ -210,6 +210,11 @@ public final class Build {
         for (Boon c : curses) fx(p, c, 1);
         if (cls != null) fx(p, cls.passive(), 1);
         if (cls != null && cls.mastery() != null && unlocked.contains("mastery_" + cls.base() + "_2")) fx(p, cls.mastery(), 1);
+        if (cls != null) for (Talents.Talent t : Talents.of(cls)) if (unlocked.contains(t.key())) fx(p, t.boon(), 1);          // the class's talents (docs/delve/UPGRADES.md)
+        for (Upgrades.Line l : Upgrades.LINES) {                                                          // ranked Hall upgrades
+            int n = Upgrades.rank(unlocked, l.id());
+            if (n > 0) attr(p, l.attr(), l.op(), l.per() * n, "hall_" + l.id());
+        }
         if (oath != null) fx(p, oath.passive(), 1);
         if (vitality > 0) attr(p, "minecraft:generic.max_health", "add", 2.0 * vitality, "vitality");
         p.setHealth(Math.min(p.getHealth(), p.getMaxHealth()));

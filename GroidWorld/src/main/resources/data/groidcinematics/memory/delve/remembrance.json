@@ -241,6 +241,137 @@
    "cost": 130,
    "desc": "Scrolls call allies; strong when surrounded",
    "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "hardy_1",
+   "name": "Vitality I",
+   "path": "Vitality",
+   "cost": 40,
+   "desc": "+2 health (rank 1 of 4)",
+   "icon": "minecraft:golden_apple"
+  },
+  {
+   "id": "hardy_2",
+   "name": "Vitality II",
+   "path": "Vitality",
+   "cost": 80,
+   "desc": "+2 health (rank 2 of 4)",
+   "icon": "minecraft:golden_apple",
+   "needs": "hardy_1"
+  },
+  {
+   "id": "hardy_3",
+   "name": "Vitality III",
+   "path": "Vitality",
+   "cost": 140,
+   "desc": "+2 health (rank 3 of 4)",
+   "icon": "minecraft:golden_apple",
+   "needs": "hardy_2"
+  },
+  {
+   "id": "hardy_4",
+   "name": "Vitality IV",
+   "path": "Vitality",
+   "cost": 220,
+   "desc": "+2 health (rank 4 of 4)",
+   "icon": "minecraft:golden_apple",
+   "needs": "hardy_3"
+  },
+  {
+   "id": "edge_1",
+   "name": "Might I",
+   "path": "Might",
+   "cost": 50,
+   "desc": "+2% damage (rank 1 of 4)",
+   "icon": "minecraft:iron_sword"
+  },
+  {
+   "id": "edge_2",
+   "name": "Might II",
+   "path": "Might",
+   "cost": 100,
+   "desc": "+2% damage (rank 2 of 4)",
+   "icon": "minecraft:iron_sword",
+   "needs": "edge_1"
+  },
+  {
+   "id": "edge_3",
+   "name": "Might III",
+   "path": "Might",
+   "cost": 170,
+   "desc": "+2% damage (rank 3 of 4)",
+   "icon": "minecraft:iron_sword",
+   "needs": "edge_2"
+  },
+  {
+   "id": "edge_4",
+   "name": "Might IV",
+   "path": "Might",
+   "cost": 260,
+   "desc": "+2% damage (rank 4 of 4)",
+   "icon": "minecraft:iron_sword",
+   "needs": "edge_3"
+  },
+  {
+   "id": "swift_1",
+   "name": "Haste I",
+   "path": "Haste",
+   "cost": 40,
+   "desc": "+2% speed (rank 1 of 3)",
+   "icon": "minecraft:feather"
+  },
+  {
+   "id": "swift_2",
+   "name": "Haste II",
+   "path": "Haste",
+   "cost": 90,
+   "desc": "+2% speed (rank 2 of 3)",
+   "icon": "minecraft:feather",
+   "needs": "swift_1"
+  },
+  {
+   "id": "swift_3",
+   "name": "Haste III",
+   "path": "Haste",
+   "cost": 160,
+   "desc": "+2% speed (rank 3 of 3)",
+   "icon": "minecraft:feather",
+   "needs": "swift_2"
+  },
+  {
+   "id": "resolve_1",
+   "name": "Resolve I",
+   "path": "Armor",
+   "cost": 40,
+   "desc": "+1 armor (rank 1 of 4)",
+   "icon": "minecraft:iron_chestplate"
+  },
+  {
+   "id": "resolve_2",
+   "name": "Resolve II",
+   "path": "Armor",
+   "cost": 80,
+   "desc": "+1 armor (rank 2 of 4)",
+   "icon": "minecraft:iron_chestplate",
+   "needs": "resolve_1"
+  },
+  {
+   "id": "resolve_3",
+   "name": "Resolve III",
+   "path": "Armor",
+   "cost": 140,
+   "desc": "+1 armor (rank 3 of 4)",
+   "icon": "minecraft:iron_chestplate",
+   "needs": "resolve_2"
+  },
+  {
+   "id": "resolve_4",
+   "name": "Resolve IV",
+   "path": "Armor",
+   "cost": 220,
+   "desc": "+1 armor (rank 4 of 4)",
+   "icon": "minecraft:iron_chestplate",
+   "needs": "resolve_3"
   }
  ]
 }
