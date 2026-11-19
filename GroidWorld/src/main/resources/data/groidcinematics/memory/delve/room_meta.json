@@ -5151,7 +5151,7 @@
 "clear": 10,
 "d": 95,
 "doors": 4,
-"floor": 7539,
+"floor": 7557,
 "h": 52,
 "head": 31,
 "sx": 75,
@@ -8091,7 +8091,7 @@
 "clear": 17,
 "d": 103,
 "doors": 4,
-"floor": 8907,
+"floor": 8924,
 "h": 52,
 "head": 4,
 "sx": 13,
@@ -8484,15 +8484,15 @@
 "w": 12
 },
 "groidcinematics:tomb/delve/necropolis_steps": {
-"clear": 17,
+"clear": 16,
 "d": 97,
 "doors": 4,
-"floor": 7854,
+"floor": 7849,
 "h": 58,
-"head": 4,
-"sx": 72,
+"head": 6,
+"sx": 71,
 "sy": 25,
-"sz": 14,
+"sz": 13,
 "w": 99
 },
 "groidcinematics:tomb/delve/obelisk_court": {

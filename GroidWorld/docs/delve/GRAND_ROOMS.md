@@ -232,3 +232,7 @@ wrongly cut in 0.290.0 and is back.
 
 `sunken_nave` (Archaion), `horn_court` (Asterion), `smelter_gallery` (Copper), `rime_hall` (Frozen), `warders_court` (Stone Labyrinth): every set now has two or
 more big rooms. Refined: towers in ossuary_hollow and acid_sump, extra loot spots in bull_pit and glacier_gorge.
+
+## 0.293.0
+
+Buried Pyramid, Necropolis Steps and Field Hollow Deep gained colonnades and sandstone/galena towers. Blackreach (Dwemer) is owner-approved: do not touch it.
