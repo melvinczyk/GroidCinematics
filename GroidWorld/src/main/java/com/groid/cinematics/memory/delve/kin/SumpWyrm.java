@@ -47,13 +47,13 @@ public class SumpWyrm extends Kin {
 
     private static final String SW = "block_factorys_bosses:";
 
-    private SoundEvent bite() { return snd(SoundEvents.RAVAGER_ATTACK, SW + "sandworm_bite"); }
-    private SoundEvent screech() { return snd(SoundEvents.RAVAGER_ROAR, SW + "sandworm_screech", "alexscaves:tremorzilla_roar"); }
-    private SoundEvent spit() { return snd(SoundEvents.LLAMA_SPIT, SW + "sandworm_poison_spit", "alexscaves:acid_burn"); }
-    private SoundEvent diveSnd() { return snd(SoundEvents.SAND_BREAK, SW + "sandworm_in", "alexscaves:acid_submerge"); }
-    private SoundEvent emergeSnd() { return snd(SoundEvents.GENERIC_EXPLODE, SW + "sandworm_out", "alexscaves:acid_unsubmerge"); }
-    private SoundEvent impact() { return snd(SoundEvents.GENERIC_EXPLODE, SW + "sandworm_knocked", "alexscaves:tremorzilla_stomp"); }
-    private SoundEvent charge() { return snd(SoundEvents.RAVAGER_STUNNED, "alexscaves:acid_idle"); }
+    private SoundEvent bite() { return snd(SoundEvents.RAVAGER_ATTACK, SW + "entity.sandworm.bite", SW + "sandworm.bite"); }
+    private SoundEvent screech() { return snd(SoundEvents.RAVAGER_ROAR, SW + "entity.sandworm.screech", SW + "sandworm.screech", "alexscaves:tremorzilla_roar"); }
+    private SoundEvent spit() { return snd(SoundEvents.LLAMA_SPIT, SW + "entity.sandworm.poison_spit", SW + "sandworm.poison_spit", "alexscaves:acid_burn"); }
+    private SoundEvent diveSnd() { return snd(SoundEvents.SAND_BREAK, SW + "entity.sandworm.dive_long", SW + "sandworm.dive_long", "alexscaves:acid_submerge"); }
+    private SoundEvent emergeSnd() { return snd(SoundEvents.GENERIC_EXPLODE, SW + "entity.sandworm.emerge", SW + "sandworm.emerge", "alexscaves:acid_unsubmerge"); }
+    private SoundEvent impact() { return snd(SoundEvents.GENERIC_EXPLODE, SW + "entity.sandworm.impact", SW + "sandworm.impact", "alexscaves:tremorzilla_stomp"); }
+    private SoundEvent charge() { return snd(SoundEvents.RAVAGER_STUNNED, SW + "entity.sandworm.charge", SW + "sandworm.charge", "alexscaves:acid_idle"); }
 
     private boolean burrowed() {
         String d = doing();
@@ -84,7 +84,7 @@ public class SumpWyrm extends Kin {
             }
         });
         // ---- the burrow: dive, tunnel (untouchable, a trail and a marked break-out), emerge
-        move("dive", P + "dive", 40, 140, 4, 40, 12, true, e -> true, (tg, t) -> {
+        move("dive", P + "dive", 40, 260, 5, 40, 6, true, e -> true, (tg, t) -> {
             if (t == 2) sound(diveSnd(), 2.0f, 0.9f);
             if (t < 30) particles(new BlockParticleOption(ParticleTypes.BLOCK, level().getBlockState(blockPosition().below())), position(), 6, 1.2, 0.1);
         }, "tunnel");
@@ -214,16 +214,16 @@ public class SumpWyrm extends Kin {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return snd(SoundEvents.RAVAGER_AMBIENT, SW + "sandworm_ambient", "alexscaves:gammaroach_idle");
+        return snd(SoundEvents.RAVAGER_AMBIENT, SW + "entity.sandworm.ambient", SW + "sandworm.ambient", "alexscaves:gammaroach_idle");
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource src) {
-        return snd(SoundEvents.RAVAGER_HURT, SW + "sandworm_hurt", "alexscaves:gammaroach_hurt");
+        return snd(SoundEvents.RAVAGER_HURT, SW + "entity.sandworm.hurt", SW + "sandworm.hurt", "alexscaves:gammaroach_hurt");
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return snd(SoundEvents.RAVAGER_DEATH, SW + "sandworm_death", "alexscaves:tremorzilla_death");
+        return snd(SoundEvents.RAVAGER_DEATH, SW + "entity.sandworm.death", SW + "sandworm.death", "alexscaves:tremorzilla_death");
     }
 }
