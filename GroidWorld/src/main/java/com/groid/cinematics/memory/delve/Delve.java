@@ -108,6 +108,12 @@ public final class Delve {
     private final RandomSource rnd;
     private final UUID player;
     private Theme theme;
+    /** The Descent this run plays (1-3; docs/delve/PROGRESSION.md 4.1): it sets the floor count. */
+    private int descent = 1;
+    /** A dungeon chosen before {@link #start} (the Atlas or a dev command), or null: the Portal picks. */
+    @Nullable
+    private String chosenSet;
+    private final List<String> unlocked = new ArrayList<>();
     private final Director director = new Director();
     private final Build build = new Build();
     private final List<Ped> peds = new ArrayList<>();
@@ -237,6 +243,8 @@ public final class Delve {
             r.add("clears", 1);
             r.add("clears.class." + (build.cls == null ? Classes.WARRIOR : build.cls.base()), 1);          // a variant earns its class's mastery
             r.add("clears.theme." + theme.id(), 1);
+            unlocked.clear();
+            unlocked.addAll(Descents.record(DelveData.tree(), r, theme.id(), descent, true, Descents.keeperRun(Descents.node(DelveData.tree(), theme.id()), descent)));
             for (int i = 0; i <= pact; i++) r.add("clears.pact." + i, 1);
             if (build.curses.size() >= 3) r.add("cursed_clears", 1);
             if (build.curses.size() >= 5) r.add("cursed5_clears", 1);
@@ -355,6 +363,52 @@ public final class Delve {
         return !DelveData.themes().isEmpty();
     }
 
+    /** Chooses the dungeon and its Descent before {@link #start}; the caller has checked that the player may (the Atlas) or does not care (dev). */
+    public void dungeon(String set, int descent) {
+        chosenSet = set;
+        this.descent = Math.max(1, Math.min(Descents.MAX, descent));
+    }
+
+    public int descent() {
+        return descent;
+    }
+
+    /** The floors of this run: its dungeon's table for its Descent. */
+    public int floors() {
+        return Descents.floors(theme == null ? null : Descents.node(DelveData.tree(), theme.id()), descent);
+    }
+
+    /** What the last {@link #tally} opened, for the player's message. */
+    public List<String> unlocked() {
+        return unlocked;
+    }
+
+    /**
+     * Which dungeon and Descent: a keyed orb's set; else the one chosen; else (the Portal) a random one from every dungeon the player has open, 60% of the weight on
+     * the ones not yet beaten, played at the highest Descent opened (docs/delve/PROGRESSION.md 4.2). With none open (their mods are not here) the random pick stands.
+     */
+    private void resolveDungeon() {
+        Theme base = theme;
+        List<Descents.Node> tree = DelveData.tree();
+        if (facet == Facet.KEYED) {
+            for (Theme t : DelveData.themes()) if (t.id().equals(keyedSet)) base = t;
+        } else if (chosenSet != null) {
+            for (Theme t : DelveData.themes()) if (t.id().equals(chosenSet)) base = t;
+        } else if (System.getProperty("groidcine.delvetheme") == null) {
+            List<String> owned = new ArrayList<>();
+            for (Theme t : DelveData.themes()) if (Descents.open(tree, mem, t.id())) owned.add(t.id());
+            String set = Descents.portalPick(owned, mem, rnd);
+            if (set != null) {
+                for (Theme t : DelveData.themes()) if (t.id().equals(set)) base = t;
+                descent = Math.max(1, Descents.highest(tree, mem, set));
+            }
+        }
+        Descents.Node n = base == null ? null : Descents.node(tree, base.id());
+        if (n != null) descent = Math.min(descent, n.maxDescent());
+        director.power = n == null ? 1 : n.power();
+        theme = base == null ? null : base.forDescent(descent);
+    }
+
     /** The set this run roams (the dev tools put one room of it in alone). */
     public Theme theme() {
         return theme;
@@ -364,9 +418,10 @@ public final class Delve {
 
     /** Builds the first floor and puts {@code p} at its entrance. */
     public void start(ServerPlayer p) {
-        if (facet == Facet.KEYED) for (Theme t : DelveData.themes()) if (t.id().equals(keyedSet)) theme = t;
         if (theme == null) throw new IllegalStateException("no delve room set is installed");
         mem = Remembrance.of(p.server, p.getUUID());
+        resolveDungeon();
+        GroidCinematics.LOG.info("[delve] dungeon {} Descent {} ({} floors)", theme.id(), descent, floors());
         build.unlocked.addAll(mem.owned);
         Classes.Cls cls = Classes.of(mem.cls);
         if (cls != null && !Classes.open(mem.owned).contains(cls)) cls = Classes.of(Classes.WARRIOR);
@@ -1016,7 +1071,7 @@ public final class Delve {
         if (floor != null) floor.clear();
         int size = theme.rooms() + route.extra() + floorNo;
         boolean sureNemesis = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
-        floor = Floor.build(level, theme, o, Flow.script(theme.flow(), size, floorNo, floorNo > 0 || rnd.nextBoolean(), floorNo > 0 && (sureNemesis || rnd.nextInt(2) == 0), rnd), floorNo == Plan.FLOORS - 1, rnd);
+        floor = Floor.build(level, theme, o, Flow.script(theme.flow(), size, floorNo, floorNo > 0 || rnd.nextBoolean(), floorNo > 0 && (sureNemesis || rnd.nextInt(2) == 0), rnd), floorNo == floors() - 1, rnd);
         if (floor == null) throw new IllegalStateException("the floor could not be laid out");
         plan();
         if (life != null) life.clear();
@@ -1073,7 +1128,7 @@ public final class Delve {
                 facet == Facet.RELIQUARY || build.oath != null && build.oath.relics(), facet == Facet.MERCANTILE, !nemesisFoe ? 0 : sure ? 2 : 1);
         int[] spine = new int[n];
         for (Floor.Chamber c : floor.rooms) spine[c.idx] = c.at.order;
-        List<Plan.Part> parts = Plan.assign(floorNo, allowed, dead, dist, spine, route, mods, rnd);
+        List<Plan.Part> parts = Plan.assign(floorNo, floors(), allowed, dead, dist, spine, route, mods, rnd);
         boolean trial = false;
         for (Floor.Chamber c : floor.rooms) {
             Plan.Part part = parts.get(c.idx);
@@ -1112,7 +1167,7 @@ public final class Delve {
     }
 
     private boolean hard() {
-        return tier == OrbTier.ESOTERIC || pact >= 6;
+        return descent >= 2 || pact >= 6;                                                       // the Descent and the Pact make a run hard, not the orb tier (docs/delve/PROGRESSION.md 4.4)
     }
 
     /** The orb's trial boss for a fallback fight, never Mythic (tier 5), tier 4 only in a hard run; null when the orb has none it may use. */
@@ -1849,7 +1904,7 @@ public final class Delve {
 
     /** After the guardian's boon: the ways down, on pedestals in its room. */
     private void routes(ServerPlayer p, Floor.Chamber c) {
-        List<Plan.Route> rs = Plan.routes(floorNo, perk("cartographer"), rnd);
+        List<Plan.Route> rs = Plan.routes(floorNo, floors(), perk("cartographer"), rnd);
         int g = ++groups;
         List<BlockPos> spots = spots(c, rs.size() + 1);
         int bank = spoils.paid(Spoils.End.WOKE, pact, unquiet);
@@ -2874,7 +2929,7 @@ public final class Delve {
             Floor.Chamber c = fighting != null ? fighting : last;
             int boons = 0;
             for (int n : build.stacks.values()) boons += n;
-            m = new CineNetwork.DelveHud(true, theme.name() + (life == null || life.tally().isEmpty() ? "" : " · " + life.tally()), c == null ? "" : fight != null && c == fighting ? fight.label() : c.kind.label, c != null && c.mutator != null ? c.mutator.label : "", floorNo + 1, Plan.FLOORS, fragments, f[1], quota(), f[0],
+            m = new CineNetwork.DelveHud(true, theme.name() + (life == null || life.tally().isEmpty() ? "" : " · " + life.tally()), c == null ? "" : fight != null && c == fighting ? fight.label() : c.kind.label, c != null && c.mutator != null ? c.mutator.label : "", floorNo + 1, floors(), fragments, f[1], quota(), f[0],
                     fight == null ? 0 : fight.alive(), boons, build.curses.size(), gateOpen, state != State.ROAM, theme.id());
         }
         if (!m.equals(lastHud)) {

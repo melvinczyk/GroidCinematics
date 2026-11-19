@@ -57,12 +57,14 @@ final class Director {
     /** The run's orb: its tier and where it was found (docs/delve/ROGUELIKE.md): the foes' boost. */
     com.groid.cinematics.memory.OrbTier orbTier;
     int foundBlocks;
+    /** The dungeon's power in the tree (Descents): 1.00 for a root. */
+    double power = 1;
 
     int pactLevel;
 
     /** The orb's rating and the Pact as health and damage multipliers on every foe (docs/delve/ROGUELIKE.md). */
     Rating.Boost boost() {
-        return Rating.boost(orbTier, foundBlocks, pactLevel);
+        return Rating.boost(orbTier, foundBlocks, pactLevel).scaled(power);
     }
     /** Guardians' extra trait at Pact 10, and the Dread's pressure: each hunter owed adds to the next fight's budget. */
     int guardianBonus;

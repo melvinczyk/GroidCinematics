@@ -338,3 +338,15 @@ Built as one reusable **structure template** (`memory/pedestal`) per gallery sto
 - The hub layout plan (section 10).
 
 **Not built** (each its own branch; order in section 8): measured boss health and fight lengths, Descents and floor counts, the tree, attuned dungeons, the Portal, the Atlas screen, the hub rebuild, per-dungeon Zaevorath, Endless, Influences, the material recipes (blocked on the pack), the meta budget pass, ranged weapons (blocked on the pack), the calibration playtest (nothing here has been played).
+
+## 12. Status (0.310.0): the data model and run logic (first branch, no hub art)
+
+**Built and tested** (`DescentTest`, `EconomySimTest.payoutGrowsWithTheDescent`, `NormTest.orbTierAndDungeonPowerBoostFoes`):
+- `themes.json`: per dungeon `opens_from`, `power` (1.00 / 1.15 / 1.30, the tree of 4.2 as proposed, accepted by the owner) and `descents` (floors and the boss ladder of each Descent; Draugr and Dwemer stop at Descent 2, 6.3); per room an optional `descent` (default 1; `Theme.forDescent` drops rooms of a later Descent). No room carries one yet.
+- `Descents` (pure): the tree, `open`, `attuned` (the Descent 1 keystone was killed), `mastered`, `highest`, `record`, `unlock` (dev) and `portalPick`. The player's `Remembrance.Record` counters `cleared.<set>.<descent>`, `keeper.<set>`, `endless.<set>` hold everything; nothing else persists.
+- `Plan.FLOORS` is gone: `Plan.floors(descent)` (3 / 4 / 5, or the dungeon's own table) and `Plan.assign` / `Plan.routes` take the run's floor count; `Delve.floors()` feeds the HUD and the floor build.
+- A run starts through `Delve.resolveDungeon`: a keyed orb's set, else the one chosen (`Delve.dungeon`, used by the dev command and later the Atlas), else the **Portal**: random among the open dungeons, 60% weight on the unbeaten, played at the **highest Descent opened** (owner's answer to open question 9). A win records the clear; the first Descent 1 clear attunes the dungeon, opens its children and Descent 2, and a message names what opened. Until Zaevorath exists, the last boss of a Descent whose ladder ends in `keeper` (Descent 3) stands in for him and masters the dungeon.
+- Orb tier foes x1.0 / 1.1 / 1.2 in `Rating.Boost` (`Rating.tierFoes`), the dungeon `power` scales it (`Boost.scaled`), and `Delve.hard()` no longer reads the orb tier: it is `Descent >= 2 || Pact >= 6`. `headlinerRun` still reads the Esoteric tier (headliner work is branch 6).
+- Dev: `/groid memory dungeon list | unlock <set|all> [descent] | enter <tier> <set> [descent]`.
+
+**Not done here**: the curve per Descent (6.1: foe numbers are still `floor x 6 + cleared`; only `power` and the orb tier scale them), Descent 2's extra rooms and the floor 4 boss pick (data holds the ladder, the encounter picker does not read it), Aspects by Descent, Zaevorath, Endless runs (only the `endless.<set>` record and `Descents.endless`), the Atlas screen, Pact reframing (4.5), a Portal block in the hub. Nothing was played in game.

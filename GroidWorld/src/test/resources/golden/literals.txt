@@ -1,4 +1,4 @@
-1072	
+1074	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -163,6 +163,7 @@
 1	 (of the altar at 
 1	 (or similar)
 1	 (ours)
+1	 (parents attuned).
 1	 (player %.1f from centre, half-width %.1f, jaws at %.1f)
 1	 (ready in 
 1	 (rewards x
@@ -219,6 +220,7 @@
 1	 60 
 1	 70 0
 1	 96
+1	 <- 
 4	 <- '
 1	 = 
 9	 > 
@@ -523,6 +525,7 @@
 1	 is all yours.
 1	 is already capped
 1	 is already capped; find it in the list below
+1	 is attuned
 1	 is brought below half.
 1	 is close. Two of you, one of me. I like these odds.
 1	 is dead, and we have time to talk about how long that took. Later.
@@ -663,6 +666,7 @@
 1	 online, none near you.
 1	 online. Near you: 
 1	 open
+2	 opens
 1	 or better) and right-click the altar.
 1	 or its variants earns XP, won or lost.
 1	 orb or better.
@@ -691,6 +695,7 @@
 1	 points (you have 
 1	 points left; 
 1	 pools
+1	 power 
 1	 pts
 1	 putBack=
 1	 questions in 
@@ -791,6 +796,7 @@
 1	 timers already. Say 'cancel my timers' first, or wait for one to go off.
 1	 timers.
 7	 to 
+1	 to Descent 
 1	 to a stack)
 1	 to get 
 1	 to go
@@ -1175,6 +1181,7 @@
 1	+=
 39	,
 96	, 
+1	, Descent 
 2	, IN BLOCKS
 1	, Paladin third (untouched) 
 1	, a player's 50 took 
@@ -1200,6 +1207,7 @@
 1	, dummy player 
 1	, effects 
 1	, enchanted
+1	, endless 
 1	, error=
 1	, fighting 
 1	, food 
@@ -1217,6 +1225,7 @@
 1	, last 
 1	, last hit 
 1	, level set
+1	, mastered
 1	, moved 
 1	, next=
 1	, null mobs 
@@ -1306,7 +1315,7 @@
 1	-8
 1	-=
 2	->
-174	.
+175	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -1481,7 +1490,7 @@
 2	.xXo.
 1	.xo
 1	.zip
-51	/
+52	/
 1	/8
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
@@ -1823,7 +1832,7 @@
 1	9sweep_mad
 1	9x5
 34	:
-49	: 
+50	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: \\"
@@ -3170,6 +3179,7 @@
 3	DelugeBeneathHeavensCooldown
 1	Depth bias
 2	Descending
+1	Descent 
 2	Desert
 1	Desiccated
 3	DestinationX
@@ -3361,6 +3371,7 @@
 1	Ender Dragon   NEW RECORD
 1	Ender Dragon. Set false to accept only the vanilla dragon and the list
 1	Enderman
+1	Endless opens
 1	EndorahBindingTag
 1	Endure
 1	Endure 
@@ -5549,6 +5560,8 @@
 2	No structure 
 2	No such boss
 1	No such boss in the caps
+1	No such dungeon.
+1	No such dungeon. See /groid memory dungeon list.
 1	No such move
 1	No such move, or no one in range of him.
 1	No such roamer.
@@ -7463,6 +7476,7 @@
 1	Unlock
 1	Unlock the class first
 3	UnlockTime
+1	Unlocked 
 2	UnlockedImmediate
 2	Unlocks
 1	Unquiet: harder, double rewards
@@ -8385,6 +8399,7 @@
 1	[delve] curio pool: {} items from the mods that are loaded
 1	[delve] dev boss: {} in {} (headliner run {})
 1	[delve] door {} of room {} ({}) at {} is wrong ({})
+1	[delve] dungeon {} Descent {} ({} floors)
 1	[delve] floor of {} has {} rooms that cannot be walked to; building another (try {})
 1	[delve] floor of {} rooms ({}): {} doors joined, {} sealed, {} wrong
 1	[delve] floor {} of {}: {} rooms ({})
@@ -9339,7 +9354,7 @@
 2	alexsmobs:void_worm
 7	alive
 1	alive 
-21	all
+23	all
 1	all alone
 1	all six orbs are tagged hidden from recipe viewers (JEI, EMI, REI)
 1	all that and a piece of gear
@@ -10391,6 +10406,7 @@
 1	attributesetter/entity/
 31	attributeslib
 3	attrs
+1	attuned
 1	audioCtx
 1	audit
 1	audit/
@@ -12442,6 +12458,7 @@
 1	clear waypoint
 1	clear_ice
 1	cleared and home
+1	cleared.
 1	clearing_corpses
 1	clears
 1	clears.class.
@@ -13381,10 +13398,12 @@
 1	des_twotex_e
 30	desc
 1	descend
+6	descent
 1	descent over
 3	descent_dive
 3	descent_rise
 3	descent_slam
+2	descents
 2	desert
 1	despair_shield
 3	despawn
@@ -13878,6 +13897,7 @@
 1	dune
 1	dune_sentinel
 1	dung_beetle
+1	dungeon
 1	dungeon_guardian
 9	dungeonnowloading
 1	dungeonnowloading:ballista_golem
@@ -14314,6 +14334,7 @@
 1	endersent
 2	endersurge
 2	endgargoylefirebean
+1	endless.
 1	endmagmaassault
 1	endorah
 1	endorah_body
@@ -14358,7 +14379,7 @@
 1	ent <id>                  one entity in full (attributes, effects, tags, NBT size)
 1	ent_creak
 1	ent_groan
-1	enter
+2	enter
 1	enter_second_phase
 4	entered
 1	entertain me
@@ -15306,6 +15327,7 @@
 1	flood,breach,tail_slap,spawn
 6	floor
 2	floor 
+1	floors
 1	flop
 2	flow
 1	flow_
@@ -16620,7 +16642,7 @@
 1	groidcine.autoshotgui
 5	groidcine.debug
 1	groidcine.delvesteps
-2	groidcine.delvetheme
+3	groidcine.delvetheme
 1	groidcine.delvetier
 1	groidcine.densonly
 1	groidcine.duelnew
@@ -18153,7 +18175,7 @@
 2	icicle
 19	icon
 2	icons
-94	id
+95	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -18802,7 +18824,8 @@
 1	keep picking up for me again
 1	keep this spot
 3	keep_
-1	keeper
+2	keeper
+1	keeper.
 1	keeprooms
 1	keeps
 1	kek
@@ -19194,6 +19217,7 @@
 3	labyrinth_vine
 1	lacerating
 2	lad
+2	ladder
 1	ladderCalledThing
 1	ladderLord
 1	lag
@@ -19767,7 +19791,7 @@
 1	linux-
 1	linux-x86-64
 1	lisp
-4	list
+5	list
 1	list bosses i beaten
 1	list my bosses
 1	list waypoints
@@ -19794,7 +19818,7 @@
 2	lockX
 2	lockY
 2	lockZ
-2	locked
+3	locked
 1	locker
 1	locomotion
 2	lod
@@ -22109,7 +22133,7 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-21	open
+22	open
 1	open, sections 
 1	open: an Ancient Apotheosis boss killed by a player drops an orb (
 1	open: far chests hold an Artifact orb (
@@ -22124,6 +22148,7 @@
 1	opening_real
 1	opens
 1	opens 
+2	opens_from
 1	operation
 1	opinion
 1	opposing_force:dicer
@@ -22685,7 +22710,7 @@
 4	pour
 1	pours
 1	pow
-1	power
+3	power
 1	power 
 2	power.groidcinematics.
 1	power.groidcinematics.full_set
@@ -24046,7 +24071,7 @@
 3	server
 1	server_scripts
 1	servus_colossus
-10	set
+16	set
 1	set a timer
 1	set a waypoint
 1	set an alarm
@@ -26767,8 +26792,8 @@
 1	them all
 1	them up
 1	them.
-2	themes
-1	themes.json
+4	themes
+2	themes.json
 7	then
 2	then 
 1	then its own moves (dives, breath, stomps, meteors, latching onto pillars), warded crystals opened at the pillars' sigils, and crystals that regrow. Off: the vanilla fight.
@@ -26868,7 +26893,7 @@
 2	tidy
 1	tidy's
 1	tie dee
-24	tier
+27	tier
 2	tier.
 1	tier1
 1	tier2
@@ -27585,7 +27610,7 @@
 1	unknown function 
 3	unleash
 1	unloaded
-5	unlock
+6	unlock
 3	unlocked
 2	unlockedWithKey
 6	unlocks

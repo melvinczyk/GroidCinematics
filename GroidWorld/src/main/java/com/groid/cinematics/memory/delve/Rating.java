@@ -49,7 +49,19 @@ public final class Rating {
 
     /** The orb's rating and the Pact on top of the delve's own depth ramp: health and damage multipliers for every foe. Auto Leveling has no say in the memory realm. */
     public static Boost boost(OrbTier tier, int blocks, int pact) {
-        return boost(tier == null ? 0 : of(tier, blocks), pact);
+        Boost b = boost(tier == null ? 0 : of(tier, blocks), pact);
+        double f = tierFoes(tier);
+        return new Boost(b.hp() * f, b.dmg() * f);
+    }
+
+    /** What the orb's tier does to foes (docs/delve/PROGRESSION.md 4.4): Artifact x1.0, Heirloom x1.1, Esoteric x1.2, health and damage. It is a risk, not a gate. */
+    public static double tierFoes(OrbTier tier) {
+        return tier == null ? 1 : tierFoes(tier.ordinal());
+    }
+
+    /** As above by rank: 0 Artifact, 1 Heirloom, 2 Esoteric ({@code OrbTier.ordinal()}). */
+    static double tierFoes(int rank) {
+        return 1 + 0.1 * Math.max(0, Math.min(2, rank));
     }
 
     static Boost boost(int rating, int pact) {
@@ -59,5 +71,10 @@ public final class Rating {
     /** Health and damage multipliers ({@link #boost}). */
     public record Boost(double hp, double dmg) {
         public static final Boost NONE = new Boost(1, 1);
+
+        /** Both multipliers times {@code power}: a dungeon deeper in the tree starts harder (Descents). */
+        public Boost scaled(double power) {
+            return power == 1 ? this : new Boost(hp * power, dmg * power);
+        }
     }
 }

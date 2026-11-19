@@ -153,6 +153,8 @@ public final class MemoryRealm {
             if (!own) Journal.strip(p);
             if (what == Kind.DELVE) {
                 run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
+                Object[] next = NEXT_DUNGEON.remove(p.getUUID());
+                if (next != null) run.delve.dungeon((String) next[0], (Integer) next[1]);
                 run.pact = pact;
                 run.found = orb.isEmpty() ? 0 : com.groid.cinematics.memory.delve.Rating.found(orb);
                 run.delve.rating(run.found);
@@ -185,6 +187,13 @@ public final class MemoryRealm {
         RUNS.put(p.getUUID(), run);
         p.displayClientMessage(Component.literal(unquiet ? "An Unquiet run." : "The run begins."), true);
         return true;
+    }
+
+    /** Dev: the dungeon and Descent the player's next delve is built in (consumed by {@link #enter}). */
+    private static final Map<UUID, Object[]> NEXT_DUNGEON = new HashMap<>();
+
+    public static void nextDungeon(UUID player, String set, int descent) {
+        NEXT_DUNGEON.put(player, new Object[]{set, descent});
     }
 
     private static boolean no(ServerPlayer p, String why) {
@@ -273,6 +282,7 @@ public final class MemoryRealm {
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         rec.log(run.delve.theme().name() + "|" + run.delve.className() + "|" + run.pact + "|" + end + "|" + run.delve.floorReached() + "|" + paid + "|" + echoes + "|" + run.delve.boonsHeld());
         run.delve.tally(rec, end);
+        for (String news : run.delve.unlocked()) p.sendSystemMessage(Component.literal(news).withStyle(net.minecraft.ChatFormatting.GOLD));
         List<com.groid.cinematics.memory.delve.Deeds.Deed> deeds = com.groid.cinematics.memory.delve.Deeds.settle(rec);
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         List<ItemStack> payout = new ArrayList<>();

@@ -19,7 +19,7 @@ class PlanTest {
     @Test void floorRulesHold() {
         for (long seed = 0; seed < 400; seed++) {
             RandomSource rnd = RandomSource.create(seed);
-            for (int floor = 0; floor < Plan.FLOORS; floor++) {
+            for (int floor = 0; floor < Plan.floors(1); floor++) {
                 int n = 6 + rnd.nextInt(9);
                 List<List<RoomKind>> allowed = new ArrayList<>();
                 boolean[] dead = new boolean[n];
@@ -29,11 +29,11 @@ class PlanTest {
                     dist[i] = i < 2 ? i : 1 + rnd.nextInt(5);
                     allowed.add(i < 2 ? List.of() : dead[i] ? QUIET : FIGHT);
                 }
-                Plan.Route route = Plan.routes(floor, rnd).get(rnd.nextInt(2));
-                List<Plan.Part> parts = Plan.assign(floor, allowed, dead, dist, route, rnd);
+                Plan.Route route = Plan.routes(floor, Plan.floors(1), rnd).get(rnd.nextInt(2));
+                List<Plan.Part> parts = Plan.assign(floor, Plan.floors(1), allowed, dead, dist, route, rnd);
                 assertEquals(n, parts.size());
                 assertEquals(RoomKind.START, parts.get(0).kind());
-                assertEquals(floor == Plan.FLOORS - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN, parts.get(1).kind(), "seed " + seed);
+                assertEquals(floor == Plan.floors(1) - 1 ? RoomKind.BOSS : RoomKind.GUARDIAN, parts.get(1).kind(), "seed " + seed);
                 int fights = 0;
                 for (int i = 2; i < n; i++) {
                     Plan.Part p = parts.get(i);
@@ -54,11 +54,11 @@ class PlanTest {
     /** Every cleared floor offers a plain way down and a perilous one with a mutator, and before the last a deep stair. */
     @Test void routesOfferAChoice() {
         for (long seed = 0; seed < 200; seed++) {
-            List<Plan.Route> r = Plan.routes((int) (seed % 3), RandomSource.create(seed));
+            List<Plan.Route> r = Plan.routes((int) (seed % 3), Plan.floors(1), RandomSource.create(seed));
             int floor = (int) (seed % 3);
             assertTrue(r.size() >= 2 && r.size() <= 4);
             assertTrue(r.get(0).mutator() == null && r.get(1).mutator() != null && r.get(1).rich());
-            assertEquals(floor < Plan.FLOORS - 1, r.stream().anyMatch(Plan.Route::deep), "the deep stair is offered before the last floor only");
+            assertEquals(floor < Plan.floors(1) - 1, r.stream().anyMatch(Plan.Route::deep), "the deep stair is offered before the last floor only");
         }
     }
 

@@ -29,6 +29,16 @@ public final class MemoryCommands {
                             return b.buildFuture();
                         }).executes(c -> enter(c.getSource(), tier(c.getSource(), StringArgumentType.getString(c, "tier")), false, kind(StringArgumentType.getString(c, "kind"))))
                                 .then(Commands.argument("unquiet", BoolArgumentType.bool()).executes(c -> enter(c.getSource(), tier(c.getSource(), StringArgumentType.getString(c, "tier")), BoolArgumentType.getBool(c, "unquiet"), kind(StringArgumentType.getString(c, "kind"))))))))
+                .then(Commands.literal("dungeon")
+                        .then(Commands.literal("list").executes(c -> dungeonList(c.getSource())))
+                        .then(Commands.literal("unlock").then(Commands.argument("set", StringArgumentType.word()).suggests((c, b) -> dungeonSets(b))
+                                .executes(c -> dungeonUnlock(c.getSource(), StringArgumentType.getString(c, "set"), 1))
+                                .then(Commands.argument("descent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, com.groid.cinematics.memory.delve.Descents.MAX))
+                                        .executes(c -> dungeonUnlock(c.getSource(), StringArgumentType.getString(c, "set"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "descent"))))))
+                        .then(Commands.literal("enter").then(Commands.argument("tier", StringArgumentType.word()).then(Commands.argument("set", StringArgumentType.word()).suggests((c, b) -> dungeonSets(b))
+                                .executes(c -> dungeonEnter(c.getSource(), StringArgumentType.getString(c, "tier"), StringArgumentType.getString(c, "set"), 1))
+                                .then(Commands.argument("descent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, com.groid.cinematics.memory.delve.Descents.MAX))
+                                        .executes(c -> dungeonEnter(c.getSource(), StringArgumentType.getString(c, "tier"), StringArgumentType.getString(c, "set"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "descent"))))))))
                 .then(Commands.literal("delve")
                         .then(Commands.literal("next").executes(c -> delve(c.getSource(), d -> d.advance(c.getSource().getPlayer()), "Advanced.")))
                         .then(Commands.literal("rooms").executes(c -> {
@@ -217,6 +227,52 @@ public final class MemoryCommands {
 
     private static MemoryRealm.Kind kind(String id) {
         return id.equals("labyrinth") ? MemoryRealm.Kind.LABYRINTH : id.equals("delve") ? MemoryRealm.Kind.DELVE : MemoryRealm.Kind.TRIAL;
+    }
+
+    private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> dungeonSets(com.mojang.brigadier.suggestion.SuggestionsBuilder b) {
+        b.suggest("all");
+        for (var n : com.groid.cinematics.memory.delve.Descents.tree()) b.suggest(n.id());
+        return b.buildFuture();
+    }
+
+    /** {@code dungeon list}: for each dungeon, whether it is open, attuned, its highest Descent, mastered, and the Endless best. */
+    private static int dungeonList(CommandSourceStack s) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = s.getPlayerOrException();
+        var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
+        var tree = com.groid.cinematics.memory.delve.Descents.tree();
+        for (var n : tree) {
+            boolean open = com.groid.cinematics.memory.delve.Descents.open(tree, rec, n.id());
+            s.sendSuccess(() -> Component.literal(n.id() + (n.parent() == null ? "" : " <- " + n.parent()) + " power " + n.power() + ": " + (!open ? "locked" : com.groid.cinematics.memory.delve.Descents.attuned(rec, n.id()) ? "attuned" : "open")
+                    + ", Descent " + com.groid.cinematics.memory.delve.Descents.highest(tree, rec, n.id()) + "/" + n.maxDescent()
+                    + (com.groid.cinematics.memory.delve.Descents.mastered(rec, n.id()) ? ", mastered" : "") + ", endless " + rec.count(com.groid.cinematics.memory.delve.Descents.endlessKey(n.id()))), false);
+        }
+        return 1;
+    }
+
+    private static int dungeonUnlock(CommandSourceStack s, String set, int descent) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = s.getPlayerOrException();
+        var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
+        var tree = com.groid.cinematics.memory.delve.Descents.tree();
+        if (set.equals("all")) for (var n : tree) com.groid.cinematics.memory.delve.Descents.unlock(tree, rec, n.id(), descent);
+        else if (com.groid.cinematics.memory.delve.Descents.node(tree, set) == null) {
+            s.sendFailure(Component.literal("No such dungeon. See /groid memory dungeon list."));
+            return 0;
+        } else com.groid.cinematics.memory.delve.Descents.unlock(tree, rec, set, descent);
+        com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
+        s.sendSuccess(() -> Component.literal("Unlocked " + set + " to Descent " + descent + " (parents attuned)."), false);
+        return 1;
+    }
+
+    private static int dungeonEnter(CommandSourceStack s, String tier, String set, int descent) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        OrbTier t = tier(s, tier);
+        if (t == null) return 0;
+        if (com.groid.cinematics.memory.delve.Descents.node(com.groid.cinematics.memory.delve.Descents.tree(), set) == null) {
+            s.sendFailure(Component.literal("No such dungeon."));
+            return 0;
+        }
+        ServerPlayer p = s.getPlayerOrException();
+        MemoryRealm.nextDungeon(p.getUUID(), set, descent);
+        return MemoryRealm.enter(p, t, false, true, MemoryRealm.Kind.DELVE) ? 1 : 0;
     }
 
     private static int enter(CommandSourceStack s, OrbTier t, boolean unquiet, MemoryRealm.Kind kind) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
