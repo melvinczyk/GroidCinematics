@@ -226,3 +226,21 @@ rock fell; cave dressing in `magnetic_dress_all.py`. In-game shots still owed. N
 **0.307.0 / 0.308.0**: Archaion (Parade Ground, Stelae Hall, Catacomb Crossing, Keep Gate, Silent Vault; it has no boss files) and Asterion (Bull Ring, Thread Hall, Minos Garden,
 Labyrinth Gate, Hall of Horns; no boss files) by hand, scripts `tools/rooms/archaion_*.py`, `asterion_*.py`. Draugr: only `flow_court` (the Moot Ring) is done; `draugr_kit.py` is
 written. Next: the rest of Draugr (court_b, court_c, entrance, guardian, boss), then Dwemer, Copper, Sanctum, Tomb; then every set's non-arena rooms; in-game shots owed for all.
+
+## 9. Redo of the other session's arenas (2026-11-19)
+
+The owner did not like a parallel session's hand pass over 33 arena files (Frozen except the Exercise Yard; Toxic, Magnetic, Archaion,
+Asterion; Draugr's flow_court): bookshelves set into outer walls, flat brick boxes, no story. Each is being rebuilt again by this method,
+from the room's template before that pass (`git show 07d331048:<path>` keeps the jigsaws). Each rebuild's script is kept in
+`tools/hand_builds/<set>_<room>.py` so the coordinates chosen are on record. Done: Frozen flow_court_b (Question Hall), flow_court_c
+(Frozen Cistern: a pillared cistern whose lake froze, a fallen pillar in drums, a well chain to a frozen bucket, the north inlet frozen
+mid-fall, the glacier through the east wall). Then the rest of Frozen: flow_entrance (Intake Hall: four gates under a cross vault, the warders' counter round a caged fire, a
+corner for each step of intake: holding pen, shackling bench and anvil, the wash with a frozen trough, confiscated belongings under a
+cracked vault), flow_guardian (Wardens' Hall: a tall nave on two arcades with low aisles, the warden's seat on a one-step dais with
+caged braziers, one chandelier hanging and one fallen, the armoury aisle, the long-table aisle crushed by the glacier), flow_boss
+(Frozen Chapel: a vaulted nave, an apse up one step whose window the glacier came through as a frozen cascade onto the altar, pews
+only at the back, a fallen vault bay, graves in the west aisle, confessionals and a toppled saint in the east), boss_arena/_b (the
+Binding Hall: a domed round hall, twelve piers whose chains held one prisoner to a centre post, the post split and the chains
+snapped, two piers torn down, the glacier at the north-west with the guard frozen in it; _b mirrored, a quarter of the dome down).
+The dome's ring of stairs takes the game's corner shapes (`H.stair_shape`) so the bends join. Left: Toxic, Magnetic, Archaion,
+Asterion, Draugr flow_court.
