@@ -168,7 +168,7 @@ and the jungle breaking in through every room):
 |---|---|---|
 | `flow_court` | **the Exercise Yard** (miniboss) | a prison yard under the glacier: cells in the east and west walls behind black-steel fronts (three torn open, the north-east ones filled by the glacier with a prisoner's skull in the ice), bunks and what each prisoner left; stone-pillar piers and cornices; the vault split at the north-east and a frozen fall of packed and blue ice down the corner onto an iced pool, icicles, snow drifted in the corners; a shackle line of posts with chains strung between and bones at its feet; a guard post by the south gate (desk, stool, barrels, lantern), black-steel-caged soul fires, soul lanterns from the vault |
 
-In progress (scratch, not installed): Frozen `flow_court_b` as **the Question Hall** (interrogation hall: three booths on the north side with
+Built 0.303.0: Frozen `flow_court_b` as **the Question Hall** (three booths N with chair, rack and ice-crept cell; keeper's desk, frozen records and a glacier tongue S; dais with the accused's chair, hanging cages, a burst cage, a drain grate) and `flow_court_c` as **the Frozen Cistern** (ice lake with a stone causeway cross and ledge ring, pillar rows and transverse ribs, objects frozen in the ice, the glacier through the east wall, a ceiling fall NE; one in-game shot still owed). Earlier plan for the Question Hall, kept for the record (interrogation hall: three booths on the north side with
 chained chairs, tables and caged fires, done; still to build: iron cages hung over the nave on chains with one fallen and burst, the
 glacier tongue through the south-west wall, the warders' frozen records in the south-east, a drain grate, light, spawns). Restart it
 from the template if the scratch copy is gone.
@@ -200,7 +200,7 @@ during each room's audit, checking that the corner the game makes is the one the
 | set | arenas rebuilt | rest audited |
 |---|---|---|
 | Stone Labyrinth | flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena, boss_arena_b (8 of 8) | 0 of ~60 ours (wrd_/epic_ ported) |
-| Frozen | flow_court (1 of 8) | 0 |
+| Frozen | flow_court (Exercise Yard), flow_court_b (Question Hall), flow_court_c (Frozen Cistern) (3 of 8) | 0 |
 | Archaion, Asterion, Toxic, Tomb, Copper, Magnetic, Sanctum, Dwemer, Draugr | 0 | 0 |
 
 Not merged into `master` yet: the Stone Labyrinth batch is the first to merge once built and checked in game.
