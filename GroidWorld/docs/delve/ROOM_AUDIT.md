@@ -172,6 +172,14 @@ In progress (scratch, not installed): Frozen `flow_court_b` as **the Question Ha
 chained chairs, tables and caged fires, done; still to build: iron cages hung over the nave on chains with one fallen and burst, the
 glacier tongue through the south-west wall, the warders' frozen records in the south-east, a drain grate, light, spawns). Restart it
 from the template if the scratch copy is gone.
+Planned rest of the Question Hall (worked out 2026-11-19, not built): corbels (upside-down stairs) at y=6 over the six booth shackle
+chains (they end open at y=5, z=3); pilasters on the south wall at x=7,13,21,27 and beside both doors (z=14, z=20); stone_pillar ribs at
+y=11 (axis x along z=10 and z=24, axis z along x=7,13,21,27); hanging cages (iron bars ring, iron trapdoor floor and lid, chain to the
+ceiling) at (10,z14) bottom y=6, (17,z20) bottom y=5, (26,z15) bottom y=7; the fallen cage burst on the floor near (23,z26) under its
+broken chain; the glacier tongue through the SW corner (x3-9, z25-31: packed/blue ice clumps, snow, fallen bricks, icicles, engulfing
+pillar (7,z24)'s base); the frozen records in the SE bay (bookshelves x22-26 on z31 and on the east wall, desk, lectern, book piles,
+ice crust); a 2x2 drain grate (iron trapdoor half=top) at x16-17, z21-22 over mud; soul lanterns hung under the ribs at z=17; spawn
+markers at y=2 like the Exercise Yard.
 
 ## 7. Ideas already worked out for the next arenas
 

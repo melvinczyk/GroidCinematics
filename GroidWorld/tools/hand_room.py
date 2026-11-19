@@ -184,6 +184,28 @@ NEEDS_FLOOR = ("candle", "pressure_plate", "carpet", "button", "sea_pickle", "ra
                "ingot_pile", "skull", "decorated_pot", "redstone_wire", "snow", "fern", "sapling", "mushroom", "dead_bush", "azalea")
 NOT_FLOOR = ("wall_torch", "wall_head", "wall_skull", "wall_banner", "ladder", "vine", "lichen", "hanging", "_wall_rack", "wall_platform", "leaves")
 CONNECT = ("fence", "_wall", "_pane", "iron_bars")
+VEC = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
+CCW = {"north": "west", "west": "south", "south": "east", "east": "north"}
+OPP = {"north": "south", "south": "north", "east": "west", "west": "east"}
+
+
+def stair_shape(E, x, y, z):
+    """The shape the game itself gives a stair at (x, y, z) from its neighbours (StairBlock.getStairsShape, 1.20.1). Rooms are placed
+    with no shape updates, so a stair whose written shape differs from this shows as a wrong corner or a straight piece in a bend."""
+    def st(p):
+        n, pr = E.R.b.get(p, ("minecraft:air", {}))
+        return pr if n.endswith("_stairs") else None
+    me = st((x, y, z)); f = me["facing"]; h = me.get("half", "bottom")
+    def free(d):                      # canTakeShape: the cell that side is not a stair facing and halved like this one
+        o = st((x + VEC[d][0], y, z + VEC[d][1]))
+        return o is None or o["facing"] != f or o.get("half", "bottom") != h
+    a = st((x + VEC[f][0], y, z + VEC[f][1]))
+    if a and a.get("half", "bottom") == h and a["facing"] not in (f, OPP[f]) and free(OPP[a["facing"]]):
+        return "outer_left" if a["facing"] == CCW[f] else "outer_right"
+    b = st((x - VEC[f][0], y, z - VEC[f][1]))
+    if b and b.get("half", "bottom") == h and b["facing"] not in (f, OPP[f]) and free(b["facing"]):
+        return "inner_left" if b["facing"] == CCW[f] else "inner_right"
+    return "straight"
 
 
 def lint(path):
@@ -198,6 +220,9 @@ def lint(path):
         if y > 0 and any(k in b for k in NEEDS_FLOOR) and not b.endswith("_block") and not any(k in b for k in NOT_FLOOR) and g(x, y - 1, z) in AIRS:
             out["floats: " + b].append((x, y, z))
         if b.endswith("pressure_plate"): out["pressure plate"].append((x, y, z))
+        if b.endswith("_stairs") and "facing" in pr:
+            want = stair_shape(E, x, y, z)
+            if pr.get("shape", "straight") != want: out["stair shape (has -> game makes)"].append((x, y, z, pr.get("shape", "straight"), want))
         if any(k in b for k in CONNECT) and not b.endswith(("wall_torch", "wall_banner", "wall_rack", "wall_platform")):
             for d, (dx, dz) in (("north", (0, -1)), ("south", (0, 1)), ("east", (1, 0)), ("west", (-1, 0))):
                 st = pr.get(d)
