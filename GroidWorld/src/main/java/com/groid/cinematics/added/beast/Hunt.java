@@ -253,8 +253,7 @@ public final class Hunt {
             wake(level, mob, s, by);
         }
         p.theme().hit(level, mob, s, spec, zone, dealt, event.getSource());
-        // a limb, wing or tail whose wounds run out breaks, whether or not its layout gives it a break share (BeastParts breaks the rest itself)
-        if (idx >= 0 && spec.breakAt() <= 0 && kind(spec.name()) != Kind.BODY && !bp.broken(spec) && s.wound[idx] >= pool(mob, spec)) bp.forceBreak(spec);
+        // a limb, wing or tail breaks only on a full rupture meter (BeastParts.fillRupture), not when its wounds run out
         byte after = idx < 0 ? 0 : partState(mob, bp, idx, s);
         float max = stanceMax(mob, s);
         if (s.stance >= max && s.act != Act.STAGGER && s.act != Act.DOWN && s.act != Act.GETUP) {

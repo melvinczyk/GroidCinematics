@@ -1,0 +1,176 @@
+package com.groid.cinematics.added.beast;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.groid.cinematics.GroidCinematics;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SmithingTemplateItem;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/**
+ * GROID: what a beast pays (docs/proposals/ENDGAME_REWARDS.md sections 8 to 11). The table is {@code data/groidcinematics/beast_loot.json}, keyed by entity id:
+ * <ul>
+ * <li><b>Every kill</b> by a player pays the beast's <b>element gem</b> (an Apotheosis gem of the Fallen fork's {@code element/<name>}; purity by a roll, a
+ * calamity's unique gem instead) and, for a calamity, its <b>smithing template</b>, always (as a boss's does). A lesser beast pays no gem.</li>
+ * <li>A <b>part</b> drops only when it is broken (the rupture meter, {@link BeastParts#fillRupture}), to the player who broke it: one {@code beast_part} item
+ * naming the beast and the part. Never on a plain kill.</li>
+ * </ul>
+ * Gems are built from the tags 7.3.5 reads ({@code gem}, {@code affix_data.rarity}) and skipped when Apotheosis is not installed.
+ */
+public final class BeastLoot {
+    private BeastLoot() {}
+
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
+    public static final RegistryObject<Item> PART = ITEMS.register("beast_part", () -> new PartItem(new Item.Properties().rarity(Rarity.RARE)));
+    private static final Map<String, RegistryObject<Item>> TEMPLATES = new LinkedHashMap<>();
+    private static final Map<ResourceLocation, Entry> TABLE = new LinkedHashMap<>();
+    private static final String[] RARITY = {"epic", "mythic", "ancient"};
+    private static final float[] PURITY = {0.60F, 0.30F, 0.10F};   // placeholder odds, epic / mythic / ancient
+
+    /** cls: lesser, beast or calamity. gem: an element name, or (calamity) a unique gem id. template: a calamity's template id, else null. */
+    record Entry(String cls, String element, String gem, String template) {}
+
+    public static void init(IEventBus modBus) {
+        try (InputStream in = BeastLoot.class.getResourceAsStream("/data/groidcinematics/beast_loot.json")) {
+            JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            for (var e : root.getAsJsonObject("beasts").entrySet()) {
+                JsonObject o = e.getValue().getAsJsonObject();
+                String t = o.has("template") ? o.get("template").getAsString() : null;
+                TABLE.put(new ResourceLocation(GroidCinematics.MOD_ID, e.getKey()),
+                        new Entry(o.get("class").getAsString(), o.has("element") ? o.get("element").getAsString() : null, o.has("gem") ? o.get("gem").getAsString() : null, t));
+                if (t != null && !TEMPLATES.containsKey(t)) TEMPLATES.put(t, ITEMS.register(t + "_upgrade_smithing_template", () -> template(t)));
+            }
+        } catch (Exception ex) {
+            GroidCinematics.LOG.error("beast_loot.json unreadable: no beast drops", ex);
+        }
+        ITEMS.register(modBus);
+        modBus.addListener(BeastLoot::tab);
+        MinecraftForge.EVENT_BUS.register(BeastLoot.class);
+    }
+
+    private static SmithingTemplateItem template(String id) {
+        String key = "item.groidcinematics." + id + "_upgrade";
+        List<ResourceLocation> base = new ArrayList<>();
+        for (ArmorItem.Type type : ArmorItem.Type.values()) base.add(new ResourceLocation("item/empty_armor_slot_" + type.getName()));
+        return new SmithingTemplateItem(
+                Component.translatable("item.groidcinematics.calamity_upgrade.applies_to").withStyle(ChatFormatting.BLUE),
+                Component.translatable("item.groidcinematics.calamity_upgrade.ingredients").withStyle(ChatFormatting.BLUE),
+                Component.translatable(key).withStyle(ChatFormatting.GRAY),
+                Component.translatable("item.groidcinematics.calamity_upgrade.base_slot"),
+                Component.translatable("item.groidcinematics.calamity_upgrade.additions_slot"),
+                base, List.of(new ResourceLocation("item/empty_slot_amethyst_shard")));
+    }
+
+    private static void tab(BuildCreativeModeTabContentsEvent e) {
+        if (e.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
+        TEMPLATES.values().forEach(e::accept);
+    }
+
+    // ------------------------------------------------------------------------------------------------------------------------ parts
+
+    /** A part broke (server): it drops into the breaker's hands. No part for a body break, an unknown beast, or a break no player made. */
+    static void partBroken(Mob mob, String part, Entity by) {
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+        if (!(by instanceof ServerPlayer player) || id == null || !TABLE.containsKey(id) || Hunt.kind(part) == Hunt.Kind.BODY) return;
+        ItemStack s = new ItemStack(PART.get());
+        CompoundTag t = s.getOrCreateTag();
+        t.putString("beast", id.toString());
+        t.putString("part", part);
+        t.putString("class", TABLE.get(id).cls());
+        ItemHandlerHelper.giveItemToPlayer(player, s);
+        player.displayClientMessage(Component.translatable("beast_part.broke", PartItem.name(s)).withStyle(ChatFormatting.GOLD), true);
+    }
+
+    /** The part item: one item, named from its tags ("Zinogre Left Foreleg"). */
+    public static final class PartItem extends Item {
+        public PartItem(Properties p) {
+            super(p);
+        }
+
+        static Component name(ItemStack s) {
+            CompoundTag t = s.getTag();
+            if (t == null || !t.contains("beast")) return Component.translatable("item.groidcinematics.beast_part");
+            ResourceLocation id = new ResourceLocation(t.getString("beast"));
+            var type = ForgeRegistries.ENTITY_TYPES.getValue(id);
+            Component beast = type == null ? Component.literal(id.getPath()) : type.getDescription();
+            String part = t.getString("part").replace('_', ' ');
+            return Component.translatable("item.groidcinematics.beast_part.named", beast, Component.literal(capitalize(part)));
+        }
+
+        private static String capitalize(String s) {
+            StringBuilder b = new StringBuilder();
+            for (String w : s.split(" ")) if (!w.isEmpty()) b.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1)).append(' ');
+            return b.toString().trim();
+        }
+
+        @Override
+        public Component getName(ItemStack s) {
+            return name(s);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------------------------------ kills
+
+    @SubscribeEvent
+    public static void drops(LivingDropsEvent e) {
+        var mob = e.getEntity();
+        if (mob.level().isClientSide || !(e.getSource().getEntity() instanceof Player)) return;
+        Entry en = TABLE.get(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()));
+        if (en == null) return;
+        RandomSource rnd = mob.getRandom();
+        if (en.template() != null) drop(e, new ItemStack(TEMPLATES.get(en.template()).get()));
+        if (en.gem() != null && !en.cls().equals("lesser")) {
+            String id = en.cls().equals("calamity") ? "fallen_gems_affixes:" + en.gem() : "fallen_gems_affixes:element/" + en.gem();
+            ItemStack gem = gem(id, rnd);
+            if (!gem.isEmpty()) drop(e, gem);
+        }
+    }
+
+    /** An Apotheosis gem (empty without Apotheosis), its purity rolled. */
+    static ItemStack gem(String gemId, RandomSource rnd) {
+        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("apotheosis", "gem"));
+        if (item == null || item == net.minecraft.world.item.Items.AIR) return ItemStack.EMPTY;
+        float r = rnd.nextFloat();
+        int i = r < PURITY[0] ? 0 : r < PURITY[0] + PURITY[1] ? 1 : 2;
+        ItemStack s = new ItemStack(item);
+        s.getOrCreateTag().putString("gem", gemId);
+        CompoundTag af = new CompoundTag();
+        af.putString("rarity", "apotheosis:" + RARITY[i]);
+        s.getOrCreateTag().put("affix_data", af);
+        return s;
+    }
+
+    private static void drop(LivingDropsEvent e, ItemStack stack) {
+        var b = e.getEntity();
+        e.getDrops().add(new ItemEntity(b.level(), b.getX(), b.getY() + 0.5, b.getZ(), stack));
+    }
+}

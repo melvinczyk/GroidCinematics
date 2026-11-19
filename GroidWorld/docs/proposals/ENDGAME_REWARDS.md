@@ -69,7 +69,7 @@ Classified by the owner from the model sheets (Beast Classifier artifact). Unmar
 |---|---|---|
 | **Lesser** | 7: Bulldrome, Popo, Springbug, Spit Bug, Hercules Beetle, Mantis, Basilisk | Two common parts (a hide and a fang or claw). No gem. |
 | **Beast** | 29 | Four to five parts by kind, plus its **element gem** (purity by variant and difficulty). A full set of one beast's parts unlocks its Primordial affix. |
-| **Calamity** | 20 | Three to four unique parts and its **own gem**. Never roams: signs, a landmark, a fight of rounds. |
+| **Calamity** | 20 | Three to four unique parts and its **own gem**. Some roam; others keep signs, a landmark and a fight of rounds. |
 
 **Parts are by kind, per body plan** (HUNT.md section 1.1). Item name is `<Beast> <Kind>`; the **Signature** part is the special kind and is what Attunement leans on.
 Body plans: quadruped (head, foreleg, hindleg, tail), biped (head, arm or claw, leg, tail), winged (adds wing), serpent or aquatic (head, fin or coil, tail), arthropod (head, claw or pincer, carapace).
@@ -148,3 +148,42 @@ conditions removed and a bonus rewritten from what this pack has (list to be sho
 
 A new station (decided 2026-11-18), not the Gem Cutting Table. Two element gems of the same purity fuse into a curated hybrid (Fire + Ice = Steam, Lightning + Water = Storm, Fire + Stone = Magma,
 Swamp + Blood = Plague, Ice + Ender = Void-frost, Nature + Holy = Bloom ...). Hybrids have no other source. Open: where the altar is built (a far-lands outpost, the Memory Hall, or crafted anywhere), and the fusion list.
+
+## 9. Beasts locked (owner, 2026-11-18)
+
+- **Every beast always drops its material** (element gem). Parts are a second, hunted layer on top, never a replacement.
+- **Part trait = kind x element** (kind sets the stat, element the flavor); Signature parts feed Attunement. Parts are not only a weakening: they are also addons, Attune fuel and calamity set pieces (open: exact use).
+- **Breaking is a meter, not a health bar.** Each part has a rupture meter that fills per hit (by damage) and **decays every tick**, so it breaks only under fast, sustained, aggressive attack; chip damage never breaks it. A part drops only on a deliberate break, to the player who broke it. Never on a plain kill.
+- **Fusion Altar is in the Memory Hall.** Fusion costs gem dust scaled by purity; top purity needs a Prime gem.
+- **No Gem Codex.** The gems themselves are the reward.
+- **Sockets (this pack's datapacks, not stock):** Ancient 3, Artifact 4, Heirloom 5, Esoteric 5, Fabled 6. Tiered sockets only on Artifact and above (the Ancient sockets are the old, untiered kind).
+- **Calamity slot:** its own section, separate from the sockets, takes only calamity gems: Artifact 1, Heirloom 1, Esoteric 2, Fabled 3.
+- **Each calamity gets an armor set** from its own parts, and still drops its Prime and unique gems (open: section below).
+- Open: the rupture numbers, kind-to-stat table, resonance thresholds (sockets are 4 to 6, so 2/4/6 may fit after all), the fusion list, calamity set rarity and models.
+- **Rupture meter (decided):** fills by damage, about 3 s of sustained pressure, a combo bonus for hits inside 2 s, decays each tick after a short grace period, scaled by beast tier.
+- **Calamity sets (decided):** an armor set like any boss set (`ARMOR_POWERS.md`, "Making a set"), no "base set". A full set gives that calamity's own 3 to 4 moves (X, Y, mouse 4, mouse 5). Made at a smithing table from **the calamity's upgrade template + Artifact material + netherite armor or any other calamity/boss armor piece**, so players swap between sets with a template and **keep every stat, gem and enchant**. The **template always drops**, as boss templates do. Not started: moves, recipes, models.
+
+## 10. Beasts: everything decided so far (2026-11-18)
+
+**Classes (56 creatures):** Lesser 7 (two common parts, no gem), Beast 29 (4 to 5 parts by kind + its element gem), Calamity 20 (3 to 4 unique parts, a Prime gem of its element and its unique gem, plus its upgrade template: no set drops, the set is crafted from the template).
+**Drops:** every kill pays the beast's material (element gem, purity by variant and difficulty); calamities also pay the template. Parts are a separate hunted layer, only from a deliberate break, to the breaker.
+**Breaking:** the rupture meter (section 9). Parts are by body plan and kind (`HUNT.md` 1.1); Signature part is the special kind.
+**Part uses:** armor addon, one per armor piece (head on helmet, hide on chest, hindleg on leggings, tail or foot on boots), trait = kind x element; four parts of one beast give a set bonus; Attune biases a reroll to the beast's affix family; a full set of one beast's parts unlocks its Primordial affix (far-only). A part may be spent at the Augmenting Table to steer an affix reroll to the beast's family (same as Attune; one mechanic, not two). No Field Guide completion.
+**Gems:** 11 element gems (Nature, Fire, Lightning, Ice, Water, Stone, Swamp, Blood, Wind, Shadow, Ender; Holy held for calamities); the Fusion Altar (Memory Hall) fuses two same-purity gems into a curated hybrid, dust scaled by purity, top purity needs a Prime gem. Resonance (matching sockets give a bonus) designed but numbers open. No Gem Codex.
+**Sockets:** Ancient 3, Artifact 4, Heirloom 5, Esoteric 5, Fabled 6 (tiered only on Artifact+). **Calamity slots** (separate, calamity gems only): Artifact 1, Heirloom 1, Esoteric 2, Fabled 3.
+**Open:** kind-to-stat table, rupture numbers in code, resonance thresholds, the fusion list, part-to-item table, each calamity's moves, whether the 12 dead-pool calamity gems get bonuses, Far Pressure clamp on addons.
+
+## 11. Scope cut and the stat table (2026-11-18)
+
+Owner: too much for one mechanic. **Deferred until the core is built and played:** Fusion Altar and hybrids, resonance, Primordial affix, set bonus from four parts. **Core now:** every kill pays the element gem; a deliberate break pays a part; a part is an armor addon (a stat) or Attune fuel at the Augmenting Table; calamities pay a template; calamity gems and slots as in section 9.
+
+**Addon stat by kind (Apothic Attributes and vanilla attributes; flat, small, scaled by class, Clean break only):**
+
+| Armor piece | Part kinds | Attribute |
+|---|---|---|
+| Helmet | head, horn | `attributeslib:crit_chance` |
+| Chestplate | hide, shell, back, body | `generic.max_health` |
+| Leggings | foreleg, hindleg, arm | `generic.movement_speed` |
+| Boots | tail, fin, wing | `attributeslib:dodge_chance` |
+
+The Signature part gives no stat: it is the Attune part. The beast's element is carried by its gem, not the addon. Calamity parts give a larger value of the same attribute. All addon values count against the Far Pressure clamp.
