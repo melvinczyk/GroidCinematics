@@ -4,21 +4,21 @@
    "tex": "beast_blood_drop",
    "blend": "alpha",
    "emit": {
-    "burst": 2
+    "burst": 5
    },
    "life": [
     14,
     26
    ],
    "size": [
-    0.1,
-    0.16
+    0.14,
+    0.26
    ],
    "vel": {
     "mode": "out",
     "speed": [
-     0.02,
-     0.08
+     0.04,
+     0.2
     ]
    },
    "gravity": 0.05,
@@ -44,7 +44,7 @@
    "tex": "beast_blood_splat",
    "blend": "alpha",
    "emit": {
-    "burst": 1
+    "burst": 2
    },
    "life": [
     10,

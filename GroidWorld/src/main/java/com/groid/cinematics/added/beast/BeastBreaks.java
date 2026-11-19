@@ -73,7 +73,7 @@ public final class BeastBreaks {
         int now = mob.tickCount;
         for (int i = 0; i < bp.size(); i++) {
             int st = Hunt.partState(mob, bp, i, s);
-            if (st <= 0 || (now + i * 3) % (st == 1 ? 36 : st == 2 ? 14 : 6) != 0) continue;
+            if (st <= 0 || (now + i * 3) % (st == 1 ? 14 : st == 2 ? 5 : 2) != 0) continue;
             net.minecraft.world.phys.Vec3 at = bp.at(bp.spec(i).name());
             if (at == null) continue;
             com.groid.cinematics.vfx.Vfx.at(level, st >= 3 ? "beast/bleed_heavy" : "beast/bleed", at).send();

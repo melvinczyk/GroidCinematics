@@ -1,4 +1,4 @@
-1059	
+1061	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -58,6 +58,7 @@
 1	  DOOR STEP %+d into %s at %s%n
 1	  Difficulty 
 2	  GOT 
+1	  NO PART SYSTEM
 2	  [
 1	  [remove]
 1	  \\u00d7
@@ -279,7 +280,7 @@
 1	 You are in the far-out lands.
 1	 You are inside the orb distance: nothing roams here.
 1	 You won't get it at a table: books from loot or trades only.
-3	 [
+4	 [
 1	 [%d%s %s/%s/%s]
 1	 [Creative]
 1	 [clear all]
@@ -5353,6 +5354,7 @@
 2	NLPhaseChangeDone
 1	NO
 2	NO DATA
+1	NO ENTITY 
 4	NONE
 2	NOT
 1	NOT OPEN
@@ -8436,6 +8438,9 @@
 1	[lab] shot {}
 1	[lang] checked {} mob types
 1	[lang] missing {} ({})
+1	[loot] {}
+1	[loot] {} NOT A MOB
+1	[loot] {} [{}] parts={} broke={} dropped={}{}
 1	[mech] {} (target {} blocks)
 1	[melkor clock] discarded: boss {}
 1	[melkor clock] gone ({}), summoned again
@@ -8747,7 +8752,7 @@
 1	\\uff1a\\u673a\\u52a8\\u548c\\u666e\\u901a\\u653b\\u51fb\\u9636\\u6bb5\\u3002\\u65f6\\u95f4\\u5355\\u4f4d\\u4e3a\\u523b\\uff0c20\\u523b=1\\u79d2\\uff1b\\u8ddd\\u79bb\\u5355\\u4f4d\\u4e3a\\u683c\\u3002
 1	\\uff1b\\u672a\\u5217\\u51fa\\u7684\\u53c2\\u6570\\u4e0d\\u9002\\u7528\\u4e8e\\u8be5\\u6280\\u80fd\\u3002\\u4fee\\u6539\\u65f6\\u95f4\\u5efa\\u8bae\\u6218\\u6597\\u7ed3\\u675f\\u540e\\u91cd\\u65b0\\u53ec\\u5524\\u3002
 14	]
-2	] 
+3	] 
 1	]  surfaceY=
 1	] angle, /view stop
 1	] run tp @s 0.5 -60 
@@ -10337,6 +10342,7 @@
 31	attributeslib
 3	attrs
 1	audioCtx
+1	audit
 1	audit/
 1	audit_test
 7	aura
@@ -11779,7 +11785,7 @@
 1	cairn_rite
 4	cairnbearer
 2	cake
-2	calamity
+5	calamity
 1	calcite
 1	calculate
 1	calculateAnimationAngle
@@ -12504,6 +12510,7 @@
 1	companionship
 1	company
 1	compass
+1	compat/spell_holy
 3	completed
 1	composite.frag
 1	compounding. The player count is taken once, when he is summoned.
@@ -14115,6 +14122,7 @@
 3	electric_spark
 1	electric_supercharge
 16	element
+2	element/
 1	element_fire
 1	elemental_projectile
 1	elemental_sword_sci-fi_attack_01
@@ -14890,7 +14898,7 @@
 1	fall_tree
 1	fallen
 1	fallen_caldera
-1	fallen_gems_affixes:
+2	fallen_gems_affixes:
 2	fallen_gems_affixes:element/
 1	fallen_snap
 1	fallen_warrior
@@ -15817,6 +15825,7 @@
 3	gem/swamp/plague
 1	gem/water/crest
 1	gem/wind/cyclone
+1	gem:
 1	gem_copy
 1	gem_copy/body_
 1	gem_copy/glow_
@@ -17705,7 +17714,7 @@
 2	hologram_loading
 1	hologram_reach
 1	holographic_rush
-14	holy
+15	holy
 2	holyCult
 1	holycult
 1	holycult_land.png
@@ -19533,7 +19542,7 @@
 1	less relentless.
 1	less talking
 1	less than a minute ago
-4	lesser
+5	lesser
 3	let
 1	let me
 1	let me know in
@@ -22641,6 +22650,7 @@
 1	prices and rerolls cost a third more
 1	primal_magma
 1	primary
+1	prime:
 1	primordial_caves_music
 1	primordial_crest
 1	printProgress
@@ -23944,6 +23954,7 @@
 1	selection
 4	self
 2	selfie
+1	selftest
 1	sen
 6	send
 1	senf
@@ -25950,6 +25961,7 @@
 1	temperatureInc
 3	tempest
 5	template
+1	template:
 1	temple_duality
 1	temple_of_duality
 5	ten
