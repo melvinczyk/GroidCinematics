@@ -117,10 +117,10 @@ final class Floor {
     static final int REACH = 360, BELOW = 60, ABOVE = 180;
 
     @Nullable
-    static Floor build(ServerLevel level, Theme theme, BlockPos origin, Flow.Script script, boolean last, RandomSource r) {
+    static Floor build(ServerLevel level, Theme theme, BlockPos origin, Flow.Script script, boolean last, boolean keeper, RandomSource r) {
         Floor best = null;
         for (int tries = 0; tries < 4; tries++) {                                                   // a floor must be walkable from end to end: docs/delve/FLOW.md
-            Floor f = place(level, theme, origin, script, last, r);
+            Floor f = place(level, theme, origin, script, last, keeper, r);
             if (f == null) return best;
             int lost = f.unreached();
             if (lost == 0) return f;
@@ -129,7 +129,7 @@ final class Floor {
             best = null;
         }
         GroidCinematics.LOG.error("[delve] no floor of {} could be walked after four tries: the last is used", theme.id());
-        return place(level, theme, origin, script, last, r);
+        return place(level, theme, origin, script, last, keeper, r);
     }
 
     /** How many rooms a walk from the entrance through the real blocks does not come to. */
@@ -194,7 +194,7 @@ final class Floor {
     }
 
     @Nullable
-    private static Floor place(ServerLevel level, Theme theme, BlockPos origin, Flow.Script script, boolean last, RandomSource r) {
+    private static Floor place(ServerLevel level, Theme theme, BlockPos origin, Flow.Script script, boolean last, boolean keeper, RandomSource r) {
         Floor f = new Floor(level, theme);
         Map<String, List<StructureTemplate>> tmpl = new HashMap<>();
         Map<String, Layout.Shape> shapes = new HashMap<>();
@@ -217,7 +217,8 @@ final class Floor {
                     p.kinds().isEmpty() ? Set.of() : java.util.EnumSet.copyOf(p.kinds()), p.space().clear()));
             finals.put(p.id(), fin);
         }
-        String end = last && theme.bossRoom() != null && shapes.containsKey(theme.bossRoom()) ? theme.bossRoom() : theme.guardian();
+        String keep = keeper ? Theme.keeperRoom(theme.id()) : null;                             // the Dungeon Guardian fights in its own arena (docs/delve/KEEPERS.md), the set's boss room when it has none
+        String end = keep != null && shapes.containsKey(keep) ? keep : last && theme.bossRoom() != null && shapes.containsKey(theme.bossRoom()) ? theme.bossRoom() : theme.guardian();
         Layout.Shape start = shapes.get(theme.start()), guardian = shapes.get(end);
         if (start == null || guardian == null) return null;
         List<Layout.Shape> pool = new ArrayList<>();

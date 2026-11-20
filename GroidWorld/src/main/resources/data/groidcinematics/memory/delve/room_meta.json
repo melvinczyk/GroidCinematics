@@ -47,6 +47,18 @@
 "sz": 80,
 "w": 101
 },
+"groidcinematics:archaion/ancient_keep/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 5854,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
+},
 "groidcinematics:archaion/ancient_keep/map_room": {
 "clear": 7,
 "d": 25,
@@ -1643,6 +1655,18 @@
 "sz": 34,
 "w": 99
 },
+"groidcinematics:asterion/delve/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 3831,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
+},
 "groidcinematics:asterion/delve/lamenters_crypt": {
 "clear": 9,
 "d": 19,
@@ -2590,6 +2614,18 @@
 "sy": 2,
 "sz": 3,
 "w": 9
+},
+"groidcinematics:copper/delve/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 3831,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
 },
 "groidcinematics:copper/delve/knight_chamber": {
 "clear": 15,
@@ -3599,6 +3635,18 @@
 "sz": 22,
 "w": 45
 },
+"groidcinematics:draugr/delve/keeper_arena": {
+"clear": 31,
+"d": 105,
+"doors": 4,
+"floor": 5830,
+"h": 49,
+"head": 21,
+"sx": 50,
+"sy": 22,
+"sz": 52,
+"w": 105
+},
 "groidcinematics:draugr/delve/smith_shop": {
 "clear": 4,
 "d": 13,
@@ -3898,6 +3946,18 @@
 "sy": 2,
 "sz": 22,
 "w": 45
+},
+"groidcinematics:dwemer/delve/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 3831,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
 },
 "groidcinematics:dwemer/delve/raldbthar": {
 "clear": 9,
@@ -4474,6 +4534,18 @@
 "sy": 1,
 "sz": 12,
 "w": 21
+},
+"groidcinematics:frozen/delve/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 5854,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
 },
 "groidcinematics:frozen/delve/kitchen": {
 "clear": 8,
@@ -5314,6 +5386,18 @@
 "sy": 3,
 "sz": 10,
 "w": 19
+},
+"groidcinematics:magnetic/delve/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 5854,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
 },
 "groidcinematics:magnetic/delve/keepers_hut": {
 "clear": 3,
@@ -6334,6 +6418,18 @@
 "sy": 1,
 "sz": 8,
 "w": 17
+},
+"groidcinematics:sanctum/delve/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 3831,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
 },
 "groidcinematics:sanctum/delve/long_crypt": {
 "clear": 4,
@@ -7523,6 +7619,18 @@
 "sz": 9,
 "w": 19
 },
+"groidcinematics:stone_labyrinth/delve/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 5854,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
+},
 "groidcinematics:stone_labyrinth/delve/labyrinth_well": {
 "clear": 5,
 "d": 15,
@@ -8446,6 +8554,18 @@
 "sy": 2,
 "sz": 6,
 "w": 11
+},
+"groidcinematics:tomb/delve/keeper_arena": {
+"clear": 32,
+"d": 105,
+"doors": 4,
+"floor": 3831,
+"h": 49,
+"head": 21,
+"sx": 51,
+"sy": 22,
+"sz": 52,
+"w": 105
 },
 "groidcinematics:tomb/delve/kings_crypt": {
 "clear": 8,
