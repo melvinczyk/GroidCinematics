@@ -93,6 +93,7 @@ public final class Hall {
         @Nullable UUID portal;
         final Map<Gate, Integer> shownId = new HashMap<>();      // the floating block or chain sent to this player over each pedestal
         final Map<Gate, Boolean> shownOpen = new HashMap<>();
+        final Map<Gate, Entity> shownEnt = new HashMap<>();
         final Map<String, Integer> pick = new HashMap<>();   // the Descent chosen at each dungeon's altar (sneak-use); the highest by default
         @Nullable Shrine fighting, staked;   // staked: the altar the player's orb lies on, waiting for them to step onto it
         ItemStack stake = ItemStack.EMPTY;   // that orb: owed back until a paying win spends it
@@ -334,6 +335,7 @@ public final class Hall {
     private static void spin(ServerLevel mem, long now) {
         float turn = (float) ((now / 20 % 16) * Math.PI / 8);
         float bob = (float) (0.22 * Math.sin(now / 20.0 * 0.9));
+        int turned = 0;
         for (Shrine s : shrines()) {
             UUID id = HEADS.get(s.at);
             Entity e = id == null ? null : mem.getEntity(id);
@@ -353,7 +355,9 @@ public final class Hall {
             t.putInt("interpolation_duration", 20);
             t.putInt("start_interpolation", 0);
             e.load(t);
+            turned++;
         }
+        if (now % 600 < 20) GroidCinematics.LOG.info("[hall] spin: {} heads turned", turned);
     }
 
     /**
@@ -547,12 +551,27 @@ public final class Hall {
      * What floats over each dungeon's pedestal, for this player alone (entities sent to them, never added to the world): the dungeon's own block once they have
      * beaten its floor 3 boss, a chain until then. Resent only when it changes.
      */
+    private static void turnGate(ServerPlayer p, Entity e) {
+        long now = p.server.overworld().getGameTime();
+        CompoundTag t = e.saveWithoutId(new CompoundTag());
+        t.put("transformation", transform((float) ((now / 20 % 16) * Math.PI / 8), (float) (0.1 * Math.sin(now / 20.0 * 0.9)), false, 1.1f));
+        t.putInt("interpolation_duration", 20);
+        t.putInt("start_interpolation", 0);
+        e.load(t);
+        var dirty = e.getEntityData().packDirty();
+        if (dirty != null) p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket(e.getId(), dirty));
+    }
+
     private static void gateShows(ServerPlayer p, Visit v) {
         for (Gate g : gates()) {
             if (g.set == null) continue;
             boolean open = open(p, g);
             Boolean was = v.shownOpen.get(g);
-            if (was != null && was == open) continue;
+            if (was != null && was == open) {
+                Entity cur = v.shownEnt.get(g);
+                if (open && cur != null) turnGate(p, cur);                       // the block turns and bobs like the heads
+                continue;
+            }
             Integer old = v.shownId.remove(g);
             if (old != null) p.connection.send(new net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket(old));
             net.minecraft.world.item.Item item = open ? ForgeRegistries.ITEMS.getValue(new ResourceLocation("minecraft", g.block)) : net.minecraft.world.item.Items.CHAIN;
@@ -574,6 +593,7 @@ public final class Hall {
             p.connection.send(new net.minecraft.network.protocol.game.ClientboundAddEntityPacket(e));
             p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket(e.getId(), e.getEntityData().getNonDefaultValues()));
             v.shownId.put(g, e.getId());
+            v.shownEnt.put(g, e);
             v.shownOpen.put(g, open);
         }
     }

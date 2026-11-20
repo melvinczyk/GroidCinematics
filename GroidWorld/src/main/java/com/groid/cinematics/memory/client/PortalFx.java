@@ -179,7 +179,10 @@ public final class PortalFx {
         private static void box(Matrix4f m, MultiBufferSource buf, float w, float h, float d, int rgb) {
             float x = w * 0.5F, y = h * 0.5F, z = d * 0.5F;
             VertexConsumer c = buf.getBuffer(Type.BLUR);
-            float r = (rgb >> 16 & 255) / 255F, g = (rgb >> 8 & 255) / 255F, b = (rgb & 255) / 255F;
+            float r = (rgb >> 16 & 255) / 255F, g = (rgb >> 8 & 255) / 255F, b = (rgb & 255) / 255F, k = Math.max(0.01F, Math.max(r, Math.max(g, b)));
+            r /= k;                                                                   // the brightest channel at 1: the blur pass reads the rim off it
+            g /= k;
+            b /= k;
             face(c, m, r, g, b, x, y, new float[][]{{-x, y, -z}, {-x, -y, -z}, {x, -y, -z}, {x, y, -z}});             // front and back: half width, half height
             face(c, m, r, g, b, x, y, new float[][]{{x, y, z}, {x, -y, z}, {-x, -y, z}, {-x, y, z}});
             face(c, m, r, g, b, z, y, new float[][]{{-x, y, z}, {-x, -y, z}, {-x, -y, -z}, {-x, y, -z}});             // sides: half depth, half height
