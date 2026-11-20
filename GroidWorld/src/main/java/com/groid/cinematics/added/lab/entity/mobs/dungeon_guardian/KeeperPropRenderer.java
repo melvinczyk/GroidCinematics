@@ -41,6 +41,12 @@ public final class KeeperPropRenderer extends GeoEntityRenderer<KeeperProp> {
             ps.mulPose(Axis.YP.rotationDegrees(t * 24));
             ps.mulPose(Axis.XP.rotationDegrees(t * 13));
             ps.translate(0, -0.5 * s, 0);
+        } else if (e.mode() == 2) {                                                  // moved by the server (a falling icicle, a hunting wisp): no rise, turned to its heading
+            ps.mulPose(Axis.YP.rotationDegrees(-yaw));
+            if (e.kind().equals("icicle")) {                                         // modelled point-up: hung tip-down
+                ps.translate(0, 2.9 * s, 0);
+                ps.mulPose(Axis.XP.rotationDegrees(180));
+            }
         } else {
             float up = Math.min(1f, t / KeeperProp.RISE), down = Math.min(1f, Math.max(0f, (life - t) / KeeperProp.SINK));
             float k = Math.min(ease(up), down);                                      // 0 buried .. 1 standing

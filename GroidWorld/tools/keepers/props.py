@@ -446,9 +446,91 @@ def greek_brazier():
     return out
 
 
+def icicle():
+    """Frozen: a long icicle hanging point-down, the kind that drops from the ceiling."""
+    out = []
+    rows = spans(46, 13, 1, 0, 1)[::-1]
+    out += crossed(rows, 13, ICE, 0, glow_from=5, facets=6)
+    out += crossed(spans(24, 7, 1, 0, 0)[::-1], 7, ICE, 20, yaw=45, ox=3, glow_from=5, facets=5, tone_shift=-1)
+    return out
+
+
+def boulder():
+    """Stone Labyrinth: a rolling boulder of mossy cut stone, chipped and cracked, lumpy so the tumble reads."""
+    out = []
+    out.append(rotated((-9, 0, -9), (9, 18, 9), STONE, mossy_fn, (20, 30, 10)))
+    out.append(rotated((-11, 3, -5), (-3, 13, 5), STONE, mossy_fn, (-15, 10, 40)))
+    out.append(rotated((3, 2, -11), (12, 12, -1), STONE, mossy_fn, (10, -35, 5)))
+    out.append(rotated((-4, 10, 3), (6, 19, 12), STONE, mossy_fn, (30, 20, -20)))
+    out.append(rotated((-3, 7, -12), (5, 14, -4), STONE, mossy_fn, (-20, 50, 15)))
+    return out
+
+
+def magnet():
+    """Magnetic: an upright horseshoe magnet on a plate: a scarlet arm and an azure arm, silver between, a spark arcing across the gap."""
+    out = []
+    def arm(x, pal, tipcol):
+        def fn(h, w, face, n, **k):
+            y, xx = np.mgrid[0:h, 0:w]
+            base = np.where(y < h * 0.42, 100 + np.clip(2 + FACE_LIGHT[face] + (xx == 0), 0, 4), 3 + FACE_LIGHT[face] + (xx == 0) - (y * 2 // max(h, 1)) * 0)
+            return base
+        return fn
+    def horseshoe_arm(x0, pal):
+        w = 6
+        tex = {}
+        for face in ("front", "back", "right", "left", "top", "bottom"):
+            d = {"front": (w, 34), "back": (w, 34), "right": (6, 34), "left": (6, 34), "top": (w, 6), "bottom": (w, 6)}[face]
+            ww, hh = d
+            y, x = np.mgrid[0:hh, 0:ww]
+            pole = (y < 13) & (face not in ("top", "bottom")) | (face == "top")
+            steel = np.clip(3 + FACE_LIGHT[face] + (x == 0) - (x == ww - 1) + ((y // 4) % 2 == 0) * (face not in ("top", "bottom")), 0, len(LEAD) - 1)
+            img = rgba(steel, LEAD)
+            col = np.clip(3 + FACE_LIGHT[face] + (x == 0) - (x == ww - 1) + (y % 5 == 0), 0, len(pal) - 1)
+            pimg = rgba(col, pal, 3)
+            img = np.where(pole[..., None], pimg, img)
+            tex[face] = img
+        return dict(part((x0, 8, -3), (x0 + w, 42, 3), tex, []), bone="root")
+    out.append(horseshoe_arm(-13, RED))
+    out.append(horseshoe_arm(7, BLUE))
+    out.append(cube((-13, 2, -3), (13, 8, 3), LEAD, plates, pw=6, ph=3))
+    out.append(rotated((-14, 6, -3.5), (-8, 12, 3.5), LEAD, plates, (0, 0, 40), pw=3, ph=3))
+    out.append(rotated((8, 6, -3.5), (14, 12, 3.5), LEAD, plates, (0, 0, -40), pw=3, ph=3))
+    out.append(cube((-14, 0, -6), (14, 2, 6), STONE, plates, pw=7, ph=2))
+    # a spark arcing across the gap: a glowing zig-zag card
+    spark = np.zeros((9, 14, 4))
+    pts = [(0, 6), (1, 7), (2, 6), (3, 5), (4, 6), (5, 7), (6, 6), (7, 5), (8, 6)]
+    for r, c in pts:
+        spark[r, c] = [*np.array(P("#d8f0ff")[0]), 2.0]
+        spark[r, c - 1 if c > 0 else c, :3] = P("#7ab8ff")[0]
+        spark[r, c - 1 if c > 0 else c, 3] = 2.0
+    pl = part((-7, 36, 0), (7, 45, 0), {"front": spark, "back": spark[:, ::-1]}, [])
+    pl["bone"] = "root"
+    out.append(pl)
+    return out
+
+
+def soul_wisp():
+    """Sanctum: a small hunting soul: a pale head with dark eyes and a tail of soul-fire trailing behind (up the model's +y, the renderer turns it)."""
+    out = []
+    def head(h, w, face, n, **k):
+        y, x = np.mgrid[0:h, 0:w]
+        base = np.full((h, w), n - 3 + (face == "top"))
+        if face == "front":
+            base = np.where(((y == 2) & ((x == 1) | (x == w - 2))), 0, base)
+            base = np.where((y == 4) & (x > 1) & (x < w - 2), 1, base)
+        return base
+    out.append(cube((-3, 4, -3), (3, 10, 3), SOUL, head, glow_from=2))
+    out += crossed(spans(18, 8, 1, 0, 1)[::-1], 8, SOUL, 10, glow_from=1, facets=3, tone_shift=0)
+    out += crossed(spans(11, 5, 1, 2, 0)[::-1], 5, SOUL, 10, yaw=45, glow_from=1, facets=3, tone_shift=1)
+    return out
+
+
 PROPS = {"ice_spike": ice_spike, "bone_spike": bone_spike, "copper_glob": copper_glob, "copper_pool": copper_pool, "copper_rod": copper_rod, "pipe_vent": pipe_vent,
          "sand_spire": sand_spire, "stone_ridge": stone_ridge, "galena_red": galena("red"), "galena_blue": galena("blue"), "sculk_tendril": sculk_tendril,
-         "soul_candle": soul_candle, "greek_brazier": greek_brazier}
+         "soul_candle": soul_candle, "greek_brazier": greek_brazier, "icicle": icicle, "boulder": boulder, "magnet": magnet, "soul_wisp": soul_wisp}
+
+
+NE = ('soul_candle', 'soul_wisp')
 
 
 def check(parts):
@@ -457,6 +539,10 @@ def check(parts):
 
 
 def build(kind, preview):
+    if kind in NE:                                                          # the Sanctum's props are the Nether Expansion's own art
+        import ne_port
+        ne_port.build(kind)
+        return
     parts = PROPS[kind]()
     lo = check(parts)
     print(kind, len(parts), "parts, lowest y", round(float(lo), 2))
