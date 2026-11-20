@@ -80,7 +80,11 @@ public class NectraEntity extends KotmBeast {
      * ring and a column, her hive mound looses them. The poison cloud, the dive's poison pool and the death's line of flame are gone.
      */
     @Override
+    protected boolean stomps() { return false; }
+
+    @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("hive_ray", 14, 70, 7, 260, 30, 56, 1.4F, 2.0F, 2.8F));
         a.add(Attack.ranged("swarm", 3, 16, 4, 300, 54, this::swarm).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("decree", 6, 20, 3, 360, 44, this::decree).tag(KotmBeast.CROWD));
         a.add(blow("rake", 6, 20, rakeStrike()).when(t -> Math.abs(bearing(t)) < 70).then("sting"));

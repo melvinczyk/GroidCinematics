@@ -123,3 +123,20 @@ animated texture**, rendered fullbright, the whole prop spinning slowly, so it r
   Use unrelated multipliers (0.618 vs 0.7549) for independent properties.
 - Harness: a death in the agent world respawns the player in the Memory Hall dimension; `stop` takes about 25 s (a `start` before it is down says "already up"); to get a clean flat overworld `stop`, wait until
   `state` says "not up", `rm -rf run/saves/agent_test`, then `start --mode agent`.
+
+## Mass and beams (0.328.0, 2026-11-20)
+
+Owner: calamities must be Godzilla-level threats: mass, stomping legs, crazy beams, smart AI; animations, models and textures redone.
+
+Done (shared, all calamities, `KotmBeast`):
+- **Footfalls** (`footfall()`): one per stride walked or run (`strideLen()` = body width x 0.9, 2.5 to 7 blocks), alternating feet: screen shake scaled by size, the ground's own block and dust thrown up under the foot, warden + golem step thuds pitched
+  down for big bodies, and anyone under the foot struck (30% of its blow, thrown clear, once per victim per 4 s: a hazard, not a combo). `stomps()` is false for Nectra, Fish Nectra, Lucimus, Titanoserpant (no legs on the ground).
+- **Beam move** (`breath(...)`): every calamity but Kinghog, Grugantuar (rail cannon) and Fish Nectra (Mana Ray) gets one: plants, roars, light builds at the throat, then a beam sweeps after the quarry (`KotmFx.beam`, 2.0x its blow a second,
+  burns, craters where it lands). Names: `sonic_beam` Grumpzilla, `saber_beam` Dragan, `seismic_beam` Anguirus, `tide_jet` Titanosalmon, `grove_beam` Nostarion, `gale_beam` Skewdan, `arc_cutter` Caligan, `jet_beam` Jet Oxuwar,
+  `spine_ray` Anglopine, `star_beam` Lucimus, `hive_ray` Nectra, `venom_jet` Titanoserpant (Vissiyah keeps `lava_beam`). 14 to 80 blocks, weight 7-8. Seen firing in game (Grumpzilla: picked by the brain at 49 blocks, burns the player).
+  The beam art is still the shared `KotmBeamEntity` in each beast's palette; each beam needs its own art.
+
+Still open (needs owner sign-off per the preview-first rules, one calamity at a time): new animations authored per beast (stomp-synced gaits, beam head-throw, attack poses), model and texture redo with 3dixel/codixel, per-beast beam art,
+per-beast AI audit (the survey above), the shared `KotmFx` wave/ring/crater look.
+
+Harness note: in a fresh worktree `libs/` must be a symlink to the main checkout's, `GroidWorld/run/logs/` must exist, and `GROID_AGENT_PORT=25599` is needed when other sessions have clients up.
