@@ -534,7 +534,7 @@ public final class Hall {
         v.gate = g;
         show(p, v, g.at, one);
         MemoryPortal door = new MemoryPortal(MemoryEntities.PORTAL.get(), mem);
-        door.setPos(g.door);
+        door.setPos(g.door.x, groundY(mem, g.door), g.door.z);           // on the floor the player walks on, whatever height the data says
         door.setYRot(g.yaw);
         door.setColor(o.tier.color);
         mem.addFreshEntity(door);
@@ -576,6 +576,16 @@ public final class Hall {
             v.shownId.put(g, e.getId());
             v.shownOpen.put(g, open);
         }
+    }
+
+    /** The first standing floor at or below {@code at}: its feet height (the data's own when none is found within 6 blocks). */
+    private static double groundY(ServerLevel mem, Vec3 at) {
+        BlockPos b = BlockPos.containing(at);
+        for (int i = 0; i <= 6; i++) {
+            BlockPos q = b.below(i);
+            if (mem.getBlockState(q.below()).isSolid() && !mem.getBlockState(q).isSolid()) return q.getY();
+        }
+        return at.y;
     }
 
     private static void smoke(ServerLevel mem, BlockPos at) {

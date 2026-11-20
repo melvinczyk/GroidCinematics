@@ -19,8 +19,8 @@ import net.minecraftforge.network.NetworkHooks;
  * step into it ({@link Hall}). {@code color} is the orb's colour; {@code closing} is the age at which it began to close (-1: open).
  */
 public final class MemoryPortal extends Entity {
-    public static final int ANIMATION = 8;
-    public static final float WIDTH = 3.2F, HEIGHT = 5.0F, DEPTH = 0.7F;   // Tempad's doorway (1.4 by 2.3) at about 2.2 times: it opens as a gateway
+    public static final int ANIMATION = 40;
+    public static final float WIDTH = 4.6F, HEIGHT = 6.6F, DEPTH = 0.7F;   // Tempad's doorway (1.4 by 2.3) at about 2.2 times: it opens as a gateway
     private static final EntityDataAccessor<Integer> CLOSING = SynchedEntityData.defineId(MemoryPortal.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(MemoryPortal.class, EntityDataSerializers.INT);
 
@@ -63,7 +63,7 @@ public final class MemoryPortal extends Entity {
         double rad = Math.toRadians(getYRot());
         Vec3 d = e.position().subtract(getX(), getY(), getZ());
         double across = d.x * Math.cos(rad) - d.z * Math.sin(rad), along = d.x * Math.sin(rad) + d.z * Math.cos(rad);
-        return Math.abs(across) < WIDTH * 0.5 + 0.1 && Math.abs(along) < 0.6 && d.y > -1.6 && d.y < HEIGHT;
+        return Math.abs(across) < WIDTH * 0.5 + 0.1 && Math.abs(along) < 1.0 && d.y > -1.6 && d.y < HEIGHT;
     }
 
     @Override
