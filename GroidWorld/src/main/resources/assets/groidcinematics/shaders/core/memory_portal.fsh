@@ -14,5 +14,5 @@ void main() {
     vec2 edgedValue = 1.0 - trapezoid(texCoord2.xy, texCoord0.xy);
     edgedValue = edgedValue * edgedValue * 0.5;
 
-    fragColor = vec4(vec3(edgedValue.x + edgedValue.y) * color.rgb, 1.0);
+    fragColor = vec4(vec3(0.32 + edgedValue.x + edgedValue.y) * color.rgb, 1.0);
 }

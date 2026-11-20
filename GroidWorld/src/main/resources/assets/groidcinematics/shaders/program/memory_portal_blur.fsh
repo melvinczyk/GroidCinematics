@@ -3,6 +3,7 @@
 const int blur = 4;
 uniform sampler2D DiffuseSampler;
 uniform sampler2D TimedoorSampler;
+uniform float GameTime;
 
 in vec2 texCoord;
 in vec2 oneTexel;
@@ -29,7 +30,9 @@ void main() {
     sum += texture(DiffuseSampler, vec2(refractedCoord.x + 3.0 * blur * oneTexel.x, refractedCoord.y + 3.0 * blur * oneTexel.y)) * 0.0540540541;
     sum += texture(DiffuseSampler, vec2(refractedCoord.x + 4.0 * blur * oneTexel.x, refractedCoord.y + 4.0 * blur * oneTexel.y)) * 0.0162162162;
 
-    sum += timedoorColor;
-
-    fragColor = vec4(mix(worldColor, sum, step(0.01, timedoorColor.a)).rgb, 1);
+    // solid, not glass: the doorway is its own lit body; the blurred world only ghosts through it
+    float t = GameTime * 1200.0;
+    float wave = 0.5 + 0.5 * sin(texCoord.y * 38.0 + t * 1.3 + sin(texCoord.x * 23.0 + t * 0.7) * 2.0);
+    vec3 body = timedoorColor.rgb * (0.80 + 0.35 * wave) + sum.rgb * 0.16;
+    fragColor = vec4(mix(worldColor.rgb, body, step(0.01, timedoorColor.a)), 1);
 }
