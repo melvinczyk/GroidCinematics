@@ -132,6 +132,7 @@ public final class Mind {
             return m.name;
         }
         if (intent != Intent.PRESS || devHold) return null;
+        if (read.boss() != null && com.groid.cinematics.added.beast.Hunt.holds(read.boss())) return null;   // GROID: the Hunt holds it (a flinch, a stagger, a fall): no move meanwhile
         if (queued != null) {
             Move m = moves.get(queued);
             queued = null;

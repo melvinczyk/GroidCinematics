@@ -16,6 +16,7 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 public class BasiliskRenderer extends GeoEntityRenderer<BasiliskEntity> {
    public BasiliskRenderer(EntityRendererProvider.Context context) {
       super(context, new BasiliskModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 1.0F;
       this.addRenderLayer(new BasiliskRenderer.BasiliskEmissiveLayer(this));
    }

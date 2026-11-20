@@ -61,7 +61,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class SpringbugEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
+public class SpringbugEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder, com.groid.cinematics.added.beast.HuntActor {
    private static final EntityDataAccessor<Boolean> CAMOUFLAGED = SynchedEntityData.defineId(SpringbugEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> CLINGING_TO_CEILING = SynchedEntityData.defineId(SpringbugEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Integer> ATTACK_STATE = SynchedEntityData.defineId(SpringbugEntity.class, EntityDataSerializers.INT);
@@ -179,6 +179,7 @@ public class SpringbugEntity extends Monster implements GeoEntity, com.groid.cin
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "main_controller", 2, this::mainAnimController)).triggerableAnim("attack", ATTACK_ANIM).triggerableAnim("hanging", HANGING_ANIM).triggerableAnim("jump", JUMP_ANIM).triggerableAnim("jump_end", JUMP_END_ANIM)});
       controllers.add(new AnimationController<>(this, "brain_action", 2, state -> PlayState.STOP).triggerableAnim("stomp", STOMP_ANIM).triggerableAnim("haul", HAUL_ANIM));
+         com.groid.cinematics.added.beast.HuntActor.register(this, controllers);
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {
@@ -961,5 +962,33 @@ public class SpringbugEntity extends Monster implements GeoEntity, com.groid.cin
       public boolean canContinueToUse() {
          return !SpringbugEntity.this.isClingingToCeiling() && !SpringbugEntity.this.isPouncing() && !SpringbugEntity.this.isLeapingToCeiling() && super.canContinueToUse();
       }
+   }
+
+   // GROID: hit zones on the model's own bones (added/beast/BeastParts), wounds and breaks (added/beast/Hunt): docs/beasts/ANTARCHY.md, "The Hunt for the small ten"
+   private final com.groid.cinematics.added.beast.BeastParts groidParts = com.groid.cinematics.added.beast.BeastParts.of(this);
+
+   public com.groid.cinematics.added.beast.BeastParts groid$parts() {
+      return this.groidParts;
+   }
+
+   @Override
+   public boolean isMultipartEntity() {
+      return this.groidParts != null;
+   }
+
+   @Override
+   public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+      return this.groidParts == null ? null : this.groidParts.parts();
+   }
+
+   @Override
+   public void setId(int id) {
+      super.setId(id);
+      if (this.groidParts != null) this.groidParts.setIds(id);
+   }
+
+   @Override
+   public boolean isPickable() {
+      return this.groidParts == null && super.isPickable();   // the zones take the hits
    }
 }

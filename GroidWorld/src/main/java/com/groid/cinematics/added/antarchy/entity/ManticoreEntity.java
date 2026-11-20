@@ -70,7 +70,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss {
+public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder, com.groid.cinematics.added.beast.HuntActor {
    private static final UUID GLIMMER_DAMAGE_ID = UUID.fromString("6f1d2c3a-8b4e-4d7f-9a21-5c3e7b9d0f42");
    private static final int BASE_XP_REWARD = 12;
    private static final String GLIMMER_ECHO_OWNER_KEY = "GlimmerEchoOwner";
@@ -671,6 +671,7 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, 
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "controller", 3, this::locomotionPredicate)).triggerableAnim("bite", BITE_ANIM).triggerableAnim("fly_bite", FLY_BITE_ANIM).triggerableAnim("sting", STING_ANIM).triggerableAnim("fly_start", FLY_START_ANIM).triggerableAnim("fly_land", FLY_LAND_ANIM)});
       controllers.add(new AnimationController<>(this, "brain_action", 2, state -> PlayState.STOP).triggerableAnim("volley", VOLLEY_ANIM).triggerableAnim("pounce", POUNCE_ANIM));
+         com.groid.cinematics.added.beast.HuntActor.register(this, controllers);
    }
 
    private PlayState locomotionPredicate(AnimationState<ManticoreEntity> state) {
@@ -709,5 +710,33 @@ public class ManticoreEntity extends Monster implements GeoEntity, GlimmerEcho, 
             this.resetAttackCooldown();     // GROID: the brain picks (bite, sting, quills, pounce)
          }
       }
+   }
+
+   // GROID: hit zones on the model's own bones (added/beast/BeastParts), wounds and breaks (added/beast/Hunt): docs/beasts/ANTARCHY.md, "The Hunt for the small ten"
+   private final com.groid.cinematics.added.beast.BeastParts groidParts = com.groid.cinematics.added.beast.BeastParts.of(this);
+
+   public com.groid.cinematics.added.beast.BeastParts groid$parts() {
+      return this.groidParts;
+   }
+
+   @Override
+   public boolean isMultipartEntity() {
+      return this.groidParts != null;
+   }
+
+   @Override
+   public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+      return this.groidParts == null ? null : this.groidParts.parts();
+   }
+
+   @Override
+   public void setId(int id) {
+      super.setId(id);
+      if (this.groidParts != null) this.groidParts.setIds(id);
+   }
+
+   @Override
+   public boolean isPickable() {
+      return this.groidParts == null && super.isPickable();   // the zones take the hits
    }
 }

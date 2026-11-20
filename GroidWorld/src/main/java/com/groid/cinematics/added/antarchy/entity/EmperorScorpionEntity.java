@@ -79,7 +79,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class EmperorScorpionEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss {
+public class EmperorScorpionEntity extends Monster implements GeoEntity, GlimmerEcho, com.groid.cinematics.added.antarchy.brain.BrainBoss, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder, com.groid.cinematics.added.beast.HuntActor {
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Integer> HARDEN_PHASE = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> GLIMMER_ECHO = SynchedEntityData.defineId(EmperorScorpionEntity.class, EntityDataSerializers.BOOLEAN);
@@ -1082,6 +1082,7 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
       controllers.add(new AnimationController[]{new AnimationController(this, "main", 3, this::mainController)});
       controllers.add(new AnimationController<>(this, "brain_action", 3, state -> PlayState.STOP).triggerableAnim("pin", PIN_ANIM).triggerableAnim("tail_sweep_l", SWEEP_L_ANIM)
             .triggerableAnim("tail_sweep_r", SWEEP_R_ANIM).triggerableAnim("burrow", BURROW_ANIM).triggerableAnim("emerge", EMERGE_ANIM).triggerableAnim("snap", RIPOSTE_ANIM));
+         com.groid.cinematics.added.beast.HuntActor.register(this, controllers);
    }
 
    private PlayState mainController(AnimationState<EmperorScorpionEntity> state) {
@@ -1741,5 +1742,33 @@ public class EmperorScorpionEntity extends Monster implements GeoEntity, Glimmer
       START,
       ACTIVE,
       END;
+   }
+
+   // GROID: hit zones on the model's own bones (added/beast/BeastParts), wounds and breaks (added/beast/Hunt): docs/beasts/ANTARCHY.md, "The Hunt for the small ten"
+   private final com.groid.cinematics.added.beast.BeastParts groidParts = com.groid.cinematics.added.beast.BeastParts.of(this);
+
+   public com.groid.cinematics.added.beast.BeastParts groid$parts() {
+      return this.groidParts;
+   }
+
+   @Override
+   public boolean isMultipartEntity() {
+      return this.groidParts != null;
+   }
+
+   @Override
+   public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+      return this.groidParts == null ? null : this.groidParts.parts();
+   }
+
+   @Override
+   public void setId(int id) {
+      super.setId(id);
+      if (this.groidParts != null) this.groidParts.setIds(id);
+   }
+
+   @Override
+   public boolean isPickable() {
+      return this.groidParts == null && super.isPickable();   // the zones take the hits
    }
 }

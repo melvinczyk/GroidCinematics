@@ -17,6 +17,7 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 public class NightmareRenderer extends GeoEntityRenderer<NightmareEntity> {
    public NightmareRenderer(EntityRendererProvider.Context context) {
       super(context, new NightmareModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 1.8F;
       this.withScale(1.15F);
       this.addRenderLayer(new NightmareRenderer.NightmareEmissiveLayer(this));

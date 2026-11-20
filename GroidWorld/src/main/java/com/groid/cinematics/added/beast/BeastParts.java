@@ -208,6 +208,52 @@ public final class BeastParts {
                 p("tail", N, 0, "tail", "tail_b"), p("tail_tip", N, 0.06F, "tail2", "tail2_b", "decorationtail", "decorationtail2")};
         put(ZinogreEntity.class, "geo/" + u + "zinogre.geo.json", "animations/" + u + "zinogre.animation.json", 1.4F, zinogre);
         put(StygianZinogreEntity.class, "geo/" + u + "zinogre.geo.json", "animations/" + u + "zinogre.animation.json", 1.45F, zinogre);
+        // Antarchy's ten small beasts (GROID, docs/beasts/ANTARCHY.md "The Hunt for the small ten"): their own geo and clips, zones on their own bones
+        String an = "antarchy/";
+        put(com.groid.cinematics.added.antarchy.entity.stratoshark.StratosharkEntity.class, "geo/" + an + "stratoshark.geo.json", "animations/" + an + "stratoshark.animation.json", 1F,
+                p("head", W, 0.12F, "head", "jaw", "halo"), p("body", N, 0, "torso"),
+                p("right_wing", N, 0.10F, "right_wing", "right_wing2", "right_wing_back", "right_wing_back2", "right_fin"),
+                p("left_wing", N, 0.10F, "left_wing", "left_wing2", "left_wing_back", "left_wing_back2", "left_fin"), p("tail", W, 0.10F, "tail", "tail2"));
+        put(com.groid.cinematics.added.antarchy.entity.basilisk.BasiliskEntity.class, "geo/" + an + "basilisk.geo.json", "animations/" + an + "basilisk.animation.json", 1F,
+                p("head", W, 0.10F, "head", "jaw", "eye_brow_r", "eye_brow_l", "tongue", "tongue_2", "tongue_3"), p("neck", N, 0, "neck", "neck_1", "neck_2", "neck_3"),
+                p("body", N, 0, "upper_body", "Basilisk"), p("tail", N, 0, "tail", "tail_2"), p("tail_tip", W, 0.08F, "tail_3", "tail_4", "tail_5"));
+        put(com.groid.cinematics.added.antarchy.entity.nightmare.NightmareEntity.class, "geo/" + an + "nightmare.geo.json", "animations/" + an + "nightmare.animation.json", 1.15F,
+                p("head", W, 0.10F, "head", "jaw"), p("neck", N, 0, "neck", "spike2"), p("body", N, 0, "body", "torso", "spike"),
+                p("right_wing", A, 0.08F, "R_Wing", "R_Wing2", "R_Wing3"), p("left_wing", A, 0.08F, "L_Wing", "L_Wing2", "L_Wing3"),
+                p("right_leg", N, 0, "R_Tight", "R_leg", "R_foot"), p("left_leg", N, 0, "L_Tight", "L_leg", "L_foot"),
+                p("tail", N, 0, "Tail", "Tail2"), p("tail_tip", W, 0.06F, "Tail3"));
+        put(com.groid.cinematics.added.antarchy.entity.ManticoreEntity.class, "geo/" + an + "manticore.geo.json", "animations/" + an + "manticore.animation.json", 1F,
+                p("head", W, 0.10F, "head", "jaw"), p("body", N, 0, "body", "torso"),
+                p("right_wing", A, 0.08F, "right_wing", "right_wing2", "right_wing3"), p("left_wing", A, 0.08F, "left_wing", "left_wing2", "left_wing3"),
+                p("front_right_leg", N, 0, "right_leg"), p("front_left_leg", N, 0, "left_leg"),
+                p("hind_right_leg", N, 0, "back_leg_right"), p("hind_left_leg", N, 0, "back_leg_left"),
+                p("tail", N, 0, "tail", "tail2"), p("tail_tip", W, 0.08F, "tail3", "sting"));
+        put(com.groid.cinematics.added.antarchy.entity.MantisEntity.class, "geo/" + an + "mantis.geo.json", "animations/" + an + "mantis.animation.json", 1.25F,
+                p("head", W, 0.10F, "head", "rightJaw", "leftJaw", "rightAntenna", "rightAntennaBend", "leftAntenna", "leftAntennaBend"), p("neck", N, 0, "neck"),
+                p("body", N, 0, "body", "waist"), p("abdomen", N, 0, "abdomen"),
+                p("right_wing", A, 0.08F, "rightUpperWing", "rightLowerWing"), p("left_wing", A, 0.08F, "leftUpperWing", "leftLowerWing"),
+                p("right_arm", W, 0.08F, "rightArm", "rightElbow", "rightClaw"), p("left_arm", W, 0.08F, "leftArm", "leftElbow", "leftClaw"),
+                p("front_right_leg", N, 0, "frontRightLeg", "frontRightKnee", "frontRightFoot"), p("front_left_leg", N, 0, "frontLeftLeg", "frontLeftKnee", "frontLeftFoot"),
+                p("hind_right_leg", N, 0, "backRightLeg", "backRightKnee", "backRightFoot"), p("hind_left_leg", N, 0, "backLeftLeg", "backLeftKnee", "backLeftFoot"));
+        put(com.groid.cinematics.added.antarchy.entity.HerculesBeetleEntity.class, "geo/" + an + "hercules_beetle.geo.json", "animations/" + an + "hercules_beetle.animation.json", 1F,
+                p("horn", A, 0.10F, "head", "upper_mandibule", "lower_mandibule"), p("neck", N, 0, "neck", "basket_right", "basket_left"), p("body", N, 0, "body", "torso"),
+                p("right_wing", A, 0.08F, "right_wingcase", "right_wing"), p("left_wing", A, 0.08F, "left_wingcase", "left_wing", "wingcase"),
+                p("right_leg", N, 0, "right_leg", "right_leg2", "right_leg3"), p("left_leg", N, 0, "left_leg", "left_leg2", "left_leg3"));
+        put(com.groid.cinematics.added.antarchy.entity.EmperorScorpionEntity.class, "geo/" + an + "emperor_scorpion.geo.json", "animations/" + an + "emperor_scorpion.animation.json", 1F,
+                p("head", W, 0.10F, "head", "right_mandibule", "left_mandibule"), p("shell", A, 0.12F, "body", "torso"),
+                p("right_claw", A, 0.08F, "right_arm", "right_arm2", "right_claw", "right_claw_open"), p("left_claw", A, 0.08F, "left_arm", "left_arm2", "left_claw", "left_claw_open"),
+                p("right_legs", N, 0, "right_leg", "right_leg2", "right_leg3", "right_leg4", "right_leg_back", "right_leg_back2", "right_leg_back3", "right_leg_back4"),
+                p("left_legs", N, 0, "left_leg", "left_leg2", "left_leg3", "left_leg4", "left_leg_back", "left_leg_back2", "left_leg_back3", "left_leg_back4"),
+                p("tail", N, 0, "tail_base", "tail"), p("tail_tip", W, 0.08F, "tail2"));
+        put(com.groid.cinematics.added.antarchy.entity.SpitBugEntity.class, "geo/" + an + "spit_bug.geo.json", "animations/" + an + "spit_bug.animation.json", 0.85F,
+                p("head", W, 0.10F, "jaw", "rightEye", "leftEye", "rightGrip", "leftGrip"), p("body", N, 0, "body"),
+                p("front_right_leg", N, 0, "frontRightThigh", "frontRightKnee", "frontRightLeg", "frontRightFoot"), p("front_left_leg", N, 0, "frontLeftThigh", "frontLeftKnee", "frontLeftLeg", "frontLeftFoot"),
+                p("hind_right_leg", N, 0, "backRightThigh", "backRightKnee", "backRightLeg", "backRightFoot"), p("hind_left_leg", N, 0, "backLeftThigh", "backLeftKnee", "backLeftLeg", "backLeftFoot"));
+        put(com.groid.cinematics.added.antarchy.entity.SpringbugEntity.class, "geo/" + an + "springbug.geo.json", "animations/" + an + "springbug.animation.json", 1F,
+                p("head", W, 0.10F, "right_eye", "left_eye", "rightGrip", "leftGrip", "rightAntenna", "leftAntenna"), p("body", N, 0, "body", "torso"),
+                p("right_arm", N, 0, "rightArm", "rightElbow", "rightClaw"), p("left_arm", N, 0, "leftArm", "leftElbow", "leftClaw"),
+                p("front_right_leg", N, 0, "frontRightThigh", "frontRightKnee", "frontRightLeg", "frontRightFoot"), p("front_left_leg", N, 0, "frontLeftThigh", "frontLeftKnee", "frontLeftLeg", "frontLeftFoot"),
+                p("hind_right_leg", W, 0, "backRightThigh", "backRightKnee", "backRightLeg", "backRightFoot"), p("hind_left_leg", W, 0, "backLeftThigh", "backLeftKnee", "backLeftLeg", "backLeftFoot"));
     }
 
     private static AtomicInteger counter;
@@ -247,6 +293,13 @@ public final class BeastParts {
             list.add(new BeastPart(mob, this, s, w, h));
         }
         this.parts = list.toArray(new BeastPart[0]);
+    }
+
+    /** Whether the beast class's model has this clip (its layout's animation file); false for a class with no layout. */
+    public static boolean hasClip(Class<?> c, String clip) {
+        Layout l = LAYOUTS.get(c);
+        BeastRig r = l == null ? null : BeastRig.of(l.geo(), l.anim());
+        return r != null && r.has(clip);
     }
 
     /** The zones for a beast, or null for one with none (or whose model will not read): call from its field initializer. */

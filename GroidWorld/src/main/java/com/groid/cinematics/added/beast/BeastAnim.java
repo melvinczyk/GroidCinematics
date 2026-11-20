@@ -56,6 +56,10 @@ public final class BeastAnim {
     /** Server: start {@code clip} as its action now (replacing any). It ends at the clip's length, or sooner by {@link #stop}. */
     public static void action(Entity e, String clip) {
         if (e.level().isClientSide()) return;
+        if (e instanceof HuntActor a) {   // GROID: an Antarchy beast: its own controller plays the Hunt's clips (no state machine)
+            if (clip != null && !clip.isEmpty() && !clip.equals(EMPTY)) a.groid$huntPlay(clip);
+            return;
+        }
         if (clip == null || clip.isEmpty() || clip.equals(EMPTY)) {
             stop(e);
             return;
@@ -72,7 +76,7 @@ public final class BeastAnim {
 
     /** Server: free its body (the move ended or was cut short). */
     public static void stop(Entity e) {
-        if (e.level().isClientSide()) return;
+        if (e.level().isClientSide() || e instanceof HuntActor) return;
         St s = st(e);
         BeastParts.setPlaying(e, EMPTY);
         if (s.clip == null && s.seen != null) return;   // already free and said so

@@ -184,5 +184,16 @@ public final class HuntBeasts {
                 .burst(Burst.ROCK, 2.8, eff(MobEffects.WEAKNESS, 5, 1)).build("g_enrage_roar", 40, SoundEvents.RAVAGER_ROAR).gains(8, 0.5F).parts("head", "head", 0.05F)
                 .power(600, 0.2F, 0, SoundEvents.RAVAGER_ROAR), m3);
         moves(com.groid.cinematics.added.mhef.DinoTorvosaurus.class, "", ParticleTypes.CRIT, "g_lunge_bite=Crushing Lunge", "g_tail_slam=Tail Swat");
+
+        // ---- Antarchy's small ten (docs/beasts/ANTARCHY.md): wounds, breaks and reactions; they stand and fight (no flight, no rest), their brains wait while the Hunt holds them
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.stratoshark.StratosharkEntity.class, "", 0x7A1A1A, null, 1.0);
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.basilisk.BasiliskEntity.class, "", 0x3A6A22, null, 1.0);
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.nightmare.NightmareEntity.class, "", 0x2A0A3A, null, 1.0);
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.ManticoreEntity.class, "", 0x7A1A1A, null, 1.0);
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.MantisEntity.class, "", 0x8AA02A, null, 1.0);
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.HerculesBeetleEntity.class, "", 0x5A3A1A, null, 1.0);
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.EmperorScorpionEntity.class, "", 0xB0A030, null, 1.0);
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.SpitBugEntity.class, "", 0x6A8A2A, null, 1.0);
+        Hunt.enable(com.groid.cinematics.added.antarchy.entity.SpringbugEntity.class, "", 0x5A7A2A, null, 1.0);
     }
 }
