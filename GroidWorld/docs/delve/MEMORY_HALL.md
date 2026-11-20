@@ -237,3 +237,7 @@ x = 64 (the Flame's line), so every altar is a west cell and its mirror (128 - x
 - **The bosses**, a court per group: the Bestiary on the twin terraces (an arc along each outer wall), the Works and the Deep on the landings south of the terraces
   and the gallery over the avenue (the sealed Thunder King among them), the Court of Legends on the north gallery over the alcove (one on the axis) and the balconies.
   The easiest of a court nearest the Flame. Heads float 2.2 over the lodestone's foot (was 3.2). The five thrones are untouched.
+
+**0.316.0**: `Hall.VERSION` 14. 0.315 left it at 13, so a world that already had the hall kept the old layout. Its heads stayed at the old spots, so `spin` (which finds a head
+by its new spot) turned none of them. A new layout always needs the bump. Zaevorath's head rebuilt: it was cut with the rig's neck chain still pitched about 85
+degrees, so it lay tilted. It is now `--rot` straightened (Bodymidlast, Midbody, Chest, Neck, Head to 0) and grown 1.6 (`groid_trophies.json` `built`, `grow`).
