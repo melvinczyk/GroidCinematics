@@ -1079,7 +1079,7 @@ public final class KeeperAttacks {
         float sc = Math.min(1.5f, Math.max(0.7f, r / 2.6f));
         for (int i = 0; i < n; i++) {
             Vec3 at = i == 0 ? pos : pos.add(Math.cos(i * 2.4) * r * 0.55, 0, Math.sin(i * 2.4) * r * 0.55);
-            KeeperProp.spawn(g.level(), i == 0 ? kind : propKind(g, eff), at, life, i == 0 ? sc : sc * 0.75f, g.getRandom().nextFloat() * 360f, 0);
+            KeeperProp.spawn(g.level(), i == 0 ? kind : kind.equals("ice_spike") ? "ice_cluster" : propKind(g, eff), at, life, i == 0 ? sc : sc * 0.75f, g.getRandom().nextFloat() * 360f, 0);
         }
     }
 
@@ -1279,8 +1279,8 @@ public final class KeeperAttacks {
         Magnet(DungeonGuardianEntity g, Vec3 a, Vec3 b, int ticks) {
             this.a = a; this.b = b; this.ticks = ticks;
             float ya = (float) Math.toDegrees(Math.atan2(b.x - a.x, -(b.z - a.z)));
-            KeeperProp.spawn(g.level(), "magnet", a, ticks + 12, 1.7f, -ya + 90, 0);
-            KeeperProp.spawn(g.level(), "magnet", b, ticks + 12, 1.7f, -ya - 90, 0);
+            KeeperProp.spawn(g.level(), "magnet_red", a, ticks + 12, 1.7f, -ya + 90, 0);
+            KeeperProp.spawn(g.level(), "magnet_blue", b, ticks + 12, 1.7f, -ya - 90, 0);
             mark(g, a, 2.6f, 20, 0xE03050);
             mark(g, b, 2.6f, 20, 0x3070FF);
         }

@@ -257,3 +257,5 @@ Travel Optics' own (its `en_us.json`), appended to ours.
 - **Beast blood** (2026-11-19): `textures/vfx/beast_blood_splat.png` from Majrusz's Difficulty (`particle/blood_0..6`), `beast_blood_drop.png` from Jaden's Nether Expansion (`particle/blood`). Not yet licence-checked for a public release.
 
 - **Tempad 2.3.4** (CodexAdrian, ARR, in the pack; permission as for the other pack mods): the Memory Hall portal ports its Timedoor shaders, blur pass, renderer and open sound (`memory/MemoryPortal`, `memory/client/PortalFx`, `assets/groidcinematics/shaders/*memory_portal*`, `sounds/memory_portal.ogg`).
+- **Keeper props** (2026-11-20, `GroidWorld/tools/keepers/src_port.py`, docs/delve/KEEPERS.md): models and textures borrowed from Block Factory's Bosses (ice spikes), Alex's Caves (magnets), Yazz's Dungeons The Sequel (deepslate brazier),
+  Dungeon Now Loading (coiling stone pillar), Spelunker's Charm (rock piles), Jaden's Nether Expansion (bone rods, soul candle, wisp), plus this repo's own ports (Rod Sentry, Pressure Junction). Not licence-checked for a public release.

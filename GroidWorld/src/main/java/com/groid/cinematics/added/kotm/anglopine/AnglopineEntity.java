@@ -85,6 +85,7 @@ public class AnglopineEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("spine_ray", 14, 60, 7, 260, 34, 52, 1.5F, 2.0F, 2.2F));
         a.add(Attack.ranged("quillstorm", 5, 24, 3, 380, 76, this::quillstorm).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("spiral", 3, 14, 4, 280, 48, this::spiral).tag(KotmBeast.CROWD));
         a.add(blow("burst", 4, 40, burstStrike()));           // GROID 0.206: its quills thrown out all round it, a band of its own (it struck all within reach with no pose of its own)

@@ -108,6 +108,7 @@ public class NostarionEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("grove_beam", 14, 60, 8, 260, 34, 56, 1.5F, 2.0F, 2.0F));
         a.add(Attack.ranged("stampede", 3, 22, 4, 300, 54, this::stampede).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("groveburst", 3, 16, 3, 300, 32, this::groveburst).tag(KotmBeast.CROWD));
         a.add(blow("gore", 3, 40, goreStrike()).when(t -> Math.abs(bearing(t)) < 45));       // GROID 0.206: its antlers' own band, on its pose's contact (it struck any range at once)

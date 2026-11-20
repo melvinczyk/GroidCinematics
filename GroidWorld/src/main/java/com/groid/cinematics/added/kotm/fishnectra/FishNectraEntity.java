@@ -71,6 +71,9 @@ public class FishNectraEntity extends KotmBeast {
      * longer blinks away: she rises and dives back at whoever struck her.
      */
     @Override
+    protected boolean stomps() { return false; }
+
+    @Override
     protected void registerAttacks(List<Attack> a) {
         a.add(Attack.ranged("sigilstorm", 6, 22, 3, 380, 56, this::sigilstorm).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("pinning", 3, 12, 3, 300, 32, this::pinning).tag(KotmBeast.PUNISH));

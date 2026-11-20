@@ -72,7 +72,11 @@ public class TitanoserpantEntity extends KotmBeast {
      * the roar's shockwave are gone.
      */
     @Override
+    protected boolean stomps() { return false; }
+
+    @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("venom_jet", 14, 60, 7, 260, 30, 56, 1.5F, 2.0F, 2.4F));
         a.add(Attack.ranged("constrict", 4, 18, 4, 340, 76, this::constrict).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("whiplash", 3, 14, 4, 300, 52, this::whiplash).tag(KotmBeast.CROWD));
         a.add(blow("bite", 6, 16, biteStrike()).when(t -> Math.abs(bearing(t)) < 50).then("claw"));
