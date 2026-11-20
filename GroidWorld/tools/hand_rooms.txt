@@ -73,3 +73,6 @@ tomb/delve/flow_court_b
 tomb/delve/flow_court_c
 tomb/delve/flow_entrance
 tomb/delve/flow_guardian
+tomb/delve/boss_arena
+tomb/delve/boss_arena_b
+tomb/delve/flow_boss

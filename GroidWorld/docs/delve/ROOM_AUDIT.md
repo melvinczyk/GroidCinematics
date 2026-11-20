@@ -303,7 +303,7 @@ during each room's audit, checking that the corner the game makes is the one the
 | Frozen | all 8 arena files by hand: flow_court (Exercise Yard), flow_court_b (Question Hall), flow_court_c (Frozen Cistern), flow_entrance (Intake Hall), flow_guardian (Wardens' Hall), flow_boss (Frozen Chapel), boss_arena + boss_arena_b (Reforged Reservoir, and fallen) | 0 of ~60 ours; no in-game shot yet |
 | Copper | all 7 arena files by hand (0.314.0): flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena (no `_b` of the boss arena exists yet) | 0 of the rest; no in-game shot yet |
 | Sanctum | all 7 arena files by hand (section 14) | 0 |
-| Tomb | 0 of 8 | 0 |
+| Tomb | all 8 arena files (section 15) | 0 |
 
 Not merged into `master` yet: the Stone Labyrinth batch is the first to merge once built and checked in game.
 
@@ -421,3 +421,11 @@ stacked bones, bone fences, skull candles, soul lanterns on chains, the mod's ga
 | `flow_guardian` | **the Reliquary Nave** | nave on two arcades with low aisles, apse dais with the sealed gargoyle seat, bone biers west, fallen bay east |
 | `boss_arena` | **the Treacherous Ring** | round r47 under a stepped dome, 16 piers, ring beam, ribs, magma trench with four bridges, 16 gargoyles |
 | `boss_arena_b` | **the Ring after the fight** | bridges broken, piers down in drums, ring beam gapped, cracked floor |
+
+## 15. Cursed Tomb arenas (2026-11-20)
+
+`tools/rooms/tomb_kit.py` maps the Sanctum kit's block names to sandstone (cut sandstone walls, smooth sandstone floors, chiseled sandstone columns, cut red sandstone trim, red sandstone
+rubble, gold idols, amber glass, bone blocks, magma pits, water for the ectoplasm), so `tomb_court|court_b|court_c|entrance|guardian.py` are the Sanctum scripts in the Tomb's
+palette: the same bones of a room, so **a later pass should give each a story of its own** (an embalming table, a scale of judgement, an oasis, a jackal throne).
+`tomb_arena.py` builds the round halls from the template size: mode `a` the Burial Chamber (`boss_arena`, 75), `b` after the fight (`boss_arena_b`), `c` the Sun Chamber (`flow_boss`, 69,
+no trench, a round dais with the king's sarcophagus). All pass `lint`; in-game shots owed.
