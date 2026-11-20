@@ -82,3 +82,13 @@ She is a hunter that closes and presses, not a thing that leaves the fight.
 
 Animations: authored in Blockbench on her existing bones (`bb_kotm.py` for the sheets), not blended from the mod's clips: a Cyclone wing-beat, a Brand lash with the tail chain
 leading, a Dive with a real take-off crouch and a skid recovery, a Maw thrust. Hit ticks stay the clip's strike frames.
+
+## Survey correction and the brain change (2026-11-19, later)
+
+- The "still" counts above include fights in melee reach (the player stood still, the beast stood and fought), so they overstate idling. A second pass with the diagnostic below caught one idle
+  in ten-second windows over 16 beasts (Titanoserpant, in reach, nothing holding it): **locomotion is no longer the main fault; the kits, animations and FX are.** A fair approach metric
+  needs only samples taken while the quarry is more than 12 blocks off.
+- `KotmBeast.brainTick`: from more than 24 blocks a non-gap-closer ranged move weighs x0.2 (x0.05 past 40), so a calamity walks in before it starts a long planted move.
+- Dev diagnostic in `KotmBeast.aiStep`: a beast with a quarry that is neither acting nor moving logs `[kotm-idle] <type> d= rooted= own= brainFree= acting=` at most every 10 s (`agent.py log --all --grep kotm-idle`).
+- Harness notes: do not test with the player standing in craters (the player sank to y -63 and beasts could not path to him); `start --keep` of a world last used by the Memory Hall test plan
+  teleports the player back to the hall and a stale mutantmore config can crash world load; use a fresh `start --mode agent`.
