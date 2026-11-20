@@ -170,7 +170,13 @@ pass on the fitted skin, the Java side (a per-set geo in `DungeonGuardianRendere
   Candle Ward, whose relighting needs a projectile hook not built). **No payload models yet:** the effects are particles and decals, not 3dixel models. Dev: `/tag <keeper> add keeper_verse` or
   `keeper_finale` starts it next; the log says `[keeper] <set> starts <ATTACK>`. **Checked in game:** all twenty start and log; frozen Whiteout and the strikes show and hit. **Not checked:** the
   look and the numbers of the rest, how long a fight takes against the 300 s norm, the damage (the finales hit hard: tune after a play test). Not started: the arena rules, bans.
-- **Not started:** arena rules, bans (the rest of the table).
+- **Arena rules (0.324.2, first pass).** `KeeperAttacks.rule` runs the whole fight (from the first target, round `State.home`): toxic acid pools gather (cap 8) and one drains per vomited zombie killed;
+  frozen slide patches (no brake: they carry you the way you were going); tomb cursed sand spreading in from the walls (wither); copper rods that stand up with a bolt jumping between two; stone
+  labyrinth walls of ridges that rise and fall; magnetic a floor field that flips between pull and push every 12 s; archaion darkness pulses and a strike where you sprint or fight; asterion fire lanes
+  crossing in a rhythm; draugr frost patches where its dead fall; dwemer four vents that cycle quiet, steam, jet; sanctum soul fire that follows you (cap 7). Every patch shows a decal for a second first.
+  **Seen in game:** frozen's slide patch and asterion's fire lanes; the rest ran with no errors but were not seen (the test player died to the keeper's own attacks, even with resistance:
+  they take a share of max health). Not built: the dwemer gauge that bursts when hit, stone walls that block the keeper's charge.
+- **Not started:** bans (the rest of the table).
 
 ### Status by set
 | set | design | parts sheet | in game | attacks |
