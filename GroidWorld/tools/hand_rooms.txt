@@ -65,3 +65,4 @@ sanctum/delve/flow_court
 sanctum/delve/flow_court_b
 sanctum/delve/flow_court_c
 sanctum/delve/flow_entrance
+sanctum/delve/flow_guardian
