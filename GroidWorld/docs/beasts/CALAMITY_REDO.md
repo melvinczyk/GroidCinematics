@@ -99,3 +99,7 @@ The first 3dixel blockout (stacked flame-tongue cards, `v2`) was rejected by the
 (a funnel profile, ribbons wound around a cylinder with `asin(dx)`, a dark-red body between them, torn edge from `P.loopNoise`, orbiting embers, `P.hueRamp` ember ramp, 24-frame seamless loop).
 Preview only: `run/fire_cyclone_preview/` (`sheet.png`, `cyclone.gif`). Game textures are written only after the owner approves it. Lesson: fire and funnels are effects, built in
 code with codixel's flow method and a hue-shifted ramp, not as stacks of 3dixel cards; use 3dixel for solid props (the pyre heap, the corona disc).
+
+Update, same day (owner: "a lot better, but too detailed; more pixel art, and make it look good in game, not only as a sprite"): `fire_cyclone.js` now draws a **44x60 sprite, 5 flat ramp colours, no dither, a two-tone selout outline**
+(was 96x128 and 7 colours), and exports `frame_strip.png` (24 frames stacked, 46x62 each). **In game** the prop is **three crossed double-sided planes (0/60/120 degrees) carrying that strip as an
+animated texture**, rendered fullbright, the whole prop spinning slowly, so it reads as a volume from every side; checked with the 3dixel renderer. Not yet wired into the game.
