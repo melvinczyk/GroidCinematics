@@ -103,6 +103,7 @@ public final class Hall {
         @Nullable UUID loot;                 // a paying win's boss: its own drops go to the player
         long leaveAt = -1, start;
         int slot = -1, gone, idle;
+        int reserved = -1;                   // the far plot held for the fight at the altar the orb lies on, its chunks forced loaded until the fight takes it
         boolean awaiting;                   // its summon brings it later (the Devourer's ritual): looked for each tick, up to 20 s
         BlockPos arena;
         @Nullable Ground ground;
@@ -764,6 +765,44 @@ public final class Hall {
     private static void stake(ServerPlayer p, Visit v, Shrine s, ItemStack orb) {
         v.staked = s;
         show(p, v, s.at, orb);
+        reserve(p.serverLevel(), v);
+    }
+
+    /** Chunks forced either side of a far plot's centre: the biggest arenas (Lothric 144 long, a world memory's rim) fit inside. */
+    private static final int FORCE = 8;
+
+    /** A far plot held for this fight and its chunks loaded ahead, so the arena is placed into ready ground and the player is never sent into unbuilt chunks. */
+    private static void reserve(ServerLevel mem, Visit v) {
+        if (v.reserved >= 0) return;
+        int slot = Plots.takeFar();
+        if (slot < 0) return;
+        v.reserved = slot;
+        BlockPos o = Plots.origin(slot);
+        for (int dx = -FORCE; dx <= FORCE; dx++)
+            for (int dz = -FORCE; dz <= FORCE; dz++) mem.setChunkForced((o.getX() >> 4) + dx, (o.getZ() >> 4) + dz, true);
+    }
+
+    /** Whether the reserved plot's chunks are all loaded: the altar waits for it (the way is forming). */
+    private static boolean ready(ServerLevel mem, Visit v) {
+        if (v.reserved < 0) return false;
+        BlockPos o = Plots.origin(v.reserved);
+        for (int dx = -FORCE; dx <= FORCE; dx++)
+            for (int dz = -FORCE; dz <= FORCE; dz++) if (mem.getChunkSource().getChunkNow((o.getX() >> 4) + dx, (o.getZ() >> 4) + dz) == null) return false;
+        return true;
+    }
+
+    private static void unforce(ServerLevel mem, int slot) {
+        BlockPos o = Plots.origin(slot);
+        for (int dx = -FORCE; dx <= FORCE; dx++)
+            for (int dz = -FORCE; dz <= FORCE; dz++) mem.setChunkForced((o.getX() >> 4) + dx, (o.getZ() >> 4) + dz, false);
+    }
+
+    /** The reservation given up (the orb came back): its plot free, its chunks no longer forced. */
+    private static void release(ServerLevel mem, Visit v) {
+        if (v.reserved < 0) return;
+        unforce(mem, v.reserved);
+        Plots.free(v.reserved);
+        v.reserved = -1;
     }
 
     /** The orb lies on the altar block {@code at}: owed back in the journal, shown above it. */
@@ -791,6 +830,7 @@ public final class Hall {
 
     /** The orb is gone from the altar (into the bag, or spent by a win): its display off, the journal settled. */
     private static void spend(ServerPlayer p, Visit v) {
+        release(p.serverLevel(), v);
         boolean had = !v.stake.isEmpty();
         v.stake = ItemStack.EMPTY;
         v.staked = null;
@@ -837,7 +877,8 @@ public final class Hall {
     /** The fight at {@code s}: the boss as first met, or its Ascended form once beaten. */
     private static void fight(ServerPlayer p, Visit v, Shrine s) {
         ServerLevel mem = p.server.getLevel(MemoryRealm.DIM);
-        int slot = Plots.take();
+        int slot = v.reserved >= 0 ? v.reserved : Plots.takeFar();
+        v.reserved = -1;
         if (mem == null || slot < 0) {
             unstake(p, v);
             return;
@@ -1161,7 +1202,10 @@ public final class Hall {
             else Arena.clear(mem, v.arena);
         }
         v.ground = null;
-        if (v.slot >= 0) Plots.free(v.slot);
+        if (v.slot >= 0) {
+            if (v.slot >= Plots.FAR) unforce(mem, v.slot);
+            Plots.free(v.slot);
+        }
         v.slot = -1;
         v.arena = null;
     }
@@ -1298,7 +1342,10 @@ public final class Hall {
                     else unstake(p, v);                                         // its portal is gone
                 }
             } else if (v.staked != null) {                                    // an orb on an altar: step onto it to go in, walk off and it comes back
-                if (onAltar(p, v.staked)) fight(p, v, v.staked);
+                if (onAltar(p, v.staked)) {
+                    if (ready(mem, v)) fight(p, v, v.staked);
+                    else if (clock % 40 == 0) hint(p, Component.literal("The way to " + v.staked.name + " is forming...").withStyle(ChatFormatting.GRAY));
+                }
                 else if (p.position().distanceToSqr(Vec3.atCenterOf(v.staked.at)) > 10 * 10) {
                     mem.playSound(null, v.staked.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
                     unstake(p, v);

@@ -264,3 +264,18 @@ degrees, so it lay tilted. It is now `--rot` straightened (Bodymidlast, Midbody,
 - Laying an orb on a dungeon altar now **builds the dungeon first** (`Delve.prebuild`, `MemoryRealm.prepareFromHall`: the first floor stands in a free plot, nobody in it; the server pauses while it builds, tens of seconds the first time) and only then spawns the portal (`Hall.openGate`). Stepping through takes the prebuilt floor (`Delve.descend`), the portal closes and the orb flares out with it. Taking the orb back, walking off or logging out takes the dungeon down (`MemoryRealm.discardPrepared`). If it cannot be built the orb is kept.
 - The block that floats over a dungeon's altar goes while the orb lies there. The hall's sweep keeps one head per shrine spot (leftovers of earlier sessions go, tagged or not) and keeps the laid orb.
 - **Pitfall (OrbFx):** never write to a `VertexConsumer` after drawing an item or entity in the same buffer source: the draw ends the batch, and the stale consumer corrupted the frame (the portal's veil vanished). Fetch `buf.getBuffer(...)` again after it.
+
+## Far arenas and open skies (2026-11-20)
+
+The owner's brief: other dungeons were seen from inside a boss room and broke the immersion, which is why arenas were closed boxes. Instead the fight is moved away and the
+sky opened.
+
+- **Far plots** (`Plots.takeFar`): every Hall fight gets its own plot, 4096 apart from x 24000 (slots `Plots.FAR + i`, 16 of them), far from the Delve's runs (768 apart, within
+  3072 of the origin), from the hall (z 4600) and from each other.
+- **Built before you can enter** (`Hall.reserve`/`ready`, like the Delve portal waiting for its dungeon): laying an orb on an altar holds a far plot and force-loads the 17 x 17
+  chunks round it; stepping onto the altar waits ("The way to X is forming...") until they are all loaded, then the fight places the arena into ready ground. The orb coming back,
+  or the fight ending, frees the plot and un-forces the chunks (`Hall.release`, `clear`).
+- **Open roofs on our own arenas** (`tools/memory_hall/open_roof.py`): floods the room's air (only air under a ceiling counts), removes the ceiling and what hung from it; the box's top
+  face stays sealed by invisible barrier (`Hall.seal`), so nothing leaves. Mod-supplied structures (`memory/own`, the Cinder/Keep/Monument arenas) keep their roofs. Done:
+  **Fossil Quarry** (reads as a real open dig). Not applied blind to the rest: audit by render (2026-11-20): Reliquary (a solid slab with a cruciform shaft: opening it leaves a narrow pit),
+  Glacier Cathedral (a plain ice box, near empty) and Proving Ground (speckled walls) need rebuilding as open-air designs, not a lid off.
