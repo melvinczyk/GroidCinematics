@@ -34,7 +34,7 @@ public final class KeeperPropRenderer extends GeoEntityRenderer<KeeperProp> {
 
     @Override
     public void render(KeeperProp e, float yaw, float partial, PoseStack ps, MultiBufferSource buf, int light) {
-        float t = e.tickCount + partial, life = e.life(), s = e.scale();
+        float t = e.tickCount + partial, life = e.life(), s = e.scale() * unit(e.kind());
         ps.pushPose();
         if (e.mode() == 1) {                                                         // thrown: tumbles
             ps.translate(0, 0.5 * s, 0);
@@ -58,6 +58,17 @@ public final class KeeperPropRenderer extends GeoEntityRenderer<KeeperProp> {
         ps.scale(s, s, s);
         super.render(e, yaw, partial, ps, buf, light);
         ps.popPose();
+    }
+
+    /** The model's own size against the standard (a prop about 4 blocks tall at 1): the source models come in their own scales. */
+    private static float unit(String kind) {
+        return switch (kind) {
+            case "magnet_red", "magnet_blue" -> 2.2f;
+            case "pipe_vent" -> 0.9f;
+            case "copper_rod" -> 1.3f;
+            case "ice_cluster" -> 1.1f;
+            default -> 1f;
+        };
     }
 
     private static float ease(float u) { return 1f - (1f - u) * (1f - u) * (1f - u); }
