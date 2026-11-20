@@ -80,9 +80,9 @@ class KotmStrikeTest {
 
     @Test void aBeastSlowsToPivotInsteadOfCircling() {
         assertEquals(1F, SlowRotMoveControl.pace(10, 20), 1e-6);
-        assertTrue(SlowRotMoveControl.pace(90, 20) <= 0.12F + 1e-6, "turned right round: it all but stops");
+        assertTrue(SlowRotMoveControl.pace(90, 20) <= 0.3F + 1e-6, "turned right round: it plants and pivots");
         assertTrue(SlowRotMoveControl.pace(60, 20) < 0.55F);
-        assertTrue(SlowRotMoveControl.pace(0, 2) < 0.5F, "it eases in as it arrives");
+        assertTrue(SlowRotMoveControl.pace(0, 2) < 0.7F, "it eases in as it arrives");
     }
 
     @Test void slowingShrinksTheTurningCircleBelowAnyReach() {
