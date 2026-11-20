@@ -10113,7 +10113,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-16	archaion
+17	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -10345,7 +10345,7 @@
 2	asshole
 2	assists
 1	assume
-15	asterion
+16	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -12688,7 +12688,7 @@
 1	coopScaling
 2	coordinates
 1	coords
-16	copper
+17	copper
 3	copper_monstrosity
 2	copper_reanimate
 2	coppersmith
@@ -13843,7 +13843,7 @@
 1	drake_shatter
 1	drake_sting
 1	drake_stream
-15	draugr
+16	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -14021,7 +14021,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-14	dwemer
+15	dwemer
 1	dwemer_
 1	dwemer_axe
 3	dwemer_brass_prowler
@@ -15610,7 +15610,7 @@
 1	frostvein
 1	froth_bank
 1	froze
-13	frozen
+14	frozen
 1	frozen_chains
 3	frozen_water
 1	fuck
@@ -20305,7 +20305,7 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-13	magnetic
+14	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
 1	magnetic_caves_ambience_mood
@@ -23911,7 +23911,7 @@
 3	salvo
 1	sample
 1	samurai
-18	sanctum
+19	sanctum
 2	sanctumEnvoyChanceMultiplier
 2	sanctumEnvoyCooldownMinutes
 1	sanctums
@@ -25434,7 +25434,7 @@
 4	stone_crack
 1	stone_garden
 2	stone_hoe
-12	stone_labyrinth
+13	stone_labyrinth
 1	stone_pickaxe
 1	stone_shovel
 2	stone_sword
@@ -27117,7 +27117,7 @@
 2	token_type_ids
 3	told
 2	toll
-13	tomb
+14	tomb
 1	tomb_guard
 1	tomb_mummy
 2	tomorrow
@@ -27215,7 +27215,7 @@
 6	tower
 2	tower_attack
 1	town
-12	toxic
+13	toxic
 1	toxic_caves_ambience
 1	toxic_caves_ambience_additions
 1	toxic_caves_ambience_mood
