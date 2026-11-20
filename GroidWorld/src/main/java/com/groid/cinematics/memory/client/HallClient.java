@@ -155,6 +155,8 @@ public final class HallClient {
         public static void fog(ViewportEvent.RenderFog e) {
             if (ash < 0.01F && pale < 0.01F || e.getMode() != net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN) return;
             float near = Mth.lerp(ash, e.getNearPlaneDistance(), 18F), far = Mth.lerp(ash, e.getFarPlaneDistance(), 150F);   // the far shrine fades into the haze
+            near = Mth.lerp(dark, near, 2F);                                           // a portal is open: black fog closes in, whatever the light does (the portal's pool still reaches the floor)
+            far = Mth.lerp(dark, far, 34F);
             e.setNearPlaneDistance(Mth.lerp(pale, near, 2F));                          // the pale night: you see the room, and not much past its middle
             e.setFarPlaneDistance(Mth.lerp(pale, far, 26F));
             e.setCanceled(true);
