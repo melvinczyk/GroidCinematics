@@ -302,7 +302,7 @@ during each room's audit, checking that the corner the game makes is the one the
 | Stone Labyrinth | flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena, boss_arena_b (8 of 8) | 0 of ~60 ours (wrd_/epic_ ported) |
 | Frozen | all 8 arena files by hand: flow_court (Exercise Yard), flow_court_b (Question Hall), flow_court_c (Frozen Cistern), flow_entrance (Intake Hall), flow_guardian (Wardens' Hall), flow_boss (Frozen Chapel), boss_arena + boss_arena_b (Reforged Reservoir, and fallen) | 0 of ~60 ours; no in-game shot yet |
 | Copper | all 7 arena files by hand (0.314.0): flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena (no `_b` of the boss arena exists yet) | 0 of the rest; no in-game shot yet |
-| Sanctum | flow_court (Ossuary Court) of 7 (scripts `tools/rooms/sanctum_*.py` on `sanctum_kit.py`; template = the file on master before replacing) | 0 |
+| Sanctum | all 7 arena files by hand (section 14) | 0 |
 | Tomb | 0 of 8 | 0 |
 
 Not merged into `master` yet: the Stone Labyrinth batch is the first to merge once built and checked in game.
@@ -406,3 +406,18 @@ with one-block jumps allowed (as in game) and reports real floor (2x2, headroom 
 ramp of N cells (stairs on full blocks) up a step of 2..6, or a gap (two cells) cut in the fence/wall/bars line. Run on all 11 sets: 215 repairs in 75 rooms.
 Left for hand work: `no link` patches (ledges, lofts and islands: decorative or needing a design call), `drop: no way back`, and ramps over 6 high.
 Run `python tools/room_access.py <folder> -v` after any room change; it should list no `step` or `fenced` patch.
+
+## 14. Soul Sanctum arenas (2026-11-20)
+
+Scripts `tools/rooms/sanctum_*.py` on `sanctum_kit.py` (soul slate bricks/tiles, pillar piers and ribs, pale inlay, soul glass, soul magma under netherite grate, ectoplasm,
+stacked bones, bone fences, skull candles, soul lanterns on chains, the mod's gargoyles). Template = the file on master before replacing. All pass `lint`; **in-game shots owed.**
+
+| file | room | story and parts |
+|---|---|---|
+| `flow_court` | **the Ossuary Court** | three rows of fat piers with ribs, bone-packed shelf niches, two cremation pits (grate over soul magma), west bier row (one tipped), east reliquary, bone cairns, fallen SE vault with an ectoplasm seep |
+| `flow_court_b` | **the Weeping Gallery** | an ectoplasm channel crossed by one flush bridge, two pillar rows with ribs, six gargoyles, the judge's bench on a dais, a fallen pillar in drums |
+| `flow_court_c` | **the Ectoplasm Cistern** | square lake kerbed in low walls, three causeways to a pale island with a sealed gargoyle, the east causeway collapsed, drain, gargoyle spouts |
+| `flow_entrance` | **the Gate of Names** | cross of arms round a pale ring and plinth; quarters: registry, shrine, lantern store, toll pit |
+| `flow_guardian` | **the Reliquary Nave** | nave on two arcades with low aisles, apse dais with the sealed gargoyle seat, bone biers west, fallen bay east |
+| `boss_arena` | **the Treacherous Ring** | round r47 under a stepped dome, 16 piers, ring beam, ribs, magma trench with four bridges, 16 gargoyles |
+| `boss_arena_b` | **the Ring after the fight** | bridges broken, piers down in drums, ring beam gapped, cracked floor |

@@ -66,3 +66,5 @@ sanctum/delve/flow_court_b
 sanctum/delve/flow_court_c
 sanctum/delve/flow_entrance
 sanctum/delve/flow_guardian
+sanctum/delve/boss_arena
+sanctum/delve/boss_arena_b
