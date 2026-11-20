@@ -1071,7 +1071,7 @@ public final class Delve {
         if (floor != null) floor.clear();
         int size = theme.rooms() + route.extra() + floorNo;
         boolean sureNemesis = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
-        floor = Floor.build(level, theme, o, Flow.script(theme.flow(), size, floorNo, floorNo > 0 || rnd.nextBoolean(), floorNo > 0 && (sureNemesis || rnd.nextInt(2) == 0), rnd), floorNo == floors() - 1, rnd);
+        floor = Floor.build(level, theme, o, Flow.script(theme.flow(), size, floorNo, floorNo > 0 || rnd.nextBoolean(), floorNo > 0 && (sureNemesis || rnd.nextInt(2) == 0), rnd), floorNo == floors() - 1, floorNo == floors() - 1 && "keeper".equals(stage()), rnd);
         if (floor == null) throw new IllegalStateException("the floor could not be laid out");
         plan();
         if (life != null) life.clear();

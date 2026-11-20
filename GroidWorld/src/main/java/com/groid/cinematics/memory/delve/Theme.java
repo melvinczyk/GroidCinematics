@@ -56,6 +56,18 @@ public record Theme(String id, String name, List<Piece> pieces, String start, St
         return keep.size() == pieces.size() ? this : new Theme(id, name, keep, start, guardian, rooms, families, elites, boss, seal, bars, bossRoom, flow, corridor);
     }
 
+    /** The arena of each set's Dungeon Guardian (themes.json {@code keeper_room}: a piece of the set, weight 0), filled as the sets load. */
+    private static final java.util.Map<String, String> KEEPER_ROOMS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static void keeperRoom(String set, @Nullable String piece) {
+        if (piece != null) KEEPER_ROOMS.put(set, piece);
+    }
+
+    @Nullable
+    static String keeperRoom(String set) {
+        return KEEPER_ROOMS.get(set);
+    }
+
     @Nullable
     Piece piece(String id) {
         for (Piece p : pieces) if (p.id().equals(id)) return p;

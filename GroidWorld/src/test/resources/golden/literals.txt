@@ -1455,7 +1455,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-15	.geo.json
+16	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -8489,6 +8489,7 @@
 1	[gem] wearing 
 1	[hall] arena piece {} is missing
 1	[hall] cannot read memory/hall.json
+1	[hall] spin: {} heads turned
 1	[hall] the Memory Hall (v{}) is placed at {}
 1	[hall] the structure memory/hall is missing
 1	[hall] {} could not be summoned; the orb is given back
@@ -16017,6 +16018,7 @@
 1	geo/draugr_overlord.geo.json
 1	geo/draugr_scourge.geo.json
 1	geo/draugr_wight.geo.json
+1	geo/dungeon_guardian/
 1	geo/dwarven_arrow.geo.json
 1	geo/dwarven_centurion.geo.json
 1	geo/dwarven_sphere.geo.json
@@ -16680,7 +16682,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-799	groidcinematics
+800	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -18199,7 +18201,7 @@
 2	icicle
 19	icon
 2	icons
-97	id
+98	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -18399,7 +18401,7 @@
 2	intentionally_empty
 1	interesting
 1	interpolation
-5	interpolation_duration
+6	interpolation_duration
 1	interrupt
 1	interrupting
 1	intervalSeconds
@@ -18848,8 +18850,9 @@
 1	keep picking up for me again
 1	keep this spot
 3	keep_
-5	keeper
+6	keeper
 1	keeper.
+2	keeper_room
 1	keeprooms
 1	keeps
 1	kek
@@ -25312,7 +25315,7 @@
 4	startAngle
 3	start_fly_fail
 3	start_flying
-4	start_interpolation
+5	start_interpolation
 1	start_sit
 1	started
 1	started 
@@ -27290,7 +27293,7 @@
 3	transform_backward
 2	transform_monster
 1	transform_roll
-14	transformation
+15	transformation
 1	transforming
 5	transition_walk
 4	translate

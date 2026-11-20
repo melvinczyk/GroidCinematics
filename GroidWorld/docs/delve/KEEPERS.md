@@ -143,9 +143,24 @@ pass on the fitted skin, the Java side (a per-set geo in `DungeonGuardianRendere
   fit the small Bull Gate room, untested.
 - Nothing about the Descents, the ladder or the keeper has been played in a client.
 
+### Status at 0.322.0 (2026-11-20, second session: looks and arenas)
+- **Arenas (done, all ten).** `tools/make_keeper_arenas.py` re-blocks Zaevorath's lab (`toxic/delve/zaevorath_lab.nbt`, the finished arena: the lab source pieces are not in the
+  repo) in each set's stone and gives each one change on the dais (frozen ice spires + water moat, tomb obelisks + lava, copper rod masts, stone labyrinth standing stones,
+  magnetic two pylons + dry channel, archaion deepslate columns, asterion braziers, draugr barrow stones + blue-ice moat, dwemer steam stacks, sanctum candle posts). Features sit in
+  `slots()` (off the doorway lanes and the middle 31 x 31) so the measured `clear` stays 31-32 like the lab's. Wired as `keeper_room` in `themes.json` (a template; `DelveData` adds it as
+  a weight-0 piece, `Theme.keeperRoom`, `Floor.build(..., keeper, ...)` ends the keeper floor in it; Toxic's is `zaevorath_lab`). `room_meta.json` got only the ten new rows (a
+  full `room_meta.py` run here re-measured other rooms differently: do not commit that). Jar cost: ten arenas of 1.5 MB.
+- **Looks (first full pass, not yet seen in game).** `keeper_skin.py` fits the ramp skins (hue-shifted three-colour ramp, his seams dark, accent patches on raised texels);
+  `keeper_kit.py` + `keeper_sets.py` build every set's parts on his bones: tiles are **cut from his own skin** (his pixel density and shading, mapped through the part's ramp) and cards are
+  ragged and faceted like his horn cards; `DungeonGuardianRenderer.Model` picks `geo/dungeon_guardian/<set>.geo.json` when it exists. Pipeline, in order: `make_guardian_skins.py`,
+  `keeper_skin.py`, `keeper_sets.py all` (idempotent). Close-ups: `keepers/shoot.py`. The owner said the first parts looked bad next to his model; the second pass fixed the texture
+  density and the worst shapes (magnetic lames and horseshoe, canopic jars). **Still to do:** a hand pass per set (stepped horns in draugr/asterion, ribs in archaion, the steam
+  cards in dwemer), checking each part in the attack clips, and the in-game look (the client was stopped before a play test).
+- **Not started:** verses, finales, arena rules, bans (the attacks of the table).
+
 ### Status by set
 | set | design | parts sheet | in game | attacks |
 |---|---|---|---|---|
-| Frozen (pilot) | yes | sheet 1, awaiting yes | no | no |
+| Frozen (pilot) | yes | built, arena + skin + geo | no | no |
 | Toxic | base Zaevorath, arena rule only | n/a | no | n/a |
-| the other nine | table above | no | no | no |
+| the other nine | table above | built (first pass), arena + skin + geo | no | no |
