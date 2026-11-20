@@ -314,28 +314,17 @@ public final class KeeperAttacks {
             case SANCTUM_FINALE -> {                                                    // Soul Pyre (the candle ward's place): soul fire follows you and lingers
                 if (t >= 10 && t <= 100 && t % 9 == 1) st.events.add(new Strike(g, target.position(), 2.8f, 22, 0.5f, 0.05f, Eff.FIRE, 70));
             }
-            case FROZEN_EXTRA -> {                                                      // Glacial Fissure: a line of ice spires tears out of the floor toward you
-                if (t == 26) {
+            case FROZEN_EXTRA -> {                                                      // Icicle Storm: icicles drop from the ceiling onto marked spots, one always on you
+                if (t >= 20 && t <= 70 && t % 4 == 0) {
                     cry(g);
-                    Vec3 dir = new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize();
-                    for (int i = 0; i < 11; i++) st.events.add(new Strike(g, me.add(dir.scale(5 + i * 3.1)), 2.4f, 8 + i * 3, 0.5f, 0.06f, Eff.SLOW, 14));
-                }
-                if (t == 52) {
-                    Vec3 dir = new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize();
-                    for (int s2 = -1; s2 <= 1; s2 += 2) {
-                        Vec3 d2 = dir.yRot((float) Math.toRadians(24 * s2));
-                        for (int i = 0; i < 8; i++) st.events.add(new Strike(g, me.add(d2.scale(6 + i * 3.4)), 2.2f, 10 + i * 3, 0.4f, 0.05f, Eff.SLOW, 14));
-                    }
+                    Vec3 at = t % 8 == 0 ? tp : tp.add((g.getRandom().nextFloat() - 0.5) * 16, 0, (g.getRandom().nextFloat() - 0.5) * 16);
+                    st.events.add(new Drop(g, at, 2.2f, 26, "icicle"));
                 }
             }
-            case TOMB_EXTRA -> {                                                        // Obelisk Rite: sandstone obelisks erupt round you, one under your feet
-                if (t == 26) {
+            case TOMB_EXTRA -> {                                                        // Sinking Sand: the floor turns to a pit that drags you to the middle, where an obelisk erupts
+                if (t == 24) {
                     cry(g);
-                    for (int i = 0; i < 6; i++) {
-                        double an = i * Math.PI / 3 + g.getRandom().nextFloat() * 0.4;
-                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 5, 0, Math.sin(an) * 5), 2.4f, 24 + i * 3, 0.5f, 0.06f, Eff.WITHER, 30));
-                    }
-                    st.events.add(new Strike(g, tp, 2.6f, 48, 0.6f, 0.07f, Eff.WITHER, 30));
+                    st.events.add(new Pit(g, tp, 8f, 90));
                 }
             }
             case COPPER_EXTRA -> {                                                      // Molten Lob: it spits globs of molten copper that land as burning pools
@@ -345,43 +334,34 @@ public final class KeeperAttacks {
                     st.events.add(new Glob(g, me.add(new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize().scale(6)).add(0, 8, 0), aim, 26));
                 }
             }
-            case STONE_EXTRA -> {                                                       // Standing Stones: two rows of slabs rise either side of you and close
-                if (t == 40) {
+            case STONE_EXTRA -> {                                                       // Rolling Stones: boulders roll across the room in lanes; one lane is open
+                if (t == 30 || t == 80) {
                     cry(g);
                     Vec3 dir = new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize(), side = new Vec3(-dir.z, 0, dir.x);
-                    for (int i = 0; i < 6; i++) for (int sd = -1; sd <= 1; sd += 2)
-                        st.events.add(new Strike(g, tp.add(dir.scale(-8 + i * 3.2)).add(side.scale(sd * (5.5 - i * 0.5))), 2.2f, 22 + i * 4, 0.5f, 0.05f, Eff.LIFT, 40));
-                }
-            }
-            case MAGNETIC_EXTRA -> {                                                    // Pole Spikes: galena shards of both poles ring you, then the field pulls
-                if (t == 12) {
-                    cry(g);
-                    for (int i = 0; i < 8; i++) {
-                        double an = i * Math.PI / 4;
-                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 5.5, 0, Math.sin(an) * 5.5), 2.2f, 30 + i * 2, 0.5f, 0.06f, Eff.NONE, 20));
+                    int gap = -1 + g.getRandom().nextInt(3);
+                    for (int k = -2; k <= 2; k++) {
+                        if (k == gap) continue;
+                        st.events.add(new Roller(g, me.add(dir.scale(5)).add(side.scale(k * 7.5)), dir, 0.8, 52, 30 + Math.abs(k) * 4));
                     }
                 }
-                if (t == 22) mark(g, me, 26, 14, 0xE03050);
-                if (t == 36) st.events.add(new Pulse(g, 14, true, 26, 0.6f, 0.05f));
             }
-            case ARCHAION_EXTRA -> {                                                    // Tendril Snare: it listens; tendrils break out along the path you ran
-                if (t == 20) {
+            case MAGNETIC_EXTRA -> {                                                    // Polarity: two great magnets rise either side of you; the field pulls you to one and pushes you from the other, then swaps. Iron armour is dragged harder
+                if (t == 14) {
                     cry(g);
-                    int n = st.trail.size();
-                    for (int i = 0; i < 6 && n > 0; i++) {
-                        Vec3 pt = st.trail.get(Math.max(0, n - 1 - i * 9));
-                        st.events.add(new Strike(g, pt, 2.8f, 16 + i * 5, 0.5f, 0.06f, Eff.DARK, 20));
-                    }
-                    st.events.add(new Strike(g, tp, 3f, 40, 0.6f, 0.07f, Eff.DARK, 20));
+                    Vec3 dir = new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize(), side = new Vec3(-dir.z, 0, dir.x);
+                    st.events.add(new Magnet(g, tp.add(side.scale(13)), tp.add(side.scale(-13)), 130));
                 }
             }
-            case ASTERION_EXTRA -> {                                                    // Brazier Ring: bronze braziers of Greek fire stand round you
-                if (t == 36) {
+            case ARCHAION_EXTRA -> {                                                    // Stillness: the sensors listen; whatever moves, sprints, jumps or strikes in the listening is struck
+                if (t == 16) {
                     cry(g);
-                    for (int i = 0; i < 6; i++) {
-                        double an = i * Math.PI / 3 + 0.3;
-                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 6, 0, Math.sin(an) * 6), 2.6f, 18 + i * 3, 0.45f, 0.04f, Eff.FIRE, 90));
-                    }
+                    st.events.add(new Listen(g, tp));
+                }
+            }
+            case ASTERION_EXTRA -> {                                                    // Daedalus's Spokes: a great brazier lights and three arms of Greek fire sweep round it; jump them
+                if (t == 30) {
+                    cry(g);
+                    st.events.add(new Sweep(g, tp, 3, 15f, 0.03, 130, 40));
                 }
             }
             case DRAUGR_EXTRA -> {                                                      // Grave Call: bone tusks break the ground and skeletons climb out
@@ -394,23 +374,22 @@ public final class KeeperAttacks {
                 }
                 if (t == 40 && st.adds.isEmpty()) summonSkeletons(g, target, 3);
             }
-            case DWEMER_EXTRA -> {                                                      // Pipe Burst: pipes shoot up through the floor and blast steam
-                if (t == 28) {
+            case DWEMER_EXTRA -> {                                                      // Pressure Lines: brass pipes rise round the room and blast lines of steam across it
+                if (t == 26) {
                     cry(g);
-                    st.events.add(new Strike(g, tp, 2.8f, 26, 0.55f, 0.06f, Eff.LIFT, 14));
-                    for (int i = 0; i < 7; i++) {
-                        double an = g.getRandom().nextFloat() * Math.PI * 2, r = 3 + g.getRandom().nextFloat() * 7;
-                        st.events.add(new Strike(g, tp.add(Math.cos(an) * r, 0, Math.sin(an) * r), 2.8f, 22 + i * 4, 0.5f, 0.05f, Eff.LIFT, 14));
+                    double base = g.getRandom().nextFloat() * Math.PI * 2;
+                    for (int i = 0; i < 6; i++) {
+                        double an = base + i * Math.PI / 3;
+                        Vec3 pipe = tp.add(Math.cos(an) * 11, 0, Math.sin(an) * 11);
+                        Vec3 dir = new Vec3(tp.x - pipe.x, 0, tp.z - pipe.z).normalize();
+                        st.events.add(new Jet(g, pipe, dir, 26, 34 + i * 9));
                     }
                 }
             }
-            case SANCTUM_EXTRA -> {                                                     // Candle Vigil: tall soul candles are lit round you and burn
-                if (t == 20) {
+            case SANCTUM_EXTRA -> {                                                     // Candle Vigil: soul candles are lit round you; each sends a hunting wisp after you, one after another
+                if (t == 18) {
                     cry(g);
-                    for (int i = 0; i < 5; i++) {
-                        double an = i * Math.PI * 2 / 5 + 0.6;
-                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 5, 0, Math.sin(an) * 5), 2.6f, 20 + i * 4, 0.45f, 0.04f, Eff.FIRE, 100));
-                    }
+                    st.events.add(new Vigil(g, tp, 5));
                 }
             }
             default -> {
@@ -1149,6 +1128,378 @@ public final class KeeperAttacks {
             g.keeper().adds.add(m.getUUID());
             KeeperProp.spawn(g.level(), "bone_spike", m.position(), 26, 0.6f, g.getRandom().nextFloat() * 360f, 0);
             fx(g, ParticleTypes.SOUL, m.position().add(0, 1, 0), 20, 0.4, 0.8, 0.4, 0.05);
+        }
+    }
+
+    // ---- the third attacks' own mechanics ----
+
+    static int iron(LivingEntity e) {
+        int n = 0;
+        for (ItemStack s : e.getArmorSlots()) if (s.getItem() instanceof ArmorItem a && (a.getMaterial() == ArmorMaterials.IRON || a.getMaterial() == ArmorMaterials.CHAIN)) n++;
+        return n;
+    }
+
+    /** Distance from p to the segment a-b on the floor plane. */
+    static double segDist(Vec3 p, Vec3 a, Vec3 b) {
+        Vec3 ab = new Vec3(b.x - a.x, 0, b.z - a.z), ap = new Vec3(p.x - a.x, 0, p.z - a.z);
+        double u = Math.max(0, Math.min(1, ap.dot(ab) / Math.max(1e-6, ab.lengthSqr())));
+        return Math.hypot(ap.x - ab.x * u, ap.z - ab.z * u);
+    }
+
+    /** Frozen: a prop falls from the ceiling onto a marked spot and shatters there. */
+    static final class Drop implements Ev {
+        final Vec3 pos;
+        final float r;
+        final int delay;
+        final KeeperProp prop;
+        int age;
+
+        Drop(DungeonGuardianEntity g, Vec3 pos, float r, int delay, String kind) {
+            this.pos = pos; this.r = r; this.delay = delay;
+            mark(g, pos, r, delay, g.getShieldColorHex());
+            prop = KeeperProp.spawn(g.level(), kind, pos.add(0, 24, 0), delay + 4, 1.2f, g.getRandom().nextFloat() * 360f, 2);
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            double u = Math.min(1.0, age / (double) delay);
+            if (prop.isAlive()) prop.setPos(pos.x, pos.y + 24 * (1 - u * u), pos.z);
+            if (age == delay) {
+                prop.discard();
+                ParticleOptions[] lk = look(g);
+                fx(g, lk[0], pos.add(0, 0.5, 0), 40, r * 0.5, 0.4, r * 0.5, 0.15);
+                fx(g, lk[1], pos.add(0, 0.8, 0), 20, r * 0.4, 0.5, r * 0.4, 0.1);
+                g.level().playSound(null, net.minecraft.core.BlockPos.containing(pos), net.minecraft.sounds.SoundEvents.GLASS_BREAK, g.getSoundSource(), 3f, 0.7f);
+                for (LivingEntity e : victims(g, pos, r)) {
+                    hit(g, e, 0.55f, 0.06f);
+                    apply(g, e, Eff.SLOW);
+                }
+                KeeperProp.spawn(g.level(), "ice_spike", pos, 40, 0.5f, g.getRandom().nextFloat() * 360f, 0);       // the shards left standing
+                return true;
+            }
+            return false;
+        }
+    }
+
+    /** Tomb: the floor is a pit that drags everything in it to the middle; after {@code ticks} an obelisk erupts there. */
+    static final class Pit implements Ev {
+        final Vec3 c;
+        final float r;
+        final int ticks;
+        int age;
+
+        Pit(DungeonGuardianEntity g, Vec3 c, float r, int ticks) {
+            this.c = c; this.r = r; this.ticks = ticks;
+            mark(g, c, r, ticks, g.getShieldColorHex());
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            ParticleOptions sand = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState());
+            if (age % 2 == 0) for (int k = 0; k < 3; k++) {
+                double an = g.getRandom().nextFloat() * Math.PI * 2, rr = r * (0.3 + 0.7 * g.getRandom().nextFloat());
+                fx(g, sand, c.add(Math.cos(an) * rr, 0.1, Math.sin(an) * rr), 2, 0.1, 0.1, 0.1, 0.0);
+                fx(g, ParticleTypes.SMOKE, c.add(Math.cos(an) * rr, 0.2, Math.sin(an) * rr), 1, -Math.sin(an) * 0.2, 0.05, Math.cos(an) * 0.2, 0.02);   // the swirl
+            }
+            for (LivingEntity e : victims(g, c, r)) {
+                Vec3 d = new Vec3(c.x - e.getX(), 0, c.z - e.getZ());
+                if (d.length() > 0.8) e.setDeltaMovement(e.getDeltaMovement().add(d.normalize().scale(0.085)));
+                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 8, 1, false, false));
+                e.hurtMarked = true;
+            }
+            if (age == ticks - 8) KeeperProp.spawn(g.level(), "sand_spire", c, 40, 2.2f, 0, 0);            // it rises as the pit closes
+            if (age >= ticks) {
+                shake(g);
+                fx(g, sand, c.add(0, 1, 0), 60, 2.5, 2, 2.5, 0.25);
+                g.level().playSound(null, net.minecraft.core.BlockPos.containing(c), LabSounds.ZAEVORATH_STOMP.get(), g.getSoundSource(), 3f, 0.6f);
+                for (LivingEntity e : victims(g, c, 3.4)) {
+                    hit(g, e, 1.0f, 0.12f);
+                    apply(g, e, Eff.WITHER);
+                    e.setDeltaMovement(e.getDeltaMovement().add(0, 0.9, 0));
+                    e.hurtMarked = true;
+                }
+                return true;
+            }
+            return false;
+        }
+    }
+
+    /** Stone Labyrinth: a boulder rolls along a lane (its path shown first), crushing what it meets. */
+    static final class Roller implements Ev {
+        final Vec3 from, dir;
+        final double speed;
+        final int len, delay;
+        final Set<UUID> hit = new java.util.HashSet<>();
+        KeeperProp prop;
+        double travelled;
+        int age;
+
+        Roller(DungeonGuardianEntity g, Vec3 from, Vec3 dir, double speed, int ticks, int delay) {
+            this.from = from; this.dir = dir; this.speed = speed; this.len = ticks; this.delay = delay;
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            ParticleOptions dust = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSSY_COBBLESTONE.defaultBlockState());
+            if (age < delay) {                                                            // the lane: a line of dust, brighter as it nears
+                if (age % 3 == 0) for (int i = 0; i < 28; i++) fx(g, dust, from.add(dir.scale(i * 2.0)).add(0, 0.15, 0), 1, 0.4, 0.02, 0.4, 0);
+                return false;
+            }
+            if (prop == null) prop = KeeperProp.spawn(g.level(), "boulder", from, len + 8, 2.0f, 0, 1);
+            travelled += speed;
+            Vec3 p = from.add(dir.scale(travelled));
+            if (prop.isAlive()) prop.setPos(p.x, p.y, p.z);
+            fx(g, dust, p.add(0, 0.4, 0), 3, 1.0, 0.3, 1.0, 0.05);
+            if (age % 4 == 0) g.level().playSound(null, net.minecraft.core.BlockPos.containing(p), net.minecraft.sounds.SoundEvents.STONE_BREAK, g.getSoundSource(), 1.6f, 0.5f);
+            for (LivingEntity e : victims(g, p, 2.5)) {
+                if (!hit.add(e.getUUID())) continue;
+                hit(g, e, 0.9f, 0.1f);
+                e.setDeltaMovement(dir.x * 1.2, 0.6, dir.z * 1.2);
+                e.hurtMarked = true;
+            }
+            if (age - delay >= len) {
+                if (prop != null) prop.discard();
+                fx(g, dust, p.add(0, 1, 0), 40, 1.2, 1, 1.2, 0.15);
+                return true;
+            }
+            return false;
+        }
+    }
+
+    /** Magnetic: two great magnets either side of the room, red and blue. The field pulls toward one pole and pushes from the other, swapping every 30 ticks; iron armour feels it harder. */
+    static final class Magnet implements Ev {
+        final Vec3 a, b;
+        final int ticks;
+        final java.util.Map<UUID, Integer> cool = new java.util.HashMap<>();
+        int age;
+
+        Magnet(DungeonGuardianEntity g, Vec3 a, Vec3 b, int ticks) {
+            this.a = a; this.b = b; this.ticks = ticks;
+            float ya = (float) Math.toDegrees(Math.atan2(b.x - a.x, -(b.z - a.z)));
+            KeeperProp.spawn(g.level(), "magnet", a, ticks + 12, 1.7f, -ya + 90, 0);
+            KeeperProp.spawn(g.level(), "magnet", b, ticks + 12, 1.7f, -ya - 90, 0);
+            mark(g, a, 2.6f, 20, 0xE03050);
+            mark(g, b, 2.6f, 20, 0x3070FF);
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            if (age < 20) return false;
+            int phase = ((age - 20) / 30) % 2;
+            Vec3 pullAt = phase == 0 ? a : b, pushAt = phase == 0 ? b : a;
+            Vector3f red = new Vector3f(0.95f, 0.2f, 0.3f), blue = new Vector3f(0.25f, 0.5f, 1f);
+            Vector3f pc = phase == 0 ? red : blue, uc = phase == 0 ? blue : red;
+            for (int i = 0; i <= 18; i++) {                                              // field lines between the poles, flowing toward the pulling one
+                double u = ((i + age * 0.7) % 18) / 18.0;
+                Vec3 p = pushAt.lerp(pullAt, u).add(0, 1.2 + Math.sin(u * Math.PI) * 1.6, 0);
+                fx(g, new DustParticleOptions(pc, 1.1f), p, 1, 0.05, 0.05, 0.05, 0);
+            }
+            if (age % 2 == 0) fx(g, ParticleTypes.ELECTRIC_SPARK, pullAt.add(0, 3.2, 0), 4, 0.6, 0.6, 0.6, 0.1);
+            fx(g, new DustParticleOptions(uc, 1.6f), pushAt.add(0, 3.2, 0), 2, 0.5, 0.5, 0.5, 0);
+            for (LivingEntity e : victims(g, a.lerp(b, 0.5), 30)) {
+                int fe = iron(e);
+                double k = 0.05 + 0.03 * fe;
+                Vec3 toPull = new Vec3(pullAt.x - e.getX(), 0, pullAt.z - e.getZ()), fromPush = new Vec3(e.getX() - pushAt.x, 0, e.getZ() - pushAt.z);
+                Vec3 f = toPull.normalize().scale(k).add(fromPush.normalize().scale(k * 0.6));
+                e.setDeltaMovement(e.getDeltaMovement().add(f.x, 0, f.z));
+                e.hurtMarked = true;
+                if (toPull.length() < 2.4 && age - cool.getOrDefault(e.getUUID(), -99) > 15) {     // slammed into the pole
+                    cool.put(e.getUUID(), age);
+                    hit(g, e, 0.8f * (1 + 0.2f * fe), 0.09f);
+                    e.setDeltaMovement(-toPull.normalize().x * 1.1, 0.5, -toPull.normalize().z * 1.1);
+                    fx(g, ParticleTypes.ELECTRIC_SPARK, e.position().add(0, 1, 0), 20, 0.5, 0.8, 0.5, 0.3);
+                }
+            }
+            return age >= ticks;
+        }
+    }
+
+    /** Ancient Keep: three listening rounds; in each, anything that moves, sprints, jumps or strikes is struck under its feet. Stand still. */
+    static final class Listen implements Ev {
+        final Vec3 c;
+        final java.util.Map<UUID, Vec3> last = new java.util.HashMap<>();
+        final java.util.Map<UUID, Integer> cool = new java.util.HashMap<>();
+        int age;
+
+        Listen(DungeonGuardianEntity g, Vec3 c) {
+            this.c = c;
+            for (int i = 0; i < 5; i++) {
+                double an = i * Math.PI * 2 / 5 + 0.3;
+                KeeperProp.spawn(g.level(), "sculk_tendril", c.add(Math.cos(an) * 8, 0, Math.sin(an) * 8), 210, 1.0f, g.getRandom().nextFloat() * 360f, 0);
+            }
+        }
+
+        boolean listening() {
+            int u = age - 24;
+            return u >= 0 && u < 180 && (u % 60) < 40;
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            boolean on = listening();
+            if (on && (age - 24) % 60 == 0) {
+                cry(g);
+                g.level().playSound(null, g.blockPosition(), net.minecraft.sounds.SoundEvents.WARDEN_HEARTBEAT, g.getSoundSource(), 4f, 0.7f);
+            }
+            if (age % 5 == 0) fx(g, on ? ParticleTypes.SCULK_CHARGE_POP : ParticleTypes.SCULK_SOUL, c.add(0, 4, 0), on ? 6 : 2, 9, 2, 9, 0.02);
+            for (LivingEntity e : victims(g, c, 26)) {
+                Vec3 p = e.position(), q = last.put(e.getUUID(), p);
+                if (!on || q == null) continue;
+                boolean noisy = Math.hypot(p.x - q.x, p.z - q.z) > 0.09 || p.y - q.y > 0.1 || e.swinging || e.isSprinting();
+                if (noisy && age - cool.getOrDefault(e.getUUID(), -99) > 30) {
+                    cool.put(e.getUUID(), age);
+                    g.keeper().events.add(new Strike(g, p, 2.4f, 10, 0.6f, 0.07f, Eff.DARK, 12));
+                }
+            }
+            return age >= 24 + 180 + 20;
+        }
+    }
+
+    /** Asterion: a great brazier lit in the middle of a circle; arms of Greek fire sweep round it. They burn at ground level only: jump them. */
+    static final class Sweep implements Ev {
+        final Vec3 c;
+        final int arms, ticks, delay;
+        final float len;
+        final double spin;
+        final java.util.Map<UUID, Integer> cool = new java.util.HashMap<>();
+        double ang;
+        int age;
+
+        Sweep(DungeonGuardianEntity g, Vec3 c, int arms, float len, double spin, int ticks, int delay) {
+            this.c = c; this.arms = arms; this.len = len; this.spin = spin; this.ticks = ticks; this.delay = delay;
+            this.ang = g.getRandom().nextFloat() * Math.PI * 2;
+            KeeperProp.spawn(g.level(), "greek_brazier", c, delay + ticks + 14, 1.6f, 0, 0);
+            mark(g, c, len, delay, g.getShieldColorHex());
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            if (age < delay) {
+                if (age % 4 == 0) for (int i = 0; i < arms; i++) {                         // the arms' first positions, faint
+                    Vec3 d = new Vec3(Math.cos(ang + i * Math.PI * 2 / arms), 0, Math.sin(ang + i * Math.PI * 2 / arms));
+                    for (int k = 2; k < len; k += 2) fx(g, ParticleTypes.SMALL_FLAME, c.add(d.scale(k)).add(0, 0.2, 0), 1, 0.05, 0, 0.05, 0);
+                }
+                return false;
+            }
+            ang += spin * (1 + Math.min(1.0, (age - delay) / 60.0));                      // it spins up
+            for (int i = 0; i < arms; i++) {
+                double an = ang + i * Math.PI * 2 / arms;
+                Vec3 d = new Vec3(Math.cos(an), 0, Math.sin(an)), tip = c.add(d.scale(len));
+                for (int k = 1; k <= len; k++) fx(g, ParticleTypes.FLAME, c.add(d.scale(k)).add(0, 0.35, 0), 2, 0.1, 0.15, 0.1, 0.01);
+                for (LivingEntity e : victims(g, c, len + 2)) {
+                    if (e.getY() > c.y + 0.9 || segDist(e.position(), c, tip) > 1.3 || age - cool.getOrDefault(e.getUUID(), -99) < 12) continue;
+                    cool.put(e.getUUID(), age);
+                    hit(g, e, 0.6f, 0.07f);
+                    apply(g, e, Eff.FIRE);
+                }
+            }
+            return age >= delay + ticks;
+        }
+    }
+
+    /** Dwemer: a pipe stands up at the edge, then fires a line of steam along the aim it was given. */
+    static final class Jet implements Ev {
+        final Vec3 pipe, dir;
+        final int len, fire;
+        final java.util.Map<UUID, Integer> cool = new java.util.HashMap<>();
+        int age;
+
+        Jet(DungeonGuardianEntity g, Vec3 pipe, Vec3 dir, int len, int fire) {
+            this.pipe = pipe; this.dir = dir; this.len = len; this.fire = fire;
+            KeeperProp.spawn(g.level(), "pipe_vent", pipe, fire + 40, 1.0f, (float) Math.toDegrees(Math.atan2(-dir.x, dir.z)), 0);
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            Vec3 mouth = pipe.add(0, 2.7, 0), end = pipe.add(dir.scale(len));
+            if (age < fire) {                                                              // the aim, as a thin hiss of steam
+                if (age % 3 == 0) for (int i = 2; i < len; i += 3) fx(g, ParticleTypes.CLOUD, pipe.add(dir.scale(i)).add(0, 0.3, 0), 1, 0.05, 0.02, 0.05, 0);
+                if (age == fire - 12) g.level().playSound(null, net.minecraft.core.BlockPos.containing(pipe), net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, g.getSoundSource(), 3f, 0.6f);
+                return false;
+            }
+            for (int i = 1; i <= len; i++) {
+                Vec3 p = mouth.add(dir.scale(i)).subtract(0, i * 0.08, 0);
+                fx(g, ParticleTypes.CLOUD, p, 2, 0.35, 0.25, 0.35, 0.05);
+            }
+            for (LivingEntity e : victims(g, pipe.add(dir.scale(len / 2.0)), len / 2.0 + 3)) {
+                if (segDist(e.position(), pipe, end) > 1.5 || age - cool.getOrDefault(e.getUUID(), -99) < 6) continue;
+                cool.put(e.getUUID(), age);
+                hit(g, e, 0.4f, 0.04f);
+                e.setDeltaMovement(e.getDeltaMovement().add(dir.x * 0.7, 0.15, dir.z * 0.7));
+                e.hurtMarked = true;
+            }
+            return age >= fire + 22;
+        }
+    }
+
+    /** Sanctum: candles are lit round the target; one after another each sends a hunting wisp that turns slowly toward it. */
+    static final class Vigil implements Ev {
+        final Vec3[] candles;
+        final List<Wisp> wisps = new ArrayList<>();
+        int age;
+
+        Vigil(DungeonGuardianEntity g, Vec3 c, int n) {
+            candles = new Vec3[n];
+            for (int i = 0; i < n; i++) {
+                double an = i * Math.PI * 2 / n + 0.6;
+                candles[i] = c.add(Math.cos(an) * 7.5, 0, Math.sin(an) * 7.5);
+                KeeperProp.spawn(g.level(), "soul_candle", candles[i], 150, 2.0f, (float) (i * 72), 0);
+                mark(g, candles[i], 1.8f, 16, g.getShieldColorHex());
+            }
+        }
+
+        static final class Wisp {
+            KeeperProp prop;
+            Vec3 pos, vel = Vec3.ZERO;
+            int age;
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            int k = (age - 20) / 14;
+            if (age >= 20 && (age - 20) % 14 == 0 && k < candles.length * 2) {
+                Wisp w = new Wisp();
+                w.pos = candles[k % candles.length].add(0, 4.4, 0);
+                w.prop = KeeperProp.spawn(g.level(), "soul_wisp", w.pos, 90, 2.4f, 0, 2);
+                wisps.add(w);
+                g.level().playSound(null, net.minecraft.core.BlockPos.containing(w.pos), net.minecraft.sounds.SoundEvents.SOUL_ESCAPE, g.getSoundSource(), 2.5f, 0.8f);
+            }
+            for (Wisp w : new ArrayList<>(wisps)) {
+                w.age++;
+                LivingEntity tg = g.getTarget();
+                if (tg != null && tg.isAlive()) {
+                    Vec3 want = tg.position().add(0, tg.getBbHeight() * 0.5, 0).subtract(w.pos);
+                    w.vel = w.vel.scale(0.9).add(want.normalize().scale(0.045));
+                    if (w.vel.length() > 0.38) w.vel = w.vel.normalize().scale(0.38);
+                }
+                w.pos = w.pos.add(w.vel);
+                if (w.prop.isAlive()) {
+                    w.prop.setPos(w.pos.x, w.pos.y - 0.4, w.pos.z);
+                    w.prop.setYRot((float) Math.toDegrees(Math.atan2(-w.vel.x, w.vel.z)));
+                }
+                fx(g, ParticleTypes.SOUL_FIRE_FLAME, w.pos, 1, 0.1, 0.1, 0.1, 0.01);
+                boolean done = w.age > 80;
+                for (LivingEntity e : victims(g, new Vec3(w.pos.x, g.getY(), w.pos.z), 1.5)) {
+                    if (Math.abs(e.getY() + e.getBbHeight() / 2 - w.pos.y) > 2.2) continue;
+                    hit(g, e, 0.55f, 0.06f);
+                    e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
+                    done = true;
+                }
+                if (done) {
+                    fx(g, ParticleTypes.SOUL_FIRE_FLAME, w.pos, 25, 0.5, 0.5, 0.5, 0.12);
+                    w.prop.discard();
+                    wisps.remove(w);
+                }
+            }
+            return age > 20 + candles.length * 2 * 14 + 90;
         }
     }
 }
