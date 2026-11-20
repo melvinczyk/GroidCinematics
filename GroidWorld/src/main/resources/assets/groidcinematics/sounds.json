@@ -10239,5 +10239,13 @@
         "stream": false
       }
     ]
+  },
+  "memory_portal_hum": {
+    "sounds": [
+      {
+        "name": "groidcinematics:memory_portal_hum",
+        "stream": false
+      }
+    ]
   }
 }

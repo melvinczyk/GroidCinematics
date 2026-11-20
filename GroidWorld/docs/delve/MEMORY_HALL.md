@@ -241,3 +241,11 @@ x = 64 (the Flame's line), so every altar is a west cell and its mirror (128 - x
 **0.316.0**: `Hall.VERSION` 14. 0.315 left it at 13, so a world that already had the hall kept the old layout. Its heads stayed at the old spots, so `spin` (which finds a head
 by its new spot) turned none of them. A new layout always needs the bump. Zaevorath's head rebuilt: it was cut with the rig's neck chain still pitched about 85
 degrees, so it lay tilted. It is now `--rot` straightened (Bodymidlast, Midbody, Chest, Neck, Head to 0) and grown 1.6 (`groid_trophies.json` `built`, `grow`).
+
+## Portal and orb pass (0.323.0)
+
+- **The Delve portals are shut until the dungeon is built.** `Hall.portalEnabled` (default false; dev: `/groid memory hall portal true|false`). Shut, an orb laid on a dungeon altar only lies on it (no portal, no hall darkening, no entry: the old path wiped the player's gear and gave the kit while the delve was not yet generated). Flip the default in `Hall` when the dungeon is real.
+- **One delver at the portal.** While portals are open, a second player's altar answers "Another delver holds the portal" (`Hall.busyElsewhere`).
+- **Sound.** `memory_portal_hum` (a seamless 10 s mono loop, `tools/make_portal_hum.py`) follows each portal entity on every client (`client/PortalSound`, volume 5 = audible about 80 blocks off); the opening swell is also volume 5.
+- **Dark hall.** While an open portal stands in the hall the client eases to black (`HallClient.dark`: lightmap, fog, sky); the portal's own light (backlight, floor pool, bloom in `memory_portal_blur.fsh`) is the only light. The server dims the heads' and gate blocks' fullbright (`Hall.light`).
+- **The orb on an altar** is now `OrbDisplay`, drawn by `client/OrbFx`: rises with an overshoot, floats, sways facing the viewer, halo and floor pool in its tier colour, two turning rings with beads, motes; taken back it lifts and flares out. Not yet checked in game (the first dev-client session was cut short): look at the orb's facing and the dark hall first.

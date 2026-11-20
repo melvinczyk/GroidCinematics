@@ -152,7 +152,15 @@ public final class MemoryCommands {
                             return ok ? 1 : 0;
                         }))))
                 .then(rooms("rooms"))
-                .then(Commands.literal("hall").then(Commands.literal("use").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
+                .then(Commands.literal("hall").then(Commands.literal("portal").executes(c -> {
+                    c.getSource().sendSuccess(() -> Component.literal("The Delve portals are " + (Hall.portalEnabled() ? "open." : "shut (the dungeon is not built yet).")), false);
+                    return 1;
+                }).then(Commands.argument("open", BoolArgumentType.bool()).executes(c -> {
+                    boolean on = BoolArgumentType.getBool(c, "open");
+                    Hall.portalEnabled(on);
+                    c.getSource().sendSuccess(() -> Component.literal("The Delve portals are " + (on ? "open (dev)." : "shut.")), true);
+                    return 1;
+                }))).then(Commands.literal("use").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
                     var pl = c.getSource().getPlayerOrException();
                     boolean used = Hall.use(pl, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"));
                     c.getSource().sendSuccess(() -> Component.literal(used ? "Used." : "Not an altar."), false);

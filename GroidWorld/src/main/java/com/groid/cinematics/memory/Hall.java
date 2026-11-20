@@ -352,6 +352,7 @@ public final class Hall {
             }
             CompoundTag t = e.saveWithoutId(new CompoundTag());
             t.put("transformation", transform(face, bob, s.sealed()));
+            if (t.contains("brightness")) t.put("brightness", light(dark()));       // lit as by day, unless a portal is open: then the hall is dark
             t.putInt("interpolation_duration", 20);
             t.putInt("start_interpolation", 0);
             e.load(t);
@@ -532,19 +533,59 @@ public final class Hall {
             mem.playSound(null, g.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
             return;
         }
+        if (portalEnabled && busyElsewhere(p)) {                           // one delver at the portal at a time (the hall is shared)
+            hint(p, Component.literal("Another delver holds the portal. Wait for them to pass.").withStyle(ChatFormatting.GRAY));
+            smoke(mem, g.at);
+            return;
+        }
         unstake(p, v);
         ItemStack one = hand.copyWithCount(1);
         if (!p.getAbilities().instabuild) hand.shrink(1);
         v.gate = g;
         show(p, v, g.at, one);
+        if (!portalEnabled) {                                              // the dungeon beyond is not built yet: the orb lies on the pedestal, nothing opens
+            hint(p, Component.literal("The way beyond is not open yet. Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
+            return;
+        }
         MemoryPortal door = new MemoryPortal(MemoryEntities.PORTAL.get(), mem);
         door.setPos(g.door.x, groundY(mem, g.door), g.door.z);           // on the floor the player walks on, whatever height the data says
         door.setYRot(g.yaw);
         door.setColor(o.tier.color);
         mem.addFreshEntity(door);
         v.portal = door.getUUID();
-        mem.playSound(null, BlockPos.containing(g.door), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(GroidCinematics.id("memory_portal")), SoundSource.BLOCKS, 1f, 1f);
+        PORTALS.add(door.getUUID());
+        mem.playSound(null, BlockPos.containing(g.door), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(GroidCinematics.id("memory_portal")), SoundSource.BLOCKS, 5f, 1f);   // 5: heard across the whole hall
         hint(p, Component.literal("Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
+    }
+
+    /** The Delve's portals open only once the dungeon behind them is built (dev: {@code /groid memory hall portal true}); until then an orb laid on a dungeon altar only lies there. */
+    private static boolean portalEnabled = false;
+    /** The portals standing now (client dims the hall while any is open; the heads and the gates' blocks dim with it). */
+    private static final java.util.Set<UUID> PORTALS = new java.util.HashSet<>();
+
+    public static boolean portalEnabled() {
+        return portalEnabled;
+    }
+
+    public static void portalEnabled(boolean on) {
+        portalEnabled = on;
+    }
+
+    private static boolean dark() {
+        return !PORTALS.isEmpty();
+    }
+
+    /** Another player has a portal open or an orb on a dungeon altar. */
+    private static boolean busyElsewhere(ServerPlayer p) {
+        for (Visit o : VISITS.values()) if (o.gate != null && !o.player.equals(p.getUUID())) return true;
+        return false;
+    }
+
+    private static CompoundTag light(boolean dark) {
+        CompoundTag light = new CompoundTag();
+        light.putInt("sky", dark ? 0 : 15);
+        light.putInt("block", dark ? 1 : 15);
+        return light;
     }
 
     /**
@@ -555,6 +596,7 @@ public final class Hall {
         long now = p.server.overworld().getGameTime();
         CompoundTag t = e.saveWithoutId(new CompoundTag());
         t.put("transformation", transform((float) ((now / 20 % 16) * Math.PI / 8), (float) (0.1 * Math.sin(now / 20.0 * 0.9)), false, 1.1f));
+        t.put("brightness", light(dark()));
         t.putInt("interpolation_duration", 20);
         t.putInt("start_interpolation", 0);
         e.load(t);
@@ -621,13 +663,14 @@ public final class Hall {
     private static void closePortal(@Nullable ServerLevel mem, Visit v) {
         MemoryPortal pt = mem == null ? null : portalOf(mem, v);
         if (pt != null) pt.close();
+        if (v.portal != null) PORTALS.remove(v.portal);
         v.portal = null;
     }
 
     /** The player stepped into the portal: the orb goes with them into a delve (the dungeon of this altar at its chosen Descent, or the Portal's pick). */
     private static void descend(ServerPlayer p, Visit v) {
         Gate g = v.gate;
-        if (g == null || v.stake.isEmpty() || !(v.stake.getItem() instanceof MemoryOrb o)) return;
+        if (!portalEnabled || g == null || v.stake.isEmpty() || !(v.stake.getItem() instanceof MemoryOrb o)) return;
         ServerLevel mem = p.serverLevel();
         var tree = com.groid.cinematics.memory.delve.Descents.tree();
         if (g.set != null) {
@@ -695,19 +738,15 @@ public final class Hall {
         MemoryOrb o = (MemoryOrb) orb.getItem();
         v.stake = orb;
         Journal.stake(p, o.tier, o.unquiet, orb.getTag());
-        CompoundTag t = new CompoundTag();
-        t.putString("id", "minecraft:item_display");
-        t.put("item", orb.save(new CompoundTag()));
-        t.putString("item_display", "ground");
-        t.putString("billboard", "fixed");
-        EntityType.create(t, mem).ifPresent(e -> {
-            e.setPos(at.getX() + 0.5, at.getY() + 1.05, at.getZ() + 0.5);
-            e.addTag(LABEL_TAG);
-            mem.addFreshEntity(e);
-            v.stakeShown = e.getUUID();
-        });
+        OrbDisplay d = new OrbDisplay(MemoryEntities.ORB.get(), mem);        // a client-drawn relic: it rises, spins, bobs and wears its tier's light
+        d.setItem(orb);
+        d.setColor(o.tier.color);
+        d.setPos(at.getX() + 0.5, at.getY() + 1.05, at.getZ() + 0.5);
+        d.addTag(LABEL_TAG);
+        mem.addFreshEntity(d);
+        v.stakeShown = d.getUUID();
         mem.playSound(null, at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 1f, 0.8f);
-        mem.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.3, at.getZ() + 0.5, 30, 0.3, 0.3, 0.3, 0.05);
+        mem.playSound(null, at, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.2f, 0.7f);
     }
 
     /** The orb on an altar back in the bag (walked away, lost, left): nothing owed. */
@@ -730,7 +769,8 @@ public final class Hall {
     private static void hideStake(@Nullable ServerLevel mem, Visit v) {
         if (mem != null && v.stakeShown != null) {
             Entity e = mem.getEntity(v.stakeShown);
-            if (e != null) e.discard();
+            if (e instanceof OrbDisplay d) d.vanish();                       // it lifts and flares out
+            else if (e != null) e.discard();
         }
         v.stakeShown = null;
     }
@@ -1144,10 +1184,14 @@ public final class Hall {
 
     static void tick(MinecraftServer server) {
         WorldArena.tick();                                                     // the Devourer's overworld, built or cleared a chunk a tick
-        if (VISITS.isEmpty()) return;
+        if (VISITS.isEmpty()) {
+            PORTALS.clear();
+            return;
+        }
         clock++;
         ServerLevel mem = server.getLevel(MemoryRealm.DIM);
         if (mem != null && clock % 100 == 1) sweep(mem);
+        if (mem != null && clock % 20 == 0) PORTALS.removeIf(id -> mem.getEntity(id) == null);   // a portal that is gone no longer darkens the hall
         if (mem != null && clock % 20 == 0) for (Visit v : VISITS.values()) {
             ServerPlayer sp = server.getPlayerList().getPlayer(v.player);
             if (sp != null && sp.level() == mem) gateShows(sp, v);
@@ -1195,8 +1239,8 @@ public final class Hall {
                 else if (now - v.start > FIGHT_LIMIT) lost(p, v, "");
             } else if (v.gate != null) {                                      // an orb on a dungeon's altar, its portal open: step into it, or walk off and it closes
                 MemoryPortal pt = portalOf(mem, v);
-                if (pt == null) unstake(p, v);
-                else if (pt.inside(p)) descend(p, v);
+                if (pt == null && portalEnabled) unstake(p, v);                 // (shut: the orb simply lies there, no portal, until they walk off)
+                else if (pt != null && pt.inside(p)) descend(p, v);
                 else if (p.position().distanceToSqr(Vec3.atCenterOf(v.gate.at)) > 14 * 14) {
                     mem.playSound(null, v.gate.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
                     unstake(p, v);
