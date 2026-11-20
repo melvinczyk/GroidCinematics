@@ -200,7 +200,7 @@ Code: `memory/Duel.java` (rules, boss fix, clamp, summons), `memory/DuelMath.jav
 
 - The bonfire's bed: a 1x3 strip of ash layer sat over air beside the fire (the player sank through it); ash blocks put under it in `hall.nbt` and `hubedit.py` now always lays the bed's floor.
 - The hall's song no longer loops all the time (`HallClient`): twenty quiet seconds after arriving, then it eases in over ~15 s at 0.3 volume (was 0.7), plays two minutes, fades out, and returns after two to four quiet minutes.
-- Delve music (`DelveAmbience.MUSIC`): each set plays its mod's own pieces (Alex's Caves biome music for Toxic, Magnetic, Tomb; Aquamirae's ice maze and blizzard themes for Frozen; Nether Expansion's vent mire, black ice glaciers and warped forest; the Nether's own for the rest), one track a few minutes apart, eased in, never in a fight, never a loop. The cave ambience stays under it.
+- Delve music (`DelveAmbience.MUSIC`): each set plays its mod's own pieces (Alex's Caves biome music for Toxic, Magnetic, Tomb; Aquamirae's ice maze and blizzard themes for Frozen; Nether Expansion's vent mire, black ice glaciers and warped forest; the Nether's own for the rest), one track after another with only a short breath between (first within seconds, then 15-55 s apart), eased in, ducked (not stopped) in a fight, never a loop. Each set draws from 3-4 pieces (adds Biomes O' Plenty nether, Galosphere cave and Dungeon Now Loading temple music); the biome loops sit at half volume under a playing piece, and plain `ambient.cave` noise is gone (0.323.2).
 
 ## 0.293-0.294: sealed arenas, every boss its own (2026-11-18)
 
