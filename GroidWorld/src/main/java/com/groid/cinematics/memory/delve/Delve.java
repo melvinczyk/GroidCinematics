@@ -416,11 +416,47 @@ public final class Delve {
 
     // ---- starting and ending ----
 
+    /** The first floor, laid out ahead of the player (the Memory Hall's portal opens only once it stands): {@link #descend} takes it instead of building one. */
+    @Nullable private Floor prebuilt;
+    private boolean resolved;
+
+    /**
+     * Resolves the dungeon and lays out its first floor now, with nobody in it (docs/delve/MEMORY_HALL.md: the portal waits for this). The run is parked: it is not the
+     * player's active delve until {@link #unpark}. Throws if the floor cannot be laid out.
+     */
+    public void prebuild(ServerPlayer p) {
+        if (theme == null) throw new IllegalStateException("no delve room set is installed");
+        mem = Remembrance.of(p.server, p.getUUID());
+        resolveDungeon();
+        resolved = true;
+        build.unlocked.addAll(mem.owned);
+        if (!mem.oath.isEmpty() && mem.owned.contains("oath_" + mem.oath)) build.oath = Oaths.of(mem.oath);
+        prebuilt = layFloor();
+        if (prebuilt == null) throw new IllegalStateException("the floor could not be laid out");
+        park();
+    }
+
+    /** Takes back a prebuilt floor nobody entered (the orb was taken back, the player left). */
+    public void discardPrebuilt() {
+        if (prebuilt != null) prebuilt.clear();
+        prebuilt = null;
+        park();
+    }
+
+    /** The run is not its player's active delve while it waits in the hall. */
+    private void park() {
+        if (ACTIVE.get(player) == this) ACTIVE.remove(player);
+    }
+
+    public void unpark() {
+        ACTIVE.put(player, this);
+    }
+
     /** Builds the first floor and puts {@code p} at its entrance. */
     public void start(ServerPlayer p) {
         if (theme == null) throw new IllegalStateException("no delve room set is installed");
         mem = Remembrance.of(p.server, p.getUUID());
-        resolveDungeon();
+        if (!resolved) resolveDungeon();
         GroidCinematics.LOG.info("[delve] dungeon {} Descent {} ({} floors)", theme.id(), descent, floors());
         build.unlocked.addAll(mem.owned);
         Classes.Cls cls = Classes.of(mem.cls);
@@ -1068,10 +1104,13 @@ public final class Delve {
         endEvents();
         collectAll(p);
         clearLabels();
-        if (floor != null) floor.clear();
-        int size = theme.rooms() + route.extra() + floorNo;
-        boolean sureNemesis = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
-        floor = Floor.build(level, theme, o, Flow.script(theme.flow(), size, floorNo, floorNo > 0 || rnd.nextBoolean(), floorNo > 0 && (sureNemesis || rnd.nextInt(2) == 0), rnd), floorNo == floors() - 1, floorNo == floors() - 1 && "keeper".equals(stage()), rnd);
+        if (prebuilt != null) {                                                                     // laid out while the portal waited: it stands already
+            floor = prebuilt;
+            prebuilt = null;
+        } else {
+            if (floor != null) floor.clear();
+            floor = layFloor();
+        }
         if (floor == null) throw new IllegalStateException("the floor could not be laid out");
         plan();
         if (life != null) life.clear();
@@ -1098,6 +1137,14 @@ public final class Delve {
         hold = 60;
         GroidCinematics.LOG.info("[delve] floor {} of {}: {} rooms ({})", floorNo + 1, theme.id(), floor.rooms.size(), describeRooms());
         checkFloor(p);                                                                             // a floor with no fight rooms opens at once
+    }
+
+    /** Builds floor {@code floorNo} along {@link #route} (nobody is placed in it). */
+    @Nullable
+    private Floor layFloor() {
+        int size = theme.rooms() + route.extra() + floorNo;
+        boolean sureNemesis = facet == Facet.HAUNTED || Pact.has(pact, 10) || build.oath != null && build.oath.nemesis();
+        return Floor.build(level, theme, o, Flow.script(theme.flow(), size, floorNo, floorNo > 0 || rnd.nextBoolean(), floorNo > 0 && (sureNemesis || rnd.nextInt(2) == 0), rnd), floorNo == floors() - 1, floorNo == floors() - 1 && "keeper".equals(stage()), rnd);
     }
 
     /** Gives every room of the floor its part. */
