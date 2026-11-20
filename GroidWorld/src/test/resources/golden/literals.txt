@@ -12725,7 +12725,7 @@
 3	copper_monstrosity
 2	copper_pool
 2	copper_reanimate
-1	copper_rod
+2	copper_rod
 2	coppersmith
 1	copy
 1	copy_paste
@@ -18247,6 +18247,7 @@
 8	ice
 3	ice_ball
 1	ice_barrage
+2	ice_cluster
 14	ice_colossus
 1	ice_colossus_hall
 1	ice_crack
@@ -18257,7 +18258,7 @@
 4	ice_shard
 1	ice_shard_particle
 1	ice_shards
-10	ice_spike
+11	ice_spike
 1	ice_spike_line
 1	ice_spike_marker
 2	ice_spikes
@@ -20388,7 +20389,8 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-2	magnet
+2	magnet_blue
+2	magnet_red
 16	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
@@ -22699,7 +22701,7 @@
 1	pioneer
 2	pipe
 1	pipe down
-2	pipe_vent
+3	pipe_vent
 1	piss off
 1	piston
 1	piston_crush
