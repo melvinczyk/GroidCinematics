@@ -2548,7 +2548,7 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
 
    private static final String[] PLAYED = {"horizon_impact", "void_maw", "tidal_lock", "twelve_hours_cast", "wing_shear", "rewind_mark", "blink_out",
          "blink_strike", "hour_falls_cast", "gravity_downbeat", "takeoff", "land", "roar_queen", "threat_hourglass", "flinch_front", "flinch_left",
-         "flinch_right", "stagger_air", "fall_recover"};
+         "flinch_right", "flinch_rear", "flinch_heavy", "stagger_air", "fall_recover"};
    private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_GLIDE = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("glide");
    private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_BANK_L = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("bank_l");
    private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_BANK_R = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("bank_r");

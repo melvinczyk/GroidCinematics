@@ -15390,7 +15390,9 @@
 1	flight_takeoff
 5	flinch
 4	flinch_front
+4	flinch_heavy
 4	flinch_left
+4	flinch_rear
 4	flinch_right
 3	fling
 1	flint

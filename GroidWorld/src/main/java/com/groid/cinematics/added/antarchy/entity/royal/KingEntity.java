@@ -2845,7 +2845,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    }
 
    private static final String[] PLAYED = {"scales_shed", "regal_cross", "succession_wall", "triune_sweep", "takeoff", "dive_impact", "coronation_cast",
-         "bite_combo", "head_sweep", "tail_hammer", "wing_buffet", "flinch_front", "flinch_left", "flinch_right", "stagger_heavy", "get_up", "roar_triune",
+         "bite_combo", "head_sweep", "tail_hammer", "wing_buffet", "flinch_front", "flinch_left", "flinch_right", "flinch_rear", "flinch_heavy", "stagger_heavy", "get_up", "roar_triune",
          "alert", "threat_display"};
    private static final String[] LOOPED = {"hover", "dive"};
    private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_WALK = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("walk_heavy");
