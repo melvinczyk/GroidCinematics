@@ -302,7 +302,8 @@ during each room's audit, checking that the corner the game makes is the one the
 | Stone Labyrinth | flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena, boss_arena_b (8 of 8) | 0 of ~60 ours (wrd_/epic_ ported) |
 | Frozen | all 8 arena files by hand: flow_court (Exercise Yard), flow_court_b (Question Hall), flow_court_c (Frozen Cistern), flow_entrance (Intake Hall), flow_guardian (Wardens' Hall), flow_boss (Frozen Chapel), boss_arena + boss_arena_b (Reforged Reservoir, and fallen) | 0 of ~60 ours; no in-game shot yet |
 | Copper | all 7 arena files by hand (0.314.0): flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena (no `_b` of the boss arena exists yet) | 0 of the rest; no in-game shot yet |
-| Tomb, Sanctum | 0 | 0 |
+| Sanctum | flow_court (Ossuary Court) of 7 (scripts `tools/rooms/sanctum_*.py` on `sanctum_kit.py`; template = the file on master before replacing) | 0 |
+| Tomb | 0 of 8 | 0 |
 
 Not merged into `master` yet: the Stone Labyrinth batch is the first to merge once built and checked in game.
 
