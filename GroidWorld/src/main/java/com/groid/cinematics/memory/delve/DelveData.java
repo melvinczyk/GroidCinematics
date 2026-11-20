@@ -80,6 +80,12 @@ final class DelveData {
                 boss = null;
             }
             if (fam.isEmpty() || elites.isEmpty() || pieces.isEmpty()) continue;
+            if (o.has("keeper_room")) {                                                         // the Dungeon Guardian's arena: a piece of the set that no floor draws by weight (docs/delve/KEEPERS.md)
+                String tpl = o.get("keeper_room").getAsString(), pid = tpl.substring(tpl.lastIndexOf('/') + 1);
+                if (pieces.stream().noneMatch(q -> q.id().equals(pid)))
+                    pieces.add(new Theme.Piece(pid, new ResourceLocation(tpl), 0, 0, List.of(), List.of(), Arena.space(tpl), 1));
+                Theme.keeperRoom(o.get("id").getAsString(), pid);
+            }
             themes.add(new Theme(o.get("id").getAsString(), o.get("name").getAsString(), pieces, o.get("start").getAsString(), o.get("guardian").getAsString(),
                     o.get("size").getAsInt(), fam, elites, boss, new ResourceLocation(o.get("seal").getAsString()), new ResourceLocation(o.get("bars").getAsString()),
                     o.has("boss_room") ? o.get("boss_room").getAsString() : null, style(o), corridor(o)));

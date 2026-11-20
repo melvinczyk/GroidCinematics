@@ -62,6 +62,7 @@ def main():
     data = json.load(open(THEMES, encoding="utf-8"))
     todo = {}
     for t in data["themes"]:
+        if t.get("keeper_room"): t["rooms"] = t["rooms"] + [dict(id="_keeper", template=t["keeper_room"])]   # the Dungeon Guardian's arena is no room of the list
         for r in t["rooms"]:
             ns, path = r["template"].split(":")
             f = STRUCT + path + ".nbt"

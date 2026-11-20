@@ -242,7 +242,7 @@ x = 64 (the Flame's line), so every altar is a west cell and its mirror (128 - x
 by its new spot) turned none of them. A new layout always needs the bump. Zaevorath's head rebuilt: it was cut with the rig's neck chain still pitched about 85
 degrees, so it lay tilted. It is now `--rot` straightened (Bodymidlast, Midbody, Chest, Neck, Head to 0) and grown 1.6 (`groid_trophies.json` `built`, `grow`).
 
-## Portal and orb pass (0.322.0)
+## Portal and orb pass (0.323.0)
 
 - **The Delve portals are shut until the dungeon is built.** `Hall.portalEnabled` (default false; dev: `/groid memory hall portal true|false`). Shut, an orb laid on a dungeon altar only lies on it (no portal, no hall darkening, no entry: the old path wiped the player's gear and gave the kit while the delve was not yet generated). Flip the default in `Hall` when the dungeon is real.
 - **One delver at the portal.** While portals are open, a second player's altar answers "Another delver holds the portal" (`Hall.busyElsewhere`).

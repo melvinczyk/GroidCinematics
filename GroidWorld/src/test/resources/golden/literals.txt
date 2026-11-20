@@ -1455,7 +1455,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-15	.geo.json
+16	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -16021,6 +16021,7 @@
 1	geo/draugr_overlord.geo.json
 1	geo/draugr_scourge.geo.json
 1	geo/draugr_wight.geo.json
+1	geo/dungeon_guardian/
 1	geo/dwarven_arrow.geo.json
 1	geo/dwarven_centurion.geo.json
 1	geo/dwarven_sphere.geo.json
@@ -16684,7 +16685,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-800	groidcinematics
+801	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -18204,7 +18205,7 @@
 2	icicle
 19	icon
 2	icons
-96	id
+97	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -18853,8 +18854,9 @@
 1	keep picking up for me again
 1	keep this spot
 3	keep_
-5	keeper
+6	keeper
 1	keeper.
+2	keeper_room
 1	keeprooms
 1	keeps
 1	kek

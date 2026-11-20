@@ -30,6 +30,18 @@ public class DungeonGuardianRenderer extends ZaevorathBossRenderer {
     }
 
     static final class Model extends ZaevorathBossModel {
+        /** Per set: its own geo ({@code geo/dungeon_guardian/<set>.geo.json}: Zaevorath's bones plus the set's added parts, docs/delve/KEEPERS.md) or the base body. */
+        private static final java.util.Map<String, ResourceLocation> GEOS = new java.util.concurrent.ConcurrentHashMap<>();
+
+        @Override
+        public ResourceLocation getModelResource(ZaevorathBossEntity e) {
+            String set = e instanceof DungeonGuardianEntity g ? g.profile().id() : GuardianProfile.DEFAULT;
+            return GEOS.computeIfAbsent(set, id -> {
+                ResourceLocation geo = new ResourceLocation("groidcinematics", "geo/dungeon_guardian/" + id + ".geo.json");
+                return net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(geo).isPresent() ? geo : ZaevorathBossModel.MODEL;
+            });
+        }
+
         @Override
         public ResourceLocation getTextureResource(ZaevorathBossEntity e) {
             String set = e instanceof DungeonGuardianEntity g ? g.profile().id() : GuardianProfile.DEFAULT;
