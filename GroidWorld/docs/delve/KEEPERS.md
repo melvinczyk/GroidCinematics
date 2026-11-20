@@ -84,3 +84,68 @@ card-pairs on the head, three on each horn), a **hoar mane** (icicle card-pairs 
 links from the jaw ending in an ice block and a shard. The skin underneath is his base skin as already fitted to the Frozen Prison.
 Not done: the verse (Rime Shackle) and finale (Whiteout) attacks and their payload models, the chain and mane in motion (checked only in the rest pose), a hand
 pass on the fitted skin, the Java side (a per-set geo in `DungeonGuardianRenderer`, `GuardianProfile` verse/finale/rule fields).
+
+## Handoff: how another session carries this on (2026-11-20)
+
+### State at this commit
+- **Done and on master (0.320.0):** the boss ladder is read (`Delve.stage`, `ladderPool`), `guardian_<set>` is the floor 5 keeper of every dungeon, fight length by rung
+  (`PROGRESSION.md` section 13). **Done, not in game yet:** the design above, the Frozen pilot's *parts sheet* (`docs/delve/keepers/frozen_parts_v1.png`).
+- **Not started:** every keeper's attacks (verse, finale, arena rule), the Java hooks below, the other ten keepers' parts, the hand pass on each fitted skin, any in-game test.
+- The owner has **not yet approved the Frozen sheet**. Ask (or look at the sheet with them) before building more on it; they may want the parts changed. Rule of this
+  project: show a model first, get a yes, then animations and code (`MOB_ART.md`, memory "show models first").
+
+### Facts about Zaevorath's geo you need (read from `traveloptics/geo/zaevorath.geo.json`, 1.12.0 format, 1024 atlas)
+- Units are 1/16 block; the creature faces **-z**, up is +y, the spine/back is the **+z** side. The head cube is x 1.5..24.5, y 152..172, z -53..-28; the chest cube is
+  36 x 49 x 36 (rotated 15 degrees about x). Bones: `centerRoot bodymainroot Bodymidlast Midbody Chest Neck Head hornLeft hornRight Jaw bone12 roarBone Arms Arm Armmid Arm2
+  Armmid2 ...` plus a tail of `bone5..bone11` hanging down (y to -320). Saliva emitters and `roarBone` are particle anchors: leave them.
+- The horns are zero-thickness planes (`size [0,76,92]`): a plane is how this geo draws a card. The atlas is used only in x < 512; **x 640+ is free** and
+  `frozen_parts.py` uses a 160 x 64 patch at (640, 0).
+- A cube added to a bone is carried by every clip on that bone (jaw chains swing with the jaw). Bedrock cube rotation is about its `pivot`; for a spike leaning **back
+  and up from the back of the body, the x lean is negative** (a positive one pointed into the body: first try, wrong).
+
+### The parts tools (all in `GroidWorld/tools/keepers/`)
+- `frozen_parts.py <out_dir>`: reads Zaevorath's geo and the Frozen skin (`textures/entity/dungeon_guardian/frozen.png`), adds the crown, mane and chains (cubes plus two
+  16 x 32 pointed sprite tiles, `icicle` and `shard`, painted by `paint_sprite`), writes `frozen.geo.json` and `frozen.png` (the atlas with the tiles). Helpers to reuse for
+  every set: `spike(base, height, width, lean, tile)` (crossed card pair, tip up), `cube(...)`, `card_faces`, `paint_tile`, `paint_sprite`. A new set is a new file with its
+  own parts and ramps, same helpers (move them into a shared `keeper_kit.py` when the second set is written).
+- `shoot.py <geo> <png> <out.png>`: six Blockbench views (head front, head 3/4, head side, back mane, chest 3/4, whole). Needs Blockbench open with the MCP plugin on port 3000
+  (`nc -z localhost 3000`); it calls `bb_variants.load_files`, `bb_dwemer` (`D.view`, `D.shot`, `D.grid`). The default `bb_variants.py host` framing is useless for this model
+  (the 300-unit tail drives the bounds): always use `shoot.py` and aim the camera by hand.
+- Mistakes already made: stacked small cubes for spikes read as stepped blocks (use card pairs); first crystals were far too small for a 25-wide head (a crown spike is 24-40 tall,
+  a mane icicle 30-45); the mane leaned the wrong way (above).
+
+### What to build next, in order
+1. **Get the owner's yes on the Frozen sheet** (change what they ask).
+2. **Frozen in game.** (a) Export the geo: `GeckoLib` export of `frozen.geo.json` to `assets/groidcinematics/geo/dungeon_guardian/frozen.geo.json` (it keeps Zaevorath's bone names, so
+   his animation file `traveloptics:animations/zaevorath.animation.json` works unchanged) and the atlas to `textures/entity/dungeon_guardian/frozen.png` (replace; keep the plates
+   and glow masks as they are). (b) `DungeonGuardianRenderer.Model` overrides `getModelResource` to return the per-set geo when it exists (the base `ZaevorathBossModel.MODEL`
+   is a constant; the layers `Tint` re-render the same baked model, so they follow). (c) Check the chain and mane in the clips with `tools/bb_variants.py anims`-style posing
+   or in game: spikes that clip the body in the attack clips get moved.
+3. **The attacks, in his style.** Add `verse` and `finale` to `GuardianProfile` (an `AttackType` each). New `AttackType` entries in `ZaevorathAttackGoal` reuse an existing clip,
+   length and hit timestamps (e.g. Rime Shackle on `zaevorath_roar_facing_up`, Whiteout on `zaevorath_mini_ultimates`); what happens at each timestamp goes in
+   `ZaevorathAttackHelper` (read how `SHOOT_CATALYTIC_BOLT` and `CATALYTIC_STRIKE` spawn the `projectiles/*` entities and decals: the new payloads copy that pattern:
+   telegraph decal, the entity, the damage). The payload models (an ice lance, an ice chain, a whiteout lantern circle) are modelled first in 3dixel/Blockbench and shown.
+   `Toxic` gets none: base kit. Ban/replace one old attack per other set through `weights` (0 bans one). Attack numbers are normalised by `Norm`: the keeper is a fight length
+   of 300 s (`Delve.fightLength("keeper")` = 2.0), do not set health or damage here.
+4. **Arena rule** (frozen: ice patches on the floor): a BossKit hazard or a `FIELD`-like effect through the `phases` of `guardian_frozen` in `tools/make_encounters.py`
+   (`GUARDIAN_SETS`), then `python3 tools/make_encounters.py`.
+5. Test in game through the agent bridge (`docs/AGENT_TESTING.md`): `/groid memory dungeon enter <tier> frozen 3` runs Descent 3 (floor 5 = the keeper); there is a dev
+   boss command in `Delve` (log line `[delve] dev boss`). Time the fight against the 300 s norm with the three build profiles of `PROGRESSION.md` section 8. Then the next sets
+   (Toxic needs only its arena rule, then Copper, Magnetic, Sanctum, the rest), each with an approved parts sheet first.
+6. Tests/docs: a `KeeperTest` that every `GuardianProfile` has a verse, finale and rule (Toxic exempt); update `ENCOUNTERS.md` ("The Dungeon Guardian") and `MOB_ART.md` if a pitfall
+   is found; record each set in the status table below. Branch for every change, bump `mod_version`, merge, tag (`CLAUDE.md`).
+
+### Gotchas for the next session
+- `libs/` is gitignored: copy it into a worktree (`cp -R <main>/libs ./libs`), or the build cannot resolve `player-animation-lib-forge`. `JAVA_HOME` = zulu-17.
+- Changing a Java string literal changes `src/test/resources/golden/literals.txt`: `./gradlew test "-Pgolden.update"` once, then plain `./gradlew test`.
+- `guardian_<set>` must stay out of every roster list (`DescentTest.everyDungeonHasAKeeperAndNoRosterDrawsItEarly`); `Encounters.keeper(id)` is `id.startsWith("guardian_")`.
+- Draugr and Dwemer have no Descent 3 in `themes.json` (6.3 of `PROGRESSION.md`), so their keepers are unreachable until that is added; Asterion's keeper replaces the Minotaur bout and must
+  fit the small Bull Gate room, untested.
+- Nothing about the Descents, the ladder or the keeper has been played in a client.
+
+### Status by set
+| set | design | parts sheet | in game | attacks |
+|---|---|---|---|---|
+| Frozen (pilot) | yes | sheet 1, awaiting yes | no | no |
+| Toxic | base Zaevorath, arena rule only | n/a | no | n/a |
+| the other nine | table above | no | no | no |
