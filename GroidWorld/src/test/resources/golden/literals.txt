@@ -5565,6 +5565,7 @@
 1	No room. At all. I'd carry something, but I'm a light.
 1	No rooms found for '
 1	No runs yet
+1	No shrine named 
 1	No skills registered.
 1	No sleep. I just dim a little. Don't tell anyone.
 1	No solo yet
@@ -11563,7 +11564,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-72	boss
+74	boss
 1	boss progress
 1	boss.antarchy.king.boundary_warning
 1	boss.antarchy.king.phase_three
@@ -12304,6 +12305,7 @@
 3	cinder
 5	cinder/
 1	cinder/effective_for_bosses
+1	cinder/lothric_castle
 1	cinder/magic_damage
 3	cinder/original_bosses
 3	cinder/voids
@@ -15173,7 +15175,7 @@
 3	field
 3	fifteen
 2	fifty
-11	fight
+12	fight
 1	fight again
 1	fight in your pack.
 1	fight log not opened
@@ -16410,7 +16412,7 @@
 1	grapple_drag
 14	grasp
 1	grasp_controller
-1	grass
+2	grass
 1	grateful
 4	grave
 2	grave_chill
@@ -20128,7 +20130,7 @@
 1	lothran_spawn
 656	lothran_weapon_element
 6	lothric
-6	lothric_castle
+7	lothric_castle
 1	lothric_spawn_egg
 6	love
 1	love u
@@ -22304,7 +22306,7 @@
 5	overlay
 4	overpressure
 1	override
-3	overworld
+6	overworld
 1	overworld/earth
 1	overworld/royalty
 4	own
@@ -25393,6 +25395,7 @@
 1	steam_projectile
 3	steam_rupture
 2	steed
+1	steel
 1	steel_touched
 9	step
 1	stepped off, nothing opens
@@ -25558,6 +25561,7 @@
 1	stupid wisp
 1	stygian
 4	stygian_zinogre
+2	style
 2	stymphalian_harpy
 3	sub
 1	submerged
