@@ -10115,6 +10115,7 @@
 4	arbiter
 1	arbitrary
 2	arc
+1	arc_cutter
 1	arc_leap
 1	arc_line
 2	arc_spider
@@ -15923,6 +15924,7 @@
 1	gait_swing
 1	gaitlog
 10	gale
+1	gale_beam
 1	galena_blue
 1	galena_red
 1	gallery
@@ -17250,6 +17252,7 @@
 1	group_b
 1	groups
 1	grove
+1	grove_beam
 2	groveburst
 6	grow
 5	growl
@@ -17869,6 +17872,7 @@
 1	hits knock things further back.
 1	hits set things on fire.
 3	hive_mound
+1	hive_ray
 2	hiya
 1	hlep
 1	hlp
@@ -18701,6 +18705,7 @@
 1	jerboa
 1	jest
 5	jet
+1	jet_beam
 4	jet_blast
 1	jet_flare
 1	jet_jag
@@ -23988,6 +23993,7 @@
 2	s_take
 1	saber
 3	saber_arc
+1	saber_beam
 1	saber_boomerang
 1	saber_cut
 1	saber_dash
@@ -24220,6 +24226,7 @@
 1	segments still counts once, so this only scales damage.
 2	seidr_bind
 1	seismicWaveList
+1	seismic_beam
 3	seismic_roar
 1	seize
 1	select
@@ -25081,6 +25088,7 @@
 1	sonic
 1	sonicBoomCooldown
 1	sonicBoomFired
+1	sonic_beam
 1	sonic_boom
 2	sonic_wave
 1	sonicboom
@@ -25318,6 +25326,7 @@
 23	spine2
 2	spine3
 2	spine_burst
+1	spine_ray
 1	spine_recall
 1	spines
 2	spinestorm
@@ -25440,6 +25449,7 @@
 1	star_3
 1	star_4
 1	star_5
+1	star_beam
 3	star_burst
 1	star_crystal
 1	star_idle
@@ -27073,6 +27083,7 @@
 13	tidal_lock
 7	tide
 1	tide_grotto
+1	tide_jet
 2	tide_one
 2	tide_two
 1	tidied
@@ -27918,6 +27929,7 @@
 2	vel
 1	velocity
 2	venom
+1	venom_jet
 1	venom_shield
 1	venomous
 12	vent

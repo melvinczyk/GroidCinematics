@@ -73,6 +73,7 @@ public class CaliganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("arc_cutter", 14, 60, 7, 240, 30, 50, 1.2F, 2.2F, 3.0F));
         a.add(Attack.ranged("sawstorm", 3, 14, 4, 300, 48, this::sawstorm).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("scrapnel", 3, 12, 3, 300, 36, this::scrapnel).tag(KotmBeast.CROWD));
         a.add(blow("claw", 6, 20, clawStrike()).when(t -> Math.abs(bearing(t)) < 70).then("slash"));
