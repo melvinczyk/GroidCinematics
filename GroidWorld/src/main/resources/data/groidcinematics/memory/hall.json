@@ -1,5 +1,5 @@
 {
- "_comment": "The Memory Hall's altars (docs/delve/MEMORY_HALL.md): positions from tools/memory_hall/hubedit.py; souls = what a fight costs (wins pay more; the Ascended form costs and pays more again). 0.311: hub2.py: one block per altar (lodestone and a floating head per boss, a pedestal and a floating block per dungeon).",
+ "_comment": "The Memory Hall's altars (docs/delve/MEMORY_HALL.md): positions from tools/memory_hall/hubedit.py; souls = what a fight costs (wins pay more; the Ascended form costs and pays more again). 0.311: hub2.py: one block per altar (lodestone and a floating head per boss, a pedestal and a floating block per dungeon). 0.314: hub3.py: altars mirrored about x=64, dungeons and the Portal together in the north alcove.",
  "flame": [
   64,
   9,
@@ -11,9 +11,9 @@
    "name": "Copper Monstrosity",
    "souls": 100,
    "pos": [
-    62,
-    12,
-    86
+    73,
+    15,
+    85
    ],
    "summon": "groid mb summon copper_monstrosity",
    "arena": {
@@ -41,9 +41,9 @@
     "boss_inside": false
    },
    "head": [
-    62.5,
-    15.2,
-    86.5
+    73.5,
+    17.2,
+    85.5
    ],
    "court": "The Works and the Deep"
   },
@@ -52,9 +52,9 @@
    "name": "Marble Guardian",
    "souls": 100,
    "pos": [
-    73,
-    15,
-    83
+    75,
+    19,
+    59
    ],
    "summon": "groid cf summon marble_guardian",
    "arena": {
@@ -82,9 +82,9 @@
     "boss_inside": false
    },
    "head": [
-    73.5,
-    18.2,
-    83.5
+    75.5,
+    21.2,
+    59.5
    ],
    "court": "The Court of Legends"
   },
@@ -93,9 +93,9 @@
    "name": "Agony Soul",
    "souls": 120,
    "pos": [
-    62,
-    12,
-    90
+    76,
+    15,
+    85
    ],
    "summon": "groid cf summon agony_soul",
    "arena": {
@@ -123,9 +123,9 @@
     "boss_inside": false
    },
    "head": [
-    62.5,
-    15.2,
-    90.5
+    76.5,
+    17.2,
+    85.5
    ],
    "court": "The Works and the Deep"
   },
@@ -134,9 +134,9 @@
    "name": "Deepest Spawn",
    "souls": 200,
    "pos": [
-    66,
-    10,
-    102
+    52,
+    15,
+    85
    ],
    "summon": "groid cf summon deep_darkest_spawn",
    "arena": {
@@ -164,9 +164,9 @@
     "boss_inside": false
    },
    "head": [
-    66.5,
-    13.2,
-    102.5
+    52.5,
+    17.2,
+    85.5
    ],
    "court": "The Works and the Deep"
   },
@@ -175,9 +175,9 @@
    "name": "Slopstrocity",
    "souls": 200,
    "pos": [
-    65,
-    10,
-    98
+    55,
+    15,
+    85
    ],
    "summon": "groid slopstrocity summon",
    "arena": {
@@ -224,9 +224,9 @@
     "boss_inside": true
    },
    "head": [
-    65.5,
-    13.2,
-    98.5
+    55.5,
+    17.2,
+    85.5
    ],
    "court": "The Works and the Deep"
   },
@@ -235,9 +235,9 @@
    "name": "Mech Monstrosity",
    "souls": 220,
    "pos": [
-    66,
+    67,
     21,
-    94
+    90
    ],
    "summon": "groid mechmonstrosity summon",
    "arena": {
@@ -265,9 +265,9 @@
     "boss_inside": false
    },
    "head": [
-    66.5,
-    24.2,
-    94.5
+    67.5,
+    23.2,
+    90.5
    ],
    "court": "The Works and the Deep"
   },
@@ -276,9 +276,9 @@
    "name": "Last of Deepslate",
    "souls": 240,
    "pos": [
-    66,
-    12,
-    86
+    73,
+    19,
+    60
    ],
    "summon": "groid archaion summon lod; groid archaion wake",
    "arena": {
@@ -306,9 +306,9 @@
     "boss_inside": false
    },
    "head": [
-    66.5,
-    15.2,
-    86.5
+    73.5,
+    21.2,
+    60.5
    ],
    "court": "The Court of Legends"
   },
@@ -317,9 +317,9 @@
    "name": "Draugr Overlord",
    "souls": 240,
    "pos": [
-    55,
-    15,
-    83
+    81,
+    16,
+    81
    ],
    "summon": "",
    "arena": {
@@ -347,9 +347,9 @@
     "boss_inside": false
    },
    "head": [
-    55.5,
+    81.5,
     18.2,
-    83.5
+    81.5
    ],
    "court": "The Bestiary"
   },
@@ -358,9 +358,9 @@
    "name": "Ice Sentinel",
    "souls": 260,
    "pos": [
-    77,
-    15,
-    83
+    79,
+    21,
+    55
    ],
    "summon": "groid ei summon ice_sentinel",
    "arena": {
@@ -388,9 +388,9 @@
     "boss_inside": false
    },
    "head": [
-    77.5,
-    18.2,
-    83.5
+    79.5,
+    23.2,
+    55.5
    ],
    "court": "The Court of Legends"
   },
@@ -399,9 +399,9 @@
    "name": "Fire Gargoyle",
    "souls": 260,
    "pos": [
-    66,
-    12,
-    90
+    53,
+    19,
+    59
    ],
    "summon": "groid ei summon fire_gargoyle",
    "arena": {
@@ -429,9 +429,9 @@
     "boss_inside": false
    },
    "head": [
-    66.5,
-    15.2,
-    90.5
+    53.5,
+    21.2,
+    59.5
    ],
    "court": "The Court of Legends"
   },
@@ -440,18 +440,18 @@
    "name": "Minotaur of Asterion",
    "souls": 400,
    "pos": [
-    51,
+    46,
     16,
-    79
+    78
    ],
    "summon": "",
    "arena": {
     "kind": "minotaur"
    },
    "head": [
-    51.5,
-    19.2,
-    79.5
+    46.5,
+    18.2,
+    78.5
    ],
    "court": "The Bestiary"
   },
@@ -460,9 +460,9 @@
    "name": "Dead Horn",
    "souls": 400,
    "pos": [
-    47,
+    83,
     16,
-    82
+    76
    ],
    "summon": "",
    "arena": {
@@ -490,9 +490,9 @@
     "boss_inside": false
    },
    "head": [
-    47.5,
-    19.2,
-    82.5
+    83.5,
+    18.2,
+    76.5
    ],
    "court": "The Bestiary"
   },
@@ -543,9 +543,9 @@
    "name": "Tide Sourcer",
    "souls": 650,
    "pos": [
-    66,
-    10,
-    106
+    61,
+    21,
+    90
    ],
    "summon": "",
    "arena": {
@@ -573,9 +573,9 @@
     "boss_inside": false
    },
    "head": [
-    66.5,
-    13.2,
-    106.5
+    61.5,
+    23.2,
+    90.5
    ],
    "court": "The Works and the Deep"
   },
@@ -658,18 +658,18 @@
    "name": "Herobrine",
    "souls": 800,
    "pos": [
-    77,
-    16,
-    79
+    68,
+    19,
+    57
    ],
    "summon": "",
    "arena": {
     "legend": "herobrine"
    },
    "head": [
-    77.5,
-    19.2,
-    79.5
+    68.5,
+    21.2,
+    57.5
    ],
    "court": "The Court of Legends"
   },
@@ -678,18 +678,18 @@
    "name": "Null",
    "souls": 800,
    "pos": [
-    81,
-    16,
-    78
+    49,
+    21,
+    55
    ],
    "summon": "",
    "arena": {
     "legend": "null"
    },
    "head": [
-    81.5,
-    19.2,
-    78.5
+    49.5,
+    23.2,
+    55.5
    ],
    "court": "The Court of Legends"
   },
@@ -698,18 +698,18 @@
    "name": "Entity 303",
    "souls": 800,
    "pos": [
-    70,
-    21,
-    87
+    66,
+    19,
+    56
    ],
    "summon": "",
    "arena": {
     "legend": "entity_303"
    },
    "head": [
-    70.5,
-    24.2,
-    87.5
+    66.5,
+    21.2,
+    56.5
    ],
    "court": "The Court of Legends"
   },
@@ -718,18 +718,18 @@
    "name": "Notch",
    "souls": 850,
    "pos": [
-    80,
-    16,
-    74
+    64,
+    19,
+    56
    ],
    "summon": "",
    "arena": {
     "legend": "notch"
    },
    "head": [
-    80.5,
-    19.2,
-    74.5
+    64.5,
+    21.2,
+    56.5
    ],
    "court": "The Court of Legends"
   },
@@ -738,18 +738,18 @@
    "name": "Naeus",
    "souls": 850,
    "pos": [
-    84,
-    16,
-    74
+    60,
+    19,
+    57
    ],
    "summon": "",
    "arena": {
     "legend": "naeus"
    },
    "head": [
-    84.5,
-    19.2,
-    74.5
+    60.5,
+    21.2,
+    57.5
    ],
    "court": "The Court of Legends"
   },
@@ -758,18 +758,18 @@
    "name": "BlackBone",
    "souls": 850,
    "pos": [
-    70,
-    9,
-    106
+    62,
+    19,
+    56
    ],
    "summon": "",
    "arena": {
     "legend": "blackbone"
    },
    "head": [
-    70.5,
-    12.2,
-    106.5
+    62.5,
+    21.2,
+    56.5
    ],
    "court": "The Court of Legends"
   },
@@ -778,9 +778,9 @@
    "name": "Devourer of Gods",
    "souls": 1200,
    "pos": [
-    62,
+    61,
     21,
-    94
+    93
    ],
    "world": true,
    "summon": "groid devourer summon",
@@ -796,9 +796,9 @@
     ]
    },
    "head": [
-    62.5,
-    24.2,
-    94.5
+    61.5,
+    23.2,
+    93.5
    ],
    "court": "The Works and the Deep"
   },
@@ -807,14 +807,14 @@
    "name": "Thunder King",
    "souls": 0,
    "pos": [
-    65,
-    10,
-    110
+    77,
+    17,
+    92
    ],
    "head": [
-    65.5,
-    13.2,
-    110.5
+    77.5,
+    19.2,
+    92.5
    ],
    "court": "The Works and the Deep"
   },
@@ -823,9 +823,9 @@
    "name": "Abyssal Warden",
    "souls": 450,
    "pos": [
-    81,
-    16,
-    82
+    55,
+    19,
+    60
    ],
    "summon": "groid wr summon",
    "arena": {
@@ -854,9 +854,9 @@
    },
    "night": true,
    "head": [
-    81.5,
-    19.2,
-    82.5
+    55.5,
+    21.2,
+    60.5
    ],
    "court": "The Court of Legends"
   },
@@ -865,9 +865,9 @@
    "name": "The Cruncher",
    "souls": 320,
    "pos": [
-    51,
-    15,
-    83
+    82,
+    16,
+    78
    ],
    "summon": "groid ck summon cruncher",
    "arena": {
@@ -896,9 +896,9 @@
    },
    "mood": "pale",
    "head": [
-    51.5,
+    82.5,
     18.2,
-    83.5
+    78.5
    ],
    "court": "The Bestiary"
   },
@@ -907,9 +907,9 @@
    "name": "Skarrn",
    "souls": 380,
    "pos": [
-    58,
-    21,
-    87
+    47,
+    16,
+    81
    ],
    "arena": {
     "pieces": [
@@ -936,9 +936,9 @@
     "boss_inside": false
    },
    "head": [
-    58.5,
-    24.2,
-    87.5
+    47.5,
+    18.2,
+    81.5
    ],
    "court": "The Bestiary"
   },
@@ -947,9 +947,9 @@
    "name": "Ice Colossus",
    "souls": 520,
    "pos": [
-    84,
+    45,
     16,
-    70
+    72
    ],
    "arena": {
     "pieces": [
@@ -976,9 +976,9 @@
     "boss_inside": false
    },
    "head": [
-    84.5,
-    19.2,
-    70.5
+    45.5,
+    18.2,
+    72.5
    ],
    "court": "The Bestiary"
   },
@@ -987,9 +987,9 @@
    "name": "The Deep Mother",
    "souls": 560,
    "pos": [
-    81,
-    17,
-    66
+    44,
+    16,
+    70
    ],
    "arena": {
     "pieces": [
@@ -1016,9 +1016,9 @@
     "boss_inside": false
    },
    "head": [
-    81.5,
-    20.2,
-    66.5
+    44.5,
+    18.2,
+    70.5
    ],
    "court": "The Bestiary"
   },
@@ -1027,9 +1027,9 @@
    "name": "The Sand Maw",
    "souls": 480,
    "pos": [
-    80,
+    45,
     16,
-    70
+    76
    ],
    "arena": {
     "pieces": [
@@ -1056,9 +1056,9 @@
     "boss_inside": false
    },
    "head": [
-    80.5,
-    19.2,
-    70.5
+    45.5,
+    18.2,
+    76.5
    ],
    "court": "The Bestiary"
   },
@@ -1067,9 +1067,9 @@
    "name": "The Ember Heart",
    "souls": 500,
    "pos": [
-    48,
+    84,
     16,
-    74
+    70
    ],
    "arena": {
     "pieces": [
@@ -1096,9 +1096,9 @@
     "boss_inside": false
    },
    "head": [
-    48.5,
-    19.2,
-    74.5
+    84.5,
+    18.2,
+    70.5
    ],
    "court": "The Bestiary"
   },
@@ -1107,9 +1107,9 @@
    "name": "The Trap Crown",
    "souls": 440,
    "pos": [
-    47,
+    83,
     16,
-    78
+    72
    ],
    "arena": {
     "pieces": [
@@ -1136,9 +1136,9 @@
     "boss_inside": false
    },
    "head": [
-    47.5,
-    19.2,
-    78.5
+    83.5,
+    18.2,
+    72.5
    ],
    "court": "The Bestiary"
   },
@@ -1147,9 +1147,9 @@
    "name": "The Exo Mechs",
    "souls": 1300,
    "pos": [
-    62,
-    10,
-    106
+    51,
+    17,
+    92
    ],
    "world": true,
    "summon": "groid exo summon",
@@ -1178,9 +1178,9 @@
     "boss_inside": false
    },
    "head": [
-    62.5,
-    13.2,
-    106.5
+    51.5,
+    19.2,
+    92.5
    ],
    "court": "The Works and the Deep"
   },
@@ -1189,9 +1189,9 @@
    "name": "Zaevorath",
    "souls": 900,
    "pos": [
-    62,
-    10,
-    102
+    67,
+    21,
+    93
    ],
    "arena": {
     "pieces": [
@@ -1218,26 +1218,128 @@
     "boss_inside": false
    },
    "head": [
-    62.5,
-    13.2,
-    102.5
+    67.5,
+    23.2,
+    93.5
    ],
    "court": "The Works and the Deep"
   }
  ],
  "gates": [
   {
+   "set": "asterion",
+   "name": "The Labyrinth of Asterion",
+   "pos": [
+    62,
+    12,
+    57
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 13653306,
+   "block": "red_terracotta"
+  },
+  {
+   "set": "archaion",
+   "name": "The Ancient Keep",
+   "pos": [
+    66,
+    12,
+    57
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 10115792,
+   "block": "polished_deepslate"
+  },
+  {
+   "set": "magnetic",
+   "name": "The Magnetic Caves",
+   "pos": [
+    61,
+    12,
+    58
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 5929952,
+   "block": "exposed_copper"
+  },
+  {
+   "set": "copper",
+   "name": "The Copper Works",
+   "pos": [
+    67,
+    12,
+    58
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 4175520,
+   "block": "copper_block"
+  },
+  {
+   "set": "frozen",
+   "name": "The Frozen Prison",
+   "pos": [
+    58,
+    12,
+    60
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 8376552,
+   "block": "blue_ice"
+  },
+  {
+   "set": "toxic",
+   "name": "The Toxic Caves",
+   "pos": [
+    70,
+    12,
+    60
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 8311098,
+   "block": "slime_block"
+  },
+  {
    "set": "sanctum",
    "name": "The Soul Sanctum",
    "pos": [
-    68,
-    11,
-    64
+    58,
+    12,
+    61
    ],
    "door": [
-    68.5,
-    10,
-    67.5
+    64.5,
+    12,
+    59.5
    ],
    "yaw": 0.0,
    "color": 5232360,
@@ -1247,16 +1349,16 @@
    "set": "tomb",
    "name": "The Cursed Tomb",
    "pos": [
-    71,
-    11,
-    67
+    70,
+    12,
+    61
    ],
    "door": [
-    68.5,
-    10,
-    67.5
+    64.5,
+    12,
+    59.5
    ],
-   "yaw": 90.0,
+   "yaw": 0.0,
    "color": 15909997,
    "block": "gold_block"
   },
@@ -1264,16 +1366,16 @@
    "set": "draugr",
    "name": "The Draugr Barrow",
    "pos": [
-    72,
-    11,
-    71
+    58,
+    12,
+    62
    ],
    "door": [
-    69.5,
-    10,
-    71.5
+    64.5,
+    12,
+    59.5
    ],
-   "yaw": 90.0,
+   "yaw": 0.0,
    "color": 10127992,
    "block": "dark_oak_planks"
   },
@@ -1281,16 +1383,16 @@
    "set": "stone_labyrinth",
    "name": "The Stone Labyrinth",
    "pos": [
-    72,
+    70,
     12,
-    76
+    62
    ],
    "door": [
-    69.5,
+    64.5,
     12,
-    76.5
+    59.5
    ],
-   "yaw": 90.0,
+   "yaw": 0.0,
    "color": 10137722,
    "block": "mossy_stone_bricks"
   },
@@ -1298,132 +1400,30 @@
    "set": "dwemer",
    "name": "The Dwemer Ruin",
    "pos": [
-    68,
-    12,
-    78
-   ],
-   "door": [
-    68.5,
-    11,
-    75.5
-   ],
-   "yaw": 180.0,
-   "color": 14263361,
-   "block": "waxed_cut_copper"
-  },
-  {
-   "set": "asterion",
-   "name": "The Labyrinth of Asterion",
-   "pos": [
-    64,
-    12,
-    80
-   ],
-   "door": [
-    64.5,
-    11,
-    77.5
-   ],
-   "yaw": 180.0,
-   "color": 13653306,
-   "block": "red_terracotta"
-  },
-  {
-   "set": "archaion",
-   "name": "The Ancient Keep",
-   "pos": [
-    60,
-    12,
-    78
-   ],
-   "door": [
-    60.5,
-    11,
-    75.5
-   ],
-   "yaw": 180.0,
-   "color": 10115792,
-   "block": "polished_deepslate"
-  },
-  {
-   "set": "magnetic",
-   "name": "The Magnetic Caves",
-   "pos": [
-    56,
-    12,
-    76
-   ],
-   "door": [
-    59.5,
-    12,
-    76.5
-   ],
-   "yaw": -90.0,
-   "color": 5929952,
-   "block": "exposed_copper"
-  },
-  {
-   "set": "copper",
-   "name": "The Copper Works",
-   "pos": [
-    56,
-    11,
-    71
-   ],
-   "door": [
-    59.5,
-    10,
-    71.5
-   ],
-   "yaw": -90.0,
-   "color": 4175520,
-   "block": "copper_block"
-  },
-  {
-   "set": "frozen",
-   "name": "The Frozen Prison",
-   "pos": [
-    57,
-    11,
-    67
-   ],
-   "door": [
-    60.5,
-    10,
-    67.5
-   ],
-   "yaw": -90.0,
-   "color": 8376552,
-   "block": "blue_ice"
-  },
-  {
-   "set": "toxic",
-   "name": "The Toxic Caves",
-   "pos": [
-    60,
-    11,
-    64
-   ],
-   "door": [
-    60.5,
-    10,
-    67.5
-   ],
-   "yaw": 0.0,
-   "color": 8311098,
-   "block": "slime_block"
-  },
-  {
-   "name": "",
-   "pos": [
-    64,
+    59,
     12,
     62
    ],
    "door": [
     64.5,
     12,
-    65.5
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 14263361,
+   "block": "waxed_cut_copper"
+  },
+  {
+   "name": "",
+   "pos": [
+    64,
+    12,
+    56
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
    ],
    "yaw": 0.0,
    "color": 16740096

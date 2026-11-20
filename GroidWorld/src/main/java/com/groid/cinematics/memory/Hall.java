@@ -221,7 +221,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 13;
+    private static final int VERSION = 14;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
@@ -570,7 +570,7 @@ public final class Hall {
             t.put("brightness", light);
             Entity e = EntityType.create(t, p.serverLevel()).orElse(null);
             if (e == null) continue;
-            e.setPos(g.at.getX() + 0.5, g.at.getY() + 1.9, g.at.getZ() + 0.5);
+            e.setPos(g.at.getX() + 0.5, g.at.getY() + 1.6, g.at.getZ() + 0.5);
             p.connection.send(new net.minecraft.network.protocol.game.ClientboundAddEntityPacket(e));
             p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket(e.getId(), e.getEntityData().getNonDefaultValues()));
             v.shownId.put(g, e.getId());

@@ -20,7 +20,7 @@ import net.minecraftforge.network.NetworkHooks;
  */
 public final class MemoryPortal extends Entity {
     public static final int ANIMATION = 40;
-    public static final float WIDTH = 4.6F, HEIGHT = 6.6F, DEPTH = 0.7F;   // Tempad's doorway (1.4 by 2.3) at about 2.2 times: it opens as a gateway
+    public static final float WIDTH = 5.0F, HEIGHT = 7.2F, DEPTH = 0.8F;   // a gateway; opens over two seconds
     private static final EntityDataAccessor<Integer> CLOSING = SynchedEntityData.defineId(MemoryPortal.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(MemoryPortal.class, EntityDataSerializers.INT);
 

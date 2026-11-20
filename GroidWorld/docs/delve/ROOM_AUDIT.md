@@ -301,7 +301,8 @@ during each room's audit, checking that the corner the game makes is the one the
 |---|---|---|
 | Stone Labyrinth | flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena, boss_arena_b (8 of 8) | 0 of ~60 ours (wrd_/epic_ ported) |
 | Frozen | all 8 arena files by hand: flow_court (Exercise Yard), flow_court_b (Question Hall), flow_court_c (Frozen Cistern), flow_entrance (Intake Hall), flow_guardian (Wardens' Hall), flow_boss (Frozen Chapel), boss_arena + boss_arena_b (Reforged Reservoir, and fallen) | 0 of ~60 ours; no in-game shot yet |
-| Archaion, Asterion, Tomb, Copper, Magnetic, Sanctum, Dwemer, Draugr | 0 | 0 |
+| Copper | all 7 arena files by hand (0.314.0): flow_court, _b, _c, flow_entrance, flow_guardian, flow_boss, boss_arena (no `_b` of the boss arena exists yet) | 0 of the rest; no in-game shot yet |
+| Tomb, Sanctum | 0 | 0 |
 
 Not merged into `master` yet: the Stone Labyrinth batch is the first to merge once built and checked in game.
 
@@ -344,3 +345,37 @@ Binding Hall: a domed round hall, twelve piers whose chains held one prisoner to
 snapped, two piers torn down, the glacier at the north-west with the guard frozen in it; _b mirrored, a quarter of the dome down).
 The dome's ring of stairs takes the game's corner shapes (`H.stair_shape`) so the bends join. Left: Toxic, Magnetic, Archaion,
 Asterion, Draugr flow_court.
+
+## 10. Copper Works arenas (0.314.0, 2026-11-19)
+
+Scripts `tools/rooms/copper_*.py` on `tools/rooms/copper_kit.py` (the palette, `gate`, `post`, `hang`, `round_hall`, `panel`, `finish` = connect + shell + trim + seal leaks). Each script takes the
+template (`git show de510456f:GroidWorld/src/main/resources/data/groidcinematics/structures/copper/delve/<room>.nbt`) and an output path. All pass `hand_room.py lint`; `room_check` reach 92-99% on the
+square rooms (the rest is roof/rib tops). **In-game shots owed for all seven.**
+
+| file | room | story and parts |
+|---|---|---|
+| `flow_court` | **the Casting Floor** | a casting bed sunk one step (tile floor, flush stairs on the gate axis) with two cooled copper bars and a third still glowing (magma); a gantry bridge on rails with its ladle on chains; wall bays of lit blast furnaces under copper hoods, a tool niche, an oxidised plate, the ingot store, a bay the wall let go; ingot stacks and crucible stands as cover; slag spilled SE |
+| `flow_court_b` | **the Stamping Mill** | two rows of three drop-stamps (bed, anvil die, four guide posts, copper ram on an iron-bar shaft), one ram jammed halfway, one dropped through its die; a grate catwalk 5 up along the north wall (five-step stair, top step flush) over the die racks and a coal bunker; a leaking quench trough and belt bay south; copper drive-shaft pipes under the roof |
+| `flow_court_c` | **the Verdigris Cistern** | a square tank (knee-deep water) crossed by two oxidised causeways meeting at an island with the valve post (copper column, rods, iron-bar hand wheel); four oxidised columns in the water; verdigris plates above a dark footing; a pipe run from the east wall; the SE corner dropped (heap, broken roof) |
+| `flow_entrance` | **the Tally Hall** | a cross of four arms round a tiled ring; a copper balance beam with two pans (the west one weighed down to the floor under ingots); four quarters behind low walls: tally counter, tool lockers, lamp store, cooling pit (grate over lava) |
+| `flow_guardian` | **the Annealing Hall** | a tall nave on two arcades with low aisles and clerestories; the annealing furnace in the north wall (lava mouth, copper hood, oxidised chimney) with blast furnaces and a one-step dais; west aisle cooling racks, east aisle a quench channel under bars; a crane bridge on rails; a lamp ring fallen; the SW pier down in drums |
+| `flow_boss` | **the Beam Engine Hall** | round hall r33 under a stepped dome; the boiler drum (banded, rods, gauge lamp) as cover; the flywheel (ring + eight spokes) on its axle at the north wall; eight machine posts, a ring beam and eight ribs to a crown ring; eight wall bays (furnaces, verdigris, lit grilles, bare brick) |
+| `boss_arena` | **the Heart Engine** | round foundry r37: the crucible (lava pool in an oxidised chimney ring with arches, rising through the dome), a tile island, a moat of lava under grate (the floor, glowing) cut by four tile bridges, a 12-up gallery of grate on sixteen posts with a bank of lit blast furnaces behind it, two ladders at the back, ribs and lamps under the dome |
+
+## 11. Magnetic Caves arenas (0.317.0, 2026-11-19)
+
+Redo of the earlier thin pass (section 9's "left" list). Scripts `tools/rooms/magnetic_*.py` on `tools/rooms/magnetic_kit.py` (galena bricks/pillars, scrap plate, red and blue bands as the two poles, `drip` spires, `mound` heaps;
+helpers from `copper_kit`). Templates: `git show 07d331048:GroidWorld/.../magnetic/delve/<room>.nbt`; run `python tools/rooms/magnetic_<room>.py <template> <out>` (`magnetic_arena.py ... b` for the variant). All pass `lint`; **in-game shots owed for all eight.**
+
+| file | room | story and parts |
+|---|---|---|
+| `flow_court` | **the Lodestone Yard** | gantry crane on four galena legs, its scarlet magnet over the lodestone heap (ore with energized galena); scrap heap west, ore bins east; wall bays: dock, scrap chute, workshop, cave breach, magnet cabinet |
+| `flow_court_b` | **the Spindle Hall** | a sunk levitation-rail channel gate to gate (stairs up at both ends); two rows of spindles with a roof gantry; three caged coil stands north; spool store and the fallen crane south |
+| `flow_court_c` | **the Sorting Floor** | round sorting table with three rail lines to the gates; a sorting beam with magnets over scarlet (N) and azure (S) bins; overseer's booth NE, weighbridge NW, reject heap against a breach SW |
+| `flow_entrance` | **the Works Gate** | cross of four arms round a square pass with the polarity dial inlaid and two pylons; gatekeepers' post W, tally walls N, carriers' bay E, the cave coming in S |
+| `flow_guardian` | **the Foundry** | lava trough (sealed in plate) with two flush bridges, furnace mouth and chimney N, crane rails and ladle, pylons, iron ingot stacks, cave pressing in E |
+| `flow_boss` | **the Coil Works** | round hall r33: the great coil (3x3 galena tower, energized rings, tesla), eight pylons, ring beam and ribs to a collar, field-line rings in the floor, four coil stands, eight bays, a fallen dome fragment |
+| `boss_arena` | **the Pole** | round r37: scarlet and azure poles to the dome, field-line arcs inlaid, a great rock held above the middle by the field |
+| `boss_arena_b` | **the Pole after the rock fell** | the rock a heap in the middle, its crater in the dome, scarlet pole snapped with its drums rolled SW, cracked floor |
+
+**0.318.0 (v2 of the above, the owner called v1 barren and its blocks nonsensical).** Every room now has: fat galena piers (2x2, plate collars, energized stripes) carrying real structure (crane rails, bridges, trolleys whose chains reach a beam and end in a magnet; `hoist`, `rib`, `fat`), magnets only ever on an activator on a plinth (`mag`), a brick footing with a stair cornice and flush pilasters with magnetic lights (`rect_walls`, `panel`), hand-placed rubble and rock outcrops (`rubble`, `outcrop`), scaffold watch posts, bays with working machines (blast furnaces, grindstone, tesla banks, quench tanks), and no floating pieces. The v1 mistakes to avoid: single-block pillars as "posts", magnets hanging with nothing above them, bands of concrete floating on walls, flat unbroken brick faces, empty centres.
