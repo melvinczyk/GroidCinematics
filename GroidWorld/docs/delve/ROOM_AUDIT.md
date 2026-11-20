@@ -396,3 +396,12 @@ The two stale blanket dressing scripts (`toxic_dress*.py`) are removed. All pass
 | `flow_boss` | **the Reactor Hall** | vessel on an island in an acid moat with four bridges, three cooling tanks, the crater NW with a waste pool, a control deck on the north wall with two stair flights, a truss roof with rods |
 | `boss_arena` | **the Silo** | round shaft: pad with the bomb, acid moat and four bridges, ring beam on eight piers with a crane bridge and hook, doors overhead with ore seams, twelve piers, bays |
 | `boss_arena_b` | **the Silo after the bomb** | the pad a crater with a waste pool, the crane bridge fallen, the ring beam broken in three places |
+
+## 13. Accessibility pass (0.323.3, 2026-11-20)
+
+The owner found impassable places (stairways blocked, fences closing a way, steps 2+ blocks high). `tools/room_access.py` walks every room from its doors
+with one-block jumps allowed (as in game) and reports real floor (2x2, headroom 3, under a ceiling) no walk reaches, with the reason: `step N high`,
+`fenced`, `drop: no way back`, `no link`. `tools/room_unblock.py` repairs the clear cases and keeps an edit only if the re-walk proves it: a stair
+ramp of N cells (stairs on full blocks) up a step of 2..6, or a gap (two cells) cut in the fence/wall/bars line. Run on all 11 sets: 215 repairs in 75 rooms.
+Left for hand work: `no link` patches (ledges, lofts and islands: decorative or needing a design call), `drop: no way back`, and ramps over 6 high.
+Run `python tools/room_access.py <folder> -v` after any room change; it should list no `step` or `fenced` patch.
