@@ -1,41 +1,99 @@
-"""Magnetic Caves / flow_court_c: THE SPINDLE HALL (45 x 12 x 45, gates W, N and S).
-A great spindle stands in the middle of a round pit of cave floor: a column of neodymium (scarlet below, azure above) with a ring platform held off the ground round it,
-three bridges of scrap plate from the gates to the ring, rock islands hanging in the air over the pit, pylons on the rim, the cave floor heaved and scattered with ore."""
-import sys; sys.path.insert(0, 'C:/Users/Nick/Documents/GroidCinematics/.claude/worktrees/delve-dungeons-audit-d39fd6/GroidWorld/tools/rooms')
+"""Magnetic / flow_court_c: THE SORTING FLOOR (45 x 12 x 45, gates W on z = 22, N and S on x = 22). Miniboss court.
+Where the works sorted what the mine sent up. A round sorting table (scrap plate, energized ring, a neutral core) sits at the middle; three levitation-rail lines run from it to the three
+gates (the loads came in on them). A sorting beam on four posts swings out from the table over the east side, magnets hanging over two rows of bins: scarlet bins (red rims) to the
+north, azure bins (blue rims) to the south, each part full of its own ore. In the north-east the overseer's booth (a platform one step up behind bars, desk and lamps), in the
+south-west the reject heap: scrap piled against a breach where the cave came in, spires over it; the north-west is the weighing bay (a scrap-plate weighbridge, barrels, rebar).
+Template: git show 07d331048:GroidWorld/.../magnetic/delve/flow_court_c.nbt. Run from GroidWorld/: python tools/rooms/magnetic_court_c.py <template> <out>"""
+import sys; sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from magnetic_kit import *
-OUT = sys.argv[1]
-E, jig, SRC = start("magnetic", "flow_court_c")
+E, jig = start(sys.argv[1]); OUT = sys.argv[2]
 s, f, g = E.s, E.fill, E.g
-air = lambda *a: f(*a, "air")
+N = 45; C = 22
 f(0, 0, 0, 44, 11, 44, W); f(0, 1, 0, 44, 1, 44, R)
-air(2, 2, 2, 42, 10, 42)
-gate(E, "w", 22, 45); gate(E, "n", 22, 45); gate(E, "s", 22, 45); put_jigsaws(E, jig)
-C = 22
-# the spindle: shaft, scarlet lower half, azure upper half, a neutral band, a tesla head
-f(C, 2, C, C, 10, C, CH); f(C - 1, 2, C - 1, C + 1, 4, C + 1, NS); f(C - 1, 8, C - 1, C + 1, 10, C + 1, NA); f(C - 1, 5, C - 1, C + 1, 7, C + 1, CH)
-f(C, 5, C, C, 7, C, NEU)
-for (dx, dz) in ((1, 0), (-1, 0), (0, 1), (0, -1)): s(C + dx, 6, C + dz, SCR if dx + dz < 0 else AZ)
-s(C, 11, C, TESLA) if False else None
-# the ring held off the ground: a platform at y=4 (foot 5) from r=5 to r=8, nothing under it but the field
-for x in range(C - 9, C + 10):
-    for z in range(C - 9, C + 10):
-        r = math.hypot(x - C, z - C)
-        if 4.6 <= r <= 8.3: s(x, 4, z, SC if (x + z) % 5 else NEU)
-        if 7.4 <= r <= 8.3: s(x, 5, z, "iron_bars")
-# three approaches: a strip of plate in the floor from each gate, then a flight of three steps up onto the ring
-f(3, 1, 21, 10, 1, 23, SC); f(21, 1, 3, 23, 1, 10, SC); f(21, 1, 34, 23, 1, 41, SC)
-for i in range(3):
-    for zz in (21, 22, 23):
-        s(11 + i, 2 + i, zz, ST + "[facing=east,half=bottom]"); f(11 + i, 2, zz, 11 + i, 1 + i, zz, R) if i else None
-    for xx in (21, 22, 23):
-        s(xx, 2 + i, 11 + i, ST + "[facing=south,half=bottom]"); f(xx, 2, 11 + i, xx, 1 + i, 11 + i, R) if i else None
-        s(xx, 2 + i, 33 - i, ST + "[facing=north,half=bottom]"); f(xx, 2, 33 - i, xx, 1 + i, 33 - i, R) if i else None
-# hanging islands over the pit
-for (bx, by, bz, r, sd) in ((10, 7, 10, 2, 1), (34, 7, 10, 2, 2), (10, 7, 34, 2, 3), (34, 7, 34, 2, 4), (22, 9, 33, 2, 5)):
-    boulder(E, bx, by, bz, r, sd)
-# pylons on the rim, scarlet west azure east
-for (x, z, n_) in ((4, 4, True), (4, 40, True), (40, 4, False), (40, 40, False), (4, 22, True) if False else (3, 14, True), (41, 30, False)):
-    pole(E, x, z, 2, 9, n_)
-for (x, y, z) in ((2, 5, 8), (2, 7, 36), (42, 4, 8), (42, 6, 38), (14, 3, 2), (30, 4, 42)): s(x, y, z, ORE)
-markers(E, [(10, 2, 16, "white"), (34, 2, 16, "white"), (10, 2, 28, "light_gray"), (34, 2, 28, "light_gray"), (22, 2, 18, "black") if False else (16, 2, 22, "black"), (28, 2, 22, "gray"), (22, 2, 16, "cyan"), (22, 2, 28, "yellow")])
+air(E, 2, 2, 2, 42, 9, 42); f(2, 10, 2, 42, 10, 42, R)
+gate(E, "w", C, N); gate(E, "n", C, N); gate(E, "s", C, N)
+# floor: patches of packed galena, plate runners for the three rail lines
+for (x0, z0, x1, z1) in ((3, 3, 10, 9), (34, 3, 42, 9), (3, 33, 12, 41), (30, 34, 41, 41), (26, 15, 33, 20)): f(x0, 1, z0, x1, 1, z1, PG)
+f(2, 1, 21, 17, 1, 23, SC); f(21, 1, 2, 23, 1, 17, SC); f(21, 1, 27, 23, 1, 42, SC)
+for x in range(5, 18): s(x, 2, 22, RAIL + "[shape=east_west]")
+for z in range(5, 18): s(22, 2, z, RAIL + "[shape=north_south]")
+for z in range(27, 40): s(22, 2, z, RAIL + "[shape=north_south]")
+for (x, z) in ((9, 22), (22, 9), (22, 36)): s(x, 1, z, RSC)
+# the sorting table: radius 5 about (22,22), floor y=1, ring of energized galena, core
+for x in range(16, 29):
+    for z in range(16, 29):
+        r = math.hypot(x - 22, z - 22)
+        if r <= 5.2: s(x, 1, z, SC)
+        if 3.4 <= r <= 4.4: s(x, 1, z, SCR if x < 22 or (x == 22 and z < 22) else AZ)
+        if r <= 1.6: s(x, 1, z, NEU)
+s(22, 2, 22, NEU); s(22, 3, 22, TESLA + "[down=false]")
+# pilasters on the walls and bay treatments
+PS = (8, 15, 22, 29, 36)
+for z in PS:
+    if z != 22: column(E, 2, z, 2, 8, True); s(2, 9, z, PG)
+    column(E, 42, z, 2, 8, False); s(42, 9, z, PG)
+for x in PS:
+    if x != 22:
+        column(E, x, 2, 2, 8, x < 22); s(x, 9, 2, PG)
+        column(E, x, 42, 2, 8, x < 22); s(x, 9, 42, PG)
+for fx in (1, 43): f(fx, 7, 3, fx, 7, 41, RED if fx == 1 else BLUE)
+for fz in (1, 43): f(3, 7, fz, 41, 7, fz, W) if False else None
+# NW weighing bay: weighbridge (scrap plate, one step), barrels, rebar rack on the north wall
+f(5, 2, 5, 11, 2, 9, SC)
+for x in range(5, 12): s(x, 2, 10, GSL + "[type=bottom]")
+for x in (5, 6, 7): s(x, 3, 3, BARREL + "[facing=up,open=false]") if False else None
+for x in (4, 5, 6): s(x, 2, 3, BARREL + "[facing=up,open=false]")
+s(5, 3, 3, RBARREL + "[facing=up,open=false]")
+for x in (9, 10): f(x, 3, 1, x, 6, 1, REBAR)
+f(11, 3, 5, 11, 3, 7, IRONB); s(8, 3, 7, SM) if False else None
+# NE overseer's booth: platform one step up, bars on its west and south, a desk, lamps
+f(36, 2, 4, 41, 2, 10, W)
+f(36, 3, 4, 41, 3, 10, "air") if False else None
+for z in range(4, 11): s(36, 3, z, IRONB) if z != 7 else None
+for x in range(36, 42): s(x, 3, 10, IRONB) if x != 38 else None
+for z in (7,): s(35, 2, z, BST + "[facing=west,half=bottom]")
+s(38, 3, 10 if False else 5, "lectern[facing=south]") if False else None
+s(40, 3, 4, SC); s(41, 3, 4, SC); s(40, 3, 5, GSL + "[type=bottom]")
+s(37, 3, 6, MLIGHT + "[facing=up]") if False else None
+f(37, 7, 4, 41, 7, 4, SC) if False else None
+# SW reject heap against a breach
+f(0, 3, 33, 1, 8, 39, R)
+for (y, z) in ((5, 35), (7, 37), (4, 38)): s(1, y, z, ORE)
+for z in (33, 36, 39): drip(E, 2, z, 8, 2)
+mound(E, {(3, 36): 3, (4, 36): 4, (5, 36): 3, (3, 35): 2, (4, 35): 3, (5, 35): 2, (3, 37): 2, (4, 37): 3, (5, 37): 2, (6, 36): 2, (4, 38): 2, (4, 34): 2, (7, 36): 1, (6, 35): 1}, RSC, RSM)
+mound(E, {(8, 38): 2, (9, 38): 1, (8, 39): 1}, SC, SM)
+# bins east: two rows of three, rims red (north) and blue (south), ore inside
+for row, (zc, rim, ore, fl) in enumerate(((13, RED, ORE, 1), (31, BLUE, R, 1))):
+    for k, xc in enumerate((29, 34, 39)):
+        for dx in range(-1, 2):
+            for dz in range(-1, 2):
+                x, z = xc + dx, zc + dz
+                if abs(dx) == 1 or abs(dz) == 1: s(x, 2, z, GWALL if (dx, dz) != (0, 1 if row == 0 else -1) else "air")
+                else: s(x, 2, z, ore)
+        s(xc, 3, zc, ore) if k != 1 else None
+        for dx in (-1, 1):
+            s(xc + dx, 2, zc - 1 if row == 0 else zc + 1, rim) if False else None
+    for x in range(28, 41): s(x, 1, zc + (2 if row == 0 else -2), rim)
+# the sorting beam: posts at (26,19), (26,25), (40,19), (40,25)? - one beam over the bins, on posts at its ends
+column(E, 26, 22, 2, 7, True, cap=False); column(E, 41, 22, 2, 7, False, cap=False)
+f(26, 8, 22, 41, 8, 22, SC)
+for x in (29, 34, 39):
+    f(x, 8, 13, x, 8, 31, SC) if False else None
+f(29, 8, 14, 29, 8, 30, SC); f(39, 8, 14, 39, 8, 30, SC); f(34, 8, 14, 34, 8, 30, SC)
+for (x, z, mg) in ((29, 14, SMAG), (34, 14, SMAG), (39, 14, SMAG), (29, 30, AMAG), (34, 30, AMAG), (39, 30, AMAG)):
+    f(x, 6, z, x, 7, z, CHAIN); s(x, 5, z, mg + "[facing=down,powered=false]")
+for x in (29, 34, 39): s(x, 8, 22, SC)
+# link beams from the post down to the hub side
+for x in range(23, 26): s(x, 8, 22, SC)
+# cover: crates and ore on the open floor
+for (x, z) in ((12, 14), (13, 14), (12, 30), (13, 31), (31, 24), (14, 22) if False else (30, 22)): s(x, 2, z, BARREL + "[facing=up,open=false]")
+mound(E, {(14, 8): 2, (15, 8): 1, (14, 9): 1, (30, 38): 1, (31, 38): 2, (31, 39): 1}, SC, RSC)
+# roof: spires and ore
+for (x, z, n) in ((8, 14, 2), (14, 30, 2), (30, 8, 2), (36, 22, 3), (10, 24, 1), (20, 12, 2), (24, 33, 2), (40, 30, 1), (6, 40, 1), (34, 40, 2), (26, 6, 1), (40, 14, 2)):
+    drip(E, x, z, 9, n)
+for (x, z) in ((12, 6), (33, 36), (18, 38)): s(x, 10, z, ORE)
+for (x, z) in ((15, 15), (29, 15), (15, 29), (29, 29)): hang(E, x, z, 9, 2)
+markers(E, [(12, 2, 12, "white"), (32, 2, 24, "white"), (12, 2, 26, "light_gray"), (26, 2, 10, "light_gray"), (22, 1, 12, "black"), (16, 2, 30, "gray"), (36, 2, 18, "cyan"), (22, 1, 32, "yellow")])
+put_jigsaws(E, jig)
+stair_pass(E)
 finish(E, OUT); print("saved", OUT)

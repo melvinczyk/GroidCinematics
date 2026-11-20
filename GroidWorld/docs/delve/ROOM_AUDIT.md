@@ -361,3 +361,19 @@ square rooms (the rest is roof/rib tops). **In-game shots owed for all seven.**
 | `flow_guardian` | **the Annealing Hall** | a tall nave on two arcades with low aisles and clerestories; the annealing furnace in the north wall (lava mouth, copper hood, oxidised chimney) with blast furnaces and a one-step dais; west aisle cooling racks, east aisle a quench channel under bars; a crane bridge on rails; a lamp ring fallen; the SW pier down in drums |
 | `flow_boss` | **the Beam Engine Hall** | round hall r33 under a stepped dome; the boiler drum (banded, rods, gauge lamp) as cover; the flywheel (ring + eight spokes) on its axle at the north wall; eight machine posts, a ring beam and eight ribs to a crown ring; eight wall bays (furnaces, verdigris, lit grilles, bare brick) |
 | `boss_arena` | **the Heart Engine** | round foundry r37: the crucible (lava pool in an oxidised chimney ring with arches, rising through the dome), a tile island, a moat of lava under grate (the floor, glowing) cut by four tile bridges, a 12-up gallery of grate on sixteen posts with a bank of lit blast furnaces behind it, two ladders at the back, ribs and lamps under the dome |
+
+## 11. Magnetic Caves arenas (0.317.0, 2026-11-19)
+
+Redo of the earlier thin pass (section 9's "left" list). Scripts `tools/rooms/magnetic_*.py` on `tools/rooms/magnetic_kit.py` (galena bricks/pillars, scrap plate, red and blue bands as the two poles, `drip` spires, `mound` heaps;
+helpers from `copper_kit`). Templates: `git show 07d331048:GroidWorld/.../magnetic/delve/<room>.nbt`; run `python tools/rooms/magnetic_<room>.py <template> <out>` (`magnetic_arena.py ... b` for the variant). All pass `lint`; **in-game shots owed for all eight.**
+
+| file | room | story and parts |
+|---|---|---|
+| `flow_court` | **the Lodestone Yard** | gantry crane on four galena legs, its scarlet magnet over the lodestone heap (ore with energized galena); scrap heap west, ore bins east; wall bays: dock, scrap chute, workshop, cave breach, magnet cabinet |
+| `flow_court_b` | **the Spindle Hall** | a sunk levitation-rail channel gate to gate (stairs up at both ends); two rows of spindles with a roof gantry; three caged coil stands north; spool store and the fallen crane south |
+| `flow_court_c` | **the Sorting Floor** | round sorting table with three rail lines to the gates; a sorting beam with magnets over scarlet (N) and azure (S) bins; overseer's booth NE, weighbridge NW, reject heap against a breach SW |
+| `flow_entrance` | **the Works Gate** | cross of four arms round a square pass with the polarity dial inlaid and two pylons; gatekeepers' post W, tally walls N, carriers' bay E, the cave coming in S |
+| `flow_guardian` | **the Foundry** | lava trough (sealed in plate) with two flush bridges, furnace mouth and chimney N, crane rails and ladle, pylons, iron ingot stacks, cave pressing in E |
+| `flow_boss` | **the Coil Works** | round hall r33: the great coil (3x3 galena tower, energized rings, tesla), eight pylons, ring beam and ribs to a collar, field-line rings in the floor, four coil stands, eight bays, a fallen dome fragment |
+| `boss_arena` | **the Pole** | round r37: scarlet and azure poles to the dome, field-line arcs inlaid, a great rock held above the middle by the field |
+| `boss_arena_b` | **the Pole after the rock fell** | the rock a heap in the middle, its crater in the dome, scarlet pole snapped with its drums rolled SW, cracked floor |

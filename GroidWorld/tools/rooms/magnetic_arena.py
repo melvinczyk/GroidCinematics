@@ -1,86 +1,129 @@
-"""Magnetic Caves / boss_arena (and boss_arena_b, after the rock fell): THE POLE (77 x 32 x 77, gate in the south).
-A round cavern with a magnet plate in the roof (scarlet) and another in the floor (azure) between which a great rock hangs in the field over the middle; the fighting floor round
-it (cave floor, ore, ridges), a ring of rock islands held off the ground, pylons round the wall, a gallery over the north half, the energized seams of the walls running
-scarlet to the west and azure to the east. Variant 1: the rock has dropped and lies cracked across the floor, the roof plate is half torn down, the field is dead
-(no energized galena lit in the seams) and fewer islands remain."""
-import sys; sys.path.insert(0, 'C:/Users/Nick/Documents/GroidCinematics/.claude/worktrees/delve-dungeons-audit-d39fd6/GroidWorld/tools/rooms')
+"""Magnetic / boss_arena (+ _b with the flag `b`): THE POLE (77 x 32 x 77, gate S on x = 38). The boss room of the set.
+A round cavern (radius 37) under a galena dome with the works' two great poles standing in it: the scarlet pole on the west and the azure pole on the east, each a fluted galena
+cylinder round a neodymium core, ringed with energized galena, as tall as the dome. Between them the field lines are inlaid in the floor (curved arcs from pole to pole). Above the
+middle the field holds a great rock off the floor (a lump of galena and ore, a column of energized galena from the dome to it); eight wall bays alternate breaker banks, plate and raw cave.
+_b, THE POLE AFTER THE ROCK FELL: the field failed. The rock lies in the middle as a heap of galena and ore with its crater in the dome above, the scarlet pole snapped half way
+(a ragged stump, its upper drums rolled across the floor to the south-west), the floor cracked, spires fallen. Same box and gate.
+Template: git show 07d331048:GroidWorld/.../magnetic/delve/boss_arena.nbt. Run from GroidWorld/: python tools/rooms/magnetic_arena.py <template> <out> [b]"""
+import sys; sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from magnetic_kit import *
-OUT = sys.argv[1]; VAR = int(sys.argv[2]) if len(sys.argv) > 2 else 0
-E, jig, SRC = start("magnetic", "boss_arena_b" if VAR else "boss_arena")
+E, jig = start(sys.argv[1]); OUT = sys.argv[2]; B = len(sys.argv) > 3 and sys.argv[3] == "b"
 s, f, g = E.s, E.fill, E.g
-air = lambda *a: f(*a, "air")
-SX, SY, SZ = E.R.sx, E.R.sy, E.R.sz
-R0 = 35; CX = SX // 2; CZ = SZ - 1 - R0 - 3; TOP = SY - 3
-f(0, 0, 0, SX - 1, SY - 1, SZ - 1, W); f(0, 1, 0, SX - 1, 1, SZ - 1, R)
-def dome(r): return min(TOP, 20 + int((R0 - r) / R0 * 11))
-for x in range(SX):
-    for z in range(SZ):
-        r = math.hypot(x - CX, z - CZ)
-        if r <= R0: air(x, 2, z, x, dome(r), z)
-gz = SZ - 1
-air(CX - 1, 2, gz, CX + 1, 5, gz)
-for z in range(CZ + R0 - 3, gz): air(CX - 2, 2, z, CX + 2, 6, z)
-f(CX - 2, 1, CZ + R0 - 3, CX + 2, 1, gz, R)
-s(CX - 2, 6, gz - 1, BST + "[facing=east,half=top]"); s(CX + 2, 6, gz - 1, BST + "[facing=west,half=top]"); f(CX - 2, 7, gz - 1, CX + 2, 7, gz - 1, PG)
-put_jigsaws(E, jig)
-def pol(r, d): return (CX + int(round(r * math.cos(math.radians(d)))), CZ + int(round(r * math.sin(math.radians(d)))))
-top = dome(0)
-# the floor plate: a disc of azure neodymium with an energized ring, flush with the floor
-for x in range(CX - 10, CX + 11):
-    for z in range(CZ - 10, CZ + 11):
-        r = math.hypot(x - CX, z - CZ)
-        if r <= 8.5: s(x, 1, z, NA if r <= 5.5 else PG)
-        if 6.0 <= r <= 7.0: s(x, 1, z, SCR if x < CX else AZ) if not VAR else s(x, 1, z, PG)
-# the rock: held mid-air (var 0) or fallen and cracked (var 1)
-if not VAR:
-    boulder(E, CX, 15, CZ, 7, 3)
-    for x in range(CX - 7, CX + 8):
-        for z in range(CZ - 7, CZ + 8):
-            r = math.hypot(x - CX, z - CZ)
-            if r <= 5.5: f(x, top - 1, z, x, top, z, NS if x < CX else NA)
-    f(CX - 1, 22, CZ - 1, CX + 1, top - 2, CZ + 1, CH) if top - 2 > 22 else None
-    f(CX, 9, CZ, CX, 12, CZ, NEU) if False else None
+N = 77; CX = CZ = 38; RR = 37
+top = lambda r: 16 + int(13 * math.sqrt(max(0.0, 1 - (r / (RR + 0.5)) ** 2)))
+f(0, 0, 0, 76, 31, 76, W); f(0, 1, 0, 76, 1, 76, R)
+round_hall(E, CX, CZ, RR, top, floor=R, roof=R)
+gate(E, "s", 38, N)
+# --- floor: plate runner from the gate to the middle, patches of packed galena, the field lines between the poles
+f(37, 1, 40, 39, 1, 75, SC)
+for (cx, cz, rx, rz) in ((16, 22, 6, 4), (60, 20, 5, 5), (14, 56, 5, 5), (62, 56, 5, 4), (38, 10, 6, 3), (38, 66, 4, 3)):
+    for x in range(cx - rx, cx + rx + 1):
+        for z in range(cz - rz, cz + rz + 1):
+            if ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2 <= 1 and g(x, 1, z) == R: s(x, 1, z, PG)
+for m in (-13, -8, -4, 0, 4, 8, 13):
+    for x in range(26, 51):
+        t = (x - 38) / 12.0
+        z = int(round(38 + m * (1 - t * t)))
+        if abs(t) <= 1.0 and g(x, 1, z) in (R, PG): s(x, 1, z, NEU)
+for (x, z) in ((38, 60), (37, 52), (39, 47), (30, 30), (47, 28), (31, 49), (48, 50)): s(x, 1, z, SM)
+# --- the poles: fluted cylinders r<=3.2, neodymium core, energized rings
+def pole(cx, cz, scarlet, ytop):
+    for x in range(cx - 4, cx + 5):
+        for z in range(cz - 4, cz + 5):
+            r = math.hypot(x - cx, z - cz)
+            if r <= 3.3:
+                for y in range(2, ytop + 1):
+                    if r <= 1.6: s(x, y, z, (NS if scarlet else NA) if y % 4 else (SCR if scarlet else AZ))
+                    else: s(x, y, z, pil(3))
+                if r > 1.6 and r >= 2.4:
+                    for y in (7, 12, 17, 22):
+                        if y <= ytop: s(x, y, z, SCR if scarlet else AZ)
+            if 3.3 < r <= 4.4: s(x, 2, z, SC)
+POLEY = top(16) - 1
+pole(22, 38, True, 14 if B else POLEY)
+pole(54, 38, False, POLEY)
+# --- the rock held above the middle (a), or fallen as a heap (b)
+if not B:
+    for x in range(31, 46):
+        for y in range(16, 30):
+            for z in range(31, 46):
+                d = math.sqrt((x - 38) ** 2 + 1.2 * (y - 22) ** 2 + (z - 38) ** 2) + (((x * 7 + y * 3 + z * 5) % 3) * 0.4)
+                if d <= 5.5 and g(x, y, z) == "air": s(x, y, z, R if (x + y + z) % 8 else ORE)
+    for y in range(top(0) - 1, 26, -1): s(38, y, 38, NEU if y % 2 else SCR)
+    f(37, top(0), 37, 39, top(0), 39, NS) if False else None
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1): s(38 + dx, top(0) - 1, 38 + dz, NS if dx < 0 else NA) if (dx, dz) != (0, 0) else None
 else:
-    boulder(E, CX + 6, 4, CZ + 3, 5, 9)
-    boulder(E, CX - 9, 3, CZ - 6, 3, 11); boulder(E, CX + 14, 3, CZ - 8, 2, 13)
-    for x in range(CX - 7, CX + 8):
-        for z in range(CZ - 7, CZ + 8):
-            r = math.hypot(x - CX, z - CZ)
-            if 3 <= r <= 5.5 and (x * 3 + z) % 4: f(x, top - 1, z, x, top, z, NS if x < CX else NA)
-    for x in range(CX - 3, CX + 4):
-        for z in range(CZ - 3, CZ + 4): s(x, 1, z, R)
-# islands held off the ground
-for k in range(6 if not VAR else 3):
-    x, z = pol(24, k * 60 + 30)
-    if abs(x - CX) <= 4 and z > CZ: continue
-    boulder(E, x, 6 + (k % 3), z, 2 + (k % 2), k * 5)
-    f(x - 1, top - 2, z - 1, x + 1, top - 1, z + 1, NS if x < CX else NA) if False else None
-# pylons round the wall, a gallery over the north half
+    # the heap in the middle: hand-drawn height by rings, ore and plate through it
+    H = {0: 7, 1: 7, 2: 6, 3: 6, 4: 5, 5: 4, 6: 3, 7: 2, 8: 2, 9: 1}
+    for x in range(26, 51):
+        for z in range(26, 51):
+            r = math.hypot(x - 38, z - 38) + ((x * 5 + z * 3) % 3) * 0.5 - 0.5
+            h = H.get(int(r), 0)
+            for y in range(2, 2 + h):
+                if g(x, y, z) == "air": s(x, y, z, R if (x * 3 + y + z) % 7 else ORE)
+    for (x, y, z) in ((38, 8, 38), (36, 6, 39), (40, 5, 37), (35, 4, 34), (42, 4, 41)): s(x, y, z, ORE)
+    # the crater above: a hollow in the dome over the middle
+    for x in range(31, 46):
+        for z in range(31, 46):
+            r = math.hypot(x - 38, z - 38)
+            if r <= 6.3:
+                for y in range(top(r), top(r) + 3 - int(r > 4.5)):
+                    if y <= 30: s(x, y, z, "air")
+    # the snapped pole: a ragged top (stairs and slabs), its drums rolled to the south-west
+    for dx, dz in ((-3, 0), (3, 1), (0, -3), (-2, 2), (2, -2)):
+        s(22 + dx, 14, 38 + dz, "air"); s(22 + dx, 15, 38 + dz, "air")
+    for dx, dz in ((-3, 1), (2, 3), (3, -1)):
+        s(22 + dx, 13, 38 + dz, GSL + "[type=top]") if False else None
+    for (dx, dz, ax) in ((-12, 14, "x"), (-8, 17, "z"), (-4, 15, "x")):
+        for k in range(3):
+            for ex in range(-1, 2):
+                for ez in range(-1, 2):
+                    x, z = 22 + dx + (k if ax == "x" else 0) + ex, 38 + dz + (k if ax == "z" else 0) + ez
+                    if abs(ex) + abs(ez) <= 1 and g(x, 2, z) in ("air",) and g(x, 1, z) not in ("air",): s(x, 2, z, pil(3, ax))
+    # cracked floor (hand cells) and fallen spires
+    for (x, z) in ((30, 34), (31, 35), (32, 36), (45, 40), (46, 41), (44, 44), (34, 46), (35, 47), (40, 30), (41, 29)): s(x, 1, z, SM)
+    for (x, z) in ((30, 28), (47, 30), (28, 47), (50, 48)): s(x, 2, z, spire(3, False)); s(x, 3, z, spire(0, False))
+# --- eight wall bays and posts
+for k in range(8):
+    deg = 45 * k
+    if deg == 90: continue
+    kind = k % 4
+    west = math.cos(math.radians(deg)) < -0.1
+    if kind == 0: panel(E, CX, CZ, RR, deg, 9, 2, 10, None, lambda x, y, z, fc: (RSC if y <= 3 else SC))
+    elif kind == 1:
+        panel(E, CX, CZ, RR, deg, 8, 4, 8, IRONB); panel(E, CX, CZ, RR + 0.6, deg, 8, 4, 8, SCR if west else AZ)
+    elif kind == 2: panel(E, CX, CZ, RR, deg, 8, 3, 9, SC)
+    else:
+        panel(E, CX, CZ, RR, deg, 9, 3, 11, R)
+        for (y, d) in ((5, -4), (9, 2), (6, 5)):
+            px, pz = polar(CX, CZ, RR + 0.6, deg + d); s(px, y, pz, ORE)
+        for d in (-6, 0, 6):
+            px, pz = polar(CX, CZ, RR - 1.0, deg + d); drip(E, px, pz, 11, 2)
+for k in (0, 4):
+    deg = 45 * k
+    panel(E, CX, CZ, RR, deg, 14, 9, 9, RED if math.cos(math.radians(deg)) < 0 else BLUE)
+# posts on r=31: galena pillars to the dome, an energized ring each
 for k in range(12):
-    x, z = pol(32, k * 30 + 15)
-    if abs(x - CX) <= 3 and z > CZ: continue
-    pole(E, x, z, 2, 11, x < CX); s(x, 12, z, TESLA) if not VAR or k % 2 else None
-for x in range(CX - 36, CX + 37):
-    for z in range(CZ - 36, CZ + 37):
-        r = math.hypot(x - CX, z - CZ); a = math.degrees(math.atan2(z - CZ, x - CX)) % 360
-        if 30.5 <= r <= 34.5 and 180 <= a <= 360 and (not VAR or not (a < 235 and (x + z) % 3 == 0)): s(x, 11, z, SC)
-        if 30.5 <= r <= 31.5 and 180 <= a <= 360 and (not VAR or not (a < 235 and x % 2)): s(x, 12, z, "iron_bars")
-for sx_ in (-1, 1):
-    xs = CX + sx_ * 32
-    for i in range(10):
-        z = CZ + 13 - i
-        for x in (xs, xs + (1 if sx_ > 0 else -1)):
-            s(x, 2 + i, z, ST + "[facing=north,half=bottom]")
-            if i: f(x, 2, z, x, 1 + i, z, R)
-    for x in (xs, xs + (1 if sx_ > 0 else -1)):
-        for z in range(CZ + 4, CZ + 14): s(x, 11, z, "air"); s(x, 12, z, "air")
-        s(x, 11, CZ + 3, SC)
-# the seams in the walls: scarlet west, azure east; dead in variant 1
-for k in range(24):
-    x, z = pol(R0, k * 15 + 7)
-    if abs(x - CX) <= 3 and z > CZ: continue
-    for y in (4 + (k % 4) * 3, 5 + (k % 4) * 3):
-        s(x, y, z, (SCR if x < CX else AZ) if not VAR else ORE)
-for (k, c) in enumerate(("white", "white", "light_gray", "light_gray", "black", "gray", "cyan", "yellow")):
-    x, z = pol(17, k * 45 + 20); s(x, 2, z, c + "_concrete")
+    ang = 15 + 30 * k
+    if abs((ang - 90 + 180) % 360 - 180) < 20: continue
+    px, pz = polar(CX, CZ, 31, ang); t = top(31)
+    for dx in (0, 1):
+        for dz in (0, 1): f(px + dx, 2, pz + dz, px + dx, t - 1, pz + dz, pil(3)); s(px + dx, 6, pz + dz, SCR if px < CX else AZ)
+    hang(E, px, pz, t - 2, 3) if False else None
+# cover: scrap heaps at r=24 by hand (b leaves fewer)
+for (ang, h) in ((20, 3), (160, 3), (200, 2), (340, 2), (250, 2), (290, 3)):
+    px, pz = polar(CX, CZ, 25, ang)
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            d = math.hypot(dx, dz)
+            if d <= 2.3 and g(px + dx, 2, pz + dz) == "air":
+                for y in range(2, 2 + max(1, int(h * (1 - d / 2.6)))): s(px + dx, y, pz + dz, RSC if (dx + dz + y) % 3 else RSM)
+# roof spires and lamps
+for (ang, r, n) in ((30, 10, 2), (100, 18, 3), (170, 12, 2), (240, 22, 3), (300, 14, 2), (20, 28, 2), (200, 30, 3), (130, 33, 2), (330, 26, 2), (60, 20, 1), (270, 30, 1)):
+    x, z = polar(CX, CZ, r, ang); t = top(r) - 1
+    if g(x, t + 1, z) != "air": drip(E, x, z, t, n)
+markers(E, [(24, 2, 24, "white"), (52, 2, 24, "white"), (24, 2, 54, "light_gray"), (52, 2, 54, "light_gray"), (38, 2, 18, "black"), (38, 2, 58, "gray"), (13, 2, 38, "cyan"), (63, 2, 38, "yellow")])
+put_jigsaws(E, jig)
+stair_pass(E)
 finish(E, OUT); print("saved", OUT)
