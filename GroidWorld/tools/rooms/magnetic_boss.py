@@ -1,71 +1,150 @@
-"""Magnetic Caves / flow_boss: THE COIL WORKS (71 x 28 x 71, gate in the south).
-A hall built round one great coil: a tower of neodymium (scarlet to the west of its middle band, azure to the east) wound with rings of energized galena and capped with tesla bulbs,
-standing on a round plinth in a ring of floor; four pylons on the floor and a gallery along each of the west (scarlet) and east (azure) walls at y=9, a stair at each south end;
-boulders held in the air by plates in the roof; the cave floor heaved in the north-west and north-east."""
-import sys; sys.path.insert(0, 'C:/Users/Nick/Documents/GroidCinematics/.claude/worktrees/delve-dungeons-audit-d39fd6/GroidWorld/tools/rooms')
+"""Magnetic / flow_boss: THE COIL WORKS (73 x 28 x 73, gate S on x = 36). Boss room of the flow floors.
+A round hall (radius 33) under a galena dome, built round the great coil: a tower of galena pillar (3x3) from floor to dome, ringed with energized galena (scarlet below, azure
+above), a tesla crown at the top and a collar where eight roof ribs end. Eight pylons (2x2 galena posts, scarlet on the west half, azure on the east) stand on a ring of radius 26
+and carry a ring beam of scrap plate; the ribs run from them in to the collar. On the floor the field lines: two inlaid rings (r 8 and 17), scarlet on the west and azure on the east, round a
+plate disc at the tower's foot. Four coil stands (scrap plinths, a neodymium block, a tesla bulb) round the tower are the cover. The wall between the pylons is eight bays: a
+scarlet breaker bank behind bars, an azure one, scrap plate with magnetic lights, raw galena where the cave broke in. A dome fragment lies fallen on the north-east side.
+Template: git show 07d331048:GroidWorld/.../magnetic/delve/flow_boss.nbt. Run from GroidWorld/: python tools/rooms/magnetic_boss.py <template> <out>"""
+import sys; sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from magnetic_kit import *
-OUT = sys.argv[1]
-E, jig, SRC = start("magnetic", "flow_boss")
+E, jig = start(sys.argv[1]); OUT = sys.argv[2]
 s, f, g = E.s, E.fill, E.g
-air = lambda *a: f(*a, "air")
-SX, SY, SZ = E.R.sx, E.R.sy, E.R.sz
-f(0, 0, 0, SX - 1, SY - 1, SZ - 1, W); f(0, 1, 0, SX - 1, 1, SZ - 1, R)
-CX, CZ = SX // 2, 33
-air(4, 2, 4, 66, 24, 62)
-gz = SZ - 1
-air(CX - 1, 2, gz, CX + 1, 5, gz)
-for z in range(62, gz): air(CX - 2, 2, z, CX + 2, 6, z)
-s(CX - 2, 6, gz - 1, BST + "[facing=east,half=top]"); s(CX + 2, 6, gz - 1, BST + "[facing=west,half=top]"); f(CX - 2, 7, gz - 1, CX + 2, 7, gz - 1, PG)
-f(CX - 2, 1, 62, CX + 2, 1, gz, R)
+N = 73; CX = CZ = 36; RR = 33
+top = lambda r: 15 + int(9 * math.sqrt(max(0.0, 1 - (r / (RR + 0.5)) ** 2)))
+f(0, 0, 0, 72, 27, 72, W); f(0, 1, 0, 72, 1, 72, R)
+round_hall(E, CX, CZ, RR, top, floor=R, roof=R)
+air(E, 33, 2, 66, 39, 8, 70); f(33, 9, 66, 39, 9, 70, R)
+gate(E, "s", 36, N)
+# --- floor: plate runner from the gate, the plate disc and the two field rings, patches of packed galena
+f(35, 1, 36, 37, 1, 71, SC)
+for x in range(2, 71):
+    for z in range(2, 71):
+        r = math.hypot(x - CX, z - CZ)
+        if g(x, 1, z) != R: continue
+        if r <= 6.0: s(x, 1, z, SC)
+        elif 8.0 <= r <= 9.0 or 17.0 <= r <= 17.9: s(x, 1, z, SCR if x < CX else (AZ if x > CX else NEU))
+for (cx, cz, rx, rz) in ((16, 22, 5, 4), (56, 20, 4, 5), (16, 54, 5, 4), (57, 54, 4, 4), (36, 11, 5, 3)):
+    for x in range(cx - rx, cx + rx + 1):
+        for z in range(cz - rz, cz + rz + 1):
+            if ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2 <= 1 and g(x, 1, z) == R: s(x, 1, z, PG)
+for (x, z) in ((36, 60), (35, 50), (37, 45), (24, 36), (49, 40), (30, 22), (44, 24)): s(x, 1, z, SM)
+# --- the coil: a 3x3 pillar tower to the dome, rings of energized galena, a tesla crown, a collar at y=18
+T = top(0) - 1
+for dx in (-1, 0, 1):
+    for dz in (-1, 0, 1):
+        f(CX + dx, 2, CZ + dz, CX + dx, T, CZ + dz, pil(3))
+for dx in (-2, 2):
+    for dz in range(-2, 3): s(CX + dx, 2, CZ + dz, SC); s(CX + dz, 2, CZ + dx, SC)
+for y in range(4, T, 4):
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            if max(abs(dx), abs(dz)) == 2 and not (abs(dx) == 2 and abs(dz) == 2):
+                s(CX + dx, y, CZ + dz, SCR if y < 12 else AZ)
+for dx in range(-3, 4):
+    for dz in range(-3, 4):
+        if max(abs(dx), abs(dz)) == 3 and not (abs(dx) == 3 and abs(dz) == 3): s(CX + dx, 18, CZ + dz, SC)
+for (dx, dz) in ((0, -2), (0, 2), (-2, 0), (2, 0)): s(CX + dx, 12, CZ + dz, TESLA + "[down=false]")
+s(CX, T + 1, CZ, "air") if False else None
+# --- pylons on r=26, ring beam, ribs in to the collar
+for k in range(8):
+    ang = 22.5 + 45 * k
+    px, pz = polar(CX, CZ, 26, ang)
+    t = top(26)
+    north = px < CX
+    fat(E, px, pz, 2, t - 1, 2, north, stripe=(3, 7, 11))
+    s(px, t - 2, pz, TESLA + "[down=true]") if False else None
+for x in range(CX - 29, CX + 30):
+    for z in range(CZ - 29, CZ + 30):
+        r = math.hypot(x - CX, z - CZ)
+        if 26.7 <= r <= 27.7 and g(x, 12, z) == "air": s(x, 12, z, SC)
+for k in range(8):
+    ang = 22.5 + 45 * k
+    for r10 in range(40, 270, 1):
+        r = r10 / 10.0
+        x, z = polar(CX, CZ, r, ang)
+        y = int(round(12 + (27 - r) * (6.0 / 23.0) * -1 + 6 - 0)) if False else None
+        t = top(r) - 1
+        if g(x, t, z) == "air": s(x, t, z, SC)
+for k in range(8):
+    ang = 22.5 + 45 * k
+    for r in (15.0, 23.0):
+        x, z = polar(CX, CZ, r, ang); t = top(r) - 1
+        if g(x, t, z) == SC: hang(E, x, z, t, 4)
+# --- footing ring (brick, two high) with a stair cornice, then the bays over it
+panel(E, CX, CZ, RR, 270, 160, 2, 3, W)
+panel(E, CX, CZ, RR, 270, 160, 4, 4, None, lambda x, y, z, fc: BST + "[facing=%s,half=bottom]" % fc)
+# --- eight wall bays, centred on 0, 45, ... (90 is the gate)
+def breaker(color):
+    return lambda x, y, z, fc: (IRONB if 4 <= y <= 7 else (SC if y <= 3 else W))
+for k in range(8):
+    deg = 45 * k
+    if deg == 90: continue
+    kind = (0, 1, 2, 3)[k % 4]
+    west = math.cos(math.radians(deg)) < -0.1
+    if kind == 0: panel(E, CX, CZ, RR, deg, 9, 2, 9, None, lambda x, y, z, fc: (RSC if y <= 3 else SC))
+    elif kind == 1:
+        panel(E, CX, CZ, RR, deg, 8, 4, 7, IRONB); panel(E, CX, CZ, RR + 0.6, deg, 8, 4, 7, SCR if west else AZ)
+    elif kind == 2: panel(E, CX, CZ, RR, deg, 8, 3, 8, SC)
+    elif kind == 3:
+        panel(E, CX, CZ, RR, deg, 9, 3, 10, R)
+        for (y, d) in ((5, -4), (8, 2), (6, 5)):
+            px, pz = polar(CX, CZ, RR + 0.6, deg + d); s(px, y, pz, ORE)
+        for d in (-6, 0, 6):
+            px, pz = polar(CX, CZ, RR - 1.0, deg + d); drip(E, px, pz, 10, 2)
+for k in (0, 4):
+    deg = 45 * k
+    panel(E, CX, CZ, RR, deg, 14, 8, 8, RED if math.cos(math.radians(deg)) < 0 else BLUE)
+# --- coil stands (cover) at r=14: plinth, neodymium, bulb
+for ang in (45, 135, 225, 315):
+    px, pz = polar(CX, CZ, 14, ang)
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1): s(px + dx, 2, pz + dz, SC)
+    nth = px < CX
+    s(px, 3, pz, NS if nth else NA); s(px, 4, pz, TESLA + "[down=false]")
+# the fallen dome fragment (NE): heaped plate and galena
+fx, fz = polar(CX, CZ, 22, 315)
+for dx in range(-3, 4):
+    for dz in range(-3, 4):
+        d = math.hypot(dx, dz)
+        if d <= 3.2 and g(fx + dx, 2, fz + dz) == "air":
+            h = int(2.6 * (1 - d / 3.4)) + 1
+            for y in range(2, 2 + h): s(fx + dx, y, fz + dz, R if (dx * 3 + dz + y) % 3 else SC)
+s(fx, 5, fz, ORE)
+for (dx, dz) in ((-4, 1), (4, -1), (1, 4)): s(fx + dx, 2, fz + dz, SC)
+# --- cover and life: rubble humps round the wall, crates, barrels, magnets on activators, a scaffold tower, ring-beam hoists
+for ang in (10, 40, 70, 115, 140, 170, 200, 215, 245, 265, 330, 350):
+    px, pz = polar(CX, CZ, RR - 1, ang)
+    rubble(E, [(px, pz, 1 + (ang * 7) % 3)])
+    px, pz = polar(CX, CZ, RR - 2, ang + 4)
+    rubble(E, [(px, pz, 1)])
+for (ang, r) in ((60, 21), (120, 20), (240, 21), (300, 20), (180, 24), (0, 24)):
+    px, pz = polar(CX, CZ, r, ang)
+    stack(E, px, pz, 3, 2, 2, SC if ang % 120 else RSC)
+    barrels(E, [(px - 1, 2, pz), (px - 1, 2, pz + 1)], True)
+for (ang, nth) in ((20, True), (160, True), (200, False), (340, False)):
+    px, pz = polar(CX, CZ, 19, ang)
+    mag(E, px, 2, pz, nth, "up")
+for ang in (0, 90 + 45, 270 - 45, 180):
+    px, pz = polar(CX, CZ, 27.2, ang)
+    if g(px, 12, pz) == SC: hoist(E, px, pz, 12, 8, px < CX)
+for k in range(8):
+    px, pz = polar(CX, CZ, 27.4, 45 * k + 0.0)
+for (ang, nth) in ((55, False), (235, True)):
+    px, pz = polar(CX, CZ, 29, ang)
+    for dx in (0, 1):
+        for dz in (0, 1):
+            for y in range(2, 11): s(px + dx, y, pz + dz, SCAF + "[bottom=%s]" % ("true" if y == 2 else "false")) if (dx, dz) in ((0, 0), (1, 1)) else None
+    f(px, 11, pz, px + 1, 11, pz + 1, SC) if g(px, 11, pz) == "air" else None
+# outcrops of cave rock breaking the floor at the rim, watch posts on scaffold, standing spires
+for k, (ang, r) in enumerate(((20, 29), (65, 30), (110, 29), (155, 30), (205, 29), (250, 30), (300, 29), (340, 30), (35, 18), (145, 19), (215, 18), (325, 19))):
+    px, pz = polar(CX, CZ, r, ang); outcrop(E, px, pz, k)
+for (ang, r) in ((90 + 30, 30), (90 - 30, 30), (270, 31)):
+    px, pz = polar(CX, CZ, r, ang); watchpost(E, px, pz, 8)
+for (ang, r) in ((75, 12), (200, 11), (330, 12)):
+    px, pz = polar(CX, CZ, r, ang)
+    s(px, 2, pz, spire(3)); s(px, 3, pz, spire(0))
+ring_step(E, CX, CZ, 4.4, 6.2)
+markers(E, [(22, 2, 24, "white"), (50, 2, 24, "white"), (22, 2, 50, "light_gray"), (50, 2, 50, "light_gray"), (36, 2, 18, "black"), (36, 2, 54, "gray"), (20, 2, 36, "cyan"), (52, 2, 36, "yellow")])
 put_jigsaws(E, jig)
-# the coil: a round plinth, a tower in four bands, rings, a head
-for x in range(CX - 8, CX + 9):
-    for z in range(CZ - 8, CZ + 9):
-        r = math.hypot(x - CX, z - CZ)
-        if r <= 7.4: s(x, 2, z, PG)
-        if r <= 6.4 and 5.0 <= r: s(x, 3, z, NEU if (x + z) % 2 else SC)
-for x in range(CX - 4, CX + 5):
-    for z in range(CZ - 4, CZ + 5):
-        r = math.hypot(x - CX, z - CZ)
-        if r <= 3.8:
-            for y in range(3, 20):
-                west = x < CX
-                band = (y - 3) // 4
-                mat = (NS if west else NA) if band % 2 == 0 else CH
-                if abs(x - CX) <= 0 and band % 2 == 0: mat = NEU
-                s(x, y, z, mat)
-for y in (6, 10, 14, 18):
-    for x in range(CX - 6, CX + 7):
-        for z in range(CZ - 6, CZ + 7):
-            r = math.hypot(x - CX, z - CZ)
-            if 4.4 <= r <= 5.4: s(x, y, z, SCR if x < CX else AZ)
-f(CX, 20, CZ, CX, 21, CZ, CH); s(CX, 22, CZ, TESLA)
-# pylons and boulders in the roof field
-for (x, z, n_) in ((12, 12, True), (12, 54, True), (58, 12, False), (58, 54, False)):
-    pole(E, x, z, 2, 12, n_); s(x, 13, z, TESLA)
-for (bx, by, bz, r, sd, n_) in ((20, 14, 30, 3, 1, True), (50, 15, 36, 3, 2, False), (30, 17, 52, 3, 3, True), (42, 16, 14, 3, 4, False)):
-    boulder(E, bx, by, bz, r, sd)
-    f(bx - 2, 23, bz - 2, bx + 2, 24, bz + 2, NS if n_ else NA); f(bx, 20, bz, bx, 22, bz, SCR if n_ else AZ)
-# galleries on the west and east walls at y=9 (foot 10), rails, stairs from the south
-for (x1, x2, xs, n_) in ((4, 8, 5, True), (62, 66, 63, False)):
-    f(x1, 9, 12, x2, 9, 56, SC); f(x2 if n_ else x1, 10, 12, x2 if n_ else x1, 10, 56, "iron_bars")
-    for z in range(16, 56, 8): f(x2 if n_ else x1, 2, z, x2 if n_ else x1, 8, z, CH)
-    for i in range(8):
-        z = 58 - i
-        for x in (xs, xs + 1):
-            s(x, 2 + i, z, ST + "[facing=north,half=bottom]")
-            if i: f(x, 2, z, x, 1 + i, z, R)
-    for x in (xs, xs + 1):
-        for z in range(51, 59): s(x, 9, z, "air") if z > 50 and z < 57 else None
-    f(xs, 9, 12, xs + 1, 9, 50, SC)
-# the cave floor heaved in the north-west and north-east
-for (cx, cz, rr, h) in ((14, 14, 6, 4), (56, 16, 6, 4), (12, 44, 4, 3)):
-    for x in range(cx - rr, cx + rr + 1):
-        for z in range(cz - rr, cz + rr + 1):
-            d = math.hypot(x - cx, z - cz) / rr
-            if d <= 1 and g(x, 2, z) == "air" and g(x, 3, z) == "air" and not (x < 9 and 12 <= z <= 56) and not (x > 61 and 12 <= z <= 56):
-                for y in range(2, 2 + int(h * (1 - d)) + 1): s(x, y, z, ORE if (x * 5 + y * 3 + z) % 17 == 0 else R)
-for (k, c) in enumerate(("white", "white", "light_gray", "light_gray", "black", "gray", "cyan", "yellow")):
-    x = CX + int(round(15 * math.cos(math.radians(k * 45 + 20)))); z = CZ + int(round(15 * math.sin(math.radians(k * 45 + 20))))
-    s(x, 2, z, c + "_concrete")
+stair_pass(E)
 finish(E, OUT); print("saved", OUT)
