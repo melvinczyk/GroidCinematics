@@ -91,6 +91,7 @@ public final class Hall {
         final UUID player;
         @Nullable Gate gate;                 // the altar of a dungeon the player's orb lies on: its portal is open
         @Nullable UUID portal;
+        int forming = -1;                    // ticks until the dungeon behind this altar is built (the portal opens once it stands); -1: not waiting
         final Map<Gate, Integer> shownId = new HashMap<>();      // the floating block or chain sent to this player over each pedestal
         final Map<Gate, Boolean> shownOpen = new HashMap<>();
         final Map<Gate, Entity> shownEnt = new HashMap<>();
@@ -369,15 +370,17 @@ public final class Hall {
         AABB box = new AABB(ORIGIN, ORIGIN.offset(117, 96, 155)).inflate(50);
         java.util.Set<UUID> keep = new java.util.HashSet<>();
         for (Visit v : VISITS.values()) if (v.stakeShown != null) keep.add(v.stakeShown);
-        for (Entity e : mem.getEntities((Entity) null, box, x -> x.getTags().contains(LABEL_TAG))) {
-            if (keep.contains(e.getUUID()) || !(e instanceof net.minecraft.world.entity.Display.ItemDisplay)) {
-                if (e instanceof net.minecraft.world.entity.Display.ItemDisplay) continue;
-            }
+        for (Entity e : mem.getEntities((Entity) null, box, x -> x.getTags().contains(LABEL_TAG) || x instanceof net.minecraft.world.entity.Display.ItemDisplay)) {   // untagged item displays too: earlier builds left heads without the tag
+            if (keep.contains(e.getUUID())) continue;                         // the orb lying on an altar (a display or the OrbDisplay)
             boolean owned = false;
             if (e instanceof net.minecraft.world.entity.Display.ItemDisplay && !keep.contains(e.getUUID())) {
                 for (Shrine s : shrines()) {
                     Vec3 h = headAt(s);
-                    if (Math.abs(e.getX() - h.x) < 0.6 && Math.abs(e.getZ() - h.z) < 0.6 && Math.abs(e.getY() - h.y) < 1.5) owned = true;
+                    if (Math.abs(e.getX() - h.x) < 0.6 && Math.abs(e.getZ() - h.z) < 0.6 && Math.abs(e.getY() - h.y) < 1.5) {
+                        UUID mine = HEADS.get(s.at);
+                        if (mine == null) HEADS.put(s.at, e.getUUID());                  // the first one found is the shrine's head ...
+                        owned = mine == null || mine.equals(e.getUUID());               // ... every other one over the same spot is a leftover of an earlier session
+                    }
                 }
                 if (!owned) e.discard();
             } else if (!(e instanceof net.minecraft.world.entity.Display.ItemDisplay)) e.discard();
@@ -452,6 +455,8 @@ public final class Hall {
         Visit v = VISITS.remove(p.getUUID());
         if (v != null && v.fighting != null) endFight(p, v);
         if (v != null) {
+            closePortal(p.server.getLevel(MemoryRealm.DIM), v);
+            MemoryRealm.discardPrepared(p.getUUID());
             hideStake(p.server.getLevel(MemoryRealm.DIM), v);
             v.stake = ItemStack.EMPTY;                                      // still owed in the journal: the next login gives it back
         }
@@ -515,6 +520,10 @@ public final class Hall {
             smoke(mem, g.at);
             return;
         }
+        if (g.set != null && p.isShiftKeyDown() && v.gate == g && portalEnabled) {       // its dungeon is being built for this Descent already
+            hint(p, Component.literal("Take the orb back to change the Descent.").withStyle(ChatFormatting.GRAY));
+            return;
+        }
         if (g.set != null && p.isShiftKeyDown()) {
             var tree = com.groid.cinematics.memory.delve.Descents.tree();
             int hi = Math.max(1, com.groid.cinematics.memory.delve.Descents.highest(tree, com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID()), g.set));
@@ -543,8 +552,33 @@ public final class Hall {
         if (!p.getAbilities().instabuild) hand.shrink(1);
         v.gate = g;
         show(p, v, g.at, one);
+        gateShows(p, v);
         if (!portalEnabled) {                                              // the dungeon beyond is not built yet: the orb lies on the pedestal, nothing opens
             hint(p, Component.literal("The way beyond is not open yet. Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        v.forming = 12;                                                    // the orb shows first; the dungeon is built next, and the portal opens only once it stands
+        hint(p, Component.literal("The way is forming...").withStyle(ChatFormatting.GRAY));
+    }
+
+    /**
+     * Builds the dungeon behind {@code v}'s altar (a moment's work, the server pauses for it), and only then opens the portal. The dungeon is chosen here: this altar's
+     * set at the Descent picked, or the Portal's own pick. If it cannot be built the orb goes back to the bag.
+     */
+    private static void openGate(ServerPlayer p, Visit v) {
+        v.forming = -1;
+        ServerLevel mem = p.serverLevel();
+        Gate g = v.gate;
+        if (g == null || v.stake.isEmpty() || !(v.stake.getItem() instanceof MemoryOrb o)) return;
+        if (g.set != null) {
+            var tree = com.groid.cinematics.memory.delve.Descents.tree();
+            int hi = Math.max(1, com.groid.cinematics.memory.delve.Descents.highest(tree, com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID()), g.set));
+            MemoryRealm.nextDungeon(p.getUUID(), g.set, Math.min(hi, v.pick.getOrDefault(g.set, hi)));
+        }
+        if (!MemoryRealm.prepareFromHall(p, o.tier, o.unquiet, com.groid.cinematics.memory.delve.Pact.of(v.stake), v.stake)) {
+            MemoryRealm.clearNext(p.getUUID());
+            hint(p, Component.literal("The way would not form. Your orb is kept.").withStyle(ChatFormatting.RED));
+            unstake(p, v);
             return;
         }
         MemoryPortal door = new MemoryPortal(MemoryEntities.PORTAL.get(), mem);
@@ -555,7 +589,7 @@ public final class Hall {
         v.portal = door.getUUID();
         PORTALS.add(door.getUUID());
         mem.playSound(null, BlockPos.containing(g.door), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(GroidCinematics.id("memory_portal")), SoundSource.BLOCKS, 5f, 1f);   // 5: heard across the whole hall
-        hint(p, Component.literal("Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
+        hint(p, Component.literal("The way is open. Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
     }
 
     /** The Delve's portals open only once the dungeon behind them is built (dev: {@code /groid memory hall portal true}); until then an orb laid on a dungeon altar only lies there. */
@@ -607,6 +641,13 @@ public final class Hall {
     private static void gateShows(ServerPlayer p, Visit v) {
         for (Gate g : gates()) {
             if (g.set == null) continue;
+            if (v.gate == g) {                                                  // the orb lies on this altar: the block over it goes, only the orb floats there
+                Integer gone = v.shownId.remove(g);
+                if (gone != null) p.connection.send(new net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket(gone));
+                v.shownEnt.remove(g);
+                v.shownOpen.remove(g);
+                continue;
+            }
             boolean open = open(p, g);
             Boolean was = v.shownOpen.get(g);
             if (was != null && was == open) {
@@ -672,27 +713,20 @@ public final class Hall {
         Gate g = v.gate;
         if (!portalEnabled || g == null || v.stake.isEmpty() || !(v.stake.getItem() instanceof MemoryOrb o)) return;
         ServerLevel mem = p.serverLevel();
-        var tree = com.groid.cinematics.memory.delve.Descents.tree();
-        if (g.set != null) {
-            int hi = Math.max(1, com.groid.cinematics.memory.delve.Descents.highest(tree, com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID()), g.set));
-            MemoryRealm.nextDungeon(p.getUUID(), g.set, Math.min(hi, v.pick.getOrDefault(g.set, hi)));
-        }
         ItemStack orb = v.stake;
+        hideStake(mem, v);                                                           // the orb lifts and flares out, and the portal closes behind it: both leave with the delver
+        closePortal(mem, v);
+        mem.playSound(null, BlockPos.containing(g.door), SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 2.5f, 1.4f);
         if (MemoryRealm.enterFromHall(p, o.tier, o.unquiet, com.groid.cinematics.memory.delve.Pact.of(orb), orb)) {
-            hideStake(mem, v);
-            closePortal(mem, v);
             VISITS.remove(p.getUUID());
             return;
         }
         MemoryRealm.clearNext(p.getUUID());
+        MemoryRealm.discardPrepared(p.getUUID());
         if (p.level().dimension().equals(MemoryRealm.DIM)) {                         // it could not start and the player is still here: the orb comes back
             hint(p, Component.literal("The way would not open. Your orb is kept.").withStyle(ChatFormatting.RED));
             unstake(p, v);
-        } else {                                                                     // the failed run sent them home with the orb: the visit is over
-            hideStake(mem, v);
-            closePortal(mem, v);
-            VISITS.remove(p.getUUID());
-        }
+        } else VISITS.remove(p.getUUID());                                            // the failed run sent them home with the orb: the visit is over
     }
 
     /** An orb laid on an altar: the one in hand, if the altar takes it. The boss's head turns to the player; stepping onto the altar begins the fight. */
@@ -761,9 +795,12 @@ public final class Hall {
         v.stake = ItemStack.EMPTY;
         v.staked = null;
         v.gate = null;
+        v.forming = -1;
         closePortal(p.serverLevel(), v);
         hideStake(p.serverLevel(), v);
+        MemoryRealm.discardPrepared(p.getUUID());                              // a dungeon built for an orb that was not used is taken down
         if (had) Journal.settle(p);
+        gateShows(p, v);                                                       // the altar's block floats over it again
     }
 
     private static void hideStake(@Nullable ServerLevel mem, Visit v) {
@@ -1250,11 +1287,15 @@ public final class Hall {
                 else if (now - v.start > FIGHT_LIMIT) lost(p, v, "");
             } else if (v.gate != null) {                                      // an orb on a dungeon's altar, its portal open: step into it, or walk off and it closes
                 MemoryPortal pt = portalOf(mem, v);
-                if (pt == null && portalEnabled) unstake(p, v);                 // (shut: the orb simply lies there, no portal, until they walk off)
-                else if (pt != null && pt.inside(p)) descend(p, v);
-                else if (p.position().distanceToSqr(Vec3.atCenterOf(v.gate.at)) > 14 * 14) {
+                if (p.position().distanceToSqr(Vec3.atCenterOf(v.gate.at)) > 14 * 14) {
                     mem.playSound(null, v.gate.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
                     unstake(p, v);
+                } else if (pt != null) {
+                    if (pt.inside(p)) descend(p, v);
+                } else if (portalEnabled) {                                    // (shut: the orb simply lies there until they walk off)
+                    if (v.forming > 0) v.forming--;                            // the way is forming: the portal waits for the built dungeon
+                    else if (v.forming == 0) openGate(p, v);
+                    else unstake(p, v);                                         // its portal is gone
                 }
             } else if (v.staked != null) {                                    // an orb on an altar: step onto it to go in, walk off and it comes back
                 if (onAltar(p, v.staked)) fight(p, v, v.staked);

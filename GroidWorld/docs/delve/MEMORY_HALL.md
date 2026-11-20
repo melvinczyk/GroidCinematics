@@ -258,3 +258,9 @@ degrees, so it lay tilted. It is now `--rot` straightened (Bodymidlast, Midbody,
 - **Calm surfaces** (owner: walls and ceilings read as noise): `tools/memory_hall/calm.py` folds speckle variants (cracked, mossy, cobbled, tile/brick mixes, sculk patches, terracotta flecks on the quarry floor) into one block per wall. Idempotent; run it after editing an arena.
 - Dev: `/groid memory fight <shrine name>` starts that fight from the hall with no orb.
 - Plot spacing is 768 (`Plots.SPACING`); no arena reaches another's. Reported "too close" arenas not reproduced; needs a sighting.
+
+### 0.324.0: the dungeon is built before the portal opens
+
+- Laying an orb on a dungeon altar now **builds the dungeon first** (`Delve.prebuild`, `MemoryRealm.prepareFromHall`: the first floor stands in a free plot, nobody in it; the server pauses while it builds, tens of seconds the first time) and only then spawns the portal (`Hall.openGate`). Stepping through takes the prebuilt floor (`Delve.descend`), the portal closes and the orb flares out with it. Taking the orb back, walking off or logging out takes the dungeon down (`MemoryRealm.discardPrepared`). If it cannot be built the orb is kept.
+- The block that floats over a dungeon's altar goes while the orb lies there. The hall's sweep keeps one head per shrine spot (leftovers of earlier sessions go, tagged or not) and keeps the laid orb.
+- **Pitfall (OrbFx):** never write to a `VertexConsumer` after drawing an item or entity in the same buffer source: the draw ends the batch, and the stale consumer corrupted the frame (the portal's veil vanished). Fetch `buf.getBuffer(...)` again after it.

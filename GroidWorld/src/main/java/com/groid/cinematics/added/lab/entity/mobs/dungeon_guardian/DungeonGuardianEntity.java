@@ -37,6 +37,19 @@ public class DungeonGuardianEntity extends ZaevorathBossEntity {
         this.entityData.define(PROFILE, GuardianProfile.DEFAULT);
     }
 
+    private final KeeperAttacks.State keeper = new KeeperAttacks.State();
+
+    /** The state of its signature attacks (docs/delve/KEEPERS.md). */
+    public KeeperAttacks.State keeper() {
+        return keeper;
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!this.level().isClientSide) KeeperAttacks.clear(this);
+        super.remove(reason);
+    }
+
     public GuardianProfile profile() {
         return GuardianProfile.of(this.entityData.get(PROFILE));
     }
@@ -109,6 +122,7 @@ public class DungeonGuardianEntity extends ZaevorathBossEntity {
     public void tick() {
         super.tick();
         if (!this.level().isClientSide && this.tickCount % 20 == 1) this.renameBars(this.getDisplayName());   // however it came into the world
+        if (!this.level().isClientSide && this.isAlive()) KeeperAttacks.step(this);
     }
 
     @Override
