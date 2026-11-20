@@ -129,7 +129,9 @@ final class KingKit {
         float yaw = king.yBodyRot * Mth.DEG_TO_RAD;
         Vec3 fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vec3(-Mth.cos(yaw), 0, -Mth.sin(yaw));
         double f = d.dot(fwd), s = d.dot(right);
-        king.triggerAnim("brain_action", Math.abs(s) > Math.abs(f) ? (s > 0 ? "flinch_right" : "flinch_left") : "flinch_front");
+        String clip = Math.abs(s) > Math.abs(f) ? (s > 0 ? "flinch_right" : "flinch_left") : (f < 0 ? "flinch_rear" : "flinch_front");
+        if (dealt >= king.getMaxHealth() * 0.08F) clip = "flinch_heavy";    // one huge blow: he rears and roars whatever side it came from
+        king.triggerAnim("brain_action", clip);
     }
 
     /** His pin broken: he staggers back (the opening). */

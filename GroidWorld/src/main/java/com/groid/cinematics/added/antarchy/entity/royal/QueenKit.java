@@ -140,7 +140,9 @@ final class QueenKit {
         flinchCooldown = 60;
         Vec3 d = from.subtract(queen.position()).multiply(1, 0, 1);
         double f = d.dot(fwd()), s = d.dot(right());
-        queen.triggerAnim("brain_action", Math.abs(s) > Math.abs(f) ? (s > 0 ? "flinch_right" : "flinch_left") : "flinch_front");
+        String clip = Math.abs(s) > Math.abs(f) ? (s > 0 ? "flinch_right" : "flinch_left") : (f < 0 ? "flinch_rear" : "flinch_front");
+        if (dealt >= queen.getMaxHealth() * 0.08F) clip = "flinch_heavy";   // one huge blow: she is flung and rights herself
+        queen.triggerAnim("brain_action", clip);
     }
 
     // ---------------------------------------------------------------------------------------------- Event Horizon
