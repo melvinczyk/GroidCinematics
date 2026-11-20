@@ -47,3 +47,38 @@ calamity's gap-closer ranges was read off `registerAttacks` (all others start at
 
 How to measure (so the next calamity is not guessed): `python tools/agent.py ents 300 <type>` positions against `state.tick`, blocks/s = distance / (ticks / 20); `ent <id>` for attributes and motion.
 Entity ids are `groidcinematics:kotm_<name>`.
+
+## Chase-speed survey, every calamity (2026-11-19, first pass)
+
+Each beast summoned 70 blocks from a survival player on a flat world, position sampled against `state.tick` 12 times (about 6 s). Blocks/second, grounded samples only. **First pass: the
+client died mid-survey, so zeros need a re-run before they are trusted** (Grumpzilla showed `Engage` with a target and did not move for 25 ticks, which is the bug to chase).
+
+| Beast | Median | Max | Read |
+|---|---|---|---|
+| Nostarion | 15.0 | 17.1 | fine |
+| Dragan | 6.1 | 14.0 | fine |
+| Anglopine | 6.2 | 15.4 | fine |
+| Jet Oxuwar | 3.9 | 6.7 | slow for a boxer |
+| Vissiyah | 1.8 | 2.6 | slow (fixed: speed 0.32, gap closers) |
+| Caligan | 1.1 | 10.7 | stop-start |
+| Kinghog | 0.1 | 11.7 | stop-start |
+| Skewdan | 0.0 | 2.4 | not moving |
+| Titanosalmon, Grumpzilla, Titanoserpant, Lucimus, Nectra, Anguirus, Grugantuar, Fish Nectra | 0.0 | 0.0 to 0.1 | not moving in the sample window: re-test, then fix |
+
+## Vissiyah: the new kit (design; each prop is shown as a Blockbench sheet and approved before it is built)
+
+Identity: fire, wings, a spined tail, her brood. Nothing below uses `KotmFx.crater/wave/ring` or the shared `vfx/kotm` sprites; every move has its own modelled prop and its own effect file.
+She is a hunter that closes and presses, not a thing that leaves the fight.
+
+| Move | What the player sees | Own art (to build) |
+|---|---|---|
+| **Cinder Stride** (passive) | each footfall stamps a glowing ash print that burns a moment; her wings shed embers that drift up | `ash_print` decal model, ember sprite sheet |
+| **Wing Cyclone** | she beats her wings and a fire tornado stands up beside her and drifts at the target, drawing it in, burning as it spins | `fire_cyclone` model: stacked flame ribbons, animated rotation |
+| **Tail Brand** | the tail goes white-hot, she lashes it in an arc and leaves a molten line on the ground that slows and burns | `brand_ribbon` model (slag strip with cooling cracks) |
+| **Sun Dive** (gap closer, far only) | she climbs, a corona disc blooms behind her, she comes down a long diagonal and skids into a rake | `corona_disc` model, scorch skid trail |
+| **Molten Maw** | head thrust, jaws clamp and shake the target, magma drips from the teeth | jaw-drip particles from the real jaw bone, `magma_drip` sprites |
+| **Pyre Snatch** (kept, rebuilt) | as now, but the pyre is a modelled pile of black stone and embers, not a flat crust | `pyre_heap` model |
+| **Brood** (kept) | hatchlings keep their own small kit | none |
+
+Animations: authored in Blockbench on her existing bones (`bb_kotm.py` for the sheets), not blended from the mod's clips: a Cyclone wing-beat, a Brand lash with the tail chain
+leading, a Dive with a real take-off crouch and a skid recovery, a Maw thrust. Hit ticks stay the clip's strike frames.
