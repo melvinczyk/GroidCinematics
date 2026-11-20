@@ -77,6 +77,87 @@ def fence_edits(g, link):
     return edits
 
 
+
+OPP = {(1, 0): (-1, 0), (-1, 0): (1, 0), (0, 1): (0, -1), (0, -1): (0, 1)}
+
+
+def route(w, g, seen, reg, size, cap=60, R=40):
+    """Cheapest chain of edits that joins reached floor to patch {reg}: flat bridge blocks, stair steps, ladders on a wall. -> (edits, cost) or None."""
+    import heapq
+    sx, sy, sz = size
+    jig = [c for c, n in g.items() if n.endswith("jigsaw")]
+    cx = sum(c[0] for c in reg) // len(reg); cz = sum(c[2] for c in reg) // len(reg)
+
+    def inner(c): return 1 <= c[0] <= sx - 2 and 1 <= c[2] <= sz - 2 and 1 <= c[1] <= sy - 4
+
+    def ok(c):
+        if not inner(c) or w.solid(c) or w.fluid(c): return False
+        return not any(abs(c[0] - j[0]) + abs(c[2] - j[2]) <= 3 and abs(c[1] - j[1]) <= 4 for j in jig)
+
+    def full(c):
+        n = g.get(c)
+        return n is not None and w.solid(c) and not w.tall(c) and not rc.has(n, ("stairs", "slab", "trapdoor", "door", "chest", "bars", "fence", "_wall", "head", "skull", "bed", "pot"))
+
+    heap, dist, prev, tick = [], {}, {}, 0
+    for sc in seen:
+        if abs(sc[0] - cx) <= R and abs(sc[2] - cz) <= R:
+            st = (sc, None); dist[st] = 0; prev[st] = None
+            heap.append((0, tick, st)); tick += 1
+    heapq.heapify(heap)
+    goal = None
+    while heap:
+        d, _, st = heapq.heappop(heap)
+        if d > dist.get(st, 1e9): continue
+        cell, lad = st
+        if cell in reg: goal = st; break
+        nxt = []                                                              # (state, cost, edits)
+        if lad is None and w.stand(cell):
+            for t in w.moves(cell):
+                if w.stand(t): nxt.append(((t, None), 0, None))
+        x, y, z = cell
+        for dx, dz in D4:
+            n = (x + dx, y, z + dz)
+            if ok(n) and ok((n[0], y + 1, n[2])):                            # flat
+                u = (n[0], y - 1, n[2])
+                if w.solid(u) and not w.tall(u) and not w.k(u)[6]: nxt.append(((n, None), 1, None))
+                elif ok(u) and not w.fluid(u) and not w.k(u)[6]: nxt.append(((n, None), 4, {u: "floor"}))
+            nb = (x + dx, y, z + dz); t = (nb[0], y + 1, nb[2])               # up by a stair at nb
+            if ok(nb) and ok(t) and ok((nb[0], y + 2, nb[2])) and ok((x, y + 2, z)):
+                u = (nb[0], y - 1, nb[2]); e = {nb: ("stair", (dx, dz))}; c = 3
+                if not (w.solid(u) and not w.tall(u)):
+                    if ok(u) and not w.fluid(u): e[u] = "floor"; c += 2
+                    else: continue
+                nxt.append(((t, None), c, e))
+        if ok(cell):                                                          # ladder up a wall
+            t = (x, y + 1, z)
+            if ok(t) and ok((x, y + 2, z)):
+                for fx, fz in D4:
+                    if lad is not None and (fx, fz) != lad: continue
+                    if full((x + fx, y, z + fz)) and full((x + fx, y + 1, z + fz)):
+                        e = {t: ("ladder", (fx, fz))}; c = 1
+                        if lad is None: e[cell] = ("ladder", (fx, fz)); c = 2
+                        nxt.append(((t, (fx, fz)), c, e))
+        for ns, c, e in nxt:
+            nd = d + c
+            if nd > cap or nd >= dist.get(ns, 1e9): continue
+            dist[ns] = nd; prev[ns] = (st, e); tick += 1
+            heapq.heappush(heap, (nd, tick, ns))
+    if goal is None: return None
+    path, e_all, st = [], {}, goal
+    while prev[st] is not None:
+        st0, e = prev[st]
+        if e: e_all.update({c: v for c, v in e.items()})
+        st = st0
+    start = st[0]
+    blk, stair = material(g, start)
+    out = {}
+    for c, v in e_all.items():
+        if v == "floor": out[c] = (blk, {})
+        elif v[0] == "stair": out[c] = (stair, {"facing": FACING[v[1]], "half": "bottom", "shape": "straight", "waterlogged": "false"})
+        else: out[c] = ("minecraft:ladder", {"facing": FACING[OPP[v[1]]], "waterlogged": "false"})
+    return out, dist[goal]
+
+
 def apply(g, props, edits):
     g2, p2 = dict(g), dict(props)
     for c, v in edits.items():
@@ -93,7 +174,7 @@ def near_jigsaw(edits, g):
     return any(abs(c[0] - j[0]) + abs(c[2] - j[2]) <= 3 and abs(c[1] - j[1]) <= 4 for c in edits for j in jig)
 
 
-def repair(path, dry=False, log=print):
+def repair(path, dry=False, log=print, links=False):
     size, g, props, nbt, ents = rc.load(path)
     w, seen, doors, patches = ra.scan(size, g, props)
     base = lost_count(patches)
@@ -122,6 +203,23 @@ def repair(path, dry=False, log=print):
                     break
             if progress: break
         if not progress: break
+    if links:
+        for _round in range(40):
+            progress = False
+            for pt in sorted(patches, key=lambda t: -len(t["reg"])):
+                if len(pt["reg"]) < 6: continue
+                r = route(w, g, seen, pt["reg"], size)
+                if not r: continue
+                e, cost = r
+                tried += 1
+                g2, p2 = apply(g, props, e)
+                w2, seen2, d2, pat2 = ra.scan(size, g2, p2)
+                if len(seen2) > len(seen) and lost_count(pat2) < lost_count(patches):
+                    g, props, w, seen, patches = g2, p2, w2, seen2, pat2
+                    alledits.update(e); fixed += 1; progress = True
+                    log(f"   linked patch of {len(pt['reg'])} at {sorted(pt['reg'])[0]} (cost {cost}, {len(e)} cells)")
+                    break
+            if not progress: break
     log(f"{os.path.basename(path)}: lost cells {base} -> {lost_count(patches)}, {fixed} repairs ({tried} tried)")
     if alledits and not dry:
         import hand_room as H
@@ -135,7 +233,7 @@ def repair(path, dry=False, log=print):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("paths", nargs="+"); a.add_argument("--dry", action="store_true"); a.add_argument("--only", default=""); a.add_argument("--log")
+    a.add_argument("paths", nargs="+"); a.add_argument("--dry", action="store_true"); a.add_argument("--only", default=""); a.add_argument("--log"); a.add_argument("--links", action="store_true")
     o = a.parse_args()
     files = []
     for p in o.paths:
@@ -150,7 +248,7 @@ def main():
     for f in files:
         if o.only and o.only not in f.replace("\\", "/"): continue
         try:
-            n = repair(f, o.dry, log)
+            n = repair(f, o.dry, log, o.links)
             total += n
         except Exception as e: log(f"== {f} failed: {e!r}")
     log(f"-- {total} repairs")
