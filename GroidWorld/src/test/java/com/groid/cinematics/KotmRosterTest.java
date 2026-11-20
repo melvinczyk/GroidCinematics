@@ -102,7 +102,8 @@ class KotmRosterTest {
     }
 
     @Test void noBeastHarmsWithAnEffectAlone() throws IOException {
-        Pattern kit = Pattern.compile("KotmFx\\.(beam|orb|arc|vortex|skyBeam)\\(|\\bbeamAt\\(|\\blob\\(");
+        // an effect is harmless only with no damage: a dps argument of base() * k is real harm
+        Pattern kit = Pattern.compile("KotmFx\\.(beam|orb|arc|vortex|skyBeam)\\((?![^;]*base\\(\\) \\* )|\\bbeamAt\\(|\\blob\\(");
         Pattern wave = Pattern.compile("KotmFx\\.wave\\(([^;]*)\\);");
         List<String> bad = new ArrayList<>();
         List<String> files = new ArrayList<>(BEASTS.keySet());

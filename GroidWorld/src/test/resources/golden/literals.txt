@@ -8513,6 +8513,7 @@
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
 1	[kinfight] {} spawned, {} hp
 1	[kinfight] {} starts {} (hp {})
+1	[kotm-idle] {} d={} rooted={} own={} brainFree={} acting={} hp={}
 1	[kotm] skewdan 
 1	[lab] shot {}
 1	[lang] checked {} mob types
@@ -11652,7 +11653,7 @@
 1	boyo
 1	bozo
 2	brah
-2	brain
+3	brain
 3	brain.properties
 38	brain_action
 1	braindead
@@ -12465,7 +12466,6 @@
 1	claw_swipe_l
 2	clawattack
 1	clawdian
-1	claws
 1	clay_ball
 1	clean
 1	clean/
@@ -15704,7 +15704,7 @@
 1	g_execution
 4	g_exhausted
 2	g_fall
-1	g_firestorm
+2	g_firestorm
 2	g_fist
 4	g_flee_start
 2	g_flinch
@@ -15858,8 +15858,6 @@
 1	gait_swing
 1	gaitlog
 10	gale
-2	gale_burst
-1	gale_cone
 1	gallery
 2	gallop
 1	galloping
@@ -19313,6 +19311,7 @@
 1	laughroar
 5	launch
 13	lava
+1	lava_beam
 2	lava_burst
 1	lava_eater
 1	lava_geyser
@@ -22032,7 +22031,7 @@
 1	of segments caught. Projectiles are never merged either way, so each
 1	of using one.
 1	ofd
-32	off
+33	off
 1	off (wispBrain=false)
 1	off for you
 1	off i go
@@ -22088,7 +22087,7 @@
 1	omg
 1	ominous_catalyst
 1	omw
-40	on
+41	on
 1	on a low setting most of his 340 block body is never sent and players
 1	on again
 1	on do
@@ -22729,7 +22728,7 @@
 11	potion
 1	potion's
 1	potions
-19	pounce
+18	pounce
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
@@ -25632,6 +25631,7 @@
 1	swap_ok
 3	swarm
 3	swarm_burst
+1	swarm_fire
 23	sweep
 1	sweep up
 1	sweep,slam,skyblasts,beam,quake
@@ -25796,7 +25796,7 @@
 6	tail_flail_l
 6	tail_flail_r
 13	tail_hammer
-2	tail_impale
+1	tail_impale
 1	tail_lash_back
 4	tail_left
 8	tail_mid
