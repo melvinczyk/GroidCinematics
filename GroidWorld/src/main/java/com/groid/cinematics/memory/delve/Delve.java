@@ -1151,19 +1151,42 @@ public final class Delve {
      * its old guardian and boss.
      */
     /** A hard run (docs/delve/ENCOUNTERS.md): the top orb, or Difficulty 6 and up. Only a hard run may meet a tier 4 boss. */
-    /** A run that meets the set's headliner in place of its last boss: the top orb, or Pact 5 and up (docs/proposals/DELVE_BOSS_LADDER.md). */
-    private boolean headlinerRun() {
-        return tier == OrbTier.ESOTERIC || pact >= 5;
+    /** This floor's rung of the dungeon's boss ladder (docs/delve/PROGRESSION.md 4.1, `descents` in themes.json): miniboss, lesser, final, harder, headliner or keeper. */
+    String stage() {
+        Descents.Node n = Descents.node(DelveData.tree(), theme.id());
+        if (n == null || descent < 1 || descent > n.descents().size()) return floorNo >= floors() - 1 ? "final" : "lesser";
+        List<String> l = n.descents().get(descent - 1).ladder();
+        return l.isEmpty() ? "final" : l.get(Math.min(floorNo, l.size() - 1));
     }
 
-    /** The last boss's pool for this run: only its headliners in a headliner run (when the set has one), none of them otherwise. */
-    private List<String> headliners(List<String> pool) {
-        List<String> top = new ArrayList<>(), rest = new ArrayList<>();
-        for (String id : pool) {
+    /** How long this floor's end fight runs against the run's pace: a final 150 s at Descent 1, 180 s after, a headliner 240 s, the keeper 300 s (docs/delve/PROGRESSION.md 6.1). */
+    double fightLength(String stage) {
+        return switch (stage) {
+            case "final" -> descent >= 2 ? 1.2 : 1.0;
+            case "harder" -> 1.2;
+            case "headliner" -> 1.6;
+            case "keeper" -> 2.0;
+            default -> 1.0;
+        };
+    }
+
+    /** The pool for the floor's end room by its ladder rung: a miniboss, a guardian-grade foe, a boss of the set, its hardest boss, its headliner or the keeper (the Dungeon Guardian). */
+    private List<String> ladderPool(Floor.Chamber c, Encounters.Roster ros, String stage) {
+        List<String> bosses = new ArrayList<>(), headliners = new ArrayList<>();
+        for (String id : ros.bosses()) {
             Encounters.Variant v = Encounters.variant(id);
-            if (v != null) (v.headliner() ? top : rest).add(id);
+            if (v == null || Encounters.keeper(id)) continue;
+            (v.headliner() ? headliners : bosses).add(id);
         }
-        return headlinerRun() && !top.isEmpty() ? top : rest;
+        List<String> out = switch (stage) {
+            case "keeper" -> Encounters.variant("guardian_" + theme.id()) == null ? bosses : List.of("guardian_" + theme.id());
+            case "headliner" -> headliners.isEmpty() ? bosses : headliners;
+            case "harder", "final" -> bosses;
+            case "miniboss" -> ros.minibosses();
+            default -> ros.guardians();
+        };
+        if (out.isEmpty()) out = c.kind == RoomKind.BOSS ? ros.bosses() : ros.guardians();
+        return out;
     }
 
     private boolean hard() {
@@ -1217,16 +1240,16 @@ public final class Delve {
         {
             List<String> pool = switch (c.kind) {
                 case MINIBOSS -> ros.minibosses();
-                case GUARDIAN -> ros.guardians();
+                case GUARDIAN, BOSS -> ladderPool(c, ros, stage());
                 case NEMESIS -> ros.nemeses();
-                case BOSS -> ros.bosses();
                 default -> null;
             };
             if (pool == null) return;
-            if (c.kind == RoomKind.BOSS) pool = headliners(pool);
+            if (c.kind == RoomKind.GUARDIAN || c.kind == RoomKind.BOSS) c.lenMult = fightLength(stage());
+            boolean keeper = c.kind == RoomKind.BOSS && "keeper".equals(stage()) && pool.size() == 1 && Encounters.keeper(pool.get(0));
             List<String> fresh = new ArrayList<>(pool);
             fresh.removeAll(used);                                                                  // two big rooms of a floor never hold the same foe
-            Arena.Space room = c.piece == null || c.piece.id().equals(theme.bossRoom()) ? Arena.Space.UNKNOWN : c.piece.space();   // a set's own boss room was built for its boss (Zaevorath's lab): no fit check
+            Arena.Space room = c.piece == null || !keeper && c.piece.id().equals(theme.bossRoom()) ? Arena.Space.UNKNOWN : c.piece.space();   // a set's own boss room was built for its boss: no fit check, except for the keeper, who must fit it
             Encounters.Variant v = Encounters.pick(fresh, hard(), room, rnd);                      // only a foe this room was measured to hold (docs/delve/FLOW.md)
             if (v == null && fresh.size() < pool.size()) v = Encounters.pick(pool, hard(), room, rnd);
             c.foe = v == null ? null : v.id();
@@ -1643,7 +1666,8 @@ public final class Delve {
         fighting = c;
         floor.lock(c);
         UUID id = null;
-        if (MinotaurBout.ID.equals(theme.boss())) {                                             // Asterion's Minotaur fights only in its own arena
+        boolean keeperFoe = c.foe != null && Encounters.keeper(c.foe);
+        if (MinotaurBout.ID.equals(theme.boss()) && !keeperFoe) {                              // Asterion's Minotaur fights only in its own arena
             level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 0.7f, 0.6f);
             minotaur = MinotaurBout.begin(level, p);
             if (minotaur) {
@@ -3160,7 +3184,7 @@ public final class Delve {
             c.kind = RoomKind.BOSS;
             c.foe = null;
             assignFoe(c, new HashSet<>());
-            GroidCinematics.LOG.info("[delve] dev boss: {} in {} (headliner run {})", c.foe, c.piece == null ? "?" : c.piece.id(), headlinerRun());
+            GroidCinematics.LOG.info("[delve] dev boss: {} in {} (stage {})", c.foe, c.piece == null ? "?" : c.piece.id(), stage());
         }
         go(p, c.center);
         bossIn(p, c);

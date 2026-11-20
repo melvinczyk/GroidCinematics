@@ -8412,7 +8412,7 @@
 1	[delve] could not give back {}'s skill tree; trying again
 1	[delve] could not {} a skill tree; no more holds until restart
 1	[delve] curio pool: {} items from the mods that are loaded
-1	[delve] dev boss: {} in {} (headliner run {})
+1	[delve] dev boss: {} in {} (stage {})
 1	[delve] door {} of room {} ({}) at {} is wrong ({})
 1	[delve] dungeon {} Descent {} ({} floors)
 1	[delve] floor of {} has {} rooms that cannot be walked to; building another (try {})
@@ -15194,7 +15194,7 @@
 4	film
 2	filter
 1	fin
-2	final
+6	final
 1	finalThemeStarted
 5	final_boss_attack_health
 1	final_damage_multiplier
@@ -17211,6 +17211,7 @@
 1	guard_walk
 2	guarded
 7	guardian
+3	guardian_
 3	guardian_dive
 1	guardian_of_hell
 1	guardians
@@ -17417,6 +17418,7 @@
 1	hard_difficulty_spell_power
 1	harden
 1	harden_state
+2	harder
 1	hardy
 2	harm
 2	harmless
@@ -17508,7 +17510,7 @@
 2	headbutt_right
 1	heading out
 1	headless_walk
-1	headliner
+3	headliner
 1	headmain
 2	heads
 1	headspin
@@ -18846,7 +18848,7 @@
 1	keep picking up for me again
 1	keep this spot
 3	keep_
-2	keeper
+5	keeper
 1	keeper.
 1	keeprooms
 1	keeps
@@ -19656,7 +19658,7 @@
 1	less relentless.
 1	less talking
 1	less than a minute ago
-5	lesser
+6	lesser
 3	let
 1	let me
 1	let me know in
@@ -21117,7 +21119,7 @@
 1	mini-boss
 2	mini-bosses
 1	mini_303
-5	miniboss
+6	miniboss
 11	minibosses
 1	minimum_distance
 1	miningLevel

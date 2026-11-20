@@ -63,6 +63,8 @@ final class Floor {
         @Nullable String foe;
         /** The foe's form (docs/delve/ENCOUNTERS.md, "Forms"), or null: it fights as it is. */
         @Nullable String form;
+        /** How long the end fight of this floor runs against the run's pace (Delve.fightLength): 1 is a final of Descent 1. */
+        double lenMult = 1;
         boolean cleared, visited, visitedHazards;
         /** Left calm on purpose (FloorLife): nothing but the room, a breather. */
         boolean calm;

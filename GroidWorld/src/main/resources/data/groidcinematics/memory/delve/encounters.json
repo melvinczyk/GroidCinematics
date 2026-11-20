@@ -3059,8 +3059,7 @@
           "adds": 3
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_frozen",
@@ -3088,8 +3087,7 @@
           "ward": true
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_tomb",
@@ -3118,8 +3116,7 @@
           "hazard": true
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_copper",
@@ -3148,8 +3145,7 @@
           "every": 90
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_stone_labyrinth",
@@ -3178,8 +3174,7 @@
           "ward": true
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_magnetic",
@@ -3210,8 +3205,7 @@
           "every": 80
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_archaion",
@@ -3239,8 +3233,7 @@
           "hazard": true
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_asterion",
@@ -3266,8 +3259,7 @@
           "hazard": true
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_draugr",
@@ -3293,8 +3285,7 @@
           "ward": true
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_dwemer",
@@ -3320,8 +3311,7 @@
           "hazard": true
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "guardian_sanctum",
@@ -3350,8 +3340,7 @@
           ]
         }
       ],
-      "bar": false,
-      "headliner": true
+      "bar": false
     },
     {
       "id": "lab_confluct",
@@ -4558,8 +4547,7 @@
         "forge_wrought"
       ],
       "bosses": [
-        "forge_annihilator",
-        "guardian_copper"
+        "forge_annihilator"
       ],
       "nemeses": [
         "forge_earthshaker"
@@ -5487,8 +5475,7 @@
         "lab_confluct"
       ],
       "bosses": [
-        "irradiated_creeper",
-        "guardian_toxic"
+        "irradiated_creeper"
       ],
       "nemeses": [
         "breached_prowler",
@@ -6409,7 +6396,7 @@
         "draugr_overlord"
       ],
       "bosses": [
-        "guardian_draugr"
+        "barrow_king"
       ],
       "nemeses": [
         "barrow_king"
@@ -6715,7 +6702,7 @@
         "dwemer_sphere_prime"
       ],
       "bosses": [
-        "guardian_dwemer"
+        "dwemer_prime_prowler"
       ],
       "nemeses": [
         "dwemer_prime_prowler"
@@ -7022,8 +7009,7 @@
       ],
       "bosses": [
         "soul_gladiator",
-        "sanctum_spiritcaller",
-        "guardian_sanctum"
+        "sanctum_spiritcaller"
       ],
       "nemeses": [
         "sanctum_spiritcaller"

@@ -161,4 +161,20 @@ class DescentTest {
         assertEquals(6, back.count("endless.frozen"));
         assertEquals(2, Descents.highest(t, back, "frozen"));
     }
+
+    /** The Dungeon Guardian is every dungeon's keeper (floor 5): one per set, never in a roster's boss list, so no earlier floor can draw it. */
+    @Test
+    void everyDungeonHasAKeeperAndNoRosterDrawsItEarly() throws Exception {
+        try (var in = DescentTest.class.getResourceAsStream("/data/groidcinematics/memory/delve/encounters.json")) {
+            JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            java.util.Set<String> variants = new java.util.HashSet<>();
+            for (var e : root.getAsJsonArray("variants")) variants.add(e.getAsJsonObject().get("id").getAsString());
+            for (Descents.Node n : tree()) {
+                assertTrue(variants.contains("guardian_" + n.id()), n.id() + " has a keeper");
+                JsonObject ros = root.getAsJsonObject("rosters").getAsJsonObject(n.id());
+                for (var b : ros.getAsJsonArray("bosses")) assertFalse(Encounters.keeper(b.getAsString()), n.id() + ": the keeper is not a plain boss");
+                for (var b : ros.getAsJsonArray("guardians")) assertFalse(Encounters.keeper(b.getAsString()), n.id() + ": the keeper is not a guardian");
+            }
+        }
+    }
 }
