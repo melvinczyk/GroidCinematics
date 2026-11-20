@@ -350,3 +350,13 @@ Built as one reusable **structure template** (`memory/pedestal`) per gallery sto
 - Dev: `/groid memory dungeon list | unlock <set|all> [descent] | enter <tier> <set> [descent]`.
 
 **Not done here**: the curve per Descent (6.1: foe numbers are still `floor x 6 + cleared`; only `power` and the orb tier scale them), Descent 2's extra rooms and the floor 4 boss pick (data holds the ladder, the encounter picker does not read it), Aspects by Descent, Zaevorath, Endless runs (only the `endless.<set>` record and `Descents.endless`), the Atlas screen, Pact reframing (4.5), a Portal block in the hub. Nothing was played in game.
+
+## 13. Status (0.320.0): the boss ladder is read, the Dungeon Guardian is the keeper
+
+**Built and tested** (`DescentTest.everyDungeonHasAKeeperAndNoRosterDrawsItEarly`, `./gradlew test`, golden re-recorded):
+- `Delve.stage()` is the floor's rung of the dungeon's `descents` ladder (miniboss, lesser, final, harder, headliner, keeper). `Delve.assignFoe` draws the floor's end room's foe from the pool of that rung (`ladderPool`): a miniboss from `minibosses`, `lesser` from `guardians`, `final` and `harder` from the set's `bosses` (a boss in a guardian room on a middle floor when it fits, else the guardian pool), `headliner` from the roster's headliner-flagged bosses (none exist yet: falls back to `bosses`), `keeper` the set's `guardian_<set>`.
+- **The Dungeon Guardian is the floor 5 keeper, not a headliner** (owner, 2026-11-20): `guardian_<set>` (Zaevorath's clone, one per set) left every roster's `bosses` and lost its `headliner` flag, so only the keeper rung draws it, and unlike a set's own boss room it must fit the room (`Encounters.keeper`). Asterion's keeper replaces the Minotaur bout in its boss room (`keeperFoe`).
+- `Draugr` and `Dwemer` finals are their optional bosses (Barrow-King, Brass Prowler Prime) until they get a real one; they have no Descent 3 yet, so no keeper.
+- **Fight length by rung** (`Delve.fightLength`, `Chamber.lenMult`, `Norm.table(..., len)`): final 150 s at Descent 1, 180 s from Descent 2, harder 180, headliner 240, keeper 300 s of the run's player damage.
+
+**Still open**: Aspects by Descent, the headliners (Leivekilth, Promised Consort...), a per-set keeper art and attack pass (docs/proposals/DELVE_BOSS_LADDER.md), Draugr and Dwemer Descent 3, the room audit of the rest, rewards by Descent. Nothing here was played in game.

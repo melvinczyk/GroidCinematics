@@ -58,8 +58,13 @@ public final class Norm {
     record Stats(double health, double damage, double armor) {}
 
     static Stats table(RoomKind kind, Encounters.Tier tier, int depth) {
+        return table(kind, tier, depth, 1);
+    }
+
+    /** {@code len}: the fight's length against a plain boss's (a later Descent's final, a headliner, the keeper: Delve.fightLength). */
+    static Stats table(RoomKind kind, Encounters.Tier tier, int depth, double len) {
         double dmg = (5 + 0.5 * depth) * (tier == Encounters.Tier.BOSS ? 1.25 : 1);
-        return new Stats(seconds(kind) * dps(depth), dmg, 4 + 0.25 * depth);
+        return new Stats(seconds(kind) * len * dps(depth), dmg, 4 + 0.25 * depth);
     }
 
     /** The final numbers: the table times the form, the boost and Unquiet; the variant's own armour and the form's added. */
@@ -67,8 +72,16 @@ public final class Norm {
         return stats(kind, v.tier(), form, depth, boost, unquiet);
     }
 
+    static Stats stats(RoomKind kind, Encounters.Variant v, @Nullable Encounters.Form form, int depth, Rating.Boost boost, boolean unquiet, double len) {
+        return stats(kind, v.tier(), form, depth, boost, unquiet, len);
+    }
+
     static Stats stats(RoomKind kind, Encounters.Tier tier, @Nullable Encounters.Form form, int depth, Rating.Boost boost, boolean unquiet) {
-        Stats t = table(kind, tier, depth);
+        return stats(kind, tier, form, depth, boost, unquiet, 1);
+    }
+
+    static Stats stats(RoomKind kind, Encounters.Tier tier, @Nullable Encounters.Form form, int depth, Rating.Boost boost, boolean unquiet, double len) {
+        Stats t = table(kind, tier, depth, len);
         double hp = t.health() * (form == null ? 1 : form.health()) * boost.hp() * (unquiet ? 1.5 : 1);
         double dmg = t.damage() * (form == null ? 1 : form.damage()) * boost.dmg() * (unquiet ? 1.4 : 1);
         double armor = t.armor() + (form == null ? 0 : form.armor());

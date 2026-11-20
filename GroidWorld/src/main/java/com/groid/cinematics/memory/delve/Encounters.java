@@ -191,6 +191,11 @@ public final class Encounters {
         return pick(ok, hard, r);
     }
 
+    /** The Dungeon Guardian of a set (id {@code guardian_<set>}): Zaevorath's clone, the keeper of floor 5 (docs/delve/PROGRESSION.md). */
+    public static boolean keeper(String id) {
+        return id.startsWith("guardian_");
+    }
+
     /** A mob's Groid tier (0 none), a variant type of ours by its base's. */
     static int tier(ResourceLocation entity) {
         ResourceLocation base = VariantTypes.base(entity);
