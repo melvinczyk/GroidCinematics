@@ -213,6 +213,10 @@ generated walk right. KOTM beasts get NO re-rig and NO generated locomotion: the
 **P45. Mods with no death or sleep, only a sitting loop.** `restore_base_clips` / `beast_fidelity` treat `sit` as the sleep pose; a death built from a
 pose the mod itself drew sunk is lifted onto the ground (`lift_get_up(..., None)`).
 
+**P46. A navigated walk is throttled by the next path node (found 2026-11-19, Vissiyah crawled at 1-2 blocks/s).** `SlowRotMoveControl` scaled speed by the distance to the move
+control's wanted position, which on a path is always the next node (under 6 blocks): every navigated chase ran at x0.45 or less. Slow only by the distance to the **quarry**; measure real
+blocks/s from game ticks (`ents` positions against `state.tick`), not by eye. See `CALAMITY_REDO.md`.
+
 ## Checklist before showing a beast
 
 - [ ] `regen_beast.py` printed `GATE PASS` (0 FAIL: UNDER, HEAD, FLOAT, LOW, SPIN, SNAP) with the final library.
@@ -220,3 +224,8 @@ pose the mod itself drew sunk is lifted onto the ground (`lift_get_up(..., None)
 - [ ] Gait speeds measured (`beast_gait.py`) and wired; chase = run / 0.55.
 - [ ] Signature attacks have props from source art.
 - [ ] Bridge test: it walks, runs, attacks, flinches, goes down and dies with the mod's death.
+
+## P47: a swarm effect collapsed to one line (2026-11-20)
+
+Cause: sprite height from `frac(i * 0.618)` and angle from `i * 2.399963` (the golden angle, 0.382 turns): angle in turns is `1 - height`, so all sprites of a height share an angle. Hit: Vissiyah's cyclone drew
+as one thin tilted spiral. Fix: independent multipliers (0.7549 for angle, 0.5698 / 0.3247 / 0.8192 for jitter). Check: render the effect once from the side and from above before judging the look.

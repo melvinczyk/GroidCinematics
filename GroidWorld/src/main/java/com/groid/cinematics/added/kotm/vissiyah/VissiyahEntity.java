@@ -12,6 +12,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -58,7 +60,7 @@ public class VissiyahEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 1750.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 36.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.32D).add(Attributes.MAX_HEALTH, 1750.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 36.0D)
                 .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 3.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D);
     }
 
@@ -79,16 +81,15 @@ public class VissiyahEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
-        a.add(Attack.ranged("firestorm", 3, 20, 4, 300, 50, this::firestorm).tag(KotmBeast.CROWD));
-        a.add(Attack.ranged("wingstorm", 3, 14, 4, 300, 50, this::wingstorm).tag(KotmBeast.CROWD));
-        a.add(blow("pounce", 5, 70, pounce()).when(t -> Math.abs(bearing(t)) < 60).tag(KotmBeast.GAP));
-        a.add(Attack.melee("claws", clawRight().reachFromEdge(getBbWidth() * 0.5), 6, 30, 26, this::claws).when(t -> Math.abs(bearing(t)) < 70));
+        // CALAMITY_REDO.md: she is artillery, not a brawler: lava beams, walking fire bursts, the cyclone and the air, with her body only as an answer to a hugger
+        a.add(Attack.ranged("lava_beam", 12, 70, 6, 150, 84, this::lavaBeam));
+        a.add(Attack.ranged("firestorm", 6, 50, 6, 200, 50, this::firestorm).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("wingstorm", 0, 40, 4, 320, 50, this::wingstorm).tag(KotmBeast.CROWD | KotmBeast.GUARD));
         a.add(blow("wing_slam", 4, 80, wingSlam()).when(t -> Math.abs(bearing(t)) < 80).tag(KotmBeast.CROWD | KotmBeast.GUARD));
-        a.add(blow("tail_impale", 4, 110, impale()).when(t -> Math.abs(bearing(t)) < 30).tag(KotmBeast.PUNISH));
         a.add(blow("tail_right", 5, 40, tailSweep(1)).when(t -> bearing(t) > 70).tag(KotmBeast.CROWD));
         a.add(blow("tail_left", 5, 40, tailSweep(-1)).when(t -> bearing(t) < -70).tag(KotmBeast.CROWD));
-        a.add(Attack.ranged("sky_crush", 9, 60, 5, 200, 40, t -> skyCrush(t, 1)).tag(KotmBeast.ANTI_AIR | KotmBeast.GAP));
-        a.add(Attack.ranged("tail_spines", 10, 60, 4, 160, 30, this::tailSpines).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("sky_crush", 20, 60, 4, 260, 40, t -> skyCrush(t, 1)).tag(KotmBeast.ANTI_AIR | KotmBeast.GAP));
+        a.add(Attack.ranged("tail_spines", 10, 45, 4, 200, 30, this::tailSpines).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("spine_recall", 0, 64, 9, 60, 24, t -> spineRecall()).when(t -> standing() >= 2));
         a.add(Attack.ranged("pyre_snatch", 6, 50, 4, 420, 40, this::pyreSnatch).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("brood", 0, 50, 2, 600, 40, t -> brood(t)).when(t -> young.size() < 3));
@@ -98,7 +99,12 @@ public class VissiyahEntity extends KotmBeast {
 
     @Override
     protected double engageReach() {
-        return 2.0;
+        return 16.0;
+    }
+
+    @Override
+    protected boolean artillery() {
+        return true;
     }
 
     private float base() {
@@ -548,6 +554,13 @@ public class VissiyahEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
+        if (target != null && target.isAlive() && !isActing() && !isRooted() && tickCount % 8 == 0 && distanceTo(target) < 9 && run == 0) {
+            Vec3 away = position().subtract(target.position()).multiply(1, 0, 1);       // she gives ground to fight from range
+            if (away.lengthSqr() > 1.0E-4) {
+                Vec3 to = position().add(away.normalize().scale(14));
+                getNavigation().moveTo(to.x, getY(), to.z, 1.6);
+            }
+        }
         if (tickCount % 10 == 0 && level().getFluidState(blockPosition()).isEmpty()) carve(4, 11, 3.0F);
         if (run >= 10) snatchTick(target != null && target.isAlive() ? target : null);
         else if (run != 0) runTick(target != null && target.isAlive() ? target : null);
@@ -594,23 +607,37 @@ public class VissiyahEntity extends KotmBeast {
         playSound(VissiyahReg.WALK.get(), 0.15F, 1.0F);
     }
 
+    /** Lava Beam: she rears, her throat glows, and a beam of concentrated lava sweeps after the target for four seconds (it turns slowly: strafe it). */
+    private void lavaBeam(LivingEntity t) {
+        faceNow(t);
+        play("g_firestorm", 84);
+        root(84);
+        after(6, () -> KotmFx.beam(this, getBbWidth() * 0.5 + 2, getBbHeight() * 0.62, 26, 70, 1.8F, 80F, base() * 2.2F, 2.2F, FxPalette.ORANGE));
+    }
+
     /** Firestorm: three lanes of pyre bursts run out from it (ahead, then both sides), and a last great pillar of fire where it lands. (clip g_firestorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
     private void firestorm(LivingEntity t) {
         faceNow(t);
         play("g_firestorm", 50);
         root(48);
-        after(10, () -> { KotmSig.lane(this, 0, 22, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26); });
-        after(26, () -> { KotmSig.lane(this, 0.5, 20, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26);KotmSig.lane(this, -0.5, 20, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26); });
+        after(10, () -> { KotmSig.lane(this, 0, 36, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26); });
+        after(26, () -> { KotmSig.lane(this, 0.5, 32, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26);KotmSig.lane(this, -0.5, 32, 4, 2, 0, "pyre_burst", 1.0F, 2.6, 26); });
         after(41, () -> { KotmSig.slam(this, ahead(6, 0, 0), 7, 44, "pyre_burst", 1.8F, 1.4, 0.9); });
     }
 
-    /** Wingstorm: its wings beat out two rings of gale bursts, then a cone that throws. (clip g_wingstorm, tools/kotm_clips.py; docs/beasts/KOTM_OVERHAUL.md) */
+    /**
+     * Wing Cyclone (CALAMITY_REDO.md): she beats her wings and a fire tornado, 9 blocks across at its rim and 14 high, stands up beside her and drifts at
+     * her quarry for seven seconds, drawing in and lifting what it catches and burning it as it spins. It is a swarm of flame sprites (KSwarm), not a shell.
+     */
     private void wingstorm(LivingEntity t) {
         faceNow(t);
         play("g_wingstorm", 50);
         root(48);
-        after(10, () -> { KotmSig.ring(this, 8, 6, 0, 1, "gale_burst", 0.9F, 3, 26); });
-        after(26, () -> { KotmSig.ring(this, 12, 10, 0, 1, "gale_burst", 1.2F, 3.5, 30); });
-        after(41, () -> { KotmSig.cone(this, 14, 90, 40, 2.5, 0.6, 0, "gale_cone", 4, 3); });
+        after(14, () -> {
+            Vec3 at = ahead(5, 0, 0);
+            KotmFx.vortex(this, at, 6F, 14F, 0.16F, 140, base() * 0.8F, FxPalette.ORANGE);
+            KotmFx.shake((ServerLevel) level(), at, 24, 0.5F, 18);
+            level().playSound(null, getX(), getY(), getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 4F, 0.5F);
+        });
     }
 }

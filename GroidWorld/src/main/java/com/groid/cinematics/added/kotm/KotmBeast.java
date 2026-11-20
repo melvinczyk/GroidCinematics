@@ -337,8 +337,12 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             if (a.when() != null && !a.when().test(t)) continue;
             if (ok.size() > 0 && a.name().equals(lastPick)) continue;           // never the same move twice running while another is ready
             float w = a.weight() * (stuck && a.ranged() ? 4 : 1);
+            if (!artillery()) {
             if (close) w *= a.ranged() && a.min() > 0 ? 0.25F : 2F;               // up close: claws, jaws, fists, tails; not the long game
             if (midRange && a.ranged()) w *= (a.tags() & GAP) != 0 ? 1.8F : 0.2F;
+            }
+            // GROID calamity redo: from far off a long, planted move is a reason to stand still: a calamity closes first (docs/beasts/CALAMITY_REDO.md)
+            if (!artillery() && d > 24 && a.ranged() && (a.tags() & GAP) == 0) w *= d > 40 ? 0.05F : 0.2F;
             // a move is best near the middle of its reach, not at its very edge
             double mid = (a.min() + a.max()) * 0.5, half = Math.max(1, (a.max() - a.min()) * 0.5);
             w *= 0.7F + 0.6F * (float) Math.max(0, 1 - Math.abs(d - mid) / half);
@@ -372,6 +376,11 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
     }
 
     // ---- GROID 0.205: the chase and the body (docs/beasts/KOTM.md "Round four") -------------------------------------------------------
+
+    /** A caster / gunner: it keeps its range and fights from it (no walk-in bias, no close-range preference); see Vissiyah. */
+    protected boolean artillery() {
+        return false;
+    }
 
     /** Its walk speed's multiple when chasing: it closes like a predator, faster from afar (a charge), faster still enraged. */
     protected double chaseSpeed(double reach) {
@@ -794,6 +803,11 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             getNavigation().stop();
             setDeltaMovement(getDeltaMovement().multiply(0.0D, 1.0D, 0.0D));
         }
+        // GROID calamity redo (dev): a beast with a quarry that is neither chasing nor playing a move says why, once every ten seconds (docs/beasts/CALAMITY_REDO.md)
+        LivingEntity q0 = getTarget();
+        if (q0 != null && q0.isAlive() && tickCount % 200 == 0 && !isActing() && getNavigation().isDone() && getDeltaMovement().horizontalDistanceSqr() < 1.0E-4)
+            com.groid.cinematics.GroidCinematics.LOG.info("[kotm-idle] {} d={} rooted={} own={} brainFree={} acting={} hp={}", getType().builtInRegistryHolder().key().location().getPath(),
+                    Math.round(distanceTo(q0)), isRooted(), ownMovement(), brainFree(), isActing(), Math.round(getHealth()));
         harmLately *= 0.985F;                         // about half gone in two seconds
         readPace(getTarget());
         // GROID 0.206: several beasts plant themselves for a move with Slowness 6 to 255 lasting up to five seconds, which outlived the move and
