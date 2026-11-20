@@ -184,3 +184,18 @@ pass on the fitted skin, the Java side (a per-set geo in `DungeonGuardianRendere
 | Frozen (pilot) | yes | built, arena + skin + geo | no | no |
 | Toxic | base Zaevorath, arena rule only | n/a | no | n/a |
 | the other nine | table above | built (first pass), arena + skin + geo | no | no |
+
+### Props and third attacks (0.326.0, 2026-11-20)
+- **Props (models).** `KeeperProp` (+ `KeeperPropRenderer`, entity `lab_keeper_prop`): one small harmless GeoEntity whose `kind` picks `geo/keeper/<kind>.geo.json` + `textures/entity/keeper/<kind>.png`
+  (glowmask `_glowmask.png`). The renderer rises it out of the floor, holds, sinks it (`life`); mode 1 tumbles (a thrown glob). Built by `tools/keepers/props.py <kind|all> [--preview]` with the
+  3dixel kit (crossed cards for every point, strata/plates/glyph hand-painted faces; previews in `docs/delve/keepers/props/`). Kinds: `ice_spike` (frozen), `bone_spike` (draugr), `copper_glob`,
+  `copper_pool`, `copper_rod` (copper), `pipe_vent` (dwemer), `sand_spire` (tomb), `stone_ridge`, `galena_red`/`galena_blue` (magnetic), `sculk_tendril` (archaion), `soul_candle` (sanctum),
+  `greek_brazier` (asterion). Dev: `/summon groidcinematics:lab_keeper_prop ~ ~ ~ {Kind:"ice_spike",Life:4000,Scale:1.0f}`.
+- **Every telegraphed `Strike` now raises its set's prop** (`KeeperAttacks.props`/`propKind`): ice spires, bone tusks, obelisks, slabs, galena, tendrils burst out when it lands; pipes, braziers and candles
+  stand up with the telegraph (`leads`); copper bolts get a rod, fire a molten pool.
+- **A third attack per set (`<SET>_EXTRA`, own cooldown ~19 s, dev tag `keeper_extra`):** frozen Glacial Fissure (a line of ice spires tears toward you, then two more), tomb Obelisk Rite (obelisks ring you),
+  copper Molten Lob (globs arc in and splash into burning pools), stone Standing Stones (two closing rows of slabs), magnetic Pole Spikes (galena ring, then a pull), archaion Tendril Snare (tendrils break out
+  along the path you ran), asterion Brazier Ring (Greek-fire braziers round you), draugr Grave Call (bone tusks, then three skeleton archers climb out: the ghost shield applies), dwemer Pipe Burst
+  (pipes shoot up and blast steam), sanctum Candle Vigil (soul candles lit round you).
+- **Checked in game (bridge):** every prop renders with its texture and glow; the extra started for frozen, copper, dwemer, tomb with no errors. **Not checked:** the look of the other six in the fight (the test
+  world was crowded by Helvar's effects and the player died to the keeper), the numbers, how a pipe or skeleton plays, the steam particles on a pipe, the prop sizes against the arena.

@@ -1455,7 +1455,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-16	.geo.json
+17	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -1475,7 +1475,7 @@
 1	.part
 4	.passive
 1	.pdb
-195	.png
+196	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -4930,7 +4930,7 @@
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
 5	Kills
 1	Kiln of the First Flame
-6	Kind
+8	Kind
 1	King Gumborah 
 1	King Gumborah crashes down, unconscious! Bind all three heads with Totems of Control before he wakes.
 1	King Gumborah is badly hurt and flies off to recover!
@@ -5039,6 +5039,7 @@
 1	Let the visuals move with the soundtrack instead of a fixed timer.
 3	Level 
 1	Levels of Resistance removed while Cosmic Flame is active, if the
+2	Life
 2	LifeMin
 3	LifeTicks
 2	Lifetime
@@ -5323,7 +5324,7 @@
 2	MobEffect
 1	Mobs? Keep your back to a wall. Or a friend. Or me. I'm not much of a wall.
 1	Mod: 
-4	Mode
+6	Mode
 3	ModelScale
 5	Modifiers
 1	Molten
@@ -6398,7 +6399,7 @@
 1	Say things like 'stop highlighting', 'stop warning me', 'stop commenting', 'no more lore hints', 'stop the chatter', and 'start ... again'.
 1	Say which (or 'first', 'both'), and I'll get it.
 1	Saying it twice doesn't count twice.
-3	Scale
+5	Scale
 1	Scaled by bossRadarSize.
 1	Scales a camp's garrison cap, the size of each patrol and of the rally when its garrison is thinned. 1 = the old numbers (a garrison of up to 90, patrols of 30+); 0.3 = default.
 1	Scales how many of the heavy units (Charred knights and revenants, Mutant and Soul Knights, ossuaries, bearers, cavaliers) a host marches with. 1 = the old numbers; each kind keeps at least one if its tier has any.
@@ -9858,6 +9859,7 @@
 1	animations/helvar_cine.json
 1	animations/infernal_draugr.animation.json
 1	animations/infinitygolem/infinitygolem.animation.json
+1	animations/keeper/prop.animation.json
 1	animations/kotm/
 1	animations/kotm/prop/
 1	animations/lb/blackbone.animation.json
@@ -10126,7 +10128,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-17	archaion
+19	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -10358,7 +10360,7 @@
 2	asshole
 2	assists
 1	assume
-16	asterion
+19	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -11568,6 +11570,7 @@
 1	bone_block_top
 1	bone_gully
 1	bone_meal
+2	bone_spike
 25	bones
 1	bonfire
 1	bonusDamage
@@ -12716,9 +12719,12 @@
 1	coopScaling
 2	coordinates
 1	coords
-17	copper
+19	copper
+1	copper_glob
 3	copper_monstrosity
+2	copper_pool
 2	copper_reanimate
+1	copper_rod
 2	coppersmith
 1	copy
 1	copy_paste
@@ -13871,7 +13877,7 @@
 1	drake_shatter
 1	drake_sting
 1	drake_stream
-16	draugr
+18	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -14049,7 +14055,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-15	dwemer
+18	dwemer
 1	dwemer_
 1	dwemer_axe
 3	dwemer_brass_prowler
@@ -15650,7 +15656,7 @@
 1	frostvein
 1	froth_bank
 1	froze
-14	frozen
+16	frozen
 1	frozen_chains
 3	frozen_water
 1	fuck
@@ -15917,6 +15923,8 @@
 1	gait_swing
 1	gaitlog
 10	gale
+1	galena_blue
+1	galena_red
 1	gallery
 2	gallop
 1	galloping
@@ -16108,6 +16116,7 @@
 1	geo/fx/helvar_sword.geo.json
 1	geo/infernal_draugr.geo.json
 1	geo/infinitygolem/infinitygolem.geo.json
+1	geo/keeper/
 1	geo/kotm/
 1	geo/kotm/prop/
 1	geo/lb/
@@ -16487,7 +16496,7 @@
 1	great_jagras.geo.json
 1	greater
 1	greedyBestOf
-1	greek_brazier
+2	greek_brazier
 1	greek_fire
 1	greek_fire_floor_torch
 1	greek_fire_lantern
@@ -16934,6 +16943,7 @@
 1	groidcinematics:lab_eruption_fireball
 1	groidcinematics:lab_eruption_ground_decal
 1	groidcinematics:lab_flying_block
+1	groidcinematics:lab_keeper_prop
 1	groidcinematics:lab_luna_bolt
 1	groidcinematics:lab_radioactive_tree
 1	groidcinematics:lab_rising_magma_rock
@@ -18244,7 +18254,7 @@
 4	ice_shard
 1	ice_shard_particle
 1	ice_shards
-7	ice_spike
+9	ice_spike
 1	ice_spike_line
 1	ice_spike_marker
 2	ice_spikes
@@ -18915,6 +18925,7 @@
 3	keep_
 6	keeper
 1	keeper.
+1	keeper_extra
 1	keeper_finale
 2	keeper_room
 1	keeper_verse
@@ -19232,6 +19243,7 @@
 1	lab_hydroshot_impact
 1	lab_jump_indicator
 1	lab_jump_indicator_purple
+1	lab_keeper_prop
 1	lab_lab_target_area
 1	lab_lab_zaevorath_music_loop
 1	lab_lab_zaevorath_music_start
@@ -20373,7 +20385,7 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-14	magnetic
+16	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
 1	magnetic_caves_ambience_mood
@@ -22683,6 +22695,7 @@
 1	pioneer
 2	pipe
 1	pipe down
+1	pipe_vent
 1	piss off
 1	piston
 1	piston_crush
@@ -24006,7 +24019,7 @@
 3	salvo
 1	sample
 1	samurai
-19	sanctum
+22	sanctum
 2	sanctumEnvoyChanceMultiplier
 2	sanctumEnvoyCooldownMinutes
 1	sanctums
@@ -24019,6 +24032,7 @@
 21	sand_maw
 1	sand_maw_grotto
 1	sand_spike
+1	sand_spire
 1	sand_wall
 1	sandstone
 9	sandworm
@@ -24145,6 +24159,7 @@
 1	sculk_eruption
 2	sculk_hand
 2	sculk_mound
+1	sculk_tendril
 6	sculkbound_gladiator
 1	scum
 15	scylla
@@ -25095,6 +25110,7 @@
 1	soul_
 3	soul_behold
 1	soul_burst
+1	soul_candle
 1	soul_chains
 2	soul_clerk
 1	soul_clone
@@ -25535,8 +25551,9 @@
 4	stone_crack
 1	stone_garden
 2	stone_hoe
-13	stone_labyrinth
+15	stone_labyrinth
 1	stone_pickaxe
+1	stone_ridge
 1	stone_shovel
 2	stone_sword
 1	stoned
@@ -26546,6 +26563,7 @@
 1	textures/entity/infinitygolem/
 1	textures/entity/infinitygolem/textureinfinitygolem_2.png
 1	textures/entity/kamikaze_angel.png
+1	textures/entity/keeper/
 1	textures/entity/knight_boss
 2	textures/entity/knight_boss.png
 1	textures/entity/knight_boss_emissive.png
@@ -27221,7 +27239,7 @@
 2	token_type_ids
 3	told
 2	toll
-14	tomb
+16	tomb
 1	tomb_guard
 1	tomb_mummy
 2	tomorrow
@@ -28950,28 +28968,28 @@
 1	zaevorath_devour_roar
 1	zaevorath_ground_eruption
 2	zaevorath_head_combo
-4	zaevorath_head_slam
+7	zaevorath_head_slam
 1	zaevorath_head_swipe
 1	zaevorath_head_swipe_left
 1	zaevorath_head_swipe_right
 3	zaevorath_idle_loop
 2	zaevorath_intro
-5	zaevorath_laser_breath
+7	zaevorath_laser_breath
 1	zaevorath_long_roar
 1	zaevorath_long_roar2
 1	zaevorath_long_roar_v2
 1	zaevorath_magic
 12	zaevorath_mini_ultimates
 3	zaevorath_phase_change
-5	zaevorath_roar_facing_up
+7	zaevorath_roar_facing_up
 2	zaevorath_roar_normal
 1	zaevorath_short_growl
 1	zaevorath_short_growl_tense
 1	zaevorath_short_roar
 1	zaevorath_short_roar2
-2	zaevorath_short_tail_stomp
+4	zaevorath_short_tail_stomp
 1	zaevorath_stomp
-2	zaevorath_tail_stomp
+3	zaevorath_tail_stomp
 4	zaevorath_trigger_controller
 1	zaevorath_very_short_growl
 1	zam_wa_hitbox
