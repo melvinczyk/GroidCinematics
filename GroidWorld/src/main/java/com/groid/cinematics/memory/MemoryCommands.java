@@ -166,6 +166,17 @@ public final class MemoryCommands {
                     c.getSource().sendSuccess(() -> Component.literal(used ? "Used." : "Not an altar."), false);
                     return used ? 1 : 0;
                 }))))
+                .then(Commands.literal("fight").then(Commands.argument("boss", StringArgumentType.greedyString()).executes(c -> {   // dev: the fight at a shrine by its name, no orb (you must be in the hall)
+                    ServerPlayer pl = c.getSource().getPlayerOrException();
+                    String want = StringArgumentType.getString(c, "boss").trim();
+                    for (var sh : Hall.shrines())
+                        if (sh.name().equalsIgnoreCase(want)) {
+                            Hall.devStart(pl, sh, OrbTier.ESOTERIC);
+                            return Hall.fighting(pl) ? 1 : 0;
+                        }
+                    c.getSource().sendFailure(Component.literal("No shrine named " + want));
+                    return 0;
+                })))
                 .then(Commands.literal("leave").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     if (MemoryRealm.leave(p)) return 1;

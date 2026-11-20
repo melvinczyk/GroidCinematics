@@ -45,6 +45,7 @@ public final class HallClient {
 
     private static float glow;              // 0 outside .. 1 inside, eased: the light and the fog slide rather than snap
     private static float pale;              // 0 .. 1 in a fight with "mood": "pale" (the daylight effect at amplifier 1): a pale night, cold and close
+    private static float haze;              // 0 .. 1 in a flat world memory (daylight amplifier 2): the far edge dissolves into the golden haze
     private static float ash;               // 0 .. 1 in the hall itself (not a fight): Firelink's dusk, ash and candlelight over the golden hour
     private static float dark;              // 0 .. 1 while a portal stands open in the hall: everything goes black but the portal (eased)
     private static Song song;
@@ -117,6 +118,7 @@ public final class HallClient {
             dark += ((in && portalOpen() ? 1F : 0F) - dark) * 0.045F;
             var dl = mc0().player == null ? null : mc0().player.getEffect(com.groid.cinematics.memory.MemoryEntities.DAYLIGHT.get());
             pale += ((!in && dl != null && dl.getAmplifier() == 1 ? 1F : 0F) - pale) * 0.08F;
+            haze += ((!in && dl != null && dl.getAmplifier() == 2 ? 1F : 0F) - haze) * 0.08F;
             var mc = Minecraft.getInstance();
             if (in && !mc.isPaused()) cinders(mc);
             clock++;
@@ -153,8 +155,8 @@ public final class HallClient {
 
         @SubscribeEvent
         public static void fog(ViewportEvent.RenderFog e) {
-            if (ash < 0.01F && pale < 0.01F || e.getMode() != net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN) return;
-            float near = Mth.lerp(ash, e.getNearPlaneDistance(), 18F), far = Mth.lerp(ash, e.getFarPlaneDistance(), 150F);   // the far shrine fades into the haze
+            if (ash < 0.01F && pale < 0.01F && haze < 0.01F || e.getMode() != net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN) return;
+            float near = Mth.lerp(ash, Mth.lerp(haze, e.getNearPlaneDistance(), 60F), 18F), far = Mth.lerp(ash, Mth.lerp(haze, e.getFarPlaneDistance(), 200F), 150F);   // the far shrine fades into the haze
             e.setNearPlaneDistance(Mth.lerp(pale, near, 2F));                          // the pale night: you see the room, and not much past its middle
             e.setFarPlaneDistance(Mth.lerp(pale, far, 26F));
             e.setCanceled(true);
