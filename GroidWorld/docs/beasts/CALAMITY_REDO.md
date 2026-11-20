@@ -103,3 +103,23 @@ code with codixel's flow method and a hue-shifted ramp, not as stacks of 3dixel 
 Update, same day (owner: "a lot better, but too detailed; more pixel art, and make it look good in game, not only as a sprite"): `fire_cyclone.js` now draws a **44x60 sprite, 5 flat ramp colours, no dither, a two-tone selout outline**
 (was 96x128 and 7 colours), and exports `frame_strip.png` (24 frames stacked, 46x62 each). **In game** the prop is **three crossed double-sided planes (0/60/120 degrees) carrying that strip as an
 animated texture**, rendered fullbright, the whole prop spinning slowly, so it reads as a volume from every side; checked with the 3dixel renderer. Not yet wired into the game.
+
+## Owner verdicts, 2026-11-20 (and what changed)
+
+- **Vissiyah is artillery, not a brawler** ("it looks like it would shoot beams of concentrated lava, not punch you"). Her kit now: `lava_beam` (12-70 blocks, slow-turning orange beam from the throat), `firestorm`
+  (pyre-burst lanes, 6-50 blocks: the fire explosions the owner likes, to be used more), `wingstorm` = **Wing Cyclone**, `sky_crush`, `tail_spines`, `pyre_snatch`, brood, mending. **Pounce, claws and tail impale are
+  out of the rotation**; wing slam and the tail sweeps stay only as answers to a hugger. New `KotmBeast.artillery()` hook: no walk-in bias, no close-range preference, no far-range penalty. She stops walking at 16
+  blocks (`engageReach`) and gives ground when the quarry is under 9 (retreats 14 blocks, `combatTick`). Measured: she holds 8-30 blocks and keeps moving.
+- **Wing Cyclone is now a swarm, not a model** (`client/fx/KSwarm.java`, sheet `tools/vfx_art/fire_swarm.py` -> `textures/kotm/fx/swarm_fire.png`: 4 flame frames x 3 heats, codixel ember ramp, rounded teardrop
+  flames): 460 upright camera-facing flame sprites on a widening helix, each with its own size, radius and lean, growing in from embers and cooling as they rise. Used by `KotmVortexEntity` whenever the palette is
+  RED or ORANGE; other palettes keep the old rings until they are redone. 3dixel solid tiers (candy-cane look) and codixel crossed planes (clip) were both rejected. Seen in game (frames in the session).
+- Test switch: `/groid kotm brain off|on` (off: only forced moves, so one move can be filmed alone).
+- **Still open**: Vissiyah's animations (every move still plays the old near-identical clips, the owner says they are awful), the other 19 calamities (AI, kit, FX, animations), the shared `KotmFx` FX for every
+  other beast, and the crater digging beasts into the floor.
+
+### Pitfalls found this round (also in PITFALLS.md)
+
+- A swarm that uses `i * 0.618` for height and `i * 2.4` (the golden angle) for angle puts every sprite of one height at one angle: the whole effect collapses to a single spiral line (it read as a "red lance").
+  Use unrelated multipliers (0.618 vs 0.7549) for independent properties.
+- Harness: a death in the agent world respawns the player in the Memory Hall dimension; `stop` takes about 25 s (a `start` before it is down says "already up"); to get a clean flat overworld `stop`, wait until
+  `state` says "not up", `rm -rf run/saves/agent_test`, then `start --mode agent`.

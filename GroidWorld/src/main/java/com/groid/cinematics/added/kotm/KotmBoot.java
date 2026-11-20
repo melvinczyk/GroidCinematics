@@ -109,6 +109,8 @@ public final class KotmBoot {
             src.sendSuccess(() -> Component.literal(n.getName().getString() + ": " + move), false);
             return 1;
         })));
+        d.then(Commands.literal("brain").then(Commands.literal("off").executes(ctx -> { KotmBeast.brainOff = true; return 1; }))
+                .then(Commands.literal("on").executes(ctx -> { KotmBeast.brainOff = false; return 1; })));
         root.then(d);
     }
 

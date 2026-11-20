@@ -395,6 +395,10 @@ public final class KotmFxRenderers {
             FxPalette p = e.palette();
             float h = e.height() * g, r0 = e.radius() * g;
             Vec3 cr = KDraw.camRel(e, pt);
+            if (p == FxPalette.RED || p == FxPalette.ORANGE) {
+                KSwarm.fire(buf, pose, cr, t, e.radius() * 1.5F * g, h);
+                return;
+            }
             g *= (float) Mth.clamp((Math.sqrt(cr.x * cr.x + cr.z * cr.z) - r0 * 1.2) / (r0 * 2 + 1), 0.12, 1);     // from inside, it thins
             int rings = 9;
             for (int i = 0; i < rings; i++) {

@@ -224,3 +224,8 @@ blocks/s from game ticks (`ents` positions against `state.tick`), not by eye. Se
 - [ ] Gait speeds measured (`beast_gait.py`) and wired; chase = run / 0.55.
 - [ ] Signature attacks have props from source art.
 - [ ] Bridge test: it walks, runs, attacks, flinches, goes down and dies with the mod's death.
+
+## P47: a swarm effect collapsed to one line (2026-11-20)
+
+Cause: sprite height from `frac(i * 0.618)` and angle from `i * 2.399963` (the golden angle, 0.382 turns): angle in turns is `1 - height`, so all sprites of a height share an angle. Hit: Vissiyah's cyclone drew
+as one thin tilted spiral. Fix: independent multipliers (0.7549 for angle, 0.5698 / 0.3247 / 0.8192 for jitter). Check: render the effect once from the side and from above before judging the look.
