@@ -64,3 +64,4 @@ copper/delve/boss_arena
 sanctum/delve/flow_court
 sanctum/delve/flow_court_b
 sanctum/delve/flow_court_c
+sanctum/delve/flow_entrance
