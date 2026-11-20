@@ -342,3 +342,11 @@ Checked in Blockbench only (contact sheets, side and front three-quarter views);
 knockdowns roll the body onto a flank with a modest drop, measure before trusting them. Pitfalls found here: an unkeyed bone shows its bind pose in a
 Blockbench render (the wings of the Beetle show as streaks, the Mantis wings splay) but in game it keeps whatever the idle/walk controller gives it, so judge
 poses by the keyed bones; probe an unfamiliar bone (a ±30 test clip on a copy of the animation file, `ANIM=<file>`) before writing a pose.
+
+### King and Queen: reactions (2026-11-20)
+
+Their flinches, King stagger/knockdown/get-up and Queen air stagger were already hand-authored with `beastanim` (`gen_king_anims.py`, `gen_queen_anims.py`), so
+they stay. Added: `flinch_rear` (struck from behind: lurch forward, heads flung up, wings snap, tail whips) and `flinch_heavy` (one blow of 8 percent of max
+health or more: the King rears with three heads roaring and crashes down, the Queen is flung and rolled onto a wing and catches the air). `KingKit.flinch` and
+`QueenKit.hurt` pick them by bearing and size; both are in the entities' `PLAYED` lists. In Blockbench and in game (a 20 and a 400 damage hit, 0 exceptions;
+the clip choice itself was not logged). Still not done: Hunt parts and wounds for the two (they keep their multipart boxes).
