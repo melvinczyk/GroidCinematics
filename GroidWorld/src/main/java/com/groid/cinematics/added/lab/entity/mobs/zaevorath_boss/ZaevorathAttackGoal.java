@@ -216,6 +216,8 @@ extends WarlockAttackGoal {
                 this.handleBasicRangedLogic(this.getAnimationTick());
             } else if (this.currentAttack == AttackType.SWEEPING_LASER_BREATH) {
                 this.handleSweepingLaserBreathLogic(this.getAnimationTick());
+            } else if (com.groid.cinematics.added.lab.entity.mobs.dungeon_guardian.KeeperAttacks.isSignature(this.currentAttack)) {
+                com.groid.cinematics.added.lab.entity.mobs.dungeon_guardian.KeeperAttacks.tick(this.zaevorath, this.currentAttack, this.getAnimationTick(), this.target);
             }
             if (this.currentAttack.data.isHitFrame(this.meleeAnimTimer)) {
                 this.performMeleeAttack(distanceSquared);
@@ -1445,6 +1447,10 @@ extends WarlockAttackGoal {
         if (!this.zaevorath.isDevourOnCooldown() && this.zaevorath.getHealth() <= this.zaevorath.getMaxHealth() * 0.5f) {
             return AttackType.DEVOUR;
         }
+        AttackType signature = com.groid.cinematics.added.lab.entity.mobs.dungeon_guardian.KeeperAttacks.pick(this.zaevorath);   // a Dungeon Guardian's verse or finale
+        if (signature != null) {
+            return signature;
+        }
         if (isNature && !this.zaevorath.isMiniUltimateOnCooldown()) {
             this.zaevorath.putMiniUltimateOnCooldown();
             return AttackType.DESCENT_OF_DECAY;
@@ -1794,7 +1800,27 @@ extends WarlockAttackGoal {
         SHOOT_CATALYTIC_BOLT(51, "zaevorath_roar_facing_up", 0.15f, 0.1f, 2.0f, 0.1f, 20, 30, null, 40),
         BURROWED_STRIKE(300, "zaevorath_burrow_bite", 0.35f, 0.15f, 2.0f, 0.0f, 50, 60, null, 49, 285),
         DESCENT_OF_DECAY(103, "zaevorath_mini_ultimates", 1.5f, 0.75f, 1.5f, 2.0f, 60, 80, null, 80),
-        RIFT_OF_THE_WANING_MOON(103, "zaevorath_mini_ultimates", 1.5f, 0.75f, 1.5f, 2.0f, 55, 60, null, 80);
+        RIFT_OF_THE_WANING_MOON(103, "zaevorath_mini_ultimates", 1.5f, 0.75f, 1.5f, 2.0f, 55, 60, null, 80),
+        FROZEN_VERSE(51, "zaevorath_roar_facing_up", 0.6f, 0.08f, 2.0f, 0.0f, 25, 35, null),
+        TOMB_VERSE(105, "zaevorath_head_slam", 0.6f, 0.08f, 9.0f, 0.0f, 25, 35, null),
+        COPPER_VERSE(51, "zaevorath_roar_facing_up", 0.6f, 0.08f, 2.0f, 0.0f, 25, 35, null),
+        STONE_VERSE(80, "zaevorath_short_tail_stomp", 0.6f, 0.08f, 5.0f, 0.0f, 25, 35, null),
+        MAGNETIC_VERSE(95, "zaevorath_laser_breath", 0.6f, 0.08f, 3.0f, 0.0f, 25, 35, null),
+        ARCHAION_VERSE(105, "zaevorath_head_slam", 0.6f, 0.08f, 9.0f, 0.0f, 25, 35, null),
+        ASTERION_VERSE(185, "zaevorath_head_combo", 0.6f, 0.08f, 9.0f, 0.0f, 25, 35, null),
+        DRAUGR_VERSE(51, "zaevorath_roar_facing_up", 0.6f, 0.08f, 2.0f, 0.0f, 25, 35, null),
+        DWEMER_VERSE(140, "zaevorath_tail_stomp", 0.6f, 0.08f, 5.0f, 0.0f, 25, 35, null),
+        SANCTUM_VERSE(51, "zaevorath_roar_facing_up", 0.6f, 0.08f, 2.0f, 0.0f, 25, 35, null),
+        FROZEN_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        TOMB_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        COPPER_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        STONE_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        MAGNETIC_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        ARCHAION_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        ASTERION_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        DRAUGR_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        DWEMER_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null),
+        SANCTUM_FINALE(103, "zaevorath_mini_ultimates", 1.0f, 0.15f, 1.5f, 0.0f, 55, 60, null);
 
         public final AttackAnimationData data;
         public final float damageMultiplier;

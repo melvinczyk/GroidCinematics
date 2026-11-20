@@ -8518,6 +8518,8 @@
 1	[hunt] rift-step {} -> {} ({} blocks off)
 1	[hunt] {} sent for {} at {} ({} blocks)
 1	[hunt] {}'s Mark fell to {}: the Alpha gave way to a Pursuer
+1	[keeper] strike at {} hits {}
+1	[keeper] {} starts {} (target {} blocks away)
 1	[kinfight] {} spawned, {} hp
 1	[kinfight] {} starts {} (hp {})
 1	[kotm-idle] {} d={} rooted={} own={} brainFree={} acting={} hp={}
@@ -10111,7 +10113,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-14	archaion
+16	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -10343,7 +10345,7 @@
 2	asshole
 2	assists
 1	assume
-13	asterion
+15	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -12025,7 +12027,7 @@
 1	cast_ultimate_end
 4	caster
 2	cat
-29	cataclysm
+30	cataclysm
 1	cataclysm:
 2	cataclysm:abyss_blast_only_charge
 2	cataclysm:ancient_remnant
@@ -12686,7 +12688,7 @@
 1	coopScaling
 2	coordinates
 1	coords
-14	copper
+16	copper
 3	copper_monstrosity
 2	copper_reanimate
 2	coppersmith
@@ -13841,7 +13843,7 @@
 1	drake_shatter
 1	drake_sting
 1	drake_stream
-12	draugr
+15	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -14019,7 +14021,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-12	dwemer
+14	dwemer
 1	dwemer_
 1	dwemer_axe
 3	dwemer_brass_prowler
@@ -15608,7 +15610,7 @@
 1	frostvein
 1	froth_bank
 1	froze
-11	frozen
+13	frozen
 1	frozen_chains
 3	frozen_water
 1	fuck
@@ -18866,7 +18868,9 @@
 3	keep_
 6	keeper
 1	keeper.
+1	keeper_finale
 2	keeper_room
+1	keeper_verse
 1	keeprooms
 1	keeps
 1	kek
@@ -20301,7 +20305,7 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-11	magnetic
+13	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
 1	magnetic_caves_ambience_mood
@@ -23085,7 +23089,7 @@
 3	rattle
 1	ravager
 1	rave
-16	rawtypes
+17	rawtypes
 1	ray
 1	ray_
 2	ray_end
@@ -23907,7 +23911,7 @@
 3	salvo
 1	sample
 1	samurai
-16	sanctum
+18	sanctum
 2	sanctumEnvoyChanceMultiplier
 2	sanctumEnvoyCooldownMinutes
 1	sanctums
@@ -25430,7 +25434,7 @@
 4	stone_crack
 1	stone_garden
 2	stone_hoe
-10	stone_labyrinth
+12	stone_labyrinth
 1	stone_pickaxe
 1	stone_shovel
 2	stone_sword
@@ -27113,7 +27117,7 @@
 2	token_type_ids
 3	told
 2	toll
-11	tomb
+13	tomb
 1	tomb_guard
 1	tomb_mummy
 2	tomorrow
@@ -27641,7 +27645,7 @@
 3	unbreakable
 1	unbreaking
 1	unchanged  
-56	unchecked
+57	unchecked
 4	uncommon
 1	uncommon_material
 84	undefined
@@ -28837,29 +28841,29 @@
 1	zaevorath_devour_interruption
 1	zaevorath_devour_roar
 1	zaevorath_ground_eruption
-1	zaevorath_head_combo
-2	zaevorath_head_slam
+2	zaevorath_head_combo
+4	zaevorath_head_slam
 1	zaevorath_head_swipe
 1	zaevorath_head_swipe_left
 1	zaevorath_head_swipe_right
 3	zaevorath_idle_loop
 2	zaevorath_intro
-4	zaevorath_laser_breath
+5	zaevorath_laser_breath
 1	zaevorath_long_roar
 1	zaevorath_long_roar2
 1	zaevorath_long_roar_v2
 1	zaevorath_magic
-2	zaevorath_mini_ultimates
+12	zaevorath_mini_ultimates
 3	zaevorath_phase_change
-1	zaevorath_roar_facing_up
+5	zaevorath_roar_facing_up
 2	zaevorath_roar_normal
 1	zaevorath_short_growl
 1	zaevorath_short_growl_tense
 1	zaevorath_short_roar
 1	zaevorath_short_roar2
-1	zaevorath_short_tail_stomp
+2	zaevorath_short_tail_stomp
 1	zaevorath_stomp
-1	zaevorath_tail_stomp
+2	zaevorath_tail_stomp
 4	zaevorath_trigger_controller
 1	zaevorath_very_short_growl
 1	zam_wa_hitbox
