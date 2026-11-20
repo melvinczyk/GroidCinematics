@@ -61,6 +61,11 @@ public final class KeeperAttacks {
             Map.entry("draugr", new AttackType[]{AttackType.DRAUGR_VERSE, AttackType.DRAUGR_FINALE}),
             Map.entry("dwemer", new AttackType[]{AttackType.DWEMER_VERSE, AttackType.DWEMER_FINALE}),
             Map.entry("sanctum", new AttackType[]{AttackType.SANCTUM_VERSE, AttackType.SANCTUM_FINALE}));
+    /** Per set: its third attack, drawn on its own cooldown (a different shape of fight from the verse and the finale). */
+    private static final Map<String, AttackType> EXTRA = Map.of(
+            "frozen", AttackType.FROZEN_EXTRA, "tomb", AttackType.TOMB_EXTRA, "copper", AttackType.COPPER_EXTRA, "stone_labyrinth", AttackType.STONE_EXTRA,
+            "magnetic", AttackType.MAGNETIC_EXTRA, "archaion", AttackType.ARCHAION_EXTRA, "asterion", AttackType.ASTERION_EXTRA, "draugr", AttackType.DRAUGR_EXTRA,
+            "dwemer", AttackType.DWEMER_EXTRA, "sanctum", AttackType.SANCTUM_EXTRA);
     private static final Set<AttackType> ALL = EnumSet.noneOf(AttackType.class);
 
     static {
@@ -68,6 +73,7 @@ public final class KeeperAttacks {
             ALL.add(a[0]);
             ALL.add(a[1]);
         }
+        ALL.addAll(EXTRA.values());
     }
 
     public static boolean isSignature(AttackType a) {
@@ -79,7 +85,7 @@ public final class KeeperAttacks {
         final List<Ev> events = new ArrayList<>();
         final List<UUID> adds = new ArrayList<>();
         final List<Vec3> trail = new ArrayList<>();
-        int verseCd = 160, finaleCd = 260;
+        int verseCd = 160, finaleCd = 260, extraCd = 240;
         Vec3 home;                                   // where the fight began: the arena rule works round it
         int ruleT;
         final List<Patch> acid = new ArrayList<>();
@@ -99,9 +105,14 @@ public final class KeeperAttacks {
         State st = g.keeper();
         if (g.getTags().remove("keeper_verse")) return s[0];                         // dev: /tag <keeper> add keeper_verse | keeper_finale starts it next
         if (g.getTags().remove("keeper_finale")) return s[1];
+        if (g.getTags().remove("keeper_extra")) return EXTRA.get(g.profile().id());
         if (g.phaseIndex() == 2 && st.finaleCd <= 0) {
             st.finaleCd = 900;
             return s[1];
+        }
+        if (st.extraCd <= 0 && g.getRandom().nextFloat() < 0.5f) {
+            st.extraCd = 380;
+            return EXTRA.get(g.profile().id());
         }
         if (st.verseCd <= 0 && g.getRandom().nextFloat() < 0.5f) {
             st.verseCd = 340;
@@ -115,6 +126,7 @@ public final class KeeperAttacks {
         State st = g.keeper();
         if (st.verseCd > 0) st.verseCd--;
         if (st.finaleCd > 0) st.finaleCd--;
+        if (st.extraCd > 0) st.extraCd--;
         LivingEntity tg = g.getTarget();
         if (tg != null) {
             st.trail.add(tg.position());
@@ -302,6 +314,105 @@ public final class KeeperAttacks {
             case SANCTUM_FINALE -> {                                                    // Soul Pyre (the candle ward's place): soul fire follows you and lingers
                 if (t >= 10 && t <= 100 && t % 9 == 1) st.events.add(new Strike(g, target.position(), 2.8f, 22, 0.5f, 0.05f, Eff.FIRE, 70));
             }
+            case FROZEN_EXTRA -> {                                                      // Glacial Fissure: a line of ice spires tears out of the floor toward you
+                if (t == 26) {
+                    cry(g);
+                    Vec3 dir = new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize();
+                    for (int i = 0; i < 11; i++) st.events.add(new Strike(g, me.add(dir.scale(5 + i * 3.1)), 2.4f, 8 + i * 3, 0.5f, 0.06f, Eff.SLOW, 14));
+                }
+                if (t == 52) {
+                    Vec3 dir = new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize();
+                    for (int s2 = -1; s2 <= 1; s2 += 2) {
+                        Vec3 d2 = dir.yRot((float) Math.toRadians(24 * s2));
+                        for (int i = 0; i < 8; i++) st.events.add(new Strike(g, me.add(d2.scale(6 + i * 3.4)), 2.2f, 10 + i * 3, 0.4f, 0.05f, Eff.SLOW, 14));
+                    }
+                }
+            }
+            case TOMB_EXTRA -> {                                                        // Obelisk Rite: sandstone obelisks erupt round you, one under your feet
+                if (t == 26) {
+                    cry(g);
+                    for (int i = 0; i < 6; i++) {
+                        double an = i * Math.PI / 3 + g.getRandom().nextFloat() * 0.4;
+                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 5, 0, Math.sin(an) * 5), 2.4f, 24 + i * 3, 0.5f, 0.06f, Eff.WITHER, 30));
+                    }
+                    st.events.add(new Strike(g, tp, 2.6f, 48, 0.6f, 0.07f, Eff.WITHER, 30));
+                }
+            }
+            case COPPER_EXTRA -> {                                                      // Molten Lob: it spits globs of molten copper that land as burning pools
+                if (t == 22 || t == 40 || t == 58) {
+                    cry(g);
+                    Vec3 aim = t == 22 ? tp : tp.add((g.getRandom().nextFloat() - 0.5) * 8, 0, (g.getRandom().nextFloat() - 0.5) * 8);
+                    st.events.add(new Glob(g, me.add(new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize().scale(6)).add(0, 8, 0), aim, 26));
+                }
+            }
+            case STONE_EXTRA -> {                                                       // Standing Stones: two rows of slabs rise either side of you and close
+                if (t == 40) {
+                    cry(g);
+                    Vec3 dir = new Vec3(tp.x - me.x, 0, tp.z - me.z).normalize(), side = new Vec3(-dir.z, 0, dir.x);
+                    for (int i = 0; i < 6; i++) for (int sd = -1; sd <= 1; sd += 2)
+                        st.events.add(new Strike(g, tp.add(dir.scale(-8 + i * 3.2)).add(side.scale(sd * (5.5 - i * 0.5))), 2.2f, 22 + i * 4, 0.5f, 0.05f, Eff.LIFT, 40));
+                }
+            }
+            case MAGNETIC_EXTRA -> {                                                    // Pole Spikes: galena shards of both poles ring you, then the field pulls
+                if (t == 12) {
+                    cry(g);
+                    for (int i = 0; i < 8; i++) {
+                        double an = i * Math.PI / 4;
+                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 5.5, 0, Math.sin(an) * 5.5), 2.2f, 30 + i * 2, 0.5f, 0.06f, Eff.NONE, 20));
+                    }
+                }
+                if (t == 22) mark(g, me, 26, 14, 0xE03050);
+                if (t == 36) st.events.add(new Pulse(g, 14, true, 26, 0.6f, 0.05f));
+            }
+            case ARCHAION_EXTRA -> {                                                    // Tendril Snare: it listens; tendrils break out along the path you ran
+                if (t == 20) {
+                    cry(g);
+                    int n = st.trail.size();
+                    for (int i = 0; i < 6 && n > 0; i++) {
+                        Vec3 pt = st.trail.get(Math.max(0, n - 1 - i * 9));
+                        st.events.add(new Strike(g, pt, 2.8f, 16 + i * 5, 0.5f, 0.06f, Eff.DARK, 20));
+                    }
+                    st.events.add(new Strike(g, tp, 3f, 40, 0.6f, 0.07f, Eff.DARK, 20));
+                }
+            }
+            case ASTERION_EXTRA -> {                                                    // Brazier Ring: bronze braziers of Greek fire stand round you
+                if (t == 36) {
+                    cry(g);
+                    for (int i = 0; i < 6; i++) {
+                        double an = i * Math.PI / 3 + 0.3;
+                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 6, 0, Math.sin(an) * 6), 2.6f, 18 + i * 3, 0.45f, 0.04f, Eff.FIRE, 90));
+                    }
+                }
+            }
+            case DRAUGR_EXTRA -> {                                                      // Grave Call: bone tusks break the ground and skeletons climb out
+                if (t == 26) {
+                    cry(g);
+                    for (int i = 0; i < 5; i++) {
+                        double an = i * Math.PI * 2 / 5 + 0.4;
+                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 4.5, 0, Math.sin(an) * 4.5), 2.4f, 20 + i * 3, 0.5f, 0.06f, Eff.SLOW, 20));
+                    }
+                }
+                if (t == 40 && st.adds.isEmpty()) summonSkeletons(g, target, 3);
+            }
+            case DWEMER_EXTRA -> {                                                      // Pipe Burst: pipes shoot up through the floor and blast steam
+                if (t == 28) {
+                    cry(g);
+                    st.events.add(new Strike(g, tp, 2.8f, 26, 0.55f, 0.06f, Eff.LIFT, 14));
+                    for (int i = 0; i < 7; i++) {
+                        double an = g.getRandom().nextFloat() * Math.PI * 2, r = 3 + g.getRandom().nextFloat() * 7;
+                        st.events.add(new Strike(g, tp.add(Math.cos(an) * r, 0, Math.sin(an) * r), 2.8f, 22 + i * 4, 0.5f, 0.05f, Eff.LIFT, 14));
+                    }
+                }
+            }
+            case SANCTUM_EXTRA -> {                                                     // Candle Vigil: tall soul candles are lit round you and burn
+                if (t == 20) {
+                    cry(g);
+                    for (int i = 0; i < 5; i++) {
+                        double an = i * Math.PI * 2 / 5 + 0.6;
+                        st.events.add(new Strike(g, tp.add(Math.cos(an) * 5, 0, Math.sin(an) * 5), 2.6f, 20 + i * 4, 0.45f, 0.04f, Eff.FIRE, 100));
+                    }
+                }
+            }
             default -> {
             }
         }
@@ -322,12 +433,14 @@ public final class KeeperAttacks {
         Strike(DungeonGuardianEntity g, Vec3 pos, float r, int delay, float mult, float hp, Eff eff, int linger) {
             this.pos = pos; this.r = r; this.delay = delay; this.mult = mult; this.hp = hp; this.eff = eff; this.linger = linger;
             mark(g, pos, r, delay, g.getShieldColorHex());
+            if (leads(g, eff)) props(g, pos, r, eff, delay + Math.max(linger, 0) + 14);
         }
 
         @Override
         public boolean tick(DungeonGuardianEntity g) {
             age++;
             ParticleOptions[] lk = look(g);
+            if (age == delay && !leads(g, eff)) props(g, pos, r, eff, Math.max(linger, 0) + 30);
             if (age < delay && age % 3 == 0) fx(g, lk[1], pos.add(0, 0.2, 0), 2, r * 0.5, 0.1, r * 0.5, 0.01);
             if (age == delay) {
                 for (int h = 0; h < 9; h++) fx(g, lk[0], pos.add(0, h * 0.8, 0), 5, r * 0.3, 0.2, r * 0.3, 0.05);
@@ -946,6 +1059,95 @@ public final class KeeperAttacks {
             m.setTarget(target);
             g.level().addFreshEntity(m);
             g.keeper().adds.add(m.getUUID());
+            fx(g, ParticleTypes.SOUL, m.position().add(0, 1, 0), 20, 0.4, 0.8, 0.4, 0.05);
+        }
+    }
+
+    // ---- props: the models the attacks raise (KeeperProp, tools/keepers/props.py) ----
+
+    /** The prop an attack of this set and kind raises, or null (then it stays particles). */
+    static String propKind(DungeonGuardianEntity g, Eff eff) {
+        return switch (g.profile().id()) {
+            case "frozen" -> "ice_spike";
+            case "tomb" -> "sand_spire";
+            case "copper" -> eff == Eff.NONE ? "copper_rod" : eff == Eff.FIRE ? "copper_pool" : null;
+            case "stone_labyrinth" -> "stone_ridge";
+            case "magnetic" -> g.getRandom().nextBoolean() ? "galena_red" : "galena_blue";
+            case "archaion" -> "sculk_tendril";
+            case "asterion" -> eff == Eff.FIRE ? "greek_brazier" : null;
+            case "draugr" -> "bone_spike";
+            case "dwemer" -> "pipe_vent";
+            case "sanctum" -> eff == Eff.FIRE ? "soul_candle" : null;
+            default -> null;
+        };
+    }
+
+    /** Pipes, braziers and candles stand up with the telegraph (they are the warning); the rest burst out when it lands. */
+    static boolean leads(DungeonGuardianEntity g, Eff eff) {
+        String id = g.profile().id();
+        return id.equals("dwemer") || id.equals("asterion") && eff == Eff.FIRE || id.equals("sanctum") && eff == Eff.FIRE;
+    }
+
+    /** Plants the set's props over a circle: one in the middle, a ring of more as it grows. */
+    static void props(DungeonGuardianEntity g, Vec3 pos, float r, Eff eff, int life) {
+        String kind = propKind(g, eff);
+        if (kind == null) return;
+        if (kind.equals("copper_pool")) {                                         // the pool is as wide as the splash
+            KeeperProp.spawn(g.level(), kind, pos, life, r / 1.75f, 0, 0);
+            return;
+        }
+        int n = r < 2.5f ? 1 : Math.min(5, Math.round(r / 1.8f));
+        float sc = Math.min(1.5f, Math.max(0.7f, r / 2.6f));
+        for (int i = 0; i < n; i++) {
+            Vec3 at = i == 0 ? pos : pos.add(Math.cos(i * 2.4) * r * 0.55, 0, Math.sin(i * 2.4) * r * 0.55);
+            KeeperProp.spawn(g.level(), i == 0 ? kind : propKind(g, eff), at, life, i == 0 ? sc : sc * 0.75f, g.getRandom().nextFloat() * 360f, 0);
+        }
+    }
+
+    /** Copper: a thrown glob of molten copper flying an arc to a marked spot, where it splashes into a pool that burns. */
+    static final class Glob implements Ev {
+        final Vec3 from, to;
+        final int flight;
+        KeeperProp prop;
+        int age;
+
+        Glob(DungeonGuardianEntity g, Vec3 from, Vec3 to, int flight) {
+            this.from = from; this.to = to; this.flight = flight;
+            mark(g, to, 3.2f, flight, g.getShieldColorHex());
+            prop = KeeperProp.spawn(g.level(), "copper_glob", from, flight + 4, 1.8f, 0, 1);
+            g.level().playSound(null, net.minecraft.core.BlockPos.containing(from), LabSounds.BOSS_ATTACK_WARNING.get(), g.getSoundSource(), 1.5f, 1.6f);
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            double u = Math.min(1.0, age / (double) flight);
+            Vec3 p = from.lerp(to, u).add(0, 7 * 4 * u * (1 - u), 0);
+            if (prop != null && prop.isAlive()) prop.setPos(p.x, Math.max(p.y, to.y), p.z);
+            if (age % 2 == 0) fx(g, ParticleTypes.LAVA, p, 1, 0.2, 0.2, 0.2, 0);
+            if (age >= flight) {
+                if (prop != null) prop.discard();
+                g.keeper().events.add(new Strike(g, to, 3.2f, 1, 0.6f, 0.07f, Eff.FIRE, 90));
+                return true;
+            }
+            return false;
+        }
+    }
+
+    /** Draugr: skeletons climb out of the barrow: archers in the set's own bone, part of the shield that the dead give it. */
+    static void summonSkeletons(DungeonGuardianEntity g, LivingEntity target, int n) {
+        EntityType<?> type = EntityType.SKELETON;
+        for (int i = 0; i < n; i++) {
+            double an = i * Math.PI * 2 / n + 1.1;
+            if (!(type.create(g.level()) instanceof Mob m)) return;
+            m.setPos(g.getX() + Math.cos(an) * 9, g.getY(), g.getZ() + Math.sin(an) * 9);
+            m.setPersistenceRequired();
+            m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.BOW));
+            m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
+            m.setTarget(target);
+            g.level().addFreshEntity(m);
+            g.keeper().adds.add(m.getUUID());
+            KeeperProp.spawn(g.level(), "bone_spike", m.position(), 26, 0.6f, g.getRandom().nextFloat() * 360f, 0);
             fx(g, ParticleTypes.SOUL, m.position().add(0, 1, 0), 20, 0.4, 0.8, 0.4, 0.05);
         }
     }
