@@ -68,3 +68,8 @@ sanctum/delve/flow_entrance
 sanctum/delve/flow_guardian
 sanctum/delve/boss_arena
 sanctum/delve/boss_arena_b
+tomb/delve/flow_court
+tomb/delve/flow_court_b
+tomb/delve/flow_court_c
+tomb/delve/flow_entrance
+tomb/delve/flow_guardian
