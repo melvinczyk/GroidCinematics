@@ -92,3 +92,10 @@ leading, a Dive with a real take-off crouch and a skid recovery, a Maw thrust. H
 - Dev diagnostic in `KotmBeast.aiStep`: a beast with a quarry that is neither acting nor moving logs `[kotm-idle] <type> d= rooted= own= brainFree= acting=` at most every 10 s (`agent.py log --all --grep kotm-idle`).
 - Harness notes: do not test with the player standing in craters (the player sank to y -63 and beasts could not path to him); `start --keep` of a world last used by the Memory Hall test plan
   teleports the player back to the hall and a stale mutantmore config can crash world load; use a fresh `start --mode agent`.
+
+## Wing Cyclone art (2026-11-19)
+
+The first 3dixel blockout (stacked flame-tongue cards, `v2`) was rejected by the owner ("looks awful, you didn't use the skills"). Redone with **codixel**: `tools/vfx_art/fire_cyclone.js`
+(a funnel profile, ribbons wound around a cylinder with `asin(dx)`, a dark-red body between them, torn edge from `P.loopNoise`, orbiting embers, `P.hueRamp` ember ramp, 24-frame seamless loop).
+Preview only: `run/fire_cyclone_preview/` (`sheet.png`, `cyclone.gif`). Game textures are written only after the owner approves it. Lesson: fire and funnels are effects, built in
+code with codixel's flow method and a hue-shifted ramp, not as stacks of 3dixel cards; use 3dixel for solid props (the pyre heap, the corona disc).
