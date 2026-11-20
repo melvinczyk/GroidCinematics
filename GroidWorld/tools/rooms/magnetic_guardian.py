@@ -35,19 +35,20 @@ f(18, 8, 2, 26, 12, 2, SC) if False else None
 for x in (19, 23, 25): s(x, 12, 1, "air")
 f(17, 13, 1, 27, 13, 1, W)
 for y in range(8, 15): s(22, y, 2, RSC)
-# crane rails over the hall and the ladle on chains over the trough
-for z in (17, 27): f(3, 13, z, 41, 13, z, SC)
-f(22, 13, 17, 22, 13, 27, SC); f(21, 13, 22, 23, 13, 22, SC)
-f(22, 10, 22, 22, 12, 22, CHAIN); s(22, 9, 22, "lava_cauldron")
-# pylons: scarlet west, azure east, at z=10 and z=34
+# crane: four fat pylons (scarlet west, azure east) carry two rails; the bridge runs between them with a trolley; the ladle hangs on a chain over the trough
 for (x, z, nth) in ((8, 12, True), (8, 33, True), (36, 12, False), (36, 33, False)):
-    column(E, x, z, 2, 12, nth, cap=False); s(x, 5, z, SCR if nth else AZ); s(x, 8, z, SCR if nth else AZ); s(x, 13, z, TESLA + "[down=true]")
-# pilasters with the red and blue bands between them
-for z in (8, 14, 30, 36):
-    column(E, 2, z, 2, 12, True); s(2, 13, z, PG)
-for z in (8, 14, 30, 36):
-    column(E, 42, z, 2, 12, False); s(42, 13, z, PG)
-f(1, 10, 3, 1, 10, 41, RED); f(43, 10, 3, 43, 10, 41, BLUE)
+    fat(E, x, z, 2, 12, 2, nth, stripe=(3, 6, 9))
+rib(E, "x", 12, 8, 37, 13); rib(E, "x", 33, 8, 37, 13)
+rib(E, "z", 22, 12, 33, 14)
+s(22, 13, 22, SC); f(22, 11, 22, 22, 12, 22, CHAIN); s(22, 10, 22, "lava_cauldron")
+# walls: footing, cornice, pilasters (the gate wall keeps its doorway plain)
+rect_walls(E, 2, 42, 2, 42, 14, pz=(8, 14, 30, 36), px=(8, 14, 30, 36), gaps=[("z", 22)])
+# a bank of lit furnaces by the furnace mouth, a stone of iron blocks before it
+for x in (14, 15, 29, 30): s(x, 2, 3, "blast_furnace[facing=south,lit=true]"); s(x, 3, 3, SC)
+f(18, 2, 6, 26, 2, 6, GSL + "[type=bottom]")
+for x in (19, 21, 23, 25): s(x, 2, 8, "iron_block"); s(x + 1, 2, 8, "iron_block")
+rubble(E, [(3, 3, 2), (4, 3, 1), (3, 4, 1), (41, 3, 1), (41, 4, 2), (3, 41, 2), (4, 41, 1), (41, 41, 1), (40, 41, 2)])
+barrels(E, [(10, 2, 38), (11, 2, 38), (34, 2, 38), (33, 2, 38)], True)
 # west tool bays: anvil/grindstone, barrels, rebar rack
 s(1, 2, 10, "grindstone[face=wall,facing=east]"); s(1, 2, 11, "anvil[facing=north]"); s(1, 2, 12, "smithing_table")
 f(1, 5, 9, 1, 5, 13, SC)
@@ -71,6 +72,20 @@ for (x, z, n) in ((8, 6, 3), (14, 12, 2), (30, 10, 3), (36, 6, 2), (6, 22, 2), (
     drip(E, x, z, 14, n)
 for (x, z) in ((11, 10), (33, 40), (22, 5)): s(x, 15, z, ORE)
 for (x, z) in ((10, 17), (34, 17), (10, 27), (34, 27), (22, 31), (22, 8)): hang(E, x, z, 14, 4) if g(x, 15, z) != "air" else None
+# quench tanks (plate rims, water inside) south of the trough, each with a gantry ladder; a coil bank in the south-west; mould rows and rebar bundles
+for (tx, tz) in ((10, 28), (34, 28)):
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            if max(abs(dx), abs(dz)) == 2: f(tx + dx, 2, tz + dz, tx + dx, 3, tz + dz, SC if (dx + dz) % 2 else RSC)
+            else: s(tx + dx, 1, tz + dz, SC); s(tx + dx, 2, tz + dz, "water")
+    s(tx, 4, tz - 2, IRONB); s(tx - 1, 4, tz - 2, IRONB); s(tx + 1, 4, tz - 2, IRONB)
+for i, x in enumerate((13, 16, 19)):
+    s(x, 2, 34, SC); coil(E, x, 34, 3, 4, True)
+for i, x in enumerate((25, 28, 31)):
+    s(x, 2, 34, SC); coil(E, x, 34, 3, 4, False)
+for x in (13, 16, 19, 25, 28, 31): f(x - 1, 2, 33, x + 1, 2, 35, GSL + "[type=bottom]") if False else None
+for (x, z) in ((6, 16), (6, 17), (38, 16), (38, 17)): f(x, 2, z, x, 4, z, REBAR)
+f(4, 2, 27, 4, 4, 27, REBAR) if False else None
 markers(E, [(12, 2, 10, "white"), (32, 2, 10, "white"), (12, 2, 32, "light_gray"), (32, 2, 32, "light_gray"), (22, 2, 14, "black"), (22, 2, 32, "gray"), (8, 2, 22, "cyan"), (36, 2, 22, "yellow")])
 put_jigsaws(E, jig)
 stair_pass(E)

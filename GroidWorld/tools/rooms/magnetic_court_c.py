@@ -27,15 +27,8 @@ for x in range(16, 29):
         if 3.4 <= r <= 4.4: s(x, 1, z, SCR if x < 22 or (x == 22 and z < 22) else AZ)
         if r <= 1.6: s(x, 1, z, NEU)
 s(22, 2, 22, NEU); s(22, 3, 22, TESLA + "[down=false]")
-# pilasters on the walls and bay treatments
-PS = (8, 15, 22, 29, 36)
-for z in PS:
-    if z != 22: column(E, 2, z, 2, 8, True); s(2, 9, z, PG)
-    column(E, 42, z, 2, 8, False); s(42, 9, z, PG)
-for x in PS:
-    if x != 22:
-        column(E, x, 2, 2, 8, x < 22); s(x, 9, 2, PG)
-        column(E, x, 42, 2, 8, x < 22); s(x, 9, 42, PG)
+# walls: footing, cornice and pilasters (gaps at the three gates)
+rect_walls(E, 2, 42, 2, 42, 8, pz=(8, 15, 29, 36), px=(8, 15, 29, 36), gaps=[("x", 22), ("z", 22)])
 for fx in (1, 43): f(fx, 7, 3, fx, 7, 41, RED if fx == 1 else BLUE)
 for fz in (1, 43): f(3, 7, fz, 41, 7, fz, W) if False else None
 # NW weighing bay: weighbridge (scrap plate, one step), barrels, rebar rack on the north wall
@@ -75,16 +68,24 @@ for row, (zc, rim, ore, fl) in enumerate(((13, RED, ORE, 1), (31, BLUE, R, 1))):
             s(xc + dx, 2, zc - 1 if row == 0 else zc + 1, rim) if False else None
     for x in range(28, 41): s(x, 1, zc + (2 if row == 0 else -2), rim)
 # the sorting beam: posts at (26,19), (26,25), (40,19), (40,25)? - one beam over the bins, on posts at its ends
-column(E, 26, 22, 2, 7, True, cap=False); column(E, 41, 22, 2, 7, False, cap=False)
-f(26, 8, 22, 41, 8, 22, SC)
+fat(E, 26, 21, 2, 7, 2, True, stripe=(3,)); fat(E, 40, 21, 2, 7, 2, False, stripe=(3,))
+rib(E, 'x', 22, 26, 41, 8)
 for x in (29, 34, 39):
     f(x, 8, 13, x, 8, 31, SC) if False else None
 f(29, 8, 14, 29, 8, 30, SC); f(39, 8, 14, 39, 8, 30, SC); f(34, 8, 14, 34, 8, 30, SC)
 for (x, z, mg) in ((29, 14, SMAG), (34, 14, SMAG), (39, 14, SMAG), (29, 30, AMAG), (34, 30, AMAG), (39, 30, AMAG)):
-    f(x, 6, z, x, 7, z, CHAIN); s(x, 5, z, mg + "[facing=down,powered=false]")
+    hoist(E, x, z, 8, 5, mg == SMAG)
 for x in (29, 34, 39): s(x, 8, 22, SC)
 # link beams from the post down to the hub side
 for x in range(23, 26): s(x, 8, 22, SC)
+# four fat piers round the hub carry a ring of rails (x and z beams at y=9) with trolleys over the table
+for (x, z, nth) in ((13, 13, True), (13, 30, True), (30, 13, False), (30, 30, False)):
+    fat(E, x, z, 2, 8, 2, nth, stripe=(3, 5))
+rib(E, 'x', 14, 13, 31, 9); rib(E, 'x', 31, 13, 31, 9); rib(E, 'z', 14, 14, 31, 9); rib(E, 'z', 31, 14, 31, 9)
+# rubble in the corners, crates and barrels as cover
+rubble(E, [(3, 40, 1), (4, 41, 2), (3, 41, 1), (41, 3, 2), (40, 4, 1), (41, 4, 1), (3, 3, 2), (4, 3, 1), (41, 41, 2), (40, 41, 1)])
+stack(E, 24, 8, 3, 2, 2, SC); stack(E, 14, 33, 3, 2, 2, RSC); stack(E, 31, 36, 2, 3, 1, SC)
+barrels(E, [(26, 2, 8), (27, 2, 8), (24, 2, 7), (17, 2, 33), (18, 2, 33)], True)
 # cover: crates and ore on the open floor
 for (x, z) in ((12, 14), (13, 14), (12, 30), (13, 31), (31, 24), (14, 22) if False else (30, 22)): s(x, 2, z, BARREL + "[facing=up,open=false]")
 mound(E, {(14, 8): 2, (15, 8): 1, (14, 9): 1, (30, 38): 1, (31, 38): 2, (31, 39): 1}, SC, RSC)

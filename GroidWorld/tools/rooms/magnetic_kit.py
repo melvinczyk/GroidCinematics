@@ -77,3 +77,137 @@ def finish(E, out):
     connect(E); shell(E, keep=2); trim_base(E)
     if leaks(E): seal(E, lambda c: W)
     E.save(out); return out
+
+
+# ---------- composite parts (v2: heavy architecture like Alex's Caves' own ruins: fat pillars, plate caps, magnets on activators) ----------
+def fat(E, x, z, y1, y2, n=2, north=True, stripe=(3,)):
+    """an n x n cluster of galena pillar from y1 to y2 (x,z the low corner): foot and head shapes, a plate collar at foot and head, energized stripes (offsets from y1)"""
+    for dx in range(n):
+        for dz in range(n):
+            E.fill(x + dx, y1, z + dz, x + dx, y2, z + dz, pil(3)); E.s(x + dx, y1, z + dz, pil(1)); E.s(x + dx, y2, z + dz, pil(2))
+    for d in stripe:
+        for dx in range(n):
+            for dz in range(n):
+                if 0 < dx < n - 1 and 0 < dz < n - 1: continue
+                if y1 + d < y2: E.s(x + dx, y1 + d, z + dz, SCR if north else AZ)
+    for yy in (y1, y2):
+        for dx in range(-1, n + 1):
+            for dz in range(-1, n + 1):
+                if dx in (-1, n) or dz in (-1, n):
+                    if E.g(x + dx, yy, z + dz) == "air": E.s(x + dx, yy, z + dz, GSL + "[type=%s]" % ("bottom" if yy == y1 else "top"))
+
+
+def mag(E, x, y, z, north=True, face="up"):
+    """a magnet the way Alex's Caves builds one: on an activator on a plinth"""
+    E.s(x, y, z, SC); E.s(x, y + 1, z, ACT + "[facing=%s]" % face); E.s(x, y + 2, z, (SMAG if north else AMAG) + "[facing=%s,powered=false]" % face)
+
+
+def hoist(E, x, z, ybeam, ymag, north=True):
+    """a trolley on the beam at ybeam, a chain to a magnet hanging at ymag (chain links connect beam and magnet)"""
+    E.s(x, ybeam, z, SC)
+    if ybeam - 1 > ymag: E.fill(x, ymag + 1, z, x, ybeam - 1, z, CHAIN)
+    E.s(x, ymag, z, (SMAG if north else AMAG) + "[facing=down,powered=false]")
+
+
+def rib(E, axis, fixed, lo, hi, y, mat=None):
+    """a galena pillar beam along axis ('x' or 'z') at height y, plate corbels at the ends"""
+    for v in range(lo, hi + 1):
+        x, z = (v, fixed) if axis == "x" else (fixed, v)
+        E.s(x, y, z, mat or pil(3, axis))
+    for v in (lo, hi):
+        x, z = (v, fixed) if axis == "x" else (fixed, v)
+        E.s(x, y - 1, z, SC)
+
+
+def rubble(E, cells, mat=R, alt=ORE):
+    """hand-placed humps standing on the floor against walls: cells = [(x, z, h)], top cell a slab so it reads as broken rock, not a column"""
+    for (x, z, h) in cells:
+        for y in range(2, 2 + h): E.s(x, y, z, mat if (x * 7 + z * 3 + y) % 6 else alt)
+        E.s(x, 2 + h, z, GSL + "[type=bottom]")
+
+
+def coil(E, x, z, y1, h, north=True, node=True):
+    """a neodymium coil: block foot, pillar shaft, node faces, tesla bulb on top"""
+    blk = NS if north else NA
+    E.s(x, y1, z, blk)
+    E.fill(x, y1 + 1, z, x, y1 + h - 1, z, A + ("scarlet" if north else "azure") + "_neodymium_pillar[facing=up,top=false]")
+    E.s(x, y1 + h, z, TESLA + "[down=false]")
+
+
+def lamp_wall(E, x, y, z, face):
+    E.s(x, y, z, MLIGHT + "[facing=%s]" % face)
+
+
+def barrels(E, cells, rusty=False):
+    for (x, y, z) in cells: E.s(x, y, z, (RBARREL if rusty else BARREL) + "[facing=up,open=false]")
+
+
+def stack(E, x, z, w, d, h, mat=SC):
+    """a block stack of plate (ingots/crates): w x d, h high, top row stepped back"""
+    E.fill(x, 2, z, x + w - 1, 1 + h, z + d - 1, mat)
+    E.fill(x + 1, 2 + h, z, x + w - 2, 2 + h, z + d - 1, mat) if h and w > 2 else None
+
+
+def rect_walls(E, x0, x1, z0, z1, ytop, pz=(), px=(), gaps=(), lamps=True):
+    """wall dressing for a rectangular room whose inner cells run x0..x1, z0..z1 (walls are the cells just outside): a brick footing two high
+    with a stair cornice, pillar pilasters (energized stripe, plate cap) at the z positions `pz` on both side walls and the x positions `px` on both end walls,
+    magnetic lights on the pilasters. `gaps` = list of (axis, centre): a doorway whose 7 cells are left plain."""
+    def gap(axis, v): return any(a == axis and abs(v - c) <= 3 for a, c in gaps)
+    for v in range(z0 + 1, z1):
+        if gap("w", v) or gap("z", v): pass
+    for z in range(z0 + 1, z1):
+        if not gap("x", z):
+            for fx, face in ((x0 - 1, "east"), (x1 + 1, "west")):
+                E.fill(fx, 2, z, fx, 3, z, W); E.s(fx, 4, z, BST + "[facing=%s,half=bottom]" % face)
+    for x in range(x0 + 1, x1):
+        if not gap("z", x):
+            for fz, face in ((z0 - 1, "south"), (z1 + 1, "north")):
+                E.fill(x, 2, fz, x, 3, fz, W); E.s(x, 4, fz, BST + "[facing=%s,half=bottom]" % face)
+    for z in pz:
+        for x, nth, face in ((x0, True, "east"), (x1, False, "west")):
+            E.fill(x, 2, z, x, ytop, z, pil(3)); E.s(x, 2, z, pil(1)); E.s(x, ytop, z, pil(2)); E.s(x, 6, z, SCR if nth else AZ); E.s(x, ytop + 1, z, SC)
+            if lamps: E.s(x + (1 if nth else -1), 7, z, MLIGHT + "[facing=%s]" % face)
+    for x in px:
+        for z, nth, face in ((z0, True, "south"), (z1, False, "north")):
+            E.fill(x, 2, z, x, ytop, z, pil(3)); E.s(x, 2, z, pil(1)); E.s(x, ytop, z, pil(2)); E.s(x, 6, z, SCR if x < (x0 + x1) // 2 else AZ); E.s(x, ytop + 1, z, SC)
+            if lamps: E.s(x, 7, z + (1 if nth else -1), MLIGHT + "[facing=%s]" % face)
+
+
+# hand-drawn rock outcrops: offset -> height (three shapes), placed at chosen coordinates; the top is a galena slab so it reads as broken rock
+OUTCROPS = (
+    {(0, 0): 4, (1, 0): 3, (-1, 0): 2, (0, 1): 3, (0, -1): 2, (1, 1): 2, (-1, 1): 1, (2, 0): 1, (0, 2): 1, (-1, -1): 1},
+    {(0, 0): 3, (1, 0): 3, (2, 0): 2, (0, 1): 2, (1, 1): 2, (-1, 0): 1, (3, 0): 1, (1, -1): 1, (2, 1): 1},
+    {(0, 0): 5, (0, 1): 3, (1, 0): 2, (-1, 0): 2, (0, -1): 1, (1, 1): 1, (-1, 1): 1},
+)
+
+
+def outcrop(E, x, z, k, mat=R):
+    shape = OUTCROPS[k % len(OUTCROPS)]
+    for (dx, dz), h in shape.items():
+        if E.g(x + dx, 2, z + dz) != "air": continue
+        for y in range(2, 2 + h): E.s(x + dx, y, z + dz, mat if (dx * 5 + dz * 3 + y) % 5 else ORE)
+        E.s(x + dx, 2 + h, z + dz, GSL + "[type=bottom]")
+    E.s(x, 2 + shape[(0, 0)] + 1, z, spire(1)) if k % 3 != 1 else None
+
+
+def watchpost(E, x, z, h=8):
+    """a scaffold tower (rusty legs, a plate platform with a bar rail and a ladder side) standing on the floor"""
+    for dx in (0, 2):
+        for dz in (0, 2):
+            for y in range(2, 2 + h): E.s(x + dx, y, z + dz, RSCAF + "[bottom=%s]" % ("true" if y == 2 else "false"))
+    E.fill(x, 2 + h, z, x + 2, 2 + h, z + 2, SC)
+    for dx in range(3):
+        for dz in range(3):
+            if (dx in (0, 2) or dz in (0, 2)) and (dx, dz) != (1, 0): E.s(x + dx, 3 + h, z + dz, IRONB)
+    for y in range(2, 2 + h): E.s(x + 1, y, z - 1, SCAF + "[bottom=%s]" % ("true" if y == 2 else "false"))
+    E.s(x + 1, 2 + h, z - 1, SCAF + "[bottom=false]")
+    E.s(x + 1, 3 + h, z + 1, TESLA + "[down=false]")
+
+
+def ring_step(E, cx, cz, r0, r1, mat=None):
+    """a one-step plinth ring round a pole: slab ring r0..r1 at y=2 (flush walk-on: a slab is a half step) with a plate edge"""
+    for x in range(cx - int(r1) - 1, cx + int(r1) + 2):
+        for z in range(cz - int(r1) - 1, cz + int(r1) + 2):
+            r = math.hypot(x - cx, z - cz)
+            if r0 <= r <= r1:
+                E.s(x, 2, z, SC if r >= r1 - 0.9 else (GSL + "[type=bottom]"))
