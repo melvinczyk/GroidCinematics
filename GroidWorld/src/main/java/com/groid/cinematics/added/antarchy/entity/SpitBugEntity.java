@@ -50,7 +50,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class SpitBugEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
+public class SpitBugEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder, com.groid.cinematics.added.beast.HuntActor {
    private static final EntityDataAccessor<Integer> SPIT_ANIM_TICKS = SynchedEntityData.defineId(SpitBugEntity.class, EntityDataSerializers.INT);
    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("idle");
    private static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("walk");
@@ -136,6 +136,7 @@ public class SpitBugEntity extends Monster implements GeoEntity, com.groid.cinem
 
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "main_controller", 2, this::mainAnimController)).triggerableAnim("spit", SPIT_ANIM)});
+         com.groid.cinematics.added.beast.HuntActor.register(this, controllers);
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {
@@ -309,5 +310,33 @@ public class SpitBugEntity extends Monster implements GeoEntity, com.groid.cinem
             }
          }
       }
+   }
+
+   // GROID: hit zones on the model's own bones (added/beast/BeastParts), wounds and breaks (added/beast/Hunt): docs/beasts/ANTARCHY.md, "The Hunt for the small ten"
+   private final com.groid.cinematics.added.beast.BeastParts groidParts = com.groid.cinematics.added.beast.BeastParts.of(this);
+
+   public com.groid.cinematics.added.beast.BeastParts groid$parts() {
+      return this.groidParts;
+   }
+
+   @Override
+   public boolean isMultipartEntity() {
+      return this.groidParts != null;
+   }
+
+   @Override
+   public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+      return this.groidParts == null ? null : this.groidParts.parts();
+   }
+
+   @Override
+   public void setId(int id) {
+      super.setId(id);
+      if (this.groidParts != null) this.groidParts.setIds(id);
+   }
+
+   @Override
+   public boolean isPickable() {
+      return this.groidParts == null && super.isPickable();   // the zones take the hits
    }
 }

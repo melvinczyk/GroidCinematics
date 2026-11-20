@@ -15,6 +15,7 @@ public class MantisRenderer extends GeoEntityRenderer<MantisEntity> {
 
    public MantisRenderer(EntityRendererProvider.Context context) {
       super(context, new MantisModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 1.0F;
       this.withScale(1.25F);
       this.addRenderLayer(new GlimmerEchoRendering.EmissiveLayer(this, GlimmerEchoRendering.emissiveTexture("mantis")));

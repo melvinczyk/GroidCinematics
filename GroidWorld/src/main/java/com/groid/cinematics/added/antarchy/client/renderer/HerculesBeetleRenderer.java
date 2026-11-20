@@ -19,6 +19,7 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 public class HerculesBeetleRenderer extends GeoEntityRenderer<HerculesBeetleEntity> {
    public HerculesBeetleRenderer(EntityRendererProvider.Context context) {
       super(context, new HerculesBeetleModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.addRenderLayer(new HerculesBeetleRenderer.HerculesBeetleEmissiveLayer(this));
       this.addRenderLayer(new GlimmerEchoRendering.EmissiveLayer(this, GlimmerEchoRendering.emissiveTexture("hercules_beetle")));
    }

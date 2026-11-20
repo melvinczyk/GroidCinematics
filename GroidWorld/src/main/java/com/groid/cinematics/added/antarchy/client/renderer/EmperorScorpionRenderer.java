@@ -25,6 +25,7 @@ public class EmperorScorpionRenderer extends GeoEntityRenderer<EmperorScorpionEn
 
    public EmperorScorpionRenderer(EntityRendererProvider.Context context) {
       super(context, new EmperorScorpionModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 3.0F;
       this.addRenderLayer(new EmperorScorpionRenderer.EmperorScorpionHardenLayer(this));
       this.addRenderLayer(new EmperorScorpionRenderer.EmperorScorpionEmissiveLayer(this));

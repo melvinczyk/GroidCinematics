@@ -19,6 +19,7 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 public class SpringbugRenderer extends GeoEntityRenderer<SpringbugEntity> {
    public SpringbugRenderer(EntityRendererProvider.Context context) {
       super(context, new SpringbugModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 6.0F;
       this.addRenderLayer(new SpringbugRenderer.SpringbugEmissiveLayer(this));
    }

@@ -293,3 +293,24 @@ needed both facing at once, so it almost never fired); the glare cone and the st
   keeps seven to eleven blocks off.
 
 Dev shots in game (2026-11-11), free fight picks in 40 s: Emperor Scorpion 12 (all six but the sweep), Stratoshark pack 21 (all five), Mantis 7.
+
+## The Hunt for the small ten (0.325.0)
+
+The nine small beasts and the Nightmare (Stratoshark, Basilisk, Nightmare, Manticore, Mantis, Hercules Beetle, Emperor Scorpion, Spit Bug, Springbug) take part
+in the Hunt (`HUNT.md`) like the M3H and Unnamed Monster beasts: hit zones on their own bones that bleed and break, wounds drawn on their skins, stance and
+reactions. The Kraken, King and Queen keep their own multipart boxes (not done).
+- **Parts**: `BeastParts` layouts on each beast's own geo (head, neck, body, wings, arms or claws, legs, tail and tail tip; weak, normal or armoured as the
+  body suggests). A part breaks on a full rupture meter, drops its part (`BeastLoot`), and `BeastBreaks` cuts what it can no longer do. A click on a zone
+  is passed on to the beast (`BeastPart.interact`: the Hercules Beetle is still ridden and tamed).
+- **Wounds**: `HuntWounds` render layer added to each renderer; `Hunt.enable` in `HuntBeasts` (no theme, tempo 1.0).
+- **Reactions**: `HuntActor` (an interface on the entity) plays the Hunt's one-shots on a `hunt_action` controller registered last, so a flinch beats the
+  brain's move. `tools/antarchy_hunt_anims.py` writes `g_flinch_front/left/right/rear`, `g_head_toss`, `g_break_reel`, `g_stagger`, `g_knockdown` (held),
+  `g_get_up`, `g_enrage_roar`, `g_last_stand` from each beast's bones; the Hercules Beetle's `knocked_down`, `get_up`, `cry`, the Nightmare's `roar` and the
+  Scorpion's `agro` stand in where they exist. While the Hunt holds a beast its `Mind` picks nothing (`Mind.act`). They stand and fight: no flight to a
+  den, no sleep (`Hunt.fight`).
+- **Not done**: Kraken, King, Queen; the zones are posed from the idle or walk clip (not the brain's own action), so a part is a little off during a move;
+  the lying poses are small (no ground check in Blockbench yet); `BeastBreaks` cuts apply to `BeastKit` moves only, not these brains' damage.
+- **Stratoshark wings** (`tools/stratoshark_fix.py`): the originals' right-hand wings played the left wings' angles (swim and attack: the right wings beat the
+  wrong way and hung under the body; idle: one back wing unmirrored), the swim drifted on a 4 s loop with the body pitching to 40 degrees, and the wings
+  beat once every 4 s. Now: idle a hover (1.6 s beat), swim a flight beat (0.8 s, quick downstroke swept forward, outer segment trailing, back pair a beat
+  behind, tail wave, head steady), attack with mirrored, shaped wings, and the idle jaw no longer gapes. Seen in Blockbench and in game.

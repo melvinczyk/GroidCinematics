@@ -18,6 +18,7 @@ public class StratosharkRenderer extends GeoEntityRenderer<StratosharkEntity> {
 
    public StratosharkRenderer(EntityRendererProvider.Context context) {
       super(context, new StratosharkModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 0.6F;
       this.addRenderLayer(new StratosharkRenderer.StratosharkEmissiveLayer(this));
    }

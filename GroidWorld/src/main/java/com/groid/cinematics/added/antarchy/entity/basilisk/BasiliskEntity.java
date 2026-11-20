@@ -65,7 +65,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss {
+public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cinematics.added.antarchy.brain.BrainBoss, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder, com.groid.cinematics.added.beast.HuntActor {
    private static final EntityDataAccessor<Integer> ANIMATION_STATE = SynchedEntityData.defineId(BasiliskEntity.class, EntityDataSerializers.INT);
    private static final ResourceKey<Biome> FUNGAL_RESERVE = ResourceKey.create(Registries.BIOME, AntarchyPort.id("fungal_reserve"));
    private static final int DEATH_TICKS = 25;
@@ -446,6 +446,7 @@ public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cine
    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
       controllers.add(new AnimationController[]{(new AnimationController(this, "main", 3, this::mainController)).setSoundKeyframeHandler(AutoPlayingSoundKeyframeHandlerCompat.create()).triggerableAnim("attack", ATTACK_ANIM)});
       controllers.add(new AnimationController<>(this, "brain_action", 3, state -> PlayState.STOP).triggerableAnim("strike", STRIKE_ANIM).triggerableAnim("coil", COIL_ANIM).triggerableAnim("shed", SHED_ANIM));
+         com.groid.cinematics.added.beast.HuntActor.register(this, controllers);
    }
 
    private PlayState mainController(AnimationState<BasiliskEntity> state) {
@@ -768,5 +769,33 @@ public class BasiliskEntity extends Monster implements GeoEntity, com.groid.cine
          super(BasiliskEntity.this, targetType, randomInterval, true, false, predicate);
          this.unseenMemoryTicks = 200;
       }
+   }
+
+   // GROID: hit zones on the model's own bones (added/beast/BeastParts), wounds and breaks (added/beast/Hunt): docs/beasts/ANTARCHY.md, "The Hunt for the small ten"
+   private final com.groid.cinematics.added.beast.BeastParts groidParts = com.groid.cinematics.added.beast.BeastParts.of(this);
+
+   public com.groid.cinematics.added.beast.BeastParts groid$parts() {
+      return this.groidParts;
+   }
+
+   @Override
+   public boolean isMultipartEntity() {
+      return this.groidParts != null;
+   }
+
+   @Override
+   public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+      return this.groidParts == null ? null : this.groidParts.parts();
+   }
+
+   @Override
+   public void setId(int id) {
+      super.setId(id);
+      if (this.groidParts != null) this.groidParts.setIds(id);
+   }
+
+   @Override
+   public boolean isPickable() {
+      return this.groidParts == null && super.isPickable();   // the zones take the hits
    }
 }

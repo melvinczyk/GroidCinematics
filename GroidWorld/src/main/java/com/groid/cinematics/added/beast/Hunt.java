@@ -467,7 +467,7 @@ public final class Hunt {
             level.playSound(null, mob.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5F, 0.45F);
             return;
         }
-        if (!s.lastStand && s.flees < 1 && hp < 0.25F && mob.getTarget() != null) {
+        if (!s.lastStand && s.flees < 1 && hp < 0.25F && mob.getTarget() != null && !(mob instanceof HuntActor)) {   // GROID: the Antarchy beasts stand and fight (their lairs are theirs)
             s.flees++;
             s.themeOn = false;   // whatever it had gathered, it spends running
             s.meter = 0;

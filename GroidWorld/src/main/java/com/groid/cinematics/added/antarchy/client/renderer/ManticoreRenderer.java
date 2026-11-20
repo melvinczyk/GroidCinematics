@@ -15,6 +15,7 @@ public class ManticoreRenderer extends GeoEntityRenderer<ManticoreEntity> {
 
    public ManticoreRenderer(EntityRendererProvider.Context context) {
       super(context, new ManticoreModel());
+      this.addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: the Hunt's wounds, where it was hurt
       this.shadowRadius = 0.9F;
       this.addRenderLayer(new GlimmerEchoRendering.EmissiveLayer(this, GlimmerEchoRendering.emissiveTexture("manticore")));
    }

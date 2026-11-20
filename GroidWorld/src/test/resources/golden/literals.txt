@@ -1,4 +1,4 @@
-1079	
+1088	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2450,7 +2450,7 @@
 1	Base maximum health, for a single player. Only applies to a newly
 3	BaseAmplifier
 6	BaseMoveSpeed
-1	Basilisk
+2	Basilisk
 3	BasiliskHissCooldown
 3	BasiliskPreyPetrifyCooldown
 1	Be honest. Is {me} ever going to build a roof?
@@ -4966,7 +4966,13 @@
 2	LORD OF TIME FALLEN
 1	LOST
 19	LOVE
+1	L_Tight
+1	L_Wing
+1	L_Wing2
+1	L_Wing3
+1	L_foot
 1	L_head
+1	L_leg
 1	L_neck
 1	L_neck2
 1	L_neck3
@@ -6115,9 +6121,13 @@
 1	RMB
 2	ROCKETy
 1	RUSH
-2	R_foot
+1	R_Tight
+1	R_Wing
+1	R_Wing2
+1	R_Wing3
+3	R_foot
 1	R_head
-1	R_leg
+2	R_leg
 1	R_neck
 1	R_neck2
 1	R_neck3
@@ -6804,7 +6814,7 @@
 1	Ta-da.
 2	Tableau: 
 5	Tags
-23	Tail
+24	Tail
 4	Tail Cyclone
 2	Tail Flip
 5	Tail Hammer
@@ -6825,8 +6835,8 @@
 2	Tail Whip R
 2	Tail Whirl
 1	Tail1
-24	Tail2
-24	Tail3
+25	Tail2
+25	Tail3
 2	Tail4
 6	TailCut
 1	Tail_2
@@ -9076,6 +9086,7 @@
 2	abandonMinutes
 3	abandoned
 2	abcdefghijklmnopqrstuvwxyz
+2	abdomen
 1	abdomen_r1
 1	abilities
 3	ability
@@ -9761,7 +9772,7 @@
 1	animation_timer
 3	animationprocedure
 8	animations
-24	animations/
+33	animations/
 1	animations/abyssal/abyssal_corrupter.animation.json
 2	animations/antarchy/
 2	animations/antarchy/basilisk.animation.json
@@ -9941,6 +9952,7 @@
 1	ant_stratoshark
 2	antarchy
 4	antarchy-brain
+1	antarchy/
 1	antarchy/king/bite
 2	antarchy/king/buffet
 1	antarchy/king/burn
@@ -10823,6 +10835,14 @@
 1	back off
 1	back on
 1	back to normal
+3	backLeftFoot
+3	backLeftKnee
+3	backLeftLeg
+2	backLeftThigh
+3	backRightFoot
+3	backRightKnee
+3	backRightLeg
+2	backRightThigh
 1	back_connected
 1	back_days
 1	back_head
@@ -10831,6 +10851,8 @@
 1	back_left_foot
 7	back_left_leg
 3	back_left_leg2
+1	back_leg_left
+1	back_leg_right
 1	back_long
 1	back_press
 1	back_right_foot
@@ -10987,6 +11009,8 @@
 1	basic_reposition
 1	basically
 3	basilisk
+1	basilisk.animation.json
+1	basilisk.geo.json
 2	basilisk_bite
 1	basilisk_death
 1	basilisk_glare
@@ -10996,6 +11020,8 @@
 1	basilisk_prey
 1	basilisk_shed
 1	basilisk_slither_loop
+1	basket_left
+1	basket_right
 1	bass
 2	bastard
 1	bastion
@@ -11488,7 +11514,7 @@
 1	boat/
 1	bob
 23	bod
-422	body
+437	body
 1	body 
 1	body.
 1	body0
@@ -14292,6 +14318,8 @@
 1	emitters
 3	emp
 5	emperor_scorpion
+1	emperor_scorpion.animation.json
+1	emperor_scorpion.geo.json
 1	emperor_scorpion_ambient
 1	emperor_scorpion_attack
 1	emperor_scorpion_harden
@@ -14902,6 +14930,8 @@
 2	eyeM
 2	eyeR
 1	eyeSeconds
+1	eye_brow_l
+1	eye_brow_r
 1	eye_l
 1	eye_of_moonlight_destination
 1	eye_of_nothingness_destination
@@ -15545,6 +15575,14 @@
 1	from moving them. Ignored when musicReactiveVfx is false.
 2	fromMs
 9	front
+3	frontLeftFoot
+3	frontLeftKnee
+3	frontLeftLeg
+2	frontLeftThigh
+3	frontRightFoot
+3	frontRightKnee
+3	frontRightLeg
+2	frontRightThigh
 3	front_bite
 1	front_bite_end
 2	front_cloth1
@@ -15554,14 +15592,14 @@
 1	front_hoof_r
 1	front_left
 1	front_left_foot
-15	front_left_leg
+19	front_left_leg
 3	front_left_leg2
 5	front_legs
 1	front_lower_l
 1	front_lower_r
 1	front_right
 1	front_right_foot
-21	front_right_leg
+25	front_right_leg
 3	front_right_leg2
 3	front_slam
 1	front_upper_l
@@ -15683,7 +15721,7 @@
 1	g_bite_low
 4	g_bleed_idle
 1	g_break_
-1	g_break_reel
+2	g_break_reel
 1	g_carpet_bomb
 1	g_charge_windup
 1	g_chest_beat
@@ -15708,7 +15746,7 @@
 2	g_drink
 1	g_eat
 1	g_enrage
-15	g_enrage_roar
+16	g_enrage_roar
 1	g_execution
 4	g_exhausted
 2	g_fall
@@ -15717,16 +15755,20 @@
 4	g_flee_start
 2	g_flinch
 1	g_flinch_
+1	g_flinch_front
+1	g_flinch_left
+1	g_flinch_rear
+1	g_flinch_right
 1	g_flip_slam
 1	g_flip_slam=Backflip Tail
 1	g_flip_slam=Shadow Backflip
 8	g_gallop
-1	g_get_up
+2	g_get_up
 1	g_god
 1	g_grab_beat
 1	g_groveburst
 5	g_harvest
-1	g_head_toss
+2	g_head_toss
 1	g_headbutt
 1	g_hip_l
 1	g_hip_r
@@ -15757,9 +15799,9 @@
 1	g_idle_yawn
 1	g_kick_l
 1	g_kick_r
-8	g_knockdown
+10	g_knockdown
 3	g_land
-2	g_last_stand
+3	g_last_stand
 4	g_limp
 1	g_limp_
 1	g_limp_fore_l
@@ -15806,7 +15848,7 @@
 1	g_spin
 1	g_spinestorm
 1	g_spiral
-3	g_stagger
+4	g_stagger
 1	g_stampede
 1	g_startle
 2	g_stomp
@@ -15973,7 +16015,7 @@
 1	genius
 1	genuine multi-hit weapons with it.
 1	geo
-25	geo/
+34	geo/
 1	geo/abyssal/abyssal_corrupter.geo.json
 2	geo/antarchy/
 2	geo/antarchy/basilisk.geo.json
@@ -17377,7 +17419,7 @@
 1	hall_slop_arena.png
 1	hall_slop_boss.png
 1	hallowed_relic
-14	halo
+15	halo
 3	halo_cast
 4	halo_catch
 2	halo_gap_2
@@ -17488,7 +17530,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-1002	head
+1017	head
 2	head_
 30	head_anchor
 1	head_bite
@@ -17705,6 +17747,8 @@
 3	herald_head
 2	heralds
 5	hercules_beetle
+1	hercules_beetle.animation.json
+1	hercules_beetle.geo.json
 1	hercules_beetle_attack
 1	hercules_beetle_charge_immune_blocks
 1	hercules_beetle_charge_start
@@ -17766,10 +17810,10 @@
 1	hind_cannon_r
 1	hind_kick
 1	hind_left
-2	hind_left_leg
+6	hind_left_leg
 6	hind_legs
 1	hind_right
-3	hind_right_leg
+7	hind_right_leg
 1	hind_shank_l
 1	hind_shank_r
 1	hind_stomp
@@ -17872,7 +17916,7 @@
 3	horizon_dive
 2	horizon_impact
 1	horizon_slash
-17	horn
+18	horn
 3	horn2
 2	hornL
 2	hornR
@@ -18046,6 +18090,7 @@
 1	huntDroneGapScale
 1	huntScanSeconds
 1	huntSight
+1	hunt_action
 2	hunt_test
 1	hunt_wound/
 1	huntalphahead
@@ -18626,7 +18671,7 @@
 1	jade_barroth_snowball
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
-398	jaw
+403	jaw
 2	jaw0
 2	jaw1
 2	jaw2
@@ -19417,19 +19462,28 @@
 1	leep
 1	lef_uppercut
 8	left
-22	leftArm
+2	leftAntenna
+1	leftAntennaBend
+24	leftArm
 1	leftArmUnder
 1	leftBootHip
 1	leftBootKnee
+2	leftClaw
+2	leftElbow
+1	leftEye
 1	leftFoot
 9	leftGlove
+2	leftGrip
+1	leftJaw
 14	leftLeg
 8	leftLegUnder
+1	leftLowerWing
 1	leftPauldron
 1	leftUpperArm
+1	leftUpperWing
 8	left_antenna
-480	left_arm
-67	left_arm2
+483	left_arm
+68	left_arm2
 13	left_arm_joint
 86	left_arm_membrane1
 13	left_arm_membrane2
@@ -19442,11 +19496,13 @@
 2	left_bite
 9	left_blade
 3	left_breath
-119	left_claw
+121	left_claw
 6	left_claw_break
 18	left_claw_flinch
+1	left_claw_open
 18	left_claw_stagger
-3	left_fin
+1	left_eye
+4	left_fin
 8	left_finger1
 8	left_finger1_2
 8	left_finger2
@@ -19476,15 +19532,22 @@
 2	left_horn2
 8	left_item
 345	left_knee
-439	left_leg
-15	left_leg2
-12	left_leg3
+444	left_leg
+17	left_leg2
+14	left_leg3
+1	left_leg4
+1	left_leg_back
+1	left_leg_back2
+1	left_leg_back3
+1	left_leg_back4
+1	left_legs
 2	left_lib1
 1	left_lower_feet_r1
 1	left_lower_feet_r2
 98	left_lower_foot
 14	left_lower_ice
 1	left_lower_leg_r1
+1	left_mandibule
 1	left_membrane
 1	left_membrane2
 1	left_middle_front_leg
@@ -19524,22 +19587,25 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-201	left_wing
+209	left_wing
 193	left_wing1
-114	left_wing2
-2	left_wing3
+116	left_wing2
+3	left_wing3
 2	left_wing4
 2	left_wing4_2
 19	left_wing5_1
 2	left_wing5_2
 2	left_wing5_3
 4	left_wing_anchor
+1	left_wing_back
+1	left_wing_back2
 9	left_wing_flinch
 115	left_wing_part1
 115	left_wing_part2
 115	left_wing_part3
 115	left_wing_part4
 9	left_wing_stagger
+1	left_wingcase
 1	left_wrist
 14	leftarm
 2	leftarm2
@@ -20142,7 +20208,7 @@
 2	lower_beak
 1	lower_body
 1	lower_jaw_r1
-1	lower_mandibule
+2	lower_mandibule
 98	lower_neck
 1	lower_neck_r1
 1	lower_part
@@ -20377,6 +20443,8 @@
 1	mansion_seal_off
 1	mansionsealdebug
 5	manticore
+1	manticore.animation.json
+1	manticore.geo.json
 1	manticore_bite
 1	manticore_fly
 1	manticore_glimmer_damage
@@ -20385,6 +20453,8 @@
 2	manticore_summon_animation
 1	manticore_walk
 5	mantis
+1	mantis.animation.json
+1	mantis.geo.json
 1	mantis_ambient
 1	mantis_attack
 1	mantis_bloom
@@ -21567,14 +21637,14 @@
 5	nearest
 1	nearly
 1	nearly all
-453	neck
+461	neck
 279	neck1
 118	neck2
 101	neck3
 1	neck4
-1	neck_1
-1	neck_2
-1	neck_3
+2	neck_1
+2	neck_2
+2	neck_3
 2	neck_down
 1	neck_snap
 1	neckdown
@@ -21822,6 +21892,8 @@
 1	nightlord_spawn_egg
 1	nightlord_tuning
 3	nightmare
+1	nightmare.animation.json
+1	nightmare.geo.json
 2	nightmare_bite
 1	nightmare_breakable
 1	nightmare_cocoon
@@ -23424,20 +23496,29 @@
 2	right by you
 1	right here.
 1	right-click
-26	rightArm
+2	rightAntenna
+1	rightAntennaBend
+28	rightArm
 1	rightArmUnder
 1	rightBootHip
 1	rightBootKnee
+2	rightClaw
+2	rightElbow
+1	rightEye
 1	rightFoot
 9	rightGlove
+2	rightGrip
 5	rightItem
+1	rightJaw
 14	rightLeg
 8	rightLegUnder
+1	rightLowerWing
 1	rightPauldron
 1	rightUpperArm
+1	rightUpperWing
 8	right_antenna
-493	right_arm
-72	right_arm2
+496	right_arm
+73	right_arm2
 7	right_arm_joint
 86	right_arm_membrane1
 13	right_arm_membrane2
@@ -23450,11 +23531,13 @@
 1	right_bite,left_bite,headbutt_left,headbutt_right,hip_check,left_back_kick,right_back_kick,left_tail_swipe,right_tail_swipe,tail_sweep,jump_attack,fire,sneeze,slime_sneeze,roar
 13	right_blade
 3	right_breath
-122	right_claw
+124	right_claw
 6	right_claw_break
 18	right_claw_flinch
+1	right_claw_open
 18	right_claw_stagger
-3	right_fin
+1	right_eye
+4	right_fin
 7	right_finger1
 7	right_finger1_2
 7	right_finger2
@@ -23486,10 +23569,16 @@
 2	right_horn2
 49	right_item
 345	right_knee
-427	right_leg
+432	right_leg
 15	right_leg1
-19	right_leg2
-15	right_leg3
+21	right_leg2
+17	right_leg3
+1	right_leg4
+1	right_leg_back
+1	right_leg_back2
+1	right_leg_back3
+1	right_leg_back4
+1	right_legs
 2	right_lib1
 2	right_lib2
 1	right_lower_feet_r1
@@ -23497,6 +23586,7 @@
 98	right_lower_foot
 14	right_lower_ice
 1	right_lower_leg_r1
+1	right_mandibule
 1	right_membrane
 1	right_membrane2
 1	right_middle_front_leg
@@ -23538,22 +23628,25 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-202	right_wing
+210	right_wing
 192	right_wing1
-113	right_wing2
-2	right_wing3
+115	right_wing2
+3	right_wing3
 2	right_wing4
 2	right_wing4_2
 18	right_wing5_1
 2	right_wing5_2
 2	right_wing5_3
 4	right_wing_anchor
+1	right_wing_back
+1	right_wing_back2
 9	right_wing_flinch
 117	right_wing_part1
 117	right_wing_part2
 117	right_wing_part3
 117	right_wing_part4
 9	right_wing_stagger
+1	right_wingcase
 3	right_wrist
 14	rightarm
 2	rightarm2
@@ -24215,7 +24308,7 @@
 6	shed
 1	sheep
 1	sheild
-9	shell
+10	shell
 1	shell_
 2	shell_radius
 2	shelter
@@ -25169,7 +25262,8 @@
 1	spider_pack
 4	spider_queen
 2	spiders
-8	spike
+9	spike
+1	spike2
 1	spike_field
 1	spike_four
 1	spike_line
@@ -25216,6 +25310,8 @@
 1	spiritcaller
 10	spit
 3	spit_bug
+1	spit_bug.animation.json
+1	spit_bug.geo.json
 1	spit_bug_disrespect
 1	spit_bug_hurt
 1	spit_bug_idle
@@ -25252,6 +25348,8 @@
 1	spreadplayers 26000 26000 0 40 false @s
 1	spreadplayers 26300 26000 0 40 false @s
 3	springbug
+1	springbug.animation.json
+1	springbug.geo.json
 1	springbug_hurt
 1	springbug_idle
 2	springbug_jump
@@ -25400,7 +25498,7 @@
 1	still in the delve or home
 1	still there
 1	still>slump
-16	sting
+17	sting
 2	sting_dive
 1	sting_line
 4	stinger
@@ -25507,6 +25605,8 @@
 1	strafing_run,tail_spines,spine_recall,wing_buffet
 1	strand
 5	stratoshark
+1	stratoshark.animation.json
+1	stratoshark.geo.json
 1	stratoshark_bite
 1	stratoshark_death
 1	stratoshark_fly
@@ -25775,7 +25875,7 @@
 1	tag that
 1	tagging
 5	tags
-439	tail
+448	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -25785,13 +25885,13 @@
 1	tail1b
 1	tail1horizontal
 1	tail1rot
-412	tail2
+415	tail2
 10	tail2_anchor
 5	tail2_b
 1	tail2_r1
 1	tail2b
 1	tail2rot
-398	tail3
+399	tail3
 10	tail3_anchor
 1	tail3_r1
 1	tail3rot
@@ -25811,13 +25911,13 @@
 2	tail7_r3
 80	tail8
 4	tail8_anchor
-1	tail_2
-1	tail_3
-1	tail_4
-1	tail_5
+2	tail_2
+2	tail_3
+2	tail_4
+2	tail_5
 6	tail_anchor
 6	tail_b
-1	tail_base
+2	tail_base
 3	tail_burst
 6	tail_cut
 1	tail_fan
@@ -25841,7 +25941,7 @@
 11	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-48	tail_tip
+52	tail_tip
 6	tail_whip
 1	tailfin1
 1	tailfin2
@@ -27114,6 +27214,9 @@
 2	tomorrow
 1	tomorrow's
 1	tone
+1	tongue
+1	tongue_2
+1	tongue_3
 1	tongue_lash
 1	too
 1	too chatty
@@ -27157,7 +27260,7 @@
 3	tornado_summon
 1	tornadotexture
 1	torque
-859	torso
+865	torso
 3	torso2
 1	torso_r1
 1	torso_r10
@@ -27696,10 +27799,10 @@
 1	upperCloud1
 1	upperCloud_planes
 2	upperRing
-2	upper_body
+3	upper_body
 2	upper_cross
 4	upper_jaw
-2	upper_mandibule
+3	upper_mandibule
 6	upper_mouth
 239	upper_neck
 1	upper_neck_r1
@@ -27909,7 +28012,7 @@
 3	w_wisps
 1	wa_hitbox
 1	wadjet
-10	waist
+11	waist
 11	wait
 1	wait <ticks>              block for that many client ticks
 1	wait point
@@ -28420,6 +28523,7 @@
 3	wing_stretch
 1	wing_swat
 1	wing_sweep
+1	wingcase
 2	wingdrop
 10	winged
 1	winged.animation.attack

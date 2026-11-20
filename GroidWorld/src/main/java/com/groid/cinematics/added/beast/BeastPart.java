@@ -51,6 +51,11 @@ public class BeastPart extends PartEntity<Mob> {
     }
 
     @Override
+    public net.minecraft.world.InteractionResult interact(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        return this.getParent().interact(player, hand);   // a ridden or tamed beast: the click on a zone is a click on it
+    }
+
+    @Override
     public ItemStack getPickResult() {
         return this.getParent().getPickResult();
     }

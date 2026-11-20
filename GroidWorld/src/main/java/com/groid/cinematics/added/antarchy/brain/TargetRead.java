@@ -68,6 +68,7 @@ public final class TargetRead {
     }
 
     public @Nullable LivingEntity target() { return target; }
+    public Mob boss() { return boss; }
 
     public Vec3 velocity() { return velocity; }
 
