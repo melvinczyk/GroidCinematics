@@ -69,6 +69,8 @@ public final class MemoryPortal extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (level().isClientSide && tickCount == 1)
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.PortalSound.start(this));
         if (!level().isClientSide && closing() && tickCount >= closingTime() + ANIMATION + 2) discard();
     }
 

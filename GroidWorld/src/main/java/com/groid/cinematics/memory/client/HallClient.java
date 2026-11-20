@@ -46,6 +46,7 @@ public final class HallClient {
     private static float glow;              // 0 outside .. 1 inside, eased: the light and the fog slide rather than snap
     private static float pale;              // 0 .. 1 in a fight with "mood": "pale" (the daylight effect at amplifier 1): a pale night, cold and close
     private static float ash;               // 0 .. 1 in the hall itself (not a fight): Firelink's dusk, ash and candlelight over the golden hour
+    private static float dark;              // 0 .. 1 while a portal stands open in the hall: everything goes black but the portal (eased)
     private static Song song;
     private static long songAt = -1, songEnd;   // the next start, and when the playing one begins to fade (the song comes and goes: 0.245.0)
     private static long clock;
@@ -113,6 +114,7 @@ public final class HallClient {
             boolean in = inHall();
             glow += ((lit() ? 1F : 0F) - glow) * 0.08F;
             ash += ((in ? 1F : 0F) - ash) * 0.08F;
+            dark += ((in && portalOpen() ? 1F : 0F) - dark) * 0.045F;
             var dl = mc0().player == null ? null : mc0().player.getEffect(com.groid.cinematics.memory.MemoryEntities.DAYLIGHT.get());
             pale += ((!in && dl != null && dl.getAmplifier() == 1 ? 1F : 0F) - pale) * 0.08F;
             var mc = Minecraft.getInstance();
@@ -143,6 +145,10 @@ public final class HallClient {
             e.setRed(Mth.lerp(glow, e.getRed(), r));
             e.setGreen(Mth.lerp(glow, e.getGreen(), g));
             e.setBlue(Mth.lerp(glow, e.getBlue(), b));
+            float k = 1F - 0.985F * dark;                                              // a portal is open: the fog goes black, the portal is the only light
+            e.setRed(e.getRed() * k);
+            e.setGreen(e.getGreen() * k);
+            e.setBlue(e.getBlue() * k);
         }
 
         @SubscribeEvent
@@ -153,6 +159,19 @@ public final class HallClient {
             e.setFarPlaneDistance(Mth.lerp(pale, far, 26F));
             e.setCanceled(true);
         }
+    }
+
+    /** An open (not closing) portal stands in the client's level. */
+    private static boolean portalOpen() {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null) return false;
+        for (var e : mc.level.entitiesForRendering()) if (e instanceof com.groid.cinematics.memory.MemoryPortal p && !p.closing()) return true;
+        return false;
+    }
+
+    /** What a dark hall leaves of a colour: almost nothing. */
+    private static float dim() {
+        return 1F - 0.97F * dark;
     }
 
     private static Minecraft mc0() {
@@ -229,7 +248,8 @@ public final class HallClient {
             float pw = (float) Math.pow(blockX / 15F, 0.8);
             float pr = Math.min(1F, 0.20F + pw * 1.10F), pg = Math.min(1F, 0.22F + pw * 0.78F), pb = Math.min(1F, 0.25F + pw * 0.45F);
             float fr = Mth.lerp(pale, Mth.lerp(ash, dr, hr), pr), fg = Mth.lerp(pale, Mth.lerp(ash, dg, hg), pg), fb = Mth.lerp(pale, Mth.lerp(ash, db, hb), pb);
-            c.set(Mth.lerp(glow, c.x, fr), Mth.lerp(glow, c.y, fg), Mth.lerp(glow, c.z, fb));
+            float k = 1F - 0.955F * dark;                                                 // a portal is open: the hall's light goes out (candles, fire and sky alike)
+            c.set(Mth.lerp(glow, c.x, fr) * k, Mth.lerp(glow, c.y, fg) * k, Mth.lerp(glow, c.z, fb) * k);
         }
     }
 
@@ -253,7 +273,9 @@ public final class HallClient {
     /** The golden hour turned to Firelink's overcast: most of its colour drained to ash grey in the hall. */
     private static float[] ashen(float[] c) {
         float g = (c[0] + c[1] + c[2]) / 3F * 0.78F;
-        return mix(c, new float[]{g, g * 0.99F, g * 1.03F}, ash * 0.72F);
+        float[] m = mix(c, new float[]{g, g * 0.99F, g * 1.03F}, ash * 0.72F);
+        float k = dim();                                                                   // a portal is open: the sky goes dark with the rest
+        return new float[]{m[0] * k, m[1] * k, m[2] * k};
     }
 
     private static float[] mix(float[] a, float[] b, float t) {
@@ -290,9 +312,10 @@ public final class HallClient {
                 com.mojang.blaze3d.platform.GlStateManager.SourceFactor.ONE, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ZERO);
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, SUN);
-        RenderSystem.setShaderColor(1F, Mth.lerp(ash, 0.78F, 0.86F), Mth.lerp(ash, 0.45F, 0.72F), Mth.lerp(ash, 0.35F, 0.22F));
+        float dk = dim();
+        RenderSystem.setShaderColor(dk, Mth.lerp(ash, 0.78F, 0.86F) * dk, Mth.lerp(ash, 0.45F, 0.72F) * dk, Mth.lerp(ash, 0.35F, 0.22F));
         billboard(m, 60F);
-        RenderSystem.setShaderColor(1F, Mth.lerp(ash, 0.86F, 0.92F), Mth.lerp(ash, 0.58F, 0.80F), Mth.lerp(ash, 1F, 0.45F));
+        RenderSystem.setShaderColor(dk, Mth.lerp(ash, 0.86F, 0.92F) * dk, Mth.lerp(ash, 0.58F, 0.80F) * dk, Mth.lerp(ash, 1F, 0.45F));
         billboard(m, 16F);
         RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
         RenderSystem.defaultBlendFunc();

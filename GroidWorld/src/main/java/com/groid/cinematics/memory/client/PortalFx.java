@@ -171,8 +171,48 @@ public final class PortalFx {
             ps.mulPose(Axis.YP.rotationDegrees(e.getYRot()));
             ps.translate(0, MemoryPortal.HEIGHT * 0.5F, 0);
             if (w >= 0) box(ps.last().pose(), buf, w, h, d, e.color());
+            float vis = Mth.clamp(age < len ? t : 1F, 0F, 1F);
+            if (closing != -1) vis = Mth.clamp(1F - (age + pt - closing) / len, 0F, 1F);
+            aura(ps.last().pose(), buf, e.color(), vis, age + pt);
             ps.popPose();
             drawn = true;
+        }
+
+        /**
+         * The light it throws, drawn into the world (additive, unlit, soft to the rim): a tall backlight behind the doorway and a long pool of it on the floor
+         * the delver walks across. In the dark hall this is what lights the way.
+         */
+        private static void aura(Matrix4f m, MultiBufferSource buf, int rgb, float vis, float time) {
+            if (vis <= 0.01F) return;
+            float r = (rgb >> 16 & 255) / 255F, g = (rgb >> 8 & 255) / 255F, b = (rgb & 255) / 255F, k = Math.max(0.01F, Math.max(r, Math.max(g, b)));
+            r = Math.min(1F, r / k * 0.8F + 0.2F);
+            g = Math.min(1F, g / k * 0.8F + 0.2F);
+            b = Math.min(1F, b / k * 0.8F + 0.2F);
+            float pulse = 0.85F + 0.15F * Mth.sin(time * 0.11F) + 0.05F * Mth.sin(time * 0.37F);
+            VertexConsumer c = buf.getBuffer(RenderType.lightning());
+            float hh = MemoryPortal.HEIGHT * 0.5F;
+            fan(c, m, 0, 0, -0.35F, 4.6F, 0, 0, 0, hh * 1.25F, 0, r, g, b, 0.30F * vis * pulse);                       // backlight
+            fan(c, m, 0, -hh + 0.03F, 1.9F, 3.3F, 0, 0, 0, 0, 4.4F, r, g, b, 0.42F * vis * pulse);                      // the pool on the floor in front
+            fan(c, m, 0, -hh + 0.04F, 0.2F, 2.6F, 0, 0, 0, 0, 1.6F, 1F, 1F, 1F, 0.16F * vis * pulse);                   // its bright heart at the threshold
+        }
+
+        /** An ellipse about {@code c} spanned by the vectors {@code u} and {@code v}: opaque-ish in the middle, nothing at the rim; both faces. */
+        private static void fan(VertexConsumer vc, Matrix4f m, float cx, float cy, float cz, float ux, float uy, float uz, float vx, float vy, float vz, float r, float g, float b, float a) {
+            int n = 36;
+            for (int i = 0; i < n; i++) {
+                float a0 = Mth.TWO_PI * i / n, a1 = Mth.TWO_PI * (i + 1) / n;
+                float c0 = Mth.cos(a0), s0 = Mth.sin(a0), c1 = Mth.cos(a1), s1 = Mth.sin(a1);
+                float x0 = cx + ux * c0 + vx * s0, y0 = cy + uy * c0 + vy * s0, z0 = cz + uz * c0 + vz * s0;
+                float x1 = cx + ux * c1 + vx * s1, y1 = cy + uy * c1 + vy * s1, z1 = cz + uz * c1 + vz * s1;
+                vc.vertex(m, cx, cy, cz).color(r, g, b, a).endVertex();
+                vc.vertex(m, x0, y0, z0).color(r, g, b, 0F).endVertex();
+                vc.vertex(m, x1, y1, z1).color(r, g, b, 0F).endVertex();
+                vc.vertex(m, cx, cy, cz).color(r, g, b, a).endVertex();
+                vc.vertex(m, cx, cy, cz).color(r, g, b, a).endVertex();
+                vc.vertex(m, x1, y1, z1).color(r, g, b, 0F).endVertex();
+                vc.vertex(m, x0, y0, z0).color(r, g, b, 0F).endVertex();
+                vc.vertex(m, cx, cy, cz).color(r, g, b, a).endVertex();
+            }
         }
 
         /** A box {@code w x h x d} about the origin, every face a quad whose UV0 carries its half extents and UV2 its corner (the shader lights the edges). */

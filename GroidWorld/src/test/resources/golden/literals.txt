@@ -1,4 +1,4 @@
-1078	
+1079	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -2262,6 +2262,7 @@
 1	Annihilation Pursuer
 1	Anonymous usage statistics, shared by Vaskar's mods (config/vaskars-telemetry.properties).
 1	Another day, another soul not written down. Wonderful.
+1	Another delver holds the portal. Wait for them to pass.
 1	Another of the Builders' failures.
 1	Another one
 1	Another one wakes.
@@ -6998,6 +6999,7 @@
 1	The Cursed Pharaoh. He took the desert, worships the Remnant, and raised the bone mobs.
 1	The Deep Mother
 1	The Deep Mother's sunken temple in the ocean.
+2	The Delve portals are 
 1	The Dirge Drummer's beats quicken the host, and every war-beat ends in a volley of arrows.
 1	The Discord and Donate buttons in the pause menu (only without Remains, which has its own).
 1	The Divine Chariot (Azazel's mind): the Descent (every summon and re-form) and the Mind Broken (its death, which also unlocks the Fallen Gems ledger flag).
@@ -7272,6 +7274,7 @@
 2	The viewed player left
 1	The village at the river's mouth
 1	The villain is dead. All those souls he kept: they're free of him now.
+1	The way beyond is not open yet. Right-click the altar again to take the orb back.
 1	The way in
 1	The way would not open. Your orb is kept.
 1	The weight of their blows; everything they do is scaled by it over the default.
@@ -8489,6 +8492,7 @@
 1	[gem] wearing 
 1	[hall] arena piece {} is missing
 1	[hall] cannot read memory/hall.json
+1	[hall] spin: {} heads turned
 1	[hall] the Memory Hall (v{}) is placed at {}
 1	[hall] the structure memory/hall is missing
 1	[hall] {} could not be summoned; the orb is given back
@@ -11261,7 +11265,7 @@
 1	big_dust_particle
 1	big_flame_ball_particle
 1	big_laser_hit
-8	billboard
+7	billboard
 2	bin
 1	bind
 12	binder
@@ -11365,7 +11369,7 @@
 1	blizzard_damage
 1	blizzard_spin
 1	bloat_toad
-17	block
+18	block
 1	block.
 2	block.anvil.break
 2	block.anvil.place
@@ -11701,7 +11705,7 @@
 1	briefly during a charge; the deeper he goes the harder he climbs out.
 1	brig
 1	bright
-7	brightness
+10	brightness
 1	brign
 11	bring
 1	bring it
@@ -15298,7 +15302,7 @@
 1	fitch
 5	five
 2	fix_test
-8	fixed
+7	fixed
 1	fixstats
 1	fl_
 9	flag
@@ -16680,7 +16684,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-799	groidcinematics
+800	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -16965,6 +16969,7 @@
 3	groidcinematics:mech_monstrosity
 4	groidcinematics:mech_walk
 1	groidcinematics:melkor
+1	groidcinematics:memory_orb_display
 1	groidcinematics:memory_portal
 2	groidcinematics:mhef_anjanath
 2	groidcinematics:mhef_rathalos
@@ -17150,7 +17155,7 @@
 1	groidcinematics_wisp_unknown.log
 1	groom
 1	groove
-8	ground
+7	ground
 1	groundAvoidance
 1	groundClearance
 13	ground_breath
@@ -18199,7 +18204,7 @@
 2	icicle
 19	icon
 2	icons
-97	id
+96	id
 1	id contains \\"dragon\\" and which dies in the End also counts as the
 1	idc
 1	iddle
@@ -18399,7 +18404,7 @@
 2	intentionally_empty
 1	interesting
 1	interpolation
-5	interpolation_duration
+6	interpolation_duration
 1	interrupt
 1	interrupting
 1	intervalSeconds
@@ -18544,7 +18549,7 @@
 1	it up
 1	it walks (moved 
 1	it won't come off until you die.
-51	item
+50	item
 1	item info
 2	item replace entity @s armor.chest with minecraft:diamond_chestplate
 1	item replace entity @s armor.chest with minecraft:diamond_chestplate{affix_data:{gems:[{id:\\"minecraft:emerald\\",Count:1b,tag:{affix_data:{rarity:\\"apotheosis:epic\\"}}},{id:\\"minecraft:amethyst_shard\\",Count:1b}]}}
@@ -18597,7 +18602,7 @@
 1	itemGroup.groidcinematics.cinder
 1	itemGroup.groidcinematics.devourer
 1	itemGroup.groidcinematics.soulslike
-6	item_display
+5	item_display
 10	items
 2	its
 1	its been forever
@@ -20618,10 +20623,12 @@
 1	memory_daylight
 1	memory_orb_
 1	memory_orb_artifact
+1	memory_orb_display
 1	memory_orb_esoteric
 1	memory_orb_heirloom
 3	memory_portal
 1	memory_portal_filter
+1	memory_portal_hum
 24	memory_test
 10	mend
 1	mended_mind
@@ -21038,7 +21045,7 @@
 2	minecraft:item.trident.riptide_3
 2	minecraft:item.trident.throw
 2	minecraft:item.trident.thunder
-5	minecraft:item_display
+4	minecraft:item_display
 3	minecraft:jagged_peaks
 2	minecraft:jigsaw
 1	minecraft:jungle
@@ -22160,8 +22167,10 @@
 1	op_why_new
 1	op_why_offence
 1	op_why_time
-22	open
+24	open
+1	open (dev).
 1	open, sections 
+1	open.
 1	open: an Ancient Apotheosis boss killed by a player drops an orb (
 1	open: far chests hold an Artifact orb (
 1	openHand
@@ -22685,7 +22694,7 @@
 1	popotexture
 2	poppy
 1	pores
-1	portal
+2	portal
 1	portal ruin
 1	portal_blue
 1	portal_controller
@@ -24280,11 +24289,13 @@
 5	shulker_volley
 1	shush
 3	shut
+1	shut (the dungeon is not built yet).
 1	shut it
 3	shut up
 1	shut your face
 2	shut your mouth
 1	shut your trap
+1	shut.
 1	shutup
 1	shy_guy
 1	shy_guy.cry
@@ -24450,7 +24461,7 @@
 6	skull_herald
 1	skull_herald: 
 2	skullcrack
-14	sky
+15	sky
 2	skyWheel
 1	sky_crush
 2	sky_dive
@@ -25312,7 +25323,7 @@
 4	startAngle
 3	start_fly_fail
 3	start_flying
-4	start_interpolation
+5	start_interpolation
 1	start_sit
 1	started
 1	started 
@@ -27290,7 +27301,7 @@
 3	transform_backward
 2	transform_monster
 1	transform_roll
-14	transformation
+15	transformation
 1	transforming
 5	transition_walk
 4	translate
