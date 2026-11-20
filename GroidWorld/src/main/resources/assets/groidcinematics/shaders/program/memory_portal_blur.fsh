@@ -30,9 +30,19 @@ void main() {
     sum += texture(DiffuseSampler, vec2(refractedCoord.x + 3.0 * blur * oneTexel.x, refractedCoord.y + 3.0 * blur * oneTexel.y)) * 0.0540540541;
     sum += texture(DiffuseSampler, vec2(refractedCoord.x + 4.0 * blur * oneTexel.x, refractedCoord.y + 4.0 * blur * oneTexel.y)) * 0.0162162162;
 
-    // solid, not glass: the doorway is its own lit body; the blurred world only ghosts through it
+    // spectral: the world ghosts through, drained and tinted; drifting wisps inside; the lit edge (the box's rim, colour max-normalised in PortalFx) as a cold glow
     float t = GameTime * 1200.0;
-    float wave = 0.5 + 0.5 * sin(texCoord.y * 38.0 + t * 1.3 + sin(texCoord.x * 23.0 + t * 0.7) * 2.0);
-    vec3 body = timedoorColor.rgb * (0.80 + 0.35 * wave) + sum.rgb * 0.16;
-    fragColor = vec4(mix(worldColor.rgb, body, step(0.01, timedoorColor.a)), 1);
+    float m = max(timedoorColor.r, max(timedoorColor.g, timedoorColor.b));
+    vec3 hue = timedoorColor.rgb / max(m, 0.001);
+    float rim = clamp((m - 0.32) / 0.7, 0.0, 1.0);
+    float w1 = 0.5 + 0.5 * sin(texCoord.y * 26.0 - t * 1.1 + sin(texCoord.x * 17.0 + t * 0.6) * 2.2);
+    float w2 = 0.5 + 0.5 * sin(texCoord.x * 41.0 + t * 0.8 + sin(texCoord.y * 31.0 - t * 0.5) * 1.7);
+    float wisp = w1 * w2;
+    float luma = dot(sum.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 ghost = mix(sum.rgb, vec3(luma) * hue * 1.8, 0.4) * 0.9;
+    vec3 mist = hue * (0.05 + 0.5 * wisp * wisp) * (0.6 + 0.4 * sin(t * 0.9));
+    vec3 glow = mix(hue, vec3(1.0), 0.45) * pow(rim, 1.4) * 1.5;
+    vec3 body = ghost + mist + glow;
+    float solid = 0.55 + 0.45 * rim + 0.2 * wisp;                      // the body is a veil: the hall shows through it, the rim and the wisps hold
+    fragColor = vec4(mix(worldColor.rgb, body, step(0.01, timedoorColor.a) * min(solid, 1.0)), 1);
 }

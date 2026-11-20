@@ -62,8 +62,8 @@ public final class MemoryPortal extends Entity {
         if (tickCount < ANIMATION || closing()) return false;
         double rad = Math.toRadians(getYRot());
         Vec3 d = e.position().subtract(getX(), getY(), getZ());
-        double across = d.x * Math.cos(rad) - d.z * Math.sin(rad), along = d.x * Math.sin(rad) + d.z * Math.cos(rad);
-        return Math.abs(across) < WIDTH * 0.5 + 0.1 && Math.abs(along) < 1.0 && d.y > -1.6 && d.y < HEIGHT;
+        double across = d.x * Math.cos(rad) + d.z * Math.sin(rad), along = -d.x * Math.sin(rad) + d.z * Math.cos(rad);   // right and forward of a gate turned by yaw
+        return Math.abs(across) < WIDTH * 0.5 + 0.1 && Math.abs(along) < 1.5 && d.y > -1.8 && d.y < HEIGHT;
     }
 
     @Override
