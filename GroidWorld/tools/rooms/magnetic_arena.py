@@ -84,6 +84,9 @@ else:
     # cracked floor (hand cells) and fallen spires
     for (x, z) in ((30, 34), (31, 35), (32, 36), (45, 40), (46, 41), (44, 44), (34, 46), (35, 47), (40, 30), (41, 29)): s(x, 1, z, SM)
     for (x, z) in ((30, 28), (47, 30), (28, 47), (50, 48)): s(x, 2, z, spire(3, False)); s(x, 3, z, spire(0, False))
+# --- footing ring and cornice
+panel(E, CX, CZ, RR, 270, 160, 2, 3, W)
+panel(E, CX, CZ, RR, 270, 160, 4, 4, None, lambda x, y, z, fc: BST + "[facing=%s,half=bottom]" % fc)
 # --- eight wall bays and posts
 for k in range(8):
     deg = 45 * k
@@ -108,9 +111,7 @@ for k in range(12):
     ang = 15 + 30 * k
     if abs((ang - 90 + 180) % 360 - 180) < 20: continue
     px, pz = polar(CX, CZ, 31, ang); t = top(31)
-    for dx in (0, 1):
-        for dz in (0, 1): f(px + dx, 2, pz + dz, px + dx, t - 1, pz + dz, pil(3)); s(px + dx, 6, pz + dz, SCR if px < CX else AZ)
-    hang(E, px, pz, t - 2, 3) if False else None
+    fat(E, px, pz, 2, t - 1, 2, px < CX, stripe=(3, 7, 12))
 # cover: scrap heaps at r=24 by hand (b leaves fewer)
 for (ang, h) in ((20, 3), (160, 3), (200, 2), (340, 2), (250, 2), (290, 3)):
     px, pz = polar(CX, CZ, 25, ang)
@@ -123,6 +124,25 @@ for (ang, h) in ((20, 3), (160, 3), (200, 2), (340, 2), (250, 2), (290, 3)):
 for (ang, r, n) in ((30, 10, 2), (100, 18, 3), (170, 12, 2), (240, 22, 3), (300, 14, 2), (20, 28, 2), (200, 30, 3), (130, 33, 2), (330, 26, 2), (60, 20, 1), (270, 30, 1)):
     x, z = polar(CX, CZ, r, ang); t = top(r) - 1
     if g(x, t + 1, z) != "air": drip(E, x, z, t, n)
+# rubble humps round the wall, crates and barrels, magnets on activators (the arena is bigger, so more of them)
+for ang in range(0, 360, 14):
+    if abs((ang - 90 + 180) % 360 - 180) < 12: continue
+    px, pz = polar(CX, CZ, RR - 1, ang)
+    rubble(E, [(px, pz, 1 + (ang * 7) % 3)])
+for (ang, r) in ((50, 28), (130, 27), (230, 28), (310, 27), (180, 33), (0, 33), (20, 14), (160, 14), (200, 14), (340, 14)):
+    px, pz = polar(CX, CZ, r, ang)
+    if r > 20: stack(E, px, pz, 3, 2, 2, SC if ang % 120 else RSC); barrels(E, [(px - 1, 2, pz), (px - 1, 2, pz + 1)], True)
+    else: mag(E, px, 2, pz, px < CX, "up")
+# outcrops of cave rock breaking the floor, watch posts on scaffold, standing spires, the plinth rings round the poles
+for k, (ang, r) in enumerate(((20, 31), (60, 32), (115, 31), (150, 32), (205, 31), (245, 32), (295, 31), (335, 32), (30, 17), (330, 17), (150, 17), (210, 17), (90, 24), (270, 25))):
+    if B and k in (12, 13): continue
+    px, pz = polar(CX, CZ, r, ang); outcrop(E, px, pz, k)
+for (ang, r) in ((90 + 38, 33), (90 - 38, 33), (270, 34)):
+    px, pz = polar(CX, CZ, r, ang); watchpost(E, px, pz, 9)
+for (ang, r) in ((70, 10), (110, 12), (250, 11), (290, 12)):
+    px, pz = polar(CX, CZ, r, ang)
+    s(px, 2, pz, spire(3)); s(px, 3, pz, spire(0))
+ring_step(E, 22, 38, 4.4, 6.4); ring_step(E, 54, 38, 4.4, 6.4)
 markers(E, [(24, 2, 24, "white"), (52, 2, 24, "white"), (24, 2, 54, "light_gray"), (52, 2, 54, "light_gray"), (38, 2, 18, "black"), (38, 2, 58, "gray"), (13, 2, 38, "cyan"), (63, 2, 38, "yellow")])
 put_jigsaws(E, jig)
 stair_pass(E)
