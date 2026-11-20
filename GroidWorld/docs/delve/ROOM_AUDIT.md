@@ -379,3 +379,20 @@ helpers from `copper_kit`). Templates: `git show 07d331048:GroidWorld/.../magnet
 | `boss_arena_b` | **the Pole after the rock fell** | the rock a heap in the middle, its crater in the dome, scarlet pole snapped with its drums rolled SW, cracked floor |
 
 **0.318.0 (v2 of the above, the owner called v1 barren and its blocks nonsensical).** Every room now has: fat galena piers (2x2, plate collars, energized stripes) carrying real structure (crane rails, bridges, trolleys whose chains reach a beam and end in a magnet; `hoist`, `rib`, `fat`), magnets only ever on an activator on a plinth (`mag`), a brick footing with a stair cornice and flush pilasters with magnetic lights (`rect_walls`, `panel`), hand-placed rubble and rock outcrops (`rubble`, `outcrop`), scaffold watch posts, bays with working machines (blast furnaces, grindstone, tesla banks, quench tanks), and no floating pieces. The v1 mistakes to avoid: single-block pillars as "posts", magnets hanging with nothing above them, bands of concrete floating on walls, flat unbroken brick faces, empty centres.
+
+## 12. Toxic Caves arenas, v2 (0.319.0, 2026-11-20)
+
+Scripts `tools/rooms/toxic_*.py` on `tools/rooms/toxic_kit.py` (cinder-block piers with chiseled caps, radrock-brick footing and stair cornice, rusted plate beams, rusty scaffolding and rebar, acid, uranium rods on chains as the light, waste puddles, sulfur,
+`ground` for cave-floor patches, `outcrop`/`rubble` for rock, `tank` for acid cisterns, `watchpost`). Same rules as the Magnetic v2 entry: nothing floats, every chain reaches a beam, no office props, no lanterns. Templates: `git show 07d331048:...toxic/delve/<room>.nbt`.
+The two stale blanket dressing scripts (`toxic_dress*.py`) are removed. All pass `lint`; **in-game shots owed.**
+
+| file | room | story and parts |
+|---|---|---|
+| `flow_court` | **the Decontamination Plant** | two kerbed acid troughs with flush plate bridges and pipe runs on cinder piers with hung rods; changing booths (one let go) down the west; a scaffold gantry deck NE; the cave-in SW with sulfur and a seep |
+| `flow_court_b` | **the Control Room** | the supervisors' house (barred window, patched plate roof), console desk rows with ore dials, status board, ductwork with a burst pipe and a waste puddle, rails and rods |
+| `flow_court_c` | **the Pump Station** | acid lake, island pump house with a roof stair and a crane beam with a drum, three catwalks (west one dropped), rock columns in the lake, sulfur SE |
+| `flow_entrance` | **the Checkpoint** | guard booth with a siren pole, four windmill barriers, a gantry with the scrap sign (a bare twin south), queue rail, drum stacks, the SW corner cracked open |
+| `flow_guardian` | **the Furnace Hall** | uranium furnace stack through a plate funnel in the roof, ring road, eight piers and a square ring beam with rods, four acid cooling tanks, the sealed hatch with a siren, the rock fall NE |
+| `flow_boss` | **the Reactor Hall** | vessel on an island in an acid moat with four bridges, three cooling tanks, the crater NW with a waste pool, a control deck on the north wall with two stair flights, a truss roof with rods |
+| `boss_arena` | **the Silo** | round shaft: pad with the bomb, acid moat and four bridges, ring beam on eight piers with a crane bridge and hook, doors overhead with ore seams, twelve piers, bays |
+| `boss_arena_b` | **the Silo after the bomb** | the pad a crater with a waste pool, the crane bridge fallen, the ring beam broken in three places |
