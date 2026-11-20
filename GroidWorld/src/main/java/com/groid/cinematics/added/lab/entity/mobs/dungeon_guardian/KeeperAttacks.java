@@ -80,6 +80,10 @@ public final class KeeperAttacks {
         final List<UUID> adds = new ArrayList<>();
         final List<Vec3> trail = new ArrayList<>();
         int verseCd = 160, finaleCd = 260;
+        Vec3 home;                                   // where the fight began: the arena rule works round it
+        int ruleT;
+        final List<Patch> acid = new ArrayList<>();
+        final java.util.Map<UUID, Vec3> corpses = new java.util.HashMap<>();
     }
 
     interface Ev {
@@ -115,6 +119,10 @@ public final class KeeperAttacks {
         if (tg != null) {
             st.trail.add(tg.position());
             if (st.trail.size() > 60) st.trail.remove(0);
+        }
+        if (tg != null && tg.isAlive()) {
+            if (st.home == null) st.home = g.position();
+            rule(g, st, tg);
         }
         for (Ev e : new ArrayList<>(st.events)) if (e.tick(g)) st.events.remove(e);
         if (!st.adds.isEmpty()) {                                                          // Horn of the Barrow: a ghost shield while any of the dead stand
@@ -574,6 +582,257 @@ public final class KeeperAttacks {
                 }
             }
             return age >= land + 2;
+        }
+    }
+
+
+    // ---- the arena rules: what the room does all fight long (docs/delve/KEEPERS.md, "arena rule") ----
+
+    enum PK { SLIDE, SAND, FROST, SOUL, ACID }
+
+    /** A hazard patch on the floor: a decal for a second, then it works on whoever stands in it until it is spent (or, for acid, drained). */
+    static final class Patch implements Ev {
+        final Vec3 pos;
+        final float r;
+        final PK kind;
+        int age, life;
+
+        Patch(DungeonGuardianEntity g, Vec3 pos, float r, PK kind, int life) {
+            this.pos = pos; this.r = r; this.kind = kind; this.life = life;
+            mark(g, pos, r, 30, switch (kind) {
+                case SLIDE, FROST -> 0x9FD8FF;
+                case SAND -> 0xE8C060;
+                case SOUL -> 0x49F0FF;
+                case ACID -> 0x7CFF3A;
+            });
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            if (life <= 0) return true;
+            age++;
+            life--;
+            ParticleOptions[] lk = look(g);
+            ParticleOptions pf = switch (kind) {
+                case SLIDE, FROST -> ParticleTypes.SNOWFLAKE;
+                case SAND -> new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SOUL_SAND.defaultBlockState());
+                case SOUL -> ParticleTypes.SOUL_FIRE_FLAME;
+                case ACID -> new DustParticleOptions(new Vector3f(0.45f, 1f, 0.2f), 1.6f);
+            };
+            if (age % 4 == 0) fx(g, pf, pos.add(0, 0.15, 0), 3, r * 0.6, 0.05, r * 0.6, 0.01);
+            if (age < 30) return false;
+            for (LivingEntity e : victims(g, pos, r)) {
+                if (e.getY() - pos.y > 1.5) continue;
+                switch (kind) {
+                    case SLIDE -> {                                                         // no brake: it keeps you going the way you were
+                        if (age % 2 == 0) {
+                            Vec3 m = e.getDeltaMovement();
+                            Vec3 h = new Vec3(m.x, 0, m.z);
+                            if (h.length() > 0.04) {
+                                h = h.normalize().scale(Math.min(0.62, h.length() * 1.18 + 0.04));
+                                e.setDeltaMovement(h.x, m.y, h.z);
+                                e.hurtMarked = true;
+                            }
+                        }
+                    }
+                    case SAND -> {
+                        if (age % 20 == 0) apply(g, e, Eff.WITHER);
+                    }
+                    case FROST -> {
+                        if (age % 10 == 0) {
+                            apply(g, e, Eff.SLOW);
+                            hit(g, e, 0.04f, 0.004f);
+                        }
+                    }
+                    case SOUL -> {
+                        if (age % 10 == 0) {
+                            e.setSecondsOnFire(2);
+                            hit(g, e, 0.05f, 0.005f);
+                        }
+                    }
+                    case ACID -> {
+                        if (age % 10 == 0) {
+                            e.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
+                            hit(g, e, 0.05f, 0.005f);
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+    }
+
+    /** Copper: rods stand up out of the floor and a bolt jumps between two of them now and then. */
+    static final class RodField implements Ev {
+        final List<Vec3> rods = new ArrayList<>();
+        int age;
+
+        RodField(DungeonGuardianEntity g, Vec3 home, int n) {
+            for (int i = 0; i < n; i++) {
+                double an = g.getRandom().nextFloat() * Math.PI * 2, d = 6 + g.getRandom().nextFloat() * 18;
+                Vec3 p = home.add(Math.cos(an) * d, 0, Math.sin(an) * d);
+                rods.add(p);
+                mark(g, p, 1.6f, 40, g.getShieldColorHex());
+            }
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            if (age < 40) return false;
+            for (Vec3 p : rods) if (age % 3 == 0) for (int h = 0; h < 5; h++) fx(g, ParticleTypes.ELECTRIC_SPARK, p.add(0, 0.5 + h * 0.8, 0), 1, 0.1, 0.1, 0.1, 0.02);
+            if (age % 50 == 0 && rods.size() > 1) {
+                Vec3 a = rods.get(g.getRandom().nextInt(rods.size())), b = rods.get(g.getRandom().nextInt(rods.size()));
+                if (a != b) {
+                    for (int i = 0; i <= 24; i++) fx(g, ParticleTypes.ELECTRIC_SPARK, a.add(b.subtract(a).scale(i / 24.0)).add(0, 4 + Math.sin(i * 0.8) * 0.6, 0), 3, 0.15, 0.15, 0.15, 0.05);
+                    g.level().playSound(null, net.minecraft.core.BlockPos.containing(a), LabSounds.ZAEVORATH_STOMP.get(), g.getSoundSource(), 1.5f, 2f);
+                    Vec3 ab = b.subtract(a);
+                    for (LivingEntity e : victims(g, a.add(ab.scale(0.5)), ab.length() / 2 + 2)) {
+                        Vec3 ap = e.position().subtract(a);
+                        double t = Math.max(0, Math.min(1, ap.dot(ab) / ab.lengthSqr()));
+                        if (a.add(ab.scale(t)).distanceTo(new Vec3(e.getX(), a.y, e.getZ())) < 1.8) hit(g, e, 0.5f, 0.05f);
+                    }
+                }
+            }
+            return age > 520;
+        }
+    }
+
+    /** Dwemer: vents in the floor that cycle: steam builds, then a jet. */
+    static final class VentField implements Ev {
+        final Vec3[] vents;
+        int age;
+
+        VentField(DungeonGuardianEntity g, Vec3 home) {
+            vents = new Vec3[4];
+            for (int i = 0; i < 4; i++) {
+                double an = Math.PI / 4 + i * Math.PI / 2;
+                vents[i] = home.add(Math.cos(an) * 14, 0, Math.sin(an) * 14);
+                mark(g, vents[i], 2.8f, 50, 0x70C0FF);
+            }
+        }
+
+        @Override
+        public boolean tick(DungeonGuardianEntity g) {
+            age++;
+            for (int i = 0; i < 4; i++) {
+                int ph = (age + i * 40) % 160;                                          // 0-100 quiet, 100-140 steam, 140-160 the jet
+                Vec3 v = vents[i];
+                if (ph >= 100 && ph < 140 && ph % 3 == 0) fx(g, ParticleTypes.CLOUD, v.add(0, 0.3, 0), 3, 0.5, 0.1, 0.5, 0.03);
+                if (ph >= 140 && ph < 160) {
+                    for (int h = 0; h < 8; h++) fx(g, ParticleTypes.CAMPFIRE_COSY_SMOKE, v.add(0, h, 0), 2, 0.4, 0.2, 0.4, 0.05);
+                    if (ph == 140) for (LivingEntity e : victims(g, v, 2.8)) {
+                        hit(g, e, 0.5f, 0.05f);
+                        apply(g, e, Eff.LIFT);
+                    }
+                }
+            }
+            return age > 5000;
+        }
+    }
+
+    /** What the arena does: one rule per set, running while the keeper fights (Toxic's too: the base keeper). */
+    static void rule(DungeonGuardianEntity g, State st, LivingEntity tg) {
+        st.ruleT++;
+        int t = st.ruleT;
+        Vec3 home = st.home, tp = tg.position();
+        net.minecraft.util.RandomSource rnd = g.getRandom();
+        switch (g.profile().id()) {
+            case "toxic" -> {                                                          // acid pools gather; killing what it vomits drains them
+                if (t % 140 == 20 && st.acid.size() < 8) {
+                    Vec3 p = home.add((rnd.nextFloat() - 0.5) * 36, 0, (rnd.nextFloat() - 0.5) * 36);
+                    Patch pa = new Patch(g, p, 3.6f, PK.ACID, 999999);
+                    st.acid.add(pa);
+                    st.events.add(pa);
+                }
+                if (t % 500 == 250) {
+                    for (int i = 0; i < 2; i++) {
+                        double an = rnd.nextFloat() * Math.PI * 2;
+                        Mob m = EntityType.ZOMBIE.create(g.level());
+                        if (m != null) {
+                            m.setPos(g.getX() + Math.cos(an) * 8, g.getY(), g.getZ() + Math.sin(an) * 8);
+                            m.setPersistenceRequired();
+                            m.setTarget(tg);
+                            g.level().addFreshEntity(m);
+                            st.corpses.put(m.getUUID(), m.position());
+                        }
+                    }
+                }
+                for (UUID id : new ArrayList<>(st.corpses.keySet())) {
+                    net.minecraft.world.entity.Entity e = ((net.minecraft.server.level.ServerLevel) g.level()).getEntity(id);
+                    if (e != null && e.isAlive()) { st.corpses.put(id, e.position()); continue; }
+                    st.corpses.remove(id);
+                    if (!st.acid.isEmpty()) st.acid.remove(0).life = 0;                // one pool drains per vomited foe killed
+                }
+            }
+            case "frozen" -> {
+                if (t % 90 == 30) for (int i = 0; i < 2; i++)
+                    st.events.add(new Patch(g, home.add((rnd.nextFloat() - 0.5) * 40, 0, (rnd.nextFloat() - 0.5) * 40), 4.2f, PK.SLIDE, 420));
+                if (t % 90 == 30) st.events.add(new Patch(g, tp, 3.8f, PK.SLIDE, 360));
+            }
+            case "tomb" -> {                                                           // cursed sand spreads in from the walls
+                if (t % 100 == 40) {
+                    double an = rnd.nextFloat() * Math.PI * 2, d = Math.max(6, 26 - (t / 100) * 2.5 % 20);
+                    st.events.add(new Patch(g, home.add(Math.cos(an) * d, 0, Math.sin(an) * d), 4.4f, PK.SAND, 560));
+                }
+            }
+            case "copper" -> {
+                if (t % 200 == 60) st.events.add(new RodField(g, home, 4));
+            }
+            case "stone_labyrinth" -> {                                                // walls rise and fall
+                if (t % 150 == 50) {
+                    double an = rnd.nextFloat() * Math.PI * 2;
+                    Vec3 c = home.add(Math.cos(an) * 12, 0, Math.sin(an) * 12), dir = new Vec3(-Math.sin(an), 0, Math.cos(an));
+                    for (int i = -3; i <= 3; i++) st.events.add(new Strike(g, c.add(dir.scale(i * 3.2)), 1.9f, 40, 0.3f, 0.03f, Eff.LIFT, 90));
+                }
+            }
+            case "magnetic" -> {                                                       // the floor field flips every 12 s
+                boolean pull = (t / 240) % 2 == 0;
+                if (t % 240 == 1) mark(g, home, 28, 40, pull ? 0xE03050 : 0x3070FF);
+                if (t % 2 == 0) for (LivingEntity e : victims(g, g.position(), 34)) {
+                    Vec3 d = new Vec3(g.getX() - e.getX(), 0, g.getZ() - e.getZ());
+                    if (d.length() < 4) continue;
+                    d = d.normalize().scale(pull ? 0.07 : -0.07);
+                    e.setDeltaMovement(e.getDeltaMovement().add(d.x, 0, d.z));
+                    e.hurtMarked = true;
+                }
+                if (t % 6 == 0) for (int k = 0; k < 8; k++) {
+                    double an = k * Math.PI / 4 + t * 0.02, r = pull ? 22 - (t % 24) : 6 + (t % 24);
+                    fx(g, new DustParticleOptions(pull ? new Vector3f(0.9f, 0.2f, 0.3f) : new Vector3f(0.2f, 0.45f, 1f), 1.4f), g.position().add(Math.cos(an) * r, 0.4, Math.sin(an) * r), 1, 0, 0, 0, 0);
+                }
+            }
+            case "archaion" -> {                                                       // the light drains; noise draws the head
+                if (t % 220 == 40) for (LivingEntity e : victims(g, g.position(), 40)) e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 70, 0));
+                if (t % 70 == 0 && (tg.isSprinting() || tg.swinging)) st.events.add(new Strike(g, tp, 3.4f, 34, 0.5f, 0.05f, Eff.DARK, 0));
+            }
+            case "asterion" -> {                                                       // fire lanes cross the floor in a rhythm
+                if (t % 180 == 70) {
+                    double an = rnd.nextFloat() * Math.PI * 2;
+                    Vec3 dir = new Vec3(Math.cos(an), 0, Math.sin(an)), side = new Vec3(-dir.z, 0, dir.x);
+                    for (int l = -1; l <= 1; l++) for (int i = -6; i <= 6; i++)
+                        st.events.add(new Strike(g, home.add(side.scale(l * 10)).add(dir.scale(i * 3.4)), 1.9f, 40 + (l + 1) * 22, 0.3f, 0.03f, Eff.FIRE, 50));
+                }
+            }
+            case "draugr" -> {                                                         // frost grows where the dead fall
+                for (UUID id : new ArrayList<>(st.corpses.keySet())) {
+                    net.minecraft.world.entity.Entity e = ((net.minecraft.server.level.ServerLevel) g.level()).getEntity(id);
+                    if (e != null && e.isAlive()) { st.corpses.put(id, e.position()); continue; }
+                    Vec3 last = st.corpses.remove(id);
+                    st.events.add(new Patch(g, last == null ? g.position() : last, 4.0f, PK.FROST, 480));
+                }
+                for (UUID id : st.adds) if (!st.corpses.containsKey(id) && ((net.minecraft.server.level.ServerLevel) g.level()).getEntity(id) != null) st.corpses.put(id, ((net.minecraft.server.level.ServerLevel) g.level()).getEntity(id).position());
+            }
+            case "dwemer" -> {
+                if (t == 40) st.events.add(new VentField(g, home));
+            }
+            case "sanctum" -> {                                                        // soul fire on the floor follows you
+                if (t % 34 == 10) {
+                    long near = st.events.stream().filter(e -> e instanceof Patch pa && pa.kind == PK.SOUL).count();
+                    if (near < 7) st.events.add(new Patch(g, tp, 2.2f, PK.SOUL, 150));
+                }
+            }
+            default -> {
+            }
         }
     }
 
