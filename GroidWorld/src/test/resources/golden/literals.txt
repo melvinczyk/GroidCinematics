@@ -1,4 +1,4 @@
-1079	
+1080	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -6250,7 +6250,6 @@
 1	Right-Click in Offhand: Unleash Flame Wave
 1	Right-click
 1	Right-click an altar with a memory orb to challenge its boss
-1	Right-click the altar again to take the orb back.
 1	Right.
 1	Right. Back where I found it.
 1	Right. Carry on.
@@ -6833,6 +6832,7 @@
 1	Tail_3
 1	Take reward\\n
 1	Take the banners first, and fight off its ground.
+1	Take the orb back to change the Descent.
 1	Takes 
 1	Talents change at the door
 1	Talk to the wall. It has better manners.
@@ -7276,6 +7276,9 @@
 1	The villain is dead. All those souls he kept: they're free of him now.
 1	The way beyond is not open yet. Right-click the altar again to take the orb back.
 1	The way in
+1	The way is forming...
+1	The way is open. Right-click the altar again to take the orb back.
+1	The way would not form. Your orb is kept.
 1	The way would not open. Your orb is kept.
 1	The weight of their blows; everything they do is scaled by it over the default.
 1	The whole Nether just shook! That's not Ignis, the Sanctums still hold him. I think the Enforcer's last word got somewhere: 'tell the King the gate held.'
@@ -8575,8 +8578,10 @@
 1	[memory] curios not cleared: {}
 1	[memory] curios not journaled: {}
 1	[memory] curios not restored: {}
+1	[memory] the dungeon could not be built ahead for {}
 1	[memory] the run could not start for {}
 1	[memory] {} enters a{} {} memory: {} (plot {})
+1	[memory] {}'s dungeon is built ahead (plot {})
 1	[note] 
 1	[obl] t={} state={} ticks={} death={} hp={}
 1	[paimon] music {}
@@ -9138,7 +9143,7 @@
 1	abyss_watcher_spawn_egg
 3	abyss_watcher_to_running
 2	abyssal
-1	abyssal_chasm_music
+3	abyssal_chasm_music
 2	abyssal_corrupter
 1	abyssal_corrupter_spawn_egg
 3	abyssal_summoning_altar
@@ -9448,13 +9453,14 @@
 4	ambient
 1	ambient.basalt_deltas.additions
 3	ambient.basalt_deltas.loop
+2	ambient.basalt_deltas.mood
 1	ambient.blizzard
-8	ambient.cave
 1	ambient.ice_maze.loop
 1	ambient.nether_wastes.additions
 1	ambient.nether_wastes.loop
+1	ambient.nether_wastes.mood
 1	ambient.ship_horn
-3	ambient.soul_sand_valley.additions
+4	ambient.soul_sand_valley.additions
 1	ambient.soul_sand_valley.black_ice_glaciers.loop
 1	ambient.soul_sand_valley.loop
 2	ambient.soul_sand_valley.mood
@@ -9462,6 +9468,7 @@
 2	ambient.vent_mire.mood
 1	ambient.warped_forest.additions
 1	ambient.warped_forest.loop
+1	ambient.warped_forest.mood
 3	amd64
 2	amelet
 2	amethyst_shard
@@ -11274,6 +11281,7 @@
 2	biome
 3	biome.
 1	biomes
+1	biomesoplenty:
 1	biowart_replaceable
 1	biowart_tendrils_plantable
 1	birch_sapling
@@ -13925,6 +13933,7 @@
 1	dungeon
 1	dungeon_guardian
 9	dungeonnowloading
+1	dungeonnowloading:
 1	dungeonnowloading:ballista_golem
 1	dungeonnowloading:chaotic_hexahedron|dungeonnowloading:spawner_fragment|minecraft:redstone
 1	dungeonnowloading:eye_of_the_storm|dungeonnowloading:skull_of_chaos|minecraft:ender_eye
@@ -15865,6 +15874,7 @@
 1	gallery
 2	gallop
 1	galloping
+1	galosphere:
 1	game
 1	gamemode
 30	gamemode creative
@@ -21354,18 +21364,25 @@
 1	mushroom_cloud_pink_glow
 1	music
 2	music.
+1	music.biome.crystal_canyons
+2	music.biome.lichen_caves
 1	music.blizzard_theme
 1	music.helvar
 1	music.helvar.calm
 1	music.helvar.war
 1	music.ice_maze_theme
-2	music.nether.basalt_deltas
-1	music.nether.crimson_forest
+4	music.nether.basalt_deltas
+2	music.nether.crimson_forest
+2	music.nether.crystalline_chasm
+1	music.nether.erupting_inferno
 1	music.nether.nether_wastes
-1	music.nether.soul_sand_valley
-1	music.nether.soul_sand_valley.black_ice_glaciers
-1	music.nether.vent_mire
+3	music.nether.soul_sand_valley
+2	music.nether.soul_sand_valley.black_ice_glaciers
+2	music.nether.undergrowth
+2	music.nether.vent_mire
+1	music.nether.visceral_heap
 2	music.nether.warped_forest
+3	music.nether.withered_abyss
 1	music.paimon.one
 1	music.paimon.two
 2	musicPhase
@@ -21375,6 +21392,7 @@
 1	music_2
 1	music_3
 1	music_disc_cat
+3	music_temple_of_duality
 19	music_timer
 7	muster
 9	mutant
@@ -21844,7 +21862,7 @@
 2	no client copy
 2	no command understood
 1	no delve
-1	no delve room set is installed
+2	no delve room set is installed
 1	no fight
 1	no fight (phase 
 1	no fight room left
@@ -22012,7 +22030,7 @@
 3	o_warden
 1	oak_sapling
 3	oath
-4	oath_
+5	oath_
 1	oaths
 5	objective
 2	objectiveName
@@ -26758,7 +26776,7 @@
 1	the feat it
 1	the feeted
 1	the first champion
-1	the floor could not be laid out
+2	the floor could not be laid out
 1	the following 
 1	the game
 1	the goal (

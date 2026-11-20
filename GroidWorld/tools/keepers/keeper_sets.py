@@ -12,8 +12,8 @@ import keeper_kit as K
 from keeper_kit import ramp, pick, vnoise, hh
 
 # ---- ramps: hue shifted, dark toward blue-violet, light toward warm ----
-ICE = ramp('#33466a', '#5f82ad', '#d6ecf4')
-CRYSTAL = ramp('#2f4f86', '#58a0d2', '#f4fdff')
+ICE = ramp('#26364e', '#5a7898', '#c4dcec')
+CRYSTAL = ramp('#2a4468', '#6a9cc8', '#e4f4fc')
 IRON = ramp('#1a1e26', '#363e4c', '#66758a', n=5)
 GOLD = ramp('#3b2a14', '#b0832e', '#f4dd8a')
 LINEN = ramp('#4a3f33', '#a89878', '#ece0c0')
@@ -34,7 +34,10 @@ BONE = ramp('#2a2a28', '#a8a090', '#f0ecd8')
 RUNE = ramp('#0a2a30', '#38c8d8', '#c8ffff')
 BRASS = ramp('#2a1a08', '#b88a30', '#ffe090')
 SLATE = ramp('#0a0e16', '#34425a', '#7088a8')
-WAX = ramp('#4a4438', '#c8c0a8', '#f4f0e0')
+WAX = ramp('#22242e', '#6c7488', '#b8c2d4')
+DBRONZE = ramp('#1a1008', '#5a3c1c', '#a8783c')
+DEEPICE = ramp('#0e1830', '#264a7c', '#6a9ac8')
+PATINA = ramp('#14302c', '#3a8a74', '#9ad8bc')
 SOULFIRE = ramp('#0a4a58', '#38d8f0', '#e0ffff')
 FIRE = ramp('#5a1004', '#ff7a1a', '#fff0a0')
 
@@ -134,26 +137,32 @@ def flame(put, w, h, r):
 # ---- the sets ----
 
 def frozen(k):
-    k.tile('ice', K.facet, ICE); k.tile('crystal', K.facet, CRYSTAL); k.skin_tile('iron', IRON, 2)
+    """Like the copper keeper: the frost is in the skin, the added parts are the body's own ice and plate, a few spikes, chains of dark iron."""
+    k.skin_tile('ice', ICE, 1); k.skin_tile('plate', DEEPICE, 2); k.skin_tile('iron', IRON, 2)
     k.sprite('icicle', K.spike, ICE); k.sprite('shard', K.spike, CRYSTAL)
     rnd = k.rnd
-    for i, (x, z, hgt, lx, lz) in enumerate([(13, -38, 40, -10, 0), (7, -32, 30, -8, 16), (19, -32, 30, -8, -16), (3, -24, 24, 4, 24), (23, -24, 24, 4, -24)]):
-        k.add('Head', k.card([x, 170.5, z], hgt, 12 if i == 0 else 10, (lx, lz), 'shard'))
+    # a short crown of five crystals and two on each horn
+    for i, (x, z, hgt, lx, lz) in enumerate([(13, -38, 30, -10, 0), (7, -32, 22, -8, 16), (19, -32, 22, -8, -16), (3, -24, 17, 4, 24), (23, -24, 17, 4, -24)]):
+        k.add('Head', k.card([x, 170.5, z], hgt, 9 if i == 0 else 8, (lx, lz), 'shard'))
     for bone, sign in (('hornRight', -1), ('hornLeft', 1)):
-        for j in range(3):
-            k.add(bone, k.card([-6.5 if sign < 0 else 32.5, 176.5, -4 + 14 * j], 26 - 4 * j, 9, (-14, sign * 22), 'shard'))
-    rows = [('Neck', 21.5, 138, 34, 3), ('Neck', 21.5, 152, 26, 2), ('Chest', 50, 112, 46, 3), ('Chest', 50, 132, 40, 3), ('Chest', 50, 148, 30, 2),
-            ('Midbody', 40, 80, 38, 3), ('Midbody', 40, 100, 40, 3), ('Bodymidlast', 14, 46, 30, 3), ('Bodymidlast', 14, 62, 32, 3)]
-    for bone, zback, y, hgt, n in rows:
-        for x in {2: (9, 17), 3: (3, 13, 23)}[n]:
-            k.add(bone, k.card([x + rnd.uniform(-1, 1), y, zback], hgt + rnd.randint(-3, 4), 12, (rnd.uniform(-58, -40), rnd.uniform(-6, 6)), 'icicle'))
+        for j in range(2):
+            k.add(bone, k.card([-6.5 if sign < 0 else 32.5, 176.5, -2 + 16 * j], 20 - 5 * j, 8, (-14, sign * 22), 'shard'))
+    # ice plate over the flanks of the chest and body, like the verdigris of the copper one
+    for x in (-9, 31):
+        k.add('Chest', [on_chest(k, [x, 108, 18], [4, 36, 28], 'plate'), on_chest(k, [x + (1 if x < 0 else -1), 134, 22], [3, 14, 22], 'ice')])
+        k.add('Midbody', [on_mid(k, [x + 3, 74, 14], [4, 40, 24], 'plate')])
+    # the hoar mane: one short row of icicles on the neck and two on the chest, no more
+    for bone, zback, y, hgt in (('Neck', 21.5, 140, 24), ('Chest', 50, 114, 30), ('Chest', 50, 138, 26), ('Midbody', 40, 92, 26)):
+        for x in (9, 17):
+            k.add(bone, k.card([x + rnd.uniform(-1, 1), y, zback], hgt + rnd.randint(-3, 3), 10, (rnd.uniform(-58, -44), rnd.uniform(-6, 6)), 'icicle'))
+    # chains of iron from the jaw, an ice block at the end
     for x in (1, 25):
         y = 135.0
         for j in range(7):
             flat = j % 2 == 0
             k.add('Jaw', k.box([x - (2 if flat else 1), y - 8, -22 - (1 if flat else 2)], [4 if flat else 2, 8, 2 if flat else 4], 'iron'))
             y -= 7
-        k.add('Jaw', [k.box([x - 6, y - 14, -28], [12, 15, 12], 'ice', [x, y, -22], [0, 20, 8])] + k.card([x, y - 14, -22], -22, 10, (0, 0), 'shard'))
+        k.add('Jaw', [k.box([x - 5, y - 12, -27], [10, 12, 10], 'ice', [x, y, -22], [0, 20, 8])] + k.card([x, y - 12, -22], -16, 8, (0, 0), 'shard'))
 
 
 def tomb(k):
@@ -219,28 +228,15 @@ def stone_labyrinth(k):
 
 
 def magnetic(k):
-    k.skin_tile('red', RED, 1); k.skin_tile('azure', AZURE, 1, True)
-    k.skin_tile('gal', GALENA, 2); k.skin_tile('coil', COPPER, 3); k.tile('bolt', K.facet, ramp('#3a1060', '#9a6bff', '#f0e8ff'), 35)
-    k.sprite('prong', K.spike, GALENA)
-    # a scarlet and an azure pole pauldron: three lames stepping down and out over the shoulder, a galena horseshoe arching over it, its two pole faces
-    for bone, x, tile, sg in (('Arm', 29, 'red', 1), ('Arm2', -29, 'azure', -1)):
-        for j in range(3):
-            k.add(bone, k.box([x - 3 - j * 1.5, 134 - j * 7, 4 + j], [26 + j * 3, 6, 26 - j * 2], tile, [x + 10, 138 - j * 7, 18], [0, 0, -sg * (8 + j * 7)]))
-        arch = [(x + 1, 140, 18), (x + 2, 151, 18), (x + 10, 159, 18), (x + 18, 151, 18), (x + 19, 140, 18)]
-        k.add(bone, k.curve(arch, 7, 7, 'gal', 'xy'))
-        k.add(bone, [k.box([x - 3, 136, 14], [9, 6, 9], tile), k.box([x + 15, 136, 14], [9, 6, 9], 'azure' if tile == 'red' else 'red')])
-    # the galena yoke across the shoulders
-    k.add('Chest', [on_chest(k, [-10, 143, 8], [46, 9, 28], 'gal'), on_chest(k, [-6, 151, 12], [38, 5, 20], 'gal')])
-    # the field coil round the neck: an octagon of wound copper, the two ends of the horseshoe in red and azure
-    cx, cy, cz, R = 13, 144, 4, 21
-    for i in range(7):
-        a = math.radians(-60 + i * 20)
-        x, z = cx + R * math.sin(a), cz + R * math.cos(a)
-        k.add('Neck', k.box([x - 4, cy - 5, z - 4], [8, 10, 8], 'coil', [x, cy, z], [0, math.degrees(a), 0]))
-    for sgn, tile in ((-1, 'red'), (1, 'azure')):
-        a = math.radians(sgn * 78)
-        x, z = cx + R * math.sin(a), cz + R * math.cos(a)
-        k.add('Neck', [k.box([x - 6, cy - 7, z - 6], [12, 14, 12], tile, [x, cy, z], [0, math.degrees(a), 0])] + k.card([x, cy + 7, z], 14, 6, (0, 0), 'prong'))
+    """Like the copper keeper: scarlet and azure plate over the flanks (one a side), a dark mast on the back and, on it, a galena horseshoe with a pole face each end."""
+    k.skin_tile('red', RED, 1); k.skin_tile('azure', AZURE, 1, True); k.skin_tile('gal', GALENA, 2); k.skin_tile('dark', DARKMETAL, 3); k.skin_tile('coil', COPPER, 3)
+    for x, tile in ((31, 'red'), (-9, 'azure')):
+        k.add('Chest', [on_chest(k, [x, 106, 16], [5, 40, 32], tile), on_chest(k, [x + (2 if x < 0 else -2), 134, 21], [4, 16, 26], 'gal')])
+        k.add('Midbody', [on_mid(k, [x + 3, 72, 12], [5, 44, 28], tile)])
+    k.add('Chest', [on_chest(k, [10, 108, 54], [7, 50, 7], 'dark'), on_chest(k, [7, 106, 51], [13, 8, 13], 'gal'),
+                    on_chest(k, [-3, 156, 53], [35, 9, 8], 'gal'), on_chest(k, [-3, 165, 53], [10, 20, 8], 'gal'), on_chest(k, [22, 165, 53], [10, 20, 8], 'gal'),
+                    on_chest(k, [-4, 185, 52], [12, 10, 10], 'red'), on_chest(k, [22, 185, 52], [12, 10, 10], 'azure'), on_chest(k, [8, 150, 52], [11, 4, 11], 'dark')])
+    k.add('Chest', [on_chest(k, [8, 122 + 7 * j, 52], [11, 4, 11], 'coil') for j in range(4)])
 
 
 def archaion(k):
@@ -300,51 +296,51 @@ def draugr(k):
 
 
 def dwemer(k):
-    k.skin_tile('brass', BRASS, 1); k.skin_tile('stack', BRASS, 2); k.skin_tile('cop', COPPER, 3); k.skin_tile('dark', DARKMETAL, 4)
-    k.sprite('steam', K.blade, ramp('#6a7078', '#c8ccd0', '#ffffff'))
-    # brass plates on the flanks of the chest and body
+    """Like the copper keeper: green patina plate over the flanks against the brass body (verdigris is what brass does), two dark-bronze stacks, a gear housing."""
+    k.skin_tile('plate', PATINA, 1); k.skin_tile('bronze', DBRONZE, 1); k.skin_tile('cop', COPPER, 3); k.skin_tile('dark', DARKMETAL, 4); k.skin_tile('stack', DBRONZE, 2)
     for x in (-9, 31):
-        k.add('Chest', [on_chest(k, [x, 108, 18], [4, 36, 28], 'cop'), on_chest(k, [x + (1 if x < 0 else -1), 134, 22], [3, 14, 22], 'dark')])
-        k.add('Midbody', [on_mid(k, [x + 3, 74, 14], [4, 40, 24], 'cop')])
-    # two steam stacks, copper, a flared mouth and a band at the foot
+        k.add('Chest', [on_chest(k, [x, 106, 16], [5, 40, 32], 'plate'), on_chest(k, [x + (2 if x < 0 else -2), 134, 21], [4, 16, 26], 'bronze')])
+        k.add('Midbody', [on_mid(k, [x + 3, 72, 12], [5, 44, 28], 'plate')])
     for x in (-1, 25):
-        k.add('Chest', [on_chest(k, [x, 116, 52], [9, 44, 9], 'stack'), on_chest(k, [x - 2, 158, 50], [13, 5, 13], 'cop'), on_chest(k, [x - 2, 114, 50], [13, 5, 13], 'dark')])
-        k.add('Chest', k.card([x + 4.5, 164, 56], 24, 10, (-8, 0), 'steam'))
-    # the gear housing: a hub with a ring of teeth, on the back of the body
+        k.add('Chest', [on_chest(k, [x, 116, 52], [10, 46, 10], 'stack'), on_chest(k, [x - 2, 160, 50], [14, 6, 14], 'cop'), on_chest(k, [x - 2, 114, 50], [14, 5, 14], 'dark'),
+                        on_chest(k, [x - 1, 136, 51], [12, 3, 12], 'cop')])
     cx, cy, cz = 13, 92, 40
-    k.add('Midbody', [on_mid(k, [cx - 9, cy - 9, cz], [18, 18, 8], 'brass'), on_mid(k, [cx - 4, cy - 4, cz + 8], [8, 8, 4], 'dark')])
+    k.add('Midbody', [on_mid(k, [cx - 10, cy - 10, cz], [20, 20, 8], 'dark'), on_mid(k, [cx - 4, cy - 4, cz + 8], [8, 8, 4], 'cop')])
     for i in range(10):
         a = i * math.pi / 5
-        x, y = cx + 15 * math.cos(a), cy + 15 * math.sin(a)
-        k.add('Midbody', k.box([x - 3, y - 3, cz + 1], [6, 6, 6], 'cop', [x, y, cz + 4], [0, 0, math.degrees(a)]))
+        x, y = cx + 16 * math.cos(a), cy + 16 * math.sin(a)
+        k.add('Midbody', k.box([x - 3, y - 3, cz + 1], [6, 6, 6], 'plate', [x, y, cz + 4], [0, 0, math.degrees(a)]))
 
 
 def sanctum(k):
-    k.skin_tile('slate', SLATE, 1); k.skin_tile('plate', SLATE, 2); k.tile('wax', candle, WAX, 83); k.tile('lantern', lantern, SOULFIRE, 84)
-    k.skin_tile('brass', BRASS, 3); k.skin_tile('chain', DARKMETAL, 4)
+    """Like the copper keeper: slate plate over the body in his own tones, a low halo of grey candles on an iron band, and one lantern hung on a chain."""
+    k.skin_tile('slate', SLATE, 1); k.skin_tile('plate', SLATE, 2); k.skin_tile('wax', WAX, 3); k.skin_tile('chain', DARKMETAL, 4); k.skin_tile('iron', DARKMETAL, 2)
+    k.tile('lantern', lantern, SOULFIRE, 84)
     k.sprite('flame', flame, SOULFIRE)
-    # a candle halo over the head: a ring of brass with eight candles standing on it, each with a soul flame
-    cx, cy, cz, R = 13, 186, -20, 24
-    for i in range(12):
+    cx, cy, cz, R = 13, 178, -20, 22
+    for i in range(12):                                                       # the halo: an iron band round the crown
         a = i * math.pi / 6
         x, z = cx + R * math.sin(a), cz + R * math.cos(a)
-        k.add('Head', k.box([x - 3, cy, z - 3], [6, 3, 6], 'brass', [x, cy, z], [0, math.degrees(a), 0]))
-    for i in range(8):
-        a = i * math.pi / 4 + 0.2
+        k.add('Head', k.box([x - 3.5, cy, z - 3.5], [7, 3, 7], 'iron', [x, cy, z], [0, math.degrees(a), 0]))
+    for i in range(6):                                                        # six short candles, grey wax, a small soul flame
+        a = i * math.pi / 3 + 0.3
         x, z = cx + R * math.sin(a), cz + R * math.cos(a)
-        hgt = 9 + 3 * (i % 3)
-        k.add('Head', [k.box([x - 1.5, cy + 3, z - 1.5], [3, hgt, 3], 'wax')] + k.card([x, cy + 3 + hgt, z], 8, 4, (0, 0), 'flame'))
-    for x, z in ((cx - 18, cz + 18), (cx + 18, cz + 18)): k.add('Head', k.box([x - 1.5, 172, z - 1.5], [3, 14, 3], 'chain'))    # the halo's stays
-    # soul-slate armour: heavy plates on the shoulders and the chest
+        hgt = 6 + 2 * (i % 3)
+        k.add('Head', [k.box([x - 1.5, cy + 3, z - 1.5], [3, hgt, 3], 'wax')] + k.card([x, cy + 3 + hgt, z], 5, 3, (0, 0), 'flame'))
+    for x, z in ((cx - 16, cz + 16), (cx + 16, cz + 16), (cx, cz - 20)):     # the stays from the skull to the band
+        k.add('Head', k.box([x - 1.5, 168, z - 1.5], [3, 11, 3], 'chain'))
     for x, bone in ((29, 'Arm'), (-27, 'Arm2')):
         k.add(bone, [k.box([x, 122, 6], [24, 14, 20], 'slate'), k.box([x + 2, 135, 8], [20, 5, 16], 'plate')])
+    for x in (-9, 31):
+        k.add('Chest', [on_chest(k, [x, 106, 16], [5, 40, 32], 'iron'), on_chest(k, [x + (2 if x < 0 else -2), 134, 21], [4, 16, 26], 'plate'),
+                        on_chest(k, [x + (-1 if x < 0 else 4), 108, 24], [2, 34, 3], 'lantern')])
+        k.add('Midbody', [on_mid(k, [x + 3, 72, 12], [5, 44, 28], 'iron'), on_mid(k, [x + (2 if x < 0 else 7), 76, 20], [2, 36, 3], 'lantern')])
     k.add('Chest', [on_chest(k, [-8, 112, 14], [44, 16, 4], 'plate'), on_chest(k, [-7, 130, 12], [42, 14, 4], 'slate'), on_chest(k, [-6, 146, 14], [40, 6, 8], 'plate')])
-    # the reliquary lantern hanging from the jaw on a chain
     y = 136.0
     for j in range(5):
         k.add('Jaw', k.box([12 + (j % 2), y - 6, -40 - (j % 2)], [2, 6, 4 if j % 2 else 2], 'chain'))
         y -= 5
-    k.add('Jaw', [k.box([6, y - 22, -46], [14, 20, 14], 'lantern'), k.box([5, y - 3, -47], [16, 3, 16], 'brass'), k.box([5, y - 24, -47], [16, 3, 16], 'brass')])
+    k.add('Jaw', [k.box([8, y - 18, -44], [10, 16, 10], 'lantern'), k.box([7, y - 3, -45], [12, 3, 12], 'chain'), k.box([7, y - 20, -45], [12, 3, 12], 'chain')])
 
 
 BUILDERS = dict(frozen=frozen, tomb=tomb, copper=copper, stone_labyrinth=stone_labyrinth, magnetic=magnetic, archaion=archaion, asterion=asterion,
