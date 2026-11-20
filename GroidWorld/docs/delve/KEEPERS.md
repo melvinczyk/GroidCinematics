@@ -156,6 +156,7 @@ pass on the fitted skin, the Java side (a per-set geo in `DungeonGuardianRendere
   `keeper_skin.py`, `keeper_sets.py all` (idempotent). Close-ups: `keepers/shoot.py`. The owner said the first parts looked bad next to his model; the second pass fixed the texture
   density and the worst shapes (magnetic lames and horseshoe, canopic jars). **Still to do:** a hand pass per set (stepped horns in draugr/asterion, ribs in archaion, the steam
   cards in dwemer), checking each part in the attack clips, and the in-game look (the client was stopped before a play test).
+- **0.322.1 redo (owner: copper looks right, magnetic/frozen/sanctum/dwemer did not).** What made copper work, now the rule for every set: the accent lives in the skin, the added parts are the body's own materials, and one big readable accent plate sits on each flank (`on_chest`/`on_mid`), with only a few small contrast pieces (a dark mast, a lantern). No floating props in a second saturated colour. Body views: `keepers/shoot_body.py`; sheets in `docs/delve/keepers/review/`.
 - **Not started:** verses, finales, arena rules, bans (the attacks of the table).
 
 ### Status by set
