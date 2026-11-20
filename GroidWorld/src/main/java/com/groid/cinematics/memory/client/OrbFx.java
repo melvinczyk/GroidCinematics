@@ -141,6 +141,15 @@ public final class OrbFx {
             if (!e.item().isEmpty())
                 Minecraft.getInstance().getItemRenderer().renderStatic(e.item(), ItemDisplayContext.NONE, 0xF000F0, OverlayTexture.NO_OVERLAY, ps, buf, e.level(), e.getId());
             ps.popPose();
+
+            ps.pushPose();                                                                        // a light over the sprite, so the orb burns from within even in the dark hall
+            ps.translate(0, y, 0);
+            ps.mulPose(this.entityRenderDispatcher.cameraOrientation());
+            ps.translate(0, 0, 0.1F);
+            glow = buf.getBuffer(RenderType.lightning());                                         // a fresh consumer: the item's draw ended the old one, and writing to it breaks the frame (the portal's veil vanished)
+            disc(glow, ps.last().pose(), 0.46F * pulse * (1F - vt), r, g, b, 0.62F * fade);
+            disc(glow, ps.last().pose(), 0.24F * pulse * (1F - vt), 1F, 1F, 1F, 0.5F * fade);
+            ps.popPose();
         }
 
         /** A soft disc facing +Z, bright in the middle and gone at the rim; drawn double-sided. */

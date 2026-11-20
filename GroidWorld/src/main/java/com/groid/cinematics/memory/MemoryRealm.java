@@ -140,7 +140,8 @@ public final class MemoryRealm {
             return Hall.enter(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag()) || no(p, "The hall could not be opened. Your orb is kept.");
         MemoryData.Trial trial = what == Kind.TRIAL ? MemoryData.trial(tier, p.getRandom()) : null;
         if (what == Kind.TRIAL && trial == null) return no(p, "This orb cannot open anything right now.");
-        int slot = Plots.take();
+        Prepared pre = fromHall && what == Kind.DELVE ? PREPARED.remove(p.getUUID()) : null;      // a dungeon built ahead of the player (the hall's portal waited for it)
+        int slot = pre != null ? pre.slot : Plots.take();
         if (slot < 0) return no(p, "The memories are all taken. Try again in a moment.");
         boolean own = what == Kind.TRIAL;                                                       // a memory boss: one on one in your own gear, capped (docs/delve/MEMORY_HALL.md)
         if (!(fromHall ? Journal.promote(p) : Journal.save(p, tier, unquiet, orb.isEmpty() || orb.getTag() == null ? null : orb.getTag(), own))) {
@@ -153,9 +154,14 @@ public final class MemoryRealm {
         try {
             if (!own) Journal.strip(p);
             if (what == Kind.DELVE) {
-                run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
-                Object[] next = NEXT_DUNGEON.remove(p.getUUID());
-                if (next != null) run.delve.dungeon((String) next[0], (Integer) next[1]);
+                if (pre != null) {
+                    run.delve = pre.delve;
+                    run.delve.unpark();
+                } else {
+                    run.delve = new com.groid.cinematics.memory.delve.Delve(mem, o, tier, unquiet, p.getRandom(), p.getUUID());
+                    Object[] next = NEXT_DUNGEON.remove(p.getUUID());
+                    if (next != null) run.delve.dungeon((String) next[0], (Integer) next[1]);
+                }
                 run.pact = pact;
                 run.found = orb.isEmpty() ? 0 : com.groid.cinematics.memory.delve.Rating.found(orb);
                 run.delve.rating(run.found);
@@ -188,6 +194,54 @@ public final class MemoryRealm {
         RUNS.put(p.getUUID(), run);
         p.displayClientMessage(Component.literal(unquiet ? "An Unquiet run." : "The run begins."), true);
         return true;
+    }
+
+    /** A delve laid out ahead of its player in the Memory Hall: its plot and the run, waiting for them to step through the portal. */
+    private record Prepared(int slot, com.groid.cinematics.memory.delve.Delve delve) {}
+
+    private static final Map<UUID, Prepared> PREPARED = new HashMap<>();
+
+    /**
+     * The Memory Hall's portal waits for this: the player's delve (the dungeon set by {@link #nextDungeon}, else the Portal's pick) is chosen and its first floor
+     * built in a free plot, with nobody in it. True when it stands; false (nothing kept) when it cannot be built. The player's gear is untouched until they step through.
+     */
+    static boolean prepareFromHall(ServerPlayer p, OrbTier tier, boolean unquiet, int pact, ItemStack orb) {
+        if (PREPARED.containsKey(p.getUUID())) return true;
+        ServerLevel mem = p.server.getLevel(DIM);
+        if (mem == null || !com.groid.cinematics.memory.delve.Delve.available()) return false;
+        int slot = Plots.take();
+        if (slot < 0) return false;
+        com.groid.cinematics.memory.delve.Facet facet = orb.isEmpty() ? null : com.groid.cinematics.memory.delve.Facet.of(orb);
+        com.groid.cinematics.memory.delve.Delve d = null;
+        try {
+            d = new com.groid.cinematics.memory.delve.Delve(mem, Plots.origin(slot), tier, unquiet, p.getRandom(), p.getUUID());
+            Object[] next = NEXT_DUNGEON.remove(p.getUUID());
+            if (next != null) d.dungeon((String) next[0], (Integer) next[1]);
+            d.pact(pact);
+            d.rating(orb.isEmpty() ? 0 : com.groid.cinematics.memory.delve.Rating.found(orb));
+            d.orb(facet, orb.isEmpty() ? "" : com.groid.cinematics.memory.delve.Facet.set(orb));
+            d.prebuild(p);
+            PREPARED.put(p.getUUID(), new Prepared(slot, d));
+            GroidCinematics.LOG.info("[memory] {}'s dungeon is built ahead (plot {})", p.getGameProfile().getName(), slot);
+            return true;
+        } catch (RuntimeException e) {
+            GroidCinematics.LOG.error("[memory] the dungeon could not be built ahead for {}", p.getGameProfile().getName(), e);
+            if (d != null) d.discardPrebuilt();
+            Plots.free(slot);
+            return false;
+        }
+    }
+
+    /** The prebuilt dungeon of {@code player} was not entered: it is taken down and its plot freed. */
+    static void discardPrepared(UUID player) {
+        Prepared pre = PREPARED.remove(player);
+        if (pre == null) return;
+        pre.delve.discardPrebuilt();
+        Plots.free(pre.slot);
+    }
+
+    static boolean prepared(UUID player) {
+        return PREPARED.containsKey(player);
     }
 
     private static final java.util.Set<UUID> HANDOFF = new java.util.HashSet<>();

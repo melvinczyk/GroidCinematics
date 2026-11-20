@@ -157,7 +157,20 @@ pass on the fitted skin, the Java side (a per-set geo in `DungeonGuardianRendere
   density and the worst shapes (magnetic lames and horseshoe, canopic jars). **Still to do:** a hand pass per set (stepped horns in draugr/asterion, ribs in archaion, the steam
   cards in dwemer), checking each part in the attack clips, and the in-game look (the client was stopped before a play test).
 - **0.322.1 redo (owner: copper looks right, magnetic/frozen/sanctum/dwemer did not).** What made copper work, now the rule for every set: the accent lives in the skin, the added parts are the body's own materials, and one big readable accent plate sits on each flank (`on_chest`/`on_mid`), with only a few small contrast pieces (a dark mast, a lantern). No floating props in a second saturated colour. Body views: `keepers/shoot_body.py`; sheets in `docs/delve/keepers/review/`.
-- **Not started:** verses, finales, arena rules, bans (the attacks of the table).
+- **Attacks (0.323.3, first pass, played only in part).** `dungeon_guardian/KeeperAttacks.java`: twenty `AttackType`s (`<SET>_VERSE`, `<SET>_FINALE`) on his own clips (roar, head slam,
+  short tail stomp, laser breath, head combo, tail stomp for the verses; the mini-ultimate clip for every finale). Picked in `ZaevorathAttackGoal.randomizeNextAttack` through `KeeperAttacks.pick`:
+  a verse about every 17 s (half the rolls), the finale every 45 s once phase 3 is on; Toxic has none (base kit). The payloads are built from a few mechanics (telegraphed `Strike` that bursts and
+  may leave a patch, `Ring` out or closing in with a safe gap, `Rider` lines, `Safe` circles, `Pulse` pull/push, `Storm`, `Weighing`, summoned dead) with the set's particles; every one is marked
+  on the floor first in the phase colour. Per set: frozen Rime Shackle (lances ring you, a chain hauls you in) and Whiteout (only lantern circles are warm); tomb Plague of Sand (a dragging,
+  withering storm) and Weighing (stand on the lighter half or the beam judges the other); copper Rod Storm (bolts on marked circles) and Overcharge (plates, then a ring: jump); stone labyrinth Wall
+  Raise (ridges ring you, the lane toward it open) and Collapse (chunks on marked tiles); magnetic Polarity Pulse (scarlet pulls, azure pushes, iron armour harder) and Flux Storm (bolts, a push);
+  archaion Shriek (it strikes where the noise was) and Warden's Sweep (darkness, a wave with a quiet pocket); asterion Gore and Fire (a lane of fire runs at you) and The Maze Turns (a closing
+  wall with one gap); draugr Horn of the Barrow (three dead rise: a ghost shield while any stand) and Wild Hunt (five riders cross the room); dwemer Steam Vent (vents in a line) and Pressure Release
+  (it builds, then vents room-wide: one alcove is shielded); sanctum Soul Tithe (a marked target hunted by spirits) and **Soul Pyre** (soul fire follows you and lingers: stands in for the design's
+  Candle Ward, whose relighting needs a projectile hook not built). **No payload models yet:** the effects are particles and decals, not 3dixel models. Dev: `/tag <keeper> add keeper_verse` or
+  `keeper_finale` starts it next; the log says `[keeper] <set> starts <ATTACK>`. **Checked in game:** all twenty start and log; frozen Whiteout and the strikes show and hit. **Not checked:** the
+  look and the numbers of the rest, how long a fight takes against the 300 s norm, the damage (the finales hit hard: tune after a play test). Not started: the arena rules, bans.
+- **Not started:** arena rules, bans (the rest of the table).
 
 ### Status by set
 | set | design | parts sheet | in game | attacks |
