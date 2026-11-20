@@ -786,6 +786,7 @@
    "summon": "groid devourer summon",
    "arena": {
     "kind": "overworld",
+    "style": "grass",
     "player": [
      0,
      24
@@ -1153,30 +1154,7 @@
    ],
    "world": true,
    "summon": "groid exo summon",
-   "arena": {
-    "pieces": [
-     [
-      "groidcinematics:memory/arena/assembly_deck",
-      0,
-      0,
-      0
-     ]
-    ],
-    "size": [
-     99,
-     44,
-     99
-    ],
-    "player": [
-     49,
-     71
-    ],
-    "boss": [
-     65,
-     49
-    ],
-    "boss_inside": false
-   },
+   "arena": {"kind": "overworld", "style": "steel", "player": [0, 36], "boss": [0, 0]},
    "head": [
     51.5,
     19.2,

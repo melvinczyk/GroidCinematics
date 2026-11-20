@@ -73,7 +73,7 @@ public final class Hall {
      * Keep carries 1.0.4's Melkor; the Time Eraser, his rewrite, is fought there instead).
      * {@code terrain} (on a plain plot): "sand", a deep sand floor a burrower can swim in (the Sand Maw); "water", a deep pool in a stone shore (the Deep Mother).
      */
-    record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss, @Nullable ResourceLocation anchor) {}
+    record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss, @Nullable ResourceLocation anchor, String style) {}
 
     public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale, String terrain, @Nullable Vec3 head, @Nullable Vec3 label) {
         public boolean sealed() {
@@ -164,7 +164,7 @@ public final class Hall {
         return new Own(a.get("kind").getAsString(), a.has("id") ? new ResourceLocation(a.get("id").getAsString()) : null, a.has("marker") ? a.get("marker").getAsString() : null,
                 lo == null ? null : new BlockPos(lo.get(0).getAsInt(), lo.get(1).getAsInt(), lo.get(2).getAsInt()), pl == null ? 0 : pl.get(0).getAsInt(), pl == null ? 12 : pl.get(1).getAsInt(),
                 bo == null ? 0 : bo.get(0).getAsInt(), bo == null ? 0 : bo.get(1).getAsInt(), a.has("own_boss") && a.get("own_boss").getAsBoolean(),
-                a.has("anchor") ? new ResourceLocation(a.get("anchor").getAsString()) : null);
+                a.has("anchor") ? new ResourceLocation(a.get("anchor").getAsString()) : null, a.has("style") ? a.get("style").getAsString() : "grass");
     }
 
     private static Ground ground(JsonObject a) {
@@ -883,7 +883,7 @@ public final class Hall {
                     if (boss instanceof Mob m) m.setPersistenceRequired();
                 }
             } else {
-                OwnArenas.Placed pl = a.kind().equals("tree") ? OwnArenas.tree(mem, o) : a.kind().equals("overworld") ? WorldArena.begin(mem, o)
+                OwnArenas.Placed pl = a.kind().equals("tree") ? OwnArenas.tree(mem, o) : a.kind().equals("overworld") ? WorldArena.begin(mem, o, a.style())
                         : OwnArenas.structure(mem, a.id(), o, a.marker(), a.local());
                 LivingEntity anchor = pl == null || a.anchor() == null ? null : OwnArenas.anchor(mem, pl.box(), a.anchor());
                 if (pl == null) {
@@ -894,6 +894,8 @@ public final class Hall {
                     return;
                 }
                 v.ownBox = pl.box();
+                if (!a.kind().equals("overworld")) sealBox(mem, pl.box());                  // a mod's own structure is open at its joins: the box's six faces barrier
+                if (a.id() != null && a.id().getPath().equals("cinder/lothric_castle")) com.groid.cinematics.added.soulslike.cinder.CinderArenas.summonLothric(mem, pl.center());   // its door marker never ships: no player would wake him
                 v.arena = pl.center();
                 int h = pl.box().maxY() - pl.box().minY();
                 if (anchor != null) {                                              // the fight is where the structure's own boss stands
@@ -984,7 +986,7 @@ public final class Hall {
     }
 
     private static void announce(ServerPlayer p, ServerLevel mem, Shrine s, boolean asc) {
-        if (s.daylight || s.pale) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MemoryEntities.DAYLIGHT.get(), FIGHT_LIMIT + 20 * 60, s.pale ? 1 : 0, false, false, false));   // amplifier 1: the pale night (HallClient)
+        if (s.daylight || s.pale || s.own != null && s.own.kind().equals("overworld")) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MemoryEntities.DAYLIGHT.get(), FIGHT_LIMIT + 20 * 60, s.pale ? 1 : s.own != null && s.own.kind().equals("overworld") ? 2 : 0, false, false, false));   // amplifier 1: the pale night (HallClient)
         title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.DARK_RED), Component.empty());
         mem.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5f, asc ? 0.6f : 0.8f);
     }
@@ -1185,7 +1187,10 @@ public final class Hall {
 
     /** Backstop: an invisible barrier skin over every empty block on the arena box's six faces, so a boss can never leave it (cleared with the box). */
     private static void seal(ServerLevel mem, BlockPos c, BlockPos size) {
-        BlockState barrier = Blocks.BARRIER.defaultBlockState();
+        seal(mem, c, size, Blocks.BARRIER.defaultBlockState());
+    }
+
+    private static void seal(ServerLevel mem, BlockPos c, BlockPos size, BlockState barrier) {
         int sx = size.getX(), sy = size.getY(), sz = size.getZ();
         for (int x = 0; x < sx; x++)
             for (int z = 0; z < sz; z++)
@@ -1194,6 +1199,12 @@ public final class Hall {
             for (int x = 0; x < sx; x++) { put(mem, c.offset(x, y, 0), barrier); put(mem, c.offset(x, y, sz - 1), barrier); }
             for (int z = 0; z < sz; z++) { put(mem, c.offset(0, y, z), barrier); put(mem, c.offset(sx - 1, y, z), barrier); }
         }
+    }
+
+    private static void sealBox(ServerLevel mem, net.minecraft.world.level.levelgen.structure.BoundingBox b) {
+        BlockState skin = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();               // a visible skin, two thick (a slab or a wall at the face leaves a gap): no sky or void through an open arch
+        seal(mem, new BlockPos(b.minX(), b.minY(), b.minZ()), new BlockPos(b.getXSpan(), b.getYSpan(), b.getZSpan()), skin);
+        seal(mem, new BlockPos(b.minX() + 1, b.minY() + 1, b.minZ() + 1), new BlockPos(b.getXSpan() - 2, b.getYSpan() - 2, b.getZSpan() - 2), skin);
     }
 
     private static void put(ServerLevel mem, BlockPos q, BlockState st) {

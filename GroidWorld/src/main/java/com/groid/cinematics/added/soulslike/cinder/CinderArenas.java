@@ -345,6 +345,16 @@ public final class CinderArenas {
 
    }
 
+   /** GROID (memory): wakes Lothric from the castle marker nearest {@code near} without the door trigger (the castle's door piece is not ported). */
+   public static boolean summonLothric(ServerLevel level, BlockPos near) {
+      Marker m = level.getEntitiesOfClass(Marker.class, new AABB(near).inflate(250.0D), (e) -> e.getTags().contains("lothric_castle")).stream().min(Comparator.comparingDouble((e) -> e.distanceToSqr(near.getX(), near.getY(), near.getZ()))).orElse(null);
+      if (m == null) {
+         return false;
+      }
+      spawnLothric(m);
+      return true;
+   }
+
    private static void spawnLothric(Marker m) {
       ServerLevel level = (ServerLevel)m.level();
       Marker spawn = nearestMarker(m, "lothran_spawn", 250.0D);

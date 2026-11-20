@@ -1,19 +1,12 @@
 package com.groid.cinematics.memory;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.features.TreeFeatures;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -22,17 +15,14 @@ import java.util.Deque;
 import java.util.List;
 
 /**
- * The Devourer of Gods' arena (docs/proposals/MEMORY_ARENAS.md, the owner's call 2026-11-14): sixteen chunks square of overworld, the same every time
- * (a fixed seed): rolling grass hills, a hill range to the north-east, a river winding across the south, oak and birch woods that thin to a wide meadow
- * at the centre where the fight starts. Too big to place as one structure without stalling the server, so it is built here a chunk a tick, the middle
- * first (the player lands on it), and cleared the same way. Jobs run in order, so a plot's clearing always finishes before it is built again.
+ * The world memories' ground (the Devourer of Gods, the Exo Mechs): a pseudo superflat world, sixteen chunks square, dead flat under open sky, so the
+ * player takes it for a superflat overworld (the owner, 2026-11-20; the Devourer's hills and river were dropped). {@code style} "grass": bedrock, stone, two dirt,
+ * grass; "steel": a concrete plain gridded in panels with a hazard ring at the middle (the Exo Mechs). An invisible wall rings the rim; the client's haze
+ * (HallClient, daylight amplifier 2) hides the edge. Built a chunk a tick, the middle first, and cleared the same way.
  */
 final class WorldArena {
-    static final int CHUNKS = 16, HALF = CHUNKS * 8, BELOW = 14, ABOVE = 56;
-    private static final long SEED = 0x47726F6964L;
-    private static final int WATER = 6;                         // the river's surface, over the plot's base
+    static final int CHUNKS = 16, HALF = CHUNKS * 8, BELOW = 14, ABOVE = 90;
     private static final Deque<Runnable> JOBS = new ArrayDeque<>();
-    private static PerlinSimplexNoise hills, detail, woods;
 
     private WorldArena() {}
 
@@ -41,15 +31,14 @@ final class WorldArena {
         return box.getXSpan() == CHUNKS * 16 && box.getZSpan() == CHUNKS * 16;
     }
 
-    /** Lays out the arena round {@code o} (its base height {@code o.y}): the middle nine chunks now, the rest a chunk a tick. */
-    static OwnArenas.Placed begin(ServerLevel mem, BlockPos o) {
-        noise();
+    /** Lays out the arena round {@code o} (its floor is {@code o.y}): the middle 81 chunks now, the rest a chunk a tick. */
+    static OwnArenas.Placed begin(ServerLevel mem, BlockPos o, String style) {
         BoundingBox box = box(o);
         List<ChunkPos> order = chunks(box, o);
         for (int i = 0; i < order.size(); i++) {
             ChunkPos cp = order.get(i);
-            if (i < 9) chunk(mem, o, cp);
-            else JOBS.add(() -> chunk(mem, o, cp));
+            if (i < 81) chunk(mem, o, cp, style);
+            else JOBS.add(() -> chunk(mem, o, cp, style));
         }
         return new OwnArenas.Placed(box, o, false);
     }
@@ -70,8 +59,11 @@ final class WorldArena {
 
     /** One job a tick (from Hall.tick). */
     static void tick() {
-        Runnable r = JOBS.poll();
-        if (r != null) r.run();
+        for (int i = 0; i < 6; i++) {                             // flat chunks are cheap: six a tick, the whole plain stands in about a second and a half
+            Runnable r = JOBS.poll();
+            if (r == null) return;
+            r.run();
+        }
     }
 
     static boolean busy() {
@@ -92,84 +84,32 @@ final class WorldArena {
         return out;
     }
 
-    private static void noise() {
-        if (hills != null) return;
-        hills = new PerlinSimplexNoise(RandomSource.create(SEED), List.of(0, 1, 2));
-        detail = new PerlinSimplexNoise(RandomSource.create(SEED + 1), List.of(0, 1));
-        woods = new PerlinSimplexNoise(RandomSource.create(SEED + 2), List.of(0, 1));
-    }
-
-    /** Where the river runs: its centre line's z offset at x (both from the middle). */
-    private static double river(int dx) {
-        return 58 + 16 * Math.sin(dx / 37.0) + 6 * Math.sin(dx / 13.0 + 1.3);
-    }
-
-    /** The ground's height over the base at (dx, dz) from the middle, and whether it is river. */
-    private static int height(int dx, int dz) {
-        double h = 8 + hills.getValue(dx / 96.0, dz / 96.0, false) * 6 + detail.getValue(dx / 22.0, dz / 22.0, false) * 1.5;
-        double r = Math.hypot(dx - 70, dz + 72) / 52.0;                                     // the hill range, north-east
-        if (r < 1) h += 20 * (1 - r) * (1 - r) * (0.75 + 0.25 * detail.getValue(dx / 15.0, dz / 15.0, false));
-        double mid = Math.hypot(dx, dz) / 30.0;                                              // the meadow at the middle lies flatter
-        if (mid < 1) h = Mth.lerp(mid * mid, 8, h);
-        double d = Math.abs(dz - river(dx));
-        if (d < 14) h = Mth.lerp(Mth.clamp((d - 5) / 9, 0, 1), WATER - 3 + d * .45, h);   // banks falling to the water, the bed under it
-        return (int) Math.round(h);
-    }
-
-    private static void chunk(ServerLevel mem, BlockPos o, ChunkPos cp) {
+    private static void chunk(ServerLevel mem, BlockPos o, ChunkPos cp, String style) {
+        boolean steel = style.equals("steel");
+        BlockState bedrock = Blocks.BEDROCK.defaultBlockState(), barrier = Blocks.BARRIER.defaultBlockState();
+        BlockState mid = (steel ? Blocks.DEEPSLATE_TILES : Blocks.DIRT).defaultBlockState();
+        BlockState stone = (steel ? Blocks.DEEPSLATE_BRICKS : Blocks.STONE).defaultBlockState();
         BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
         int base = o.getY();
-        List<BlockPos> trees = new ArrayList<>();
         for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++)
             for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
                 int dx = x - o.getX(), dz = z - o.getZ();
                 if (Math.abs(dx + 0.5) > HALF || Math.abs(dz + 0.5) > HALF) continue;
-                int h = height(dx, dz);
-                if ((Math.abs(dx) >= HALF - 2 || Math.abs(dz) >= HALF - 2) && h <= WATER) h = WATER + 1;   // the rim holds the river in
-                RandomSource rnd = RandomSource.create(SEED ^ (x * 341873128712L + z * 132897987541L));
-                boolean wet = h < WATER;
-                boolean shore = !wet && h <= WATER + 1 && Math.abs(dz - river(dx)) < 9;
-                for (int y = -BELOW; y <= h; y++) {
-                    BlockState st;
-                    if (y == h) st = wet ? (rnd.nextFloat() < .3f ? Blocks.CLAY : rnd.nextFloat() < .5f ? Blocks.GRAVEL : Blocks.SAND).defaultBlockState()
-                            : shore ? Blocks.SAND.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
-                    else if (y >= h - 3) st = (wet || shore ? Blocks.SAND : Blocks.DIRT).defaultBlockState();
-                    else if (y < -BELOW + 3) st = Blocks.DEEPSLATE.defaultBlockState();
-                    else st = rnd.nextFloat() < .015f ? Blocks.COAL_ORE.defaultBlockState() : rnd.nextFloat() < .08f ? Blocks.ANDESITE.defaultBlockState() : Blocks.STONE.defaultBlockState();
-                    mem.setBlock(q.set(x, base + y, z), st, Block.UPDATE_CLIENTS);
-                }
-                for (int y = h + 1; y <= WATER; y++) mem.setBlock(q.set(x, base + y, z), Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
-                if (wet || shore) {
-                    if (wet && h < WATER - 1 && rnd.nextFloat() < .1f) mem.setBlock(q.set(x, base + h + 1, z), Blocks.SEAGRASS.defaultBlockState(), Block.UPDATE_CLIENTS);
-                    continue;
-                }
-                double wood = woods.getValue(dx / 40.0, dz / 40.0, false);
-                double clearing = Math.hypot(dx, dz);
-                float tree = clearing < 34 ? 0f : (float) Mth.clamp((wood + .1) * .09, 0, .06) * (clearing < 50 ? (float) ((clearing - 34) / 16) : 1f);
-                boolean edge = Math.abs(dx) > HALF - 4 || Math.abs(dz) > HALF - 4;            // no tree hangs over the rim
-                if (!edge && rnd.nextFloat() < tree) trees.add(new BlockPos(x, base + h + 1, z));
-                else {
-                    float f = rnd.nextFloat();
-                    BlockState top = f < .16f ? Blocks.GRASS.defaultBlockState() : f < .19f ? Blocks.FERN.defaultBlockState()
-                            : f < .2f ? Blocks.DANDELION.defaultBlockState() : f < .21f ? Blocks.POPPY.defaultBlockState()
-                            : f < .215f ? Blocks.CORNFLOWER.defaultBlockState() : f < .22f ? Blocks.OXEYE_DAISY.defaultBlockState() : null;
-                    if (top != null) mem.setBlock(q.set(x, base + h + 1, z), top, Block.UPDATE_CLIENTS);
-                    else if (f > .9985f && clearing > 20) {                                   // a mossy boulder now and then
-                        for (int a = 0; a < 2; a++)
-                            for (int b = 0; b < 2; b++) mem.setBlock(q.set(x + a, base + h + 1, z + b), (a + b == 1 ? Blocks.COBBLESTONE : Blocks.MOSSY_COBBLESTONE).defaultBlockState(), Block.UPDATE_CLIENTS);
-                        mem.setBlock(q.set(x, base + h + 2, z), Blocks.MOSSY_COBBLESTONE.defaultBlockState(), Block.UPDATE_CLIENTS);
-                    }
-                }
+                mem.setBlock(q.set(x, base - 3, z), bedrock, Block.UPDATE_CLIENTS);
+                mem.setBlock(q.set(x, base - 2, z), stone, Block.UPDATE_CLIENTS);
+                mem.setBlock(q.set(x, base - 1, z), mid, Block.UPDATE_CLIENTS);
+                mem.setBlock(q.set(x, base, z), steel ? steelTop(dx, dz) : Blocks.GRASS_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
+                if (Math.abs(dx) >= HALF - 1 || Math.abs(dz) >= HALF - 1)                           // the rim: an invisible wall, so nothing flies or walks off
+                    for (int y = base + 1; y <= base + ABOVE; y++) mem.setBlock(q.set(x, y, z), barrier, Block.UPDATE_CLIENTS);
             }
-        var features = mem.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
-        for (BlockPos t : trees) {
-            RandomSource rnd = RandomSource.create(SEED ^ t.asLong());
-            int dx = t.getX() - o.getX(), dz = t.getZ() - o.getZ();
-            boolean birchy = woods.getValue(dx / 70.0 + 9, dz / 70.0, false) > .15;
-            ResourceKey<ConfiguredFeature<?, ?>> kind = birchy ? (rnd.nextFloat() < .85f ? TreeFeatures.BIRCH : TreeFeatures.OAK)
-                    : rnd.nextFloat() < .12f ? TreeFeatures.FANCY_OAK : TreeFeatures.OAK;
-            var f = features.get(kind);
-            if (f != null) f.place(mem, mem.getChunkSource().getGenerator(), rnd, t);
-        }
+    }
+
+    /** The steel plain: light panels, a dark seam every sixteen blocks, a yellow ring at the middle where the mechs form up. */
+    private static BlockState steelTop(int dx, int dz) {
+        double r = Math.hypot(dx, dz);
+        if (r >= 38 && r < 40) return Blocks.YELLOW_CONCRETE.defaultBlockState();
+        if (r >= 40 && r < 41) return Blocks.BLACK_CONCRETE.defaultBlockState();
+        if (Math.floorMod(dx, 16) == 0 || Math.floorMod(dz, 16) == 0) return Blocks.GRAY_CONCRETE.defaultBlockState();
+        return Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
     }
 }
