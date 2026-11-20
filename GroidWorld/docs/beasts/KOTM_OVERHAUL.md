@@ -1,5 +1,7 @@
 # KOTM beast overhaul (2026-11-17): the calamities onto the beast pipeline
 
+> **2026-11-19: the calamity redo (`CALAMITY_REDO.md`) supersedes the move and FX parts of this file**: AI fixed first, then every calamity's moves, props, effects and animations hand-crafted and unique. The shared-kit signature moves below are being replaced.
+
 **RULES (owner, 2026-11-17, stated three times):**
 1. **The mod's own animations are good and are NEVER replaced.** Idle, walk, run, roar, its attacks, sit stay exactly as shipped. We ADD clips under new `g_` names, in their style.
 2. **No re-rig, no new joints, and only body, head and arms are keyed (as in the mod's own idle, roar, attack_1): legs, ears and gauntlets never move in our clips.** The models' parts are single blocks (a leg, a gauntlet, the body slab) and stay so: cutting them into joints made hands and shins move that the original never moves.

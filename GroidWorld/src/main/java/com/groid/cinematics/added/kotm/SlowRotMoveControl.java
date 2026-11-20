@@ -40,13 +40,17 @@ public class SlowRotMoveControl extends MoveControl {
         float turn = (5.0F + additionalRot * 5.0F) * (dist < 10 ? 1.8F : 1.0F);
         float yaw = this.rotlerp(before, want, turn);
         this.mob.setYRot(yaw);
-        this.mob.setSpeed(this.mob.getSpeed() * pace(Math.abs(Mth.wrapDegrees(want - yaw)), dist));
+        // GROID: the slowing near what it walks to is about the QUARRY, not the next path node (a navigated walk was always "near" a node and crawled at
+        // a third of its pace); only the last few blocks to the quarry slow it
+        net.minecraft.world.entity.LivingEntity q = this.mob.getTarget();
+        double toQuarry = q != null ? Math.max(0, this.mob.distanceTo(q) - this.mob.getBbWidth() * 0.5 - q.getBbWidth() * 0.5) : dist;
+        this.mob.setSpeed(this.mob.getSpeed() * pace(Math.abs(Mth.wrapDegrees(want - yaw)), toQuarry));
     }
 
     /** How much of its pace it keeps with what it walks to {@code off} degrees off its nose and {@code dist} blocks away. */
     public static float pace(float off, double dist) {
-        float p = off < 25 ? 1F : Math.max(0.12F, (float) Math.cos(Math.toRadians(Math.min(off, 90F))));
-        if (dist < 6) p *= (float) Math.max(0.45, dist / 6);
+        float p = off < 25 ? 1F : Math.max(0.3F, (float) Math.cos(Math.toRadians(Math.min(off, 90F))));
+        if (dist < 4) p *= (float) Math.max(0.6, dist / 4);
         return p;
     }
 

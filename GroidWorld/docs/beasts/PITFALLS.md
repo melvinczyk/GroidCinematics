@@ -213,6 +213,10 @@ generated walk right. KOTM beasts get NO re-rig and NO generated locomotion: the
 **P45. Mods with no death or sleep, only a sitting loop.** `restore_base_clips` / `beast_fidelity` treat `sit` as the sleep pose; a death built from a
 pose the mod itself drew sunk is lifted onto the ground (`lift_get_up(..., None)`).
 
+**P46. A navigated walk is throttled by the next path node (found 2026-11-19, Vissiyah crawled at 1-2 blocks/s).** `SlowRotMoveControl` scaled speed by the distance to the move
+control's wanted position, which on a path is always the next node (under 6 blocks): every navigated chase ran at x0.45 or less. Slow only by the distance to the **quarry**; measure real
+blocks/s from game ticks (`ents` positions against `state.tick`), not by eye. See `CALAMITY_REDO.md`.
+
 ## Checklist before showing a beast
 
 - [ ] `regen_beast.py` printed `GATE PASS` (0 FAIL: UNDER, HEAD, FLOAT, LOW, SPIN, SNAP) with the final library.

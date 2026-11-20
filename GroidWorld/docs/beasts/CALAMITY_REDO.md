@@ -1,0 +1,105 @@
+# Calamity redo: AI first, then hand-crafted moves (owner, 2026-11-19)
+
+Owner's verdict on the 0.285 KOTM pass (`KOTM_OVERHAUL.md`): some calamities are **buggy, barely move, are not aggressive, or have crazy attacks**. Vissiyah (the big red one)
+"never moves, is like frozen, and when it does move it is super slow". Animations are not good, attacks are **bland, predictable and the same across calamities**
+(same FX, same shockwaves, same ground attacks). The `kotm_blend` clips (slices of the mod's own attacks) and the shared-helper signature moves (`KotmSig`: `slam`, `cone`,
+`lane`, `ring`, `rain`, `pull`) are the cause of the sameness.
+
+## Rules for this redo
+
+1. **AI and movement first**, for every calamity, before any art. A calamity that does not chase, or stands rooted between moves, is a bug, not a design.
+2. **Scrap every attack model and effect that looks cheap**: flat ground discs (`KotmFx.wave`, the crater decal), flat rings (`KotmFx.ring`), flat spine/quill planes, meteors, generic
+   projectiles, the shared `vfx/kotm/*` kit. Nothing is recoloured and reused: each calamity gets its own.
+3. **Hand-craft each calamity**: its own moves, its own modelled props (Blockbench, 3dixel recipe: low cube count, hand-painted textures, `docs/MOB_ART.md`), its own effect art
+   (codixel, `docs/PIXEL_ART.md`), and its animations authored in Blockbench (poses, not blends). Preview first; the owner says yes before it ships.
+4. Keep the originals (P44): the mod's own idle, walk, run and attacks stay; ours are `g_*` additions.
+5. Test on the live bridge (`docs/AGENT_TESTING.md`), measure speeds, then look at frames.
+
+## Findings (2026-11-19, live on the bridge, Vissiyah)
+
+| Finding | Evidence | Fix |
+|---|---|---|
+| **Chase crawled at 1-2 blocks/s** (expected about 7: speed 0.2 x chase 1.9 x ~18.7 blocks/s per unit) | sampled game-tick positions of a chasing Vissiyah, 30 samples | `SlowRotMoveControl.pace` slowed by the distance to the **next path node** (always under 6 on a navigated walk, so x0.45 or less). Now it slows only in the last 4 blocks to the **quarry**, and the off-nose floor is 0.3 (was 0.12) |
+| Stands still with no `Engage` goal while a target exists | goal list showed only `RandomLookAroundGoal` for stretches at 12 blocks | `root()`/`acting` windows after long-range picks (tail spines, recall, climb) leave the chase off; being reworked per beast (below) |
+| Mid-range moves are all "get away and rain something": sky crush climbs 60 blocks away, pyre snatch, spines | she leaves the fight for seconds at a time | moves redesigned to close with the target |
+| Effects look cheap | frames: flat orange disc under a crush, flat pink ring, flat red spine planes, grey puff | scrap and rebuild (rule 2) |
+| One FX kit for all 20 | `KotmFx.crater` 46 uses, `ring` 33, `shake` 56, `wave` 10, `blast` 7, `debris` 8 across the calamities | each calamity's own FX files and props |
+
+## Status
+
+| Calamity | AI / movement | Moves and FX | Animations |
+|---|---|---|---|
+| Vissiyah | done (see below); to confirm in game | to redo | to redo |
+| Others (19) | same shared fix applies (all use `SlowRotMoveControl`); per-beast audit pending | to redo | to redo |
+
+Update this table as each calamity is done. Every pitfall found goes in `PITFALLS.md` too (P46+).
+
+## Vissiyah: AI findings and fixes (2026-11-19)
+
+Sampled live (bridge, flat world, survival player 60-90 blocks away): the shared `pace` fix alone did not change her walk, because the walk was never the main problem.
+
+- From any range over 9 her top weighted pick was **sky_crush** (a gap closer, min 9, cooldown 200): she climbed, glided at about 26 blocks/s and dropped, then stood through `root(16)`, the claw follow-up and
+  the cooldowns. She almost never walked, so she read as "frozen". The crater also dug her two blocks into the floor.
+- Her base speed was 0.2 (walk clip carries 6.6 blocks/s, run 15.2), against Dragan's 0.3 which measures 12-14 blocks/s on a chase.
+
+Fixes: `MOVEMENT_SPEED` 0.2 to 0.32; `sky_crush` now min 26, weight 3, cooldown 300 (a real gap closer, not an opener); `tail_spines` min 14, max 45, weight 3, cooldown 240. The list of every
+calamity's gap-closer ranges was read off `registerAttacks` (all others start at 3 to 8 blocks; only Vissiyah's and Skewdan's `dive_rake` (min 0) were out of line).
+
+How to measure (so the next calamity is not guessed): `python tools/agent.py ents 300 <type>` positions against `state.tick`, blocks/s = distance / (ticks / 20); `ent <id>` for attributes and motion.
+Entity ids are `groidcinematics:kotm_<name>`.
+
+## Chase-speed survey, every calamity (2026-11-19, first pass)
+
+Each beast summoned 70 blocks from a survival player on a flat world, position sampled against `state.tick` 12 times (about 6 s). Blocks/second, grounded samples only. **First pass: the
+client died mid-survey, so zeros need a re-run before they are trusted** (Grumpzilla showed `Engage` with a target and did not move for 25 ticks, which is the bug to chase).
+
+| Beast | Median | Max | Read |
+|---|---|---|---|
+| Nostarion | 15.0 | 17.1 | fine |
+| Dragan | 6.1 | 14.0 | fine |
+| Anglopine | 6.2 | 15.4 | fine |
+| Jet Oxuwar | 3.9 | 6.7 | slow for a boxer |
+| Vissiyah | 1.8 | 2.6 | slow (fixed: speed 0.32, gap closers) |
+| Caligan | 1.1 | 10.7 | stop-start |
+| Kinghog | 0.1 | 11.7 | stop-start |
+| Skewdan | 0.0 | 2.4 | not moving |
+| Titanosalmon, Grumpzilla, Titanoserpant, Lucimus, Nectra, Anguirus, Grugantuar, Fish Nectra | 0.0 | 0.0 to 0.1 | not moving in the sample window: re-test, then fix |
+
+## Vissiyah: the new kit (design; each prop is shown as a Blockbench sheet and approved before it is built)
+
+Identity: fire, wings, a spined tail, her brood. Nothing below uses `KotmFx.crater/wave/ring` or the shared `vfx/kotm` sprites; every move has its own modelled prop and its own effect file.
+She is a hunter that closes and presses, not a thing that leaves the fight.
+
+| Move | What the player sees | Own art (to build) |
+|---|---|---|
+| **Cinder Stride** (passive) | each footfall stamps a glowing ash print that burns a moment; her wings shed embers that drift up | `ash_print` decal model, ember sprite sheet |
+| **Wing Cyclone** | she beats her wings and a fire tornado stands up beside her and drifts at the target, drawing it in, burning as it spins | `fire_cyclone` model: stacked flame ribbons, animated rotation |
+| **Tail Brand** | the tail goes white-hot, she lashes it in an arc and leaves a molten line on the ground that slows and burns | `brand_ribbon` model (slag strip with cooling cracks) |
+| **Sun Dive** (gap closer, far only) | she climbs, a corona disc blooms behind her, she comes down a long diagonal and skids into a rake | `corona_disc` model, scorch skid trail |
+| **Molten Maw** | head thrust, jaws clamp and shake the target, magma drips from the teeth | jaw-drip particles from the real jaw bone, `magma_drip` sprites |
+| **Pyre Snatch** (kept, rebuilt) | as now, but the pyre is a modelled pile of black stone and embers, not a flat crust | `pyre_heap` model |
+| **Brood** (kept) | hatchlings keep their own small kit | none |
+
+Animations: authored in Blockbench on her existing bones (`bb_kotm.py` for the sheets), not blended from the mod's clips: a Cyclone wing-beat, a Brand lash with the tail chain
+leading, a Dive with a real take-off crouch and a skid recovery, a Maw thrust. Hit ticks stay the clip's strike frames.
+
+## Survey correction and the brain change (2026-11-19, later)
+
+- The "still" counts above include fights in melee reach (the player stood still, the beast stood and fought), so they overstate idling. A second pass with the diagnostic below caught one idle
+  in ten-second windows over 16 beasts (Titanoserpant, in reach, nothing holding it): **locomotion is no longer the main fault; the kits, animations and FX are.** A fair approach metric
+  needs only samples taken while the quarry is more than 12 blocks off.
+- `KotmBeast.brainTick`: from more than 24 blocks a non-gap-closer ranged move weighs x0.2 (x0.05 past 40), so a calamity walks in before it starts a long planted move.
+- Dev diagnostic in `KotmBeast.aiStep`: a beast with a quarry that is neither acting nor moving logs `[kotm-idle] <type> d= rooted= own= brainFree= acting=` at most every 10 s (`agent.py log --all --grep kotm-idle`).
+- Harness notes: do not test with the player standing in craters (the player sank to y -63 and beasts could not path to him); `start --keep` of a world last used by the Memory Hall test plan
+  teleports the player back to the hall and a stale mutantmore config can crash world load; use a fresh `start --mode agent`.
+
+## Wing Cyclone art (2026-11-19)
+
+The first 3dixel blockout (stacked flame-tongue cards, `v2`) was rejected by the owner ("looks awful, you didn't use the skills"). Redone with **codixel**: `tools/vfx_art/fire_cyclone.js`
+(a funnel profile, ribbons wound around a cylinder with `asin(dx)`, a dark-red body between them, torn edge from `P.loopNoise`, orbiting embers, `P.hueRamp` ember ramp, 24-frame seamless loop).
+Preview only: `run/fire_cyclone_preview/` (`sheet.png`, `cyclone.gif`). Game textures are written only after the owner approves it. Lesson: fire and funnels are effects, built in
+code with codixel's flow method and a hue-shifted ramp, not as stacks of 3dixel cards; use 3dixel for solid props (the pyre heap, the corona disc).
+
+Update, same day (owner: "a lot better, but too detailed; more pixel art, and make it look good in game, not only as a sprite"): `fire_cyclone.js` now draws a **44x60 sprite, 5 flat ramp colours, no dither, a two-tone selout outline**
+(was 96x128 and 7 colours), and exports `frame_strip.png` (24 frames stacked, 46x62 each). **In game** the prop is **three crossed double-sided planes (0/60/120 degrees) carrying that strip as an
+animated texture**, rendered fullbright, the whole prop spinning slowly, so it reads as a volume from every side; checked with the 3dixel renderer. Not yet wired into the game.

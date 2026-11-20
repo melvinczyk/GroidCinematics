@@ -58,7 +58,7 @@ public class VissiyahEntity extends KotmBeast {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.MAX_HEALTH, 1750.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 36.0D)
+        return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.32D).add(Attributes.MAX_HEALTH, 1750.0D).add(Attributes.ARMOR, 20.0D).add(Attributes.ATTACK_DAMAGE, 36.0D)
                 .add(Attributes.FOLLOW_RANGE, 128.0D).add(Attributes.KNOCKBACK_RESISTANCE, 3.0D).add(Attributes.ATTACK_KNOCKBACK, 6.0D);
     }
 
@@ -87,8 +87,8 @@ public class VissiyahEntity extends KotmBeast {
         a.add(blow("tail_impale", 4, 110, impale()).when(t -> Math.abs(bearing(t)) < 30).tag(KotmBeast.PUNISH));
         a.add(blow("tail_right", 5, 40, tailSweep(1)).when(t -> bearing(t) > 70).tag(KotmBeast.CROWD));
         a.add(blow("tail_left", 5, 40, tailSweep(-1)).when(t -> bearing(t) < -70).tag(KotmBeast.CROWD));
-        a.add(Attack.ranged("sky_crush", 9, 60, 5, 200, 40, t -> skyCrush(t, 1)).tag(KotmBeast.ANTI_AIR | KotmBeast.GAP));
-        a.add(Attack.ranged("tail_spines", 10, 60, 4, 160, 30, this::tailSpines).tag(KotmBeast.ANTI_AIR));
+        a.add(Attack.ranged("sky_crush", 26, 60, 3, 300, 40, t -> skyCrush(t, 1)).tag(KotmBeast.ANTI_AIR | KotmBeast.GAP));
+        a.add(Attack.ranged("tail_spines", 14, 45, 3, 240, 30, this::tailSpines).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("spine_recall", 0, 64, 9, 60, 24, t -> spineRecall()).when(t -> standing() >= 2));
         a.add(Attack.ranged("pyre_snatch", 6, 50, 4, 420, 40, this::pyreSnatch).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("brood", 0, 50, 2, 600, 40, t -> brood(t)).when(t -> young.size() < 3));
