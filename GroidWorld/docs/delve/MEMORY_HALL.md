@@ -250,7 +250,7 @@ degrees, so it lay tilted. It is now `--rot` straightened (Bodymidlast, Midbody,
 - **Dark hall.** While an open portal stands in the hall the client eases to black (`HallClient.dark`: lightmap, fog, sky); the portal's own light (backlight, floor pool, bloom in `memory_portal_blur.fsh`) is the only light. The server dims the heads' and gate blocks' fullbright (`Hall.light`).
 - **The orb on an altar** is now `OrbDisplay`, drawn by `client/OrbFx`: rises with an overshoot, floats, sways facing the viewer, halo and floor pool in its tier colour, two turning rings with beads, motes; taken back it lifts and flares out. Not yet checked in game (the first dev-client session was cut short): look at the orb's facing and the dark hall first.
 
-## 0.325.0: arena fixes (2026-11-20)
+## 0.325.1: arena fixes (2026-11-20)
 
 - **Lothric never appeared**: his castle's door piece (the `lothran_door` marker) is not ported, so nothing woke him. `Hall.fight` now calls `CinderArenas.summonLothric` once the castle is placed; he stands at his spawn marker and the fight starts when the player walks to the detect markers.
 - **Open arenas**: a mod's own structure arena (Lothric, Abyss Watcher, Kiln, Melkor's Keep, Tree) now gets a two-thick skin of polished blackstone bricks on the six faces of its box (`Hall.sealBox`), so no arch looks out on the void and nothing leaves. Plain `seal` (barrier) still backs the cut arenas.
