@@ -359,5 +359,26 @@ square rooms (the rest is roof/rib tops). **In-game shots owed for all seven.**
 | `flow_court_c` | **the Verdigris Cistern** | a square tank (knee-deep water) crossed by two oxidised causeways meeting at an island with the valve post (copper column, rods, iron-bar hand wheel); four oxidised columns in the water; verdigris plates above a dark footing; a pipe run from the east wall; the SE corner dropped (heap, broken roof) |
 | `flow_entrance` | **the Tally Hall** | a cross of four arms round a tiled ring; a copper balance beam with two pans (the west one weighed down to the floor under ingots); four quarters behind low walls: tally counter, tool lockers, lamp store, cooling pit (grate over lava) |
 | `flow_guardian` | **the Annealing Hall** | a tall nave on two arcades with low aisles and clerestories; the annealing furnace in the north wall (lava mouth, copper hood, oxidised chimney) with blast furnaces and a one-step dais; west aisle cooling racks, east aisle a quench channel under bars; a crane bridge on rails; a lamp ring fallen; the SW pier down in drums |
-| `flow_boss` | **the Beam Engine Hall** | round hall r33 under a stepped dome; the boiler drum (banded, rods, gauge lamp) as cover; the flywheel (ring + eight spokes) on its axle at the north wall; eight machine posts, a ring beam and eight ribs to a crown ring; eight wall bays (furnaces, verdigris, lit grilles, bare brick) |
+| `flow_boss` | **the Beam Engine Hall** | (redone in 0.315.0, see section 11) |
 | `boss_arena` | **the Heart Engine** | round foundry r37: the crucible (lava pool in an oxidised chimney ring with arches, rising through the dome), a tile island, a moat of lava under grate (the floor, glowing) cut by four tile bridges, a 12-up gallery of grate on sixteen posts with a bank of lit blast furnaces behind it, two ladders at the back, ribs and lamps under the dome |
+
+## 11. Boss rooms, lava, hallways (0.315.0, 2026-11-19)
+
+**A boss room must stay open in the middle.** The boss is brought in at the room's measured `spot` (`tools/room_meta.py`, `Arena.Space`, `Floor.arenaSpot`): the middle of the largest square of
+level floor with nothing on it and 4+ of head room, then searched outward for a cell where the boss's whole body has no collision. `RoomMetaTest` needs `clear >= 36`, `head >= 12` for a
+theme's `boss_room`. So: nothing stands in the middle (radius 27 of a round hall), floor inlays are flush (same y), what hangs over it ends 17+ up, and every machine is on the rim.
+Re-run `python tools/room_meta.py` after any room change (RoomMetaTest fails if stale; it takes several minutes).
+
+**flow_boss, the Beam Engine Hall (Copper's boss room, the Relic Annihilator).** Open round hall r33, dome 20-26: a great gear inlaid flush in the floor (toothed ring, six spokes, hub);
+four forge stacks on the diagonals (oxidised copper ring into the dome, lava pool inside, glass viewport toward the room) each feeding two molten channels along the foot of the wall;
+the flywheel on the north wall; two great pistons east and west; eight machine posts, a ring beam, eight ribs to a crown ring, a hanging piston head over the middle (underside 17 up).
+
+**Lava, contained.** Rules (checked by `python tools/rooms/copper_kit.py <room.nbt...>` = `contain_check`, also run at the end of every copper script):
+- Lava is a source cell in the floor row (y=1) with the base (y=0) solid under it; never at y=0 (nothing is known under the template) and never over air.
+- Every side of every lava cell (same y) is a solid full block or more lava: a kerb, a cap at each end of a channel, a wall. **Iron bars, slabs, stairs, trapdoors, chains, ladders let a fluid
+  through or away**: a lava mouth behind bars (the guardian's furnace did this in 0.314.0, now glass) leaks. Glass is a full block: use it for a viewport.
+- Air above is fine (a source does not spread up). Spawn markers stay clear.
+Lava now in: Casting Floor (molten trough S), Stamping Mill (dross channel under the catwalk), Tally Hall (cooling pit, open), Annealing Hall (furnace mouth behind glass), Heart Engine (open moat
+with four bridges, crucible pool), Beam Engine Hall (stacks and channels). Hallways: `slag_duct` (13x9x17, doors N and S: a channel down the middle row in two pools split by a stone crossing)
+and `slag_well` (13x9x13, doors W, E, S: a lava pool in the north alcove), both passages in `themes.json`, `tools/rooms/copper_hallways.py`.
+The existing `slag_run` (a miniboss court) is untouched.

@@ -152,3 +152,32 @@ def panel(E, cx, cz, R, deg, half, y0, y1, blk, fn=None):
                 if abs((a - deg + 180) % 360 - 180) <= half:
                     for y in range(y0, y1 + 1):
                         E.s(x, y, z, fn(x, y, z, facing_in(cx, cz, x, z)) if fn else blk)
+
+
+LEAKY = ("bars", "pane", "stairs", "slab", "trapdoor", "ladder", "chain", "lantern", "torch", "carpet", "button", "lever", "rod", "fence", "_wall", "door", "cauldron", "campfire", "head", "skull")
+
+
+def contain_check(E):
+    """Every lava/water source cell must have a solid full block under it and solid full blocks (or more of the same fluid) on its four sides: bars, slabs, stairs, trapdoors,
+    chains, ladders let a fluid through or away. Returns a list of (cell, problem). Absent cells count as holes."""
+    R = E.R
+    def solid(p):
+        if p not in R.b: return False
+        n = R.b[p][0].split(":")[-1]
+        return n not in ("air", "cave_air", "light") and not any(k in n for k in LEAKY) and n not in ("lava", "water")
+    bad = []
+    for p, (n, pr) in R.b.items():
+        nm = n.split(":")[-1]
+        if nm not in ("lava", "water"): continue
+        x, y, z = p
+        if not solid((x, y - 1, z)) and R.b.get((x, y - 1, z), ("",))[0].split(":")[-1] != nm: bad.append((p, "nothing solid below"))
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + dx, y, z + dz)
+            if not solid(q) and R.b.get(q, ("",))[0].split(":")[-1] != nm: bad.append((p, "open side %s" % (R.b.get(q, ("absent",))[0].split(":")[-1],)))
+    return bad
+
+
+if __name__ == "__main__":
+    for path in sys.argv[1:]:
+        E = H.Ed(path); b = contain_check(E)
+        print(path.split("/")[-1], "contained" if not b else "LEAKS %d: %s" % (len(b), b[:6]))

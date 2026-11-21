@@ -4815,6 +4815,24 @@
           ]
         },
         {
+          "id": "slag_duct",
+          "template": "groidcinematics:copper/delve/slag_duct",
+          "weight": 8,
+          "max": 3,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
+          "id": "slag_well",
+          "template": "groidcinematics:copper/delve/slag_well",
+          "weight": 6,
+          "max": 2,
+          "kinds": [
+            "passage"
+          ]
+        },
+        {
           "id": "ramp",
           "template": "groidcinematics:copper/delve/ramp",
           "weight": 8,

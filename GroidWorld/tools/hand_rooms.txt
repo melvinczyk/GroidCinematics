@@ -61,3 +61,5 @@ copper/delve/flow_entrance
 copper/delve/flow_guardian
 copper/delve/flow_boss
 copper/delve/boss_arena
+copper/delve/slag_duct
+copper/delve/slag_well
