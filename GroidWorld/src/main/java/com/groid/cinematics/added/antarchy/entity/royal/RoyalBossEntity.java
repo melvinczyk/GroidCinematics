@@ -828,6 +828,8 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
                      if (!aeriallyStabilized) {
                         this.getLookControl().setLookAt(primaryTarget, 30.0F, 30.0F);
                      }
+                  } else if (this.isRoyalFlying() && this.driftWhileHeld()) {
+                     this.driftAroundTarget(primaryTarget);
                   }
 
                   this.tickRoyalBeam(primaryTarget, !movementBlocksAttacks && !this.blocksRoyalBeamScheduling());
@@ -1226,6 +1228,28 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
 
    protected boolean shouldDistributeHeadTargets(LivingEntity primaryTarget) {
       return true;
+   }
+
+   /** GROID: true while a move holds the body but the boss should keep flying (the Queen's casts): she drifts on, she does not hang. */
+   protected boolean driftWhileHeld() {
+      return false;
+   }
+
+   /** A slow tangent drift round the target (about a quarter of a block a tick at most), the height held: flight that carries through an attack. */
+   private void driftAroundTarget(LivingEntity target) {
+      Vec3 away = this.position().subtract(target.position()).multiply(1.0D, 0.0D, 1.0D);
+      if (away.lengthSqr() < 1.0E-4D) {
+         return;
+      }
+      away = away.normalize();
+      double dir = (this.tickCount / 200) % 2 == 0 ? 1.0D : -1.0D;
+      Vec3 tangent = new Vec3(-away.z * dir, 0.0D, away.x * dir);
+      Vec3 m = this.getDeltaMovement().add(tangent.scale(0.03D));
+      double horizontal = Math.sqrt(m.x * m.x + m.z * m.z);
+      if (horizontal > 0.25D) {
+         m = new Vec3(m.x * 0.25D / horizontal, m.y, m.z * 0.25D / horizontal);
+      }
+      this.setDeltaMovement(m);
    }
 
    private boolean steerTowardTarget(LivingEntity target) {

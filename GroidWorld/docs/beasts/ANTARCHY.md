@@ -364,7 +364,7 @@ is overridden to count each blow's real health loss to the box it landed on (bod
 Tested in game (broken wing and head on both, 0 exceptions); not seen: the grounding of a flying King in a fight, the locked head against a live target.
 Not done: wound textures, per-part loot, a Hunt stance meter for the royals.
 
-### King and Queen: lag, standing still, wings, messages (0.334.0)
+### King and Queen: lag, standing still, wings, messages (0.337.0)
 
 Reported: the King lags the server, stands still, never flaps, and the royals print messages. Found and fixed:
 - **Lag**: their box is 28 x 15 blocks, so every `Entity.move` scanned thousands of blocks (jstack: all in `collideBoundingBox` / `checkInsideBlocks`); the
@@ -373,6 +373,12 @@ Reported: the King lags the server, stands still, never flaps, and the royals pr
 - **Standing still (King)**: his ground approach held him 18 to 23 blocks off and then stopped, so he only acted when a move's cooldown fired. He now
   closes to 8 blocks (13 under a Come No Closer decree) and keeps circling at a walk (`tickKingApproach`).
 - **Standing still (both, in the air)**: at their standoff `steerTowardTarget` stopped; they now orbit the target slowly and bob (direction flips every 10 s).
+- **Pinned by her own moves (Queen)**: steering only ran when no move held her body and her casts chain back to back, so she hung in place; her aerial casts also
+  keyed the wings, which stopped the beat dead in every attack. `driftWhileHeld` now keeps her drifting round the target while a move holds her, and the
+  casts (`twelve_hours_cast`, `rewind_mark`, `blink_out`, `blink_strike`, `hour_falls_cast`) no longer key the wings, so the flap carries on underneath.
+  Measured in game: moving 26 of 29 seconds, attacks included.
+- **Pinned by his own moves (King)**: any move on the body lane planted him, and at range his casts chain; now a cast from beyond 16 blocks keeps him walking in
+  (0.9 speed) and only a close blow plants him. Compiled, not re-measured (the display was lost before the re-run).
 - **Wings**: `walk_heavy`, `run` and `idle_combat` kept the wings folded and twitching; they now open and beat with the stride (`gen_king_anims.py`). The
   Queen's flying clips already flap when she is aggressive.
 - **Messages**: every action-bar line and title the King sent (decree countdown, obeyed, violated, "takes your shot", boundary warning, phase titles) is

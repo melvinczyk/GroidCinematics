@@ -1345,6 +1345,18 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
     */
    private void tickKingApproach(LivingEntity target, boolean closeQuarters) {
       if (this.attackScheduler.laneBusy(RoyalAttackLane.BODY)) {
+         // GROID (0.334): a cast from range no longer roots him: he keeps walking in while it plays, and only plants for a blow at close range or a move
+         // that drives his body itself.
+         double far = this.brain.read.distance();
+         if (far > (closeQuarters ? 13.0D : 8.0D) + 8.0D && !this.brain.holdsBody()) {
+            Vec3 toward = target.position().subtract(this.position()).multiply(1.0D, 0.0D, 1.0D);
+            if (toward.lengthSqr() > 1.0E-4D) {
+               Vec3 spot = this.position().add(toward.normalize().scale(6.0D));
+               Vec3 waypoint = this.kingGroundPoint(spot.x, spot.z, target);
+               this.getMoveControl().setWantedPosition(waypoint.x, waypoint.y, waypoint.z, 0.9D);
+               return;
+            }
+         }
          this.getNavigation().stop();
          this.getMoveControl().setWantedPosition(this.getX(), this.getY(), this.getZ(), 0.0D);
          return;
