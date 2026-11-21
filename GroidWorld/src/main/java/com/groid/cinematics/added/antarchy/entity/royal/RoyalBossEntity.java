@@ -710,6 +710,37 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
       }
    }
 
+   /**
+    * GROID: the royals' box is 28 x 15 blocks, so vanilla's {@code Entity.move} scanned thousands of blocks for collisions several times a tick: the server
+    * ran up to 15 seconds behind with a King in the world (profiled with jstack: all in collideBoundingBox / checkInsideBlocks). They already smash whatever
+    * they are inside ({@link RoyalBlockDestruction}), so their own movement is collisionless: it follows {@link #groundYBelow} for the floor and nothing else.
+    */
+   @Override
+   public void move(net.minecraft.world.entity.MoverType type, Vec3 delta) {
+      if (type != net.minecraft.world.entity.MoverType.SELF || this.level().isClientSide || this.isRemoved() || this.noPhysics) {
+         super.move(type, delta);
+         return;
+      }
+      double nx = this.getX() + delta.x;
+      double nz = this.getZ() + delta.z;
+      double ny = this.getY() + delta.y;
+      double floor = this.groundYBelow(nx, nz, this.getY() + 0.5D);
+      boolean landed = ny <= floor + 1.0E-3D && delta.y <= 0.0D;
+      if (ny < floor) {
+         ny = floor;
+      }
+      this.setPos(nx, ny, nz);
+      this.setOnGround(landed);
+      this.horizontalCollision = false;
+      this.verticalCollision = false;
+      this.verticalCollisionBelow = landed;
+      Vec3 m = this.getDeltaMovement();
+      if (landed && m.y < 0.0D) {
+         this.setDeltaMovement(m.x, 0.0D, m.z);
+      }
+      this.fallDistance = 0.0F;
+   }
+
    public void travel(Vec3 travelVector) {
       if (this.isRoyalFlying() && this.isEffectiveAi()) {
          this.moveRelative(this.getSpeed(), travelVector);
@@ -1236,7 +1267,13 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
             this.aerialCombatAnchorTicks = 0;
             boolean closeVertically = Math.abs(wantedY - this.getY()) <= 2.5D;
             if (atStandoff && closeVertically) {
-               this.getNavigation().stop();
+               // GROID (0.334): at her standoff she did nothing but hover on the spot between moves. Now she drifts round the target on a slow orbit
+               // (the direction flips every ten seconds) and rises and sinks a little, so the royals in the air are never still.
+               double turn = ((this.tickCount / 200) % 2 == 0 ? 1.0D : -1.0D) * 0.35D;
+               double cos = Math.cos(turn), sin = Math.sin(turn);
+               Vec3 around = new Vec3(awayFromTarget.x * cos - awayFromTarget.z * sin, 0.0D, awayFromTarget.x * sin + awayFromTarget.z * cos);
+               Vec3 spot = target.position().add(around.scale(standoff));
+               this.getMoveControl().setWantedPosition(spot.x, wantedY + 1.5D * Math.sin(this.tickCount / 30.0D), spot.z, 0.55D);
             } else {
                this.getMoveControl().setWantedPosition(wanted.x, wantedY, wanted.z, approachSpeed);
             }

@@ -358,9 +358,22 @@ is overridden to count each blow's real health loss to the box it landed on (bod
 (heads 6-7%, wings 7%, body 30% and never breaks); a box is fresh, hurt (25%), wounded (60%) or broken; a part left alone for 6 s mends 0.1% of its pool a tick.
 - **Broken head**: its attack lane is locked for 40 s (`RoyalAttackScheduler.lock`), its running attack cancelled.
 - **Broken wing**: a flier is grounded and cannot take off again (`setRoyalFlying` refuses) and is 35% slower, for 40 s.
-- Either: a blast of ichor (gold for the King, violet for the Queen), a heavy flinch (`flinch_heavy`), a 2.5 s opening (`groid$expose`: 1.5x damage) and an
-  action-bar message to nearby players. A broken part mends after 40 s but comes back wounded (35%). Saved in NBT.
+- Either: a blast of ichor (gold for the King, violet for the Queen), a heavy flinch (`flinch_heavy`) and a 2.5 s opening (`groid$expose`: 1.5x damage). A broken part mends after 40 s but comes back wounded (35%). Saved in NBT.
 - Blood is server particles (no wound texture: `HuntWounds` needs `BeastParts` zones, which the royals do not have). Dev: `/groid antarchy wounds` prints the
   boxes, `/groid antarchy wound <part> <health>` lands a blow on one.
 Tested in game (broken wing and head on both, 0 exceptions); not seen: the grounding of a flying King in a fight, the locked head against a live target.
 Not done: wound textures, per-part loot, a Hunt stance meter for the royals.
+
+### King and Queen: lag, standing still, wings, messages (0.334.0)
+
+Reported: the King lags the server, stands still, never flaps, and the royals print messages. Found and fixed:
+- **Lag**: their box is 28 x 15 blocks, so every `Entity.move` scanned thousands of blocks (jstack: all in `collideBoundingBox` / `checkInsideBlocks`); the
+  server ran up to 15 s behind. `RoyalBossEntity.move` is now collisionless with a ground snap (`groundYBelow`); they already smash what they are inside.
+  Now 0 "can't keep up" in a 90 s fight.
+- **Standing still (King)**: his ground approach held him 18 to 23 blocks off and then stopped, so he only acted when a move's cooldown fired. He now
+  closes to 8 blocks (13 under a Come No Closer decree) and keeps circling at a walk (`tickKingApproach`).
+- **Standing still (both, in the air)**: at their standoff `steerTowardTarget` stopped; they now orbit the target slowly and bob (direction flips every 10 s).
+- **Wings**: `walk_heavy`, `run` and `idle_combat` kept the wings folded and twitching; they now open and beat with the stride (`gen_king_anims.py`). The
+  Queen's flying clips already flap when she is aggressive.
+- **Messages**: every action-bar line and title the King sent (decree countdown, obeyed, violated, "takes your shot", boundary warning, phase titles) is
+  gone; the sounds stay. Nothing was ever sent to the chat itself.
