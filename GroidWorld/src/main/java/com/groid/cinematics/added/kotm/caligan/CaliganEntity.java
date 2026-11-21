@@ -73,6 +73,8 @@ public class CaliganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("quake", "g_quake", 0, 14, 7, 220, new double[] {0.5, 1.28, 2.06}, "saw_burst", true, 1.0F, KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(combo("sawblender", "g_sawblender", 0, 11, 6, 200, new double[] {0.5, 1.28, 2.06, 3.14}, null, false, 0.9F, KotmBeast.CROWD));
         a.add(breath("arc_cutter", 14, 60, 7, 240, 30, 50, 1.2F, 2.2F, 3.0F));
         a.add(Attack.ranged("sawstorm", 3, 14, 4, 300, 48, this::sawstorm).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("scrapnel", 3, 12, 3, 300, 36, this::scrapnel).tag(KotmBeast.CROWD));

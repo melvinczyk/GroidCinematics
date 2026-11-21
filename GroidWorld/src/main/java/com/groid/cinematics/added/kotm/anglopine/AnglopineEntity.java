@@ -85,6 +85,8 @@ public class AnglopineEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("quake", "g_quake", 0, 14, 7, 220, new double[] {0.5, 1.28, 2.06}, "quill_burst", true, 1.0F, KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(combo("bristle_rush", "g_bristle_rush", 0, 12, 6, 200, new double[] {0.5, 1.28, 2.36}, null, false, 1.0F, KotmBeast.PUNISH));
         a.add(breath("spine_ray", 14, 60, 7, 260, 34, 52, 1.5F, 2.0F, 2.2F));
         a.add(Attack.ranged("quillstorm", 5, 24, 3, 380, 76, this::quillstorm).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("spiral", 3, 14, 4, 280, 48, this::spiral).tag(KotmBeast.CROWD));
