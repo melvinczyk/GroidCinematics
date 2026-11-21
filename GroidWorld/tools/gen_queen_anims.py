@@ -666,6 +666,9 @@ def death_eclipse(rig):
     return c
 
 
+KEEP_FLAPPING = ('twelve_hours_cast', 'rewind_mark', 'blink_out', 'blink_strike', 'hour_falls_cast')
+
+
 def main():
     d = json.load(open(ANIM))
     A = d['animations']
@@ -675,6 +678,12 @@ def main():
         if only and name not in only:
             continue
         A[name] = f(air if is_air else ground).build()
+    # 0.334: her aerial casts keyed the wings, so the beat stopped dead in every attack and her flight "broke up". These leave the wing bones to the
+    # locomotion clip underneath (fly / glide), which keeps beating; the casts stay body, neck, head and tail.
+    for name in KEEP_FLAPPING:
+        if name in A and (not only or name in only):
+            for bone in [b for b in A[name]['bones'] if b.startswith(('L_wing', 'R_wing'))]:
+                del A[name]['bones'][bone]
     json.dump(d, open(ANIM, 'w'), separators=(',', ':'))
     print(len(OWN), 'clips:', ' '.join(n for n, _, _ in OWN))
 

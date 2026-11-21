@@ -54,6 +54,7 @@ minecraft {
                 if (project.hasProperty('delvetheme')) property 'groidcine.delvetheme', project.property('delvetheme').toString()  // and of which set
                 if (project.hasProperty('fightlog')) property 'groidcine.fightlog', 'true'  // every move our foes start, in the log
                 if (project.hasProperty('delvetier')) property 'groidcine.delvetier', project.property('delvetier').toString()  // delveboss: which orb (esoteric for a headliner)
+                if (project.hasProperty('delvefloor')) property 'groidcine.delvefloor', project.property('delvefloor').toString()  // dev: the first floor of a run is this one (5 = the keeper's)
                 if (project.hasProperty('duelnew')) property 'groidcine.duelnew', project.property('duelnew').toString()     // -Pautoshot=duelnew: which bosses (names, comma separated)
                 if (project.hasProperty('foesmatch')) property 'groidcine.foesmatch', project.property('foesmatch').toString()     // -Pautoshot=delvefoes: only foes matching this
                 if (project.hasProperty('densonly')) property 'groidcine.densonly', project.property('densonly').toString()     // -Pautoshot=dens: which dens (names, comma separated)

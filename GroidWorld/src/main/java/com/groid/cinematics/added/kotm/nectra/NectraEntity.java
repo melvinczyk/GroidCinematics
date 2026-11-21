@@ -84,6 +84,8 @@ public class NectraEntity extends KotmBeast {
 
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("barrage", "g_barrage", 0, 12, 6, 200, new double[] {0.45, 1.23, 1.81, 2.89}, "swarm_burst", false, 0.9F, KotmBeast.CROWD));
+        a.add(combo("hive_crush", "g_hive_crush", 0, 10, 6, 200, new double[] {0.25, 1.53}, null, false, 1.1F, KotmBeast.PUNISH));
         a.add(breath("hive_ray", 14, 70, 7, 260, 30, 56, 1.4F, 2.0F, 2.8F));
         a.add(Attack.ranged("swarm", 3, 16, 4, 300, 54, this::swarm).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("decree", 6, 20, 3, 360, 44, this::decree).tag(KotmBeast.CROWD));

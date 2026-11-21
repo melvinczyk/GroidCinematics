@@ -76,6 +76,8 @@ public class TitanoserpantEntity extends KotmBeast {
 
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("maul_combo", "g_maul", 0, 11, 6, 200, new double[] {0.5, 1.28, 2.06, 3.04}, "coil_burst", false, 1.0F, KotmBeast.PUNISH));
+        a.add(combo("crush_coil", "g_crush_coil", 0, 10, 5, 260, new double[] {2.6}, null, false, 1.4F, KotmBeast.GUARD));
         a.add(breath("venom_jet", 14, 60, 7, 260, 30, 56, 1.5F, 2.0F, 2.4F));
         a.add(Attack.ranged("constrict", 4, 18, 4, 340, 76, this::constrict).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("whiplash", 3, 14, 4, 300, 52, this::whiplash).tag(KotmBeast.CROWD));

@@ -79,11 +79,11 @@ class DescentTest {
     }
 
     @Test
-    void shortDungeonsStopAtDescentTwo() {
+    void everyDungeonReachesDescentThree() {
         List<Descents.Node> t = tree();
         Remembrance.Record r = new Remembrance.Record();
         Descents.unlock(t, r, "dwemer", 3);
-        assertEquals(2, Descents.highest(t, r, "dwemer"), "Dwemer waits for its room audit (6.3)");
+        assertEquals(3, Descents.highest(t, r, "dwemer"), "Dwemer has its keeper (the Boiler Hall)");
         assertEquals(4, Descents.floors(Descents.node(t, "dwemer"), 2));
         assertEquals(5, Descents.floors(null, 3), "no table: the default");
     }

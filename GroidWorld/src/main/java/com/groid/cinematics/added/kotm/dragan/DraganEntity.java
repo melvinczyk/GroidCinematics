@@ -86,6 +86,8 @@ public class DraganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("quake", "g_quake", 0, 14, 7, 220, new double[] {0.5, 1.28, 2.06}, "guillotine_burst", true, 1.0F, KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(combo("bladedance", "g_bladedance", 0, 10, 6, 200, new double[] {0.4, 1.13, 1.86, 2.59}, null, false, 0.9F, KotmBeast.GUARD));
         a.add(breath("saber_beam", 14, 70, 7, 240, 28, 50, 1.3F, 2.2F, 3.0F));
         a.add(Attack.ranged("tempest", 3, 10, 4, 260, 46, this::tempest).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("execution", 4, 14, 3, 340, 42, this::execution).tag(KotmBeast.PUNISH));

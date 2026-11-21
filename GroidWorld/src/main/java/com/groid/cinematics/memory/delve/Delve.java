@@ -125,7 +125,7 @@ public final class Delve {
 
     private final List<Wander> wanderers = new ArrayList<>();
 
-    private int floorNo, clearedHere, fragments, age, hold, rerolls, pedCooldown, groups;
+    private int floorNo = Math.max(0, Integer.getInteger("groidcine.delvefloor", 1) - 1), clearedHere, fragments, age, hold, rerolls, pedCooldown, groups;
     private boolean broken;                      // the boss could not be made: the run is called off
     private boolean gateOpen;                    // this floor's way to the guardian has been opened
     private State state = State.ROAM;
@@ -2990,9 +2990,40 @@ public final class Delve {
     }
 
     private CineNetwork.DelveHud lastHud;
+    private CineNetwork.DelveMap lastMap;
+
+    /** The floor's map as the player has seen it: only rooms already entered, with their doorways (the rest stays hidden). */
+    private CineNetwork.DelveMap mapView() {
+        int x0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
+        List<CineNetwork.MapRoom> rooms = new ArrayList<>();
+        for (Floor.Chamber c : floor.rooms) {
+            var b = c.box();
+            x0 = Math.min(x0, b.minX());
+            z0 = Math.min(z0, b.minZ());
+            x1 = Math.max(x1, b.maxX());
+            z1 = Math.max(z1, b.maxZ());
+            if (!c.visited) continue;
+            List<Integer> doors = new ArrayList<>();
+            for (int d = 0; d < c.at.shape.conns().size(); d++) {
+                if (c.at.link[d] < 0) continue;
+                BlockPos q = c.at.door(d);
+                doors.add(q.getX());
+                doors.add(q.getZ());
+                doors.add(floor.rooms.get(c.at.link[d]).visited ? 1 : 0);
+            }
+            boolean boss = c.kind == RoomKind.BOSS || c.kind == RoomKind.GUARDIAN || c.kind == RoomKind.MINIBOSS || c.kind == RoomKind.NEMESIS;
+            rooms.add(new CineNetwork.MapRoom(b.minX(), b.minZ(), b.maxX(), b.maxZ(), c.cleared, boss, doors));
+        }
+        return rooms.isEmpty() ? new CineNetwork.DelveMap(0, 0, 0, 0, rooms) : new CineNetwork.DelveMap(x0, z0, x1, z1, rooms);
+    }
 
     /** The HUD's numbers to the player (when they change); {@code on} false takes it down. */
     private void hud(ServerPlayer p, boolean on) {
+        CineNetwork.DelveMap mp = on && floor != null ? mapView() : new CineNetwork.DelveMap(0, 0, 0, 0, List.of());
+        if (!mp.equals(lastMap)) {
+            lastMap = mp;
+            CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), mp);
+        }
         CineNetwork.DelveHud m;
         if (!on || floor == null) m = new CineNetwork.DelveHud(false, "", "", "", 0, 0, 0, 0, 0, 0, 0, 0, 0, false, false, "");
         else {

@@ -227,6 +227,11 @@ public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics
       return 0.72D;
    }
 
+   @Override
+   protected boolean driftWhileHeld() {
+      return this.queenLandingStage == QueenEntity.QueenLandingStage.AERIAL && this.brain != null && this.brain.holdsBody();
+   }
+
    protected boolean managesOwnCombatLocomotion() {
       return true;
    }
