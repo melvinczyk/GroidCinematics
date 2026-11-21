@@ -707,7 +707,47 @@ public class KingGumborahEntity extends Monster {
       }
    }
 
+   // GROID calamity redo: mass. A footfall every stride walked on the ground (as KotmBeast.footfall): shake scaled to its size, dirt and dust under the foot, a heavy thud, anyone under the foot struck once.
+   private double strideAcc;
+   private int footSide = 1;
+   private net.minecraft.world.phys.Vec3 stepWas;
+   private final java.util.Map<Integer, Integer> stompedAt = new java.util.HashMap<>();
+
+   private void footfall() {
+      net.minecraft.world.phys.Vec3 p = this.position();
+      net.minecraft.world.phys.Vec3 was = this.stepWas;
+      this.stepWas = p;
+      if (was == null || !this.onGround() || this.isFlying() || !this.isAlive() || !(this.level() instanceof ServerLevel s)) return;
+      double d = Math.sqrt((p.x - was.x) * (p.x - was.x) + (p.z - was.z) * (p.z - was.z));
+      if (d > 3 || d < 0.03) return;
+      this.strideAcc += d;
+      double w = this.getBbWidth();
+      if (this.strideAcc < Mth.clamp(w * 0.9, 2.5, 7.0)) return;
+      this.strideAcc = 0;
+      this.footSide = -this.footSide;
+      float yaw = this.getYRot() * Mth.DEG_TO_RAD;
+      net.minecraft.world.phys.Vec3 fwd = new net.minecraft.world.phys.Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+      net.minecraft.world.phys.Vec3 foot = p.add(fwd.scale(w * 0.3)).add(new net.minecraft.world.phys.Vec3(-fwd.z, 0, fwd.x).scale(this.footSide * w * 0.22));
+      com.groid.cinematics.added.kotm.fx.KotmFx.shake(s, foot, 14 + (float) w * 3F, (float) Mth.clamp(0.12 + w * 0.045, 0.2, 0.75), 6);
+      var block = com.groid.cinematics.added.kotm.fx.KotmFx.ground(this.level(), foot);
+      s.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, block), foot.x, foot.y + 0.15, foot.z, 10 + (int) (w * 3), w * 0.28, 0.08, w * 0.28, 0.12);
+      s.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, foot.x, foot.y + 0.2, foot.z, 4 + (int) w, w * 0.3, 0.05, w * 0.3, 0.04);
+      float pitch = Mth.clamp(0.75F - (float) w * 0.05F + this.random.nextFloat() * 0.1F, 0.35F, 0.8F);
+      this.level().playSound(null, foot.x, foot.y, foot.z, SoundEvents.WARDEN_STEP, SoundSource.HOSTILE, 2.5F, pitch);
+      this.level().playSound(null, foot.x, foot.y, foot.z, SoundEvents.IRON_GOLEM_STEP, SoundSource.HOSTILE, 2F, pitch * 0.7F);
+      for (LivingEntity v : s.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(foot, foot).inflate(1.5 + w * 0.2), e -> e != this && e.isAlive() && !untouchable(e))) {
+         if (Math.abs(v.getY() - foot.y) < 2.2 && this.tickCount - this.stompedAt.getOrDefault(v.getId(), -999) > 80) {
+            this.stompedAt.put(v.getId(), this.tickCount);
+            v.hurt(this.damageSources().mobAttack(this), 10.0F);
+            net.minecraft.world.phys.Vec3 o = v.position().subtract(foot).multiply(1, 0, 1).normalize();
+            v.setDeltaMovement(o.x * 0.9, 0.5, o.z * 0.9);
+            v.hurtMarked = true;
+         }
+      }
+   }
+
    private void serverTick() {
+      this.footfall();
       EagleDrop.tick(this);
       ServerLevel var1 = (ServerLevel)this.level();
 
