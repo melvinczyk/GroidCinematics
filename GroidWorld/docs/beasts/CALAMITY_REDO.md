@@ -140,3 +140,12 @@ Still open (needs owner sign-off per the preview-first rules, one calamity at a 
 per-beast AI audit (the survey above), the shared `KotmFx` wave/ring/crater look.
 
 Harness note: in a fresh worktree `libs/` must be a symlink to the main checkout's, `GroidWorld/run/logs/` must exist, and `GROID_AGENT_PORT=25599` is needed when other sessions have clients up.
+
+## Vissiyah: animations, attacks, AI (0.333.0, 2026-11-20)
+
+**Owner: no redesign of models or textures** (a 3dixel redesign preview was rejected): only animations, AI and attacks. The "redo models/textures" rule in the section above is withdrawn.
+
+- Clips (`tools/vissiyah_fk.py`, plain keyframes on her own bones, adds `g_*` only): `g_lava_beam` (brace low, head thrown back, jaw open, trembling hold), `g_nova_beam`, `g_titan_stomp` (leg hauled up, driven down at 0.7 s and 1.5 s), `g_ember_rain` (rears, four wing beats, slams down).
+- Moves: `nova_beam` (a beam that sweeps a full circle round her while she turns), `titan_stomp` (two stamps, each a crushing blow and a ring of pyre bursts), `ember_rain` (16 marked bursts that land where the quarry stands now). `lava_beam` uses its own clip.
+- AI: **she no longer backs away.** The retreat under 9 blocks, the 16-block engage reach and the circling strafe I first added made her orbit the player at a radius (owner caught it). Now `artillery()` is false and she walks in to 7 blocks, uses beams from range and stomps/blows up close. Measured: closes from 50 blocks to melee in about 10 s.
+- Wing flare signs in the clips (`left_wing z -`, `right_wing z +`) are taken from `k_breath`; check them by eye.

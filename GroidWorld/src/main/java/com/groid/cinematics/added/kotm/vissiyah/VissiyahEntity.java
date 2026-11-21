@@ -69,6 +69,10 @@ public class VissiyahEntity extends KotmBeast {
         moves.put("firestorm", () -> { LivingEntity t = getTarget(); if (t != null) firestorm(t); });
         moves.put("wingstorm", () -> { LivingEntity t = getTarget(); if (t != null) wingstorm(t); });
         moves.put("pyre_snatch", () -> { LivingEntity t = getTarget(); if (t != null) pyreSnatch(t); });
+        moves.put("nova_beam", () -> { LivingEntity t = getTarget(); if (t != null) novaBeam(t); });
+        moves.put("titan_stomp", () -> { LivingEntity t = getTarget(); if (t != null) titanStomp(t); });
+        moves.put("ember_rain", () -> { LivingEntity t = getTarget(); if (t != null) emberRain(t); });
+        moves.put("lava_beam", () -> { LivingEntity t = getTarget(); if (t != null) lavaBeam(t); });
         moves.put("roar", this::roar);
     }
 
@@ -84,6 +88,9 @@ public class VissiyahEntity extends KotmBeast {
         // CALAMITY_REDO.md: she is artillery, not a brawler: lava beams, walking fire bursts, the cyclone and the air, with her body only as an answer to a hugger
         a.add(Attack.ranged("lava_beam", 12, 70, 6, 150, 84, this::lavaBeam));
         a.add(Attack.ranged("firestorm", 6, 50, 6, 200, 50, this::firestorm).tag(KotmBeast.CROWD));
+        a.add(Attack.ranged("nova_beam", 0, 34, 5, 520, 112, this::novaBeam).tag(KotmBeast.CROWD | KotmBeast.GUARD));
+        a.add(Attack.ranged("titan_stomp", 0, 15, 7, 150, 56, this::titanStomp).tag(KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(Attack.ranged("ember_rain", 8, 55, 6, 300, 78, this::emberRain).tag(KotmBeast.ANTI_AIR));
         a.add(Attack.ranged("wingstorm", 0, 40, 4, 320, 50, this::wingstorm).tag(KotmBeast.CROWD | KotmBeast.GUARD));
         a.add(blow("wing_slam", 4, 80, wingSlam()).when(t -> Math.abs(bearing(t)) < 80).tag(KotmBeast.CROWD | KotmBeast.GUARD));
         a.add(blow("tail_right", 5, 40, tailSweep(1)).when(t -> bearing(t) > 70).tag(KotmBeast.CROWD));
@@ -99,12 +106,12 @@ public class VissiyahEntity extends KotmBeast {
 
     @Override
     protected double engageReach() {
-        return 16.0;
+        return 7.0;
     }
 
     @Override
     protected boolean artillery() {
-        return true;
+        return false;
     }
 
     private float base() {
@@ -554,13 +561,6 @@ public class VissiyahEntity extends KotmBeast {
 
     @Override
     protected void combatTick(LivingEntity target) {
-        if (target != null && target.isAlive() && !isActing() && !isRooted() && tickCount % 8 == 0 && distanceTo(target) < 9 && run == 0) {
-            Vec3 away = position().subtract(target.position()).multiply(1, 0, 1);       // she gives ground to fight from range
-            if (away.lengthSqr() > 1.0E-4) {
-                Vec3 to = position().add(away.normalize().scale(14));
-                getNavigation().moveTo(to.x, getY(), to.z, 1.6);
-            }
-        }
         if (tickCount % 10 == 0 && level().getFluidState(blockPosition()).isEmpty()) carve(4, 11, 3.0F);
         if (run >= 10) snatchTick(target != null && target.isAlive() ? target : null);
         else if (run != 0) runTick(target != null && target.isAlive() ? target : null);
@@ -610,8 +610,8 @@ public class VissiyahEntity extends KotmBeast {
     /** Lava Beam: she rears, her throat glows, and a beam of concentrated lava sweeps after the target for four seconds (it turns slowly: strafe it). */
     private void lavaBeam(LivingEntity t) {
         faceNow(t);
-        play("g_firestorm", 84);
-        root(84);
+        play("g_lava_beam", 94);
+        root(92);
         after(6, () -> KotmFx.beam(this, getBbWidth() * 0.5 + 2, getBbHeight() * 0.62, 26, 70, 1.8F, 80F, base() * 2.2F, 2.2F, FxPalette.ORANGE));
     }
 
@@ -639,5 +639,41 @@ public class VissiyahEntity extends KotmBeast {
             KotmFx.shake((ServerLevel) level(), at, 24, 0.5F, 18);
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 4F, 0.5F);
         });
+    }
+
+    /** Nova Beam (g_nova_beam): wings spread, the light builds for 1.4 s, then the beam swings a full circle round her in 3.9 s (she turns with it). */
+    private void novaBeam(LivingEntity t) {
+        faceNow(t);
+        play("g_nova_beam", 110);
+        root(108);
+        KotmFx.shake(server(), position(), 50, 0.6F, 28);
+        after(6, () -> KotmFx.beam(this, getBbWidth() * 0.5 + 2, getBbHeight() * 0.62, 28, 106, 1.7F, 46F, base() * 1.5F, 2.2F, FxPalette.ORANGE).spinning(4.6F));
+    }
+
+    /** Titan Stomp (g_titan_stomp): right foot then left driven down at 14 and 30 ticks, each loosing a ring of pyre bursts and a crushing blow under her. */
+    private void titanStomp(LivingEntity t) {
+        faceNow(t);
+        play("g_titan_stomp", 54);
+        root(52);
+        after(14, () -> { KotmSig.slam(this, position(), 7, 30, "blast", 1.3F, 1.8, 0.9); KotmSig.ring(this, 8, 7, 0, 1, "pyre_burst", 0.9F, 2.6, 24); });
+        after(30, () -> { KotmSig.slam(this, position(), 9, 34, "blast", 1.6F, 2.0, 1.0); KotmSig.ring(this, 12, 10, 0, 1, "pyre_burst", 1.1F, 3.0, 28); });
+    }
+
+    /** Ember Rain (g_ember_rain): she beats her wings and fire falls on her quarry, each burst marked then landing where it stands NOW (sixteen, one every three ticks). */
+    private void emberRain(LivingEntity t) {
+        faceNow(t);
+        play("g_ember_rain", 76);
+        root(74);
+        for (int i = 0; i < 16; i++) {
+            int mark = 18 + i * 3;
+            after(mark, () -> {
+                if (!t.isAlive()) return;
+                double a = random.nextDouble() * Math.PI * 2, d = random.nextDouble() * 7;
+                Vec3 p = lead(t, 16).add(Math.cos(a) * d, 0, Math.sin(a) * d);
+                Vec3 g = new Vec3(p.x, KotmFx.groundY(level(), p.x, p.y + 3, p.z), p.z);
+                KotmFx.ring(this, g, 2.6, 14, palette());
+                after(14, () -> KotmSig.slam(this, g, 2.8, 22, "pyre_burst", 1.0F, 0.6, 0.9));
+            });
+        }
     }
 }
