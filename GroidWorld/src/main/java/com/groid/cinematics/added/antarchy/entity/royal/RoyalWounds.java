@@ -90,8 +90,6 @@ public final class RoyalWounds {
         }
         boss.groid$expose(50);
         boss.triggerAnim("brain_action", "flinch_heavy");
-        Component msg = Component.literal(label(part) + " broken");
-        for (ServerPlayer p : level.players()) if (p.distanceToSqr(boss) < 70 * 70) p.displayClientMessage(msg, true);
     }
 
     private static String label(int part) {

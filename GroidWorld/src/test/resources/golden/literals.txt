@@ -372,7 +372,6 @@
 1	 boss(es) within 
 1	 boss(es), 
 1	 box 
-1	 broken
 1	 bytes
 2	 called 
 1	 cannot be harmed by mortals
@@ -7069,9 +7068,6 @@
 1	The Immortal: the Ward Wakes (right-clicked awake, a re-formed one included), the Land Held (stage two), the Land Taken (death).
 1	The Infinity Golem rises.
 1	The King Stirs: now and then the whole Nether shakes and ash falls. Atmosphere only.
-1	The King chooses your target.
-1	The King seals your inventory.
-1	The King takes your shot.
 1	The Leviathan. Titan of the Abyss. Scylla sealed it, with Helvar's help, and paid with her soul.
 1	The Leviathan: the Awakening (an Abyssal Sacrifice on an Altar of Abyss, or it joining the world).
 1	The Lord of Gehinnom
@@ -11611,7 +11607,6 @@
 1	bos
 74	boss
 1	boss progress
-1	boss.antarchy.king.boundary_warning
 1	boss.antarchy.king.phase_three
 1	boss.antarchy.king.phase_two
 1	boss.starmech.
@@ -13356,13 +13351,10 @@
 1	decree.antarchy.hands_off_the_crown
 1	decree.antarchy.kneel
 1	decree.antarchy.no_respite
-1	decree.antarchy.obeyed
 1	decree.antarchy.show_no_mercy
 1	decree.antarchy.stand_tall
 1	decree.antarchy.stand_your_ground
 1	decree.antarchy.the_sky_is_mine
-1	decree.antarchy.violated
-1	decree.antarchy.violated.subtitle
 1	decree_proclamation
 1	deed_here_close
 1	deed_here_death
