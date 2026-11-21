@@ -351,7 +351,7 @@ health or more: the King rears with three heads roaring and crashes down, the Qu
 `QueenKit.hurt` pick them by bearing and size; both are in the entities' `PLAYED` lists. In Blockbench and in game (a 20 and a 400 damage hit, 0 exceptions;
 the clip choice itself was not logged). Still not done: Hunt parts and wounds for the two (they keep their multipart boxes).
 
-### King and Queen: wounds (2026-11-20, 0.331.0)
+### King and Queen: wounds (2026-11-20, 0.333.0)
 
 `RoyalWounds` (beside `RoyalBossEntity`) gives the two the Hunt's idea without its engine (their multipart boxes and brains stay): `anthology$hurtMultipartPart`
 is overridden to count each blow's real health loss to the box it landed on (body, left/centre/right head, left/right wing). Pools are shares of max health
