@@ -16735,6 +16735,7 @@
 8	groidcine.autoshot
 1	groidcine.autoshotgui
 5	groidcine.debug
+1	groidcine.delvefloor
 1	groidcine.delvesteps
 3	groidcine.delvetheme
 1	groidcine.delvetier

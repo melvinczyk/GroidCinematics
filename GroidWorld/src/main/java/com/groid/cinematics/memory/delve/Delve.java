@@ -125,7 +125,7 @@ public final class Delve {
 
     private final List<Wander> wanderers = new ArrayList<>();
 
-    private int floorNo, clearedHere, fragments, age, hold, rerolls, pedCooldown, groups;
+    private int floorNo = Math.max(0, Integer.getInteger("groidcine.delvefloor", 1) - 1), clearedHere, fragments, age, hold, rerolls, pedCooldown, groups;
     private boolean broken;                      // the boss could not be made: the run is called off
     private boolean gateOpen;                    // this floor's way to the guardian has been opened
     private State state = State.ROAM;
