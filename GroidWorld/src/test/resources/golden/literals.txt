@@ -22362,7 +22362,7 @@
 1	orange_fire_floor_torch
 1	orange_fire_wall_torch
 1	orange_tulip
-10	orb
+12	orb
 1	orbBossAncient
 1	orbBossArtifact
 1	orbBossMythic
@@ -25221,7 +25221,7 @@
 1	soul_wisp
 3	soul_zombie
 2	soulfire
-10	souls
+8	souls
 2	soulslike
 6	soulslike/
 1	soulslike/melkors_keep
