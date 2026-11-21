@@ -147,6 +147,11 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    // GROID: the overhaul (docs/beasts/ANTARCHY.md): he comes down to fight on foot within seconds (was 20 s), and his brain picks his body moves
    private int groundAssaultCooldownTicks = 80;
    final KingBrain brain = new KingBrain(this);
+
+   @Override
+   protected void groid$expose(int ticks) {
+      this.brain.expose(ticks);
+   }
    private KingEntity.KingLandingStage kingLandingStage = KingEntity.KingLandingStage.AERIAL;
    private int kingLandingStageTicks;
    private @Nullable Vec3 kingLandingWaypoint;

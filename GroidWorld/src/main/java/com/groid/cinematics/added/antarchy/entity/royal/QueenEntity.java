@@ -79,6 +79,11 @@ import org.joml.Vector3f;
 public class QueenEntity extends RoyalBossEntity implements com.groid.cinematics.added.antarchy.brain.BrainBoss {
    // GROID: the overhaul (docs/beasts/ANTARCHY.md): her own mind and moves
    final QueenBrain brain = new QueenBrain(this);
+
+   @Override
+   protected void groid$expose(int ticks) {
+      this.brain.expose(ticks);
+   }
    private static final EntityDataAccessor<Boolean> QUEEN_MUSIC_ACTIVE = SynchedEntityData.defineId(QueenEntity.class, EntityDataSerializers.BOOLEAN);
    private static final ResourceLocation ACCEL_SPEED_ID = AntarchyPort.id("queen_royal_acceleration_speed");
    private static final ResourceLocation ACCEL_FLY_ID = AntarchyPort.id("queen_royal_acceleration_fly");

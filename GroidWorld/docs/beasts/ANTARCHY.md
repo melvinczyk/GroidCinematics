@@ -350,3 +350,17 @@ they stay. Added: `flinch_rear` (struck from behind: lurch forward, heads flung 
 health or more: the King rears with three heads roaring and crashes down, the Queen is flung and rolled onto a wing and catches the air). `KingKit.flinch` and
 `QueenKit.hurt` pick them by bearing and size; both are in the entities' `PLAYED` lists. In Blockbench and in game (a 20 and a 400 damage hit, 0 exceptions;
 the clip choice itself was not logged). Still not done: Hunt parts and wounds for the two (they keep their multipart boxes).
+
+### King and Queen: wounds (2026-11-20, 0.333.0)
+
+`RoyalWounds` (beside `RoyalBossEntity`) gives the two the Hunt's idea without its engine (their multipart boxes and brains stay): `anthology$hurtMultipartPart`
+is overridden to count each blow's real health loss to the box it landed on (body, left/centre/right head, left/right wing). Pools are shares of max health
+(heads 6-7%, wings 7%, body 30% and never breaks); a box is fresh, hurt (25%), wounded (60%) or broken; a part left alone for 6 s mends 0.1% of its pool a tick.
+- **Broken head**: its attack lane is locked for 40 s (`RoyalAttackScheduler.lock`), its running attack cancelled.
+- **Broken wing**: a flier is grounded and cannot take off again (`setRoyalFlying` refuses) and is 35% slower, for 40 s.
+- Either: a blast of ichor (gold for the King, violet for the Queen), a heavy flinch (`flinch_heavy`), a 2.5 s opening (`groid$expose`: 1.5x damage) and an
+  action-bar message to nearby players. A broken part mends after 40 s but comes back wounded (35%). Saved in NBT.
+- Blood is server particles (no wound texture: `HuntWounds` needs `BeastParts` zones, which the royals do not have). Dev: `/groid antarchy wounds` prints the
+  boxes, `/groid antarchy wound <part> <health>` lands a blow on one.
+Tested in game (broken wing and head on both, 0 exceptions); not seen: the grounding of a flying King in a fight, the locked head against a live target.
+Not done: wound textures, per-part loot, a Hunt stance meter for the royals.

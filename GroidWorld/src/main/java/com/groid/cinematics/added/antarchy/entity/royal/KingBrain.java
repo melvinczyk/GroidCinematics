@@ -104,6 +104,8 @@ final class KingBrain {
 
     boolean exposed() { return exposed > 0; }
 
+    void expose(int ticks) { exposed = Math.max(exposed, ticks); }
+
     boolean charging() { return charging; }
 
     /** A move drives his body (the charge, the dive, Coronation): his own movement keeps off. */
