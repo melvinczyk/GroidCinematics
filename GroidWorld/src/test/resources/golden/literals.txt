@@ -533,6 +533,7 @@
 1	 is down. I blinked and missed it.
 1	 is down. Take a breath.
 1	 is down. You had 
+1	 is forming...
 1	 is giving you 
 1	 is here. Best one in the world, don't tell it I said so.
 1	 is in another dimension, 
@@ -7301,6 +7302,7 @@
 1	The way in
 1	The way is forming...
 1	The way is open. Right-click the altar again to take the orb back.
+1	The way to 
 1	The way would not form. Your orb is kept.
 1	The way would not open. Your orb is kept.
 1	The weight of their blows; everything they do is scaled by it over the default.
