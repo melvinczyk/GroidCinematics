@@ -86,6 +86,8 @@ public class KinghogEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("pound", "g_pound", 0, 14, 7, 220, new double[] {0.6, 1.1, 1.55, 2.2}, "lava_burst", true, 1.1F, KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(combo("tantrum", "g_tantrum", 0, 11, 6, 200, new double[] {0.5, 0.8, 1.1, 1.4, 1.7, 2.0}, "quake", false, 0.7F, KotmBeast.CROWD));
         a.add(Attack.melee("jab", 8, 7, 30, 13, this::jab).then("cross"));
         a.add(Attack.melee("cross", 9, 2, 50, 15, this::cross).then("overhand"));
         a.add(Attack.melee("overhand", 10, 3, 70, 36, this::overhand).tag(KotmBeast.PUNISH));
