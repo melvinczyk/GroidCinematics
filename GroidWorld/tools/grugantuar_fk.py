@@ -109,6 +109,27 @@ def attacks():
                            right_top_lid=[0, 0, 0], left_top_lid=[0, 0, 0], right_rail=[0, 0, 0], left_rail=[0, 0, 0]),
                          P(2.0, upper_body=8, head=2, left_arm=[-10, 0, 0], right_arm=[-10, 0, 0], left_arm_pos=[0, 0, 0], right_arm_pos=[0, 0, 0]))
     hit('g_enrage', 1.5)
+    # Hammerfall (2.8 s): the fists brought down one after the other, left, right, left, right (0.6, 1.1, 1.6, 2.1 s), the body driving into each.
+    q = []
+    for i in range(4):
+        L = i % 2 == 0
+        a, b = ('left_arm', 'right_arm') if L else ('right_arm', 'left_arm')
+        t = 0.6 + 0.5 * i
+        q += [P(t - 0.25, **{a: -128, b: -20, 'upper_body': -10, 'head': -8}),
+              P(t, True, **{a: -38, b: -20, 'upper_body': 28 + 4 * i, 'head': 12, a + '_pos': [0, -4.9, -2.9]}),
+              P(t + 0.15, **{a + '_pos': [0, 0, 0]})]
+    c['g_hammerfall'] = clip(2.9, *q)
+    hit('g_hammerfall', 0.6, 1.1, 1.6, 2.1)
+    # Iron March (3.0 s): five stamps, right, left, right, left, right (0.5, 0.95, 1.4, 1.85, 2.3 s), quicker and heavier than the Siege Stride.
+    seq = []
+    for i in range(5):
+        side = 'right' if i % 2 == 0 else 'left'
+        sg = 1 if side == 'right' else -1
+        t = 0.5 + 0.45 * i
+        seq += [P(t - 0.2, **{side + '_leg': [-55, 0, 10 * sg], 'upper_body': [-6, 0, -10 * sg], 'upper_body_pos': [0, 2, 0], 'head': -12}),
+                P(t, True, **{side + '_leg': [0, 0, 0], 'upper_body': [4, 0, 0], 'upper_body_pos': [0, -2.2, 0], 'head': 5})]
+    c['g_iron_march'] = clip(3.0, *seq)
+    hit('g_iron_march', *[0.5 + 0.45 * i for i in range(5)])
     return c
 
 

@@ -129,6 +129,21 @@ def attacks():
     c['g_nether_rend'] = clip(3.0, P(0.5, B=15, H=-10, A=-60), P(0.8, B=-8, H=-26, A=-168), P(1.0, True, B=48, H=16, A=-18, body_pos=[0, -3, -3]), P(1.3, B=-10, H=-26, A=-170, body_pos=[0, 0, 0]),
                               P(1.6, True, B=55, H=22, A=-12, body_pos=[0, -3, -4]), P(2.2, B=40, A=-25, body_pos=[0, 0, 0]))
     hit('g_nether_rend', 1.0, 1.6)
+    # Ground Pound (3.0 s): both fists up, then driven down three times (0.6, 1.1, 1.55 s), each harder and with the body rocking further, a great overhead pound at 2.2 s.
+    up = lambda k: dict(B=-2 - 3 * k, H=-24, A=-150 - 6 * k, body_pos=[0, 1.5, 0])
+    dn = lambda k: dict(B=40 + 5 * k, H=14, A=-26, body_pos=[0, -3.5, -3.5 - k])
+    c['g_pound'] = clip(3.0, P(0.3, **up(0)), P(0.6, True, **dn(0)), P(0.85, **up(1)), P(1.1, True, **dn(1)), P(1.3, **up(2)), P(1.55, True, **dn(2)),
+                        P(1.95, B=-12, H=-34, A=-175, body_pos=[0, 3, 0]), P(2.2, True, B=52, H=22, A=-20, body_pos=[0, -4.5, -5]), P(2.7, B=34, H=0, A=-30, body_pos=[0, 0, 0]))
+    hit('g_pound', 0.6, 1.1, 1.55, 2.2)
+    # Tantrum (2.8 s): fists hammered alternately, left and right, six times (0.5 s on, 0.3 s apart) with the body twisting behind each.
+    p = [P(0.2, B=36, H=-10, A=-120)]
+    for i in range(6):
+        t = 0.5 + 0.3 * i
+        l = i % 2 == 0
+        p += [P(t, True, B=44, By=(-12 if l else 12), H=14, AL=(-20 if l else -125), AR=(-125 if l else -20), body_pos=[0, -2.5, -2])]
+    p += [P(2.5, B=34, By=0, H=0, A=-30, body_pos=[0, 0, 0])]
+    c['g_tantrum'] = clip(2.8, *p)
+    hit('g_tantrum', *[0.5 + 0.3 * i for i in range(6)])
     return c
 
 

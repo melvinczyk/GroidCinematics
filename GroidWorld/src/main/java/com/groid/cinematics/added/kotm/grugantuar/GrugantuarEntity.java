@@ -88,6 +88,8 @@ public class GrugantuarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("hammerfall", "g_hammerfall", 0, 13, 7, 220, new double[] {0.6, 1.1, 1.6, 2.1}, "stamp", true, 1.0F, KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(combo("iron_march", "g_iron_march", 0, 16, 6, 240, new double[] {0.5, 0.95, 1.4, 1.85, 2.3}, "stamp", true, 0.9F, KotmBeast.CROWD));
         a.add(blow("sweep", 6, 16, sweepStrike()).when(this::inFront).then("launch"));
         a.add(blow("launch", 3, 40, launchStrike()).when(this::inFront).then("piston_fist").tag(KotmBeast.ANTI_AIR));
         a.add(blow("smash", 5, 30, smashStrike()).tag(KotmBeast.CROWD | KotmBeast.PUNISH));
