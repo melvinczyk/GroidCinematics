@@ -173,3 +173,9 @@ before each blow and lands a crushing blow at each contact tick, a **quake** (a 
 | Titanoserpant | `maul_combo` (coil bursts), `crush_coil` |
 
 All 39 moves (these plus the beams) forced in game on a survival player with no exceptions; Grumpzilla's quake watched (sonic rings, debris, steps in). Kinghog and Grugantuar (hand-keyed clips) and Gumborah (own port) are not done.
+
+## Kinghog and Grugantuar combos (2026-11-20)
+
+Hand-keyed clips (`tools/kinghog_fk.py`, `tools/grugantuar_fk.py`, polish pass included), played by `KotmBeast.combo(...)` like the others: Kinghog `pound` (three ground pounds, a great overhead fourth; lava bursts) and `tantrum`
+(six alternating fists, quakes); Grugantuar `hammerfall` (fists down left-right-left-right) and `iron_march` (five stamps, quicker than the Siege Stride; stamp rings). All four forced in game, 0 exceptions.
+Only Gumborah (its own baked port, not a `KotmBeast`) is left.
