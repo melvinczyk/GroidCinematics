@@ -595,7 +595,7 @@ if __name__ == "__main__":
     placed = []
     for (boss, label, souls), p in zip(ROSTER, spots):
         put(p, ALTAR)
-        placed.append({"boss": boss, "name": label, "souls": souls, "pos": list(p)})
+        placed.append({"boss": boss, "name": label, "orb": "artifact" if souls < 300 else "heirloom" if souls < 700 else "esoteric", "pos": list(p)})   # souls is only the roster's order and its old orb cut-offs
     sets(pieces, thrones)
     lords = [p for (b, _, _), p in zip(ROSTER, spots) if b in THRONED]
     lords.sort(key=lambda p: abs(p[0] - FLAME[0]))

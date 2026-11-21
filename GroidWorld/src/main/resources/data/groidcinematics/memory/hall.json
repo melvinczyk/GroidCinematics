@@ -1,5 +1,5 @@
 {
- "_comment": "The Memory Hall's altars (docs/delve/MEMORY_HALL.md): positions from tools/memory_hall/hubedit.py; souls = what a fight costs (wins pay more; the Ascended form costs and pays more again). 0.311: hub2.py: one block per altar (lodestone and a floating head per boss, a pedestal and a floating block per dungeon). 0.314: hub3.py: altars mirrored about x=64, dungeons and the Portal together in the north alcove.",
+ "_comment": "The Memory Hall's altars (docs/delve/MEMORY_HALL.md): positions from tools/memory_hall/hubedit.py; orb = the Memory orb tier its altar takes (artifact, heirloom or esoteric): no boss difficulty, the orb is the gate (wins pay more; the Ascended form pays more again). 0.311: hub2.py: one block per altar (lodestone and a floating head per boss, a pedestal and a floating block per dungeon). 0.314: hub3.py: altars mirrored about x=64, dungeons and the Portal together in the north alcove.",
  "flame": [
   64,
   9,
@@ -9,7 +9,7 @@
   {
    "boss": "groidcinematics:mb_copper_monstrosity",
    "name": "Copper Monstrosity",
-   "souls": 100,
+   "orb": "artifact",
    "pos": [
     73,
     15,
@@ -50,7 +50,7 @@
   {
    "boss": "groidcinematics:cf_injured_ancient_guard",
    "name": "Marble Guardian",
-   "souls": 100,
+   "orb": "artifact",
    "pos": [
     75,
     19,
@@ -91,7 +91,7 @@
   {
    "boss": "groidcinematics:cf_agonysoul",
    "name": "Agony Soul",
-   "souls": 120,
+   "orb": "artifact",
    "pos": [
     76,
     15,
@@ -132,7 +132,7 @@
   {
    "boss": "groidcinematics:cf_deepdarkestspawn",
    "name": "Deepest Spawn",
-   "souls": 200,
+   "orb": "artifact",
    "pos": [
     52,
     15,
@@ -173,7 +173,7 @@
   {
    "boss": "groidcinematics:slopstrocity",
    "name": "Slopstrocity",
-   "souls": 200,
+   "orb": "artifact",
    "pos": [
     55,
     15,
@@ -233,7 +233,7 @@
   {
    "boss": "groidcinematics:mech_monstrosity",
    "name": "Mech Monstrosity",
-   "souls": 220,
+   "orb": "artifact",
    "pos": [
     67,
     21,
@@ -274,7 +274,7 @@
   {
    "boss": "groidcinematics:last_of_deepslate",
    "name": "Last of Deepslate",
-   "souls": 240,
+   "orb": "artifact",
    "pos": [
     73,
     19,
@@ -315,7 +315,7 @@
   {
    "boss": "groidcinematics:mb_draugr_overlord",
    "name": "Draugr Overlord",
-   "souls": 240,
+   "orb": "artifact",
    "pos": [
     81,
     16,
@@ -356,7 +356,7 @@
   {
    "boss": "groidcinematics:ei_ice_sentinel",
    "name": "Ice Sentinel",
-   "souls": 260,
+   "orb": "artifact",
    "pos": [
     79,
     21,
@@ -397,7 +397,7 @@
   {
    "boss": "groidcinematics:ei_fire_gargoyle",
    "name": "Fire Gargoyle",
-   "souls": 260,
+   "orb": "artifact",
    "pos": [
     53,
     19,
@@ -438,7 +438,7 @@
   {
    "boss": "groidcinematics:asterion_minotaur",
    "name": "Minotaur of Asterion",
-   "souls": 400,
+   "orb": "heirloom",
    "pos": [
     46,
     16,
@@ -458,7 +458,7 @@
   {
    "boss": "groidcinematics:dodo_dead_horn",
    "name": "Dead Horn",
-   "souls": 400,
+   "orb": "heirloom",
    "pos": [
     83,
     16,
@@ -499,7 +499,7 @@
   {
    "boss": "groidcinematics:lothric",
    "name": "Lothric",
-   "souls": 420,
+   "orb": "heirloom",
    "pos": [
     62,
     25,
@@ -520,7 +520,7 @@
   {
    "boss": "groidcinematics:abyss_watcher",
    "name": "Abyss Watcher",
-   "souls": 420,
+   "orb": "heirloom",
    "pos": [
     66,
     25,
@@ -541,7 +541,7 @@
   {
    "boss": "groidcinematics:abyssal_corrupter",
    "name": "Tide Sourcer",
-   "souls": 650,
+   "orb": "heirloom",
    "pos": [
     61,
     21,
@@ -582,7 +582,7 @@
   {
    "boss": "groidcinematics:soul_of_cinder",
    "name": "Soul of Cinder",
-   "souls": 700,
+   "orb": "esoteric",
    "pos": [
     64,
     25,
@@ -603,7 +603,7 @@
   {
    "boss": "groidcinematics:nightlord",
    "name": "Nightlord",
-   "souls": 700,
+   "orb": "esoteric",
    "pos": [
     68,
     25,
@@ -627,7 +627,7 @@
   {
    "boss": "groidcinematics:time_eraser",
    "name": "Time Eraser",
-   "souls": 750,
+   "orb": "esoteric",
    "pos": [
     60,
     25,
@@ -656,7 +656,7 @@
   {
    "boss": "groidcinematics:lb_herobrine",
    "name": "Herobrine",
-   "souls": 800,
+   "orb": "esoteric",
    "pos": [
     68,
     19,
@@ -676,7 +676,7 @@
   {
    "boss": "groidcinematics:lb_null",
    "name": "Null",
-   "souls": 800,
+   "orb": "esoteric",
    "pos": [
     49,
     21,
@@ -696,7 +696,7 @@
   {
    "boss": "groidcinematics:lb_entity_303",
    "name": "Entity 303",
-   "souls": 800,
+   "orb": "esoteric",
    "pos": [
     66,
     19,
@@ -716,7 +716,7 @@
   {
    "boss": "groidcinematics:lb_notch",
    "name": "Notch",
-   "souls": 850,
+   "orb": "esoteric",
    "pos": [
     64,
     19,
@@ -736,7 +736,7 @@
   {
    "boss": "groidcinematics:lb_naeus",
    "name": "Naeus",
-   "souls": 850,
+   "orb": "esoteric",
    "pos": [
     60,
     19,
@@ -756,7 +756,7 @@
   {
    "boss": "groidcinematics:lb_blackbone",
    "name": "BlackBone",
-   "souls": 850,
+   "orb": "esoteric",
    "pos": [
     62,
     19,
@@ -776,7 +776,7 @@
   {
    "boss": "groidcinematics:devourer_head",
    "name": "Devourer of Gods",
-   "souls": 1200,
+   "orb": "esoteric",
    "pos": [
     61,
     21,
@@ -806,7 +806,7 @@
   {
    "boss": "",
    "name": "Thunder King",
-   "souls": 0,
+   "orb": "artifact",
    "pos": [
     77,
     17,
@@ -822,7 +822,7 @@
   {
    "boss": "groidcinematics:wr_abyssal_warden",
    "name": "Abyssal Warden",
-   "souls": 450,
+   "orb": "heirloom",
    "pos": [
     55,
     19,
@@ -864,7 +864,7 @@
   {
    "boss": "groidcinematics:ck_creaking_bossfight",
    "name": "The Cruncher",
-   "souls": 320,
+   "orb": "heirloom",
    "pos": [
     82,
     16,
@@ -906,7 +906,7 @@
   {
    "boss": "groidcinematics:bs_skarrn",
    "name": "Skarrn",
-   "souls": 380,
+   "orb": "heirloom",
    "pos": [
     47,
     16,
@@ -946,7 +946,7 @@
   {
    "boss": "groidcinematics:bs_ice_colossus",
    "name": "Ice Colossus",
-   "souls": 520,
+   "orb": "heirloom",
    "pos": [
     45,
     16,
@@ -986,7 +986,7 @@
   {
    "boss": "groidcinematics:bs_deep_mother",
    "name": "The Deep Mother",
-   "souls": 560,
+   "orb": "heirloom",
    "pos": [
     44,
     16,
@@ -1026,7 +1026,7 @@
   {
    "boss": "groidcinematics:bs_sand_maw",
    "name": "The Sand Maw",
-   "souls": 480,
+   "orb": "heirloom",
    "pos": [
     45,
     16,
@@ -1066,7 +1066,7 @@
   {
    "boss": "groidcinematics:bs_ember_heart",
    "name": "The Ember Heart",
-   "souls": 500,
+   "orb": "heirloom",
    "pos": [
     84,
     16,
@@ -1106,7 +1106,7 @@
   {
    "boss": "groidcinematics:bs_trap_crown",
    "name": "The Trap Crown",
-   "souls": 440,
+   "orb": "heirloom",
    "pos": [
     83,
     16,
@@ -1146,7 +1146,7 @@
   {
    "boss": "groidcinematics:exo_stellar_mech",
    "name": "The Exo Mechs",
-   "souls": 1300,
+   "orb": "esoteric",
    "pos": [
     51,
     17,
@@ -1165,7 +1165,7 @@
   {
    "boss": "groidcinematics:zaevorath",
    "name": "Zaevorath",
-   "souls": 900,
+   "orb": "esoteric",
    "pos": [
     67,
     21,
