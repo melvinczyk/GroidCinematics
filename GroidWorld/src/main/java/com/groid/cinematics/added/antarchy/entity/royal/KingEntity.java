@@ -147,6 +147,11 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    // GROID: the overhaul (docs/beasts/ANTARCHY.md): he comes down to fight on foot within seconds (was 20 s), and his brain picks his body moves
    private int groundAssaultCooldownTicks = 80;
    final KingBrain brain = new KingBrain(this);
+
+   @Override
+   protected void groid$expose(int ticks) {
+      this.brain.expose(ticks);
+   }
    private KingEntity.KingLandingStage kingLandingStage = KingEntity.KingLandingStage.AERIAL;
    private int kingLandingStageTicks;
    private @Nullable Vec3 kingLandingWaypoint;
@@ -2845,7 +2850,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    }
 
    private static final String[] PLAYED = {"scales_shed", "regal_cross", "succession_wall", "triune_sweep", "takeoff", "dive_impact", "coronation_cast",
-         "bite_combo", "head_sweep", "tail_hammer", "wing_buffet", "flinch_front", "flinch_left", "flinch_right", "stagger_heavy", "get_up", "roar_triune",
+         "bite_combo", "head_sweep", "tail_hammer", "wing_buffet", "flinch_front", "flinch_left", "flinch_right", "flinch_rear", "flinch_heavy", "stagger_heavy", "get_up", "roar_triune",
          "alert", "threat_display"};
    private static final String[] LOOPED = {"hover", "dive"};
    private static final software.bernie.geckolib.core.animation.RawAnimation GAIT_WALK = software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop("walk_heavy");

@@ -107,6 +107,7 @@ public final class LabClient {
         event.registerEntityRenderer((EntityType)LabEntities.LUNA_BOLT.get(), LunaBoltRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.RISING_MAGMA_ROCK.get(), RisingMagmaRockRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.RISING_MAGMA_SPIKE.get(), RisingMagmaSpikeRenderer::new);
+        event.registerEntityRenderer((EntityType)LabEntities.KEEPER_PROP.get(), com.groid.cinematics.added.lab.entity.mobs.dungeon_guardian.KeeperPropRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.CATALYTIC_ERUPTION_BEAM.get(), CatalyticEruptionBeamRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.CATALYTIC_ERUPTION_FIELD.get(), CatalyticEruptionFieldRenderer::new);
         event.registerEntityRenderer((EntityType)LabEntities.SCREEN_SHAKE.get(), RendererNull::new);

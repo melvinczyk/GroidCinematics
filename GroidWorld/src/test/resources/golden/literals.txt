@@ -372,6 +372,7 @@
 1	 boss(es) within 
 1	 boss(es), 
 1	 box 
+1	 broken
 1	 bytes
 2	 called 
 1	 cannot be harmed by mortals
@@ -1021,6 +1022,7 @@
 1	's chest
 1	's here. Say hi. I'll glow politely.
 3	(
+1	(%.0f/%.0f) 
 1	(%.2f>%.2f)
 1	(-?\\\\d+(?:\\\\.\\\\d+)?)
 1	(.)\\\\1{2,}
@@ -1182,7 +1184,7 @@
 1	+1 heart
 1	+=
 39	,
-96	, 
+97	, 
 1	, Descent 
 2	, IN BLOCKS
 1	, Paladin third (untouched) 
@@ -1455,7 +1457,7 @@
 1	.fourth
 1	.fsh
 1	.g_flinch
-16	.geo.json
+17	.geo.json
 1	.glimmer
 2	.groid_whisper
 2	.idle
@@ -1475,7 +1477,7 @@
 1	.part
 4	.passive
 1	.pdb
-195	.png
+196	.png
 1	.primary
 1	.rise
 1	.snbt
@@ -2550,7 +2552,7 @@
 1	Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.
 2	Boar Charge
 1	Board: 
-32	Body
+33	Body
 4	Body Press
 1	Body Slam
 1	Body segments behind the head. Applies to a newly summoned boss only.
@@ -2874,6 +2876,7 @@
 2	Crown Breaker
 1	Crown Inferno
 4	Crown Plow
+1	Crown head
 1	Crownwheel Pursuit
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
 2	CrushingGravityCooldownTicks
@@ -4930,7 +4933,7 @@
 1	Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
 5	Kills
 1	Kiln of the First Flame
-6	Kind
+8	Kind
 1	King Gumborah 
 1	King Gumborah crashes down, unconscious! Bind all three heads with Totems of Control before he wakes.
 1	King Gumborah is badly hurt and flies off to recover!
@@ -5019,6 +5022,8 @@
 4	Ledgered
 7	Left
 1	Left alone it grows: another banner, a bigger garrison. Past strength three it sends hosts at villages.
+1	Left head
+1	Left wing
 2	LeftLowerIceBroken
 2	LeftUpperIceBroken
 1	LeftWing
@@ -5039,6 +5044,7 @@
 1	Let the visuals move with the soundtrack instead of a fixed timer.
 3	Level 
 1	Levels of Resistance removed while Cosmic Flame is active, if the
+2	Life
 2	LifeMin
 3	LifeTicks
 2	Lifetime
@@ -5323,7 +5329,7 @@
 2	MobEffect
 1	Mobs? Keep your back to a wall. Or a friend. Or me. I'm not much of a wall.
 1	Mod: 
-4	Mode
+6	Mode
 3	ModelScale
 5	Modifiers
 1	Molten
@@ -5512,6 +5518,7 @@
 1	No Ignis within 64 blocks.
 1	No Immortal within 64 blocks.
 1	No KOTM mob near with the move 
+1	No King or Queen within 160 blocks.
 1	No Leviathan within 96 blocks.
 1	No Luxtructosaurus within 96 blocks.
 1	No Maledictus within 64 blocks.
@@ -5578,6 +5585,7 @@
 2	No structure 
 2	No such boss
 1	No such boss in the caps
+1	No such box: 
 1	No such dungeon.
 1	No such dungeon. See /groid memory dungeon list.
 1	No such move
@@ -6255,7 +6263,9 @@
 1	Right behind you. Always.
 1	Right behind you. Slightly above.
 1	Right click: previous mod
+1	Right head
 1	Right here! 
+1	Right wing
 1	Right, rounding them up.
 1	Right-Click
 1	Right-Click in Offhand: Unleash Flame Wave
@@ -6309,11 +6319,13 @@
 2	Round 
 1	Royal Cleave
 1	Royal Cleave chain
+2	RoyalBroken
 1	RoyalCleaveChainHandler
 2	RoyalDamageMultiplier
 3	RoyalFlying
 2	RoyalScalingInitialized
 3	RoyalScalingParticipants
+2	RoyalWounds
 1	Rubble Cyclone
 1	Rude. Noted.
 1	Rude. Quiet it is.
@@ -6398,7 +6410,7 @@
 1	Say things like 'stop highlighting', 'stop warning me', 'stop commenting', 'no more lore hints', 'stop the chatter', and 'start ... again'.
 1	Say which (or 'first', 'both'), and I'll get it.
 1	Saying it twice doesn't count twice.
-3	Scale
+5	Scale
 1	Scaled by bossRadarSize.
 1	Scales a camp's garrison cap, the size of each patrol and of the rally when its garrison is thinned. 1 = the old numbers (a garrison of up to 90, patrols of 30+); 0.3 = default.
 1	Scales how many of the heavy units (Charred knights and revenants, Mutant and Soul Knights, ossuaries, bearers, cavaliers) a host marches with. 1 = the old numbers; each kind keeps at least one if its tier has any.
@@ -9489,7 +9501,7 @@
 1	amethyst_shell_barroth
 2	amigo
 4	ammo
-4	amount
+6	amount
 1	amp
 1	amphibianambient
 14	an
@@ -9858,6 +9870,7 @@
 1	animations/helvar_cine.json
 1	animations/infernal_draugr.animation.json
 1	animations/infinitygolem/infinitygolem.animation.json
+1	animations/keeper/prop.animation.json
 1	animations/kotm/
 1	animations/kotm/prop/
 1	animations/lb/blackbone.animation.json
@@ -10113,6 +10126,7 @@
 4	arbiter
 1	arbitrary
 2	arc
+1	arc_cutter
 1	arc_leap
 1	arc_line
 2	arc_spider
@@ -10126,7 +10140,7 @@
 2	archaicPhase
 2	archaicRaidAlive
 2	archaicRaidTotal
-17	archaion
+19	archaion
 1	archaion Path: [length=
 1	archaion/ancient_keep/main_path
 1	archaion/arena_mainhall
@@ -10358,7 +10372,7 @@
 2	asshole
 2	assists
 1	assume
-16	asterion
+19	asterion
 1	asterion/
 1	asterion:minotaur
 1	asterion:minotaur_axe
@@ -10826,6 +10840,7 @@
 3	azazeltrial
 1	azure_bluet
 10	b
+1	b3c5d1aa-4e0e-4f7a-8d11-6a1c0f4e7e02
 1	b4a6d2c9-1f73-4e85-9a0b-6c3e7d1f2a58
 2	b7757a26-a837-38b9-a2d8-6d72b8a8f793
 1	b911c015-5a39-32fc-8369-6a8537dd35e1
@@ -11522,7 +11537,7 @@
 1	boat/
 1	bob
 23	bod
-437	body
+438	body
 1	body 
 1	body.
 1	body0
@@ -11568,6 +11583,7 @@
 1	bone_block_top
 1	bone_gully
 1	bone_meal
+2	bone_spike
 25	bones
 1	bonfire
 1	bonusDamage
@@ -11676,6 +11692,7 @@
 1	both_fists
 1	both_sides
 3	bottle
+1	boulder
 1	boulder_field
 1	boulder_pond
 1	boulder_stomp
@@ -11696,7 +11713,7 @@
 2	brah
 3	brain
 3	brain.properties
-38	brain_action
+39	brain_action
 1	braindead
 1	brainiac
 1	bramble
@@ -11764,6 +11781,7 @@
 2	brokeAt
 18	broken
 1	broken portal
+1	broken wing
 1	broken: he is open
 1	broken_bone
 2	bronze_cicada
@@ -12158,7 +12176,7 @@
 1	cell
 2	cell_empty
 5	center
-1	center_head
+2	center_head
 11	centeredbod
 1	cerberus
 1	cf
@@ -12716,9 +12734,12 @@
 1	coopScaling
 2	coordinates
 1	coords
-17	copper
+19	copper
+1	copper_glob
 3	copper_monstrosity
+2	copper_pool
 2	copper_reanimate
+2	copper_rod
 2	coppersmith
 1	copy
 1	copy_paste
@@ -13871,7 +13892,7 @@
 1	drake_shatter
 1	drake_sting
 1	drake_stream
-16	draugr
+18	draugr
 1	draugr_
 1	draugr_ambient_1
 1	draugr_ambient_2
@@ -14049,7 +14070,7 @@
 1	dwarven_spider_mining
 1	dwarven_spider_summoning_staff
 1	dwarven_spider_walk
-15	dwemer
+18	dwemer
 1	dwemer_
 1	dwemer_axe
 3	dwemer_brass_prowler
@@ -15383,7 +15404,9 @@
 1	flight_takeoff
 5	flinch
 4	flinch_front
+5	flinch_heavy
 4	flinch_left
+4	flinch_rear
 4	flinch_right
 3	fling
 1	flint
@@ -15650,7 +15673,7 @@
 1	frostvein
 1	froth_bank
 1	froze
-14	frozen
+16	frozen
 1	frozen_chains
 3	frozen_water
 1	fuck
@@ -15917,6 +15940,9 @@
 1	gait_swing
 1	gaitlog
 10	gale
+1	gale_beam
+1	galena_blue
+1	galena_red
 1	gallery
 2	gallop
 1	galloping
@@ -16108,6 +16134,7 @@
 1	geo/fx/helvar_sword.geo.json
 1	geo/infernal_draugr.geo.json
 1	geo/infinitygolem/infinitygolem.geo.json
+1	geo/keeper/
 1	geo/kotm/
 1	geo/kotm/prop/
 1	geo/lb/
@@ -16487,7 +16514,7 @@
 1	great_jagras.geo.json
 1	greater
 1	greedyBestOf
-1	greek_brazier
+3	greek_brazier
 1	greek_fire
 1	greek_fire_floor_torch
 1	greek_fire_lantern
@@ -16934,6 +16961,7 @@
 1	groidcinematics:lab_eruption_fireball
 1	groidcinematics:lab_eruption_ground_decal
 1	groidcinematics:lab_flying_block
+1	groidcinematics:lab_keeper_prop
 1	groidcinematics:lab_luna_bolt
 1	groidcinematics:lab_radioactive_tree
 1	groidcinematics:lab_rising_magma_rock
@@ -17240,6 +17268,7 @@
 1	group_b
 1	groups
 1	grove
+1	grove_beam
 2	groveburst
 6	grow
 5	growl
@@ -17859,6 +17888,7 @@
 1	hits knock things further back.
 1	hits set things on fire.
 3	hive_mound
+1	hive_ray
 2	hiya
 1	hlep
 1	hlp
@@ -18234,6 +18264,7 @@
 8	ice
 3	ice_ball
 1	ice_barrage
+2	ice_cluster
 14	ice_colossus
 1	ice_colossus_hall
 1	ice_crack
@@ -18244,7 +18275,7 @@
 4	ice_shard
 1	ice_shard_particle
 1	ice_shards
-7	ice_spike
+11	ice_spike
 1	ice_spike_line
 1	ice_spike_marker
 2	ice_spikes
@@ -18261,7 +18292,7 @@
 1	icespikeleft
 1	icespikeleft2
 1	icespikemarkermodel
-2	icicle
+4	icicle
 19	icon
 2	icons
 97	id
@@ -18691,6 +18722,7 @@
 1	jerboa
 1	jest
 5	jet
+1	jet_beam
 4	jet_blast
 1	jet_flare
 1	jet_jag
@@ -18915,6 +18947,7 @@
 3	keep_
 6	keeper
 1	keeper.
+1	keeper_extra
 1	keeper_finale
 2	keeper_room
 1	keeper_verse
@@ -19232,6 +19265,7 @@
 1	lab_hydroshot_impact
 1	lab_jump_indicator
 1	lab_jump_indicator_purple
+1	lab_keeper_prop
 1	lab_lab_target_area
 1	lab_lab_zaevorath_music_loop
 1	lab_lab_zaevorath_music_start
@@ -19533,7 +19567,7 @@
 143	left_hand
 2	left_hand_sweep
 2	left_hand_sweep2
-4	left_head
+5	left_head
 1	left_headfin
 123	left_headthing
 103	left_headthing2
@@ -19598,7 +19632,7 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-209	left_wing
+210	left_wing
 193	left_wing1
 116	left_wing2
 3	left_wing3
@@ -20373,7 +20407,9 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
-14	magnetic
+2	magnet_blue
+2	magnet_red
+16	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
 1	magnetic_caves_ambience_mood
@@ -22492,7 +22528,7 @@
 2	park
 2	parry
 1	parryTicks
-18	part
+20	part
 2	participants
 1	particle.soul_escape
 2	particleCount
@@ -22683,6 +22719,7 @@
 1	pioneer
 2	pipe
 1	pipe down
+3	pipe_vent
 1	piss off
 1	piston
 1	piston_crush
@@ -23570,7 +23607,7 @@
 1	right_hand_summoning
 2	right_hand_sweep
 2	right_hand_sweep2
-4	right_head
+5	right_head
 1	right_headfin
 123	right_headthing
 103	right_headthing2
@@ -23639,7 +23676,7 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-210	right_wing
+211	right_wing
 192	right_wing1
 115	right_wing2
 3	right_wing3
@@ -23975,6 +24012,7 @@
 2	s_take
 1	saber
 3	saber_arc
+1	saber_beam
 1	saber_boomerang
 1	saber_cut
 1	saber_dash
@@ -24006,7 +24044,7 @@
 3	salvo
 1	sample
 1	samurai
-19	sanctum
+22	sanctum
 2	sanctumEnvoyChanceMultiplier
 2	sanctumEnvoyCooldownMinutes
 1	sanctums
@@ -24019,6 +24057,7 @@
 21	sand_maw
 1	sand_maw_grotto
 1	sand_spike
+2	sand_spire
 1	sand_wall
 1	sandstone
 9	sandworm
@@ -24145,6 +24184,7 @@
 1	sculk_eruption
 2	sculk_hand
 2	sculk_mound
+2	sculk_tendril
 6	sculkbound_gladiator
 1	scum
 15	scylla
@@ -24205,6 +24245,7 @@
 1	segments still counts once, so this only scales damage.
 2	seidr_bind
 1	seismicWaveList
+1	seismic_beam
 3	seismic_roar
 1	seize
 1	select
@@ -25066,6 +25107,7 @@
 1	sonic
 1	sonicBoomCooldown
 1	sonicBoomFired
+1	sonic_beam
 1	sonic_boom
 2	sonic_wave
 1	sonicboom
@@ -25095,6 +25137,7 @@
 1	soul_
 3	soul_behold
 1	soul_burst
+2	soul_candle
 1	soul_chains
 2	soul_clerk
 1	soul_clone
@@ -25139,6 +25182,7 @@
 1	soul_sword_spin
 2	soul_tentacle
 1	soul_torch
+1	soul_wisp
 3	soul_zombie
 2	soulfire
 10	souls
@@ -25302,6 +25346,7 @@
 23	spine2
 2	spine3
 2	spine_burst
+1	spine_ray
 1	spine_recall
 1	spines
 2	spinestorm
@@ -25424,6 +25469,7 @@
 1	star_3
 1	star_4
 1	star_5
+1	star_beam
 3	star_burst
 1	star_crystal
 1	star_idle
@@ -25535,8 +25581,9 @@
 4	stone_crack
 1	stone_garden
 2	stone_hoe
-13	stone_labyrinth
+15	stone_labyrinth
 1	stone_pickaxe
+1	stone_ridge
 1	stone_shovel
 2	stone_sword
 1	stoned
@@ -26546,6 +26593,7 @@
 1	textures/entity/infinitygolem/
 1	textures/entity/infinitygolem/textureinfinitygolem_2.png
 1	textures/entity/kamikaze_angel.png
+1	textures/entity/keeper/
 1	textures/entity/knight_boss
 2	textures/entity/knight_boss.png
 1	textures/entity/knight_boss_emissive.png
@@ -27055,6 +27103,7 @@
 13	tidal_lock
 7	tide
 1	tide_grotto
+1	tide_jet
 2	tide_one
 2	tide_two
 1	tidied
@@ -27221,7 +27270,7 @@
 2	token_type_ids
 3	told
 2	toll
-14	tomb
+16	tomb
 1	tomb_guard
 1	tomb_mummy
 2	tomorrow
@@ -27900,6 +27949,7 @@
 2	vel
 1	velocity
 2	venom
+1	venom_jet
 1	venom_shield
 1	venomous
 12	vent
@@ -28687,7 +28737,9 @@
 1	would change
 1	wouldn't
 1	wouldnt
+1	wound
 2	wounded
+1	wounds
 1	wounds/
 1	wounds_none
 1	wounds_report
@@ -28950,28 +29002,28 @@
 1	zaevorath_devour_roar
 1	zaevorath_ground_eruption
 2	zaevorath_head_combo
-4	zaevorath_head_slam
+7	zaevorath_head_slam
 1	zaevorath_head_swipe
 1	zaevorath_head_swipe_left
 1	zaevorath_head_swipe_right
 3	zaevorath_idle_loop
 2	zaevorath_intro
-5	zaevorath_laser_breath
+7	zaevorath_laser_breath
 1	zaevorath_long_roar
 1	zaevorath_long_roar2
 1	zaevorath_long_roar_v2
 1	zaevorath_magic
 12	zaevorath_mini_ultimates
 3	zaevorath_phase_change
-5	zaevorath_roar_facing_up
+7	zaevorath_roar_facing_up
 2	zaevorath_roar_normal
 1	zaevorath_short_growl
 1	zaevorath_short_growl_tense
 1	zaevorath_short_roar
 1	zaevorath_short_roar2
-2	zaevorath_short_tail_stomp
+4	zaevorath_short_tail_stomp
 1	zaevorath_stomp
-2	zaevorath_tail_stomp
+3	zaevorath_tail_stomp
 4	zaevorath_trigger_controller
 1	zaevorath_very_short_growl
 1	zam_wa_hitbox

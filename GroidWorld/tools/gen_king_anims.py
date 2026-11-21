@@ -702,6 +702,43 @@ def flinch_right(rig):
     return flinch(rig, 'R')
 
 
+@clip('flinch_rear')
+def flinch_rear(rig):
+    """Struck from behind: the body lurches forward onto its front, the three necks fling up and out, the wings snap open, the tail whips up
+    where it was hit and he catches his stance."""
+    c = Clip(rig, 0.9)
+    c.keys('body', [(0.08, [9, 0, 0], 'easeOutQuad'), (0.35, [-3, 0, 0], 'easeInOutSine'), (0.9, [0, 0, 0])])
+    c.keys('body', [(0.08, [0, -1, -5], 'easeOutQuad'), (0.35, [0, 0, 1.5]), (0.9, [0, 0, 0])], chan='pos')
+    for k, s in enumerate('CLR'):
+        neck(c, s, [(0.1 + 0.02 * k, [-20, 6 * (k - 1), 0], 'easeOutQuad'), (0.45, [8, 0, 0], 'easeInOutSine'), (0.9, [0, 0, 0])], lag=0.03, grow=1.1)
+        c.keys(JAW[s], [(0.08, [28, 0, 0], 'easeOutQuad'), (0.4, [2, 0, 0])])
+    for s in 'LR':
+        wings(c, 'U', s, [(0.08, 0.7, 24, 0, 'easeOutQuad'), (0.5, 0.1, 2, 0), (0.9, 0, 0, 0)])
+        wings(c, 'L', s, [(0.1, 0.5, 12, 0, 'easeOutQuad'), (0.55, 0.05, 0, 0), (0.9, 0, 0, 0)])
+    tail(c, [(0.06, [-26, 10, 0], 'easeOutQuad'), (0.4, [8, -6, 0]), (0.9, [0, 0, 0])], lag=0.05, grow=1.1)
+    plant_both(c)
+    return c
+
+
+@clip('flinch_heavy')
+def flinch_heavy(rig):
+    """One huge blow (8 percent of his health at once): he rears back on his hind legs for a beat with all three heads thrown to the sky and
+    roaring, the wings flung open, the tail lashing, then crashes down onto his front and rocks onto his feet."""
+    c = Clip(rig, 1.5)
+    c.keys('body', [(0.15, [-20, 0, 0], 'easeOutQuad'), (0.5, [-14, 0, 0]), (0.8, [8, 0, 0], 'easeInQuad'), (1.1, [-2, 0, 0], 'easeOutQuad'), (1.5, [0, 0, 0])])
+    c.keys('body', [(0.15, [0, 5, 7], 'easeOutQuad'), (0.5, [0, 4, 6]), (0.8, [0, -2, -3], 'easeInQuad'), (1.5, [0, 0, 0])], chan='pos')
+    for k, s in enumerate('CLR'):
+        neck(c, s, [(0.14 + 0.03 * k, [-34, 10 * (k - 1), 0], 'easeOutQuad'), (0.55, [-28, 0, 0]), (0.85, [18, 0, 0], 'easeInQuad'),
+                    (1.2, [-4, 0, 0]), (1.5, [0, 0, 0])], lag=0.04, grow=1.1)
+        c.keys(JAW[s], [(0.12, [44, 0, 0], 'easeOutQuad'), (0.6, [40, 0, 0]), (0.9, [6, 0, 0]), (1.5, [0, 0, 0])])
+    for s in 'LR':
+        wings(c, 'U', s, [(0.15, 1.0, 34, 0, 'easeOutQuad'), (0.6, 0.9, 28, 0), (0.95, 0.2, -8, 0, 'easeInQuad'), (1.5, 0, 0, 0)])
+        wings(c, 'L', s, [(0.18, 0.8, 22, 0, 'easeOutQuad'), (0.6, 0.7, 18, 0), (1.0, 0.1, -4, 0), (1.5, 0, 0, 0)])
+    tail(c, [(0.15, [-20, 18, 0], 'easeOutQuad'), (0.5, [-10, -16, 0]), (0.85, [12, 0, 0], 'easeInQuad'), (1.5, [0, 0, 0])], lag=0.06, grow=1.1)
+    plant_both(c)
+    return c
+
+
 @clip('stagger_heavy')
 def stagger_heavy(rig):
     """A blow that moves him (a broken pin, a charge into a wall): rocked back onto one leg, a catching step back, the heads reeling out of step."""

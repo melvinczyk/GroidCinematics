@@ -313,6 +313,26 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
       return this.geoName();
    }
 
+   // GROID: wounds per hitbox (RoyalWounds): the part that took each blow is counted, a broken head or wing changes the fight
+   final RoyalWounds groid$wounds = new RoyalWounds(this);
+
+   public RoyalWounds groid$wounds() {
+      return this.groid$wounds;
+   }
+
+   /** The boss's brain opens it up for {@code ticks} (it takes more damage): the King's and the Queen's own. */
+   protected void groid$expose(int ticks) {
+   }
+
+   @Override
+   public boolean anthology$hurtMultipartPart(Entity part, net.minecraft.world.damagesource.DamageSource source, float amount) {
+      int index = part instanceof com.groid.cinematics.added.antarchy.lib.multipart.MultipartPartEntity mp ? mp.getPartIndex() : -1;
+      float before = this.getHealth();
+      boolean hurt = MultipartEntityOwner.super.anthology$hurtMultipartPart(part, source, amount);
+      if (index >= 0 && !this.level().isClientSide) this.groid$wounds.hit(index, before - this.getHealth());
+      return hurt;
+   }
+
    public MultipartLayout anthology$getMultipartLayout() {
       return RoyalBossMultipartLayout.INSTANCE;
    }
@@ -730,6 +750,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
          this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
          if (!this.isDeadOrDying()) {
             this.attackScheduler.tick();
+            this.groid$wounds.tick();
          }
 
          if (this.recoveryWindowTicks > 0) {
@@ -1689,6 +1710,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
    }
 
    protected final void setRoyalFlying(boolean flying) {
+      if (flying && this.groid$wounds != null && this.groid$wounds.wingBroken()) flying = false;   // GROID: a broken wing keeps it down
       if (this.entityData.get(ROYAL_FLYING) != flying) {
          this.navigation.stop();
          this.entityData.set(ROYAL_FLYING, flying);
@@ -2256,6 +2278,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
 
    public void addAdditionalSaveData(CompoundTag tag) {
       super.addAdditionalSaveData(tag);
+      this.groid$wounds.save(tag);
       tag.putBoolean("RoyalFlying", this.isRoyalFlying());
       tag.putBoolean("RoyalScalingInitialized", this.multiplayerScalingInitialized);
       tag.putInt("RoyalScalingParticipants", this.encounterParticipants.size());
@@ -2266,6 +2289,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
 
    public void readAdditionalSaveData(CompoundTag tag) {
       super.readAdditionalSaveData(tag);
+      this.groid$wounds.load(tag);
       this.setRoyalFlying(!tag.contains("RoyalFlying") || tag.getBoolean("RoyalFlying"));
       this.multiplayerScalingInitialized = tag.getBoolean("RoyalScalingInitialized");
       this.royalDamageMultiplier = Math.max(1.0D, tag.getDouble("RoyalDamageMultiplier"));

@@ -214,7 +214,8 @@ def build(name, cfg, A):
                 out[g]['loop'] = 'hold_on_last_frame'
             else:
                 out[g].pop('loop', None)
-    return out
+    from antarchy_hurt import crafted   # hand-made sets override the generic ones (tools/antarchy_hurt.py)
+    return crafted(name, A, out)
 
 
 def main():

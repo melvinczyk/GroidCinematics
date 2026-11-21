@@ -13,8 +13,11 @@ public final class RoyalAttackScheduler {
    private final Map<String, Integer> cooldowns = new HashMap();
    private final Map<RoyalAttackLane, RoyalAttackScheduler.RunningAction> active = new EnumMap(RoyalAttackLane.class);
    private final Deque<String> recent = new ArrayDeque();
+   private final Map<RoyalAttackLane, Integer> locks = new EnumMap(RoyalAttackLane.class);   // GROID: a broken head's lane stays shut
 
    public void tick() {
+      this.locks.replaceAll((lane, left) -> Math.max(0, left - 1));
+      this.locks.values().removeIf(left -> left <= 0);
       this.cooldowns.replaceAll((key, value) -> Math.max(0, value - 1));
       Iterator<Map.Entry<RoyalAttackLane, RoyalAttackScheduler.RunningAction>> iterator = this.active.entrySet().iterator();
 
@@ -40,7 +43,7 @@ public final class RoyalAttackScheduler {
    }
 
    public boolean ready(String id, RoyalAttackLane lane) {
-      return this.cooldowns.getOrDefault(id, 0) <= 0 && !this.active.containsKey(lane);
+      return this.cooldowns.getOrDefault(id, 0) <= 0 && !this.active.containsKey(lane) && !this.locks.containsKey(lane);
    }
 
    public boolean laneBusy(RoyalAttackLane lane) {
@@ -114,6 +117,11 @@ public final class RoyalAttackScheduler {
 
    public void resetCooldown(String id) {
       this.cooldowns.remove(id);
+   }
+
+   /** Shuts a lane for {@code ticks}: nothing new starts on it (a running action is not stopped, see {@link #cancel}). */
+   public void lock(RoyalAttackLane lane, int ticks) {
+      this.locks.merge(lane, ticks, Math::max);
    }
 
    public void cancel(RoyalAttackLane lane) {

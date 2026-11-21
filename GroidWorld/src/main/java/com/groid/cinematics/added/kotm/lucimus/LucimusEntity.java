@@ -91,7 +91,11 @@ public class LucimusEntity extends KotmBeast {
      * beams, the burning fence of the constellation and the eclipse's burn are gone.
      */
     @Override
+    protected boolean stomps() { return false; }
+
+    @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("star_beam", 14, 80, 8, 260, 40, 64, 1.8F, 2.0F, 2.4F));
         a.add(Attack.ranged("comet", 8, 40, 3, 400, 22, this::comet).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("astral", 5, 30, 3, 380, 60, this::astral).tag(KotmBeast.CROWD));
         a.add(blow("bite", 6, 30, biteStrike()).when(t -> Math.abs(bearing(t)) < 50));

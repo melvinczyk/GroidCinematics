@@ -314,3 +314,53 @@ reactions. The Kraken, King and Queen keep their own multipart boxes (not done).
   wrong way and hung under the body; idle: one back wing unmirrored), the swim drifted on a 4 s loop with the body pitching to 40 degrees, and the wings
   beat once every 4 s. Now: idle a hover (1.6 s beat), swim a flight beat (0.8 s, quick downstroke swept forward, outer segment trailing, back pair a beat
   behind, tail wave, head steady), attack with mirrored, shaped wings, and the idle jaw no longer gapes. Seen in Blockbench and in game.
+
+## Hurt animations by hand (the small nine, 2026-11-20)
+
+`tools/antarchy_hunt_anims.py` wrote one generic reaction set (body, neck, head, jaw, tail) for all ten: no legs, wings, arms or claws took part, and the
+knockdown barely lowered the body. `tools/antarchy_hurt.py` now holds a hand-made set per beast (`CRAFTED`); `antarchy_hunt_anims.py` applies it last, so
+`python tools/antarchy_hunt_anims.py <mob>` rebuilds generic + crafted. Eight beasts have one: Hercules Beetle, Emperor Scorpion, Nightmare, Basilisk,
+Manticore, Mantis, Springbug, Spit Bug (the Stratoshark's wings were fixed earlier, `stratoshark_fix.py`, and it keeps the generic set). Each writes
+`g_flinch_front/left/right/rear`, `g_head_toss`, `g_break_reel`, `g_stagger`, `g_knockdown` (held) and `g_get_up` (starts on the fall's last pose, rocks,
+rises); `g_enrage_roar`/`g_last_stand` stay the generic roar, or the beast's own (Beetle `cry`, Nightmare `roar`, Scorpion `agro`). The Beetle's own
+`knocked_down`/`get_up` stand in for its knockdown and get-up, as before.
+
+What each uses, because the body asks for it (read the code before copying):
+- **Hercules Beetle**: front legs lift and stamp, the wingcases pop open and clap shut, the horn dips and hooks up; the break reel rears with the front legs
+  scrabbling out of step, the last stand hammers the ground with them.
+- **Emperor Scorpion**: claws slam shut to guard, tail whips over the head or sideways, front legs claw the air in the break reel, legs shuffle in the stagger,
+  the knockdown fans the legs and rolls onto a flank.
+- **Nightmare**: the wings snap wide (front), shield (near side) or slam back (rear); the break reel shrieks with both fully open and then crumples them; the
+  fall is nose-down with the wings drooping. Wing `flap` is `z` (negative droops).
+- **Basilisk**: the neck recoils in an S, the tail coil tightens (front) or whips loose (rear), the break reel rears with the tail thrashing out of its coil.
+- **Manticore**: its wings are SPREAD at the bind (the idle is a display pose): flap = `z` (+ up, - droop), sweep = `y`. The tail lashes and the sting flicks.
+- **Mantis**: raptorial arms thrown up and apart to ward off (front), across the near side, snapping forward (rear); wings buzz open; antennae whip.
+- **Springbug**: coils as if to spring (knees fold), hops forward when hit from behind, rears and rakes in the break reel, knockdown rolls it onto its back.
+- **Spit Bug**: a bloated sac, so the body squashes and wobbles back (bone scale), the jaw gapes; the knockdown is a belly flop (flat and wide).
+
+Checked in Blockbench only (contact sheets, side and front three-quarter views); the lying poses are NOT yet ground-checked (see "Not done" above): the
+knockdowns roll the body onto a flank with a modest drop, measure before trusting them. Pitfalls found here: an unkeyed bone shows its bind pose in a
+Blockbench render (the wings of the Beetle show as streaks, the Mantis wings splay) but in game it keeps whatever the idle/walk controller gives it, so judge
+poses by the keyed bones; probe an unfamiliar bone (a ±30 test clip on a copy of the animation file, `ANIM=<file>`) before writing a pose.
+
+### King and Queen: reactions (2026-11-20)
+
+Their flinches, King stagger/knockdown/get-up and Queen air stagger were already hand-authored with `beastanim` (`gen_king_anims.py`, `gen_queen_anims.py`), so
+they stay. Added: `flinch_rear` (struck from behind: lurch forward, heads flung up, wings snap, tail whips) and `flinch_heavy` (one blow of 8 percent of max
+health or more: the King rears with three heads roaring and crashes down, the Queen is flung and rolled onto a wing and catches the air). `KingKit.flinch` and
+`QueenKit.hurt` pick them by bearing and size; both are in the entities' `PLAYED` lists. In Blockbench and in game (a 20 and a 400 damage hit, 0 exceptions;
+the clip choice itself was not logged). Still not done: Hunt parts and wounds for the two (they keep their multipart boxes).
+
+### King and Queen: wounds (2026-11-20, 0.333.0)
+
+`RoyalWounds` (beside `RoyalBossEntity`) gives the two the Hunt's idea without its engine (their multipart boxes and brains stay): `anthology$hurtMultipartPart`
+is overridden to count each blow's real health loss to the box it landed on (body, left/centre/right head, left/right wing). Pools are shares of max health
+(heads 6-7%, wings 7%, body 30% and never breaks); a box is fresh, hurt (25%), wounded (60%) or broken; a part left alone for 6 s mends 0.1% of its pool a tick.
+- **Broken head**: its attack lane is locked for 40 s (`RoyalAttackScheduler.lock`), its running attack cancelled.
+- **Broken wing**: a flier is grounded and cannot take off again (`setRoyalFlying` refuses) and is 35% slower, for 40 s.
+- Either: a blast of ichor (gold for the King, violet for the Queen), a heavy flinch (`flinch_heavy`), a 2.5 s opening (`groid$expose`: 1.5x damage) and an
+  action-bar message to nearby players. A broken part mends after 40 s but comes back wounded (35%). Saved in NBT.
+- Blood is server particles (no wound texture: `HuntWounds` needs `BeastParts` zones, which the royals do not have). Dev: `/groid antarchy wounds` prints the
+  boxes, `/groid antarchy wound <part> <health>` lands a blow on one.
+Tested in game (broken wing and head on both, 0 exceptions); not seen: the grounding of a flying King in a fight, the locked head against a live target.
+Not done: wound textures, per-part loot, a Hunt stance meter for the royals.
