@@ -1,12 +1,11 @@
 {
- "_comment": "Values are the owner's to tune (docs/delve/OVERHAUL.md section 9). items: the first one installed is paid, so the planned Artifact, Heirloom and Esoteric materials take over the day their jars go in (their ids are as read from docs: check them then). cat: material, dust or sigil, what an orb's facet bends. minPact: only at this Pact or above. min/max per 40 paid points. gem: the rarity of the gems a delve pays, one per 30 paid points; the boss cache one step up.",
+ "_comment": "Values are the owner's to tune (docs/delve/OVERHAUL.md section 9). items: the first one installed is paid. Apotheotic Additions 2.2.2 ships the three materials (artifact_material = Artifact Shards, heirloom_material = Core of the Family, esoteric_material = Galactic Core), so they pay as soon as it is in the pack; the Mythic/Ancient entries after them are only a fallback when it is not. The superior_* sigil ids do not exist in Apotheosis 7.4.8 (they pay nothing until replaced). cat: material, dust or sigil, what an orb's facet bends. minPact: only at this Pact or above. min/max per 40 paid points. gem: the rarity of the gems a delve pays, one per 30 paid points; the boss cache one step up.",
  "artifact": {
   "gem": "rare",
   "table": [
    {
     "cat": "material",
     "items": [
-     "apotheotic_additions:artifact_shards",
      "apotheotic_additions:artifact_material",
      "apotheosis:mythic_material"
     ],
@@ -60,7 +59,6 @@
    {
     "cat": "material",
     "items": [
-     "apotheotic_additions:core_of_the_family",
      "apotheotic_additions:heirloom_material",
      "apotheosis:ancient_material"
     ],
@@ -114,7 +112,6 @@
    {
     "cat": "material",
     "items": [
-     "apotheotic_additions:galactic_core",
      "apotheotic_additions:esoteric_material",
      "apotheosis:ancient_material"
     ],

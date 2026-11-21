@@ -148,7 +148,7 @@ def main():
     }
     by = {s["boss"].split(":")[-1]: s for s in shrines}
     for k, (title, bosses) in GROUPS.items():
-        order = sorted(bosses, key=lambda i: by[i].get("souls", 0) or 99999)     # the easiest nearest, the sealed Thunder King last
+        order = sorted(bosses, key=lambda i: ({"artifact":0,"heirloom":1,"esoteric":2}.get(by[i].get("orb"), 3), by[i]["name"]))     # the easiest nearest, the sealed Thunder King last
         for boss, (d, x, y, z) in zip(order, sorted(arcs[k], key=lambda c: c[0])):
             s = by[boss]
             s["pos"] = [x, y, z]

@@ -157,7 +157,7 @@ def main():
             cells += cs
         bosses = GROUPS[court]
         assert len(cells) == len(bosses), (court, len(cells), len(bosses))
-        order = sorted(bosses, key=lambda i: by[i].get("souls", 0) or 99999)     # the easiest nearest the Flame, the sealed Thunder King last
+        order = sorted(bosses, key=lambda i: ({"artifact":0,"heirloom":1,"esoteric":2}.get(by[i].get("orb"), 3), by[i]["name"]))     # the easiest nearest the Flame, the sealed Thunder King last
         cells.sort(key=lambda c: w.base[c])
         for boss, (x, y, z) in zip(order, cells):
             s = by[boss]

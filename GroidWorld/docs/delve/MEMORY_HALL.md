@@ -21,8 +21,7 @@ The schematic is a fan copy of a FromSoftware level: fine in the pack, but it is
 The soul currency (v2) is gone, like the tier ladder before it: a currency earned by fighting gets farmed, and its cards were text. Now a boss pays out
 twice at most and nothing can be ground. (Reversed 0.244.0, the owner: nobody could tell how to start a fight. The action bar now says what an altar takes, "step onto the altar" once an orb lies on it, and the welcome title names the right-click.)
 
-- **Open from the start:** every ported boss. What gates an altar is the orb it takes, from how hard the boss is (`souls` in `hall.json`, now only a
-  difficulty: under 300 an Artifact orb, under 700 a Heirloom, else an Esoteric; a world memory Esoteric; a higher orb fits too, `Hall.need`). The
+- **Open from the start:** every ported boss. What gates an altar is the orb it takes, set per boss by `orb` in `hall.json` (artifact, heirloom or esoteric; no boss difficulty, 2026-11-20, the old `souls` cut-offs were turned into it once: 11 / 13 / 12; a world memory Esoteric; a higher orb fits too, `Hall.need`). The
   easiest stand nearest the Flame.
 - **The orb is kept** on the way in (`MemoryOrb` does not spend it in the hall).
 - **Starting a fight:** right-click the altar with a fitting orb: the orb lies on it and the boss's head turns to you. Step onto the altar and you are in.

@@ -62,7 +62,7 @@ public final class Hall {
     record Ground(List<ResourceLocation> templates, List<BlockPos> offsets, @Nullable ResourceLocation processors, int px, int pz, BlockPos size, boolean bossInside, int bx, int bz) {}
 
     /** {@code legend}: a Legendary Boss's id (added/legend): the fight is its Monument and trial (LegendArena), the legend stepping out of its statue. */
-    /** {@code souls}: how hard the boss is (its altar's orb rung, {@link #need}); {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one; {@code pale}: (\"mood\": \"pale\") a pale night of close white fog, cold light and its own amber (the Cruncher). */
+    /** {@code orb}: the orb tier its altar takes ({@link #need}); {@code world}: a world memory (the Devourer: open sky); {@code daylight}: fought by day (golden hour), unless its arena is a night one; {@code pale}: (\"mood\": \"pale\") a pale night of close white fog, cold light and its own amber (the Cruncher). */
     /**
      * A boss's own mod arena built whole (OwnArenas): {@code kind} "structure" (a jigsaw structure {@code id}; its centre the {@code marker} it carries or
      * {@code local} in its first piece), "tree" (the Tree of Light's crown), "overworld" (the Devourer's sixteen chunks of overworld, WorldArena) or
@@ -75,7 +75,7 @@ public final class Hall {
      */
     record Own(String kind, @Nullable ResourceLocation id, @Nullable String marker, @Nullable BlockPos local, int px, int pz, int bx, int bz, boolean ownBoss, @Nullable ResourceLocation anchor, String style) {}
 
-    public record Shrine(int souls, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale, String terrain, @Nullable Vec3 head, @Nullable Vec3 label) {
+    public record Shrine(OrbTier orb, boolean world, boolean daylight, @Nullable ResourceLocation boss, String name, BlockPos at, String summon, @Nullable Ground ground, @Nullable String legend, @Nullable Own own, boolean pale, String terrain, @Nullable Vec3 head, @Nullable Vec3 label) {
         public boolean sealed() {
             return boss == null || !ForgeRegistries.ENTITY_TYPES.containsKey(boss);
         }
@@ -138,8 +138,8 @@ public final class Hall {
             for (var e : o.getAsJsonArray("shrines")) {
                 JsonObject s = e.getAsJsonObject();
                 String boss = s.get("boss").getAsString();
-                int souls = s.has("souls") ? s.get("souls").getAsInt() : 100;
-                shrines.add(new Shrine(souls, s.has("world") && s.get("world").getAsBoolean(), !(s.has("night") && s.get("night").getAsBoolean()), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
+                OrbTier orb = s.has("orb") ? OrbTier.valueOf(s.get("orb").getAsString().toUpperCase(java.util.Locale.ROOT)) : OrbTier.ARTIFACT;
+                shrines.add(new Shrine(orb, s.has("world") && s.get("world").getAsBoolean(), !(s.has("night") && s.get("night").getAsBoolean()), boss.isEmpty() ? null : new ResourceLocation(boss), s.get("name").getAsString(), rel(s.getAsJsonArray("pos")),
                         s.has("summon") ? s.get("summon").getAsString() : "", s.has("arena") && s.getAsJsonObject("arena").has("pieces") ? ground(s.getAsJsonObject("arena")) : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("legend") ? s.getAsJsonObject("arena").get("legend").getAsString() : null,
                         s.has("arena") && s.getAsJsonObject("arena").has("kind") ? own(s.getAsJsonObject("arena")) : null,
@@ -863,9 +863,9 @@ public final class Hall {
         return new ResourceLocation(boss.getNamespace(), boss.getPath() + "_ascended");
     }
 
-    /** The orb an altar takes, from how hard its boss is ({@code souls} in hall.json): Artifact, Heirloom or Esoteric; a world memory, Esoteric. */
+    /** The orb an altar takes ({@code orb} in hall.json): Artifact, Heirloom or Esoteric; a world memory, Esoteric. There is no boss difficulty: the orb is the gate. */
     public static OrbTier need(Shrine s) {
-        return s.world ? OrbTier.ESOTERIC : s.souls < 300 ? OrbTier.ARTIFACT : s.souls < 700 ? OrbTier.HEIRLOOM : OrbTier.ESOTERIC;
+        return s.world ? OrbTier.ESOTERIC : s.orb;
     }
 
     private static void giveOrb(ServerPlayer p, ItemStack s) {
