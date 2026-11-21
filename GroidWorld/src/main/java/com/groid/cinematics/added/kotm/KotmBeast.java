@@ -486,6 +486,42 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
      * wide burns for {@code ticks}, swinging after the quarry {@code turn} degrees a tick, {@code dpsMul} times its blow's damage a second. Each beast
      * names it and tunes it; the colour is its palette and the art is the shared beam's until each has its own.
      */
+    /**
+     * A combo move (CALAMITY_REDO.md "Combos"): a composed clip {@code g_*} whose contact times are {@code hits} (seconds). It steps toward its quarry
+     * before each blow and lands a crushing blow at each contact: under its own feet for a {@code stomp} (a quake: ring of its burst effect that
+     * widens each blow), or out in front of it. Each blow is a little wider and harder than the last.
+     */
+    protected Attack combo(String name, String clip, double min, double max, int weight, int cooldown, double[] hits, String burst, boolean stomp, float dmgMul, int tags) {
+        int busy = (int) Math.round(hits[hits.length - 1] * 20) + 22;
+        return Attack.ranged(name, min, max, weight, cooldown, busy, t -> {
+            faceNow(t);
+            play(clip, busy);
+            for (int i = 0; i < hits.length; i++) {
+                final int k = i;
+                int at = (int) Math.round(hits[i] * 20);
+                after(Math.max(1, at - 8), () -> {
+                    if (!t.isAlive()) return;
+                    faceSlow(lead(t, 8), 35F);
+                    if (reachTo(t) > 3.5) {
+                        Vec3 to = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ()).normalize().scale(0.55);
+                        setDeltaMovement(to.x, getDeltaMovement().y, to.z);
+                        hasImpulse = true;
+                    }
+                });
+                after(at, () -> {
+                    double w = getBbWidth();
+                    Vec3 where = stomp ? position().add(ahead(w * 0.3, 0, 0).subtract(position())) : ahead(w * 0.5 + 3, 0, 0);
+                    double r = (stomp ? 5.5 : 4.2) * (1 + 0.18 * k);
+                    float dmg = baseDamage() * dmgMul * (1 + 0.08F * k);
+                    KotmSig.slam(this, where, r, dmg, "blast", fxScale() * (0.8F + 0.15F * k), 1.1 + 0.2 * k, 0.7);
+                    if (burst != null && (stomp || k == hits.length - 1))
+                        KotmSig.ring(this, 6 + 2 * k, 3.5 + 2.5 * k, 0, 1, burst, 0.9F, 2.2, dmg * 0.5F);
+                    KotmFx.shake(server(), position(), 40, 0.5F + 0.15F * k, 8);
+                });
+            }
+        }).tag(tags);
+    }
+
     private float base() { return baseDamage(); }
 
     protected Attack breath(String name, double min, double max, int weight, int cooldown, int charge, int ticks, float width, float dpsMul, float turn) {

@@ -69,6 +69,8 @@ public class SkewdanEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("rend_combo", "g_rend", 0, 12, 6, 200, new double[] {0.5, 1.23, 1.96}, "tail_burst", false, 1.0F, KotmBeast.PUNISH));
+        a.add(combo("cyclone", "g_cyclone", 0, 12, 6, 200, new double[] {0.45, 1.18, 1.91, 2.34}, null, false, 0.9F, KotmBeast.CROWD));
         a.add(breath("gale_beam", 14, 70, 7, 240, 28, 50, 1.4F, 2.0F, 3.0F));
         a.add(Attack.ranged("tailstorm", 3, 14, 4, 300, 54, this::tailstorm).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("wingdrop", 4, 16, 3, 340, 38, this::wingdrop).tag(KotmBeast.CROWD));

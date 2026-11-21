@@ -86,6 +86,8 @@ public class GrumpzillaEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("quake", "g_quake", 0, 14, 7, 220, new double[] {0.5, 1.28, 2.06, 3.14}, "chorus_ring", true, 1.0F, KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(combo("maul", "g_maul", 0, 10, 6, 200, new double[] {0.5, 1.28, 2.06, 2.84}, null, false, 0.9F, KotmBeast.GUARD));
         a.add(breath("sonic_beam", 14, 70, 8, 260, 36, 60, 1.7F, 2.0F, 2.0F));
         a.add(Attack.ranged("chorus", 3, 14, 4, 300, 54, this::chorus).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("deafen", 6, 18, 3, 360, 58, this::deafen).tag(KotmBeast.PUNISH));

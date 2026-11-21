@@ -149,3 +149,27 @@ Harness note: in a fresh worktree `libs/` must be a symlink to the main checkout
 - Moves: `nova_beam` (a beam that sweeps a full circle round her while she turns), `titan_stomp` (two stamps, each a crushing blow and a ring of pyre bursts), `ember_rain` (16 marked bursts that land where the quarry stands now). `lava_beam` uses its own clip.
 - AI: **she no longer backs away.** The retreat under 9 blocks, the 16-block engage reach and the circling strafe I first added made her orbit the player at a radius (owner caught it). Now `artillery()` is false and she walks in to 7 blocks, uses beams from range and stomps/blows up close. Measured: closes from 50 blocks to melee in about 10 s.
 - Wing flare signs in the clips (`left_wing z -`, `right_wing z +`) are taken from `k_breath`; check them by eye.
+
+## The other calamities: combos (2026-11-20)
+
+Same rules as Vissiyah: no model or texture changes, no backing away (none of the others ever retreated; only Vissiyah had that code). Each of the 13 other composed beasts got **two new combo moves**, each a new
+`g_*` clip composed from that beast's own clips (`tools/kotm_clips.py`, `python tools/kotm_blend.py build <beast>`, amplified and mirrored, each blow later and harder) played by `KotmBeast.combo(...)`: it steps toward the quarry
+before each blow and lands a crushing blow at each contact tick, a **quake** (a stomp combo: blows under its own feet, a widening ring of the beast's own burst effect) or a forward combo. Plus the shared footfalls and beam (above).
+
+| Beast | New moves |
+|---|---|
+| Grumpzilla | `quake` (chorus rings), `maul` |
+| Jet Oxuwar | `quake` (rocket bursts), `haymaker` |
+| Dragan | `quake` (guillotine bursts), `bladedance` |
+| Anguirus | `quake` (spine bursts), `rollcrash` |
+| Titanosalmon | `quake` (tidal bursts), `thrash` |
+| Anglopine | `quake` (quill bursts), `bristle_rush` |
+| Nostarion | `quake` (root bursts), `gore_combo` |
+| Caligan | `quake` (saw bursts), `sawblender` |
+| Nectra | `barrage` (swarm bursts), `hive_crush` |
+| Fish Nectra | `skewer` (pin bursts), `hex_flurry` |
+| Lucimus | `rend` (star bursts), `seize_crush` |
+| Skewdan | `rend_combo` (tail bursts), `cyclone` |
+| Titanoserpant | `maul_combo` (coil bursts), `crush_coil` |
+
+All 39 moves (these plus the beams) forced in game on a survival player with no exceptions; Grumpzilla's quake watched (sonic rings, debris, steps in). Kinghog and Grugantuar (hand-keyed clips) and Gumborah (own port) are not done.

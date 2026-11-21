@@ -102,6 +102,8 @@ public class AnguirusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("quake", "g_quake", 0, 14, 7, 220, new double[] {0.5, 1.28, 2.06}, "spine_burst", true, 1.0F, KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(combo("rollcrash", "g_rollcrash", 0, 12, 6, 200, new double[] {0.45, 1.23, 2.21}, null, false, 1.0F, KotmBeast.PUNISH));
         a.add(breath("seismic_beam", 14, 60, 8, 260, 40, 56, 1.7F, 2.0F, 1.8F));
         a.add(Attack.ranged("tectonic", 3, 22, 4, 300, 54, this::tectonic).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("spinestorm", 3, 12, 3, 300, 40, this::spinestorm).tag(KotmBeast.CROWD));
