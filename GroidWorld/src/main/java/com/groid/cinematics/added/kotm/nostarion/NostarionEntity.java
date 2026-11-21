@@ -108,6 +108,8 @@ public class NostarionEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("quake", "g_quake", 0, 14, 7, 220, new double[] {0.5, 1.28, 2.31}, "root_burst", true, 1.0F, KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(combo("gore_combo", "g_gore", 0, 11, 6, 200, new double[] {0.5, 1.28, 1.96, 2.99}, null, false, 1.0F, KotmBeast.PUNISH));
         a.add(breath("grove_beam", 14, 60, 8, 260, 34, 56, 1.5F, 2.0F, 2.0F));
         a.add(Attack.ranged("stampede", 3, 22, 4, 300, 54, this::stampede).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("groveburst", 3, 16, 3, 300, 32, this::groveburst).tag(KotmBeast.CROWD));

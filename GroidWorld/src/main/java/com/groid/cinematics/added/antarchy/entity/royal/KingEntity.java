@@ -147,6 +147,11 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    // GROID: the overhaul (docs/beasts/ANTARCHY.md): he comes down to fight on foot within seconds (was 20 s), and his brain picks his body moves
    private int groundAssaultCooldownTicks = 80;
    final KingBrain brain = new KingBrain(this);
+
+   @Override
+   protected void groid$expose(int ticks) {
+      this.brain.expose(ticks);
+   }
    private KingEntity.KingLandingStage kingLandingStage = KingEntity.KingLandingStage.AERIAL;
    private int kingLandingStageTicks;
    private @Nullable Vec3 kingLandingWaypoint;
@@ -286,8 +291,8 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
          Component title = Component.translatable(nextPhase == RoyalBossEntity.Phase.TWO ? "boss.antarchy.king.phase_two" : "boss.antarchy.king.phase_three").withStyle((style) -> style.withColor(nextPhase == RoyalBossEntity.Phase.TWO ? ChatFormatting.GOLD : ChatFormatting.YELLOW).withBold(true));
 
          for(ServerPlayer player : this.royalEncounterPlayers(level)) {
-            player.connection.send(new ClientboundSetTitlesAnimationPacket(5, 45, 10));
-            player.connection.send(new ClientboundSetTitleTextPacket(title));
+            // GROID: no on-screen messages from the King
+            // GROID: no on-screen messages from the King
          }
       }
 
@@ -776,7 +781,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
 
                if (this.tickCount % 20 == 0 && this.activeDecree == null && target instanceof ServerPlayer) {
                   ServerPlayer player = (ServerPlayer)target;
-                  player.displayClientMessage(Component.translatable("boss.antarchy.king.boundary_warning").withStyle(ChatFormatting.GOLD), true);
+                  // GROID: no on-screen messages from the King
                }
 
                if (targetDistance > boundaryRadius) {
@@ -1340,22 +1345,40 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
     */
    private void tickKingApproach(LivingEntity target, boolean closeQuarters) {
       if (this.attackScheduler.laneBusy(RoyalAttackLane.BODY)) {
+         // GROID (0.334): a cast from range no longer roots him: he keeps walking in while it plays, and only plants for a blow at close range or a move
+         // that drives his body itself.
+         double far = this.brain.read.distance();
+         if (far > (closeQuarters ? 13.0D : 8.0D) + 8.0D && !this.brain.holdsBody()) {
+            Vec3 toward = target.position().subtract(this.position()).multiply(1.0D, 0.0D, 1.0D);
+            if (toward.lengthSqr() > 1.0E-4D) {
+               Vec3 spot = this.position().add(toward.normalize().scale(6.0D));
+               Vec3 waypoint = this.kingGroundPoint(spot.x, spot.z, target);
+               this.getMoveControl().setWantedPosition(waypoint.x, waypoint.y, waypoint.z, 0.9D);
+               return;
+            }
+         }
          this.getNavigation().stop();
          this.getMoveControl().setWantedPosition(this.getX(), this.getY(), this.getZ(), 0.0D);
          return;
       }
-      double want = closeQuarters ? 13.0D : 18.0D;
+      // GROID (0.334): he walks you down. The old hold at 18 blocks left him standing between moves; now he closes to under his chins (8 blocks from
+      // his middle: heads, tail and wings all reach) and, once there, keeps circling the target at a walk, never still.
+      double want = closeQuarters ? 13.0D : 8.0D;
       double d = this.brain.read.distance();
       Vec3 radial = this.position().subtract(target.position()).multiply(1.0D, 0.0D, 1.0D);
       radial = radial.lengthSqr() < 1.0E-4D ? new Vec3(1.0D, 0.0D, 0.0D) : radial.normalize();
-      if (d > want + 5.0D || d < want - 8.0D) {
+      if (d > want + 3.0D || d < want - 5.0D) {
          Vec3 spot = target.position().add(radial.scale(want));
          Vec3 waypoint = this.kingGroundPoint(spot.x, spot.z, target);
-         double speed = d > want + 18.0D ? 1.75D : d < want - 8.0D ? 0.8D : 1.25D;
+         double speed = d > want + 18.0D ? 1.75D : d < want - 5.0D ? 0.8D : 1.25D;
          this.getMoveControl().setWantedPosition(waypoint.x, waypoint.y, waypoint.z, speed);
       } else {
-         this.getNavigation().stop();
-         this.getMoveControl().setWantedPosition(this.getX(), this.getY(), this.getZ(), 0.0D);
+         double turn = ((this.tickCount / 200) % 2 == 0 ? 1.0D : -1.0D) * 0.4D;
+         double cos = Math.cos(turn), sin = Math.sin(turn);
+         Vec3 around = new Vec3(radial.x * cos - radial.z * sin, 0.0D, radial.x * sin + radial.z * cos);
+         Vec3 spot = target.position().add(around.scale(want));
+         Vec3 waypoint = this.kingGroundPoint(spot.x, spot.z, target);
+         this.getMoveControl().setWantedPosition(waypoint.x, waypoint.y, waypoint.z, 0.6D);
       }
    }
 
@@ -1505,7 +1528,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
                arrow.setDeltaMovement(direction.scale(3.0D));
                arrow.setBaseDamage(2.0D * (double)this.glimmerEchoDamageMultiplier());
                ((ServerLevel)this.level()).addFreshEntity(arrow);
-               this.targetShotPlayer.displayClientMessage(Component.literal("The King takes your shot."), true);
+               // GROID: no on-screen messages from the King
             }
 
             this.clearTargetShot();
@@ -1624,12 +1647,12 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
                      return false;
                   }
 
-                  target.displayClientMessage(Component.literal("The King chooses your target."), true);
+                  // GROID: no on-screen messages from the King
                   this.startTargetShot(target, victim);
                   return true;
                case KINGS_SEAL:
                   this.sealUntil = level.getGameTime() + 100L;
-                  target.displayClientMessage(Component.literal("The King seals your inventory."), true);
+                  // GROID: no on-screen messages from the King
                   level.sendParticles(this.royalParticle(KING_GOLD_DUST), target.getX(), target.getY() + 1.0D, target.getZ(), 30, 0.6D, 1.0D, 0.6D, 0.1D);
                   this.startSeal(target);
                   return true;
@@ -2355,7 +2378,7 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
                         } else if (evaluation == RoyalDecree.Evaluation.COMPLETE) {
                            this.decreeObedient.add(participantId);
                            participant.connection.send(new ClientboundClearTitlesPacket(false));
-                           participant.displayClientMessage(Component.translatable("decree.antarchy.obeyed").withStyle(new ChatFormatting[]{ChatFormatting.GOLD, ChatFormatting.BOLD}), true);
+                           // GROID: no on-screen messages from the King
                            participant.playNotifySound(SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 0.6F, 1.8F);
                         } else {
                            anyParticipantActive = true;
@@ -2498,9 +2521,9 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
 
    private void sendDecreeTitle(ServerPlayer player) {
       if (this.activeDecree != null) {
-         player.connection.send(new ClientboundSetTitlesAnimationPacket(5, 60, 10));
-         player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable(this.activeDecree.translationKey()).withStyle((style) -> style.withColor(ChatFormatting.GOLD).withBold(true))));
-         player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable(this.activeDecree.instructionKey()).withStyle((style) -> style.withColor(ChatFormatting.WHITE))));
+         // GROID: no on-screen messages from the King
+         // GROID: no on-screen messages from the King
+         // GROID: no on-screen messages from the King
       }
    }
 
@@ -2597,9 +2620,9 @@ public class KingEntity extends RoyalBossEntity implements com.groid.cinematics.
    }
 
    private void sendDecreeViolationTitle(ServerPlayer player) {
-      player.connection.send(new ClientboundSetTitlesAnimationPacket(5, 45, 10));
-      player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("decree.antarchy.violated").withStyle((style) -> style.withColor(ChatFormatting.GOLD).withBold(true))));
-      player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("decree.antarchy.violated.subtitle").withStyle((style) -> style.withColor(ChatFormatting.YELLOW))));
+      // GROID: no on-screen messages from the King
+      // GROID: no on-screen messages from the King
+      // GROID: no on-screen messages from the King
    }
 
    private void startRoyalJudgmentBarrage(final LivingEntity target) {

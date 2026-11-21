@@ -138,6 +138,11 @@ public final class AntarchyBoot {
             return 1;
         })));
         d.then(summon);
+        // dev: the King's and Queen's wounds (RoyalWounds): "wounds" prints them, "wound <part> <health>" lands a blow on a box (body, left_head, center_head, right_head, left_wing, right_wing)
+        d.then(Commands.literal("wounds").executes(ctx -> royalWounds(ctx.getSource(), null, 0)));
+        d.then(Commands.literal("wound").then(Commands.argument("part", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .then(Commands.argument("amount", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0)).executes(ctx -> royalWounds(ctx.getSource(),
+                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "part"), com.mojang.brigadier.arguments.FloatArgumentType.getFloat(ctx, "amount"))))));
         // the bosses on the brain (docs/beasts/ANTARCHY.md): force a move by name on the nearest one; "list" names them
         d.then(Commands.literal("move").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
             CommandSourceStack src = ctx.getSource();
@@ -229,6 +234,28 @@ public final class AntarchyBoot {
                 e.setRoll(e.getRoll() + a.roll());
             }
         }
+    }
+
+    private static int royalWounds(CommandSourceStack src, String part, float amount) {
+        com.groid.cinematics.added.antarchy.entity.royal.RoyalBossEntity best = null;
+        for (Entity e : src.getLevel().getEntities((Entity) null, new net.minecraft.world.phys.AABB(src.getPosition(), src.getPosition()).inflate(160), e -> e instanceof com.groid.cinematics.added.antarchy.entity.royal.RoyalBossEntity))
+            if (best == null || e.distanceToSqr(src.getPosition()) < best.distanceToSqr(src.getPosition())) best = (com.groid.cinematics.added.antarchy.entity.royal.RoyalBossEntity) e;
+        if (best == null) {
+            src.sendFailure(Component.literal("No King or Queen within 160 blocks."));
+            return 0;
+        }
+        var w = best.groid$wounds();
+        if (part != null) {
+            int i = com.groid.cinematics.added.antarchy.entity.royal.RoyalWounds.index(part);
+            if (i < 0) {
+                src.sendFailure(Component.literal("No such box: " + String.join(", ", com.groid.cinematics.added.antarchy.entity.royal.RoyalWounds.NAMES)));
+                return 0;
+            }
+            w.hit(i, amount);
+        }
+        String out = w.describe();
+        src.sendSuccess(() -> Component.literal(out), false);
+        return 1;
     }
 
     private static boolean knows(Entity e, String move) {

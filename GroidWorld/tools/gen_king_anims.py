@@ -134,11 +134,14 @@ def walk_heavy(rig):
     T = 2.4
     c = Clip(rig, T, loop=True)
     gait(c, T, S=15, H=11, bob=3.2, roll=3.5, sway=4, neck_drop=4, lean=4)
-    for s in 'LR':      # wings held half-folded, jostled by each step
-        for i in range(9):
-            t = T * i / 8
-            c.key(t, UW[s][0], rot=m([0, 0, 4 * math.sin(4 * math.pi * i / 8 + 0.7)], s), ease='easeInOutSine')
-            c.key(t, LW[s][0], rot=m([0, 0, 3 * math.sin(4 * math.pi * i / 8 + 1.1)], s), ease='easeInOutSine')
+    for s in 'LR':      # 0.334: the wings half open and BEATING with the stride (two slow, wide beats a cycle, the lower pair a beat behind), as a big bird mantles
+        for i in range(17):
+            t = T * i / 16
+            ph = 4 * math.pi * i / 16
+            for b, v in wpose(rig, 'U', s, 0.5 + 0.3 * math.sin(ph), 14 * math.sin(ph + 0.4), 5, 12 * math.sin(ph + 1.0)):
+                c.key(t, b, rot=v, ease='linear', absolute=True)
+            for b, v in wpose(rig, 'L', s, 0.25 + 0.2 * math.sin(ph - 0.5), 8 * math.sin(ph - 0.1), -4, 8 * math.sin(ph + 0.5)):
+                c.key(t, b, rot=v, ease='linear', absolute=True)
     return c
 
 
@@ -152,9 +155,9 @@ def run(rig):
         for i in range(9):
             t = T * i / 8
             ph = 4 * math.pi * i / 8
-            for b, v in wpose(rig, 'U', s, 0.45, -4 + 8 * math.sin(ph + 0.8), -6, 6 * math.sin(ph + 1.3)):
+            for b, v in wpose(rig, 'U', s, 0.6 + 0.3 * math.sin(ph + 0.8), 8 + 18 * math.sin(ph + 0.8), -6, 14 * math.sin(ph + 1.3)):
                 c.key(t, b, rot=v, ease='linear', absolute=True)
-            for b, v in wpose(rig, 'L', s, 0.15, 5 * math.sin(ph + 1.4), -4):
+            for b, v in wpose(rig, 'L', s, 0.3 + 0.2 * math.sin(ph + 1.0), 10 * math.sin(ph + 1.4), -4, 8 * math.sin(ph + 1.9)):
                 c.key(t, b, rot=v, ease='linear', absolute=True)
     for s in 'CLR':
         c.key(0, JAW[s], rot=[10, 0, 0])
@@ -393,9 +396,9 @@ def idle_combat(rig):
             c.key(t, NECK[s][3], rot=[-8 - 3 * math.sin(2 * ph + k * 2.1 + 1.0), 0, 0], ease='linear')
             c.key(t, JAW[s], rot=[6 + 6 * max(0, math.sin(2 * ph + k * 1.7)), 0, 0], ease='linear')
         for s in 'LR':
-            for b, v in wpose(rig, 'U', s, 0.35, 5 * math.sin(2 * ph + 0.3), 4, 4 * math.sin(2 * ph + 0.9)):
+            for b, v in wpose(rig, 'U', s, 0.45 + 0.3 * math.sin(2 * ph), 16 * math.sin(2 * ph + 0.3), 4, 10 * math.sin(2 * ph + 0.9)):
                 c.key(t, b, rot=v, ease='linear', absolute=True)
-            for b, v in wpose(rig, 'L', s, 0.1, 3 * math.sin(2 * ph + 1.2), -4):
+            for b, v in wpose(rig, 'L', s, 0.2 + 0.15 * math.sin(2 * ph + 0.6), 8 * math.sin(2 * ph + 1.2), -4, 6 * math.sin(2 * ph + 1.6)):
                 c.key(t, b, rot=v, ease='linear', absolute=True)
         for j, b in enumerate(TAIL):
             c.key(t, b, rot=[-8 + 3 * math.sin(2 * ph + j), 9 * math.sin(ph + 0.6 * j), 0], ease='linear')

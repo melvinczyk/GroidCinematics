@@ -532,6 +532,7 @@
 1	 is down. I blinked and missed it.
 1	 is down. Take a breath.
 1	 is down. You had 
+1	 is forming...
 1	 is giving you 
 1	 is here. Best one in the world, don't tell it I said so.
 1	 is in another dimension, 
@@ -1021,6 +1022,7 @@
 1	's chest
 1	's here. Say hi. I'll glow politely.
 3	(
+1	(%.0f/%.0f) 
 1	(%.2f>%.2f)
 1	(-?\\\\d+(?:\\\\.\\\\d+)?)
 1	(.)\\\\1{2,}
@@ -1182,7 +1184,7 @@
 1	+1 heart
 1	+=
 39	,
-96	, 
+97	, 
 1	, Descent 
 2	, IN BLOCKS
 1	, Paladin third (untouched) 
@@ -2550,7 +2552,7 @@
 1	Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.
 2	Boar Charge
 1	Board: 
-32	Body
+33	Body
 4	Body Press
 1	Body Slam
 1	Body segments behind the head. Applies to a newly summoned boss only.
@@ -2874,6 +2876,7 @@
 2	Crown Breaker
 1	Crown Inferno
 4	Crown Plow
+1	Crown head
 1	Crownwheel Pursuit
 1	Cruelty and rudeness make me sulk and grumble. I still do what you ask, but I'll be short with you. Push me far enough and I stop hiding you from him.
 2	CrushingGravityCooldownTicks
@@ -5019,6 +5022,8 @@
 4	Ledgered
 7	Left
 1	Left alone it grows: another banner, a bigger garrison. Past strength three it sends hosts at villages.
+1	Left head
+1	Left wing
 2	LeftLowerIceBroken
 2	LeftUpperIceBroken
 1	LeftWing
@@ -5513,6 +5518,7 @@
 1	No Ignis within 64 blocks.
 1	No Immortal within 64 blocks.
 1	No KOTM mob near with the move 
+1	No King or Queen within 160 blocks.
 1	No Leviathan within 96 blocks.
 1	No Luxtructosaurus within 96 blocks.
 1	No Maledictus within 64 blocks.
@@ -5579,6 +5585,7 @@
 2	No structure 
 2	No such boss
 1	No such boss in the caps
+1	No such box: 
 1	No such dungeon.
 1	No such dungeon. See /groid memory dungeon list.
 1	No such move
@@ -6256,7 +6263,9 @@
 1	Right behind you. Always.
 1	Right behind you. Slightly above.
 1	Right click: previous mod
+1	Right head
 1	Right here! 
+1	Right wing
 1	Right, rounding them up.
 1	Right-Click
 1	Right-Click in Offhand: Unleash Flame Wave
@@ -6310,11 +6319,13 @@
 2	Round 
 1	Royal Cleave
 1	Royal Cleave chain
+2	RoyalBroken
 1	RoyalCleaveChainHandler
 2	RoyalDamageMultiplier
 3	RoyalFlying
 2	RoyalScalingInitialized
 3	RoyalScalingParticipants
+2	RoyalWounds
 1	Rubble Cyclone
 1	Rude. Noted.
 1	Rude. Quiet it is.
@@ -7057,9 +7068,6 @@
 1	The Immortal: the Ward Wakes (right-clicked awake, a re-formed one included), the Land Held (stage two), the Land Taken (death).
 1	The Infinity Golem rises.
 1	The King Stirs: now and then the whole Nether shakes and ash falls. Atmosphere only.
-1	The King chooses your target.
-1	The King seals your inventory.
-1	The King takes your shot.
 1	The Leviathan. Titan of the Abyss. Scylla sealed it, with Helvar's help, and paid with her soul.
 1	The Leviathan: the Awakening (an Abyssal Sacrifice on an Altar of Abyss, or it joining the world).
 1	The Lord of Gehinnom
@@ -7290,6 +7298,7 @@
 1	The way in
 1	The way is forming...
 1	The way is open. Right-click the altar again to take the orb back.
+1	The way to 
 1	The way would not form. Your orb is kept.
 1	The way would not open. Your orb is kept.
 1	The weight of their blows; everything they do is scaled by it over the default.
@@ -9490,7 +9499,7 @@
 1	amethyst_shell_barroth
 2	amigo
 4	ammo
-4	amount
+6	amount
 1	amp
 1	amphibianambient
 14	an
@@ -10829,6 +10838,7 @@
 3	azazeltrial
 1	azure_bluet
 10	b
+1	b3c5d1aa-4e0e-4f7a-8d11-6a1c0f4e7e02
 1	b4a6d2c9-1f73-4e85-9a0b-6c3e7d1f2a58
 2	b7757a26-a837-38b9-a2d8-6d72b8a8f793
 1	b911c015-5a39-32fc-8369-6a8537dd35e1
@@ -10968,7 +10978,7 @@
 5	baritheme
 2	barks
 1	barracks,cell_block,archive,cistern,smeltery,chapel
-7	barrage
+8	barrage
 6	barrel
 1	barrel roll
 3	barrel_door
@@ -11365,6 +11375,7 @@
 3	blade_draw
 1	blade_spin
 2	blade_whirl
+1	bladedance
 9	blades
 1	blango_wa_hitbox
 3	blangonga
@@ -11381,7 +11392,7 @@
 1	blangoroar
 5	blangtheme
 3	blank
-35	blast
+38	blast
 1	blast_protection
 2	blaze
 2	blazes
@@ -11525,7 +11536,7 @@
 1	boat/
 1	bob
 23	bod
-437	body
+438	body
 1	body 
 1	body.
 1	body0
@@ -11596,7 +11607,6 @@
 1	bos
 74	boss
 1	boss progress
-1	boss.antarchy.king.boundary_warning
 1	boss.antarchy.king.phase_three
 1	boss.antarchy.king.phase_two
 1	boss.starmech.
@@ -11701,7 +11711,7 @@
 2	brah
 3	brain
 3	brain.properties
-38	brain_action
+39	brain_action
 1	braindead
 1	brainiac
 1	bramble
@@ -11757,6 +11767,7 @@
 1	brings
 1	brink
 2	bristle
+1	bristle_rush
 6	bro
 1	bro is goated
 1	broad_cant_boost
@@ -11769,6 +11780,7 @@
 2	brokeAt
 18	broken
 1	broken portal
+1	broken wing
 1	broken: he is open
 1	broken_bone
 2	bronze_cicada
@@ -12163,7 +12175,7 @@
 1	cell
 2	cell_empty
 5	center
-1	center_head
+2	center_head
 11	centeredbod
 1	cerberus
 1	cf
@@ -12327,7 +12339,7 @@
 1	chop_r
 1	chore
 2	chorus
-3	chorus_ring
+4	chorus_ring
 1	chorusent
 1	chunk
 1	church
@@ -12583,7 +12595,7 @@
 4	codex
 2	coffer_mimic
 8	coil
-6	coil_burst
+7	coil_burst
 1	coil_charge
 2	coil_wisp
 1	cold
@@ -12915,6 +12927,7 @@
 1	cruncher: the fight began
 1	cruncher_
 5	crush
+1	crush_coil
 20	crushing_gravity
 4	cry
 2	crying
@@ -13158,7 +13171,7 @@
 1	cya
 7	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
-1	cyclone
+2	cyclone
 1	d27a6b94-1e03-48c5-b9d8-6a4f0e3c1a77
 1	da
 1	dagger
@@ -13338,13 +13351,10 @@
 1	decree.antarchy.hands_off_the_crown
 1	decree.antarchy.kneel
 1	decree.antarchy.no_respite
-1	decree.antarchy.obeyed
 1	decree.antarchy.show_no_mercy
 1	decree.antarchy.stand_tall
 1	decree.antarchy.stand_your_ground
 1	decree.antarchy.the_sky_is_mine
-1	decree.antarchy.violated
-1	decree.antarchy.violated.subtitle
 1	decree_proclamation
 1	deed_here_close
 1	deed_here_death
@@ -14314,6 +14324,7 @@
 1	ember_censer
 1	ember_flame
 10	ember_heart
+2	ember_rain
 1	ember_roar
 1	ember_rocks
 2	ember_rupture
@@ -15391,7 +15402,7 @@
 1	flight_takeoff
 5	flinch
 4	flinch_front
-4	flinch_heavy
+5	flinch_heavy
 4	flinch_left
 4	flinch_rear
 4	flinch_right
@@ -15736,11 +15747,13 @@
 1	g_anvil_toss
 1	g_astral
 3	g_back
-1	g_barrage
+2	g_barrage
 1	g_bite_low
+1	g_bladedance
 4	g_bleed_idle
 1	g_break_
 2	g_break_reel
+1	g_bristle_rush
 1	g_carpet_bomb
 1	g_charge_windup
 1	g_chest_beat
@@ -15756,6 +15769,8 @@
 1	g_club
 1	g_comet
 1	g_constrict
+1	g_crush_coil
+1	g_cyclone
 1	g_deafen
 3	g_death
 1	g_decree
@@ -15764,12 +15779,13 @@
 4	g_down_struggle
 2	g_drink
 1	g_eat
+1	g_ember_rain
 1	g_enrage
 16	g_enrage_roar
 1	g_execution
 4	g_exhausted
 2	g_fall
-2	g_firestorm
+1	g_firestorm
 2	g_fist
 4	g_flee_start
 2	g_flinch
@@ -15784,13 +15800,17 @@
 8	g_gallop
 2	g_get_up
 1	g_god
+1	g_gore
 1	g_grab_beat
 1	g_groveburst
 5	g_harvest
+1	g_haymaker
 2	g_head_toss
 1	g_headbutt
+1	g_hex_flurry
 1	g_hip_l
 1	g_hip_r
+1	g_hive_crush
 1	g_hop_b
 2	g_hop_l
 2	g_hop_r
@@ -15821,6 +15841,7 @@
 10	g_knockdown
 3	g_land
 3	g_last_stand
+1	g_lava_beam
 4	g_limp
 1	g_limp_
 1	g_limp_fore_l
@@ -15839,8 +15860,10 @@
 1	g_lunge_bite=Shark Lunge
 2	g_lunge_bite=Water Snap
 1	g_maelstrom
+2	g_maul
 1	g_near
 1	g_nether_rend
+1	g_nova_beam
 1	g_o_t
 1	g_orbital
 1	g_overhand
@@ -15849,17 +15872,23 @@
 1	g_pounce
 5	g_present
 5	g_prowl
+8	g_quake
 1	g_quake_drum
 1	g_quillstorm
 6	g_read
 1	g_rear_slam
+2	g_rend
 11	g_rest_down
+1	g_rollcrash
 1	g_run
+1	g_sawblender
 1	g_sawstorm
 1	g_scrapnel
+1	g_seize_crush
 1	g_shake_water
 1	g_siege_stride
 1	g_sigilstorm
+1	g_skewer
 1	g_skullcrack
 1	g_slag_sweep
 4	g_sleep
@@ -15886,7 +15915,9 @@
 1	g_tailstorm
 1	g_tectonic
 1	g_tempest
+1	g_thrash
 1	g_tide
+1	g_titan_stomp
 7	g_toward
 2	g_trip
 4	g_trot
@@ -16423,6 +16454,7 @@
 1	gooped_movement_speed
 8	gore
 1	gore,roar,ability,bellow,punch,fly,gift
+1	gore_combo
 1	gossip_bad
 1	gossip_good
 1	gossip_neutral
@@ -17350,7 +17382,7 @@
 2	gui:void_slash
 1	guide
 2	guillotine
-1	guillotine_burst
+2	guillotine_burst
 23	gum
 1	gum_
 1	gum_beams
@@ -17544,6 +17576,7 @@
 1	have i killed
 1	have you heard of {k}
 1	having you around makes me happy
+1	haymaker
 3	hazard
 2	hazmat_trooper
 1	hbu
@@ -17793,6 +17826,7 @@
 1	herobrine.broken
 1	herobrine.pillar
 1	hex,sting,double,rays
+1	hex_flurry
 1	hex_sigil
 1	hexed
 10	hey
@@ -17875,6 +17909,7 @@
 2	hits
 1	hits knock things further back.
 1	hits set things on fire.
+1	hive_crush
 3	hive_mound
 1	hive_ray
 2	hiya
@@ -19403,7 +19438,7 @@
 1	laughroar
 5	launch
 13	lava
-1	lava_beam
+2	lava_beam
 2	lava_burst
 1	lava_eater
 1	lava_geyser
@@ -19555,7 +19590,7 @@
 143	left_hand
 2	left_hand_sweep
 2	left_hand_sweep2
-4	left_head
+5	left_head
 1	left_headfin
 123	left_headthing
 103	left_headthing2
@@ -19620,7 +19655,7 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-209	left_wing
+210	left_wing
 193	left_wing1
 116	left_wing2
 3	left_wing3
@@ -20559,7 +20594,8 @@
 1	materials
 1	math
 1	mats
-3	maul
+4	maul
+1	maul_combo
 1	maw_breach
 1	maw_burrow
 1	maw_roar
@@ -22093,6 +22129,7 @@
 1	notifying
 2	notyet
 16	nova
+2	nova_beam
 12	now
 1	now reset themselves
 1	nth_fire
@@ -22516,7 +22553,7 @@
 2	park
 2	parry
 1	parryTicks
-18	part
+20	part
 2	participants
 1	particle.soul_escape
 2	particleCount
@@ -22691,7 +22728,7 @@
 1	pin this
 1	pin this spot
 1	pin_bite
-2	pin_burst
+3	pin_burst
 2	pin_maul
 11	pincer
 2	pinch
@@ -22992,13 +23029,13 @@
 1	pvp_hit
 1	pvp_kill
 1	pyramid
-4	pyre_burst
+7	pyre_burst
 2	pyre_snatch
 1	q
 1	quad
 1	quad_size
 1	quads
-8	quake
+16	quake
 2	quake_drum
 1	quake_stomp
 1	quart
@@ -23042,7 +23079,7 @@
 3	quickslash
 9	quiet
 1	quiet down
-6	quill_burst
+7	quill_burst
 1	quill_call
 1	quill_mark
 1	quill_storm
@@ -23382,8 +23419,8 @@
 1	remove waypoint
 2	removed
 2	removed_parts
-1	rend
-1	rend_combo
+2	rend
+2	rend_combo
 1	rend_pair
 1	render(Ltwilightforest/block/entity/TrophyBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V
 1	renderBeam
@@ -23595,7 +23632,7 @@
 1	right_hand_summoning
 2	right_hand_sweep
 2	right_hand_sweep2
-4	right_head
+5	right_head
 1	right_headfin
 123	right_headthing
 103	right_headthing2
@@ -23664,7 +23701,7 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-210	right_wing
+211	right_wing
 192	right_wing1
 115	right_wing2
 3	right_wing3
@@ -23839,7 +23876,7 @@
 1	rock_spit
 2	rock_throw
 5	rocket
-2	rocket_burst
+3	rocket_burst
 1	rocket_fist
 1	rocket_fist,gun_run,sentry,lightning_rod
 1	rocket_mark
@@ -23859,6 +23896,7 @@
 4	roll_end
 2	roll_loop
 4	roll_start
+1	rollcrash
 6	rolledDay
 1	roller_wall
 1	rolly_cavern_carveable
@@ -23872,7 +23910,7 @@
 1	roomtool
 71	root
 2	root2
-6	root_burst
+7	root_burst
 2	root_fling
 4	root_skeleton
 3	root_skeleton2
@@ -24092,11 +24130,12 @@
 1	saving
 3	saw
 2	saw_arc
-2	saw_burst
+3	saw_burst
 1	saw_disc
 1	saw_frenzy
 1	saw_lunge
 1	saw_throw
+1	sawblender
 2	sawstorm
 6	say
 3	say CHECK 
@@ -24236,6 +24275,7 @@
 1	seismic_beam
 3	seismic_roar
 1	seize
+1	seize_crush
 1	select
 1	selection
 4	self
@@ -24562,6 +24602,7 @@
 1	skew
 1	skew_e
 1	skewdan
+1	skewer
 3	skid
 2	skill
 2	skills
@@ -25333,7 +25374,7 @@
 18	spine1
 23	spine2
 2	spine3
-2	spine_burst
+3	spine_burst
 1	spine_ray
 1	spine_recall
 1	spines
@@ -25458,7 +25499,7 @@
 1	star_4
 1	star_5
 1	star_beam
-3	star_burst
+4	star_burst
 1	star_crystal
 1	star_idle
 1	star_mark
@@ -25806,7 +25847,7 @@
 2	swap_none
 1	swap_ok
 3	swarm
-3	swarm_burst
+4	swarm_burst
 1	swarm_fire
 23	sweep
 1	sweep up
@@ -25966,7 +26007,7 @@
 6	tail_anchor
 6	tail_b
 2	tail_base
-3	tail_burst
+4	tail_burst
 6	tail_cut
 1	tail_fan
 6	tail_flail_l
@@ -27047,6 +27088,7 @@
 1	those drops
 1	though
 1	thoughts on {k}
+1	thrash
 4	threat
 1	threat_display
 2	threat_hourglass
@@ -27087,7 +27129,7 @@
 1	ticks
 2	ticksExisted
 4	ticks_existed
-4	tidal_burst
+5	tidal_burst
 13	tidal_lock
 7	tide
 1	tide_grotto
@@ -27186,6 +27228,7 @@
 1	titan_death
 3	titan_flat
 1	titan_hurt
+2	titan_stomp
 1	titano_dead
 1	titano_hurt
 1	titano_idle
@@ -28725,7 +28768,9 @@
 1	would change
 1	wouldn't
 1	wouldnt
+1	wound
 2	wounded
+1	wounds
 1	wounds/
 1	wounds_none
 1	wounds_report

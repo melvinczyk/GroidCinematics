@@ -313,6 +313,26 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
       return this.geoName();
    }
 
+   // GROID: wounds per hitbox (RoyalWounds): the part that took each blow is counted, a broken head or wing changes the fight
+   final RoyalWounds groid$wounds = new RoyalWounds(this);
+
+   public RoyalWounds groid$wounds() {
+      return this.groid$wounds;
+   }
+
+   /** The boss's brain opens it up for {@code ticks} (it takes more damage): the King's and the Queen's own. */
+   protected void groid$expose(int ticks) {
+   }
+
+   @Override
+   public boolean anthology$hurtMultipartPart(Entity part, net.minecraft.world.damagesource.DamageSource source, float amount) {
+      int index = part instanceof com.groid.cinematics.added.antarchy.lib.multipart.MultipartPartEntity mp ? mp.getPartIndex() : -1;
+      float before = this.getHealth();
+      boolean hurt = MultipartEntityOwner.super.anthology$hurtMultipartPart(part, source, amount);
+      if (index >= 0 && !this.level().isClientSide) this.groid$wounds.hit(index, before - this.getHealth());
+      return hurt;
+   }
+
    public MultipartLayout anthology$getMultipartLayout() {
       return RoyalBossMultipartLayout.INSTANCE;
    }
@@ -690,6 +710,37 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
       }
    }
 
+   /**
+    * GROID: the royals' box is 28 x 15 blocks, so vanilla's {@code Entity.move} scanned thousands of blocks for collisions several times a tick: the server
+    * ran up to 15 seconds behind with a King in the world (profiled with jstack: all in collideBoundingBox / checkInsideBlocks). They already smash whatever
+    * they are inside ({@link RoyalBlockDestruction}), so their own movement is collisionless: it follows {@link #groundYBelow} for the floor and nothing else.
+    */
+   @Override
+   public void move(net.minecraft.world.entity.MoverType type, Vec3 delta) {
+      if (type != net.minecraft.world.entity.MoverType.SELF || this.level().isClientSide || this.isRemoved() || this.noPhysics) {
+         super.move(type, delta);
+         return;
+      }
+      double nx = this.getX() + delta.x;
+      double nz = this.getZ() + delta.z;
+      double ny = this.getY() + delta.y;
+      double floor = this.groundYBelow(nx, nz, this.getY() + 0.5D);
+      boolean landed = ny <= floor + 1.0E-3D && delta.y <= 0.0D;
+      if (ny < floor) {
+         ny = floor;
+      }
+      this.setPos(nx, ny, nz);
+      this.setOnGround(landed);
+      this.horizontalCollision = false;
+      this.verticalCollision = false;
+      this.verticalCollisionBelow = landed;
+      Vec3 m = this.getDeltaMovement();
+      if (landed && m.y < 0.0D) {
+         this.setDeltaMovement(m.x, 0.0D, m.z);
+      }
+      this.fallDistance = 0.0F;
+   }
+
    public void travel(Vec3 travelVector) {
       if (this.isRoyalFlying() && this.isEffectiveAi()) {
          this.moveRelative(this.getSpeed(), travelVector);
@@ -730,6 +781,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
          this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
          if (!this.isDeadOrDying()) {
             this.attackScheduler.tick();
+            this.groid$wounds.tick();
          }
 
          if (this.recoveryWindowTicks > 0) {
@@ -776,6 +828,8 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
                      if (!aeriallyStabilized) {
                         this.getLookControl().setLookAt(primaryTarget, 30.0F, 30.0F);
                      }
+                  } else if (this.isRoyalFlying() && this.driftWhileHeld()) {
+                     this.driftAroundTarget(primaryTarget);
                   }
 
                   this.tickRoyalBeam(primaryTarget, !movementBlocksAttacks && !this.blocksRoyalBeamScheduling());
@@ -1176,6 +1230,28 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
       return true;
    }
 
+   /** GROID: true while a move holds the body but the boss should keep flying (the Queen's casts): she drifts on, she does not hang. */
+   protected boolean driftWhileHeld() {
+      return false;
+   }
+
+   /** A slow tangent drift round the target (about a quarter of a block a tick at most), the height held: flight that carries through an attack. */
+   private void driftAroundTarget(LivingEntity target) {
+      Vec3 away = this.position().subtract(target.position()).multiply(1.0D, 0.0D, 1.0D);
+      if (away.lengthSqr() < 1.0E-4D) {
+         return;
+      }
+      away = away.normalize();
+      double dir = (this.tickCount / 200) % 2 == 0 ? 1.0D : -1.0D;
+      Vec3 tangent = new Vec3(-away.z * dir, 0.0D, away.x * dir);
+      Vec3 m = this.getDeltaMovement().add(tangent.scale(0.03D));
+      double horizontal = Math.sqrt(m.x * m.x + m.z * m.z);
+      if (horizontal > 0.25D) {
+         m = new Vec3(m.x * 0.25D / horizontal, m.y, m.z * 0.25D / horizontal);
+      }
+      this.setDeltaMovement(m);
+   }
+
    private boolean steerTowardTarget(LivingEntity target) {
       double dx = target.getX() - this.getX();
       double dz = target.getZ() - this.getZ();
@@ -1215,7 +1291,13 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
             this.aerialCombatAnchorTicks = 0;
             boolean closeVertically = Math.abs(wantedY - this.getY()) <= 2.5D;
             if (atStandoff && closeVertically) {
-               this.getNavigation().stop();
+               // GROID (0.334): at her standoff she did nothing but hover on the spot between moves. Now she drifts round the target on a slow orbit
+               // (the direction flips every ten seconds) and rises and sinks a little, so the royals in the air are never still.
+               double turn = ((this.tickCount / 200) % 2 == 0 ? 1.0D : -1.0D) * 0.35D;
+               double cos = Math.cos(turn), sin = Math.sin(turn);
+               Vec3 around = new Vec3(awayFromTarget.x * cos - awayFromTarget.z * sin, 0.0D, awayFromTarget.x * sin + awayFromTarget.z * cos);
+               Vec3 spot = target.position().add(around.scale(standoff));
+               this.getMoveControl().setWantedPosition(spot.x, wantedY + 1.5D * Math.sin(this.tickCount / 30.0D), spot.z, 0.55D);
             } else {
                this.getMoveControl().setWantedPosition(wanted.x, wantedY, wanted.z, approachSpeed);
             }
@@ -1689,6 +1771,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
    }
 
    protected final void setRoyalFlying(boolean flying) {
+      if (flying && this.groid$wounds != null && this.groid$wounds.wingBroken()) flying = false;   // GROID: a broken wing keeps it down
       if (this.entityData.get(ROYAL_FLYING) != flying) {
          this.navigation.stop();
          this.entityData.set(ROYAL_FLYING, flying);
@@ -2256,6 +2339,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
 
    public void addAdditionalSaveData(CompoundTag tag) {
       super.addAdditionalSaveData(tag);
+      this.groid$wounds.save(tag);
       tag.putBoolean("RoyalFlying", this.isRoyalFlying());
       tag.putBoolean("RoyalScalingInitialized", this.multiplayerScalingInitialized);
       tag.putInt("RoyalScalingParticipants", this.encounterParticipants.size());
@@ -2266,6 +2350,7 @@ public abstract class RoyalBossEntity extends Monster implements GeoEntity, Mult
 
    public void readAdditionalSaveData(CompoundTag tag) {
       super.readAdditionalSaveData(tag);
+      this.groid$wounds.load(tag);
       this.setRoyalFlying(!tag.contains("RoyalFlying") || tag.getBoolean("RoyalFlying"));
       this.multiplayerScalingInitialized = tag.getBoolean("RoyalScalingInitialized");
       this.royalDamageMultiplier = Math.max(1.0D, tag.getDouble("RoyalDamageMultiplier"));

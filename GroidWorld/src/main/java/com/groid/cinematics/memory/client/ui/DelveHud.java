@@ -15,11 +15,12 @@ import static com.groid.cinematics.board.client.ForgeFx.*;
  * are and how many foes are left; a mutator when there is one. Every left-hand text is cut to what its line leaves free, so nothing overlaps whatever a room set or a goal is called.
  */
 public final class DelveHud {
-    private static final int X = 4, Y = 4, W = 132, PAD = 4, LINE = 11;
+    private static final int X = 4, Y = 4, W = 132, PAD = 4, LINE = 11, MAP_H = 80;
     private static final int OPEN = 0xFFD24A, FIGHT = 0xFF8A6A;
     private static final long SCROLL_REST = 1500;
     private static CineNetwork.DelveHud s;
     private static CineNetwork.DelveClock clock;
+    private static CineNetwork.DelveMap map;
     private static long popAt;
     private static int lastFragments, popValue;
 
@@ -44,6 +45,11 @@ public final class DelveHud {
     /** From the server: the time left. */
     public static void clock(CineNetwork.DelveClock m) {
         clock = m;
+    }
+
+    /** From the server: the floor's visited rooms (empty takes the map down). */
+    public static void map(CineNetwork.DelveMap m) {
+        map = m.rooms().isEmpty() ? null : m;
     }
 
     public static boolean active() {
@@ -128,5 +134,36 @@ public final class DelveHud {
         text(g, cut(where, inner - font().width(tail) - 6), x, y, s.fighting() ? FIGHT : STEEL, 1);
         y += LINE;
         if (!s.mutator().isEmpty()) text(g, cut(s.mutator(), inner), x, y, 0xB560FF, 1);
+
+        drawMap(g, Y + h + 3);
+    }
+
+    /**
+     * The floor's map under the panel, Doom-automap style: only the rooms you have entered, their doorways (lit once the room behind is known too), you as a dot and
+     * the room you are in outlined. The scale is the whole floor's extent, so the map does not jump as rooms come in.
+     */
+    private static void drawMap(GuiGraphics g, int top) {
+        CineNetwork.DelveMap m = map;
+        Minecraft mc = Minecraft.getInstance();
+        if (m == null || mc.player == null) return;
+        fill(g, X, top, X + W, top + MAP_H, SOOT, .82f);
+        frame(g, X, top, W, MAP_H, 1, EDGE, 1);
+        float ew = m.x1() - m.x0() + 1, ed = m.z1() - m.z0() + 1;
+        float sc = Math.min((W - PAD * 2) / ew, (MAP_H - PAD * 2) / ed), ox = X + (W - ew * sc) / 2, oy = top + (MAP_H - ed * sc) / 2;
+        double px = mc.player.getX(), pz = mc.player.getZ();
+        for (CineNetwork.MapRoom r : m.rooms()) {
+            float x0 = ox + (r.x0() - m.x0()) * sc, z0 = oy + (r.z0() - m.z0()) * sc;
+            float x1 = ox + (r.x1() + 1 - m.x0()) * sc, z1 = oy + (r.z1() + 1 - m.z0()) * sc;
+            int col = r.boss() ? FIGHT : r.cleared() ? FAINT : STEEL;
+            fill(g, x0, z0, x1, z1, col, r.cleared() ? .3f : .5f);
+            frame(g, x0, z0, x1 - x0, z1 - z0, 1, col, 1);
+            if (px >= r.x0() && px <= r.x1() + 1 && pz >= r.z0() && pz <= r.z1() + 1) frame(g, x0 - 1, z0 - 1, x1 - x0 + 2, z1 - z0 + 2, 1, HOT, 1);
+            for (int i = 0; i + 2 < r.doors().size(); i += 3) {
+                float dx = ox + (r.doors().get(i) + .5f - m.x0()) * sc, dz = oy + (r.doors().get(i + 1) + .5f - m.z0()) * sc;
+                fill(g, dx - 1, dz - 1, dx + 1, dz + 1, r.doors().get(i + 2) == 1 ? ASH : EDGE, 1);
+            }
+        }
+        float dx = ox + (float) (px - m.x0()) * sc, dz = oy + (float) (pz - m.z0()) * sc;
+        fill(g, dx - 1.5f, dz - 1.5f, dx + 1.5f, dz + 1.5f, 0xFFFFFF, 1);
     }
 }

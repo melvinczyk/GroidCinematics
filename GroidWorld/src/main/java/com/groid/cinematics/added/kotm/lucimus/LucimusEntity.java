@@ -95,6 +95,8 @@ public class LucimusEntity extends KotmBeast {
 
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("rend", "g_rend", 0, 12, 6, 200, new double[] {0.15, 1.13, 2.61}, "star_burst", false, 1.0F, KotmBeast.CROWD));
+        a.add(combo("seize_crush", "g_seize_crush", 0, 11, 6, 200, new double[] {0.4, 2.18}, null, false, 1.1F, KotmBeast.PUNISH));
         a.add(breath("star_beam", 14, 80, 8, 260, 40, 64, 1.8F, 2.0F, 2.4F));
         a.add(Attack.ranged("comet", 8, 40, 3, 400, 22, this::comet).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("astral", 5, 30, 3, 380, 60, this::astral).tag(KotmBeast.CROWD));

@@ -13,6 +13,9 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -407,6 +410,24 @@ public final class CineNetwork {
         CHANNEL.registerMessage(58, RemembranceBuy.class, (m, b) -> b.writeUtf(m.id(), 64), b -> new RemembranceBuy(b.readUtf(64)), RemembranceBuy::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(59, DelveBuildKey.class, (m, b) -> {}, b -> new DelveBuildKey(), DelveBuildKey::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(60, DelveClock.class, (m, b) -> b.writeVarInt(m.secondsLeft()), b -> new DelveClock(b.readVarInt()), DelveClock::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(74, DelveMap.class, (m, b) -> {
+            for (int x : new int[]{m.x0(), m.z0(), m.x1(), m.z1(), m.rooms().size()}) b.writeVarInt(x);
+            for (MapRoom r : m.rooms()) {
+                for (int x : new int[]{r.x0(), r.z0(), r.x1(), r.z1()}) b.writeVarInt(x);
+                b.writeBoolean(r.cleared());
+                b.writeBoolean(r.boss());
+                b.writeVarIntArray(r.doors().stream().mapToInt(Integer::intValue).toArray());
+            }
+        }, b -> {
+            int x0 = b.readVarInt(), z0 = b.readVarInt(), x1 = b.readVarInt(), z1 = b.readVarInt(), n = b.readVarInt();
+            List<MapRoom> rooms = new ArrayList<>(n);
+            for (int i = 0; i < n; i++) {
+                int rx0 = b.readVarInt(), rz0 = b.readVarInt(), rx1 = b.readVarInt(), rz1 = b.readVarInt();
+                boolean cleared = b.readBoolean(), boss = b.readBoolean();
+                rooms.add(new MapRoom(rx0, rz0, rx1, rz1, cleared, boss, Arrays.stream(b.readVarIntArray()).boxed().toList()));
+            }
+            return new DelveMap(x0, z0, x1, z1, rooms);
+        }, DelveMap::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(61, OpenDelveBook.class, (m, b) -> {
             b.writeByte(m.page());
             b.writeUtf(m.json(), 262144);
@@ -843,6 +864,20 @@ public final class CineNetwork {
             ctx.get().setPacketHandled(true);
         }
     }
+
+    /**
+     * Server to client: a delve floor's map, for the HUD. Only the rooms the player has been in are listed (rooms not yet entered never leave the server); {@code x0..z1}
+     * is the whole floor's extent so the map keeps its scale. A door is {@code x, z, known} triples: known when the room behind it has been entered too. Empty takes the map down.
+     */
+    public record DelveMap(int x0, int z0, int x1, int z1, List<MapRoom> rooms) {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.groid.cinematics.memory.client.ui.DelveHud.map(this)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** One visited room: its block box (x0, z0 to x1, z1 inclusive), whether it is cleared, whether it is a boss room, its doorways as {@code x, z, known} triples. */
+    public record MapRoom(int x0, int z0, int x1, int z1, boolean cleared, boolean boss, List<Integer> doors) {}
 
     /** Server to client: a delve's clock, for the HUD. */
     public record DelveClock(int secondsLeft) {

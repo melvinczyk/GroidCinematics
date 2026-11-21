@@ -75,6 +75,8 @@ public class FishNectraEntity extends KotmBeast {
 
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(combo("skewer", "g_skewer", 0, 10, 6, 200, new double[] {0.4, 0.98, 2.16}, "pin_burst", false, 1.0F, KotmBeast.PUNISH));
+        a.add(combo("hex_flurry", "g_hex_flurry", 0, 10, 6, 200, new double[] {0.3, 1.28, 2.36}, null, false, 0.9F, KotmBeast.CROWD));
         a.add(Attack.ranged("sigilstorm", 6, 22, 3, 380, 56, this::sigilstorm).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("pinning", 3, 12, 3, 300, 32, this::pinning).tag(KotmBeast.PUNISH));
         if (decoy) return;
