@@ -15803,6 +15803,7 @@
 1	g_gore
 1	g_grab_beat
 1	g_groveburst
+1	g_hammerfall
 5	g_harvest
 1	g_haymaker
 2	g_head_toss
@@ -15836,6 +15837,7 @@
 1	g_idle_stretch
 2	g_idle_sway
 1	g_idle_yawn
+1	g_iron_march
 1	g_kick_l
 1	g_kick_r
 10	g_knockdown
@@ -15870,6 +15872,7 @@
 1	g_pile_driver
 1	g_pinning
 1	g_pounce
+1	g_pound
 5	g_present
 5	g_prowl
 8	g_quake
@@ -15913,6 +15916,7 @@
 2	g_tail_slam=Tail Splash
 1	g_tail_slam=Tail Swat
 1	g_tailstorm
+1	g_tantrum
 1	g_tectonic
 1	g_tempest
 1	g_thrash
@@ -17494,6 +17498,7 @@
 2	halt
 1	halve
 7	hammer
+1	hammerfall
 9	hand
 2	hand me
 1	hand/
@@ -18568,6 +18573,7 @@
 1	iron_
 1	iron_golem
 1	iron_ingot
+1	iron_march
 1	iron_sword
 1	ironforged
 1	irons_spellbooks
@@ -19439,7 +19445,7 @@
 5	launch
 13	lava
 2	lava_beam
-2	lava_burst
+3	lava_burst
 1	lava_eater
 1	lava_geyser
 1	lava_lizard
@@ -22903,6 +22909,7 @@
 3	pounceSlam
 1	pounce_takeoff
 1	pouncing
+1	pound
 4	pour
 1	pours
 1	pow
@@ -23035,7 +23042,7 @@
 1	quad
 1	quad_size
 1	quads
-16	quake
+17	quake
 2	quake_drum
 1	quake_stomp
 1	quart
@@ -25472,7 +25479,7 @@
 1	stalhrim
 4	stall
 1	stalwart
-3	stamp
+5	stamp
 2	stampede
 1	stampede_pack
 3	stance
@@ -26071,6 +26078,7 @@
 2	talking
 1	talking to you
 1	tank
+1	tantrum
 1	tar_slug_marker
 2	tard
 1	tarded
