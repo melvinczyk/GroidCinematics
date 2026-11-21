@@ -533,6 +533,7 @@
 1	 is down. I blinked and missed it.
 1	 is down. Take a breath.
 1	 is down. You had 
+1	 is forming...
 1	 is giving you 
 1	 is here. Best one in the world, don't tell it I said so.
 1	 is in another dimension, 
@@ -7301,6 +7302,7 @@
 1	The way in
 1	The way is forming...
 1	The way is open. Right-click the altar again to take the orb back.
+1	The way to 
 1	The way would not form. Your orb is kept.
 1	The way would not open. Your orb is kept.
 1	The weight of their blows; everything they do is scaled by it over the default.
@@ -11393,7 +11395,7 @@
 1	blangoroar
 5	blangtheme
 3	blank
-35	blast
+37	blast
 1	blast_protection
 2	blaze
 2	blazes
@@ -14327,6 +14329,7 @@
 1	ember_censer
 1	ember_flame
 10	ember_heart
+2	ember_rain
 1	ember_roar
 1	ember_rocks
 2	ember_rupture
@@ -15777,12 +15780,13 @@
 4	g_down_struggle
 2	g_drink
 1	g_eat
+1	g_ember_rain
 1	g_enrage
 16	g_enrage_roar
 1	g_execution
 4	g_exhausted
 2	g_fall
-2	g_firestorm
+1	g_firestorm
 2	g_fist
 4	g_flee_start
 2	g_flinch
@@ -15834,6 +15838,7 @@
 10	g_knockdown
 3	g_land
 3	g_last_stand
+1	g_lava_beam
 4	g_limp
 1	g_limp_
 1	g_limp_fore_l
@@ -15854,6 +15859,7 @@
 1	g_maelstrom
 1	g_near
 1	g_nether_rend
+1	g_nova_beam
 1	g_o_t
 1	g_orbital
 1	g_overhand
@@ -15900,6 +15906,7 @@
 1	g_tectonic
 1	g_tempest
 1	g_tide
+1	g_titan_stomp
 7	g_toward
 2	g_trip
 4	g_trot
@@ -19415,7 +19422,7 @@
 1	laughroar
 5	launch
 13	lava
-1	lava_beam
+2	lava_beam
 2	lava_burst
 1	lava_eater
 1	lava_geyser
@@ -22105,6 +22112,7 @@
 1	notifying
 2	notyet
 16	nova
+2	nova_beam
 12	now
 1	now reset themselves
 1	nth_fire
@@ -23004,7 +23012,7 @@
 1	pvp_hit
 1	pvp_kill
 1	pyramid
-4	pyre_burst
+7	pyre_burst
 2	pyre_snatch
 1	q
 1	quad
@@ -27198,6 +27206,7 @@
 1	titan_death
 3	titan_flat
 1	titan_hurt
+2	titan_stomp
 1	titano_dead
 1	titano_hurt
 1	titano_idle

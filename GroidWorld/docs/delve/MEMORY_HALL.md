@@ -264,3 +264,24 @@ degrees, so it lay tilted. It is now `--rot` straightened (Bodymidlast, Midbody,
 - Laying an orb on a dungeon altar now **builds the dungeon first** (`Delve.prebuild`, `MemoryRealm.prepareFromHall`: the first floor stands in a free plot, nobody in it; the server pauses while it builds, tens of seconds the first time) and only then spawns the portal (`Hall.openGate`). Stepping through takes the prebuilt floor (`Delve.descend`), the portal closes and the orb flares out with it. Taking the orb back, walking off or logging out takes the dungeon down (`MemoryRealm.discardPrepared`). If it cannot be built the orb is kept.
 - The block that floats over a dungeon's altar goes while the orb lies there. The hall's sweep keeps one head per shrine spot (leftovers of earlier sessions go, tagged or not) and keeps the laid orb.
 - **Pitfall (OrbFx):** never write to a `VertexConsumer` after drawing an item or entity in the same buffer source: the draw ends the batch, and the stale consumer corrupted the frame (the portal's veil vanished). Fetch `buf.getBuffer(...)` again after it.
+
+## Far arenas and open skies (2026-11-20)
+
+The owner's brief: other dungeons were seen from inside a boss room and broke the immersion, which is why arenas were closed boxes. Instead the fight is moved away and the
+sky opened.
+
+- **Far plots** (`Plots.takeFar`): every Hall fight gets its own plot, 4096 apart from x 24000 (slots `Plots.FAR + i`, 16 of them), far from the Delve's runs (768 apart, within
+  3072 of the origin), from the hall (z 4600) and from each other.
+- **Built before you can enter** (`Hall.reserve`/`ready`, like the Delve portal waiting for its dungeon): laying an orb on an altar holds a far plot and force-loads the 17 x 17
+  chunks round it; stepping onto the altar waits ("The way to X is forming...") until they are all loaded, then the fight places the arena into ready ground. The orb coming back,
+  or the fight ending, frees the plot and un-forces the chunks (`Hall.release`, `clear`).
+- **Open roofs on our own arenas** (`tools/memory_hall/open_roof.py`): floods the room's air (only air under a ceiling counts), removes the ceiling and what hung from it; the box's top
+  face stays sealed by invisible barrier (`Hall.seal`), so nothing leaves. Mod-supplied structures (`memory/own`, the Cinder/Keep/Monument arenas) keep their roofs. Done:
+  **Fossil Quarry** (reads as a real open dig). Rebuilt open-air from scratch by `tools/memory_hall/open_air.py` (floor, low rim walls, set pieces, no lid): **Proving Ground** (hazard-banded rim, hangar with its assembly cradle, four pillboxes, tank traps, craters, control tower, radar mast, floodlights), **Glacier Cathedral** (ruined nave: broken walls and lancets, two colonnades some snapped, the ice throne and its fan of spires) and **Reliquary** (cruciform, crying-obsidian dais ringed by eight sea-lantern pillars, bone fangs, flooded east and west arms, a toppled statue). Not applied blind to the rest: audit by render (2026-11-20): Reliquary (a solid slab with a cruciform shaft: opening it leaves a narrow pit),
+  Glacier Cathedral (a plain ice box, near empty) and Proving Ground (speckled walls) need rebuilding as open-air designs, not a lid off.
+
+### Remaining own arenas opened (2026-11-20)
+agony_court, assembly_deck, copper_hall, deepest_basin, draugr_crypt, drowned_sanctum, echo_well, foundry_caldera, hollow_stump, marble_forge and sand_hypostyle ran through `tools/memory_hall/open_roof.py` (ceiling, domes and hanging pieces removed; walls kept; the Hall's invisible barrier still seals the top). Checked in renders. Not yet in-game tested; rebuild any that read poorly from inside (drowned_sanctum is bland, marble_forge is a tall shaft).
+
+### Round 2: eleven arenas rebuilt wide and calm (2026-11-20)
+The roof-stripped boxes (previous section) read as cramped, noisy holes, so copper_hall, marble_forge, agony_court, deepest_basin, draugr_crypt, echo_well, drowned_sanctum, sand_hypostyle, foundry_caldera, hollow_stump and the missing skarrn_lodge are rebuilt from scratch by `tools/memory_hall/open_air2.py`: same sizes and spots, low ragged rims, floors of two or three blocks in big patches or clean inlay (no speckle), handplaced set pieces per boss (gantry crane, marble colonnade and forge, gibbet gallows, sculk crater, dragon-rib nave and skull, tiered echo bowl, drowned pool with tentacle stumps, sand funnel under a hypostyle, lava moat with bridges, tree-ring stump with roots, burned lodge with antler seat). Not yet tested in game. `assembly_deck.nbt` is unused by hall.json and left as is.
