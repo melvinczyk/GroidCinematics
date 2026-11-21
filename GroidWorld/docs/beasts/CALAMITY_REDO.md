@@ -179,3 +179,6 @@ All 39 moves (these plus the beams) forced in game on a survival player with no 
 Hand-keyed clips (`tools/kinghog_fk.py`, `tools/grugantuar_fk.py`, polish pass included), played by `KotmBeast.combo(...)` like the others: Kinghog `pound` (three ground pounds, a great overhead fourth; lava bursts) and `tantrum`
 (six alternating fists, quakes); Grugantuar `hammerfall` (fists down left-right-left-right) and `iron_march` (five stamps, quicker than the Siege Stride; stamp rings). All four forced in game, 0 exceptions.
 Only Gumborah (its own baked port, not a `KotmBeast`) is left.
+
+Gumborah (own baked port, `KingGumborahEntity`, a helper-type entity that wanders and sleeps rather than hunting): it already has beams, kicks, bites, flight, a gum wall and a lightning storm, and no code that backs away from a target, so
+it only got the shared **footfalls** (a port of `KotmBeast.footfall` into its `serverTick`). Summon id `groidcinematics:kotm_king_gumborah`; ran 30 s in game, 0 exceptions. Every calamity is now covered.
