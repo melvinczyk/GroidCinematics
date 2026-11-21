@@ -2,7 +2,7 @@
 A cross of four arms round a tiled ring at the centre; over it a copper balance beam runs the hall on the E-W line with a pan hung from each end of it: the west pan has been weighed down to
 the floor under a heap of ingot piles, the east pan stays high. Four quarters between the arms, each behind a low wall with a two-wide opening at the inner corner: the tally counter (NW:
 counter, lectern, a board of copper tokens), the tool lockers (NE: barrels two high, grindstone, smithing table), the lamp store (SW: shelves of lanterns and lit lamps), the cooling pit (SE:
-a grate over lava, ingot piles round it). Outer corners hold a post with a copper cap each.
+open lava in a curbed pit, ingot piles round it). Outer corners hold a post with a copper cap each.
 Template: git show de510456f:GroidWorld/.../copper/delve/flow_entrance.nbt. Run from GroidWorld/: python tools/rooms/copper_entrance.py <template> <out>"""
 import sys; sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from copper_kit import *
@@ -64,13 +64,16 @@ for x in (3, 4, 5, 6, 7):
     s(x, 3, 25, TSLAB + "[type=bottom]"); s(x, 4, 25, LAMP + "[hanging=false]" if x % 2 else "redstone_lamp[lit=true]")
 f(3, 2, 26, 7, 2, 26, DB)
 # --- SE the cooling pit: grate over lava, ingot piles
-f(22, 0, 22, 24, 0, 24, "lava")                      # lava under the grate (grate flush with the floor)
-for x in range(22, 25):
-    for z in range(22, 25): s(x, 1, z, GRATE)
+# lava open in the floor (y=1, base y=0 solid under it), every side the floor row's own solid blocks: contained (copper_kit.contain_check). A rim of slabs one up marks it.
+f(22, 1, 22, 24, 1, 24, "lava")
 for x in range(21, 26):
     for z in (21, 25): s(x, 1, z, PD)
 for z in (22, 23, 24):
     for x in (21, 25): s(x, 1, z, PD)
+for x in range(21, 26):
+    for z in (21, 25): s(x, 2, z, PSLAB + "[type=bottom]")
+for z in (22, 23, 24):
+    for x in (21, 25): s(x, 2, z, PSLAB + "[type=bottom]")
 s(21, 2, 26, "barrel[facing=up]"); s(22, 2, 26, "barrel[facing=up]"); s(22, 3, 26, "barrel[facing=up]")
 for (x, z) in ((25, 26), (26, 25)): s(x, 2, z, cu("copper_block", 0)) if False else None
 for (x, z) in ((20, 24), (20, 23), (26, 24)): s(x, 2, z, cu("copper_block", 0))

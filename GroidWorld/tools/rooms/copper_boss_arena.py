@@ -1,6 +1,6 @@
 """Copper / boss_arena: THE HEART ENGINE (81 x 38 x 81, gate S on x = 40). The Copper Works' boss room (boss_room piece).
 A round foundry of radius 37 under a tall stepped dome. In the middle the crucible: a pool of lava inside a chimney ring of oxidised copper (four arches let its light out) that rises through the
-dome. Round it an island of tile with a weathered-copper inlay, then a moat of lava under iron grate (the grate is the floor: it glows) cut by four 5-wide tile bridges on the compass
+dome. Round it an island of tile with a weathered-copper inlay, then a moat of open lava (floor row y=1, kerbed, base solid) cut by four 5-wide tile bridges on the compass
 lines. Beyond the moat the foundry floor of polished andesite in broad smooth-stone patches. Round the wall a gallery of grate 12 up on sixteen posts, a bank of lit blast furnaces under copper hoods
 along its back, reached by two ladders at the back of the hall. Eight ribs run from the posts under the dome to a crown ring round the chimney; lamps hang from them. Bays above the gallery:
 verdigris plates and lit grilles.
@@ -25,7 +25,7 @@ for x in range(3, 78):
         if 7.2 <= r <= 8.2: s(x, 1, z, cu("cut_copper", 1))
         if 9.4 < r <= 17.4:
             if bridge: s(x, 1, z, DT if (x + z) % 7 else CDT)
-            else: s(x, 0, z, "lava"); s(x, 1, z, GRATE)
+            else: s(x, 1, z, "lava")
         if 17.4 < r <= 18.4 and not bridge: s(x, 1, z, PD)                 # the moat's outer kerb
         if 26.0 <= r <= 26.8 and g(x, 1, z) == "polished_andesite": s(x, 1, z, DT)
 for (cx, cz, rx, rz) in ((16, 22, 5, 4), (64, 24, 5, 4), (18, 60, 5, 4), (62, 60, 4, 5), (40, 8, 5, 3)):
@@ -38,7 +38,7 @@ for (x, z) in ((40, 66), (39, 62), (22, 40), (58, 38), (40, 22), (30, 56), (52, 
 for x in range(CX - 6, CX + 7):
     for z in range(CZ - 6, CZ + 7):
         r = math.hypot(x - CX, z - CZ); t = top(r)
-        if r < 3.4: s(x, 0, z, "lava"); s(x, 1, z, "lava")
+        if r < 3.4: s(x, 1, z, "lava")
         elif r <= 4.6:
             arch = (abs(x - CX) <= 1 or abs(z - CZ) <= 1)
             for y in range(2, top(4.0)):

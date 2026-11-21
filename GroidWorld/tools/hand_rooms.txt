@@ -76,3 +76,5 @@ tomb/delve/flow_guardian
 tomb/delve/boss_arena
 tomb/delve/boss_arena_b
 tomb/delve/flow_boss
+copper/delve/slag_duct
+copper/delve/slag_well
