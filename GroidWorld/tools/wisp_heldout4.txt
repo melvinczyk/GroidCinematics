@@ -1,0 +1,149 @@
+# Held-out set 4 (0.49.0): written before wisp_brain_examples.txt, and never copied into it or the phrasebook. Keep it that way.
+# INTENT<TAB>sentence. Used with: WispSense <brain dir> tools/wisp_heldout4.txt
+SORT	could u clean up my inventory its a disaster
+SORT	put my hotbar in order
+SORT	arrange my stuff nicely
+STASH	dump my cobble and dirt in a chest
+STASH	my bags full go store the extras
+STASH	offload my junk into storage for me
+FETCH	go get me some bread
+FETCH	can u bring me 3 diamonds from my chests
+FETCH	i could use a few more arrows
+FETCH	grab my shield from storage
+FETCH	fetch 32 cobblestone
+GIFT	can you heal me up
+GIFT	im low on health fix me
+GIFT	light up this area for me
+GIFT	i keep drowning help me breathe
+GIFT	make me run faster
+GIFT	i got poisoned can you fix it
+LOCATE	wheres the nearest village at
+LOCATE	any desert temples close by
+LOCATE	help me find an ancient city
+LOCATE	is there a mansion anywhere near
+THREATS	is it safe out here
+THREATS	am i in danger right now
+THREATS	anything dangerous nearby
+THREATS	should i be worried
+MOBCHECK	any creepers close
+MOBCHECK	do u see any skeletons around
+AROUND	what is around us right now
+AROUND	scan the area for me
+STATS	how am i doing health wise
+STATS	whats my hp
+STATS	am i hungry
+STAT	show me all my stats
+WHEREAMI	where the heck am i
+WHEREAMI	what biome is this
+WHEREAMI	give me my coordinates
+HOME	point me towards my house
+HOME	which way is base
+HOME	i wanna go back home
+GRAVE	where did i die last
+GRAVE	i lost everything when i died where is it
+GRAVE	show me where my stuff dropped
+FIND	which chest has my iron
+FIND	where did i put my diamonds
+FIND	do i have any gold somewhere
+WAYPOINT_SET	remember this location
+WAYPOINT_SET	save this spot as mine
+WAYPOINT_LIST	what places have you saved
+WAYPOINT_FORGET	delete that waypoint
+COME	come over here wisp
+COME	get back here
+COME	where did u run off to
+STAY	stick with me
+STAY	dont wander off
+STAY	keep close to me
+STOP	stop doing that
+STOP	enough stop
+STOP	cancel what youre doing
+SILENCE	shh be quiet
+SILENCE	can u talk less
+SILENCE	please stop chattering so much
+GO_AWAY	leave me alone for a while
+GO_AWAY	go away for now
+GO_AWAY	i need some space
+GOODBYE	ok im logging off see ya
+GOODBYE	gotta go bye wisp
+GOODBYE	night night
+HELLO	heyyy wisp
+HELLO	sup little guy
+HELLO	good evening wisp
+HELLO	hello again
+THANKS	thx a lot
+THANKS	cheers for that
+THANKS	appreciate it wisp
+THANKS	thank u so much
+SORRY	sorry about that
+SORRY	my bad wisp
+SORRY	forgive me pls
+INSULT	ur useless
+INSULT	you are the dumbest thing ever
+INSULT	stupid wisp
+YES	yes please
+YES	yeah go for it
+YES	sure thing
+NO	no thanks
+NO	nope not now
+NO	dont do it
+HOWRU	how u doing wisp
+HOWRU	hows it going
+HOWRU	are you doing ok
+WHO	what even are you
+WHO	who made you
+JOKE	tell me something funny
+JOKE	got any jokes
+LAUGH	lol thats hilarious
+LAUGH	haha good one
+HELP	what commands do you know
+HELP	how do i use you
+HELP	what kinda things can you do for me
+TIME	what time is it rn
+TIME	is it night yet
+WEATHER	is it gonna rain
+WEATHER	whats the weather like
+TRICK	do a little dance
+TRICK	do a backflip
+TRICK	show off a bit
+COLOR	turn purple
+COLOR	can you change your color to green
+COLOR	go red
+PRESENT	here have this apple
+PRESENT	i brought you a gift
+FEEL	im so tired of everything today
+FEEL	i feel really lonely
+FEEL	im having the best day ever
+FEEL	ugh im so frustrated
+ADVICE	what should i work on
+ADVICE	give me some advice
+PROGRESS	which boss do i fight next
+PROGRESS	whats the next boss
+TIMER	set a timer for 5 minutes
+TIMER	remind me in 10 mins to eat
+RECIPE	whats the recipe for a furnace
+RECIPE	how do you craft a bed
+TALLY	how many mobs have i killed
+TALLY	how many deaths do i have
+LORE	who is helvar
+LORE	tell me about the soul riders
+RECALL	do you remember my name
+TELL	my name is steve
+PAUSE	stop healing me automatically
+PAUSE	turn off mob highlighting
+RESUME	start highlighting mobs again
+RESUME	you can talk again
+CHATTY	talk to me more
+CHATTY	i like when you talk
+UNDO	undo that
+UNDO	put everything back how it was
+PLAYERS	whos online
+PLAYERS	is anyone else playing
+PING	highlight that mob
+PING	mark that thing
+WHATISTHAT	what is that thing
+WHATISTHAT	what mob is that
+CHESTLOOK	whats in that chest
+WEAR	how good is my armor
+HEAT	is helvar after me
+HEAT	when is the next rider coming

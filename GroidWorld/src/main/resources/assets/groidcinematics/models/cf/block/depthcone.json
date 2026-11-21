@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "groidcinematics:cf/block/depth_cone_2",
+    "particle": "groidcinematics:cf/block/depth_cone_2"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,112 @@
+{
+ "variants": {
+  "part=0": [
+   {
+    "model": "bestiary:block/crown_root_base",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/crown_root_base",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/crown_root_base",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/crown_root_base",
+    "y": 270
+   }
+  ],
+  "part=1": [
+   {
+    "model": "bestiary:block/crown_root_middle",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/crown_root_middle",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/crown_root_middle",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/crown_root_middle",
+    "y": 270
+   }
+  ],
+  "part=2": [
+   {
+    "model": "bestiary:block/crown_root_tip",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/crown_root_tip",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/crown_root_tip",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/crown_root_tip",
+    "y": 270
+   }
+  ],
+  "part=3": [
+   {
+    "model": "bestiary:block/crown_root_vine",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/crown_root_vine",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/crown_root_vine",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/crown_root_vine",
+    "y": 270
+   }
+  ],
+  "part=4": [
+   {
+    "model": "bestiary:block/crown_root_coil",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/crown_root_coil",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/crown_root_coil",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/crown_root_coil",
+    "y": 270
+   }
+  ],
+  "part=5": [
+   {
+    "model": "bestiary:block/crown_root_tuft",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/crown_root_tuft",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/crown_root_tuft",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/crown_root_tuft",
+    "y": 270
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+# The "didn't understand" ladder: WANT<TAB>lost-count<TAB>smallest pool it may answer from.
+# It never goes quiet any more (no more silence after four): every rung has something to say, and lost 4+ changes flavour as the run goes on.
+# java -cp <full classpath> com.groid.cinematics.wisp.WispMind --lost tools/wisp_lost_cases.txt
+OK	1	3
+OK	2	1
+OK	3	1
+OK	4	3
+OK	5	3
+OK	6	3
+OK	7	3
+OK	8	3
+OK	12	3
+OK	20	3
+OK	100	3

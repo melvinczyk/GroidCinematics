@@ -1,0 +1,164 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.salmon_roe",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "roe",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "egg0",
+     "parent": "roe",
+     "pivot": [
+      0.0,
+      3.0,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        0,
+        -3
+       ],
+       "size": [
+        6,
+        6,
+        6
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "egg1",
+     "parent": "roe",
+     "pivot": [
+      5.5,
+      2.5,
+      3.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3,
+        0,
+        1
+       ],
+       "size": [
+        5,
+        5,
+        5
+       ],
+       "uv": [
+        0,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "name": "egg2",
+     "parent": "roe",
+     "pivot": [
+      -4.0,
+      2.0,
+      4.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6,
+        0,
+        2
+       ],
+       "size": [
+        4,
+        4,
+        4
+       ],
+       "uv": [
+        0,
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "name": "egg3",
+     "parent": "roe",
+     "pivot": [
+      2.5,
+      6.5,
+      2.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0,
+        4,
+        0
+       ],
+       "size": [
+        5,
+        5,
+        5
+       ],
+       "uv": [
+        0,
+        30
+       ]
+      }
+     ]
+    },
+    {
+     "name": "egg4",
+     "parent": "roe",
+     "pivot": [
+      0.0,
+      2.0,
+      6.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        0,
+        4
+       ],
+       "size": [
+        4,
+        4,
+        4
+       ],
+       "uv": [
+        0,
+        40
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

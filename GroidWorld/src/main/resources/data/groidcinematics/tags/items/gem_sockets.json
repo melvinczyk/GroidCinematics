@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "block_factorys_bosses:knight_sword", "required": false},
+    {"id": "hadean_breathe:ember", "required": false},
+    {"id": "roaring:roaring_blade_tool", "required": false},
+    {"id": "legendary_monsters:soul_great_sword", "required": false},
+    {"id": "legendary_monsters:knights_sword", "required": false}
+  ]
+}

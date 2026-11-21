@@ -1,0 +1,7305 @@
+{
+  "_comment": "Who a delve set's big fights are with (docs/delve/ENCOUNTERS.md). elements: how a set's attacks look, sound and bite (particles by id, or dust:#rrggbb[:size]; a missing mod falls back to vanilla). variants: a boss or miniboss, its entity (a variant type of ours, its own id and skin: memory/delve/VariantTypes, or a pack mob as it is), tier (miniboss, boss), hard (only in a hard run: a tier 4 boss; never a tier 5 one), element, moves (nova, lance, barrage, slam, field, pull, rite, storm, charge), every (ticks between moves), phases (at: health share; say; moves learned; every; adds; ward: wardstones; hazard: the room's bad ground; speed), health/damage/speed multipliers, bar (false when the mob shows its own). rosters: per set, the variants for its miniboss arenas, guardian rooms, boss room and optional boss, its element, and its squads (name, what is said, rooms: SMALL MEDIUM LARGE VERTICAL, slots of a role min-max, elite: for an elite room). A variant whose entity is not installed is skipped.",
+  "elements": {
+    "frost": {
+      "particles": {
+        "telegraph": "dust:#9fd8ff:1.6",
+        "burst": "twilightforest:snow",
+        "linger": "block_factorys_bosses:snow_flake",
+        "aura": "twilightforest:snow"
+      },
+      "sounds": {
+        "charge": "block_factorys_bosses:entity.yeti.ranged_control",
+        "impact": "legendary_monsters:ice_spike_emerge",
+        "roar": "block_factorys_bosses:entity.yeti.enrage",
+        "summon": "twilightforest:entity.twilightforest.minion.summon",
+        "hazard": "twilightforest:entity.twilightforest.ice.ambient"
+      },
+      "color": "#9fd8ff",
+      "bar": "blue",
+      "ward": "minecraft:blue_ice",
+      "effect": "minecraft:slowness",
+      "effect_ticks": 60,
+      "effect_amp": 1,
+      "freeze": 90
+    },
+    "toxic": {
+      "particles": {
+        "telegraph": "dust:#7dff3a:1.6",
+        "burst": "alexscaves:green_vent_smoke",
+        "linger": "alexscaves:acid_bubble",
+        "aura": "alexscaves:fallout"
+      },
+      "sounds": {
+        "charge": "alexscaves:nucleeper_charge",
+        "impact": "alexscaves:acid_burn",
+        "roar": "alexscaves:tremorzilla_roar",
+        "summon": "alexscaves:brainiac_throw",
+        "hazard": "alexscaves:acid_idle"
+      },
+      "color": "#7dff3a",
+      "bar": "green",
+      "ward": "minecraft:verdant_froglight",
+      "effect": "alexscaves:irradiated",
+      "effect_ticks": 100,
+      "effect_amp": 0
+    },
+    "magnetic": {
+      "particles": {
+        "telegraph": "dust:#4fb3ff:1.6",
+        "burst": "eeeabsmobs:spark",
+        "linger": "more_critters:zap",
+        "aura": "eeeabsmobs:spark"
+      },
+      "sounds": {
+        "charge": "alexscaves:magnetron_assemble",
+        "impact": "alexscaves:boundroid_slam",
+        "roar": "alexscaves:magnetron_attack",
+        "summon": "alexscaves:magnetron_assemble",
+        "hazard": "more_critters:ambient.electric_hum"
+      },
+      "color": "#4fb3ff",
+      "bar": "purple",
+      "ward": "minecraft:raw_iron_block",
+      "effect": "minecraft:slowness",
+      "effect_ticks": 40,
+      "effect_amp": 0
+    },
+    "curse": {
+      "particles": {
+        "telegraph": "dust:#e0b84a:1.6",
+        "burst": "cataclysm:sandstorm",
+        "linger": "mutantmore:sand",
+        "aura": "legendary_monsters:soul_sigil"
+      },
+      "sounds": {
+        "charge": "cataclysm:remnant_charge_prepare",
+        "impact": "cataclysm:remnant_shockwave",
+        "roar": "cataclysm:remnant_roar",
+        "summon": "graveyard:block.sarcophagus.use",
+        "hazard": "cataclysm:sandstorm"
+      },
+      "color": "#e0b84a",
+      "bar": "yellow",
+      "ward": "minecraft:gilded_blackstone",
+      "effect": "minecraft:wither",
+      "effect_ticks": 60,
+      "effect_amp": 0
+    },
+    "stone": {
+      "particles": {
+        "telegraph": "dust:#c9c1b0:1.6",
+        "burst": "block_factorys_bosses:dust_cloud",
+        "linger": "block_factorys_bosses:falling_dust",
+        "aura": "block_factorys_bosses:ground_dust"
+      },
+      "sounds": {
+        "charge": "legendary_monsters:ominous_windup",
+        "impact": "legendary_monsters:ground_impact",
+        "roar": "legendary_monsters:ancient_guardian_roar",
+        "summon": "illagerinvasion:item.horn_of_sight.blow",
+        "hazard": "fdbosses:rumbling"
+      },
+      "color": "#c9c1b0",
+      "bar": "white",
+      "ward": "minecraft:amethyst_block",
+      "effect": "minecraft:slowness",
+      "effect_ticks": 40,
+      "effect_amp": 1
+    },
+    "soul": {
+      "particles": {
+        "telegraph": "dust:#5ff3ff:1.6",
+        "burst": "netherexp:soul_ember",
+        "linger": "netherexp:soul_cloud",
+        "aura": "netherexp:wisp"
+      },
+      "sounds": {
+        "charge": "netherexp:entity.vessel.warn",
+        "impact": "netherexp:entity.vessel.fire",
+        "roar": "illageandspillage:entity.spiritcaller.soul_scream",
+        "summon": "netherexp:block.treacherous_candle.spawn",
+        "hazard": "netherexp:block.ectoplasm.whispering"
+      },
+      "color": "#5ff3ff",
+      "bar": "blue",
+      "ward": "minecraft:crying_obsidian",
+      "effect": "minecraft:weakness",
+      "effect_ticks": 60,
+      "effect_amp": 0
+    },
+    "sculk": {
+      "particles": {
+        "telegraph": "dust:#1fb5b5:1.6",
+        "burst": "minecraft:sculk_soul",
+        "linger": "minecraft:sculk_charge_pop",
+        "aura": "minecraft:sculk_soul"
+      },
+      "sounds": {
+        "charge": "minecraft:block.sculk_shrieker.shriek",
+        "impact": "alexscaves:forsaken_aoe",
+        "roar": "alexscaves:forsaken_screech",
+        "summon": "alexscaves:underzealot_chant",
+        "hazard": "alexscaves:forlorn_hollows_ambience"
+      },
+      "color": "#1fb5b5",
+      "bar": "blue",
+      "ward": "minecraft:sculk_catalyst",
+      "effect": "minecraft:darkness",
+      "effect_ticks": 60,
+      "effect_amp": 0
+    },
+    "forge": {
+      "particles": {
+        "telegraph": "dust:#ff9a3c:1.6",
+        "burst": "ancient_forgemastery:ember_spark",
+        "linger": "ancient_forgemastery:gauntlet_steam",
+        "aura": "eeeabsmobs:spark"
+      },
+      "sounds": {
+        "charge": "eeeabsmobs:entity.immortal.accumulating",
+        "impact": "eeeabsmobs:entity.immortal.shake_ground",
+        "roar": "eeeabsmobs:entity.relic_annihilator.active",
+        "summon": "eeeabsmobs:entity.immortal_shaman.spell_casting",
+        "hazard": "eeeabsmobs:entity.realm_warden.hum"
+      },
+      "color": "#ff9a3c",
+      "bar": "red",
+      "ward": "minecraft:waxed_copper_block",
+      "effect": "minecraft:slowness",
+      "effect_ticks": 30,
+      "effect_amp": 0
+    },
+    "bronze": {
+      "particles": {
+        "telegraph": "dust:#ff5a1f:1.6",
+        "burst": "minecraft:lava",
+        "linger": "minecraft:flame",
+        "aura": "minecraft:smoke"
+      },
+      "sounds": {
+        "charge": "legendary_monsters:ominous_windup",
+        "impact": "twilightforest:entity.twilightforest.minoshroom.slam",
+        "roar": "mutantmonsters:entity.mutant_zombie.roar",
+        "summon": "illagerinvasion:item.horn_of_sight.blow",
+        "hazard": "minecraft:block.fire.ambient"
+      },
+      "color": "#ff5a1f",
+      "bar": "red",
+      "ward": "minecraft:gilded_blackstone"
+    }
+  },
+  "variants": [
+    {
+      "id": "frost_sentinel",
+      "name": "Frost Sentinel",
+      "title": "Warden of the Rime",
+      "entity": "groidcinematics:frost_sentinel",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "lance",
+        "nova",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The rime thickens.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It wraps itself in ice.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ]
+    },
+    {
+      "id": "rime_yeti",
+      "name": "Rime Yeti",
+      "title": "Alpha of the Cold Cells",
+      "entity": "twilightforest:alpha_yeti",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "barrage",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The cells freeze over.",
+          "moves": [
+            "storm"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "malkuth_frozen",
+      "name": "Malkuth",
+      "title": "The Frozen Crown",
+      "entity": "fdbosses:malkuth",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "barrage",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The prison answers its crown.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false,
+      "hard": true
+    },
+    {
+      "id": "frostbitten_colossus",
+      "name": "Frostbitten Colossus",
+      "title": "Lord of the Lower Halls",
+      "entity": "legendary_monsters:frostbitten_golem",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "field",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The lower halls freeze over.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It stops to chant.",
+          "moves": [
+            "rite"
+          ],
+          "every": 60
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "rime_aptrgangr",
+      "name": "Rime-Bound Aptrgangr",
+      "title": "Jailer of the Deep Cells",
+      "entity": "cataclysm:aptrgangr",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It calls the prisoners.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "frostbitten_warden",
+      "name": "Frostbitten Golem",
+      "title": "Keeper of the Lower Halls",
+      "entity": "legendary_monsters:frostbitten_golem",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "Ice spreads from it.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.33,
+          "say": "It stops to chant.",
+          "moves": [
+            "rite"
+          ],
+          "every": 60
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "frozen_mutant",
+      "name": "Mutant Frozen Zombie",
+      "title": "The Thawless",
+      "entity": "mutantmore:mutant_frozen_zombie",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It roars for the dead.",
+          "moves": [
+            "field"
+          ],
+          "adds": 3
+        }
+      ]
+    },
+    {
+      "id": "dune_sentinel_tomb",
+      "name": "Dune Sentinel",
+      "title": "The Pyramid's Guard",
+      "entity": "legendary_monsters:dune_sentinel",
+      "tier": "boss",
+      "element": "curse",
+      "moves": [
+        "barrage",
+        "lance",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Sand fills the chamber.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "Its seals glow.",
+          "ward": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "cursed_pharaoh",
+      "name": "Cursed Pharaoh",
+      "title": "Who Was Buried Here",
+      "entity": "arkane_domains:cursed_pharaoh",
+      "tier": "boss",
+      "element": "curse",
+      "moves": [
+        "field",
+        "barrage",
+        "rite"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The curse rises from the floor.",
+          "moves": [
+            "storm"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "sirok_tomb",
+      "name": "Sirok",
+      "title": "The Worm Under the Sands",
+      "entity": "block_factorys_bosses:sandworm",
+      "tier": "boss",
+      "element": "curse",
+      "moves": [
+        "barrage",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The floor gives way to sand.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false,
+      "hard": true
+    },
+    {
+      "id": "mummified_aptrgangr",
+      "name": "Mummified Aptrgangr",
+      "title": "Bound in the King's Linen",
+      "entity": "groidcinematics:mummified_aptrgangr",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "slam",
+        "field",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The linen tightens.",
+          "moves": [
+            "rite"
+          ],
+          "adds": 2,
+          "speed": 0.15
+        }
+      ]
+    },
+    {
+      "id": "tomb_gladiator",
+      "name": "Kobolediator",
+      "title": "Champion of the Burial Games",
+      "entity": "cataclysm:kobolediator",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The crowd of the dead roars.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "tomb_wadjet",
+      "name": "Wadjet",
+      "title": "Serpent of the Threshold",
+      "entity": "cataclysm:wadjet",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "lance",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The glyphs wake.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "tomb_trawler",
+      "name": "Trawler",
+      "title": "Swimmer of the Dunes",
+      "entity": "skarrier_mobs:trawler",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "pull",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The sand boils.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "tomb_emperor_scorpion",
+      "name": "Emperor Scorpion",
+      "title": "Sting of the Sealed Chambers",
+      "entity": "groidcinematics:antarchy_emperor_scorpion",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "charge",
+        "slam",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It digs in.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 0.5,
+      "damage": 0.6
+    },
+    {
+      "id": "sand_husk",
+      "name": "Sand-Cursed Husk",
+      "title": "What the Dig Woke",
+      "entity": "mutantmore:mutant_husk",
+      "tier": "boss",
+      "element": "curse",
+      "moves": [
+        "slam",
+        "barrage",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Sand geysers burst.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It calls the buried.",
+          "moves": [
+            "rite"
+          ],
+          "adds": 3
+        }
+      ]
+    },
+    {
+      "id": "forge_annihilator",
+      "name": "Relic Annihilator",
+      "title": "The Works' Last Engine",
+      "entity": "eeeabsmobs:relic_annihilator",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [
+        "slam",
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "The furnaces open.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.33,
+          "say": "Its plates lock shut.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "forge_prowler",
+      "name": "The Prowler",
+      "title": "Engine of the Lower Shafts",
+      "entity": "cataclysm:the_prowler",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its boilers vent.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "forge_wrought",
+      "name": "Wrought",
+      "title": "Iron Hulk of the Works",
+      "entity": "skarrier_mobs:wrought",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "slam",
+        "nova",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The floor shudders.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "forge_earthshaker",
+      "name": "Relic Earthshaker",
+      "title": "The Deep Hammer",
+      "entity": "eeeabsmobs:relic_earthshaker",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [
+        "slam",
+        "nova",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The shafts shake.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "ancient_guardian_stone",
+      "name": "Ancient Guardian",
+      "title": "Old Stone that Remembers",
+      "entity": "legendary_monsters:ancient_guardian",
+      "tier": "boss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The maze shakes.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "Its runes close round it.",
+          "ward": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "unbreakable_stone",
+      "name": "The Unbreakable",
+      "title": "Last Legion of the Maze",
+      "entity": "legionary:unbreakable",
+      "tier": "boss",
+      "element": "stone",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It sets its shield.",
+          "moves": [
+            "barrage"
+          ],
+          "ward": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "ouros_hard",
+      "name": "Fairkeeper Ouros",
+      "title": "The Duality's Keeper",
+      "entity": "dungeonnowloading:fairkeeper_ouros",
+      "tier": "boss",
+      "element": "stone",
+      "moves": [
+        "barrage",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The throne wakes.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false,
+      "hard": true
+    },
+    {
+      "id": "petrified_gladiator",
+      "name": "Petrified Gladiator",
+      "title": "The Labyrinth's Last Champion",
+      "entity": "groidcinematics:petrified_gladiator",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "charge",
+        "slam",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Stone cracks across the floor.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It sets its feet.",
+          "moves": [
+            "rite"
+          ],
+          "every": 60
+        }
+      ]
+    },
+    {
+      "id": "labyrinth_garhold",
+      "name": "Garhold",
+      "title": "Chain-Warden of the Maze",
+      "entity": "dungeonnowloading:garhold",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "barrage",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The chains drag loose.",
+          "moves": [
+            "storm"
+          ],
+          "adds": 2
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "stone_giant",
+      "name": "Stone-Skinned Giant",
+      "title": "Who Walls the Maze",
+      "entity": "majruszsdifficulty:giant",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Rubble falls.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "stone_jungle_zombie",
+      "name": "Mutant Jungle Zombie",
+      "title": "Grown Into the Walls",
+      "entity": "mutantmore:mutant_jungle_zombie",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "charge",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The vines tighten.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "overgrown_colossus",
+      "name": "Overgrown Colossus",
+      "title": "Moss over Old Stone",
+      "entity": "legendary_monsters:overgrown_colossus",
+      "tier": "boss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "field",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Roots break the floor.",
+          "moves": [
+            "storm"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "polarized_prowler",
+      "name": "Polarized Prowler",
+      "title": "The Twin-Pole Engine",
+      "entity": "groidcinematics:polarized_prowler",
+      "tier": "boss",
+      "element": "magnetic",
+      "moves": [
+        "pull",
+        "lance",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "Azure and scarlet split the room.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.33,
+          "say": "The poles lock round it.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ],
+      "health": 1.6
+    },
+    {
+      "id": "chesed_magnetic",
+      "name": "Chesed",
+      "title": "Storm in the Lodestone",
+      "entity": "fdbosses:chesed",
+      "tier": "boss",
+      "element": "magnetic",
+      "moves": [
+        "lance",
+        "barrage",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The field becomes a storm.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false,
+      "hard": true
+    },
+    {
+      "id": "tesla_executioner",
+      "name": "Tesla Executioner",
+      "title": "The Coil's Headsman",
+      "entity": "groidcinematics:tesla_executioner",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "pull",
+        "charge",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The field surges.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true,
+          "speed": 0.15
+        }
+      ]
+    },
+    {
+      "id": "cave_magnetron",
+      "name": "Magnetron",
+      "title": "Lord of the Lodestone",
+      "entity": "alexscaves:magnetron",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "pull",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The metal answers it.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "magnetic_amethyst_crab",
+      "name": "Amethyst Crab",
+      "title": "Burrower in the Galena",
+      "entity": "cataclysm:amethyst_crab",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It burrows.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "lodestone_golem",
+      "name": "Lodestone Golem",
+      "title": "Drawn from the Deep Ore",
+      "entity": "cataclysm:ender_golem",
+      "tier": "boss",
+      "element": "magnetic",
+      "moves": [
+        "slam",
+        "pull",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Iron leaps to it.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "irradiated_creeper",
+      "name": "Irradiated Mutant Creeper",
+      "title": "Fallout Given Form",
+      "entity": "groidcinematics:irradiated_creeper",
+      "tier": "boss",
+      "element": "toxic",
+      "moves": [
+        "field",
+        "nova",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "It glows brighter.",
+          "moves": [
+            "charge"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.33,
+          "say": "Containment fails.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ]
+    },
+    {
+      "id": "containment_prowler",
+      "name": "Containment Prowler",
+      "title": "Unit Zero, Breached",
+      "entity": "groidcinematics:containment_prowler",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "field",
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its tanks rupture.",
+          "moves": [
+            "nova"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "cave_brainiac",
+      "name": "Brainiac",
+      "title": "Head of Research",
+      "entity": "alexscaves:brainiac",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "barrage",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It calls the test subjects.",
+          "moves": [
+            "rite"
+          ],
+          "adds": 3
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "toxic_mutant_zombie",
+      "name": "Mutant Zombie",
+      "title": "It Rises Again",
+      "entity": "mutantmonsters:mutant_zombie",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "slam",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The waste feeds it.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "toxic_tank",
+      "name": "Hazmat Brute",
+      "title": "Subject Twelve",
+      "entity": "majruszsdifficulty:tank",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "slam",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its suit splits.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "breached_prowler",
+      "name": "Breached Prowler",
+      "title": "The Leak at the Core",
+      "entity": "groidcinematics:containment_prowler",
+      "tier": "boss",
+      "element": "toxic",
+      "moves": [
+        "field",
+        "barrage",
+        "storm"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The core spills over.",
+          "moves": [
+            "nova"
+          ],
+          "adds": 3,
+          "hazard": true
+        }
+      ],
+      "health": 1.4
+    },
+    {
+      "id": "keep_sentinel",
+      "name": "Deepslate Sentinel",
+      "title": "Warden of the Keep",
+      "entity": "groidcinematics:deepslate_sentinel",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "slam",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The sculk stirs.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "keep_forsaken",
+      "name": "Forsaken",
+      "title": "What the Dark Kept",
+      "entity": "alexscaves:forsaken",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "nova",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It screams.",
+          "moves": [
+            "pull"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "keep_wretch",
+      "name": "Wretch",
+      "title": "Blind, and Hunting",
+      "entity": "skarrier_mobs:wretch",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "nova",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It has your scent.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "keep_hollowmaw",
+      "name": "The Hollowmaw",
+      "title": "Glutton of the Keep",
+      "entity": "groidcinematics:hollowmaw",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It hungers.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "maze_arachne",
+      "name": "Arachne",
+      "title": "The Thread-Weaver",
+      "entity": "groidcinematics:arachne",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Her web catches fire.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "tomb_crab",
+      "name": "Sarcophagus Crab",
+      "title": "Shell of a Dead King",
+      "entity": "groidcinematics:sarcophagus_crab",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It heaves its lid.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "copper_patina",
+      "name": "Patina Warden",
+      "title": "Copper That Weathers",
+      "entity": "groidcinematics:patina_warden",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its plates turn faster.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "magnetic_array",
+      "name": "Observer Array",
+      "title": "The Works' Watch",
+      "entity": "groidcinematics:observer_array",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "An eye blows out.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "toxic_fallout",
+      "name": "Fallout Incarnation",
+      "title": "The Waste Given Form",
+      "entity": "groidcinematics:fallout_incarnation",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its core runs hot.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "toxic_sump_wyrm",
+      "name": "Sump Wyrm",
+      "title": "What the Sump Fed",
+      "entity": "groidcinematics:sump_wyrm",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It rears higher.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "frozen_sentinel",
+      "name": "Prison Sentinel",
+      "title": "The Gaol's Last Warden",
+      "entity": "groidcinematics:prison_sentinel",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It rains ice.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_ghastly_general",
+      "name": "Ghastly General",
+      "title": "Commander of the Barrow",
+      "entity": "groidcinematics:ghastly_general",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "He calls his guard.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "keep_warden_old",
+      "name": "The Keep's Warden",
+      "title": "Blind, and Listening",
+      "entity": "minecraft:warden",
+      "tier": "boss",
+      "element": "sculk",
+      "moves": [
+        "nova",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The keep goes silent.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "keep_warden",
+      "name": "Twisted Warden",
+      "title": "Echo of the Deep",
+      "entity": "ydtwo:twisted_warden",
+      "tier": "boss",
+      "element": "sculk",
+      "moves": [
+        "nova",
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The keep goes silent.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It shrouds itself.",
+          "ward": true
+        }
+      ],
+      "bar": false,
+      "hard": true
+    },
+    {
+      "id": "maze_beheaded",
+      "name": "Beheaded Knight",
+      "title": "Who Lost the Maze's Duel",
+      "entity": "legendary_monsters:beheaded_knight",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It will not fall.",
+          "moves": [
+            "slam"
+          ],
+          "speed": 0.15
+        }
+      ]
+    },
+    {
+      "id": "maze_mutant_skeleton",
+      "name": "Mutant Skeleton",
+      "title": "Keeper of the Ossuary",
+      "entity": "mutantmonsters:mutant_skeleton",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "barrage",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The niches rattle.",
+          "moves": [
+            "slam"
+          ],
+          "adds": 2
+        }
+      ]
+    },
+    {
+      "id": "maze_hercules",
+      "name": "Hercules Beetle",
+      "title": "Horned Champion of the Maze",
+      "entity": "groidcinematics:antarchy_hercules_beetle",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "slam",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its wing cases beat the air.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 0.3,
+      "damage": 0.6
+    },
+    {
+      "id": "maze_minoshroom",
+      "name": "Minoshroom",
+      "title": "The Lesser Bull",
+      "entity": "twilightforest:minoshroom",
+      "tier": "boss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "slam",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It lowers its horns.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true,
+          "speed": 0.15
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "maze_minoshroomtaur",
+      "name": "Minoshroomtaur",
+      "title": "The Bull Reborn",
+      "entity": "better_minoshroomtaur:better_minoshroomtaur",
+      "tier": "boss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "slam",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The maze closes in.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "soul_gladiator",
+      "name": "Soul Gladiator",
+      "title": "Champion of the Candles",
+      "entity": "groidcinematics:soul_gladiator",
+      "tier": "boss",
+      "element": "soul",
+      "moves": [
+        "nova",
+        "barrage",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "Souls pour from the walls.",
+          "moves": [
+            "field"
+          ],
+          "adds": 3,
+          "hazard": true
+        },
+        {
+          "at": 0.33,
+          "say": "The candles ward it.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ]
+    },
+    {
+      "id": "sanctum_spiritcaller",
+      "name": "Spiritcaller",
+      "title": "Voice of the Sanctum",
+      "entity": "illageandspillage:spiritcaller",
+      "tier": "boss",
+      "element": "soul",
+      "moves": [
+        "pull",
+        "field",
+        "rite"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The dead answer.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "soul_executioner",
+      "name": "Soul Executioner",
+      "title": "Headsman of the Candles",
+      "entity": "groidcinematics:soul_executioner",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "pull",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The candles gutter.",
+          "moves": [
+            "rite"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "soul_abomination",
+      "name": "Withered Abomination",
+      "title": "Kept in the Slate",
+      "entity": "legendary_monsters:withered_abomination",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The souls feed it.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "soul_skeletosaurus",
+      "name": "Skeletosaurus",
+      "title": "Bones of the Old Beast",
+      "entity": "legendary_monsters:skeletosaurus",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Soul fire fills its ribs.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_overlord",
+      "name": "Draugr Overlord",
+      "title": "Lord of the Barrow",
+      "entity": "groidcinematics:mb_draugr_overlord",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Rubble rains from the vault.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "dwemer_automaton",
+      "name": "Automaton",
+      "title": "Bronze Warden of the Ruin",
+      "entity": "groidcinematics:myth_automaton",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "slam",
+        "nova",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Steam vents from its joints.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 2.0
+    },
+    {
+      "id": "keep_custodian",
+      "name": "Custodian",
+      "title": "Statue of the Deep City",
+      "entity": "more_critters:custodian",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "lance",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its shell opens wide.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 1.3
+    },
+    {
+      "id": "keep_brave",
+      "name": "Brave Duelist",
+      "title": "Last Blade of the Keep",
+      "entity": "groidcinematics:brave",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "charge",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It will not yield.",
+          "moves": [
+            "slam"
+          ],
+          "speed": 0.15
+        }
+      ],
+      "health": 3.5
+    },
+    {
+      "id": "keep_watcher",
+      "name": "Watcher Prime",
+      "title": "Eyes in the Dark",
+      "entity": "alexscaves:watcher",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "pull",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The dark looks back.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 4.0
+    },
+    {
+      "id": "maze_executioner",
+      "name": "Immortal Executioner",
+      "title": "Headsman of the Legion",
+      "entity": "eeeabsmobs:immortal_executioner",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The legion answers.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 1.6,
+      "bar": false
+    },
+    {
+      "id": "maze_shaman",
+      "name": "Immortal Shaman",
+      "title": "Voice of the Legion",
+      "entity": "eeeabsmobs:immortal_shaman",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "rite",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The dead rise in the niches.",
+          "moves": [
+            "field"
+          ],
+          "adds": 3
+        }
+      ],
+      "health": 2.4
+    },
+    {
+      "id": "maze_centipede",
+      "name": "Cave Centipede",
+      "title": "Coiled in the Walls",
+      "entity": "alexsmobs:centipede_head",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It wraps the hall.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true,
+          "speed": 0.15
+        }
+      ],
+      "health": 5.0
+    },
+    {
+      "id": "toxic_viruleon",
+      "name": "Viruleon Alpha",
+      "title": "First of the Strain",
+      "entity": "skarrier_mobs:viruleon",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "charge",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its claws drip.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 1.8
+    },
+    {
+      "id": "magnetic_boundroid",
+      "name": "Boundroid Overseer",
+      "title": "Winch of the Works",
+      "entity": "alexscaves:boundroid",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "slam",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The cable sings.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "tomb_guster",
+      "name": "Guster Vortex",
+      "title": "The Breath of the Dunes",
+      "entity": "alexsmobs:guster",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "pull",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The sand rises.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 5.0
+    },
+    {
+      "id": "tomb_manticore",
+      "name": "Manticore",
+      "title": "Quill of the Sealed Sky",
+      "entity": "groidcinematics:antarchy_manticore",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "barrage",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It takes to the air.",
+          "moves": [
+            "lance"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "forge_ripper",
+      "name": "Relic Ripper",
+      "title": "Saw of the Coreforge",
+      "entity": "eeeabsmobs:relic_ripper",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "charge",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its saws spin up.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 2.5
+    },
+    {
+      "id": "forge_boiler",
+      "name": "The Boiler",
+      "title": "Plated Flame of the Works",
+      "entity": "groidcinematics:sm_armoredblaze",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "barrage",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its plates glow.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 4.0
+    },
+    {
+      "id": "forge_factory",
+      "name": "Factory Overseer",
+      "title": "The Line Never Stops",
+      "entity": "illageandspillage:factory",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "rite",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The line runs faster.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 3
+        }
+      ],
+      "health": 6.0
+    },
+    {
+      "id": "frozen_royal",
+      "name": "Royal Draugr Captain",
+      "title": "Shield of the Cells",
+      "entity": "cataclysm:royal_draugr",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The captain calls the watch.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 5.0
+    },
+    {
+      "id": "frozen_icy_enderman",
+      "name": "Icy Stalker",
+      "title": "What Walks Between Cells",
+      "entity": "groidcinematics:sm_icyenderman",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "lance",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The cold thickens.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 4.0
+    },
+    {
+      "id": "frozen_winter_wolf",
+      "name": "Winter Wolf Alpha",
+      "title": "Hunter of the Glacier",
+      "entity": "twilightforest:winter_wolf",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "charge",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The pack howls.",
+          "moves": [
+            "nova"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 5.0
+    },
+    {
+      "id": "stone_ballista",
+      "name": "Ballista Golem",
+      "title": "Siege of the Maze",
+      "entity": "dungeonnowloading:ballista_golem",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "barrage",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It reloads with fire.",
+          "moves": [
+            "lance"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 2.0
+    },
+    {
+      "id": "stone_carrier",
+      "name": "Spawner Carrier",
+      "title": "The Walking Nest",
+      "entity": "dungeonnowloading:spawner_carrier",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "rite"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The cage burns hotter.",
+          "moves": [
+            "field"
+          ],
+          "adds": 3
+        }
+      ],
+      "health": 2.5
+    },
+    {
+      "id": "stone_carniflore",
+      "name": "Carniflore Bloom",
+      "title": "Root of the Overgrowth",
+      "entity": "skarrier_mobs:carniflore",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "pull",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It flowers.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.5
+    },
+    {
+      "id": "soul_mutant_wither",
+      "name": "Mutant Wither Skeleton",
+      "title": "Bones of the Furnace",
+      "entity": "mutantmore:mutant_wither_skeleton",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Soul fire runs in its bones.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "soul_wither_knight",
+      "name": "Wither Knight Captain",
+      "title": "Shield of the Catacombs",
+      "entity": "bygonenether:wither_skeleton_knight",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The catacombs stir.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "soul_corpor",
+      "name": "Corpor Hulk",
+      "title": "The Heaped Dead",
+      "entity": "bygonenether:corpor",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It sheds souls.",
+          "moves": [
+            "nova"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "soul_mutant_skeleton",
+      "name": "Mutant Soul Skeleton",
+      "title": "The Ribcage of Candles",
+      "entity": "groidcinematics:mutant_soul_skeleton",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "barrage",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its ribs burn blue.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "soul_mutant_knight",
+      "name": "Mutant Soul Knight",
+      "title": "Iron Over Ash",
+      "entity": "groidcinematics:mutant_soul_knight",
+      "tier": "miniboss",
+      "element": "soul",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its blade takes fire.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_infernal",
+      "name": "Infernal Draugr",
+      "title": "Fire Under the Barrow",
+      "entity": "groidcinematics:mb_infernal_draugr",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "barrage",
+        "rite"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Atronachs answer.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ],
+      "health": 2.5
+    },
+    {
+      "id": "draugr_scourge",
+      "name": "Draugr Scourge Lord",
+      "title": "Ice of the Barrow",
+      "entity": "groidcinematics:mb_draugr_scourge",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The barrow freezes over.",
+          "moves": [
+            "storm"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.5
+    },
+    {
+      "id": "dwemer_guardian",
+      "name": "Spider Guardian",
+      "title": "Keeper of the Brass Halls",
+      "entity": "groidcinematics:mb_dwarven_spider_guardian",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its legs lock and steam.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ],
+      "health": 3.0
+    },
+    {
+      "id": "dwemer_sphere_prime",
+      "name": "Sphere Prime",
+      "title": "Shield of the Ruin",
+      "entity": "groidcinematics:sphere_prime",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its core runs hot.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "dwemer_spider_queen",
+      "name": "Spider Queen",
+      "title": "Mother of the Works",
+      "entity": "groidcinematics:spider_queen",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The forge on her back roars.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "dwemer_steam_ballista",
+      "name": "Steam Ballista",
+      "title": "Gun of the Gallery",
+      "entity": "groidcinematics:steam_ballista",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its boiler screams.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "dwemer_arbiter",
+      "name": "Arbiter",
+      "title": "Judge of the Brass Halls",
+      "entity": "groidcinematics:arbiter",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Steam pours from its grille.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "rime_executioner",
+      "name": "Rimeclad Executioner",
+      "title": "Headsman of the Cells",
+      "entity": "groidcinematics:rime_executioner",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "charge",
+        "lance",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its axe grows a rime edge.",
+          "moves": [
+            "nova"
+          ],
+          "hazard": true,
+          "speed": 0.1
+        }
+      ]
+    },
+    {
+      "id": "gilded_gladiator",
+      "name": "Gilded Gladiator",
+      "title": "Favoured of the Pharaoh",
+      "entity": "groidcinematics:gilded_gladiator",
+      "tier": "miniboss",
+      "element": "curse",
+      "moves": [
+        "charge",
+        "barrage",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Gold dust fills the air.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It raises its shield to the sun.",
+          "ward": true
+        }
+      ]
+    },
+    {
+      "id": "verdigris_prowler",
+      "name": "Verdigris Prowler",
+      "title": "Rusted in the Lower Shafts",
+      "entity": "groidcinematics:verdigris_prowler",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "slam",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Green steam bursts from its seams.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ],
+      "health": 1.2
+    },
+    {
+      "id": "mossbound_aptrgangr",
+      "name": "Moss-Bound Aptrgangr",
+      "title": "Sleeper in the Walls",
+      "entity": "groidcinematics:mossbound_aptrgangr",
+      "tier": "miniboss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "pull",
+        "field"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The walls let go of it.",
+          "moves": [
+            "charge"
+          ],
+          "hazard": true,
+          "speed": 0.15
+        }
+      ]
+    },
+    {
+      "id": "lodestone_gladiator",
+      "name": "Lodestone Gladiator",
+      "title": "Champion of the Pull",
+      "entity": "groidcinematics:lodestone_gladiator",
+      "tier": "miniboss",
+      "element": "magnetic",
+      "moves": [
+        "pull",
+        "charge",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Iron flies to its shield.",
+          "moves": [
+            "barrage"
+          ],
+          "ward": true
+        },
+        {
+          "at": 0.3,
+          "say": "The field turns on you.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "blighted_executioner",
+      "name": "Blighted Executioner",
+      "title": "Headsman of the Quarantine",
+      "entity": "groidcinematics:blighted_executioner",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [
+        "charge",
+        "field",
+        "pull"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its plates leak.",
+          "moves": [
+            "barrage"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "sculkbound_gladiator",
+      "name": "Sculk-Bound Gladiator",
+      "title": "Champion of the Silent Keep",
+      "entity": "groidcinematics:sculkbound_gladiator",
+      "tier": "miniboss",
+      "element": "sculk",
+      "moves": [
+        "charge",
+        "nova",
+        "lance"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The sculk hums with it.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2,
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "brazen_prowler",
+      "name": "Brazen Prowler",
+      "title": "Engine of the Maze",
+      "entity": "groidcinematics:brazen_prowler",
+      "tier": "miniboss",
+      "element": "bronze",
+      "moves": [
+        "charge",
+        "barrage",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "Fire spills from its vents.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "It locks its plates.",
+          "moves": [
+            "nova"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ]
+    },
+    {
+      "id": "barrow_aptrgangr",
+      "name": "Barrow Aptrgangr",
+      "title": "Oath-Sworn of the Barrow",
+      "entity": "groidcinematics:barrow_aptrgangr",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "charge"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It calls its oath-kin.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2
+        }
+      ]
+    },
+    {
+      "id": "barrow_king",
+      "name": "Barrow-King Aptrgangr",
+      "title": "First of the Barrow",
+      "entity": "groidcinematics:barrow_aptrgangr",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "slam",
+        "lance",
+        "barrage"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The barrow wakes around it.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2,
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "Frost seals its wounds.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ],
+      "health": 1.2
+    },
+    {
+      "id": "dwemer_brass_prowler",
+      "name": "Brass Prowler",
+      "title": "Engine of the Deep Halls",
+      "entity": "groidcinematics:brass_prowler",
+      "tier": "miniboss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "barrage",
+        "slam"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its boilers scream.",
+          "moves": [
+            "field"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "dwemer_prime_prowler",
+      "name": "Brass Prowler Prime",
+      "title": "Heart of the Deep Halls",
+      "entity": "groidcinematics:brass_prowler",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "barrage",
+        "slam",
+        "nova"
+      ],
+      "every": 80,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The halls' pipes open.",
+          "moves": [
+            "field"
+          ],
+          "adds": 2,
+          "hazard": true
+        },
+        {
+          "at": 0.3,
+          "say": "Its plates lock shut.",
+          "moves": [
+            "storm"
+          ],
+          "every": 60,
+          "ward": true
+        }
+      ],
+      "health": 1.2
+    },
+    {
+      "id": "draugr_jarl",
+      "name": "Draugr Jarl",
+      "title": "King Under the Cairn",
+      "entity": "groidcinematics:draugr_jarl",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "His horn sounds through the barrow.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_wraith_lord",
+      "name": "Wraith Lord",
+      "title": "Mist in the Walls",
+      "entity": "groidcinematics:wraith_lord",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Frost creeps over every wall.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_frost_volva",
+      "name": "Frost Völva",
+      "title": "Seeress of the Barrow",
+      "entity": "groidcinematics:frost_volva",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The runes on the floor wake.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "draugr_skull_herald",
+      "name": "Skull Herald",
+      "title": "Champion of the Dead",
+      "entity": "groidcinematics:skull_herald",
+      "tier": "miniboss",
+      "element": "frost",
+      "moves": [
+        "field"
+      ],
+      "every": 160,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "Its head looks on from above.",
+          "moves": [
+            "barrage"
+          ],
+          "hazard": true
+        }
+      ]
+    },
+    {
+      "id": "guardian_toxic",
+      "name": "Keeper of the Toxic Caves",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "toxic",
+      "moves": [
+        "field",
+        "barrage"
+      ],
+      "every": 120,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "The air turns to acid.",
+          "hazard": true
+        },
+        {
+          "at": 0.33,
+          "say": "The sump gives up its dead.",
+          "adds": 3
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_frozen",
+      "name": "Keeper of the Frozen Prison",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "nova",
+        "lance"
+      ],
+      "every": 110,
+      "phases": [
+        {
+          "at": 0.6,
+          "say": "The cold closes in.",
+          "moves": [
+            "storm"
+          ]
+        },
+        {
+          "at": 0.3,
+          "say": "Ice seals it in.",
+          "ward": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_tomb",
+      "name": "Keeper of the Cursed Tomb",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "curse",
+      "moves": [
+        "pull",
+        "field"
+      ],
+      "every": 120,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It calls the entombed.",
+          "moves": [
+            "rite"
+          ],
+          "adds": 2
+        },
+        {
+          "at": 0.25,
+          "say": "The sand runs.",
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_copper",
+      "name": "Keeper of the Copper Works",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [
+        "lance",
+        "storm"
+      ],
+      "every": 130,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The rods ring.",
+          "ward": true
+        },
+        {
+          "at": 0.25,
+          "say": "Everything arcs.",
+          "moves": [
+            "barrage"
+          ],
+          "every": 90
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_stone_labyrinth",
+      "name": "Keeper of the Stone Labyrinth",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "stone",
+      "moves": [
+        "slam",
+        "nova"
+      ],
+      "every": 100,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The walls come down.",
+          "hazard": true
+        },
+        {
+          "at": 0.25,
+          "say": "It roots itself.",
+          "moves": [
+            "pull"
+          ],
+          "ward": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_magnetic",
+      "name": "Keeper of the Magnetic Caves",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "magnetic",
+      "moves": [
+        "pull",
+        "lance"
+      ],
+      "every": 100,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The field turns.",
+          "moves": [
+            "storm"
+          ]
+        },
+        {
+          "at": 0.25,
+          "say": "Iron flies.",
+          "moves": [
+            "barrage"
+          ],
+          "every": 80
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_archaion",
+      "name": "Keeper of the Ancient Keep",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "sculk",
+      "moves": [
+        "nova",
+        "field"
+      ],
+      "every": 120,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "It listens.",
+          "moves": [
+            "rite"
+          ]
+        },
+        {
+          "at": 0.25,
+          "say": "The keep goes dark.",
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_asterion",
+      "name": "Keeper of the Labyrinth of Asterion",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "bronze",
+      "moves": [
+        "slam",
+        "barrage"
+      ],
+      "every": 90,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The maze sends its champions.",
+          "adds": 3
+        },
+        {
+          "at": 0.25,
+          "say": "Greek fire runs the floor.",
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_draugr",
+      "name": "Keeper of the Draugr Barrow",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "frost",
+      "moves": [
+        "lance",
+        "nova"
+      ],
+      "every": 110,
+      "phases": [
+        {
+          "at": 0.66,
+          "say": "The barrow wakes.",
+          "adds": 3
+        },
+        {
+          "at": 0.33,
+          "say": "Rime grows over it.",
+          "ward": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_dwemer",
+      "name": "Keeper of the Dwemer Ruin",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "forge",
+      "moves": [
+        "barrage",
+        "storm"
+      ],
+      "every": 120,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The ruin's machines answer.",
+          "adds": 2
+        },
+        {
+          "at": 0.25,
+          "say": "Steam fills the hall.",
+          "hazard": true
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "guardian_sanctum",
+      "name": "Keeper of the Soul Sanctum",
+      "title": "Dungeon Guardian",
+      "entity": "groidcinematics:dungeon_guardian",
+      "tier": "boss",
+      "element": "soul",
+      "moves": [
+        "rite",
+        "pull",
+        "field"
+      ],
+      "every": 110,
+      "phases": [
+        {
+          "at": 0.5,
+          "say": "The candles gutter.",
+          "adds": 3
+        },
+        {
+          "at": 0.25,
+          "say": "Souls storm the hall.",
+          "moves": [
+            "storm"
+          ]
+        }
+      ],
+      "bar": false
+    },
+    {
+      "id": "lab_confluct",
+      "name": "Confluct",
+      "title": "The Statue's Fox",
+      "entity": "groidcinematics:confluct",
+      "tier": "miniboss",
+      "element": "toxic",
+      "moves": [],
+      "every": 80,
+      "phases": []
+    }
+  ],
+  "forms": {
+    "frost": [
+      {
+        "id": "frost_bulwark",
+        "prefix": "Glacial",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Ice locks over its hide.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "frost_frenzy",
+        "prefix": "Ravening",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "The cold drives it mad.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "frost_caller",
+        "prefix": "Wight-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "It calls the frozen dead.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "frost_storm",
+        "prefix": "Hailborn",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Hail fills the room.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "curse": [
+      {
+        "id": "curse_bulwark",
+        "prefix": "Gilded",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Its seals flare gold.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "curse_frenzy",
+        "prefix": "Scarab-Mad",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "Scarabs pour from its wounds.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "curse_caller",
+        "prefix": "Grave-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The buried answer.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "curse_storm",
+        "prefix": "Sandstorm",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The sand rises.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "forge": [
+      {
+        "id": "forge_bulwark",
+        "prefix": "Riveted",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Its plates bolt shut.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "forge_frenzy",
+        "prefix": "Overdriven",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "Its engine redlines.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "forge_caller",
+        "prefix": "Foreman",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "It calls the line.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "forge_storm",
+        "prefix": "Sparkstorm",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Sparks rain from the vents.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "stone": [
+      {
+        "id": "stone_bulwark",
+        "prefix": "Granite",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Stone grows over it.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "stone_frenzy",
+        "prefix": "Shattering",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It cracks, and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "stone_caller",
+        "prefix": "Moss-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The walls give up their dead.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "stone_storm",
+        "prefix": "Rockfall",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The ceiling gives.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "magnetic": [
+      {
+        "id": "magnetic_bulwark",
+        "prefix": "Plated",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Iron sheathes it.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "magnetic_frenzy",
+        "prefix": "Overcharged",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It crackles and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "magnetic_caller",
+        "prefix": "Coil-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The coils answer it.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "magnetic_storm",
+        "prefix": "Polestorm",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The poles break loose.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "toxic": [
+      {
+        "id": "toxic_bulwark",
+        "prefix": "Lead-Lined",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Its shielding seals.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "toxic_frenzy",
+        "prefix": "Mutagenic",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It mutates, and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "toxic_caller",
+        "prefix": "Hive-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The vats burst open.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "toxic_storm",
+        "prefix": "Fallout",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Fallout fills the air.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "sculk": [
+      {
+        "id": "sculk_bulwark",
+        "prefix": "Slate-Bound",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Deepslate closes over it.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "sculk_frenzy",
+        "prefix": "Shrieking",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It shrieks, and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "sculk_caller",
+        "prefix": "Echo-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Echoes take shape.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "sculk_storm",
+        "prefix": "Deepdark",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The dark itself strikes.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "bronze": [
+      {
+        "id": "bronze_bulwark",
+        "prefix": "Bronze-Clad",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "It raises its bronze.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "bronze_frenzy",
+        "prefix": "Bloodmad",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "Blood drives it on.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "bronze_caller",
+        "prefix": "Legion-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The legion marches in.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "bronze_storm",
+        "prefix": "Greek-Fire",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Fire runs over the floor.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ],
+    "soul": [
+      {
+        "id": "soul_bulwark",
+        "prefix": "Ash-Clad",
+        "moves": [
+          "slam"
+        ],
+        "phase": {
+          "at": 0.5,
+          "say": "Ash hardens over it.",
+          "ward": true
+        },
+        "health": 1.35,
+        "damage": 0.9,
+        "speed": 0.88,
+        "armor": 6
+      },
+      {
+        "id": "soul_frenzy",
+        "prefix": "Soul-Starved",
+        "moves": [
+          "charge"
+        ],
+        "phase": {
+          "at": 0.4,
+          "say": "It hungers, and quickens.",
+          "speed": 0.15
+        },
+        "health": 0.85,
+        "damage": 1.2,
+        "speed": 1.15,
+        "every": 0.75
+      },
+      {
+        "id": "soul_caller",
+        "prefix": "Candle-Calling",
+        "moves": [
+          "rite"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "The candles call the dead.",
+          "adds": 2
+        },
+        "health": 1.1
+      },
+      {
+        "id": "soul_storm",
+        "prefix": "Soulstorm",
+        "moves": [
+          "storm",
+          "barrage"
+        ],
+        "phase": {
+          "at": 0.66,
+          "say": "Souls storm the room.",
+          "hazard": true
+        },
+        "health": 1.05,
+        "every": 0.9
+      }
+    ]
+  },
+  "rosters": {
+    "frozen": {
+      "element": "frost",
+      "minibosses": [
+        "rime_executioner",
+        "frozen_mutant",
+        "frozen_sentinel"
+      ],
+      "guardians": [
+        "rime_executioner",
+        "frozen_mutant",
+        "frozen_sentinel"
+      ],
+      "bosses": [
+        "frost_sentinel",
+        "rime_yeti",
+        "frostbitten_colossus"
+      ],
+      "nemeses": [
+        "frostbitten_warden",
+        "rime_yeti"
+      ],
+      "squads": [
+        {
+          "name": "Ice Wall",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Cell Keeper",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wolf Pack",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Frost-Mended",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Cold Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Prisoners",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Watch Tower",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Warden's Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Rime Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Hoarfrost Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Gaolers' Call",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Frostbite Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Cellblock Riot",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Breakout",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "tomb": {
+      "element": "curse",
+      "minibosses": [
+        "tomb_crab",
+        "mummified_aptrgangr",
+        "tomb_gladiator",
+        "tomb_wadjet",
+        "tomb_trawler",
+        "tomb_emperor_scorpion"
+      ],
+      "guardians": [
+        "tomb_crab",
+        "mummified_aptrgangr",
+        "tomb_gladiator",
+        "tomb_wadjet"
+      ],
+      "bosses": [
+        "dune_sentinel_tomb",
+        "cursed_pharaoh",
+        "sirok_tomb"
+      ],
+      "nemeses": [
+        "sand_husk"
+      ],
+      "squads": [
+        {
+          "name": "Shield Bearers",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Embalmer's Rite",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Raptor Hunt",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Linen-Mended",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Curse Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Grave Robbers",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Gallery Archers",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Pharaoh's Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Tomb Breakers",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Carrion Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Embalmers",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Scarab Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Necropolis Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Jackal Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "copper": {
+      "element": "forge",
+      "minibosses": [
+        "copper_patina",
+        "forge_prowler",
+        "forge_wrought"
+      ],
+      "guardians": [
+        "copper_patina",
+        "forge_prowler",
+        "forge_wrought"
+      ],
+      "bosses": [
+        "forge_annihilator"
+      ],
+      "nemeses": [
+        "forge_earthshaker"
+      ],
+      "squads": [
+        {
+          "name": "Iron Line",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Shaman's Circle",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Flank Crew",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Repair Crew",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Spark Trap",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Work Gang",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Catwalk Guns",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Foreman's Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Hammer Crew",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Gyre Flight",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Foremen",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Sparkline Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Shift Change",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Rivet Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "stone_labyrinth": {
+      "element": "stone",
+      "minibosses": [
+        "mossbound_aptrgangr",
+        "petrified_gladiator",
+        "labyrinth_garhold",
+        "stone_jungle_zombie"
+      ],
+      "guardians": [
+        "mossbound_aptrgangr",
+        "petrified_gladiator",
+        "labyrinth_garhold"
+      ],
+      "bosses": [
+        "ancient_guardian_stone",
+        "unbreakable_stone",
+        "ouros_hard"
+      ],
+      "nemeses": [
+        "overgrown_colossus"
+      ],
+      "squads": [
+        {
+          "name": "Goblin Line",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Carrier Swarm",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Kobold Raid",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Mended Dead",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Chain Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Hollow Pack",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Ballista Nest",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Goblin Knight's Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Wall Breakers",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Vault Bats",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Shamans",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Moss Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Labyrinth Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Goblin Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "magnetic": {
+      "element": "magnetic",
+      "minibosses": [
+        "magnetic_array",
+        "lodestone_gladiator",
+        "tesla_executioner",
+        "cave_magnetron",
+        "magnetic_amethyst_crab"
+      ],
+      "guardians": [
+        "magnetic_array",
+        "lodestone_gladiator",
+        "cave_magnetron",
+        "tesla_executioner"
+      ],
+      "bosses": [
+        "polarized_prowler"
+      ],
+      "nemeses": [
+        "lodestone_golem"
+      ],
+      "squads": [
+        {
+          "name": "Slime Wall",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Coil Caller",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Drone Sweep",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Field-Mended",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Polar Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ferrous Swarm",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Teletor Perch",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Pole Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Ironclads",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Drone Swarm",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Coils",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Lodestone Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ferrous Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Shard Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "toxic": {
+      "element": "toxic",
+      "minibosses": [
+        "toxic_fallout",
+        "toxic_sump_wyrm",
+        "blighted_executioner",
+        "containment_prowler",
+        "cave_brainiac",
+        "toxic_mutant_zombie",
+        "lab_confluct"
+      ],
+      "guardians": [
+        "toxic_fallout",
+        "toxic_sump_wyrm",
+        "blighted_executioner",
+        "containment_prowler",
+        "cave_brainiac",
+        "lab_confluct"
+      ],
+      "bosses": [
+        "irradiated_creeper"
+      ],
+      "nemeses": [
+        "breached_prowler",
+        "irradiated_creeper"
+      ],
+      "squads": [
+        {
+          "name": "Hazmat Line",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Breeder",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Roach Rush",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Gene-Mended",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Gas Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Swarm",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Raycat Ledge",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Containment Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Mutant Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spore Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Breeders",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Gas Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Outbreak",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Roach Flood",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "archaion": {
+      "element": "sculk",
+      "minibosses": [
+        "keep_hollowmaw",
+        "sculkbound_gladiator",
+        "keep_sentinel",
+        "keep_forsaken",
+        "keep_wretch"
+      ],
+      "guardians": [
+        "keep_hollowmaw",
+        "sculkbound_gladiator",
+        "keep_sentinel"
+      ],
+      "bosses": [],
+      "nemeses": [
+        "keep_warden_old",
+        "keep_warden"
+      ],
+      "squads": [
+        {
+          "name": "Guard Line",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Zealot's Chant",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Brave Raid",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Haunted Host",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Watcher's Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Slated Pack",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Wight Gallery",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Sentinel's Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Deepslate Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Shrieker Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Zealots",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Echo Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Keep Garrison",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wight Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "asterion": {
+      "element": "bronze",
+      "minibosses": [
+        "maze_arachne",
+        "brazen_prowler",
+        "maze_beheaded",
+        "maze_mutant_skeleton",
+        "maze_hercules"
+      ],
+      "guardians": [
+        "maze_arachne",
+        "brazen_prowler",
+        "maze_beheaded"
+      ],
+      "bosses": [],
+      "nemeses": [
+        "maze_minoshroom",
+        "maze_minoshroomtaur"
+      ],
+      "squads": [
+        {
+          "name": "Goblin Line",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Acolyte's Rite",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Revenant Raid",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Shaman's Host",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Chain Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ghoul Pack",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Archer Lofts",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Knight's Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Bull Breakers",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Harpy Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Acolytes",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Labyrinth Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Hoplite Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Satyr Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "draugr": {
+      "element": "frost",
+      "minibosses": [
+        "barrow_aptrgangr",
+        "draugr_overlord",
+        "draugr_jarl",
+        "draugr_wraith_lord",
+        "draugr_frost_volva",
+        "draugr_skull_herald",
+        "draugr_ghastly_general"
+      ],
+      "guardians": [
+        "barrow_aptrgangr",
+        "draugr_overlord"
+      ],
+      "bosses": [
+        "barrow_king"
+      ],
+      "nemeses": [
+        "barrow_king"
+      ],
+      "squads": [
+        {
+          "name": "Shield Line",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Barrow Rite",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Hunting Pack",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Mended Dead",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Frost Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Barrow Guard",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Crypt Archers",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Overlord's Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Barrow Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Raven Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Seers",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wolf Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Cairn Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ghoul Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "dwemer": {
+      "element": "forge",
+      "minibosses": [
+        "dwemer_brass_prowler",
+        "dwemer_sphere_prime",
+        "dwemer_spider_queen",
+        "dwemer_steam_ballista",
+        "dwemer_arbiter"
+      ],
+      "guardians": [
+        "dwemer_brass_prowler",
+        "dwemer_sphere_prime"
+      ],
+      "bosses": [
+        "dwemer_prime_prowler"
+      ],
+      "nemeses": [
+        "dwemer_prime_prowler"
+      ],
+      "squads": [
+        {
+          "name": "Brass Line",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Forge Rite",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spider Swarm",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Tinker Crew",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Steam Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Worker Gang",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Gallery Guns",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Automaton's Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Piston Crew",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Gyro Flight",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Forges",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spider Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Hall Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spider Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    },
+    "sanctum": {
+      "element": "soul",
+      "minibosses": [
+        "soul_executioner",
+        "soul_abomination",
+        "soul_skeletosaurus",
+        "soul_mutant_wither",
+        "soul_mutant_skeleton",
+        "soul_mutant_knight"
+      ],
+      "guardians": [
+        "soul_executioner"
+      ],
+      "bosses": [
+        "soul_gladiator",
+        "sanctum_spiritcaller"
+      ],
+      "nemeses": [
+        "sanctum_spiritcaller"
+      ],
+      "squads": [
+        {
+          "name": "Bone Wall",
+          "say": "A shieldwall: break the defender to reach the shooters.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "melee",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Spiritcaller's Rite",
+          "say": "A summoner and its guard: reach the summoner.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wraith Raid",
+          "say": "They come from both sides.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Candle-Mended",
+          "say": "A mender keeps them standing: kill it first.",
+          "slots": [
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "Soul Snare",
+          "say": "Snares and a brute: keep moving.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "brute",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "ranged",
+              "min": 0,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ember Pack",
+          "say": "",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL"
+          ]
+        },
+        {
+          "name": "Reliquary Lofts",
+          "say": "Shooters up high, a guard below.",
+          "slots": [
+            {
+              "role": "ranged",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Vigil Guard",
+          "say": "A champion with its guard: the defender and mender first.",
+          "slots": [
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "elite": true
+        },
+        {
+          "name": "Bone Brutes",
+          "say": "Two brutes lead: split them up.",
+          "slots": [
+            {
+              "role": "brute",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "melee",
+              "min": 1,
+              "max": 2
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Wisp Wings",
+          "say": "Look up.",
+          "slots": [
+            {
+              "role": "flyer",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE",
+            "VERTICAL"
+          ]
+        },
+        {
+          "name": "Twin Candles",
+          "say": "Two callers behind a guard: get past it.",
+          "slots": [
+            {
+              "role": "summoner",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "role": "defender",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Soul Hunt",
+          "say": "They snare, then pounce.",
+          "slots": [
+            {
+              "role": "disruptor",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "role": "skirmisher",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "rooms": [
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Vigil Host",
+          "say": "A whole warband: thin it from the back.",
+          "slots": [
+            {
+              "role": "melee",
+              "min": 2,
+              "max": 3
+            },
+            {
+              "role": "ranged",
+              "min": 1,
+              "max": 2
+            },
+            {
+              "role": "support",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "rooms": [
+            "LARGE"
+          ]
+        },
+        {
+          "name": "Ember Rush",
+          "say": "Fast ones, all at once.",
+          "slots": [
+            {
+              "role": "skirmisher",
+              "min": 3,
+              "max": 4
+            }
+          ],
+          "rooms": [
+            "SMALL",
+            "MEDIUM"
+          ]
+        }
+      ]
+    }
+  }
+}

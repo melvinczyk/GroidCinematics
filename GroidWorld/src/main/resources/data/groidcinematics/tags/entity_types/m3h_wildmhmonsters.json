@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "groidcinematics:m3h_arzuspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_bariothspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_basarspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_blangspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_dsomnaspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_khezuspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_malfspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_nargaspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_plesispawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_rhenospawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_tetsuspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_uraspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_yianspawn",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_zamspawn",
+      "required": false
+    }
+  ]
+}

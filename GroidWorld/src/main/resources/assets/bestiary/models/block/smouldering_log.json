@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "bestiary:block/smouldering_log",
+  "end": "bestiary:block/smouldering_log_top"
+ }
+}

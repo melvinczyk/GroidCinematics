@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "groidcinematics:item/asterion/afterblow_icon_powered"
+  },
+  "parent": "minecraft:item/generated"
+}

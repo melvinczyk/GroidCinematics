@@ -1,0 +1,51 @@
+{
+  "spawn": "target",
+  "emitters": [
+    {
+      "type": "groidcinematics:devourer/ring",
+      "count": 36,
+      "radius_blocks": 40,
+      "height": 60,
+      "aim": "down",
+      "length": 150,
+      "gaps": 2,
+      "random_phase": true
+    },
+    {
+      "type": "groidcinematics:devourer/ring",
+      "count": 18,
+      "radius_blocks": 20,
+      "height": 60,
+      "aim": "down",
+      "length": 150,
+      "gaps": 2,
+      "random_phase": true
+    },
+    {
+      "type": "groidcinematics:devourer/repeat",
+      "count": 3,
+      "translate": [
+        0,
+        18,
+        0
+      ],
+      "of": {
+        "type": "groidcinematics:devourer/lattice",
+        "height": 12,
+        "lanes": 5,
+        "spacing": 9,
+        "distance": 45,
+        "sets": 2,
+        "length": 90,
+        "random_phase": true
+      }
+    },
+    {
+      "type": "groidcinematics:devourer/converge",
+      "count": 16,
+      "shell_radius": 70,
+      "focus": "target_eyes",
+      "length": 160
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "cooled=false": {
+      "model": "groidcinematics:block/lb_molten_floor"
+    },
+    "cooled=true": {
+      "model": "groidcinematics:block/lb_molten_floor"
+    }
+  }
+}

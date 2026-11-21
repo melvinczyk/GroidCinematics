@@ -1,0 +1,7 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "groidcinematics:block/asterion/torch_greek_fire"
+  },
+  "elements": []
+}

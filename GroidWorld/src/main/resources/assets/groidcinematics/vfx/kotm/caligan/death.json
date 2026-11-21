@@ -1,0 +1,172 @@
+{
+ "layers": [
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "emit": {
+    "burst": 40
+   },
+   "offset": [
+    0,
+    3,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.05,
+     0.15
+    ],
+    "spread": 40
+   },
+   "life": [
+    60,
+    100
+   ],
+   "size": [
+    3,
+    5
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     2.4,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#d8ccb0",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.75
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "anim": "random"
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 40
+   },
+   "life": [
+    6,
+    13
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    3,
+    0
+   ],
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.3,
+     1
+    ],
+    "spread": 75
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.25,
+     "tint:0.6"
+    ],
+    [
+     1,
+     "tint*0.5"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "cf_brush",
+   "emit": {
+    "burst": 12
+   },
+   "life": [
+    30,
+    50
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "offset": [
+    0,
+    4,
+    0
+   ],
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.05,
+     0.1
+    ]
+   },
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "blend": "alpha"
+  }
+ ]
+}

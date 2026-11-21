@@ -1,0 +1,5 @@
+// Two mods in one repository: CinematicEngine (the reusable scene engine, modid cinematicengine) and GroidWorld (the pack's lore mod,
+// modid groidcinematics, which needs the engine). Each subproject is its own ForgeGradle mod; what they share is in gradle/forge-common.gradle.
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)' apply false
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "groidcinematics:den/sky_stack",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 14,
+    "salt": 731905553
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "spawn": "target",
+  "emitters": [
+    {
+      "type": "groidcinematics:devourer/shell",
+      "count": 100,
+      "shell_radius": 100,
+      "scatter": 35,
+      "length": 220
+    },
+    {
+      "type": "groidcinematics:devourer/converge",
+      "count": 24,
+      "shell_radius": 70,
+      "focus": "target_eyes",
+      "length": 160
+    }
+  ]
+}

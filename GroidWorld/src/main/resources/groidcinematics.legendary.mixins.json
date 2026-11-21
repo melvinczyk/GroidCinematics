@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.groid.cinematics.compat.legendary.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "com.groid.cinematics.compat.legendary.mixin.LegendaryMixinPlugin",
+  "mixins": [
+    "HpShareMixin"
+  ]
+}

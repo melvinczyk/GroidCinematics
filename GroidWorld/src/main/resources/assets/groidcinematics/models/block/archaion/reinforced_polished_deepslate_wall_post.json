@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "groidcinematics:block/archaion/reinforced_polished_deepslate"
+  }
+}

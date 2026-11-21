@@ -1,0 +1,1 @@
+{"textures":{"0":"groidcinematics:cinder/aj_rig/slb_aw_fire_effect/022"},"elements":[{"from":[-4.09375,8.0075,-4],"to":[19.90625,8.0075,20],"faces":{"up":{"uv":[0,0,3.703125,16],"texture":"#0"},"down":{"uv":[0,16,3.703125,0],"texture":"#0"}}}],"display":{"head":{"rotation":[0,180,0]}}}

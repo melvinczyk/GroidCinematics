@@ -1,0 +1,77 @@
+{
+ "layers": [
+  {
+   "type": "arc",
+   "tex": "arc",
+   "span": 160,
+   "radius": 4.2,
+   "width": 1.5,
+   "dur": 6,
+   "tilt": 20,
+   "tail": 110,
+   "offset": [
+    0,
+    2.5,
+    0
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.5,
+     "tint:0.7"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.6,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "arc",
+   "tex": "beamcore",
+   "span": 160,
+   "radius": 3.6,
+   "width": 0.6,
+   "dur": 6,
+   "tilt": 20,
+   "tail": 60,
+   "offset": [
+    0,
+    2.5,
+    0
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.6,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

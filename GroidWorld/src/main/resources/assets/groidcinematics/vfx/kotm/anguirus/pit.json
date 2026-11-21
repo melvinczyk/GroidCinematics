@@ -1,0 +1,157 @@
+{
+ "layers": [
+  {
+   "tex": "crack",
+   "emit": {
+    "burst": 1
+   },
+   "blend": "alpha",
+   "orient": "flat",
+   "life": 80,
+   "size": 8,
+   "offset": [
+    0,
+    0.06,
+    0
+   ],
+   "color": "#1c140c",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.85,
+     0.9
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "emit": {
+    "burst": 14
+   },
+   "offset": [
+    0,
+    0.2,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 2.5
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.08,
+     0.16
+    ],
+    "spread": 40
+   },
+   "life": [
+    24,
+    36
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.8,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#7a6048",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.7
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "anim": "random"
+  },
+  {
+   "tex": "rock",
+   "blend": "alpha",
+   "anim": "random",
+   "emit": {
+    "burst": 16
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 3
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.2,
+     0.5
+    ],
+    "spread": 55
+   },
+   "gravity": 0.06,
+   "collide": true,
+   "bounce": 0.25,
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.3,
+    0.6
+   ],
+   "spin": [
+    -25,
+    25
+   ],
+   "color": "#8a7a68",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "groidcinematics:block/ck/pale_vines",
+    "particle": "groidcinematics:block/ck/pale_vines"
+  },
+  "render_type": "cutout"
+}

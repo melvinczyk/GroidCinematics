@@ -1,0 +1,11 @@
+{
+  "parent": "block/grass_block",
+  "textures": {
+    "bottom": "groidcinematics:cf/block/depth_stone",
+    "top": "groidcinematics:cf/block/depth_moss_top",
+    "side": "groidcinematics:cf/block/mossed_depth_stone",
+    "overlay": "groidcinematics:cf/block/mossed_depth_stone",
+    "particle": "groidcinematics:cf/block/depth_stone"
+  },
+  "render_type": "cutout_mipped"
+}

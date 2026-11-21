@@ -1,0 +1,93 @@
+{
+ "layers": [
+  {
+   "tex": "windlines",
+   "emit": {
+    "burst": 18
+   },
+   "shape": {
+    "type": "cone",
+    "angle": 50,
+    "r": 2
+   },
+   "offset": [
+    0,
+    1.5,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.8,
+     1.4
+    ],
+    "spread": 40
+   },
+   "life": [
+    6,
+    10
+   ],
+   "size": [
+    2.5,
+    4
+   ],
+   "stretch": 2.5,
+   "drag": 0.9,
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     0.8
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "emit": {
+    "burst": 20
+   },
+   "shape": {
+    "type": "disc",
+    "r": 4
+   },
+   "offset": [
+    0,
+    0.3,
+    0
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.4,
+     0.9
+    ],
+    "spread": 50
+   },
+   "life": [
+    16,
+    28
+   ],
+   "size": [
+    1.4,
+    2.6
+   ],
+   "drag": 0.9,
+   "color": "#b8a890",
+   "alpha": [
+    [
+     0,
+     0.7
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

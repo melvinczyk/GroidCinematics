@@ -1,0 +1,18 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:soul_sand_valley"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/soul_crag",
+  "placement": "nether_floor",
+  "sink": 4,
+  "resident": "groidcinematics:um_stygian_zinogre",
+  "resident_pos": [
+    19,
+    23,
+    20
+  ]
+}

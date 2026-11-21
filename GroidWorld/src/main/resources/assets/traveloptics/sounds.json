@@ -1,0 +1,342 @@
+{
+ "spectral_blink_success": {
+  "subtitle": "subtitles.spectral_blink_success",
+  "sounds": [
+   {
+    "name": "traveloptics:spectral_blink_success"
+   }
+  ]
+ },
+ "aqua_vortex_active": {
+  "subtitle": "subtitles.aqua_vortex_active",
+  "sounds": [
+   {
+    "name": "traveloptics:aqua_vortex_active"
+   }
+  ]
+ },
+ "aqua_vortex_end": {
+  "subtitle": "subtitles.aqua_vortex_end",
+  "sounds": [
+   {
+    "name": "traveloptics:aqua_vortex_end"
+   }
+  ]
+ },
+ "hydroshot_impact": {
+  "subtitle": "subtitles.hydroshot_impact",
+  "sounds": [
+   {
+    "name": "traveloptics:hydroshot_impact"
+   }
+  ]
+ },
+ "tsunami_cast": {
+  "subtitle": "subtitles.tsunami_cast",
+  "sounds": [
+   {
+    "name": "traveloptics:tsunami_cast"
+   }
+  ]
+ },
+ "boss_break": {
+  "subtitle": "subtitles.boss_break",
+  "sounds": [
+   {
+    "name": "traveloptics:general_boss/boss_break"
+   }
+  ]
+ },
+ "boss_attack_warning": {
+  "subtitle": "subtitles.boss_attack_warning",
+  "sounds": [
+   {
+    "name": "traveloptics:general_boss/boss_attack_warning"
+   }
+  ]
+ },
+ "supernova_explode": {
+  "subtitle": "subtitles.supernova_explode",
+  "sounds": [
+   {
+    "name": "traveloptics:supernova/supernova_explode"
+   }
+  ]
+ },
+ "radioactive_tree_dissolve": {
+  "subtitle": "subtitles.radioactive_tree_dissolve",
+  "sounds": [
+   {
+    "name": "traveloptics:radioactive_tree/radioactive_tree_dissolve"
+   }
+  ]
+ },
+ "zaevorath_devour_end": {
+  "subtitle": "subtitles.zaevorath_devour_end",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_devour_end"
+   }
+  ]
+ },
+ "zaevorath_devour_interrupted": {
+  "subtitle": "subtitles.zaevorath_devour_interrupted",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_devour_interrupted"
+   }
+  ]
+ },
+ "zaevorath_devour_roar": {
+  "subtitle": "subtitles.zaevorath_devour_roar",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_devour_roar"
+   }
+  ]
+ },
+ "zaevorath_catalytic_beam_noroar_aqua": {
+  "subtitle": "subtitles.zaevorath_catalytic_beam_noroar_aqua",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_beam_noroar_aqua",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_catalytic_beam_noroar_fire": {
+  "subtitle": "subtitles.zaevorath_catalytic_beam_noroar_fire",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_beam_noroar_fire",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_catalytic_beam_noroar_nature": {
+  "subtitle": "subtitles.zaevorath_catalytic_beam_noroar_nature",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_beam_noroar_nature",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_catalytic_beam_roar_aqua": {
+  "subtitle": "subtitles.zaevorath_catalytic_beam_roar_aqua",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_beam_roar_aqua",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_catalytic_beam_roar_fire": {
+  "subtitle": "subtitles.zaevorath_catalytic_beam_roar_fire",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_beam_roar_fire",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_catalytic_beam_roar_nature": {
+  "subtitle": "subtitles.zaevorath_catalytic_beam_roar_nature",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_beam_roar_nature",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_catalytic_blast_aqua": {
+  "subtitle": "subtitles.zaevorath_catalytic_blast_aqua",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_blast_aqua"
+   }
+  ]
+ },
+ "zaevorath_catalytic_blast_fire": {
+  "subtitle": "subtitles.zaevorath_catalytic_blast_fire",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_blast_fire"
+   }
+  ]
+ },
+ "zaevorath_catalytic_blast_nature": {
+  "subtitle": "subtitles.zaevorath_catalytic_blast_nature",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_blast_nature"
+   }
+  ]
+ },
+ "zaevorath_charge_laser": {
+  "subtitle": "subtitles.zaevorath_charge_laser",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_charge_laser",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_head_slam": {
+  "subtitle": "subtitles.zaevorath_head_slam",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_head_slam"
+   }
+  ]
+ },
+ "zaevorath_stomp": {
+  "subtitle": "subtitles.zaevorath_stomp",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_stomp"
+   }
+  ]
+ },
+ "zaevorath_very_short_growl": {
+  "subtitle": "subtitles.zaevorath_very_short_growl",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_very_short_growl",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_catalytic_strike": {
+  "subtitle": "subtitles.zaevorath_catalytic_strike",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_catalytic_strike",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_short_roar": {
+  "subtitle": "subtitles.zaevorath_short_roar",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_short_roar",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_short_roar2": {
+  "subtitle": "subtitles.zaevorath_short_roar2",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_short_roar2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_bite": {
+  "subtitle": "subtitles.zaevorath_bite",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_bite",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "zaevorath_long_roar": {
+  "subtitle": "subtitles.zaevorath_long_roar",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_long_roar",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_short_growl_tense": {
+  "subtitle": "subtitles.zaevorath_short_growl_tense",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_short_growl_tense",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_long_roar2": {
+  "subtitle": "subtitles.zaevorath_long_roar2",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_long_roar2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_long_roar_v2": {
+  "subtitle": "subtitles.zaevorath_long_roar_v2",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_long_roar_v2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_phase_change": {
+  "subtitle": "subtitles.zaevorath_phase_change",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_phase_change",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_burrow_strike_loop": {
+  "subtitle": "subtitles.zaevorath_burrow_strike_loop",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_burrow_strike_loop",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_head_swipe": {
+  "subtitle": "subtitles.zaevorath_head_swipe",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_head_swipe",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "zaevorath_short_growl": {
+  "subtitle": "subtitles.zaevorath_short_growl",
+  "sounds": [
+   {
+    "name": "traveloptics:zaevorath_boss/zaevorath_short_growl",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "confluct_laser_charge": {
+  "subtitle": "subtitles.confluct_laser_charge",
+  "sounds": [
+   {
+    "name": "traveloptics:confluct/confluct_laser_charge"
+   }
+  ]
+ },
+ "confluct_laser_shoot": {
+  "subtitle": "subtitles.confluct_laser_shoot",
+  "sounds": [
+   {
+    "name": "traveloptics:confluct/confluct_laser_shoot"
+   }
+  ]
+ },
+ "confluct_swipe_mechanical": {
+  "subtitle": "subtitles.confluct_swipe_mechanical",
+  "sounds": [
+   {
+    "name": "traveloptics:confluct/confluct_swipe_mechanical"
+   }
+  ]
+ }
+}

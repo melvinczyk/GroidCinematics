@@ -1,0 +1,122 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.salmon_wave",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "wave",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -10,
+        0,
+        -3
+       ],
+       "size": [
+        20,
+        5,
+        9
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -10,
+        5,
+        -5
+       ],
+       "size": [
+        20,
+        6,
+        8
+       ],
+       "uv": [
+        0,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crest",
+     "parent": "wave",
+     "pivot": [
+      0,
+      11,
+      -4
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -10,
+        11,
+        -8
+       ],
+       "size": [
+        20,
+        5,
+        7
+       ],
+       "uv": [
+        0,
+        32
+       ]
+      },
+      {
+       "origin": [
+        -10,
+        14,
+        -12
+       ],
+       "size": [
+        20,
+        3,
+        5
+       ],
+       "uv": [
+        0,
+        46
+       ]
+      },
+      {
+       "origin": [
+        -9,
+        10,
+        -13
+       ],
+       "size": [
+        18,
+        4,
+        2
+       ],
+       "uv": [
+        0,
+        56
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

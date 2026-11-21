@@ -1,0 +1,14 @@
+build/
+.gradle/
+run/
+out/
+libs
+*.log
+logs/
+.DS_Store
+.idea/
+*.iml
+__pycache__/
+GroidWorld/tools/.cache/
+GroidWorld/tools/refs/*
+!GroidWorld/tools/refs/README.md

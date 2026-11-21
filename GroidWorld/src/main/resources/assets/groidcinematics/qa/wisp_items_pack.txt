@@ -1,0 +1,1231 @@
+# Pack-specific gear reactions generated from the pack's kubejs exports (weapons.csv, armor.csv). Same format as wisp_items.txt.
+
+=pg_arm_aether_gravitite
+@ wear
+~ aether:gravitite_helmet
+~ aether:gravitite_chestplate
+~ aether:gravitite_leggings
+~ aether:gravitite_boots
+n: Gravitite (Aether): full set is 21 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Gravitite piece by piece, armor/toughness: helm 3/2, chest 9/2, legs 6/2, boots 3/2.
+n: Whole Gravitite set holds 1815 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Gravitite sits 25 of 59 non-vanilla sets I can see here, and 21 by toughness.
+n: Mid-tier at 21 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Ah, Gravitite. 21 armor, 8 toughness. Respectable.
+k: That Gravitite suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_aether_obsidian
+@ wear
+~ aether:obsidian_helmet
+~ aether:obsidian_chestplate
+~ aether:obsidian_leggings
+~ aether:obsidian_boots
+n: Obsidian (Aether) (Aether): full set is 28 armor and 20 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Obsidian (Aether) piece by piece, armor/toughness: helm 5/5, chest 11/5, legs 8/5, boots 4/5.
+n: Whole Obsidian (Aether) set holds 2035 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Obsidian (Aether) sits 14 of 59 non-vanilla sets I can see here, and 9 by toughness.
+n: Mid-tier at 28 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Ah, Obsidian (Aether). 28 armor, 20 toughness. Respectable.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_aether_phoenix
+@ wear
+~ aether:phoenix_helmet
+~ aether:phoenix_chestplate
+~ aether:phoenix_leggings
+~ aether:phoenix_boots
+n: Phoenix (Aether): full set is 21 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Phoenix piece by piece, armor/toughness: helm 3/2, chest 9/2, legs 6/2, boots 3/2.
+n: Whole Phoenix set holds 1815 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Phoenix sits 26 of 59 non-vanilla sets I can see here, and 22 by toughness.
+n: Mid-tier at 21 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Phoenix. I read the numbers and now I am slightly smug.
+k: {me}, wear the Phoenix with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_aether_valkyrie
+@ wear
+~ aether:valkyrie_helmet
+~ aether:valkyrie_chestplate
+~ aether:valkyrie_leggings
+~ aether:valkyrie_boots
+n: Valkyrie (Aether): full set is 23 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Valkyrie piece by piece, armor/toughness: helm 3/2, chest 10/2, legs 7/2, boots 3/2.
+n: Whole Valkyrie set holds 1815 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Valkyrie sits 21 of 59 non-vanilla sets I can see here, and 23 by toughness.
+n: Mid-tier at 23 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Valkyrie again. 23 armor, if I count right.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_ancient_aether_valkyrum
+@ wear
+~ ancient_aether:valkyrum_helmet
+~ ancient_aether:valkyrum_chestplate
+~ ancient_aether:valkyrum_leggings
+~ ancient_aether:valkyrum_boots
+n: Valkyrum (Ancient Aether): full set is 21 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Valkyrum piece by piece, armor/toughness: helm 3/2, chest 9/2, legs 6/2, boots 3/2.
+n: Whole Valkyrum set holds 1815 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Valkyrum sits 27 of 59 non-vanilla sets I can see here, and 24 by toughness.
+n: Mid-tier at 21 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Valkyrum. I read the numbers and now I am slightly smug.
+k: That Valkyrum suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_deep_aether_stratus
+@ wear
+~ deep_aether:stratus_helmet
+~ deep_aether:stratus_chestplate
+~ deep_aether:stratus_leggings
+~ deep_aether:stratus_boots
+n: Stratus (Deep Aether): full set is 20 armor and 10 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Stratus piece by piece, armor/toughness: helm 3/2.5, chest 8/2.5, legs 6/2.5, boots 3/2.5.
+n: Whole Stratus set holds 2035 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Stratus sits 29 of 59 non-vanilla sets I can see here, and 20 by toughness.
+n: Mid-tier at 20 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Ah, Stratus. 20 armor, 10 toughness. Respectable.
+k: That Stratus suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_aquamirae_abyssal
+@ wear
+~ aquamirae:abyssal_heaume
+~ aquamirae:abyssal_tiara
+~ aquamirae:abyssal_brigandine
+~ aquamirae:abyssal_leggings
+~ aquamirae:abyssal_boots
+n: Abyssal (Aquamirae): full set is 23 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Abyssal piece by piece, armor/toughness: helm 3/2, helm 3/0, chest 8/2, legs 6/2, boots 3/2.
+n: Whole Abyssal set holds 5440 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Abyssal sits 22 of 59 non-vanilla sets I can see here, and 25 by toughness.
+n: Mid-tier at 23 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Abyssal again. 23 armor, if I count right.
+k: {me}, wear the Abyssal with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_aquamirae_salvager
+@ wear
+~ aquamirae:salvager_helmet
+~ aquamirae:salvager_suit
+~ aquamirae:salvager_waders
+~ aquamirae:salvager_boots
+n: Salvager (Aquamirae): full set is 20 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Salvager piece by piece, armor/toughness: helm 7/5, chest 5/1, legs 5/1, boots 3/1.
+n: Whole Salvager set holds 6300 durability across its pieces, and 60% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Salvager sits 31 of 59 non-vanilla sets I can see here, and 26 by toughness.
+n: Mid-tier at 20 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Ah, Salvager. 20 armor, 8 toughness. Respectable.
+k: {me}, wear the Salvager with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_blazegear_brimsteel
+@ wear
+~ blazegear:brimsteel_helmet
+~ blazegear:brimsteel_chestplate
+~ blazegear:brimsteel_leggings
+~ blazegear:brimsteel_boots
+n: Brimsteel (Blaze Gear): full set is 22 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Brimsteel piece by piece, armor/toughness: helm 3/2, chest 9/2, legs 7/2, boots 3/2.
+n: Whole Brimsteel set holds 1925 durability across its pieces, and 20% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Brimsteel sits 23 of 59 non-vanilla sets I can see here, and 27 by toughness.
+n: Mid-tier at 22 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Ah, Brimsteel. 22 armor, 8 toughness. Respectable.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_blazegear_nethersteel
+@ wear
+~ blazegear:nethersteel_helmet
+~ blazegear:nethersteel_chestplate
+~ blazegear:nethersteel_leggings
+~ blazegear:nethersteel_boots
+n: Nethersteel (Blaze Gear): full set is 26 armor and 16 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Nethersteel piece by piece, armor/toughness: helm 4/4, chest 10/4, legs 8/4, boots 4/4.
+n: Whole Nethersteel set holds 1980 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Nethersteel sits 16 of 59 non-vanilla sets I can see here, and 11 by toughness.
+n: Mid-tier at 26 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Nethersteel again. 26 armor, if I count right.
+k: That Nethersteel suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_block_factorys_bosses_knight
+@ wear
+~ block_factorys_bosses:knight_helmet
+~ block_factorys_bosses:knight_chestplate
+~ block_factorys_bosses:knight_leggings
+~ block_factorys_bosses:knight_boots
+n: Knight (Block Factory) (Block Factory's Bosses): full set is 20 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Knight (Block Factory) piece by piece, armor/toughness: helm 3/2, chest 8/2, legs 6/2, boots 3/2.
+n: Whole Knight (Block Factory) set holds 1650 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Knight (Block Factory) sits 32 of 59 non-vanilla sets I can see here, and 28 by toughness.
+n: Mid-tier at 20 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Knight (Block Factory). I read the numbers and now I am slightly smug.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_cataclysm_cursium
+@ wear
+~ cataclysm:cursium_helmet
+~ cataclysm:cursium_chestplate
+~ cataclysm:cursium_leggings
+~ cataclysm:cursium_boots
+n: Cursium (Cataclysm): full set is 56 armor and 36 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Cursium piece by piece, armor/toughness: helm 10/9, chest 20/9, legs 16/9, boots 10/9.
+n: Whole Cursium set holds 2475 durability across its pieces, and 20% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Cursium sits 2 of 59 non-vanilla sets I can see here, and 3 by toughness.
+n: Pack caps armor damage reduction at 40%, and Cursium gets near it alone, so extra armor stacked on top is mostly wasted. Spend slots on utility.
+s: Cursium again. 56 armor, if I count right.
+k: That Cursium suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_cataclysm_ignitium
+@ wear
+~ cataclysm:ignitium_helmet
+~ cataclysm:ignitium_chestplate
+~ cataclysm:ignitium_elytra_chestplate
+~ cataclysm:ignitium_leggings
+~ cataclysm:ignitium_boots
+n: Ignitium (Cataclysm): full set is 60 armor and 40 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Ignitium piece by piece, armor/toughness: helm 11/10, chest 21/10, legs 17/10, boots 11/10.
+n: Whole Ignitium set holds 2475 durability across its pieces, and 60% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Ignitium sits 1 of 59 non-vanilla sets I can see here, and 1 by toughness.
+n: Pack caps armor damage reduction at 40%, and Ignitium gets near it alone, so extra armor stacked on top is mostly wasted. Spend slots on utility.
+s: Ignitium. I read the numbers and now I am slightly smug.
+k: {me}, wear the Ignitium with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_dungeonnowloading_spawner
+@ wear
+~ dungeonnowloading:spawner_helmet
+~ dungeonnowloading:spawner_chestplate
+~ dungeonnowloading:spawner_leggings
+~ dungeonnowloading:spawner_boots
+n: Spawner (Dungeons Now Loading): full set is 24 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Spawner piece by piece, armor/toughness: helm 4/2, chest 9/2, legs 7/2, boots 4/2.
+n: Whole Spawner set holds 1430 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Spawner sits 20 of 59 non-vanilla sets I can see here, and 29 by toughness.
+n: Mid-tier at 24 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Spawner again. 24 armor, if I count right.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_enderite_enderite
+@ wear
+~ enderite:enderite_helmet
+~ enderite:enderite_chestplate
+~ enderite:enderite_elytra_chestplate
+~ enderite:enderite_leggings
+~ enderite:enderite_boots
+n: Enderite (Enderite): full set is 34 armor and 32 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Enderite piece by piece, armor/toughness: helm 6/8, chest 11/8, legs 11/8, boots 6/8.
+n: Whole Enderite set holds 2310 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Enderite sits 5 of 59 non-vanilla sets I can see here, and 5 by toughness.
+n: Enderite is toughness heavy (32). Toughness shines against big hits, but the 40% reduction cap limits how far it carries you.
+s: Enderite. I read the numbers and now I am slightly smug.
+k: {me}, wear the Enderite with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_enderite_gilded_enderite
+@ wear
+~ enderite:gilded_enderite_helmet
+~ enderite:gilded_enderite_chestplate
+~ enderite:gilded_enderite_elytra_chestplate
+~ enderite:gilded_enderite_leggings
+~ enderite:gilded_enderite_boots
+n: Gilded Enderite (Enderite): full set is 34 armor and 32 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Gilded Enderite piece by piece, armor/toughness: helm 6/8, chest 11/8, legs 11/8, boots 6/8.
+n: Whole Gilded Enderite set holds 2420 durability across its pieces, and 80% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Gilded Enderite sits 6 of 59 non-vanilla sets I can see here, and 6 by toughness.
+n: Gilded Enderite is toughness heavy (32). Toughness shines against big hits, but the 40% reduction cap limits how far it carries you.
+s: Ah, Gilded Enderite. 34 armor, 32 toughness. Respectable.
+k: {me}, wear the Gilded Enderite with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_epicpaladins_arclight
+@ wear
+~ epicpaladins:arclight_helmet
+~ epicpaladins:arclight_chestplate
+~ epicpaladins:arclight_leggings
+~ epicpaladins:arclight_boots
+n: Arclight (Epic Paladins): full set is 34 armor and 12 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Arclight piece by piece, armor/toughness: helm 6/3, chest 13/3, legs 9/3, boots 6/3.
+n: Whole Arclight set holds 2475 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Arclight sits 7 of 59 non-vanilla sets I can see here, and 14 by toughness.
+n: 34 armor is solid but short of the cap. Swapping one weak piece for a better one is worth more than another Arclight set.
+s: Arclight. I read the numbers and now I am slightly smug.
+k: That Arclight suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_epicpaladins_bloodstone
+@ wear
+~ epicpaladins:bloodstone_helmet
+~ epicpaladins:bloodstone_chestplate
+~ epicpaladins:bloodstone_leggings
+~ epicpaladins:bloodstone_boots
+n: Bloodstone (Epic Paladins): full set is 34 armor and 12 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Bloodstone piece by piece, armor/toughness: helm 6/3, chest 12/3, legs 10/3, boots 6/3.
+n: Whole Bloodstone set holds 2475 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Bloodstone sits 8 of 59 non-vanilla sets I can see here, and 15 by toughness.
+n: 34 armor is solid but short of the cap. Swapping one weak piece for a better one is worth more than another Bloodstone set.
+s: Bloodstone. I read the numbers and now I am slightly smug.
+k: That Bloodstone suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_epicpaladins_cryorium
+@ wear
+~ epicpaladins:cryorium_helmet
+~ epicpaladins:cryorium_chestplate
+~ epicpaladins:cryorium_leggings
+~ epicpaladins:cryorium_boots
+n: Cryorium (Epic Paladins): full set is 34 armor and 12 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Cryorium piece by piece, armor/toughness: helm 6/3, chest 12/3, legs 10/3, boots 6/3.
+n: Whole Cryorium set holds 2475 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Cryorium sits 9 of 59 non-vanilla sets I can see here, and 16 by toughness.
+n: 34 armor is solid but short of the cap. Swapping one weak piece for a better one is worth more than another Cryorium set.
+s: Cryorium. I read the numbers and now I am slightly smug.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_epicpaladins_jade
+@ wear
+~ epicpaladins:jade_helmet
+~ epicpaladins:jade_chestplate
+~ epicpaladins:jade_leggings
+~ epicpaladins:jade_boots
+n: Jade (Epic Paladins): full set is 34 armor and 12 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Jade piece by piece, armor/toughness: helm 6/3, chest 12/3, legs 10/3, boots 6/3.
+n: Whole Jade set holds 2475 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Jade sits 10 of 59 non-vanilla sets I can see here, and 17 by toughness.
+n: 34 armor is solid but short of the cap. Swapping one weak piece for a better one is worth more than another Jade set.
+s: Ah, Jade. 34 armor, 12 toughness. Respectable.
+k: That Jade suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_epicpaladins_moonlight
+@ wear
+~ epicpaladins:moonlight_helmet
+~ epicpaladins:moonlight_chestplate
+~ epicpaladins:moonlight_leggings
+~ epicpaladins:moonlight_boots
+n: Moonlight (Epic Paladins): full set is 34 armor and 12 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Moonlight piece by piece, armor/toughness: helm 6/3, chest 12/3, legs 10/3, boots 6/3.
+n: Whole Moonlight set holds 2475 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Moonlight sits 11 of 59 non-vanilla sets I can see here, and 18 by toughness.
+n: 34 armor is solid but short of the cap. Swapping one weak piece for a better one is worth more than another Moonlight set.
+s: Ah, Moonlight. 34 armor, 12 toughness. Respectable.
+k: {me}, wear the Moonlight with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_epicpaladins_sculk
+@ wear
+~ epicpaladins:sculk_helmet
+~ epicpaladins:sculk_chestplate
+~ epicpaladins:sculk_leggings
+~ epicpaladins:sculk_boots
+n: Sculk (Epic Paladins): full set is 34 armor and 12 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Sculk piece by piece, armor/toughness: helm 6/3, chest 12/3, legs 10/3, boots 6/3.
+n: Whole Sculk set holds 2475 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Sculk sits 12 of 59 non-vanilla sets I can see here, and 19 by toughness.
+n: 34 armor is solid but short of the cap. Swapping one weak piece for a better one is worth more than another Sculk set.
+s: Sculk. I read the numbers and now I am slightly smug.
+k: That Sculk suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_fromtheshadows_crust
+@ wear
+~ fromtheshadows:crust_helmet
+~ fromtheshadows:crust_chest
+~ fromtheshadows:crust_leggings
+n: Crust (From the Shadows): only 3 piece(s) here, 20 armor and 18 toughness in total. Fine as a patch for an empty slot.
+n: Crust pieces, armor/toughness: helm 5/6, chest 9/6, legs 6/6.
+n: Crust durability totals 1680. Knockback resistance totals 1.2 for those pieces.
+n: Mid-tier at 20 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Crust again. 20 armor, if I count right.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_fromtheshadows_diabolium
+@ wear
+~ fromtheshadows:diabolium_helmet
+~ fromtheshadows:diabolium_chest
+~ fromtheshadows:diabolium_leggings
+n: Diabolium (From the Shadows): only 3 piece(s) here, 19 armor and 8 toughness in total. Fine as a patch for an empty slot.
+n: Diabolium pieces, armor/toughness: helm 4/3, chest 9/2, legs 6/3.
+n: Diabolium durability totals 1008. Knockback resistance totals 0.6 for those pieces.
+n: Mid-tier at 19 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Diabolium. I read the numbers and now I am slightly smug.
+k: That Diabolium suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_immersive_armors_heavy
+@ wear
+~ immersive_armors:heavy_helmet
+~ immersive_armors:heavy_chestplate
+~ immersive_armors:heavy_leggings
+~ immersive_armors:heavy_boots
+n: Heavy (Immersive) (Immersive Armors): full set is 18 armor and 16 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Heavy (Immersive) piece by piece, armor/toughness: helm 4/4, chest 6/4, legs 5/4, boots 3/4.
+n: Whole Heavy (Immersive) set holds 1100 durability across its pieces, and 200% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Heavy (Immersive) sits 42 of 59 non-vanilla sets I can see here, and 12 by toughness.
+n: Mid-tier at 18 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Heavy (Immersive). I read the numbers and now I am slightly smug.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_legendary_monsters_annihilator
+@ wear
+~ legendary_monsters:annihilator_helmet
+~ legendary_monsters:annihilator_chestplate
+~ legendary_monsters:annihilator_leggings
+~ legendary_monsters:annihilator_boots
+n: Annihilator (Legendary Monsters): full set is 55 armor and 36 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Annihilator piece by piece, armor/toughness: helm 11/9, chest 21/9, legs 14/9, boots 9/9.
+n: Whole Annihilator set holds 2240 durability across its pieces, and 80% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Annihilator sits 3 of 59 non-vanilla sets I can see here, and 4 by toughness.
+n: Pack caps armor damage reduction at 40%, and Annihilator gets near it alone, so extra armor stacked on top is mostly wasted. Spend slots on utility.
+s: Annihilator again. 55 armor, if I count right.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_majruszsdifficulty_enderium
+@ wear
+~ majruszsdifficulty:enderium_helmet
+~ majruszsdifficulty:enderium_chestplate
+~ majruszsdifficulty:enderium_leggings
+~ majruszsdifficulty:enderium_boots
+n: Enderium (Majrusz's Difficulty): full set is 28 armor and 24 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Enderium piece by piece, armor/toughness: helm 5/6, chest 11/6, legs 7/6, boots 5/6.
+n: Whole Enderium set holds 2145 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Enderium sits 15 of 59 non-vanilla sets I can see here, and 7 by toughness.
+n: Mid-tier at 28 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Enderium. I read the numbers and now I am slightly smug.
+k: That Enderium suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_netherman_azazel
+@ wear
+~ netherman:azazel_helmet
+~ netherman:azazel_chestplate
+~ netherman:azazel_leggings
+~ netherman:azazel_boots
+n: Azazel (Netherman): full set is 50 armor and 40 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Azazel piece by piece, armor/toughness: helm 6/10, chest 20/10, legs 16/10, boots 8/10.
+n: Whole Azazel set holds 2475 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Azazel sits 4 of 59 non-vanilla sets I can see here, and 2 by toughness.
+n: Pack caps armor damage reduction at 40%, and Azazel gets near it alone, so extra armor stacked on top is mostly wasted. Spend slots on utility.
+s: Azazel. I read the numbers and now I am slightly smug.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_opposing_force_emerald
+@ wear
+~ opposing_force:emerald_mask
+~ opposing_force:emerald_chestplate
+~ opposing_force:emerald_leggings
+~ opposing_force:emerald_boots
+n: Emerald (Opposing Force) (Opposing Force): full set is 20 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Emerald (Opposing Force) piece by piece, armor/toughness: helm 3/2, chest 8/2, legs 6/2, boots 3/2.
+n: Whole Emerald (Opposing Force) set holds 1848 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Emerald (Opposing Force) sits 35 of 59 non-vanilla sets I can see here, and 31 by toughness.
+n: Mid-tier at 20 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Ah, Emerald (Opposing Force). 20 armor, 8 toughness. Respectable.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_opposing_force_recon_knight
+@ wear
+~ opposing_force:recon_knight_helmet
+~ opposing_force:recon_knight_chestplate
+~ opposing_force:recon_knight_leggings
+~ opposing_force:recon_knight_boots
+n: Recon Knight (Opposing Force): full set is 20 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Recon Knight piece by piece, armor/toughness: helm 3/2, chest 8/2, legs 6/2, boots 3/2.
+n: Whole Recon Knight set holds 1680 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Recon Knight sits 36 of 59 non-vanilla sets I can see here, and 32 by toughness.
+n: Mid-tier at 20 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Recon Knight again. 20 armor, if I count right.
+k: Armor numbers are fine, but I like you better in one piece, {me}. Wear it well.
+
+=pg_arm_skarrier_mobs_resisteel
+@ wear
+~ skarrier_mobs:resisteel_helmet
+~ skarrier_mobs:resisteel_chestplate
+~ skarrier_mobs:resisteel_leggings
+~ skarrier_mobs:resisteel_boots
+n: Resisteel (Skarrier Mobs): full set is 22 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Resisteel piece by piece, armor/toughness: helm 4/2, chest 9/2, legs 5/2, boots 4/2.
+n: Whole Resisteel set holds 2035 durability across its pieces, and 20% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Resisteel sits 24 of 59 non-vanilla sets I can see here, and 33 by toughness.
+n: Mid-tier at 22 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Resisteel. I read the numbers and now I am slightly smug.
+k: That Resisteel suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_stalwart_dungeons_chorundum
+@ wear
+~ stalwart_dungeons:chorundum_armor_helmet
+~ stalwart_dungeons:chorundum_armor_chestplate
+~ stalwart_dungeons:chorundum_armor_leggings
+~ stalwart_dungeons:chorundum_armor_boots
+n: Chorundum (Stalwart Dungeons): full set is 30 armor and 24 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Chorundum piece by piece, armor/toughness: helm 5/6, chest 11/6, legs 9/6, boots 5/6.
+n: Whole Chorundum set holds 1925 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Chorundum sits 13 of 59 non-vanilla sets I can see here, and 8 by toughness.
+n: 30 armor is solid but short of the cap. Swapping one weak piece for a better one is worth more than another Chorundum set.
+s: Chorundum. I read the numbers and now I am slightly smug.
+k: That Chorundum suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_stalwart_dungeons_tungsten
+@ wear
+~ stalwart_dungeons:tungsten_helmet
+~ stalwart_dungeons:tungsten_chestplate
+~ stalwart_dungeons:tungsten_leggings
+~ stalwart_dungeons:tungsten_boots
+n: Tungsten (Stalwart Dungeons): full set is 26 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Tungsten piece by piece, armor/toughness: helm 4/2, chest 10/2, legs 8/2, boots 4/2.
+n: Whole Tungsten set holds 1375 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Tungsten sits 17 of 59 non-vanilla sets I can see here, and 34 by toughness.
+n: Mid-tier at 26 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Tungsten. I read the numbers and now I am slightly smug.
+k: {me}, wear the Tungsten with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_stalwart_dungeons_warted_tungsten
+@ wear
+~ stalwart_dungeons:warted_tungsten_helmet
+~ stalwart_dungeons:warted_tungsten_chestplate
+~ stalwart_dungeons:warted_tungsten_leggings
+~ stalwart_dungeons:warted_tungsten_boots
+n: Warted Tungsten (Stalwart Dungeons): full set is 26 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Warted Tungsten piece by piece, armor/toughness: helm 4/2, chest 10/2, legs 8/2, boots 4/2.
+n: Whole Warted Tungsten set holds 1375 durability across its pieces, and 40% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Warted Tungsten sits 18 of 59 non-vanilla sets I can see here, and 35 by toughness.
+n: Mid-tier at 26 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Ah, Warted Tungsten. 26 armor, 8 toughness. Respectable.
+k: {me}, wear the Warted Tungsten with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_twilightforest_arctic
+@ wear
+~ twilightforest:arctic_helmet
+~ twilightforest:arctic_chestplate
+~ twilightforest:arctic_leggings
+~ twilightforest:arctic_boots
+n: Arctic (Twilight Forest): full set is 16 armor and 8 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Arctic piece by piece, armor/toughness: helm 2/2, chest 7/2, legs 5/2, boots 2/2.
+n: Whole Arctic set holds 550 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Arctic sits 45 of 59 non-vanilla sets I can see here, and 36 by toughness.
+n: Only 16 armor in total, so this is early or novelty gear. Mind the 40% cap only if you ever stack better armor above it.
+s: Arctic again. 16 armor, if I count right.
+k: {me}, wear the Arctic with confidence. I will sit on your shoulder and do the worrying.
+
+=pg_arm_twilightforest_fiery
+@ wear
+~ twilightforest:fiery_helmet
+~ twilightforest:fiery_chestplate
+~ twilightforest:fiery_leggings
+~ twilightforest:fiery_boots
+n: Fiery (Twilight) (Twilight Forest): full set is 26 armor and 6 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Fiery (Twilight) piece by piece, armor/toughness: helm 4/1.5, chest 10/1.5, legs 8/1.5, boots 4/1.5.
+n: Whole Fiery (Twilight) set holds 1375 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Fiery (Twilight) sits 19 of 59 non-vanilla sets I can see here, and 38 by toughness.
+n: Mid-tier at 26 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Fiery (Twilight) again. 26 armor, if I count right.
+k: That Fiery (Twilight) suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_arm_twilightforest_yeti
+@ wear
+~ twilightforest:yeti_helmet
+~ twilightforest:yeti_chestplate
+~ twilightforest:yeti_leggings
+~ twilightforest:yeti_boots
+n: Yeti (Twilight Forest): full set is 20 armor and 16 toughness. For scale, a full iron set is 15 armor and 0 toughness.
+n: Yeti piece by piece, armor/toughness: helm 4/4, chest 7/4, legs 6/4, boots 3/4.
+n: Whole Yeti set holds 1100 durability across its pieces, and 0% knockback resistance added up over the pieces.
+n: Ranked by full-set armor, Yeti sits 39 of 59 non-vanilla sets I can see here, and 13 by toughness.
+n: Mid-tier at 20 armor. Good while you build toward a heavier set. Mixing slot by slot with higher armor pieces helps.
+s: Yeti. I read the numbers and now I am slightly smug.
+k: That Yeti suits you, {me}. Stay in one piece and I will stay in a good mood.
+
+=pg_wpn_cataclysm_black_steel_axe
+@ hold
+~ cataclysm:black_steel_axe
+n: black steel axe from Cataclysm: 24 damage at 0.9 attack speed, about 21.6 damage per second.
+n: 24 per hit against the diamond sword's 7, and 21.6 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 19 of 520 melee weapons in the pack's weapon export, and 6 by damage per hit.
+n: black steel axe: durability 750, tier level 3 (diamond is 3, netherite 4).
+n: 0.9 attack speed is middling. Time the swing for full charge to get the full 24.
+s: black steel axe. 24 damage, 0.9 speed.
+k: {me}, whatever that black steel axe hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_cataclysm_black_steel_sword
+@ hold
+~ cataclysm:black_steel_sword
+n: black steel sword from Cataclysm: 21 damage at 1.6 attack speed, about 33.6 damage per second.
+n: 21 per hit against the diamond sword's 7, and 33.6 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 9 of 520 melee weapons in the pack's weapon export, and 7 by damage per hit.
+n: black steel sword: durability 750, tier level 3 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 21.
+s: black steel sword. Interesting numbers, I will admit.
+k: {me}, whatever that black steel sword hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_notsoshrimple_swampbuster
+@ hold
+~ notsoshrimple:swampbuster
+n: swampbuster from Not So Shrimple: 15 damage at 0.25 attack speed, about 3.75 damage per second.
+n: 15 per hit against the diamond sword's 7, and 3.75 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 512 of 520 melee weapons in the pack's weapon export, and 15 by damage per hit.
+n: swampbuster: durability 1876.
+n: 0.25 speed is slow. Wait for the swing meter to refill, then land the big 15. Mashing wastes it.
+s: swampbuster. 15 damage, 0.25 speed.
+k: That swampbuster looks good in your hand, {me}.
+
+=pg_wpn_simplyswords_runic_greathammer
+@ hold
+~ simplyswords:runic_greathammer
+n: runic greathammer from Simply Swords: 13 damage at 0.8 attack speed, about 10.4 damage per second.
+n: 13 per hit against the diamond sword's 7, and 10.4 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 278 of 520 melee weapons in the pack's weapon export, and 40 by damage per hit.
+n: runic greathammer: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: 0.8 speed is slow. Wait for the swing meter to refill, then land the big 13. Mashing wastes it.
+s: runic greathammer. Interesting numbers, I will admit.
+k: {me}, whatever that runic greathammer hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_delightful_allthemodium_knife
+@ hold
+~ delightful:allthemodium_knife
+n: allthemodium knife from Delightful: 12.5 damage at 2 attack speed, about 25 damage per second.
+n: 12.5 per hit against the diamond sword's 7, and 25 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 13 of 520 melee weapons in the pack's weapon export, and 41 by damage per hit.
+n: allthemodium knife: durability 15000, tier level 5 (diamond is 3, netherite 4).
+n: At 2 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: allthemodium knife. Interesting numbers, I will admit.
+k: Swing it well, {me}. allthemodium knife suits you, and I will be right behind you.
+
+=pg_wpn_majruszsdifficulty_enderium_axe
+@ hold
+~ majruszsdifficulty:enderium_axe
+n: enderium axe from Majrusz's Difficulty: 12 damage at 0.9 attack speed, about 10.8 damage per second.
+n: 12 per hit against the diamond sword's 7, and 10.8 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 263 of 520 melee weapons in the pack's weapon export, and 58 by damage per hit.
+n: enderium axe: durability 2137, tier level 4 (diamond is 3, netherite 4).
+n: 0.9 attack speed is middling. Time the swing for full charge to get the full 12.
+s: enderium axe. 12 damage, 0.9 speed.
+k: Swing it well, {me}. enderium axe suits you, and I will be right behind you.
+
+=pg_wpn_lost_aether_content_phoenix_axe
+@ hold
+~ lost_aether_content:phoenix_axe
+n: phoenix axe from Lost Aether Content: 12 damage at 0.85 attack speed, about 10.2 damage per second.
+n: 12 per hit against the diamond sword's 7, and 10.2 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 280 of 520 melee weapons in the pack's weapon export, and 60 by damage per hit.
+n: phoenix axe: durability 1561, tier level 3 (diamond is 3, netherite 4).
+n: 0.85 speed is slow. Wait for the swing meter to refill, then land the big 12. Mashing wastes it.
+s: phoenix axe. Interesting numbers, I will admit.
+k: {me}, whatever that phoenix axe hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_withersweapons_spooky_dark_mace
+@ hold
+~ withersweapons:spooky_dark_mace
+n: spooky dark mace from Withers Weapons: 12 damage at 0.6 attack speed, about 7.2 damage per second.
+n: spooky dark mace carries extra attributes: forge:entity_reach.
+n: By damage per second it ranks 428 of 520 melee weapons in the pack's weapon export, and 68 by damage per hit.
+n: spooky dark mace: durability 99999, tier level 4 (diamond is 3, netherite 4).
+n: 0.6 speed is slow. Wait for the swing meter to refill, then land the big 12. Mashing wastes it.
+s: spooky dark mace. 12 damage, 0.6 speed.
+k: Swing it well, {me}. spooky dark mace suits you, and I will be right behind you.
+
+=pg_wpn_enderite_gilded_enderite_axe
+@ hold
+~ enderite:gilded_enderite_axe
+n: gilded enderite axe from Enderite: 11.5 damage at 1 attack speed, about 11.5 damage per second.
+n: 11.5 per hit against the diamond sword's 7, and 11.5 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 220 of 520 melee weapons in the pack's weapon export, and 70 by damage per hit.
+n: gilded enderite axe: durability 3000, tier level 6 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 11.5.
+s: gilded enderite axe. 11.5 damage, 1 speed.
+k: That gilded enderite axe looks good in your hand, {me}.
+
+=pg_wpn_arkane_domains_warlock_sword
+@ hold
+~ arkane_domains:warlock_sword
+n: warlock sword from Arkane Domains: 10 damage at 2.2 attack speed, about 22 damage per second.
+n: 10 per hit against the diamond sword's 7, and 22 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 18 of 520 melee weapons in the pack's weapon export, and 90 by damage per hit.
+n: warlock sword: durability 1000, tier level 0 (diamond is 3, netherite 4).
+n: At 2.2 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: warlock sword. Interesting numbers, I will admit.
+k: Swing it well, {me}. warlock sword suits you, and I will be right behind you.
+
+=pg_wpn_majruszsdifficulty_enderium_sword
+@ hold
+~ majruszsdifficulty:enderium_sword
+n: enderium sword from Majrusz's Difficulty: 10 damage at 1.4 attack speed, about 14 damage per second.
+n: 10 per hit against the diamond sword's 7, and 14 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 116 of 520 melee weapons in the pack's weapon export, and 100 by damage per hit.
+n: enderium sword: durability 2137, tier level 4 (diamond is 3, netherite 4).
+n: 1.4 attack speed is middling. Time the swing for full charge to get the full 10.
+s: A enderium sword. I counted 14 damage a second.
+k: Swing it well, {me}. enderium sword suits you, and I will be right behind you.
+
+=pg_wpn_lost_aether_content_phoenix_sword
+@ hold
+~ lost_aether_content:phoenix_sword
+n: phoenix sword from Lost Aether Content: 10 damage at 1.3 attack speed, about 13 damage per second.
+n: 10 per hit against the diamond sword's 7, and 13 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 139 of 520 melee weapons in the pack's weapon export, and 103 by damage per hit.
+n: phoenix sword: durability 1561, tier level 3 (diamond is 3, netherite 4).
+n: 1.3 attack speed is middling. Time the swing for full charge to get the full 10.
+s: phoenix sword. Interesting numbers, I will admit.
+k: Swing it well, {me}. phoenix sword suits you, and I will be right behind you.
+
+=pg_wpn_simplyswords_runic_scythe
+@ hold
+~ simplyswords:runic_scythe
+n: runic scythe from Simply Swords: 10 damage at 1.3 attack speed, about 13 damage per second.
+n: 10 per hit against the diamond sword's 7, and 13 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 141 of 520 melee weapons in the pack's weapon export, and 104 by damage per hit.
+n: runic scythe: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: 1.3 attack speed is middling. Time the swing for full charge to get the full 10.
+s: runic scythe. 10 damage, 1.3 speed.
+k: {me}, whatever that runic scythe hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_blazegear_nethersteel_axe
+@ hold
+~ blazegear:nethersteel_axe
+n: nethersteel axe from Blaze Gear: 10 damage at 1 attack speed, about 10 damage per second.
+n: 10 per hit against the diamond sword's 7, and 10 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 282 of 520 melee weapons in the pack's weapon export, and 112 by damage per hit.
+n: nethersteel axe: durability 1880, tier level 4 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 10.
+s: nethersteel axe. 10 damage, 1 speed.
+k: {me}, whatever that nethersteel axe hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_blazegear_nethersteel_sword
+@ hold
+~ blazegear:nethersteel_sword
+n: nethersteel sword from Blaze Gear: 8 damage at 1.6 attack speed, about 12.8 damage per second.
+n: 8 per hit against the diamond sword's 7, and 12.8 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 144 of 520 melee weapons in the pack's weapon export, and 221 by damage per hit.
+n: nethersteel sword: durability 1880, tier level 4 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 8.
+s: nethersteel sword. Interesting numbers, I will admit.
+k: {me}, whatever that nethersteel sword hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_deep_aether_stratus_axe
+@ hold
+~ deep_aether:stratus_axe
+n: stratus axe from Deep Aether: 10 damage at 1 attack speed, about 10 damage per second.
+n: 10 per hit against the diamond sword's 7, and 10 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 283 of 520 melee weapons in the pack's weapon export, and 113 by damage per hit.
+n: stratus axe: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 10.
+s: stratus axe. 10 damage, 1 speed.
+k: That stratus axe looks good in your hand, {me}.
+
+=pg_wpn_epicpaladins_cryorium_axe
+@ hold
+~ epicpaladins:cryorium_axe
+n: cryorium axe from Epic Paladins: 10 damage at 1 attack speed, about 10 damage per second.
+n: 10 per hit against the diamond sword's 7, and 10 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 290 of 520 melee weapons in the pack's weapon export, and 116 by damage per hit.
+n: cryorium axe: durability 1561, tier level 4 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 10.
+s: cryorium axe. 10 damage, 1 speed.
+k: {me}, whatever that cryorium axe hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_epicpaladins_cryorium_sword
+@ hold
+~ epicpaladins:cryorium_sword
+n: cryorium sword from Epic Paladins: 8 damage at 1.6 attack speed, about 12.8 damage per second.
+n: 8 per hit against the diamond sword's 7, and 12.8 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 149 of 520 melee weapons in the pack's weapon export, and 226 by damage per hit.
+n: cryorium sword: durability 1561, tier level 4 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 8.
+s: A cryorium sword. I counted 12.8 damage a second.
+k: {me}, whatever that cryorium sword hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_ancient_aether_valkyrum_lance
+@ hold
+~ ancient_aether:valkyrum_lance
+n: valkyrum lance from Ancient Aether: 7 damage at 1.3 attack speed, about 9.1 damage per second.
+n: 7 per hit against the diamond sword's 7, and 9.1 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 342 of 520 melee weapons in the pack's weapon export, and 318 by damage per hit.
+n: valkyrum lance: durability 2031, tier level 5 (diamond is 3, netherite 4).
+n: 1.3 attack speed is middling. Time the swing for full charge to get the full 7.
+s: A valkyrum lance. I counted 9.1 damage a second.
+k: That valkyrum lance looks good in your hand, {me}.
+
+=pg_wpn_withersweapons_valorin_unpowered
+@ hold
+~ withersweapons:valorin_unpowered
+n: valorin unpowered from Withers Weapons: 9 damage at 1 attack speed, about 9 damage per second.
+n: 9 per hit against the diamond sword's 7, and 9 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 372 of 520 melee weapons in the pack's weapon export, and 189 by damage per hit.
+n: valorin unpowered: durability 3200, tier level 4 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 9.
+s: A valorin unpowered. I counted 9 damage a second.
+k: That valorin unpowered looks good in your hand, {me}.
+
+=pg_wpn_withersweapons_christmas_eldingain
+@ hold
+~ withersweapons:christmas_eldingain
+n: christmas eldingain from Withers Weapons: 5 damage at 7 attack speed, about 35 damage per second.
+n: christmas eldingain carries extra attributes: forge:step_height_addition, forge:entity_reach.
+n: By damage per second it ranks 7 of 520 melee weapons in the pack's weapon export, and 402 by damage per hit.
+n: christmas eldingain: durability 560, tier level 2 (diamond is 3, netherite 4).
+n: At 7 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: christmas eldingain. Interesting numbers, I will admit.
+k: That christmas eldingain looks good in your hand, {me}.
+
+=pg_wpn_enderite_enderite_sword
+@ hold
+~ enderite:enderite_sword
+n: enderite sword from Enderite: 9 damage at 1.6 attack speed, about 14.4 damage per second.
+n: 9 per hit against the diamond sword's 7, and 14.4 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 89 of 520 melee weapons in the pack's weapon export, and 150 by damage per hit.
+n: enderite sword: durability 2777, tier level 5 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 9.
+s: enderite sword. Interesting numbers, I will admit.
+k: Swing it well, {me}. enderite sword suits you, and I will be right behind you.
+
+=pg_wpn_legendary_monsters_enderitium_sword
+@ hold
+~ legendary_monsters:enderitium_sword
+n: enderitium sword from Legendary Monsters: 7.5 damage at 1.6 attack speed, about 12 damage per second.
+n: 7.5 per hit against the diamond sword's 7, and 12 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 194 of 520 melee weapons in the pack's weapon export, and 275 by damage per hit.
+n: enderitium sword: durability 2100, tier level 3 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 7.5.
+s: enderitium sword. Interesting numbers, I will admit.
+k: Swing it well, {me}. enderitium sword suits you, and I will be right behind you.
+
+=pg_wpn_simplyswords_runic_sai
+@ hold
+~ simplyswords:runic_sai
+n: runic sai from Simply Swords: 6 damage at 2.5 attack speed, about 15 damage per second.
+n: 6 per hit against the diamond sword's 7, and 15 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 85 of 520 melee weapons in the pack's weapon export, and 345 by damage per hit.
+n: runic sai: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: At 2.5 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: A runic sai. I counted 15 damage a second.
+k: That runic sai looks good in your hand, {me}.
+
+=pg_wpn_simplyswords_runic_katana
+@ hold
+~ simplyswords:runic_katana
+n: runic katana from Simply Swords: 9 damage at 2 attack speed, about 18 damage per second.
+n: 9 per hit against the diamond sword's 7, and 18 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 36 of 520 melee weapons in the pack's weapon export, and 143 by damage per hit.
+n: runic katana: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: At 2 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: A runic katana. I counted 18 damage a second.
+k: That runic katana looks good in your hand, {me}.
+
+=pg_wpn_simplyswords_runic_twinblade
+@ hold
+~ simplyswords:runic_twinblade
+n: runic twinblade from Simply Swords: 9 damage at 2 attack speed, about 18 damage per second.
+n: 9 per hit against the diamond sword's 7, and 18 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 37 of 520 melee weapons in the pack's weapon export, and 144 by damage per hit.
+n: runic twinblade: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: At 2 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: runic twinblade. 9 damage, 2 speed.
+k: Swing it well, {me}. runic twinblade suits you, and I will be right behind you.
+
+=pg_wpn_simplyswords_runic_cutlass
+@ hold
+~ simplyswords:runic_cutlass
+n: runic cutlass from Simply Swords: 9 damage at 2 attack speed, about 18 damage per second.
+n: 9 per hit against the diamond sword's 7, and 18 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 35 of 520 melee weapons in the pack's weapon export, and 142 by damage per hit.
+n: runic cutlass: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: At 2 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: runic cutlass. Interesting numbers, I will admit.
+k: {me}, whatever that runic cutlass hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_simplyswords_runic_warglaive
+@ hold
+~ simplyswords:runic_warglaive
+n: runic warglaive from Simply Swords: 9 damage at 1.8 attack speed, about 16.2 damage per second.
+n: 9 per hit against the diamond sword's 7, and 16.2 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 55 of 520 melee weapons in the pack's weapon export, and 148 by damage per hit.
+n: runic warglaive: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: 1.8 attack speed is middling. Time the swing for full charge to get the full 9.
+s: runic warglaive. 9 damage, 1.8 speed.
+k: That runic warglaive looks good in your hand, {me}.
+
+=pg_wpn_simplyswords_runic_claymore
+@ hold
+~ simplyswords:runic_claymore
+n: runic claymore from Simply Swords: 11 damage at 1.2 attack speed, about 13.2 damage per second.
+n: 11 per hit against the diamond sword's 7, and 13.2 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 131 of 520 melee weapons in the pack's weapon export, and 79 by damage per hit.
+n: runic claymore: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: 1.2 attack speed is middling. Time the swing for full charge to get the full 11.
+s: A runic claymore. I counted 13.2 damage a second.
+k: That runic claymore looks good in your hand, {me}.
+
+=pg_wpn_simplyswords_runic_chakram
+@ hold
+~ simplyswords:runic_chakram
+n: runic chakram from Simply Swords: 8 damage at 1 attack speed, about 8 damage per second.
+n: 8 per hit against the diamond sword's 7, and 8 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 413 of 520 melee weapons in the pack's weapon export, and 265 by damage per hit.
+n: runic chakram: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 8.
+s: A runic chakram. I counted 8 damage a second.
+k: That runic chakram looks good in your hand, {me}.
+
+=pg_wpn_opposing_force_emerald_axe
+@ hold
+~ opposing_force:emerald_axe
+n: emerald axe from Opposing Force: 9 damage at 1 attack speed, about 9 damage per second.
+n: emerald axe carries extra attributes: opposing_force:experience_gain.
+n: By damage per second it ranks 365 of 520 melee weapons in the pack's weapon export, and 186 by damage per hit.
+n: emerald axe: durability 1561, tier level 3 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 9.
+s: emerald axe. 9 damage, 1 speed.
+k: Swing it well, {me}. emerald axe suits you, and I will be right behind you.
+
+=pg_wpn_opposing_force_bone_sword
+@ hold
+~ opposing_force:bone_sword
+n: bone sword from Opposing Force: 3 damage at 4 attack speed, about 12 damage per second.
+n: 3 per hit against the diamond sword's 7, and 12 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 201 of 520 melee weapons in the pack's weapon export, and 494 by damage per hit.
+n: bone sword: durability 192, tier level 2 (diamond is 3, netherite 4).
+n: At 4 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: A bone sword. I counted 12 damage a second.
+k: That bone sword looks good in your hand, {me}.
+
+=pg_wpn_opposing_force_tomahawk
+@ hold
+~ opposing_force:tomahawk
+n: tomahawk from Opposing Force: 4 damage at 1.6 attack speed, about 6.4 damage per second.
+n: 4 per hit against the diamond sword's 7, and 6.4 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 466 of 520 melee weapons in the pack's weapon export, and 463 by damage per hit.
+n: tomahawk: durability 196, tier level 2 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 4.
+s: A tomahawk. I counted 6.4 damage a second.
+k: Swing it well, {me}. tomahawk suits you, and I will be right behind you.
+
+=pg_wpn_twilightdelight_teardrop_sword
+@ hold
+~ twilightdelight:teardrop_sword
+n: teardrop sword from Twilight Delight: 9 damage at 1.6 attack speed, about 14.4 damage per second.
+n: 9 per hit against the diamond sword's 7, and 14.4 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 110 of 520 melee weapons in the pack's weapon export, and 164 by damage per hit.
+n: teardrop sword: durability 1536, tier level 4 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 9.
+s: teardrop sword. Interesting numbers, I will admit.
+k: That teardrop sword looks good in your hand, {me}.
+
+=pg_wpn_illagerinvasion_platinum_infused_hatchet
+@ hold
+~ illagerinvasion:platinum_infused_hatchet
+n: platinum infused hatchet from Illager Invasion: 7 damage at 2.1 attack speed, about 14.7 damage per second.
+n: 7 per hit against the diamond sword's 7, and 14.7 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 88 of 520 melee weapons in the pack's weapon export, and 282 by damage per hit.
+n: platinum infused hatchet: durability 327.
+n: At 2.1 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: platinum infused hatchet. 7 damage, 2.1 speed.
+k: That platinum infused hatchet looks good in your hand, {me}.
+
+=pg_wpn_nethersdelight_netherite_machete
+@ hold
+~ nethersdelight:netherite_machete
+n: netherite machete from Nether's Delight: 7 damage at 1.4 attack speed, about 9.8 damage per second.
+n: 7 per hit against the diamond sword's 7, and 9.8 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 314 of 520 melee weapons in the pack's weapon export, and 313 by damage per hit.
+n: netherite machete: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: 1.4 attack speed is middling. Time the swing for full charge to get the full 7.
+s: A netherite machete. I counted 9.8 damage a second.
+k: Swing it well, {me}. netherite machete suits you, and I will be right behind you.
+
+=pg_wpn_skarrier_mobs_resisteel_sword
+@ hold
+~ skarrier_mobs:resisteel_sword
+n: resisteel sword from Skarrier Mobs: 6 damage at 1.6 attack speed, about 9.6 damage per second.
+n: 6 per hit against the diamond sword's 7, and 9.6 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 333 of 520 melee weapons in the pack's weapon export, and 372 by damage per hit.
+n: resisteel sword: durability 1261, tier level 2 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 6.
+s: A resisteel sword. I counted 9.6 damage a second.
+k: {me}, whatever that resisteel sword hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_skarrier_mobs_resisteel_axe
+@ hold
+~ skarrier_mobs:resisteel_axe
+n: resisteel axe from Skarrier Mobs: 9 damage at 0.9 attack speed, about 8.1 damage per second.
+n: 9 per hit against the diamond sword's 7, and 8.1 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 392 of 520 melee weapons in the pack's weapon export, and 195 by damage per hit.
+n: resisteel axe: durability 1261, tier level 2 (diamond is 3, netherite 4).
+n: 0.9 attack speed is middling. Time the swing for full charge to get the full 9.
+s: A resisteel axe. I counted 8.1 damage a second.
+k: That resisteel axe looks good in your hand, {me}.
+
+=pg_wpn_aether_gravitite_axe
+@ hold
+~ aether:gravitite_axe
+n: gravitite axe from Aether: 9 damage at 1 attack speed, about 9 damage per second.
+n: 9 per hit against the diamond sword's 7, and 9 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 348 of 520 melee weapons in the pack's weapon export, and 178 by damage per hit.
+n: gravitite axe: durability 1561, tier level 3 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 9.
+s: gravitite axe. Interesting numbers, I will admit.
+k: Swing it well, {me}. gravitite axe suits you, and I will be right behind you.
+
+=pg_wpn_blazegear_brimsteel_sword
+@ hold
+~ blazegear:brimsteel_sword
+n: brimsteel sword from Blaze Gear: 7 damage at 1.6 attack speed, about 11.2 damage per second.
+n: 7 per hit against the diamond sword's 7, and 11.2 per second against its 11.2. That is equal to it on sustained damage.
+n: By damage per second it ranks 228 of 520 melee weapons in the pack's weapon export, and 299 by damage per hit.
+n: brimsteel sword: durability 1660, tier level 3 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 7.
+s: brimsteel sword. Interesting numbers, I will admit.
+k: Swing it well, {me}. brimsteel sword suits you, and I will be right behind you.
+
+=pg_wpn_blazegear_brimsteel_axe
+@ hold
+~ blazegear:brimsteel_axe
+n: brimsteel axe from Blaze Gear: 9 damage at 1 attack speed, about 9 damage per second.
+n: 9 per hit against the diamond sword's 7, and 9 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 350 of 520 melee weapons in the pack's weapon export, and 180 by damage per hit.
+n: brimsteel axe: durability 1660, tier level 3 (diamond is 3, netherite 4).
+n: 1 attack speed is middling. Time the swing for full charge to get the full 9.
+s: brimsteel axe. 9 damage, 1 speed.
+k: {me}, whatever that brimsteel axe hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_realmrpg_creep_pumpkin_sword
+@ hold
+~ realmrpg_creep:pumpkin_sword
+n: pumpkin sword from RealmRPG Creep: 5.8 damage at 1.6 attack speed, about 9.28 damage per second.
+n: 5.8 per hit against the diamond sword's 7, and 9.28 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 339 of 520 melee weapons in the pack's weapon export, and 390 by damage per hit.
+n: pumpkin sword: durability 201, tier level 2 (diamond is 3, netherite 4).
+n: 1.6 attack speed is middling. Time the swing for full charge to get the full 5.8.
+s: pumpkin sword. 5.8 damage, 1.6 speed.
+k: {me}, whatever that pumpkin sword hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_graveyard_bone_dagger
+@ hold
+~ graveyard:bone_dagger
+n: bone dagger from graveyard: 5 damage at 2 attack speed, about 10 damage per second.
+n: 5 per hit against the diamond sword's 7, and 10 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 294 of 520 melee weapons in the pack's weapon export, and 416 by damage per hit.
+n: bone dagger: durability 131, tier level 1 (diamond is 3, netherite 4).
+n: Only 131 durability, so it is a burst weapon. Carry a backup.
+s: bone dagger. Interesting numbers, I will admit.
+k: That bone dagger looks good in your hand, {me}.
+
+=pg_wpn_alexscaves_limestone_spear
+@ hold
+~ alexscaves:limestone_spear
+n: limestone spear from Alex's Caves: 4 damage at 1 attack speed, about 4 damage per second.
+n: 4 per hit against the diamond sword's 7, and 4 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 508 of 520 melee weapons in the pack's weapon export, and 467 by damage per hit.
+n: limestone spear: no durability listed.
+n: 1 attack speed is middling. Time the swing for full charge to get the full 4.
+s: limestone spear. Interesting numbers, I will admit.
+k: {me}, whatever that limestone spear hits, I hope it hits hard. Careful, though.
+
+=pg_wpn_simplyswords_netherite_greathammer
+@ hold
+~ simplyswords:netherite_greathammer
+n: netherite greathammer from Simply Swords: 12 damage at 0.8 attack speed, about 9.6 damage per second.
+n: 12 per hit against the diamond sword's 7, and 9.6 per second against its 11.2. That is below it on sustained damage.
+n: By damage per second it ranks 332 of 520 melee weapons in the pack's weapon export, and 63 by damage per hit.
+n: netherite greathammer: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: 0.8 speed is slow. Wait for the swing meter to refill, then land the big 12. Mashing wastes it.
+s: netherite greathammer. Interesting numbers, I will admit.
+k: That netherite greathammer looks good in your hand, {me}.
+
+=pg_wpn_simplyswords_netherite_rapier
+@ hold
+~ simplyswords:netherite_rapier
+n: netherite rapier from Simply Swords: 7 damage at 2.2 attack speed, about 15.4 damage per second.
+n: 7 per hit against the diamond sword's 7, and 15.4 per second against its 11.2. That is above it on sustained damage.
+n: By damage per second it ranks 76 of 520 melee weapons in the pack's weapon export, and 281 by damage per hit.
+n: netherite rapier: durability 2031, tier level 4 (diamond is 3, netherite 4).
+n: At 2.2 speed it recovers fast, so it rewards steady hits. Hit-and-retreat suits it.
+s: netherite rapier. Interesting numbers, I will admit.
+k: Swing it well, {me}. netherite rapier suits you, and I will be right behind you.
+
+=pg_fam_laser
+@ hold
+~ opposing_force:brown_laser_blade
+~ opposing_force:cyan_laser_blade
+~ opposing_force:gray_laser_blade
+~ opposing_force:light_blue_laser_blade
+~ opposing_force:light_gray_laser_blade
+~ opposing_force:lime_laser_blade
+~ opposing_force:magenta_laser_blade
+~ opposing_force:orange_laser_blade
+~ opposing_force:pink_laser_blade
+~ opposing_force:yellow_laser_blade
+n: Opposing Force laser blades: 10 items here, damage 8 to 8, damage per second 12.8 to 12.8.
+n: Opposing Force laser blades: best sustained is brown laser blade at 12.8 per second (8 at 1.6 speed). Weakest is brown laser blade at 12.8.
+n: Opposing Force laser blades durability runs 1024 to 1024, tier level 3. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: Every colour is the same 8 damage at 1.6 speed, 12.8 per second. Pick the colour you like, the stats are identical.
+s: Opposing Force laser blades. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.
+
+=pg_fam_knife_top
+@ hold
+~ delightful:refined_obsidian_knife
+~ delightful:sinisite_knife
+~ delightful:draco_arcanus_knife
+~ delightful:warden_knife
+~ delightful:netherite_opal_knife
+~ delightful:obsidian_infused_enderite_knife
+~ delightful:thyrium_knife
+~ delightful:black_opal_knife
+~ delightful:enderite_knife
+~ delightful:onyx_knife
+~ delightful:stellium_knife
+~ delightful:fiery_knife
+~ delightful:gilded_netherite_knife
+~ delightful:gilded_quartz_knife
+~ delightful:large_amethyst_knife
+~ delightful:leaf_knife
+~ delightful:osmium_knife
+~ delightful:pendorite_knife
+~ delightful:stratus_knife
+~ delightful:valkyrum_knife
+n: High tier Delightful knives: 20 items here, damage 5.5 to 9.5, damage per second 11 to 19.
+n: High tier Delightful knives: best sustained is refined obsidian knife at 19 per second (9.5 at 2 speed). Weakest is fiery knife at 11.
+n: High tier Delightful knives durability runs 16 to 6300, tier level 1, 3, 4, 5, 6. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: Knives swing at 2 speed, quick but light. Use them on soft targets, and keep a real weapon for the bosses.
+s: High tier Delightful knives. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.
+
+=pg_fam_ss_runic
+@ hold
+~ simplyswords:runic_longsword
+~ simplyswords:runic_glaive
+~ simplyswords:runic_spear
+n: Simply Swords runic weapons: 3 items here, damage 9 to 9, damage per second 11.7 to 14.4.
+n: Simply Swords runic weapons: best sustained is runic longsword at 14.4 per second (9 at 1.6 speed). Weakest is runic spear at 11.7.
+n: Simply Swords runic weapons durability runs 2031 to 2031, tier level 4. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: Runic weapons all share 2031 durability and tier level 4, so pick by shape. Fast ones favour mobs, big ones favour hits.
+s: Simply Swords runic weapons. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.
+
+=pg_fam_ss_nether
+@ hold
+~ simplyswords:netherite_cutlass
+~ simplyswords:netherite_katana
+~ simplyswords:netherite_twinblade
+~ simplyswords:netherite_warglaive
+~ simplyswords:netherite_halberd
+~ simplyswords:netherite_longsword
+~ simplyswords:netherite_sai
+~ simplyswords:netherite_claymore
+~ simplyswords:netherite_scythe
+~ simplyswords:netherite_glaive
+~ simplyswords:netherite_spear
+~ simplyswords:netherite_greataxe
+~ simplyswords:netherite_chakram
+n: Simply Swords netherite weapons: 13 items here, damage 5 to 11, damage per second 7 to 16.
+n: Simply Swords netherite weapons: best sustained is netherite cutlass at 16 per second (8 at 2 speed). Weakest is netherite chakram at 7.
+n: Simply Swords netherite weapons durability runs 2031 to 2031, tier level 4. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: All netherite shapes have 2031 durability. Greathammers hit hardest per swing, sai and rapiers swing fastest.
+s: Simply Swords netherite weapons. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.
+
+=pg_fam_ss_diamond
+@ hold
+~ simplyswords:diamond_cutlass
+~ simplyswords:diamond_katana
+~ simplyswords:diamond_twinblade
+~ simplyswords:diamond_rapier
+~ simplyswords:diamond_warglaive
+~ simplyswords:diamond_halberd
+~ simplyswords:diamond_longsword
+~ simplyswords:diamond_claymore
+~ simplyswords:diamond_scythe
+~ simplyswords:diamond_sai
+~ simplyswords:diamond_glaive
+~ simplyswords:diamond_spear
+~ simplyswords:diamond_greataxe
+~ simplyswords:diamond_greathammer
+~ simplyswords:diamond_chakram
+n: Simply Swords diamond weapons: 15 items here, damage 4 to 11, damage per second 6 to 14.
+n: Simply Swords diamond weapons: best sustained is diamond cutlass at 14 per second (7 at 2 speed). Weakest is diamond chakram at 6.
+n: Simply Swords diamond weapons durability runs 1561 to 1561, tier level 3. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: Diamond shapes share 1561 durability. They are a cheap step up from iron until you can afford netherite.
+s: Simply Swords diamond weapons. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.
+
+=pg_fam_kn_steeleaf
+@ hold
+~ knavesneeds:twilight_forest/steeleaf/cutlass
+~ knavesneeds:twilight_forest/steeleaf/katana
+~ knavesneeds:twilight_forest/steeleaf/twinblade
+~ knavesneeds:twilight_forest/steeleaf/rapier
+~ knavesneeds:twilight_forest/steeleaf/warglaive
+~ knavesneeds:twilight_forest/steeleaf/halberd
+~ knavesneeds:twilight_forest/steeleaf/longsword
+~ knavesneeds:twilight_forest/steeleaf/claymore
+~ knavesneeds:twilight_forest/steeleaf/scythe
+~ knavesneeds:twilight_forest/steeleaf/glaive
+~ knavesneeds:twilight_forest/steeleaf/spear
+~ knavesneeds:twilight_forest/steeleaf/sai
+~ knavesneeds:twilight_forest/steeleaf/greataxe
+~ knavesneeds:twilight_forest/steeleaf/greathammer
+~ knavesneeds:twilight_forest/steeleaf/chakram
+n: Knave's Needs steeleaf weapons: 15 items here, damage 5 to 12, damage per second 7 to 16.
+n: Knave's Needs steeleaf weapons: best sustained is twilight forest steeleaf cutlass at 16 per second (8 at 2 speed). Weakest is twilight forest steeleaf chakram at 7.
+n: Knave's Needs steeleaf weapons durability runs 131 to 131, tier level 3. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: Steeleaf has only 131 durability for tier 3 damage. It hits like knightmetal and breaks much faster, so carry spares.
+s: Knave's Needs steeleaf weapons. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.
+
+=pg_fam_kn_fiery
+@ hold
+~ knavesneeds:twilight_forest/fiery/cutlass
+~ knavesneeds:twilight_forest/fiery/katana
+~ knavesneeds:twilight_forest/fiery/twinblade
+~ knavesneeds:twilight_forest/fiery/rapier
+~ knavesneeds:twilight_forest/fiery/warglaive
+~ knavesneeds:twilight_forest/fiery/halberd
+~ knavesneeds:twilight_forest/fiery/longsword
+~ knavesneeds:twilight_forest/fiery/claymore
+~ knavesneeds:twilight_forest/fiery/scythe
+~ knavesneeds:twilight_forest/fiery/glaive
+~ knavesneeds:twilight_forest/fiery/spear
+~ knavesneeds:twilight_forest/fiery/sai
+~ knavesneeds:twilight_forest/fiery/greataxe
+~ knavesneeds:twilight_forest/fiery/greathammer
+~ knavesneeds:twilight_forest/fiery/chakram
+n: Knave's Needs fiery weapons: 15 items here, damage 5 to 12, damage per second 7 to 16.
+n: Knave's Needs fiery weapons: best sustained is twilight forest fiery cutlass at 16 per second (8 at 2 speed). Weakest is twilight forest fiery chakram at 7.
+n: Knave's Needs fiery weapons durability runs 1024 to 1024, tier level 4. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: Fiery weapons have tier 4 damage and 1024 durability, the best of the Twilight Forest sets here.
+s: Knave's Needs fiery weapons. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.
+
+=pg_fam_kn_knight
+@ hold
+~ knavesneeds:twilight_forest/knightmetal/cutlass
+~ knavesneeds:twilight_forest/knightmetal/katana
+~ knavesneeds:twilight_forest/knightmetal/twinblade
+~ knavesneeds:twilight_forest/knightmetal/rapier
+~ knavesneeds:twilight_forest/knightmetal/warglaive
+~ knavesneeds:twilight_forest/knightmetal/halberd
+~ knavesneeds:twilight_forest/knightmetal/longsword
+~ knavesneeds:twilight_forest/knightmetal/claymore
+~ knavesneeds:twilight_forest/knightmetal/scythe
+~ knavesneeds:twilight_forest/knightmetal/glaive
+~ knavesneeds:twilight_forest/knightmetal/spear
+~ knavesneeds:twilight_forest/knightmetal/greataxe
+~ knavesneeds:twilight_forest/knightmetal/greathammer
+~ knavesneeds:twilight_forest/knightmetal/sai
+~ knavesneeds:twilight_forest/knightmetal/chakram
+n: Knave's Needs knightmetal weapons: 15 items here, damage 4 to 11, damage per second 6 to 14.
+n: Knave's Needs knightmetal weapons: best sustained is twilight forest knightmetal cutlass at 14 per second (7 at 2 speed). Weakest is twilight forest knightmetal chakram at 6.
+n: Knave's Needs knightmetal weapons durability runs 512 to 512, tier level 3. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: Knightmetal has 512 durability and tier 3 damage. A decent balance before fiery.
+s: Knave's Needs knightmetal weapons. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.
+
+=pg_fam_simplybows
+@ hold
+~ simplybows:bee_bow/bee_bow
+~ simplybows:blossom_bow/blossom_bow
+~ simplybows:bubble_bow/bubble_bow
+~ simplybows:earth_bow/earth_bow
+~ simplybows:echo_bow/echo_bow
+~ simplybows:ice_bow/ice_bow
+~ simplybows:vine_bow/vine_bow
+n: Simply Bows: 7 bows here (bee, blossom, bubble, earth, echo, ice, vine), each with 1920 durability.
+n: The export lists no melee damage for them. Vanilla bow is 384 durability, and these have 5 times that.
+n: Simply Bows carry 1920 durability each, so they are among the longest lasting ranged weapons here.
+n: Pick a variant for its arrow effect, since the export shows no damage figure for them, and bring spare arrows.
+s: Simply Bows. Long lasting, at least.
+k: Aim true, {me}. I will watch the arrows for you.
+
+=pg_fam_epic_axes
+@ hold
+~ epicpaladins:jade_axe
+~ epicpaladins:moonlight_axe
+~ epicpaladins:sculk_axe
+n: Epic Paladins axes: 3 items here, damage 10 to 10, damage per second 10 to 10.
+n: Epic Paladins axes: best sustained is jade axe at 10 per second (10 at 1 speed). Weakest is jade axe at 10.
+n: Epic Paladins axes durability runs 1561 to 1561, tier level 4. Diamond sword for scale is 7 damage, 11.2 per second, 1561 durability.
+n: All Epic Paladins axes share 10 damage at 1 speed with 1561 durability. Pick by theme, since stats match.
+s: Epic Paladins axes. I counted the numbers for you.
+k: Pick the one that feels right, {me}. I will keep the tally.

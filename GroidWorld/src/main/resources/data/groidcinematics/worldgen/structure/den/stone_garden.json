@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/stone_garden",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:antarchy_basilisk",
+  "resident_pos": [
+    20,
+    5,
+    21
+  ]
+}

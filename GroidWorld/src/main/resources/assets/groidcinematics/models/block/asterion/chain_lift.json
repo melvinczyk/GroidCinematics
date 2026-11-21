@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "groidcinematics:block/asterion/polished_mazesteel",
+    "top": "groidcinematics:block/asterion/polished_mazesteel",
+    "side": "groidcinematics:block/asterion/polished_mazesteel"
+  }
+}

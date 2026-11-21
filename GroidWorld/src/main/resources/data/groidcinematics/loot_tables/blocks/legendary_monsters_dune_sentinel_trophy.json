@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": "groidcinematics:legendary_monsters_dune_sentinel_trophy"}]}], "random_sequence": "groidcinematics:blocks/legendary_monsters_dune_sentinel_trophy"}

@@ -1,0 +1,245 @@
+{
+ "layers": [
+  {
+   "tex": "rock",
+   "blend": "alpha",
+   "anim": "random",
+   "emit": {
+    "burst": 28
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 2
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.45,
+     0.9
+    ],
+    "spread": 55
+   },
+   "gravity": 0.06,
+   "collide": true,
+   "bounce": 0.25,
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.3,
+    0.6
+   ],
+   "spin": [
+    -25,
+    25
+   ],
+   "color": "#8a7a68",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "emit": {
+    "burst": 18
+   },
+   "offset": [
+    0,
+    0.3,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 2.5
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.12,
+     0.28
+    ],
+    "spread": 20
+   },
+   "life": [
+    28,
+    44
+   ],
+   "size": [
+    2.4,
+    3.4
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     2.2,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#7a6048",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.75
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "anim": "random"
+  },
+  {
+   "tex": "shard",
+   "emit": {
+    "burst": 12
+   },
+   "life": [
+    16,
+    26
+   ],
+   "size": [
+    0.6,
+    1
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 1
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.4,
+     0.8
+    ],
+    "spread": 40
+   },
+   "gravity": 0.05,
+   "spin": [
+    -20,
+    20
+   ],
+   "color": "tint2:0.7",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "ring",
+   "tex": "shock",
+   "dur": 10,
+   "offset": [
+    0,
+    0.12,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     6,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     1.6
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "color": "#c8b8a0",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "crack",
+   "blend": "alpha",
+   "orient": "flat",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    0.06,
+    0
+   ],
+   "life": 140,
+   "size": 7,
+   "color": "#1c140c",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.03,
+     0.85
+    ],
+    [
+     0.75,
+     0.8075
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

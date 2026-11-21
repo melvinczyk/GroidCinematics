@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "groidcinematics:den/thorn_ledge",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 14,
+    "salt": 731905558
+  }
+}

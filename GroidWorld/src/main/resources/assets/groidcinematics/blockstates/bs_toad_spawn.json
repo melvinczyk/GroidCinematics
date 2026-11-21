@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "bloat=false": {
+   "model": "bestiary:block/toad_spawn"
+  },
+  "bloat=true": {
+   "model": "bestiary:block/toad_spawn"
+  }
+ }
+}

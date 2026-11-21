@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "groidcinematics:block/ck_paleglowmushroomwall"
+    },
+    "facing=east": {
+      "model": "groidcinematics:block/ck_paleglowmushroomwall",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "groidcinematics:block/ck_paleglowmushroomwall",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "groidcinematics:block/ck_paleglowmushroomwall",
+      "y": 270
+    }
+  }
+}

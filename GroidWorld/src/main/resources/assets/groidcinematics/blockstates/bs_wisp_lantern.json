@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "bestiary:block/wisp_lantern"
+    },
+    "hanging=true": {
+      "model": "bestiary:block/wisp_lantern_hanging"
+    }
+  }
+}

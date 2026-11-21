@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "up=false": {
+   "model": "bestiary:block/spike_plate"
+  },
+  "up=true": {
+   "model": "bestiary:block/spike_plate_up"
+  }
+ }
+}

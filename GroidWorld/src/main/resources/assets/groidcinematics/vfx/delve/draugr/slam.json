@@ -1,0 +1,167 @@
+{
+ "layers": [
+  {
+   "type": "ring",
+   "tex": "shock",
+   "dur": 12,
+   "offset": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     4.5,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "color": "tint:0.5",
+   "alpha": [
+    [
+     0,
+     0.9
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "crack",
+   "emit": {
+    "burst": 1
+   },
+   "dur": 40,
+   "offset": [
+    0,
+    0.05,
+    0
+   ],
+   "orient": "flat",
+   "life": 40,
+   "size": 3.2,
+   "blend": "alpha",
+   "color": "tint*0.4",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "rock",
+   "emit": {
+    "burst": 14
+   },
+   "dur": 4,
+   "offset": [
+    0,
+    0.3,
+    0
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 1.6
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.25,
+     0.45
+    ],
+    "spread": 0.5
+   },
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    0.15,
+    0.35
+   ],
+   "blend": "alpha",
+   "color": "tint*0.5",
+   "gravity": 0.06,
+   "collide": true
+  },
+  {
+   "tex": "smoke",
+   "emit": {
+    "burst": 12
+   },
+   "dur": 4,
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "shape": {
+    "type": "ring",
+    "r": 1.2
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.06,
+     0.12
+    ]
+   },
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    1.0,
+    1.8
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.6
+    ],
+    [
+     1,
+     1.4
+    ]
+   ],
+   "blend": "alpha",
+   "color": "tint:0.8",
+   "alpha": [
+    [
+     0,
+     0.6
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "drag": 0.08
+  }
+ ]
+}

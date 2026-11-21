@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "groidcinematics:block/asterion/lamenter",
+    "side": "groidcinematics:block/asterion/ancient_stone",
+    "top": "groidcinematics:block/asterion/ancient_stone",
+    "particle": "groidcinematics:block/asterion/ancient_stone"
+  }
+}

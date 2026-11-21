@@ -1,0 +1,19 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.groid.cinematics.compat.titanmixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "com.groid.cinematics.compat.titanmixin.TitanMixinPlugin",
+  "mixins": [
+    "TremorzillaPartsMixin",
+    "DagonzillaPartsMixin",
+    "DagonzillaEvolvedPartsMixin",
+    "DagonzillaMouthMixin",
+    "DagonzillaTailMixin"
+  ],
+  "client": [
+    "DagonzillaModelMixin",
+    "DagonzillaEvolvedModelMixin",
+    "DagonzillaModelMouthMixin"
+  ]
+}

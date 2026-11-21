@@ -1,0 +1,20 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:snowy_slopes",
+    "minecraft:snowy_plains",
+    "minecraft:ice_spikes"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/blind_drip",
+  "placement": "ground",
+  "sink": 3,
+  "resident": "groidcinematics:m3h_khezu",
+  "resident_pos": [
+    22,
+    4,
+    19
+  ]
+}

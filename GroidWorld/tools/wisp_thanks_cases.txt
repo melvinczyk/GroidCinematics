@@ -1,0 +1,18 @@
+# The thank-you window: WANT<TAB>seconds since the job finished<TAB>seconds since unasked help ("-" = none).
+# WANT = JOB (counts as thanks for work it did), AUTO (for help it gave unasked), NOTHING (too late: it cannot think what for).
+# A thanks counts within 15 s of the work. Run: java -cp <full classpath> com.groid.cinematics.wisp.WispMind --thanks tools/wisp_thanks_cases.txt
+JOB	0	-
+JOB	5	-
+JOB	14	-
+AUTO	-	0
+AUTO	-	14
+AUTO	0	10
+NOTHING	15	-
+NOTHING	30	-
+NOTHING	120	-
+NOTHING	300	-
+NOTHING	-	15
+NOTHING	-	90
+NOTHING	-	120
+NOTHING	-	300
+NOTHING	-	-

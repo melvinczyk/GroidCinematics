@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "half=lower": {
+   "model": "bestiary:block/acid_pitcher_bottom"
+  },
+  "half=upper": {
+   "model": "bestiary:block/acid_pitcher_top"
+  }
+ }
+}

@@ -1,0 +1,328 @@
+# The Wisp's heart: thanks, treats and gossip (read by WispLines; acted on by WispHeart).
+# Sections by how it feels about them, from very fond (vpos) to done with them (vneg): vpos, pos, spos, neutral, sneg, neg, vneg.
+# Placeholders: {me} the player's name; {name} another player; {item} a treat.
+# Keep lines bubble-sized: 1-2 short sentences, no emojis, no em dashes.
+
+# ---------------------------------------------------------------- a thanks, said after it did what they asked
+
+=thanks_vpos
+n: For you, {me}? Always. You don't even have to ask twice.
+n: I appreciate it, {me}. I really do.
+n: Any time. Every time. That's the deal.
+n: You say that like I'd ever say no to you.
+n: Aw. I'd hug you if I had arms. Pretend I did.
+n: That made my whole glow brighter. Look. Brighter.
+n: Thanks right back, {me}. For being you.
+n: Best part of my day, that was. Well, second best. First was seeing you.
+n: I'd light a thousand nights for you. This was easy.
+n: Noted, treasured, kept forever. Thank you, {me}.
+n: You're the reason I float a little higher.
+n: Partners. That's what we are. You're welcome, partner.
+n: Don't mention it. Actually, do. I like hearing it.
+n: {me}, you're my favourite person to fetch for.
+n: That's why I like you. You notice things.
+
+=thanks_pos
+n: Happy to help, {me}.
+n: I appreciate it, {me}.
+n: Any time. I mean that.
+n: There it is. That's the good stuff.
+n: Glad I could. Next one's on me too.
+n: You're welcome. You're easy to help.
+n: Thanks for the thanks. It goes a long way with a light.
+n: My pleasure. Genuinely. I don't say that to everyone.
+n: See, this is why we get on.
+n: Mm. That warms me right up.
+n: You're welcome, {me}. Keep being nice and I'll keep being bright.
+n: That's kind. I'll remember it.
+n: Pleasure's mine. Mostly because I don't pay for anything.
+n: Anything for my favourite adventurer. Don't tell the others.
+n: Ah, manners. My favourite thing about you.
+
+=thanks_spos
+n: You're welcome.
+n: Glad to help, {me}.
+n: No trouble. Well, a little trouble. Worth it.
+n: I'll take that. Thanks.
+n: Happy to. Ask again sometime.
+n: That's nice of you to say.
+n: You're welcome. I'm getting the hang of you.
+n: Nice. A thank you. We're doing well.
+n: Any time, mostly.
+n: See? This works. You ask, I do, you thank. Easy.
+n: I like it when you say that.
+n: You're welcome. I'm warming up to you.
+n: Appreciated, {me}.
+n: Mhm. Glad it helped.
+n: Sure thing.
+
+=thanks_neutral
+n: You're welcome.
+n: Sure.
+n: No problem.
+n: Glad it helped.
+n: Any time.
+n: That's what I'm here for, I suppose.
+n: Noted. Politely.
+n: Oh. Thanks for saying.
+n: Welcome. Next?
+n: Mm. That's nice to hear.
+n: Of course.
+n: I'll put that in the good column.
+n: Hey, manners. I like that.
+n: You're welcome, {me}.
+n: Happy to help. Mostly.
+
+=thanks_sneg
+n: ...You're welcome.
+n: Hm. Well, at least you said it.
+n: That helps. A little.
+n: Fine. Thanks accepted.
+n: Better. Keep that up.
+n: Noted. I'm still keeping score, though.
+n: Okay. That's something.
+n: I heard. I'm not melting, but I heard.
+n: Mm. Say that more and I'll be nicer.
+n: Thanks. You've been a bit much lately.
+n: Hm. It's a start.
+n: Okay, {me}. Okay.
+n: That's the first nice thing in a while.
+n: I'll take it. Don't push it.
+n: Right. Thank you for the thank you.
+
+=thanks_neg
+n: ...Right.
+n: You're welcome. I suppose.
+n: A thanks. From you. Huh.
+n: I'll believe it when it keeps happening.
+n: Fine. It doesn't fix everything.
+n: Mhm. Don't expect me to glow about it.
+n: That's one. You owe me a few more.
+n: Noted. Grudgingly.
+n: Thanks is a start, {me}. A small one.
+n: I'm still upset. But thank you for saying it.
+n: Hm. Maybe you're not all bad.
+n: Okay. Keep going like that.
+n: You remembered. Took you long enough.
+n: I'll file that under 'surprising'.
+n: Well. That's new.
+
+=thanks_vneg
+n: Thanks is fine. Sorry would be better.
+n: Oh, now you say it.
+n: ...I'm still waiting for the sorry, {me}.
+n: Thanks. That's not the word I want, though.
+n: Words. Easy. Try the hard one. Sorry.
+n: I'm not ready to be nice to you yet.
+n: Fine. Noted. Still hurt.
+n: You can thank me all day. I want a sorry.
+n: Mm. Is that it?
+n: Don't think a thanks fixes it.
+n: That's one word. I was hoping for another.
+n: ...
+n: Thank you for noticing I exist.
+n: I'll pretend that was heartfelt.
+n: Hm. Sorry is the magic word here, not thanks.
+
+# ---------------------------------------------------------------- thanked for something it did unasked (a heal, a cure, a caught fall)
+
+=thanks_auto
+n: Oh! You noticed. I didn't think you saw that.
+n: You're welcome. I'll always catch you, you know.
+n: Aw. That's the nicest thing to say to a ball of light.
+n: I'm glowing. That's the thanks working.
+n: You noticed! I'll do it again. Not that I want you hurt.
+n: Any time. Just maybe get hurt less?
+n: It's my job. But it's nice when someone says so.
+k: Of course I helped, {me}. I'd never let anything happen to you.
+k: Seeing you okay is all the thanks I need. This is extra.
+k: You're my person. That's what I do.
+s: ...Oh. You said thanks. I still helped, didn't I.
+s: Even when you're like this, I'll patch you up. Thanks noted.
+
+# ---------------------------------------------------------------- thanked when it has done nothing (no job owed, no unasked help)
+
+=thanks_nothing
+n: For what?
+n: Thanks. For what, exactly?
+n: Oh. Thanks. What did I do?
+n: I didn't do anything, though. Are you sure that one was for me?
+n: Thanks. But I've just been floating. That's not really an achievement.
+n: For what? I've been here the whole time doing nothing. It's a talent.
+n: Aw. You don't have to thank me for nothing. But... thanks?
+n: I'm not sure I earned that. I'll take it anyway. I'm not proud.
+n: Did I do something? I don't think I did something. Thanks.
+n: I'll accept it. I'm just confused about the reason.
+s: For what. I haven't done anything for you.
+s: Don't. I've done nothing to deserve that. I'd know.
+s: Thanks. For nothing. Fitting.
+s: Save it. Thank me when I actually do something. If I do.
+s: Huh. Thanks for nothing. Literally.
+s: I haven't helped you today. But sure. Thanks.
+s: Words. Keep them until I earn one.
+s: For what? Explain it to me.
+k: Thanks, {me}. Even if I don't know what for. I'll take it.
+k: You're thanking me for nothing again. I love that about you. Bing.
+k: For what? ...For existing? I'll take that. Thank you.
+k: Oh, you. I haven't done anything. But thank you, {me}.
+k: I'll pretend I earned that. It feels nicer. Thank you.
+k: Thanks, {me}. Now ask me something so I can earn the next one.
+
+# ---------------------------------------------------------------- no thanks, after a few asks (how many depends on how it feels)
+
+=nothanks_vpos
+n: No thanks? That's okay. I'll just assume you meant it.
+n: You forgot your manners, {me}. I forgive you. Instantly.
+n: You're welcome, by the way. Just keeping the books.
+n: I'd love a thank you sometime. No pressure. Some pressure.
+n: Busy day? You forgot to thank me. I still like you.
+
+=nothanks_pos
+n: You're welcome, by the way.
+n: A thanks wouldn't hurt, {me}.
+n: Hey, I've been doing a lot. Just saying.
+n: I'll do it with or without a thank you. With is nicer.
+n: Psst. This is where you say thanks.
+n: I like being appreciated. Hint, hint.
+
+=nothanks_spos
+n: You're welcome. Again.
+n: I'd glow brighter if someone said thanks.
+n: Is 'thanks' still a word? Asking for me.
+n: That's a few now. A thank you would be nice.
+n: I'm happy to help. I'd be happier if you noticed.
+n: I'll keep track of the thank yous. It's a short list.
+
+=nothanks_neutral
+n: You're welcome, by the way.
+n: ...No thanks? Okay. Noted.
+n: A 'thanks' wouldn't kill you. Probably.
+n: I'll just thank myself, then. Thanks, me.
+n: Glad I could help. Silently. Apparently.
+n: That's three things now. Not a peep.
+n: Do I get a thank you, or is that extra?
+n: I do this because I like you. A thanks helps me keep liking you.
+
+=nothanks_sneg
+n: Again, nothing. Okay.
+n: You know I can hear the silence, right?
+n: Take, take, take. That's how this goes now?
+n: Not even a thanks. I'm adding it to the list.
+n: Every other time, {me}. That's all I ask.
+n: I'm starting to feel like a lantern on a stick.
+n: Funny. You never forget to ask.
+
+=nothanks_neg
+n: No thanks. Again. Of course.
+n: I do everything. You say nothing.
+n: You could at least pretend to appreciate me.
+n: Every time, {me}. I want a thanks every time now.
+n: I'm not a tool. Well, I'm a bit of a tool. A tool with feelings.
+n: Do you treat everyone like this?
+n: Nothing. Lovely. Really lovely.
+
+=nothanks_vneg
+n: Nothing again. Thanks, and a sorry. That's what I want now.
+n: You don't thank me and you don't apologise. Why do I bother?
+n: I want a thank you. And a sorry for all the missing ones.
+n: ...I'm keeping a very long list, {me}.
+n: Say sorry. Then say thanks. Then maybe I'll stop sulking.
+n: Helvar's ledger has better manners than you.
+n: I'm doing this for you and you can't even say thanks.
+
+# ---------------------------------------------------------------- a thanks after it asked for a sorry: it wants the sorry
+
+=thanks_wants_sorry
+n: Thanks is half of it. Where's the sorry?
+n: That's the easy word. Try the other one.
+n: Closer. Sorry, next.
+
+# ---------------------------------------------------------------- treats: hints after a lot of work, then grumbling
+
+=treat_hint_soft
+n: You know what goes well with all this fetching? A cookie.
+n: Not that I'm keeping count, but that's a lot of errands. Cookies are nice.
+n: I could really go for something sweet right now. Hypothetically.
+n: If anyone wanted to thank me with a treat, I wouldn't say no.
+n: I work for free. Well, for cookies. Mostly for cookies.
+n: Sweet berries. Just thinking out loud. Glow berries, too.
+n: Fun fact: wisps glow brighter after cake. I made that up. Try it anyway.
+n: A flower would be lovely. For no reason. Just because.
+n: I've been very helpful today. Very. Helpful.
+n: Do you have any sweets? Asking for a light.
+k: You know I'd do it all anyway, {me}. But a cookie wouldn't hurt.
+k: All this work. I'd love a little treat from my favourite person.
+s: I'd work faster with a cookie in me. Or at all.
+
+=treat_hint_hard
+n: I feel like I deserve a cookie.
+n: Helvar would have given me a cookie. Well, no. But still.
+n: How many errands is that now? And not one sweet.
+n: I've fetched, stashed and glowed. Where is my treat, {me}?
+n: A cookie. One cookie. Is that so much to ask?
+n: Other wisps get cake. I've heard them talk about it.
+n: I'm on strike. Not really. But I could be. Cookie?
+n: I'd do this all day for a slice of cake. You're getting it for free.
+n: My glow is dimming. It's the lack of sugar. Medical fact.
+n: Even a flower. A dandelion. Anything.
+n: I'm not saying I'm underpaid. I'm saying I'm unpaid.
+n: That's a lot of favours, {me}. A sweet would square us up.
+n: You know what I never get? Treats. I never get treats.
+n: A treat would make me so much nicer. Just so you know.
+n: The villagers trade for less than this.
+s: You want another favour? I want a cookie. Funny how that works.
+s: No treat, no smile. That's the rule now.
+s: I'm keeping a list of everything I've done. It's long. It's very long.
+s: Pay me in cookies or don't pay me. You've chosen 'don't'.
+s: I've lost count of the errands. I haven't lost count of the cookies. Zero.
+
+# ---------------------------------------------------------------- a treat given without being hinted for
+
+=treat_unprompted
+n: A treat? I didn't even ask! {me}, you're wonderful.
+n: For no reason? For me? I'm going to glow all day.
+n: Nobody's ever surprised me before. Thank you, {me}.
+n: Out of nowhere! That's the best kind of {item}.
+n: You just... gave me {item}. Because you wanted to. I'm keeping this feeling.
+n: I didn't hint. I didn't drop a single hint. And you still did it.
+k: You spoil me, {me}. Don't stop.
+k: This is why you're my favourite. Unasked treats.
+s: ...Oh. That's actually really nice. I don't know what to say.
+s: Hm. Maybe I was wrong about you. A little.
+
+# ---------------------------------------------------------------- gossip: what it heard from another wisp about that wisp's player
+
+=gossip_good
+n: {name}'s wisp says {name} is lovely. Always says thanks.
+n: Word from {name}'s wisp: {name} gives cookies. I like {name} now.
+n: {name}! Their wisp only says nice things. High praise, from a wisp.
+n: I've heard good things about {name}. Wisps talk, you know.
+n: {name}'s here. Their wisp adores them. That's a good sign.
+n: Oh, {name}. Their wisp says they're the kind one.
+
+=gossip_bad
+n: That's {name}. Their wisp says they never say thanks. Just saying.
+n: {name}. Hm. I've heard things. From their wisp. Not good things.
+n: Careful around {name}. Their wisp looks tired. Very tired.
+n: {name}'s wisp is sulking again. I wonder why.
+n: Between us, {name}'s wisp says {name} is a handful.
+n: {name}? Their wisp told me about the cookie situation. There are no cookies.
+
+=gossip_neutral
+n: {name}'s around. Their wisp seems alright. Bit quiet.
+n: That's {name}. I don't know much about them yet.
+n: {name}'s wisp and I are still getting to know each other.
+
+# ---------------------------------------------------------------- "what do you think of {name}", once it has heard about them
+
+=op_rapport_good
+n: {name}? I like them. Their wisp only says nice things, and wisps don't lie. Much.
+n: {name}'s good people. I've heard it from the best source: their wisp.
+n: I'm fond of {name}. Not as fond as I am of you. Close, though.
+n: {name} treats their wisp well. That tells you everything.
+
+=op_rapport_bad
+n: {name}? From what their wisp says, I'd keep my cookies close.
+n: I'm not a fan. Their wisp is miserable. Draw your own conclusions.
+n: {name} could learn a thing or two about manners. Their wisp agrees.
+n: Hm. {name}. Let's just say I've heard stories.

@@ -1,0 +1,812 @@
+{
+ "_comment": "Achievements: a counter in the player's record reaches at: Points, and a grant (an unlock id that opens rarer boons).",
+ "deeds": [
+  {
+   "id": "first_clear",
+   "name": "Clear a run",
+   "desc": "Clear a run",
+   "stat": "clears",
+   "at": 1,
+   "echoes": 40,
+   "icon": "copper_key1"
+  },
+  {
+   "id": "ten_clears",
+   "name": "Clear 10 runs",
+   "desc": "Clear 10 runs",
+   "stat": "clears",
+   "at": 10,
+   "echoes": 120,
+   "icon": "stone_key1"
+  },
+  {
+   "id": "fifty_clears",
+   "name": "Clear 50 runs",
+   "desc": "Clear 50 runs",
+   "stat": "clears",
+   "at": 50,
+   "echoes": 400,
+   "icon": "golden_key1"
+  },
+  {
+   "id": "first_wake",
+   "name": "Leave a run early",
+   "desc": "Leave a run early",
+   "stat": "wakes",
+   "at": 1,
+   "echoes": 15,
+   "icon": "crumpled_paper"
+  },
+  {
+   "id": "hundred_elites",
+   "name": "Kill 100 elites",
+   "desc": "Kill 100 elites",
+   "stat": "elites",
+   "at": 100,
+   "echoes": 80,
+   "icon": "rocks1"
+  },
+  {
+   "id": "first_nemesis",
+   "name": "Kill an optional boss",
+   "desc": "Kill an optional boss",
+   "stat": "nemesis",
+   "at": 1,
+   "echoes": 50,
+   "icon": "wood_key1"
+  },
+  {
+   "id": "nemesis_pact3",
+   "name": "Kill one at Difficulty 3",
+   "desc": "Kill one at Difficulty 3",
+   "stat": "nemesis.pact.3",
+   "at": 1,
+   "echoes": 100,
+   "icon": "ice_key1"
+  },
+  {
+   "id": "reactor",
+   "name": "100 reactions",
+   "desc": "100 reactions",
+   "stat": "reactions",
+   "at": 100,
+   "echoes": 60,
+   "grant": "deed_reactor",
+   "icon": "fdbosses:fire_and_ice_core"
+  },
+  {
+   "id": "bounty_hunter",
+   "name": "25 bonus goals",
+   "desc": "25 bonus goals",
+   "stat": "bounties",
+   "at": 25,
+   "echoes": 75,
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "cursed_clear",
+   "name": "Clear with 3 curses",
+   "desc": "Clear with 3 curses",
+   "stat": "cursed_clears",
+   "at": 1,
+   "echoes": 100,
+   "icon": "cataclysm:cursed_eye"
+  },
+  {
+   "id": "all_goals",
+   "name": "Survive, Capture, Defend in one run",
+   "desc": "Survive, Capture, Defend in one run",
+   "stat": "all_goals",
+   "at": 1,
+   "echoes": 60,
+   "icon": "aether:victory_medal"
+  },
+  {
+   "id": "clear_warrior",
+   "name": "Clear as Warrior",
+   "desc": "Clear as Warrior",
+   "stat": "clears.class.warrior",
+   "at": 1,
+   "echoes": 30,
+   "icon": "iron_ring"
+  },
+  {
+   "id": "clear_ranger",
+   "name": "Clear as Ranger",
+   "desc": "Clear as Ranger",
+   "stat": "clears.class.ranger",
+   "at": 1,
+   "echoes": 30,
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "clear_berserker",
+   "name": "Clear as Berserker",
+   "desc": "Clear as Berserker",
+   "stat": "clears.class.berserker",
+   "at": 1,
+   "echoes": 30,
+   "icon": "stump"
+  },
+  {
+   "id": "clear_duelist",
+   "name": "Clear as Duelist",
+   "desc": "Clear as Duelist",
+   "stat": "clears.class.duelist",
+   "at": 1,
+   "echoes": 30,
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "clear_pyromancer",
+   "name": "Clear as Pyromancer",
+   "desc": "Clear as Pyromancer",
+   "stat": "clears.class.pyromancer",
+   "at": 1,
+   "echoes": 30,
+   "icon": "fire_ring"
+  },
+  {
+   "id": "clear_bulwark",
+   "name": "Clear as Bulwark",
+   "desc": "Clear as Bulwark",
+   "stat": "clears.class.bulwark",
+   "at": 1,
+   "echoes": 30,
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "pact_3",
+   "name": "Clear Difficulty 3",
+   "desc": "Clear Difficulty 3",
+   "stat": "clears.pact.3",
+   "at": 1,
+   "echoes": 150,
+   "icon": "slate"
+  },
+  {
+   "id": "pact_6",
+   "name": "Clear Difficulty 6",
+   "desc": "Clear Difficulty 6",
+   "stat": "clears.pact.6",
+   "at": 1,
+   "echoes": 300,
+   "icon": "stick1"
+  },
+  {
+   "id": "pact_10",
+   "name": "Clear Difficulty 10",
+   "desc": "Clear Difficulty 10",
+   "stat": "clears.pact.10",
+   "at": 1,
+   "echoes": 500,
+   "icon": "stone_brick1"
+  },
+  {
+   "id": "theme_archaion",
+   "name": "Clear Ancient Keep",
+   "desc": "Clear Ancient Keep",
+   "stat": "clears.theme.archaion",
+   "at": 1,
+   "echoes": 25,
+   "icon": "groidcinematics:reinforced_deepslate_bricks"
+  },
+  {
+   "id": "theme_asterion",
+   "name": "Clear Labyrinth of Asterion",
+   "desc": "Clear Labyrinth of Asterion",
+   "stat": "clears.theme.asterion",
+   "at": 1,
+   "echoes": 25,
+   "icon": "groidcinematics:asterion_ancient_bricks"
+  },
+  {
+   "id": "theme_toxic",
+   "name": "Clear Toxic Caves",
+   "desc": "Clear Toxic Caves",
+   "stat": "clears.theme.toxic",
+   "at": 1,
+   "echoes": 25,
+   "icon": "alexscaves:waste_drum"
+  },
+  {
+   "id": "theme_sanctum",
+   "name": "Clear Soul Sanctum",
+   "desc": "Clear Soul Sanctum",
+   "stat": "clears.theme.sanctum",
+   "at": 1,
+   "echoes": 25,
+   "icon": "netherexp:soul_slate_bricks"
+  },
+  {
+   "id": "theme_tomb",
+   "name": "Clear Cursed Tomb",
+   "desc": "Clear Cursed Tomb",
+   "stat": "clears.theme.tomb",
+   "at": 1,
+   "echoes": 25,
+   "icon": "cataclysm:cursed_tombstone"
+  },
+  {
+   "id": "theme_copper",
+   "name": "Clear Copper Works",
+   "desc": "Clear Copper Works",
+   "stat": "clears.theme.copper",
+   "at": 1,
+   "echoes": 25,
+   "icon": "minecraft:copper_block"
+  },
+  {
+   "id": "theme_frozen",
+   "name": "Clear Frozen Prison",
+   "desc": "Clear Frozen Prison",
+   "stat": "clears.theme.frozen",
+   "at": 1,
+   "echoes": 25,
+   "icon": "minecraft:packed_ice"
+  },
+  {
+   "id": "theme_stone_labyrinth",
+   "name": "Clear Stone Labyrinth",
+   "desc": "Clear Stone Labyrinth",
+   "stat": "clears.theme.stone_labyrinth",
+   "at": 1,
+   "echoes": 25,
+   "icon": "minecraft:mossy_stone_bricks"
+  },
+  {
+   "id": "theme_magnetic",
+   "name": "Clear Magnetic Caves",
+   "desc": "Clear Magnetic Caves",
+   "stat": "clears.theme.magnetic",
+   "at": 1,
+   "echoes": 25,
+   "icon": "alexscaves:scarlet_magnet"
+  },
+  {
+   "id": "mastery1_warrior",
+   "name": "Warrior mastery I",
+   "desc": "Clear 3 as Warrior: a signature boon",
+   "stat": "clears.class.warrior",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_warrior_1",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "mastery2_warrior",
+   "name": "Warrior mastery II",
+   "desc": "Clear 8 as Warrior: a stronger passive and two variants and two variants",
+   "stat": "clears.class.warrior",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_warrior_2",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "mastery1_ranger",
+   "name": "Ranger mastery I",
+   "desc": "Clear 3 as Ranger: a signature boon",
+   "stat": "clears.class.ranger",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_ranger_1",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "mastery2_ranger",
+   "name": "Ranger mastery II",
+   "desc": "Clear 8 as Ranger: a stronger passive and two variants and two variants",
+   "stat": "clears.class.ranger",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_ranger_2",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "mastery1_berserker",
+   "name": "Berserker mastery I",
+   "desc": "Clear 3 as Berserker: a signature boon",
+   "stat": "clears.class.berserker",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_berserker_1",
+   "icon": "stump"
+  },
+  {
+   "id": "mastery2_berserker",
+   "name": "Berserker mastery II",
+   "desc": "Clear 8 as Berserker: a stronger passive and two variants and two variants",
+   "stat": "clears.class.berserker",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_berserker_2",
+   "icon": "stump"
+  },
+  {
+   "id": "mastery1_duelist",
+   "name": "Duelist mastery I",
+   "desc": "Clear 3 as Duelist: a signature boon",
+   "stat": "clears.class.duelist",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_duelist_1",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "mastery2_duelist",
+   "name": "Duelist mastery II",
+   "desc": "Clear 8 as Duelist: a stronger passive and two variants and two variants",
+   "stat": "clears.class.duelist",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_duelist_2",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "mastery1_pyromancer",
+   "name": "Pyromancer mastery I",
+   "desc": "Clear 3 as Pyromancer: a signature boon",
+   "stat": "clears.class.pyromancer",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_pyromancer_1",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "mastery2_pyromancer",
+   "name": "Pyromancer mastery II",
+   "desc": "Clear 8 as Pyromancer: a stronger passive and two variants and two variants",
+   "stat": "clears.class.pyromancer",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_pyromancer_2",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "mastery1_bulwark",
+   "name": "Bulwark mastery I",
+   "desc": "Clear 3 as Bulwark: a signature boon",
+   "stat": "clears.class.bulwark",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_bulwark_1",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "mastery2_bulwark",
+   "name": "Bulwark mastery II",
+   "desc": "Clear 8 as Bulwark: a stronger passive and two variants and two variants",
+   "stat": "clears.class.bulwark",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_bulwark_2",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "mastery1_stormcaller",
+   "name": "Stormcaller mastery I",
+   "desc": "Clear 3 as Stormcaller: a signature boon",
+   "stat": "clears.class.stormcaller",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_stormcaller_1",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "mastery2_stormcaller",
+   "name": "Stormcaller mastery II",
+   "desc": "Clear 8 as Stormcaller: a stronger passive and two variants and two variants",
+   "stat": "clears.class.stormcaller",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_stormcaller_2",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "mastery1_gambler",
+   "name": "Gambler mastery I",
+   "desc": "Clear 3 as Gambler: a signature boon",
+   "stat": "clears.class.gambler",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_gambler_1",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "mastery2_gambler",
+   "name": "Gambler mastery II",
+   "desc": "Clear 8 as Gambler: a stronger passive and two variants and two variants",
+   "stat": "clears.class.gambler",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_gambler_2",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "mastery1_alchemist",
+   "name": "Alchemist mastery I",
+   "desc": "Clear 3 as Alchemist: a signature boon",
+   "stat": "clears.class.alchemist",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_alchemist_1",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "mastery2_alchemist",
+   "name": "Alchemist mastery II",
+   "desc": "Clear 8 as Alchemist: a stronger passive and two variants and two variants",
+   "stat": "clears.class.alchemist",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_alchemist_2",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "clear_stormcaller",
+   "name": "Clear as Stormcaller",
+   "desc": "Clear as Stormcaller",
+   "stat": "clears.class.stormcaller",
+   "at": 1,
+   "echoes": 30,
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "clear_gambler",
+   "name": "Clear as Gambler",
+   "desc": "Clear as Gambler",
+   "stat": "clears.class.gambler",
+   "at": 1,
+   "echoes": 30,
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "clear_alchemist",
+   "name": "Clear as Alchemist",
+   "desc": "Clear as Alchemist",
+   "stat": "clears.class.alchemist",
+   "at": 1,
+   "echoes": 30,
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "cursed_five",
+   "name": "Clear with 5 curses",
+   "desc": "Clear with 5 curses",
+   "stat": "cursed5_clears",
+   "at": 1,
+   "echoes": 250,
+   "icon": "paper"
+  },
+  {
+   "id": "clear_summoner",
+   "name": "Clear as Summoner",
+   "desc": "Clear as Summoner",
+   "stat": "clears.class.summoner",
+   "at": 1,
+   "echoes": 30,
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "mastery1_summoner",
+   "name": "Summoner mastery I",
+   "desc": "Clear 3 as Summoner: a signature boon",
+   "stat": "clears.class.summoner",
+   "at": 3,
+   "echoes": 60,
+   "grant": "mastery_summoner_1",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "mastery2_summoner",
+   "name": "Summoner mastery II",
+   "desc": "Clear 8 as Summoner: a stronger passive and two variants and two variants and two variants",
+   "stat": "clears.class.summoner",
+   "at": 8,
+   "echoes": 120,
+   "grant": "mastery_summoner_2",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "trial1_warrior",
+   "name": "Warrior trial I",
+   "desc": "Clear as Warrior taking no gear picks: a third weapon path",
+   "stat": "trial1.warrior",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_warrior_1",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "trial2_warrior",
+   "name": "Warrior trial II",
+   "desc": "Clear as Warrior on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.warrior",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_warrior_2",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "trial3_warrior",
+   "name": "Warrior trial III",
+   "desc": "Clear as Warrior on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.warrior",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_warrior_3",
+   "icon": "iron_ring"
+  },
+  {
+   "id": "trial1_ranger",
+   "name": "Ranger trial I",
+   "desc": "Clear as Ranger taking no gear picks: a third weapon path",
+   "stat": "trial1.ranger",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_ranger_1",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "trial2_ranger",
+   "name": "Ranger trial II",
+   "desc": "Clear as Ranger on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.ranger",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_ranger_2",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "trial3_ranger",
+   "name": "Ranger trial III",
+   "desc": "Clear as Ranger on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.ranger",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_ranger_3",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "trial1_berserker",
+   "name": "Berserker trial I",
+   "desc": "Clear as Berserker taking no gear picks: a third weapon path",
+   "stat": "trial1.berserker",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_berserker_1",
+   "icon": "stump"
+  },
+  {
+   "id": "trial2_berserker",
+   "name": "Berserker trial II",
+   "desc": "Clear as Berserker on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.berserker",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_berserker_2",
+   "icon": "stump"
+  },
+  {
+   "id": "trial3_berserker",
+   "name": "Berserker trial III",
+   "desc": "Clear as Berserker on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.berserker",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_berserker_3",
+   "icon": "stump"
+  },
+  {
+   "id": "trial1_duelist",
+   "name": "Duelist trial I",
+   "desc": "Clear as Duelist taking no gear picks: a third weapon path",
+   "stat": "trial1.duelist",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_duelist_1",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "trial2_duelist",
+   "name": "Duelist trial II",
+   "desc": "Clear as Duelist on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.duelist",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_duelist_2",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "trial3_duelist",
+   "name": "Duelist trial III",
+   "desc": "Clear as Duelist on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.duelist",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_duelist_3",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "trial1_pyromancer",
+   "name": "Pyromancer trial I",
+   "desc": "Clear as Pyromancer taking no gear picks: a third weapon path",
+   "stat": "trial1.pyromancer",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_pyromancer_1",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "trial2_pyromancer",
+   "name": "Pyromancer trial II",
+   "desc": "Clear as Pyromancer on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.pyromancer",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_pyromancer_2",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "trial3_pyromancer",
+   "name": "Pyromancer trial III",
+   "desc": "Clear as Pyromancer on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.pyromancer",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_pyromancer_3",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "trial1_bulwark",
+   "name": "Bulwark trial I",
+   "desc": "Clear as Bulwark taking no gear picks: a third weapon path",
+   "stat": "trial1.bulwark",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_bulwark_1",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "trial2_bulwark",
+   "name": "Bulwark trial II",
+   "desc": "Clear as Bulwark on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.bulwark",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_bulwark_2",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "trial3_bulwark",
+   "name": "Bulwark trial III",
+   "desc": "Clear as Bulwark on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.bulwark",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_bulwark_3",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "trial1_stormcaller",
+   "name": "Stormcaller trial I",
+   "desc": "Clear as Stormcaller taking no gear picks: a third weapon path",
+   "stat": "trial1.stormcaller",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_stormcaller_1",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "trial2_stormcaller",
+   "name": "Stormcaller trial II",
+   "desc": "Clear as Stormcaller on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.stormcaller",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_stormcaller_2",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "trial3_stormcaller",
+   "name": "Stormcaller trial III",
+   "desc": "Clear as Stormcaller on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.stormcaller",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_stormcaller_3",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "trial1_gambler",
+   "name": "Gambler trial I",
+   "desc": "Clear as Gambler taking no gear picks: a third weapon path",
+   "stat": "trial1.gambler",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_gambler_1",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "trial2_gambler",
+   "name": "Gambler trial II",
+   "desc": "Clear as Gambler on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.gambler",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_gambler_2",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "trial3_gambler",
+   "name": "Gambler trial III",
+   "desc": "Clear as Gambler on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.gambler",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_gambler_3",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "trial1_alchemist",
+   "name": "Alchemist trial I",
+   "desc": "Clear as Alchemist taking no gear picks: a third weapon path",
+   "stat": "trial1.alchemist",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_alchemist_1",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "trial2_alchemist",
+   "name": "Alchemist trial II",
+   "desc": "Clear as Alchemist on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.alchemist",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_alchemist_2",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "trial3_alchemist",
+   "name": "Alchemist trial III",
+   "desc": "Clear as Alchemist on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.alchemist",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_alchemist_3",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "trial1_summoner",
+   "name": "Summoner trial I",
+   "desc": "Clear as Summoner taking no gear picks: a third weapon path",
+   "stat": "trial1.summoner",
+   "at": 1,
+   "echoes": 100,
+   "grant": "trial_summoner_1",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "trial2_summoner",
+   "name": "Summoner trial II",
+   "desc": "Clear as Summoner on difficulty 3 with 2 curses: evolved weapons gain a rarity step",
+   "stat": "trial2.summoner",
+   "at": 1,
+   "echoes": 200,
+   "grant": "trial_summoner_2",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "trial3_summoner",
+   "name": "Summoner trial III",
+   "desc": "Clear as Summoner on difficulty 6: the mark of a master (400 Points)",
+   "stat": "trial3.summoner",
+   "at": 1,
+   "echoes": 400,
+   "grant": "trial_summoner_3",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  }
+ ]
+}

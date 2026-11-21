@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "groidcinematics:block/trials_polished_tuff_slab"
+    },
+    "type=double": {
+      "model": "groidcinematics:block/trials_polished_tuff"
+    },
+    "type=top": {
+      "model": "groidcinematics:block/trials_polished_tuff_slab_top"
+    }
+  }
+}

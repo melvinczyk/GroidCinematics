@@ -1,0 +1,9 @@
+{
+  "ambientocclusion": false,
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "groidcinematics:block/asterion/spawner_top",
+    "side": "groidcinematics:block/asterion/spawner_sides",
+    "bottom": "groidcinematics:block/asterion/spawner_top"
+  }
+}

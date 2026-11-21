@@ -1,0 +1,66 @@
+{
+ "layers": [
+  {
+   "tex": "rune",
+   "emit": {
+    "burst": 1
+   },
+   "life": 8,
+   "size": 2.4,
+   "orient": "dir",
+   "rot": 0,
+   "spin": 12,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     1.2,
+     "out"
+    ]
+   ]
+  },
+  {
+   "tex": "cf_star4",
+   "emit": {
+    "burst": 3
+   },
+   "life": [
+    4,
+    6
+   ],
+   "size": [
+    0.8,
+    1.4
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.6
+   },
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+  "warning": "Made by GameTechBC for T.O Magic 'n Extras mod, others are NOT allowed to use this model for their own project. You project might be taken down.",
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 2048,
+				"texture_height": 2048,
+				"visible_bounds_width": 28,
+				"visible_bounds_height": 22,
+				"visible_bounds_offset": [0, 10, 0]
+			},
+			"bones": [
+				{
+					"name": "bone",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{
+							"origin": [-200, 32, -200],
+							"size": [400, 32, 400],
+							"uv": {
+								"north": {"uv": [704, 1168], "uv_size": [400, 32]},
+								"east": {"uv": [1168, 784], "uv_size": [400, 32]},
+								"south": {"uv": [1168, 816], "uv_size": [400, 32]},
+								"west": {"uv": [1168, 848], "uv_size": [400, 32]},
+								"up": {"uv": [432, 0], "uv_size": [400, 400]},
+								"down": {"uv": [432, 800], "uv_size": [400, -400]}
+							}
+						},
+						{
+							"origin": [-184, 16, -184],
+							"size": [368, 16, 368],
+							"uv": {
+								"north": {"uv": [1168, 880], "uv_size": [368, 16]},
+								"east": {"uv": [1168, 896], "uv_size": [368, 16]},
+								"south": {"uv": [1168, 912], "uv_size": [368, 16]},
+								"west": {"uv": [1168, 928], "uv_size": [368, 16]},
+								"up": {"uv": [432, 800], "uv_size": [368, 368]},
+								"down": {"uv": [800, 1168], "uv_size": [368, -368]}
+							}
+						},
+						{
+							"origin": [-168, 0, -168],
+							"size": [336, 16, 336],
+							"uv": {
+								"north": {"uv": [832, 672], "uv_size": [336, 16]},
+								"east": {"uv": [832, 688], "uv_size": [336, 16]},
+								"south": {"uv": [832, 704], "uv_size": [336, 16]},
+								"west": {"uv": [832, 720], "uv_size": [336, 16]},
+								"up": {"uv": [832, 0], "uv_size": [336, 336]},
+								"down": {"uv": [832, 672], "uv_size": [336, -336]}
+							}
+						},
+						{
+							"origin": [-136, -16, -136],
+							"size": [272, 16, 272],
+							"uv": {
+								"north": {"uv": [832, 736], "uv_size": [272, 16]},
+								"east": {"uv": [832, 752], "uv_size": [272, 16]},
+								"south": {"uv": [832, 768], "uv_size": [272, 16]},
+								"west": {"uv": [832, 784], "uv_size": [272, 16]},
+								"up": {"uv": [432, 1168], "uv_size": [272, 272]},
+								"down": {"uv": [1168, 784], "uv_size": [272, -272]}
+							}
+						},
+						{
+							"origin": [-216, 64, -216],
+							"size": [432, 256, 432],
+							"uv": {
+								"north": {"uv": [0, 864], "uv_size": [432, 256]},
+								"east": {"uv": [0, 1120], "uv_size": [432, 256]},
+								"south": {"uv": [1168, 0], "uv_size": [432, 256]},
+								"west": {"uv": [1168, 256], "uv_size": [432, 256]},
+								"up": {"uv": [0, 0], "uv_size": [432, 432]},
+								"down": {"uv": [0, 864], "uv_size": [432, -432]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

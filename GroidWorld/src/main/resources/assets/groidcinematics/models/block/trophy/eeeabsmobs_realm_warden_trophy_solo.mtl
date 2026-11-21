@@ -1,0 +1,5 @@
+newmtl m0
+map_Kd groidcinematics:block/trophy/eeeabsmobs_realm_warden_trophy_solo
+
+newmtl m3
+map_Kd groidcinematics:block/trophy/eeeabsmobs_realm_warden_trophy_3

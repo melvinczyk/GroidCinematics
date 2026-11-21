@@ -1,0 +1,345 @@
+# Wisp whispers: =frag_<id> then n: lines. Place/night: 2 alternatives (random). Echo: 3 tiers (1st cautious, 2nd further, 3rd furthest).
+
+=frag_candles
+n: These candles are not for light, {me}. Look how they burn. Like they are holding something down.
+n: Someone lit these on purpose. I think they are a lid. I would not relight one, and I would not ask what is under it.
+
+=frag_ancient_city
+n: This place is too quiet to be empty. The builders left it quiet on purpose, I think.
+n: Cities this deep were built by people who thought they would last. Listen. The silence is the only thing still on duty.
+
+=frag_stronghold
+n: Somebody built this to keep something in, or out. The stone cannot tell me which.
+n: The old builders made doors that were meant to be argued with. This one lost the argument.
+
+=frag_fortress
+n: A homeland, once. The red stone remembers a war. I do not think it is finished remembering.
+n: The Nether had a king before it had a clerk. These halls feel like they are waiting for someone to ask who sits where.
+
+=frag_bastion
+n: The piglins hold their hall like people guarding a grudge. Gold is only what they are paid in.
+n: Everything here is stacked to be seen. They are proud, {me}. Pride is a warm coat in a cold place.
+
+=frag_village
+n: Do you feel that? Little warm things, tending. The world stays alive because of folk like this.
+n: Gardens are older than every wall in the world. I would not tell the villagers. They already know.
+
+=frag_mansion
+n: A tall house with a hard laugh in it. The illagers built it to be looked up at.
+n: Somebody lives here who wants to be feared. It is a small ambition, but it is loud.
+
+=frag_monument
+n: The sea has a keeper, {me}. I can feel her not liking us here.
+n: These halls are wet and watchful. Something guards the water, and it has been doing so alone for a long time.
+
+=frag_desert_pyramid
+n: The dry earth has a sleeper. I think the dust here is only the first layer of it.
+n: Pyramids are for something large. Not for the people inside them, I think. For what they were kneeling to.
+
+=frag_jungle_pyramid
+n: Somewhere in the deep green there is a warm seat, and it is very old. This is just a doorstep, not the door.
+n: Moss over old stone. The jungle keeps secrets better than the desert does. It simply grows over them.
+
+=frag_shipwreck
+n: Somebody's logbook is down there, I would bet. Sailors write things down when the water gets strange.
+n: Wrecks are the sea's way of keeping a note. I do not like how many of them are in the same direction.
+
+=frag_ruined_portal
+n: A door, broken. Some doors need a key. Some need permission. I think the Nether's door needs both.
+n: Half a portal. The Nether is a place that wants to open, and something has been asked to keep it shut.
+
+=frag_pillager_outpost
+n: Wooden towers and angry banners. The illagers like to look big from far away.
+n: They carry a lot of crossbows for people with nothing to say. Stay low, {me}.
+
+=frag_mineshaft
+n: Old timber in the dark. Somebody was digging for something. They did not leave a note.
+n: I do not like long tunnels. They go on like they know something. Keep your torches handy.
+
+=frag_end_city
+n: Purple towers on a drifting island. Somebody built this for the long wait at the edge of things.
+n: The End has an order to it. I think someone put these towers here to be looked at from far away.
+
+=frag_igloo
+n: A cold little hut, warm inside. I do not think it was built by a person who liked company.
+n: Cold is a kind of memory. Out here, in the white, some winters last a very long time.
+
+=frag_swamp_hut
+n: Mud and mushrooms and a witch's pot. I like it, honestly. It is the only house in the world not trying to impress me.
+n: Witches keep odd company. A cat, a cauldron, a window. Do not accept the soup.
+
+=frag_ocean_ruin
+n: Drowned stone. Someone built here when it was dry. I can almost hear the old city's last day.
+n: The sea took the old cities, or maybe they went to meet it. Either way, there is writing down there.
+
+=frag_buried_treasure
+n: Something is buried, {me}. Somebody once thought it was worth hiding. Sometimes that is all a treasure is.
+n: X marks the spot, but only for the one who drew it. Dig anyway. I will watch for waves.
+
+=frag_builder
+n: Builder stone. I know the way the corners are cut. They were proud of themselves, and I think they had cause.
+n: The builders were not cruel, only certain. Their ruins feel certain too. That kind of certainty is what the later guards were made of.
+
+=frag_catacomb
+n: These crypts are not resting well. The dead here were put down properly, once. Then somebody undid it.
+n: Graves should be still. These are only quiet. There is a difference, and I am worried you can feel it too.
+
+=frag_temple_of_duality
+n: Two doors, two faces, one pair of stone guardians. The jungle keeps something here, and it wanted visitors to be afraid.
+n: The stone serpents are copies. Someone wanted you to take them for the real thing. I would remember that, {me}.
+
+=frag_e_helvar
+n: There is a hall under all this, {me}, and someone sits in it who counts things. Quietly.
+n: He is a knight. He was a Builder once. He keeps the dead the way a clerk keeps a ledger, and he does not forget a name.
+n: He took the Nether from a king, and he does not leave. Whatever he has done to the dead, he did it on purpose, and he calls it a craft.
+
+=frag_e_ignis
+n: Something old and angry is held very close to here. I can feel the heat coming through the chains.
+n: A king, sealed. The Nether had a ruler before the new one, and someone put him down in a very quiet room.
+n: Somebody broke him at a door, a long time ago. Then somebody else came along and locked him in, and called it keeping the peace.
+
+=frag_e_enforcer
+n: There is a blue flame ahead that is not the usual kind. Whoever stands there has been standing a very long time.
+n: He was somebody's sword. I think he held a gate for a king, and held it well. Someone found another way to win.
+n: He held that door for nine nights, they say. Nobody passed him. So they did not kill him. They kept him, and gave him a door nobody would open.
+
+=frag_e_azazel
+n: Do you hear that? A choir that is not singing. Something here is listening to us kneel.
+n: He taught people to take the world's power out of it and press it into stone. That is the whole of the old war, in one sentence.
+n: This is only a thought of his. The rest of him sleeps somewhere else, and I do not think it sleeps soundly.
+
+=frag_e_obliterator
+n: There is a sea out there with nothing in it. Do not stare at it, {me}. It stares back by not being there.
+n: Something rules the nothing, and it is sealed. The Dragon keeps the lock. I would like the Dragon to stay in good health.
+n: When what keeps the jail is gone, the thing inside will start looking for whoever did it. I wish I were joking.
+
+=frag_e_guardian
+n: That is a ward, I think. Made to watch the edge. It does not look angry, only certain.
+n: It is old, builder-work. It watches the End the way a lighthouse watches a coast, and sleeps until somebody new arrives.
+n: The builders made three such wards, one for each edge of the world. They sleep until they recognise a new threat. You, maybe.
+
+=frag_e_dragon
+n: It is big and old and very much awake. Be careful, {me}. It is guarding something besides itself.
+n: Some say the Dragon is a guard dog. It is more a jailer. It is not the thing locked up, it is the lock.
+n: It keeps something sealed in the sea of nothing. If it ever dies, something notices. I am telling you this so you are not surprised.
+
+=frag_e_wither
+n: That is a very old kind of power. People tried to copy it, you know. It did not end well for the copies.
+n: The builders looked at the Wither and wanted one of their own. Some of the stranger machines in their ruins are those attempts.
+n: Nobody quite knows where the Wither started, and I will not pretend to. What I know is that it was copied, badly, more than once.
+
+=frag_e_warden
+n: Hush, {me}. That one listens. It was put here to keep a silence, and I would not be the one to break it.
+n: It is older than the cities around it. Builder-age, I think. It does not hate you. It only does not need you here.
+n: The old cities were built to be quiet, and it keeps them that way. Every noise you make is a small argument with it. You will lose.
+
+=frag_e_monstrosity
+n: A big iron warden. There is a gate carved into its chest, I think. It is still reading its orders.
+n: It was a builder ward for the Nether, set to hold a gate. Its job was changed by someone who was not its maker.
+n: Once it held the gate against the Nether. Now it holds the king inside. Same iron, same orders, new reading.
+
+=frag_e_leviathan
+n: Down there is something very large. It does not move, and it is not asleep. It is waiting for the water to change.
+n: It is a titan, older than the ships above it, and somebody sealed it. The sea still remembers, and it is not pleased.
+n: The ones who sealed it paid a price. You can feel it in the cold, in the way it dreams up at us through the water.
+
+=frag_e_scylla
+n: She guards the sea, {me}. She does not hate you. She just does not trust anyone holding a trident.
+n: Scylla is not here to be a villain. She keeps the ocean, and she keeps something sealed in it. That is why she is so tired.
+n: She sealed the great thing in the deep, and she did not do it alone. The help cost her something that was hers, and I think she knows who has it.
+
+=frag_e_harbinger
+n: Careful. That is a machine that was not finished being built. It makes a worse enemy than one that was.
+n: It was a copy of something greater. The builders left it in their factory and went quiet. I think they were afraid of it.
+n: It is an attempt to make the Wither's power into a machine. Too unstable, and so they left it alone with its own idea.
+
+=frag_e_maledictus
+n: Cold. So cold, {me}. Whatever is behind that ice has waited a very long time, and has run out of things to think about.
+n: He has been alone so long he forgot his own name. It is scratched out of everything. He remembers one other name.
+n: He made a deal once, and he got exactly what was promised. That is the worst way to be cheated. He got it, and then he was shut in with it.
+
+=frag_n_dark
+n: The dark is older than the lanterns, {me}. I just like to remind the lanterns.
+n: Night is not empty. It is only full of things that do not need to be seen.
+
+=frag_n_cycle
+n: Day and night. Hunger and feeding. Everything good in the world is a pair that agreed to take turns.
+n: A crop needs the sun and the dark both. I think that is the oldest rule there is, and most people forget it by supper.
+
+=frag_n_candle
+n: A candle makes the dark bigger, you know. It shows you how far it goes. I like them anyway.
+n: Small light, large night. It is a fair trade. I will stay close.
+
+=frag_n_stars
+n: The stars do not seem to care that we are watching. That is why I like them.
+n: Every star is old news. The light you see left before you were born. Some of it left before the world was.
+
+=frag_n_nether
+n: There is a warm place below the world, and it used to have a different king. You have been there. You know the way it holds heat.
+n: Somewhere under all that red, the Nether is still arguing with itself. Stay out of that argument, {me}.
+
+=frag_n_end
+n: You have seen the edge now. I think some part of you is still looking out at it. Come back to the lantern, {me}.
+n: The End does not have a night, only a long wait. I wonder who it is waiting for.
+
+=frag_n_helvar
+n: The knight with the ledger. I keep thinking about the names he read. Some of them were not his to read.
+n: He said nothing that leaves is allowed to leave. I would like to believe he is wrong, and I would like you to prove it.
+
+=frag_n_azazel
+n: He said the world's power was only waiting to be taken. Everyone who agreed with him is in a stone somewhere.
+n: A teacher who sells you a gem is selling the chain with it. I cannot stop thinking about the hand that opens.
+
+=frag_n_dragon
+n: The Dragon is gone, {me}. Something past the edge has noticed that. I would sleep with one eye open if I had eyes.
+n: When a jailer falls, the prisoner does not shout. It waits, and then it sends a hound.
+
+=frag_n_wither
+n: You beat the Wither, and now I wonder how many things were made in its shadow. Machines, mostly, and none of them were as good.
+n: The builders envied it. That is a very dangerous thing to do to something that is not yours.
+
+=frag_n_serpents
+n: The stone serpents were scarecrows, {me}. The real ones are the day and the night themselves. I hope they are kind.
+n: The jungle guards a warm seat with stone teeth. That means the seat is worth guarding, and the guards were only the first test.
+
+=frag_n_harbinger
+n: The factory left its machine alone for a reason, I think. It was not that they feared the dark. They feared the thing they had copied.
+n: The builders made one of their own and did not like it. The rest of their ruins feel a lot more careful for it.
+
+=frag_n_ignis
+n: The Fire King is quiet now. I think of him on nights like this. He said the sky was broken. I think he meant the whole sky.
+n: Somebody has to carry what he said to the one who sits in the warm seat. I am only a small light, but I remember.
+
+=frag_n_maledictus
+n: The one in the ice forgot his own name and kept just one other. I would be quieter if I were you, {me}. Some winters never end.
+n: His name is scratched out of every tablet. I think about that on dark nights. Not being able to be called.
+
+=frag_n_wards
+n: The builders made wards to guard the edges, and then went quiet. The wards are still guarding. It is the saddest kind of loyalty.
+n: Every old thing in this world is still on duty. I find that a little reassuring and a little dreadful.
+
+=frag_n_urghast
+n: The gatekeeper is gone and the nether door opens now. I wonder who opened that gate in the first place, and why they thought it was needed.
+n: A ghast that big is not a monster, {me}. It is a lock someone grew. I try to be gentle about it.
+
+# --- places: lairs of the ledger
+=frag_frosted_prison
+n: A prison made of cold. They meant the ice to do the watching and the walls to keep the score.
+n: The floor remembers a bargain: two of them made it, one kept it badly, and the other has been counting winters ever since.
+
+=frag_cursed_pyramid
+n: The desert king built his temple around a sleeper he worships, and filled the sand with bones he woke to keep it.
+n: A pyramid this old is usually for something large. This one is for something drier.
+
+=frag_acropolis
+n: Steps up out of the water, watched by a whole sea's worth of patience. The ocean's keeper keeps her seat here.
+n: A captain once sailed her whole crew at this rock and lost. The water got her ships; the Deep got the rest.
+
+=frag_burning_arena
+n: Fire with a voice, {me}. It is the only part of him they could not lock up.
+n: They built an arena to hold a king and left him inside to hold the walls up. I would not clap.
+
+=frag_nether_mansion
+n: A mansion in the Nether, kept like a stage. The one who lives here is only a mind, and the rest of him sleeps under the earth.
+n: Grand hall, single actor, no audience that counts. It is the showiest cell I have ever seen.
+
+=frag_overworld_maze
+n: A maze cut under the world, swept clean to a sleeper's room. The faithful keep it neat for him.
+n: You are standing in the body's bedroom, {me}. Walk like the sleeper might stir.
+
+=frag_space_station
+n: Someone built a station out over the nothing to knock on a sealed door. The knocking worked.
+n: A long way over nothing, and a door that answers. Do not answer back, {me}.
+
+=frag_underworld_arena
+n: The clerk's field. The dead fight here, and the ledger writes it down; it is the only crowd he wants.
+n: An arena under the world for a knight who counts: rules, challengers, a door. Ceremony around a corpse pile.
+
+=frag_enforcer_arena
+n: A gate with a room built around it. Whoever held this door held it nine nights. The blue fire is his keeping.
+n: An antechamber full of swords, and one man's whole legion gone to hold a door nobody opens any more.
+
+# --- echoes: the kept, the shells, the copies
+=frag_e_beheaded
+n: That one stood against the clerk once. You can tell by how careful he is now.
+n: He fought Helvar and was kept for it, and now he keeps the halls. Some of them were brave. He was one.
+n: The kept ones were the fierce ones; the proud ones were burned. He is the fierce kind, and I think he knows it.
+
+=frag_e_resurrected
+n: This one was raised twice: once to serve, once to prove the lesson could be taught.
+n: He was a knight before the raising, and whatever he was did not survive the second time.
+n: He shows what happens to the stubborn. That is his whole purpose, and I would not like to be a purpose.
+
+=frag_e_pharaoh
+n: A king who took a whole desert and worships something drier than the sand.
+n: He raised the old bone mobs to stand guard. They do not know they are his; they belonged to someone else long ago.
+n: He built toward the Remnant and called it piety. It is collection, is what it is, and the bones are the receipts.
+
+=frag_e_paladin
+n: A knight under a curse that is not his. He still stands like one who used to mean well.
+n: The clerk cursed him for refusing, and now the curse hunts in his name. It is a robbery of a life.
+n: They say one was slain and a soul trapped. I believe it. Whatever walks here now is wearing the good one's armor.
+
+=frag_e_graves
+n: A mound that copies the Wither and cannot copy the patience. It keeps trying anyway.
+n: They fed a bad idea enough power that it learned to stand. The plan that should have stayed a draft.
+n: The original is somewhere being itself. This one is the copy the copyists could not stop making, and it is tired of being a copy.
+
+=frag_e_immortal
+n: A ward that will not stay down. The Overworld's own, and it does not know the job is done.
+n: It is the Great Ward of this world, made to sleep until threatened. Someone keeps convincing it otherwise.
+n: They built it to outlast everything, and it has. I am not sure it was ever told what winning looks like.
+
+=frag_e_unbreakable
+n: The Piglins' champion. He has heard his own name too many times and believes it.
+n: An arena fighter made of gold and iron and stubbornness. He has never been given a reason to stop.
+n: They call him unbreakable because nothing has broken him yet. That is not the same as unbreakable. Mind the difference.
+
+=frag_e_warlock
+n: An apprentice who learned the worst lesson, and now teaches it.
+n: He is the bridge, {me}: the dead-raising and the cult in one student. That is the whole alliance in a single person.
+n: He blends the clerk's craft with the Teacher's knowing and calls it mastery. Nobody has told him what the two of them use apprentices for.
+
+=frag_e_chesed
+n: A shell with a crown's worth of memory still stamped in it. The king is gone; the shell remains.
+n: He ruled a nation that fell, and the fall took everything except the shell. The shell remembered the throne.
+n: There are three of them, one per fallen nation. This one was first, and I think it is the emptiest, and I think it knows.
+
+=frag_e_geburah
+n: The second shell. It stayed in its armor longer than the first.
+n: A ruler who held on after the fall, past the point where there was anything left to hold.
+n: Two of the three still stand in their regalia like the audience is on its way. No audience is coming, {me}.
+
+=frag_e_malkuth
+n: The third shell, and the one that wears its crown heaviest.
+n: Of the three, I think this one remembers the most. Remembering the most is not remembering the best.
+n: Three nations fell, and this is how history keeps them: heavy, hollow crowns. Better than none, I suppose.
+
+# --- night: the kept, the army, the sleeper's folk
+=frag_n_kept
+n: Some nights I count them, the kept. They do not dream any more, I think. It is a pity and a mercy both.
+n: He kept the fierce ones and burned the proud ones. I could not tell you which I would rather be, {me}.
+
+=frag_n_walkers
+n: The drums are quiet tonight. It is the quiet I do not trust; the marching starts when you stop expecting it.
+n: An army of the fallen needs no food and no rest, only a drummer. Try to sleep anyway, {me}.
+
+=frag_n_faithful
+n: On a clear night you can almost hear them going down, one by one, to the sleeper's room.
+n: Faith is a good lantern until it is a leash. The road down is well kept, {me}. Someone is always sweeping it.
+
+=frag_n_mutants
+n: Someone's experiments sleep out there, dreaming of the power they were grown for. The dreaming is the worst of it.
+n: They were made to be weapons by people who wanted to be gods. Nobody asked them once. Nights are when I mind that most.
+
+=frag_n_station
+n: Out past the edge there is a door, and a station built to knock on it. I try not to dream about the knocking.
+n: Somewhere out there the nothing is watching a light it did not build. That is all the station is: a light that said hello first.
+
+=frag_n_old_ones
+n: Somewhere under these stars an old one is sealed, or sleeping, or being worshipped. It does not know the sky has changed.
+n: The world was theirs before there was a word for it. On nights like this I think they have earned the quiet.
+
+=frag_n_throne
+n: Somewhere in the deep jungle there is a warm seat with a long, patient waiter on it. The stone serpents at its door only pretend to be the real ones.
+n: A throne that is a hearth. I think about it on quiet nights, {me}. It is waiting, and I do not think that is a threat.

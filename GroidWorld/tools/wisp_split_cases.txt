@@ -1,0 +1,21 @@
+# Messages holding several requests: WANT<TAB>message, WANT = the parts, " | " between them. One part means it must not be split.
+# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispContext --splits tools/wisp_split_cases.txt
+sort my inventory | turn red	sort my inventory and then turn red
+sort my inventory | turn red	sort my inventory then turn red
+sort my inventory | turn red	sort my inventory, then turn red
+sort my inventory | do a trick	sort my inventory and do a trick
+where is my grave | what time is it	where is my grave? what time is it
+put my stuff away | go away	put my stuff away and then go away
+bring me 5 iron | sort my inventory	bring me 5 iron, then sort my inventory
+what does a blaze drop | what does mending do	what does a blaze drop and what does mending do
+sort my chest | sort my inventory | turn blue	sort my chest, then sort my inventory, then turn blue
+bring me 5 iron and 3 gold	bring me 5 iron and 3 gold
+where is my sword and my pickaxe	where is my sword and my pickaxe
+thanks, sort my inventory	thanks, sort my inventory
+hey wisp, sort my inventory	hey wisp, sort my inventory
+turn red and blue	turn red and blue
+i love you and you mean a lot to me	i love you and you mean a lot to me
+i had a really bad day and my dog died	i had a really bad day and my dog died
+stop picking up drops and stop healing me	stop picking up drops and stop healing me
+what is 64 times 9	what is 64 times 9
+give nate my diamond sword	give nate my diamond sword

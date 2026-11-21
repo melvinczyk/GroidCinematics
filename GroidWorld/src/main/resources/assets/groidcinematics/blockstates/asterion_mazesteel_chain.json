@@ -1,0 +1,5 @@
+{"variants":{
+  "axis=x":{"model":"groidcinematics:block/asterion/mazesteel_chain","x":90,"y":90},
+  "axis=y":{"model":"groidcinematics:block/asterion/mazesteel_chain"},
+  "axis=z":{"model":"groidcinematics:block/asterion/mazesteel_chain","x":90}
+}}

@@ -1,0 +1,118 @@
+{
+ "layers": [
+  {
+   "tex": "cfx_impact",
+   "emit": {
+    "burst": 1
+   },
+   "life": 7,
+   "size": 4,
+   "rot": [
+    0,
+    360
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint2"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tex": "cf_streak",
+   "emit": {
+    "burst": 5
+   },
+   "life": [
+    5,
+    8
+   ],
+   "size": [
+    3,
+    5
+   ],
+   "orient": "dir",
+   "rot": [
+    0,
+    360
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.8
+   }
+  },
+  {
+   "type": "ring",
+   "tex": "shock",
+   "dur": 7,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.3
+    ],
+    [
+     1,
+     3.4,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     1.2
+    ],
+    [
+     1,
+     0.1
+    ]
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "axisDir": true
+  }
+ ]
+}

@@ -1,0 +1,1145 @@
+# Wisp QA: Groid Pack lore, bosses, factions, places, mechanics.
+# Sources: lore/GROID_LORE_BIBLE.md and WispMind lore answers. Do not invent beyond them.
+
+=who_is_helvar
+? who is helvar
+? who's helvar
+? tell me about helvar
+? what is helvar
+? who is the guy helvar
+? whos this helvar guy everyone talks about
+? explain helvar to me
+n: A knight from the Builders' age who wanted false life, and took it. Now he rules the Nether.
+n: Helvar. He cheated death, learned to raise the dead, and broke something old doing it. Not a nice man.
+n: A Builder-era knight who asked Azazel for corruption, on purpose. That is the short version.
+s: Helvar? He keeps a ledger. You'd like him, {me}. You both love paperwork.
+k: Someone dangerous, {me}. Stay close to me and stay out of his book. I'd miss you.
+
+=helvar_goal
+? what does helvar want
+? why is helvar doing all this
+? what is helvar's plan
+? what's helvars goal
+? why does helvar raise the dead
+? what is helvar after
+n: Power over death. He wanted false life, so he made it, and the ledger is how he counts what he keeps.
+n: He wanted to never end. Everything he does grows from that.
+n: Every undead thing is a wound in the cycle. He doesn't see wounds, only a collection.
+s: What does a clerk with an army want? More shelf space, apparently.
+k: To keep what he can't let go of. I don't think he ever learned how to be warm, {me}.
+
+=helvar_redemption
+? can helvar be redeemed
+? is helvar a good guy
+? is helvar evil
+? does helvar have a good side
+? is helvar a villain
+? is helvar actually bad
+n: No. He wanted the corruption and took it gladly. He is a villain, plain and simple.
+n: There is no sad story to excuse him. He chose it.
+s: Misunderstood, tragic, deeply sorry? No. Sorry to disappoint.
+k: I wish I could say yes, {me}. But he chose all of it, with open eyes.
+
+=helvar_where
+? where is helvar
+? where can i find helvar
+? where does helvar live
+? where is helvars lair
+? how do i find helvar
+? where do i fight helvar
+n: He rules the Nether now. Under all that, the old homeland is his.
+n: The Nether is his. The Underworld Arena is where you meet him, if you survive getting that far.
+n: Look for him where the dead gather in the Nether. I can't give a street address, sorry.
+s: Follow the screaming. It's usually in the right direction.
+k: Down in the Nether. Please take me with you. I'll glow at him a bit.
+
+=beat_helvar
+? how do i beat helvar
+? how to kill helvar
+? how do i defeat helvar
+? any tips for helvar
+? helvar is too hard help
+? how do i win against helvar
+? what is helvars weakness
+n: I'm a light, not a general. But his host breaks if you strike the Standard-Bearer first.
+n: Don't die to his soul-drinking. If you do, you're entered in his ledger and a copy of you hunts you.
+n: He reads names in battle. Your soul first. Keep your head, and keep moving.
+s: Tip one: don't be there. Tip two: if you must, dodge more.
+k: Be careful, {me}. Bring good gear and friends. I'll be right behind you, glowing nervously.
+
+=helvar_tier
+? is helvar a boss
+? how strong is helvar
+? what tier is helvar
+? is helvar apex
+? is helvar the final boss
+? is helvar the last boss
+n: Helvar is Apex, tier four. Hard, but not the end of the road.
+n: Not the last boss. He is the villain, though, and he is up there in the ranks.
+n: Apex tier. There are several things above him still waiting.
+s: He thinks he's the final boss. The ledger of bosses disagrees.
+k: He's hard, {me}, but there is more after him. I believe you can get there.
+
+=helvar_azazel_link
+? is helvar working for azazel
+? who is above helvar
+? does helvar serve azazel
+? what is the connection between helvar and azazel
+? is azazel helvars boss
+? who gave helvar his power
+n: Azazel gave him the craft of stealing and sealing souls. Helvar thinks the Nether is his by right.
+n: I hear Azazel has been pulling strings. Helvar would not enjoy hearing that.
+n: Helvar believes he is the true ruler. I won't spoil what Azazel thinks.
+s: Everyone is somebody's puppet. Ask your own strings, {me}.
+k: It's a tangled knot, {me}. I only know pieces. But I know who I'd rather float beside.
+
+=helvar_army
+? what is helvars army
+? who are the undying
+? what are the undying
+? who is in helvars army
+? what are helvars forces
+? what is the undead army
+? tell me about the undying
+n: Every undead thing is his. Wither Knights, Soul Skeletons, the Collapsed Kingdom's dead, the lot.
+n: His host marches with Legionaries and zombies, then a Drummer and cavalry, then Charred Knights, then revenants and mutants.
+n: The Undying are the largest faction in the world. He calls the dead the kept.
+s: The Undying: an army that never calls in sick. Can't relate.
+k: Many of them are only wounded things, {me}. It's sad, and also dangerous.
+
+=what_is_ledger
+? what is the ledger
+? what's the ledger
+? what is helvars ledger
+? what is the soul ledger
+? what's in the ledger
+? tell me about the ledger
+? what does the ledger do
+n: Helvar's records of souls. The summoner scrolls are pages from it.
+n: It's how he counts what he keeps. Die to his soul-drinking and you're entered in it.
+n: Three entries from the Clerk and you're sentenced. Strike it down and your name is struck out.
+s: A book of names and a man who loves it. Your name looks good in there, {me}.
+k: I'm not in it, {me}. I'd like to keep you out of it too.
+
+=what_is_kept
+? what does kept mean
+? who are the kept
+? why does helvar call them kept
+? what are the not yet entered
+? what is a kept
+? what is helvar's word for undead
+n: The kept are the undead, to Helvar. The living are the not yet entered.
+n: It's his word for the dead he's holding. He talks as if he were a landlord.
+s: Kept, as in, trapped. Sounds cozy until you read the lease.
+k: It's a gentle word for a cruel thing. I don't like it.
+
+=who_is_azazel
+? who is azazel
+? who's azazel
+? tell me about azazel
+? what is azazel
+? what is azazel exactly
+? explain azazel
+? whos azazel
+n: An ancient being who taught the Builders to condense the world's power into crystal. Then he used them.
+n: The Teacher. He split himself in two, a mind in the Nether and a body in the Overworld.
+n: He taught the world to harness power, and overpowered the gods with it. Be polite if you meet him. Or don't.
+s: A teacher. The kind that gives pop quizzes with the end of the world as the grade.
+k: Be careful of him, {me}. Power that is offered like a gift is usually a hook.
+
+=azazel_two_halves
+? why is azazel split in two
+? what are the two azazels
+? is azazel two beings
+? where is the real azazel
+? what is the difference between the divine chariot and true azazel
+? how many azazels are there
+n: The Divine Chariot is his mind, in the Nether mansion. The True Azazel is his body, asleep in a Maze under the Overworld.
+n: He split himself to rule better. It's one being, not a master and a servant.
+n: The Chariot is Azazel's mind. The True one sleeps down in the Maze, worshipped.
+s: Two of him. One is plenty, honestly.
+k: Mind and body, apart. It sounds lonely, {me}, though he'd not agree.
+
+=azazel_why
+? why did azazel teach the builders
+? what does azazel want
+? what is azazels goal
+? why did azazel take power
+? what is apotheosis
+? what is azazel after
+n: He saw the power the Grown hold at the root of the world, and that they only tend it. He wanted their height.
+n: Condensed world-power: gems, the sun, the moon, even the Titans' own blood cut into stone. That is Apotheosis.
+s: He wanted a promotion. It got out of hand.
+k: He looked at something living and wanted to own it. I think that was the whole mistake.
+
+=beat_azazel
+? how do i beat azazel
+? how to defeat the true azazel
+? how do i kill azazel
+? azazel tips please
+? how do i beat the divine chariot
+? how to find the true azazel
+n: The Chariot is in the Nether mansion, the True one in the Overworld Maze. The Underzealots can lead you if you follow their tunnels.
+n: I can't hand you a recipe for Azazel. I can tell you where they are and that he teaches before he breaks you.
+s: Bring snacks, bring friends, bring a will. In that order.
+k: Be careful down there, {me}. I'll shine as far as I can into the Maze.
+
+=azazel_offer
+? what happens if i bow to azazel
+? should i accept azazels offer
+? does azazel make an offer
+? should i bow to azazel
+? what if i refuse azazel
+? is azazels offer a trap
+n: I'd rather not spoil it. Power offered by him always costs something, and Papons notice.
+n: Hmm. Some doors are better closed. I will not say more.
+s: A free gift from a god-sized teacher? What could go wrong. Go on.
+k: Don't, {me}. Please. Some offers feel like a hug and close like a door.
+
+=underzealots
+? who are the underzealots
+? what are underzealots
+? what are those mole cultists
+? who worships azazel
+? what are the cultists in the caves
+? what do the underzealots want
+n: Mole-like cultists in service to a dark entity: the sleeping Azazel under the Overworld.
+n: They worship Azazel's body. Follow their tunnels and you will find the Maze.
+n: His hands, they call themselves. Not very good at hospitality.
+s: They think a sleeping god will wake up and notice them. Optimistic.
+k: Faithful to the wrong thing. Sad, honestly.
+
+=cult_of_azazel
+? what is the cult of azazel
+? who are the manipulators
+? what are the believers
+? what is the head altar
+? tell me about azazel's cult
+? what is the pilgrims road
+? who are the gehinnom guards
+n: His cult: Manipulators, Gehinnom Guards, Gilded Golems, Believers, Preachers. Villagers get converted.
+n: Head Altars, Pipes and Believer Houses are the pilgrim's road down. Pilgrim notes point to the next stop.
+s: A cult with houses and altars and a very bad reputation.
+k: Stay out of their houses, {me}. Nothing good is on the guest list.
+
+=who_is_ignis
+? who is ignis
+? what is ignis
+? tell me about ignis
+? who is the fire king
+? who is the true king of the nether
+? who ruled the nether before helvar
+n: The true ruler of the Nether. He led its war on the Overworld, was broken at the door, and Helvar sealed him.
+n: Ignis, the Fire King. Papon met him at the throne's door and scarred him.
+s: A king in a very warm jail.
+k: He lost badly. But I do not know him well enough to say more, {me}.
+
+=burning_quarrel
+? what was the burning quarrel
+? what happened ten thousand years ago
+? what was the war between papon and ignis
+? what happened between ignis and papon
+? why did ignis attack the overworld
+? what is the clash of titans
+n: Ignis and Papon, two beings of huge power. The Nether was always going to march on the Throne. Ignis led it, and Papon broke him at the door.
+n: Both were scarred, Ignis was driven home, and the Grown made the Ur-Ghast so it could never happen again.
+s: Two giants meet at a door. The door lost, I think.
+k: It was ten thousand years ago, {me}. And Papon is still there. I find that beautiful.
+
+=ignis_sealed
+? why is ignis sealed
+? how is ignis sealed
+? who sealed ignis
+? where is ignis
+? where is ignis sealed
+? how do i fight ignis
+n: Helvar sealed him in the Burning Arena, with the Netherite Monstrosity as the lock.
+n: Too strong for one lock, so Helvar made Sanctums to hold him down too. His seal is Ignis's prison.
+n: The Burning Arena. I hear he is last on the road, after everything else.
+s: Nicely locked in. You should knock.
+k: He is the last of the five big doors, {me}. Take your time reaching him.
+
+=what_are_sanctums
+? what are the sanctums
+? what is a sanctum
+? what is the treacherous candle
+? what is the treacherous flame
+? what happens if i relight a candle
+? what is rekindled betrayal
+n: Helvar's factories for keeping Ignis sealed. Their Treacherous Candles hold him down.
+n: Try to relight one and the Sanctum sends waves of mobs at you.
+n: A Treacherous Flame is a remnant of Ignis's power, too big to contain. It opens the brazier chests.
+s: You want to relight a candle that keeps a god locked up. Excellent idea, {me}.
+k: They're traps, but pretty ones. Bring friends.
+
+=hadean_enforcer
+? who is the hadean enforcer
+? what is the hadean enforcer
+? tell me about the hadean enforcer
+? who guards ignis
+? what is the enforcer altar
+? what is hadean echo
+n: Ignis's first sword. He held the king's gate against the clerk's dead for nine nights, and not one passed.
+n: Helvar could not break him, so he kept him, chained in blue fire under a Treacherous Candle, to guard a door no one would ever open.
+n: His creed is "Hope you can be reborn in fire." He says "the clerk" for Helvar and "my king" for Ignis.
+s: A loyal sword in a very long wait.
+k: He asks only that the King be told the gate held, {me}. I'd carry that message.
+
+=ashlord
+? who is ashlord
+? what is ashlord
+? tell me about ashlord
+? what is ashlord doing here
+? who is that ash nether guy
+n: An Ignis loyalist, an escapee from the Nether who took over an ancient building. Apex tier.
+n: He got out of the Nether and settled in a ruin. I know that much and no more.
+s: A squatter. Take up your concerns with the landlord.
+k: A runaway from the fire. I only know the little bit, {me}.
+
+=ignis_loyalists
+? who are ignis's loyalists
+? what are ignited revenants
+? what are ignited berserkers
+? who serves ignis
+? what are the hadean smashers
+? what are the berserkers
+n: The Hadean Enforcer, the Ignited Revenants and Berserkers who wake when he dies, and Ashlord.
+n: The Hadean hall is full of giant swords, the graves of the Enforcer's legion: Smashers, Blasters and Flame Guardians.
+s: A fan club that comes with swords.
+k: Loyal to a sealed king. I understand that kind of devotion, {me}.
+
+=the_titans
+? who are the titans
+? what are the titans
+? what is a titan
+? tell me about the titans
+? what are the old ones
+? what are the apex titans
+n: Beings as old as the world, each the force of a domain. The Builders, armed with Azazel's power, overpowered them.
+n: Now they sleep, are sealed, or are worshipped. The Leviathan, Remnant, Nerakyss, Sirok, Luxtructosaurus, Tremorzilla, Void Worm, and the Dragon.
+s: Eight big old things with a bad day. Choose one.
+k: They were here before anything was crowned, {me}. Be gentle where you can.
+
+=the_leviathan
+? what is the leviathan
+? who is the leviathan
+? tell me about the leviathan
+? what is the leviathan sealed
+? why is the leviathan sealed
+? who sealed the leviathan
+n: The Titan of the Abyss, a multidimensional predator. Scylla sealed it with Helvar's help.
+n: Its influence still reaches the surface. And its death frees the reef's Coral Golems.
+s: A titan in a bottle. Please don't shake it.
+k: It is held for a reason, {me}. Respect the lid.
+
+=scylla
+? who is scylla
+? what is scylla
+? tell me about scylla
+? is scylla evil
+? is scylla a titan
+? what happened to scylla
+n: A neutral guardian of the ocean. She sealed the Leviathan with Helvar's help, and paid with her soul.
+n: Her soul belongs to Helvar now. She is not a Titan.
+s: She made a deal with a clerk. Bad idea. Great quest.
+k: She gave up so much, {me}. I hope you can be kind to her.
+
+=captain_cornelia
+? who is captain cornelia
+? what is cornelia
+? tell me about cornelia
+? what happened to cornelia
+? why did cornelia attack the acropolis
+? where is the ice maze
+n: She fell under the Leviathan's influence and sailed her crew to take the Acropolis from Scylla. She failed.
+n: She was finally defeated in the Ice Maze, where the Deep is bound. The logbooks still lie there.
+s: Mutiny at sea, no winners. Standard.
+k: The deep got into her head, {me}. Poor soul.
+
+=the_deep
+? what is the deep
+? what is the deep in the ice maze
+? who is bound in the ice maze
+? what is in the ice maze
+? what are those sea dreams
+n: The Deep is the Leviathan's reach, not a separate power. It shows as sea-dreams, whispering scrolls and stranger logbook pages.
+n: Nothing waits at the Maze's door, just the further you go, the weirder the pages read.
+s: Fancy word for the big thing in the water thinking at you.
+k: If the pages start whispering, put them down, {me}. Please.
+
+=the_ancient_remnant
+? what is the ancient remnant
+? who is the ancient remnant
+? tell me about the cursed pyramid
+? who is the cursed pharaoh
+? what does the pharaoh worship
+? what is in the cursed pyramid
+n: A Titan of the dry earth, worshipped by the Cursed Pharaoh. The Dryest Beast, as its mod puts it.
+n: The Pharaoh took the desert, built the pyramids for the Remnant, and raised the bone mobs to guard them.
+n: Kobolediator, Koboleton, Wadjet, Skeletosaurus: all the Pharaoh's.
+s: Very dry. Very old. Very unwilling to be hugged.
+k: It is as old as dust, {me}. Keep water close.
+
+=titan_list_sea
+? who is nerakyss
+? what is the kraken
+? who is nerakyss the kraken
+? where is the kraken ship
+? tell me about nerakyss
+n: Nerakyss, the Kraken, Titan of the open ocean. Look for its ship.
+n: I know the domain and the address. Little else, and I'd rather keep my distance.
+s: A kraken. Not a pet. Do not try to pet it.
+k: Do be careful on the open water, {me}.
+
+=sirok_sandworm
+? who is sirok
+? what is sirok
+? tell me about the sandworm
+? where is the sandworm nest
+? who is the sandworm titan
+n: Sirok, the Sandworm, Titan of the dunes: one of the great Sandworms.
+n: The nest is in the desert. The dunes are his.
+s: A very big worm, in a very big sandbox.
+k: I'd stay on hard ground near it, {me}.
+
+=luxtructosaurus
+? what is luxtructosaurus
+? who is luxtructosaurus
+? what is that volcano titan
+? where is luxtructosaurus
+? why is luxtructosaurus undead
+n: Titan of the Primordial Caves. It is undead in its own mod, a Titan Helvar's craft reached.
+n: You summon it at a volcano. Bring something sturdy.
+s: A titan with a name you can't pronounce and a bite that doesn't care.
+k: Helvar's craft touched even the Titans, {me}. It is a sad kind of reach.
+
+=tremorzilla
+? what is tremorzilla
+? who is tremorzilla
+? where is tremorzilla
+? what are tremorsaurus
+? tell me about the toxic caves titan
+n: Titan of the Toxic Caves. The Tremorsaurus are its lesser kin.
+n: Its home is the Toxic Caves. Wear what you can afford to lose.
+s: Big, toxic and loud. Reminds me of a friend.
+k: Careful in the caves, {me}. The air is not kind.
+
+=void_worm
+? what is the void worm
+? who is the void worm
+? where is the void worm
+? tell me about the void worm
+? what lives at the edge of the void
+n: A Titan of the Void's edge, found in the End.
+n: I know the domain and not much else. I'm a light; the Void is not my favorite neighbor.
+s: A worm at the edge of nothing. Everyone's got hobbies.
+k: Stay away from the edge, {me}. I'd rather you were here.
+
+=ender_dragon
+? what is the ender dragon
+? why is the ender dragon important
+? who does the dragon guard
+? what is the dragon jailing
+? what happens when the ender dragon dies
+? why does the dragon matter
+n: Titan of the End, and the Obliterator's jailer. Kill the Dragon and the Obliterator starts looking for you.
+n: When the Dragon dies, the Obliterator sends its Pursuer. Nothing explains why it hunts you. It just does.
+s: Kill the jailer, then wonder why a prisoner is angry. Classic.
+k: It's been guarding something for a long time, {me}. Think about that first.
+
+=the_obliterator
+? what is the obliterator
+? who is the obliterator
+? tell me about the obliterator
+? how do i summon the obliterator
+? where is the obliterator
+? what is the end's tyrant
+n: The tyrant of the End, ruling a sea of nothingness. Azazel's influence never reached it.
+n: It's sealed. You reach it through the Space Station's teleport machine.
+s: A tyrant in a sea of nothing. Not much of a kingdom.
+k: It is a hard fight and a stranger prison, {me}. I'm sorry for any who live there.
+
+=annihilation_pursuer
+? what is the annihilation pursuer
+? who is the pursuer
+? what is the obliterators hound
+? who hunts me in the end
+? why is something hunting me after the dragon
+n: The Obliterator's construct, a hound. When the Dragon dies, the Obliterator hunts you while still sealed, and sends it.
+n: Apex tier, a hound that sees you from far away.
+s: A very large dog and a very small sense of humor.
+k: Don't run alone, {me}. Please run toward me.
+
+=end_eyes_seal
+? what are the end remastered eyes
+? what is the seal on the end
+? why do i need the eyes
+? what are the legends in the end eyes
+? how do i reach the dragon
+n: The Seal on the End. Each eye carries the legend of a different age. The Sandworms, the first blacksmiths of time, those who live in death, a greedy king, and Atlantis.
+n: To reach the Dragon you must gather the world's whole history.
+s: So you want to reach the Dragon, and you'd read zero legends. Right.
+k: It is a story, {me}, and you're the one reading it.
+
+=ender_guardian
+? what is the ender guardian
+? who is the ender guardian
+? what ward guards the end
+? tell me about the ender guardian
+? what is the end's ward
+n: The Builders' Great Ward of the End. Defender of the Outer Realm.
+n: It sleeps until it recognizes a new threat to defeat. Maybe it already has.
+s: A guard who naps until you become a problem. Congratulations.
+k: It's old and it doesn't know you, {me}. That's a problem I can't fix.
+
+=great_wards
+? what are the great wards
+? what are the wards
+? what is a ward
+? who are the three wards
+? what is the lock on the wards
+? what does the ward awakening mean
+? why are the wards asleep
+n: Three Builder defenders: the Ender Guardian for the End, the Immortal for the Overworld, the Netherite Monstrosity for the Nether.
+n: They sleep until the world's ledger shows a threat: every Apex must fall, anyone's kill counts, server-wide.
+n: The Roaring Knight was the first Ward of the Overworld, before the Immortal.
+s: Three guards that wait until you've been bad enough. You're doing great.
+k: They wake when the world needs them to. Hopefully it won't, {me}.
+
+=the_immortal
+? what is the immortal
+? who is the immortal
+? tell me about the immortal
+? what is the overworld ward
+? why does the immortal come back
+n: The Builders' Great Ward of the Overworld. It re-forms about thirty minutes after it falls.
+n: It replaced the Roaring Knight when that Ward went mad.
+s: Immortal, as in "will see you again after the respawn timer."
+k: It's what it was built to be, {me}. Don't take it personally.
+
+=netherite_monstrosity
+? what is the netherite monstrosity
+? who is the netherite monstrosity
+? tell me about the monstrosity
+? what is the nether ward
+? why is the monstrosity ignis's lock
+n: The Broken Nether's Warmachine. Great Ward of the Nether, now Ignis's lock.
+n: Helvar used it to seal Ignis in the Burning Arena. Its arena inscription shows both the old words and the ones written over them.
+s: A giant machine doing a janitor's job on a god.
+k: Built to guard, bent to imprison. I feel for it, {me}.
+
+=roaring_knight
+? what is the roaring knight
+? who is the roaring knight
+? what is the dark world
+? why is the roaring knight sealed
+? where is the roaring knight
+n: The first Ward of the Overworld. It went unstable, a mad killing machine, so the Builders forged a blade to seal it.
+n: It has been in the Dark World for thousands of years, a dimension of its own.
+s: A sword sealed a robot in a pocket world. Sounds restful.
+k: It never meant to break, {me}. Few things do.
+
+=the_harbinger
+? what is the harbinger
+? who is the harbinger
+? what is the mechanical wither
+? what is in the ancient factory
+? why did the builders make a wither machine
+n: A mechanical Wither: the Builders' unstable prototype. They saw the great Wither and tried to copy it as a machine. The only prototype was left in the factory.
+n: Its logs sit in the Ancient Factory. It was too unstable.
+s: The Builders tried to copy a Wither. Yes, that went fine.
+k: A copy of a thing that was never meant to be copied, {me}.
+
+=grave_construct
+? what is the grave construct
+? who is the grave construct
+? tell me about the grave construct
+? what is the other wither copy
+n: A mutant, bastardized attempt at the Wither's power that only brought chaos. Tier three.
+n: Another Builder attempt at the great Wither. It didn't end any better.
+s: Wither: attempt two. Also bad.
+k: A miscast of something strong, {me}. Be careful.
+
+=the_wither_origin
+? where did the wither come from
+? what is the great wither
+? who made the wither
+? what is the wither
+? is the wither a titan
+n: The Builders saw the power of the great Wither and tried to copy it. That is all the bible has.
+n: Where it came from, I can't say. Nobody wrote it down. I'm not going to invent it for you.
+s: Mysterious origin, ominous skulls. Standard.
+k: Some things stay mysterious, {me}. It's okay to not know.
+
+=who_are_builders
+? who are the builders
+? what are the builders
+? who were the builders
+? what happened to the builders
+? what is the concord
+? who built all these ruins
+n: A Concord of cities that rose long after the Titans. Azazel taught them to condense the world's power. They overpowered the Titans with it.
+n: They fell after Helvar's betrayal. Their ruins and catacombs are all over the world.
+s: Great builders. Awful at not trusting teachers.
+k: They left so much behind, {me}. Maybe because they didn't expect to.
+
+=builder_ruins
+? what are the builder ruins
+? what are the ancient ruins
+? where are the builder ruins
+? what is the soul forge
+? what is the ancient factory
+? what is the burning arena
+n: Builder places: the Ancient Factory, the Soul Forge, the Ruined Citadel, the Burning Arena, the Sunken City, the Ancient Stronghold and more.
+n: The Soul Forge is "Where the Monstrous be Forged". The Factory is "The Thing of Ancient Civilization".
+s: Lots of ruins. Excellent for loot, bad for sleeping.
+k: They left a lot behind, {me}. Be careful where you step.
+
+=builder_catacombs
+? what are the catacombs
+? what is the graveyard
+? what is the lich prison
+? what are the crypts
+? who is buried in the crypts
+n: The Graveyard's crypts and the Lich Prison: Builder burial grounds that Helvar's curse woke.
+n: Crypts have epitaphs. Place a flower or crop on a grave and you get a Chronicle line.
+s: Graves, woken. Not my favorite kind of reunion.
+k: Rest is something they never got, {me}. A flower might help.
+
+=builder_weapons
+? what are the unique weapons
+? what are runic tablets
+? what are the simply swords weapons
+? what is the runic forge
+? where did these weapons come from
+n: Ancient weapons from a lost age of the Builders, awakened at a Runic Forge with runic tablets.
+n: They are Builder-made. Not much more is written about them.
+s: Fancy swords, tragic previous owners.
+k: Made for different hands than ours, {me}. Be gentle with them.
+
+=who_is_papon
+? who is papon
+? what is papon
+? tell me about papon
+? who is the taco guy
+? who is the papon on the throne
+? who is that old potato
+n: A Papon who has sat on the oldest throne in the world for ten thousand years. Not ruling it, keeping it warm.
+n: He is waiting for the warrior in the prophecy. You are bringing him a taco coupon.
+s: A very old potato who is not bothered by anyone. Respect.
+k: Ten thousand years, and still waiting. I wish I had his patience, {me}.
+
+=the_throne
+? what is the throne
+? where is the throne
+? what is the oldest throne
+? what is the chair
+? how do i reach the throne
+? how do i find papon
+n: The world's hearth, hidden in the deep jungle. Papons call it the chair.
+n: The front door is the Temple of Duality, guarded by the Fairkeepers. The back door is the Taco Truck, which only Papons know.
+s: The chair of potatoes. Take a seat, if you can.
+k: It is warm, I'm told. I'd like to see it with you, {me}.
+
+=taco_coupon
+? what is the taco coupon
+? what does the taco coupon do
+? why do i need a taco coupon
+? what is the writ of deeds
+? what are trophies for
+? what is a deed-mark
+n: A Writ of Deeds, a Deed-Mark. Papons can read them.
+n: Trophies prove deeds. The Coupon works by the same rule.
+n: Nothing in the lore should make the tacos less sacred.
+s: Redeem for one potato audience, no cash value.
+k: It's a sign you did the work, {me}. I'm proud of you for it.
+
+=taco_truck
+? what is the taco truck
+? where is the taco truck
+? what is the wandering papon
+? how do i find the taco truck
+? what is the back door to the throne
+n: The Throne's back door. Only Papons know it.
+n: Wandering Papon, Truck: the other way in. Don't ask me where it parks.
+s: A truck. A door. A rumour. Good luck.
+k: Find it when you're ready, {me}. I'd come for the tacos.
+
+=temple_duality
+? what is the temple of duality
+? where is the temple of duality
+? how do i find the temple of duality
+? what are the fairkeepers
+? who are boros and ouros
+? why is the temple guarded
+n: The front door to the Throne. It only generates where jungle temples can.
+n: Fairkeepers Boros and Ouros are stone golems that mimic the World Serpents, to scare searchers away. Apex tier.
+s: Two stone snakes pretending to be gods. Rude and tough.
+k: Real ones are further in. These are just a warning, {me}.
+
+=the_grown
+? who are the grown
+? what are the grown
+? what is the grown
+? who are the papons
+? what are the veggie mobs
+? why are the papons important
+n: The Papons and the veggie mobs: why the world is alive. A fallen Grown leaves essence, which is a seed.
+n: They are sown, not killed. They have fed the world for thousands of years.
+s: Potatoes. Holding up the world. Never underestimate a potato.
+k: They keep everything growing, {me}. I try to be nice to potatoes now.
+
+=world_serpents
+? who are the world serpents
+? what are quetzalcoatl and kukulcan
+? who is quetzalcoatl
+? who is kukulcan
+? what are the serpents
+? what do the serpents do
+n: The Grown's oldest form: Day and Night, hunger and nourishment, turning the seasons and the cycle of life and death.
+n: Quetzalcóatl and Kukulcán. The bible has not yet decided which is which.
+s: Two snakes holding the sun up. Nice work if you can get it.
+k: Because of them, the world lives. I think about that a lot, {me}.
+
+=the_cycle
+? what is the cycle
+? what is the cycle of life and death
+? why is the cycle important
+? why can't helvar and the grown coexist
+? what does false life do
+n: Life is a cycle. Power that is hoarded and death that is cheated make monsters.
+n: Helvar's craft breaks the cycle the Serpents turn. Every undead thing is a wound in it.
+s: It is life, death, then more life. Helvar has a different filing system.
+k: What gets taken in has to be let go. Helvar never learned that, {me}.
+
+=release_mechanic
+? what is release
+? how do i release souls
+? what is a rested soul
+? what is rooted
+? how do i put the undead to rest
+? how do i make rich soil
+n: Release is a soul let go properly. Coat a weapon with Rich Soil and seeds at a composter, and the undead it kills rise instead of sinking.
+n: They drop a Rested Soul: fertilizer that grows a crop a full stage, or makes Rich Soil in a composter.
+s: Farm tools against the dead. Compost to keep the world green.
+k: It is the kindest answer to Helvar I know, {me}.
+
+=ur_ghast
+? what is the ur-ghast
+? who is the ur ghast
+? why can't i use a nether portal
+? how do i open the nether
+? why does my portal not work
+? what stops nether portals
+n: The Grown's gatekeeper of the Nether, a ghast they mutated after seeing the Nether's threat.
+n: No Nether portal works until it is killed. It regrows in the Twilight in twenty minutes.
+s: A gatekeeper. You know, a door that fights back.
+k: It was made to keep you safe, {me}. Be kind when you beat it.
+
+=the_twilight
+? what is the twilight
+? why is the twilight special
+? what are the twilight curses
+? who made the twilight
+? why do twilight bosses respawn faster
+? what is the grown's nursery
+n: A separate dimension where the Grown cultivated life. Its bosses were grown, not built, and regrow in twenty minutes.
+n: Its curses are the Grown's locks: darkness, acid rain, fire swamp, blizzard, each held by a powerful creature nearby.
+n: The Lich is a trespasser there.
+s: Quite a nice nursery. With lots of bosses, apparently.
+k: It is a gentle place, {me}, once you earn it.
+
+=the_aether
+? what is the aether
+? who is in the aether
+? is the aether part of the story
+? who is the sun spirit
+? what is the slider
+? what is the aerwhale king
+n: An isolated sky realm with its own story, untouched by the main plot. The Sun Spirit, Valkyries, Slider, Ancient Guardian, the Aerwhale King.
+n: The Sun Spirit says as long as it's alive, the sun will never set on that world.
+n: It's there to explore. It doesn't have to tie in.
+s: A sky world minding its own business. Rare.
+k: Peaceful, mostly. I'd love to see it with you, {me}.
+
+=three_husks
+? who are the three husks
+? what are chesed geburah malkuth
+? who is chesed
+? who is geburah
+? who is malkuth
+? what are the husks
+n: Chesed, Geburah, Malkuth: each the ruler of a different ancient civilization that fell. They are husks, only shells of what they were.
+n: Their own mod text tells their stories, and the bible has no more.
+s: Three shells, three bad days. Next.
+k: They were rulers once, {me}. Now they are just remembered.
+
+=maledictus
+? who is maledictus
+? what is maledictus
+? what is the frosted prison
+? why is maledictus sealed
+? what is so cold, so many winters
+? who is the forgotten prisoner
+n: A Builder spirit sealed in the Frosted Prison in the frozen tundra. He made a deal with Helvar and was made immortal, then sealed in his own prison.
+n: He forgot his own name, scratched out of every tablet. He remembers only Helvar.
+n: His one line is "So cold, so many winters."
+s: Immortal, locked up, forgetful. The clerk's usual clientele.
+k: I would sit with him if I could, {me}. Even a little light helps in the cold.
+
+=possessed_paladin
+? who is the possessed paladin
+? who is orion
+? what is the fractured omen
+? what is the paladin's curse
+? who is the corrupted champion
+? what happened to the paladin
+n: A Builder warrior doomed to wander by Helvar's curse. He becomes Orion, the Fractured Omen.
+n: The Corrupted Champion is a noble Builder warrior reanimated by Helvar's curse in the Lich Prison.
+s: Cursed knights. Helvar has a type.
+k: They were good, {me}. They deserved better.
+
+=corpse_warlock
+? who is the corpse warlock
+? what is the bloody altar
+? who is helvars apprentice
+? what does the corpse warlock do
+? is there a bridge between helvar and azazel
+n: Helvar's apprentice at the Bloody Altar in the Nether. He learns Helvar's reanimation and blends it with Azazel's cultic knowledge.
+n: He is the proof that Helvar's craft and Azazel's cult feed each other.
+s: An apprentice. Some student teachers. Eh.
+k: He learned both crafts, {me}. That's a lot to carry.
+
+=chaos_spawner
+? what is the chaos spawner
+? why did azazel curse the spawner
+? what is the cursed spawner
+? what happened to the builders resources
+n: Once an ordinary Builder spawner, for gathering resources. Azazel cursed it so the Builders' resources would crumble.
+n: Elite tier now. I'd bring a lot of patience.
+s: A spawner with a grudge. Normal.
+k: A tool turned against its builders, {me}. How sad.
+
+=summoner_scrolls
+? what are summoner scrolls
+? what do scrolls do
+? what is a binder
+? who are the binders
+? why are binders chasing me
+? why do binders show up when i carry scrolls
+n: Souls infused into parchment by Helvar. A summon is that soul's echo, and scroll users are his Binders.
+n: A Binder reads a scroll and echoes stand up around it. Strike it while it reads and the scroll tears.
+n: Carry boss scrolls and rarely, at night, a Binder comes for you. It drops Ledger Pages.
+s: You carry his scrolls and are shocked he notices? Cute.
+k: They only come because you carry something of his, {me}. Maybe put it down.
+
+=standard_bearer
+? what is the standard bearer
+? who is the standard-bearer
+? how do i stop a host
+? what is the war horn
+? how do i break a host
+n: The Standard-Bearer decides a host. Kill him on the march and it breaks, soul by soul.
+n: Let him live four minutes and he plants the standard: a camp.
+s: Find the one with the banner. Everyone else is furniture.
+k: Go for him first, {me}. I'll shine at him so you can see.
+
+=the_clerk
+? what is the clerk
+? who is the clerk
+? how do i beat the clerk
+? what is a soul thread
+? what is the clerk's ledger
+n: The Clerk keeps Helvar's ledger. Its soul thread writes you in: break line of sight and it snaps.
+n: Three entries and you're sentenced. Kill it and your name is struck out.
+s: A clerk. An actual one. It has stamps.
+k: Stay out of its sight, {me}. I'll keep an eye for you.
+
+=what_is_camp
+? what is a camp
+? what is a helvar camp
+? what are war banners
+? how do i destroy a camp
+? what does a camp do
+? why is the standard warded
+n: A camp is a planted Standard with War Banners round it. The ground goes wrong under it.
+n: Tear down every banner first: the Standard is warded till then. Don't fight on his ground.
+n: Left alone it grows: another banner, a bigger garrison. Past strength three it sends hosts at villages.
+s: A camp. Nothing like marshmallows.
+k: Do take it down, {me}. Villages depend on it.
+
+=camp_tithe
+? what is tithe
+? why is the camp getting stronger
+? what feeds a camp
+? why does the standard heal
+? why are the banners harder
+n: Anything that dies near a camp feeds it: the Standard heals, the banners harden, the garrison grows.
+n: Take the banners first, and fight off its ground.
+s: It eats the dead. Don't let it.
+k: Don't fight on its ground, {me}. Lure them out.
+
+=helvar_host
+? what is a host
+? how big is helvars host
+? where does the host come from
+? why is an army marching at me
+? how do i stop the army
+n: His host musters about 220 blocks off and marches on the nearest village, or on you.
+n: Go for the Standard-Bearer. The rest follow him down. Each one you break draws more of his attention.
+n: Tiers: legionaries and zombies, then a Drummer and cavalry, then Charred Knights, then revenants and mutants.
+s: Army. Marching. Toward you. Go get em, tiger.
+k: Protect the village, {me}, but stay safe.
+
+=dirge_drummer
+? what is the dirge drummer
+? who is the drummer
+? why is the army so fast
+? how do i stop the arrow volley
+? what does the drummer do
+n: The Dirge Drummer's beats quicken the host, and every war-beat ends in a volley of arrows.
+n: Kill him and the host falters. He stands behind the line with the archers.
+s: A drummer. Every army has one. This one hurts.
+k: Take cover for the arrows, {me}.
+
+=withered_beast
+? what is the withered beast
+? how do i beat the withered beast
+? what is the slam ring
+? how do i dodge the beast
+n: The Withered Beast slams the ground in a ring. Stay out of the ring, and hit it after the slam.
+n: It's slow on its feet. Keep moving round it, don't trade blows.
+s: Big, slow, loud. A personality twin.
+k: Stay light on your feet, {me}.
+
+=soul_rider
+? what is the soul rider
+? who is the soul rider
+? why is a rider hunting me
+? how do i beat the soul rider
+? what is a rider
+n: A Soul Rider hunts one player: you. It comes once his heat on you gets high enough, at night, or any time in the Nether.
+n: It never loses you. Past 110 blocks it rides the soul road. Fell the horse, then mind the knight.
+n: Its lances and its grave wave are drawn on the ground first. Move before they close.
+s: Someone has taken a personal interest in you. Flattering.
+k: It hunts only you, {me}. But I'm not leaving.
+
+=soul_hounds
+? what are soul hounds
+? what is the fetching
+? why are hounds chasing me
+? how do i beat soul hounds
+? why did the world go dark
+n: Soul Hounds run you down and pounce: put your back to a wall. Their bite is cold.
+n: Some nights, rarely, there's the Fetching: the world goes dark and hounds are loosed until dawn, or until enough are slain.
+s: Big cold dogs. No treats.
+k: Back to a wall, {me}. I'll be here.
+
+=envoy_mechanic
+? what is an envoy
+? why is an envoy hunting me
+? what is the envoy ward
+? how do i beat the envoy
+? what is a rogue soul
+n: An envoy is a rogue soul raised for you: at night, if you carry summoner scrolls (held ones count four times).
+n: Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
+n: It blinks. Nothing out-runs it. Don't stand on its seal.
+s: Dressed to impress, hunting to harm.
+k: Don't carry scrolls, {me}, and it won't come.
+
+=soul_drawn
+? what is the soul drawn
+? why is my max health lower
+? what is the brand
+? how do i get my health back
+? why can't i heal fully
+n: Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
+n: Kill what holds it and you get it back. Get 100 blocks away and it lifts. Milk won't cure it.
+s: Taxes, undead style.
+k: It is temporary, {me}. I promise.
+
+=what_is_entered
+? what does entered mean
+? what is the clone
+? what is the copy of me
+? why is there a copy of me hunting me
+? what is the undead version of myself
+n: Killed by his soul-drinking, you're entered in his ledger. A copy of you, in your gear, hunts you.
+n: Strike the copy down and you're free: Regeneration and Resistance, and a little XP for whoever did it.
+s: Meet the better you. In your gear, no less.
+k: It is not you, {me}. I know the difference.
+
+=boss_tiers
+? what are the boss tiers
+? what are the ranks
+? what are tier 5 bosses
+? how are bosses ranked
+? what is mythic tier
+? what is the ledger of bosses
+n: Five ranks: Lesser, Greater, Elite, Apex, Mythic, tiers one to five.
+n: Tier four, Apex: the Titans, Helvar, the Husks and more. Tier five is the Wards, Scylla, Azazel and the biggest.
+s: A list of things that can end you, ranked. Handy.
+k: Start small, {me}. Every road has a first step.
+
+=boss_respawn
+? do bosses respawn
+? how long until a boss respawns
+? why do some bosses come back
+? what is the echo
+? which bosses are sealed
+? do titans respawn
+n: Helvar's craft re-forms the dead: about thirty minutes. Twilight bosses regrow in twenty.
+n: Cataclysm's bosses are sealed singletons that do not return. The Leviathan and Remnant are sealed too.
+n: Before an Echo-bound boss re-forms, its souls gather in the arena for a minute. A Rested Soul thrown in delays it.
+s: They come back. Like a bad habit.
+k: Make sure to rest, {me}, between fights.
+
+=championship_road
+? what is the champions road
+? what is the order of the bosses
+? what boss should i fight first
+? what is the progression
+? how do i get stronger
+? what is the story order
+n: Act I the Twilight, II the Builders' Dead, III the Old Gods, IV the Wards Wake, V the Writ.
+n: Tier by tier: T1-T2 first, then T3, then T4, then T5, then Papon.
+s: Go in order and you may survive. Skip ahead and enjoy the view.
+k: One tier at a time, {me}. You've got time.
+
+=pack_ending
+? what is the ending
+? what happens at the end
+? how does the pack end
+? what is the final boss
+? what is the last fight
+? how do i finish the pack
+n: Phase four of Papon: he summons Quetzalcóatl and Kukulcán, the real Serpents. Then the chef is a friendly vendor again.
+n: The test is whether you keep the cycle or take the seat. I'll leave the rest unsaid.
+s: Surprise: the final boss is a potato. A very old one.
+k: I hope I'm there to see it, {me}.
+
+=azazel_mark_papon
+? why do papons walk away from me
+? what is azazels mark
+? why wont papons talk to me
+? how do i remove azazels mark
+? what happens if i bowed to azazel
+n: Papons quietly wander away from a marked player. The Mark can only be removed after the game, at the jungle Throne.
+n: Papon's final fight has extra lines for the ones who bowed. That is all I'll say.
+s: A mark of friendship that makes friends disappear. Handy.
+k: It is not forever, {me}. The Throne forgives.
+
+=ward_awakening
+? what happens when all apex bosses die
+? why did the wards wake up
+? what is the ward awakening
+? what happens after all apex are dead
+? what triggers the great wards
+n: The Wards recognize a threat once every Apex has fallen. Anyone's kill counts, server-wide.
+n: After that, the three Wards, the remaining Titans and the Mythic ones are next.
+s: You killed everything. Now everything wants a word.
+k: It is a big moment, {me}. Brace yourself.
+
+=chronicle_lore_pages
+? what are ledger pages
+? what is the chronicle
+? what are builder tablets
+? what are recipe cards
+? what are pilgrim notes
+? how do i read builder script
+n: Ledger Pages drop from Binders. Builder Tablets read at a Spelunkery Table. Pilgrim Notes lead to the next stop.
+n: Recipe Cards are loot from kitchens and ruins: a real recipe on the front, a Grown proverb on the back.
+s: A treasure hunt where the prize is reading.
+k: The reading is the treasure, {me}. I'd keep every page.
+
+=obliterator_watch
+? what is the wandering eye
+? why am i being watched in the end
+? what is the obliterators watch
+? why do i see an eye
+? what is watching me
+n: After the Dragon dies, a Wandering Eye appears at the edge of your view, watches for thirty seconds, and blinks out. Nothing explains it.
+n: Very rarely the Pursuer hunts you in the End.
+s: Something is watching you. Wave back.
+k: I see it too, {me}. I'm not going anywhere.
+
+=ancient_cities_warden
+? what is the warden
+? why is there a warden in the ancient cities
+? what is the realm warden
+? what are the nameless guardian and twisted warden
+? what are the golems in the cities
+n: A Builder-age silence-keeper of the Ancient Cities, Elite tier.
+n: The Realm Warden, Nameless Guardian and Twisted Warden have no confirmed story yet. I won't make one up.
+s: Don't be loud. Or do. The Warden has opinions.
+k: Be quiet in there, {me}. I'll go quiet too.
+
+=builder_golems
+? what are the builder golems
+? who is cumulonimbus
+? what is the dune sentinel
+? what is the frostbitten golem
+? what is the overgrown colossus
+? what is the ancient guardian
+n: City sentries: Cumulonimbus, the Frostbitten Golem, the Ancient Guardian, the Overgrown Colossus.
+n: The Ancient Guardian lay dormant for thousands of years. The Dune Sentinel is another one.
+s: Old golems guarding old cities. Dust included.
+k: They are only doing their job, {me}.
+
+=lich_trespasser
+? who is the lich
+? why is the lich in the twilight
+? what is the lich
+? what is a trespasser
+n: The Lich is a trespasser in the Twilight, a Tier one boss.
+n: The Grown did not invite it. That is all I know.
+s: A guest nobody asked for. Go on, evict it.
+k: It doesn't belong, {me}. Please be careful.
+
+=raiders_and_illagers
+? who are the raiders
+? what are illagers
+? who is the unbreakable
+? who are the piglins
+? what is the piglin champion
+n: The Raiders are the illagers: Freakager, Magispeller, Ragno, Spiritcaller. The Piglins' arena champion is the Unbreakable.
+n: Each owns its own corner. They don't tie into the big story, as far as the bible says.
+s: Illagers: always some drama.
+k: They have their own stories, {me}. Not everything is about the Throne.
+
+=just_animals
+? is everything a boss story
+? do random monsters have lore
+? are all the mobs part of the story
+? do beasts have deep backstory
+n: Not everything has a cosmic backstory. Plenty of beasts are just animals or wilderness monsters.
+n: Infernal Mobs, Auto Leveling and Brutal Bosses are gameplay challenges, not ancient prophecies.
+s: Sometimes a beast is just a beast. Sorry.
+k: Some things are only themselves, {me}. That's a nice thing too.
+
+=who_is_dark_shaman
+? what is the dark shaman
+? who is the dark shaman
+? tell me about the dark shaman
+n: An elite sorcerer from Arkane Domains who commands bone magic and hexes in dark groves.
+n: He raises skeletal thralls and casts draining curses from range. Break his stance quickly.
+s: A wizard with a skull mask and an attitude. Hit him before he starts chanting.
+k: Watch his spell circles, {me}. He loves slowing you down while his summons swarm.
+
+=who_is_lava_eater
+? what is the lava eater
+? who is the lava eater
+? tell me about the lava eater
+n: A molten beast from Legendary Monsters that swims in Nether lava lakes and basalt caves.
+n: It spits fiery basalt chunks and smashes the ground. Fire resistance is mandatory.
+s: A walking volcano with teeth. Don't go swimming with it.
+k: Stay out of the magma around its feet, {me}! It hits like a falling meteor.
+
+=who_is_bulldrogioth
+? what is the bulldrogioth
+? who is the bulldrogioth
+? tell me about the bulldrogioth
+n: A subterranean behemoth from From The Shadows. Armored in impenetrable rock plates.
+n: Its charge shatters stone and ignores arrows. Dodge to the side when it lowers its head.
+s: Basically a boulder with horns and anger issues. Hit it from behind.
+k: That stone plating deflects projectiles, {me}! Keep your feet light and strike its back.

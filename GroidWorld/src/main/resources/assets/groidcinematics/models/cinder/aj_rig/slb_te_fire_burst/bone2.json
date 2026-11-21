@@ -1,0 +1,1 @@
+{"textures":{"0":"groidcinematics:cinder/aj_rig/slb_te_fire_burst/3"},"elements":[{"from":[6.0078125,7.90625,1.953125],"to":[6.0078125,31.90625,13.953125],"rotation":{"angle":0,"axis":"y","origin":[8.1875,8,8]},"faces":{"east":{"uv":[16,0,0,16],"rotation":90,"texture":"#0"},"west":{"uv":[0,0,16,16],"rotation":270,"texture":"#0"}}}],"display":{"head":{"rotation":[0,180,0]}}}

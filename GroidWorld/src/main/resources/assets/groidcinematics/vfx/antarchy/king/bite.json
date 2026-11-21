@@ -1,0 +1,146 @@
+{
+ "layers": [
+  {
+   "tex": "cfx_impact",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    0.2,
+    0
+   ],
+   "life": 5,
+   "size": 4,
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint2"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.3,
+     1,
+     "out"
+    ],
+    [
+     1,
+     0.8
+    ]
+   ]
+  },
+  {
+   "tex": "cf_crescent",
+   "emit": {
+    "burst": 1
+   },
+   "life": 6,
+   "size": 5,
+   "orient": "dir",
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.3,
+     1,
+     "out"
+    ],
+    [
+     1,
+     0.8
+    ]
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 8
+   },
+   "life": [
+    6,
+    14
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    0.2,
+    0
+   ],
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.3,
+     0.6
+    ],
+    "spread": 70
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.3,
+     "tint:0.7"
+    ],
+    [
+     1,
+     "tint*0.5"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

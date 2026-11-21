@@ -1,0 +1,111 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "bestiary:block/crown_root_bark",
+  "bark": "bestiary:block/crown_root_bark",
+  "end": "bestiary:block/crown_root_end",
+  "thorn": "bestiary:block/crown_root_thorn",
+  "stem": "bestiary:block/crown_root_stem",
+  "leaf": "bestiary:block/crown_root_leaf"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    16,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bark"
+    },
+    "south": {
+     "texture": "#bark"
+    },
+    "east": {
+     "texture": "#bark"
+    },
+    "west": {
+     "texture": "#bark"
+    },
+    "up": {
+     "texture": "#end"
+    },
+    "down": {
+     "texture": "#end"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    5,
+    6
+   ],
+   "to": [
+    13.5,
+    10,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bark"
+    },
+    "south": {
+     "texture": "#bark"
+    },
+    "east": {
+     "texture": "#bark"
+    },
+    "west": {
+     "texture": "#bark"
+    },
+    "up": {
+     "texture": "#bark"
+    },
+    "down": {
+     "texture": "#bark"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    9,
+    7
+   ],
+   "to": [
+    4,
+    10,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#thorn"
+    },
+    "south": {
+     "texture": "#thorn"
+    },
+    "east": {
+     "texture": "#thorn"
+    },
+    "west": {
+     "texture": "#thorn"
+    },
+    "up": {
+     "texture": "#thorn"
+    },
+    "down": {
+     "texture": "#thorn"
+    }
+   }
+  }
+ ]
+}

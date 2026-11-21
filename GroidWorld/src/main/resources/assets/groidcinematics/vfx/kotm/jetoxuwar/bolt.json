@@ -1,0 +1,143 @@
+{
+ "layers": [
+  {
+   "type": "beam",
+   "tex": "energy",
+   "len": 30,
+   "dur": 8,
+   "width": [
+    [
+     0,
+     0.9
+    ],
+    [
+     0.15,
+     0.9
+    ],
+    [
+     0.85,
+     0.9
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint2"
+    ]
+   ],
+   "scroll": 0,
+   "repeat": 3,
+   "segments": 20,
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "jitter": 1.6,
+   "rejitter": 2,
+   "branches": 4
+  },
+  {
+   "type": "beam",
+   "tex": "beamcore",
+   "len": 30,
+   "dur": 8,
+   "width": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0.15,
+     0.3
+    ],
+    [
+     0.85,
+     0.3
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "color": "white",
+   "scroll": 0,
+   "repeat": 3,
+   "segments": 20,
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "jitter": 1.6,
+   "rejitter": 2
+  },
+  {
+   "tex": "cf_star4",
+   "emit": {
+    "burst": 1
+   },
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "life": 5,
+   "size": 5,
+   "rot": 0,
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.3,
+     1,
+     "out"
+    ],
+    [
+     1,
+     0.8
+    ]
+   ],
+   "at": "target"
+  }
+ ]
+}

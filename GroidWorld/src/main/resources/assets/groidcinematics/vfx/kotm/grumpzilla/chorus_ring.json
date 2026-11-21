@@ -1,0 +1,241 @@
+{
+ "layers": [
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 14,
+   "offset": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     8,
+     "out3"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     1.6
+    ],
+    [
+     1,
+     0.2
+    ]
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "axisDir": true
+  },
+  {
+   "type": "ring",
+   "tex": "ripple",
+   "dur": 14,
+   "offset": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.3
+    ],
+    [
+     1,
+     5,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     1.2
+    ],
+    [
+     1,
+     0.2
+    ]
+   ],
+   "color": "tint:0.6",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "delay": 3,
+   "axisDir": true
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "life": 8,
+   "size": 5,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.4
+    ],
+    [
+     1,
+     1.6,
+     "out"
+    ]
+   ]
+  },
+  {
+   "tex": "smoke",
+   "blend": "alpha",
+   "emit": {
+    "burst": 8
+   },
+   "offset": [
+    0,
+    0.3,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 1.4
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.1,
+     0.2
+    ],
+    "spread": 40
+   },
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    1.4,
+    2.4
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     2.0,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#10343c",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.5
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "rock",
+   "blend": "alpha",
+   "anim": "random",
+   "emit": {
+    "burst": 8
+   },
+   "offset": [
+    0,
+    0.4,
+    0
+   ],
+   "shape": {
+    "type": "disc",
+    "r": 1.5
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.3,
+     0.6
+    ],
+    "spread": 55
+   },
+   "gravity": 0.06,
+   "collide": true,
+   "bounce": 0.25,
+   "life": [
+    24,
+    40
+   ],
+   "size": [
+    0.3,
+    0.6
+   ],
+   "spin": [
+    -25,
+    25
+   ],
+   "color": "#3a4244",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

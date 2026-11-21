@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/centercryopipeline",
+    "up": "groidcinematics:block/ei/centercryopipeline",
+    "north": "groidcinematics:block/ei/centercryopipeline",
+    "east": "groidcinematics:block/ei/centercryopipeline",
+    "south": "groidcinematics:block/ei/centercryopipeline",
+    "west": "groidcinematics:block/ei/centercryopipeline",
+    "particle": "groidcinematics:block/ei/centercryopipeline"
+  },
+  "render_type": "solid"
+}

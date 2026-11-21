@@ -1,0 +1,12 @@
+{
+    "name": "groidcinematics:soulslike/part_3",
+    "fallback": "minecraft:empty",
+    "elements": [
+        {
+            "weight": 1,
+            "element": {
+                "element_type": "minecraft:empty_pool_element"
+            }
+        }
+    ]
+}

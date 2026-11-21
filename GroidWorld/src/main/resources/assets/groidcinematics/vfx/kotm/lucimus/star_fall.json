@@ -1,0 +1,30 @@
+{
+ "layers": [
+  {
+   "tex": "star4",
+   "emit": {
+    "burst": 1
+   },
+   "life": 40,
+   "size": 2.5,
+   "rot": 0,
+   "spin": 6,
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "trail": {
+    "len": 10,
+    "width": 0.6
+   },
+   "local": true
+  }
+ ]
+}

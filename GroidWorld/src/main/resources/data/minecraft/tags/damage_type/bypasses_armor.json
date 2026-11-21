@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "alexscaves:tremorzilla_beam",
+    "groidcinematics:paimon_magic",
+    "groidcinematics:titan_beam",
+    "groidcinematics:cult_working",
+    "groidcinematics:realm_shock",
+    "groidcinematics:lb_scorch",
+    "groidcinematics:lb_grasp",
+    "groidcinematics:sm_grab"
+  ]
+}

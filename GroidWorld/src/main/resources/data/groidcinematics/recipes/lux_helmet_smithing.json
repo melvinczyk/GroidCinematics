@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "geckolib"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "groidcinematics:lux_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:netherite_helmet"
+  },
+  "addition": {
+    "item": "apotheosis:mythic_material"
+  },
+  "result": {
+    "item": "groidcinematics:lux_helmet"
+  }
+}

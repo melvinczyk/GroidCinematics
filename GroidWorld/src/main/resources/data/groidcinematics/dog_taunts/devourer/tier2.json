@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "dog.taunt.t2.last",
+    "dog.taunt.t2.tired",
+    "dog.taunt.t2.others",
+    "dog.taunt.t2.giveup",
+    "dog.taunt.t2.staydead",
+    "dog.taunt.t2.stop"
+  ]
+}

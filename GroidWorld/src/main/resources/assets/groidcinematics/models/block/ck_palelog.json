@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ck/pale_log_top",
+    "up": "groidcinematics:block/ck/pale_log_top",
+    "north": "groidcinematics:block/ck/pale_log",
+    "east": "groidcinematics:block/ck/pale_log",
+    "south": "groidcinematics:block/ck/pale_log",
+    "west": "groidcinematics:block/ck/pale_log",
+    "particle": "groidcinematics:block/ck/pale_log_top"
+  },
+  "render_type": "solid"
+}

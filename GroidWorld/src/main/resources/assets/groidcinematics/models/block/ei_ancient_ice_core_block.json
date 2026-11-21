@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ei/ancienticecore",
+    "up": "groidcinematics:block/ei/ancienticecore",
+    "north": "groidcinematics:block/ei/ancienticecore",
+    "east": "groidcinematics:block/ei/ancienticecore",
+    "south": "groidcinematics:block/ei/ancienticecore",
+    "west": "groidcinematics:block/ei/ancienticecore",
+    "particle": "groidcinematics:block/ei/ancienticecore"
+  },
+  "render_type": "solid"
+}

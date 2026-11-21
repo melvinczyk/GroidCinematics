@@ -1,0 +1,75 @@
+package com.groid.cinematics.core.command;
+
+import com.groid.cinematics.GroidCinematics;
+import com.groid.cinematics.helvar.WorldEventCommands;
+import com.groid.cinematics.wisp.WispOpCommands;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * {@code /groid} (operators): the mod's one root. Bare (or {@code config}) it opens the settings screen. Under it: {@code scene} (the engine's scene
+ * controls), {@code bosses}, {@code reset}, {@code moves}, {@code memory}/{@code delve}, {@code wisp}, the world events
+ * ({@link WorldEventCommands}), the Age of the Open Hand, and one branch per boss, added by its compat with {@link #branch}. docs/COMMANDS.md.
+ */
+@Mod.EventBusSubscriber(modid = GroidCinematics.MOD_ID)
+public final class CineCommand {
+    private static final List<Consumer<LiteralArgumentBuilder<CommandSourceStack>>> BOSSES = new ArrayList<>();
+
+    static {
+        BOSSES.add(BossReset::command);
+    }
+
+    private CineCommand() {}
+
+    /** A boss mod's compat adds its branch directly under {@code /groid}. */
+    public static void branch(Consumer<LiteralArgumentBuilder<CommandSourceStack>> b) {
+        BOSSES.add(b);
+    }
+
+    @SubscribeEvent
+    public static void onRegister(RegisterCommandsEvent event) {
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("groid").requires(s -> s.hasPermission(2)).executes(ctx -> {
+            ctx.getSource().sendSuccess(() -> Component.literal("/groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene (tab completes the rest)"), false);
+            return 1;
+        });
+        // the settings screen: /groid, /groid config
+        root.executes(ctx -> {
+            if (ctx.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
+                com.groid.cinematics.core.config.ConfigSync.open(p);
+                return 1;
+            }
+            ctx.getSource().sendSuccess(() -> Component.literal("/groid opens the settings screen for a player; /groid <boss>, age, altar, eye, fetching, regard, dawn, king, wisp, helvar, scene, moves, reset..."), false);
+            return 1;
+        });
+        root.then(Commands.literal("config").executes(ctx -> {
+            if (!(ctx.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) {
+                ctx.getSource().sendFailure(Component.literal("The settings screen is for a player"));
+                return 0;
+            }
+            com.groid.cinematics.core.config.ConfigSync.open(p);
+            return 1;
+        }));
+        // /groid scene list|stop|pause|resume|step|seek|view|debug: the engine's scene controls
+        root.then(com.groid.cine.command.SceneCommands.scene());
+        root.then(com.groid.cinematics.boss.BossCommands.build());
+        root.then(com.groid.cinematics.memory.MemoryCommands.build());
+        root.then(com.groid.cinematics.memory.MemoryCommands.delve());                 // /groid delve place|save <set>: the room editing workflow
+        for (var b : BOSSES) b.accept(root);                                  // /groid <boss> ...
+        root.then(WispOpCommands.build());
+        for (var child : WorldEventCommands.build()) root.then(child);       // regard, eye, fetching, dawn, king
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.age());
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.altar());
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.paimon());
+        root.then(com.groid.cinematics.openhand.OpenHandCommands.caravan());
+        event.getDispatcher().register(root);
+    }
+}

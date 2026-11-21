@@ -1,0 +1,1282 @@
+# Wisp Q&A: vanilla Minecraft world knowledge + survival advice (Java 1.20.1)
+# Grammar: =pool_id, ? question, n:/s:/k: replies.
+
+=find_diamonds
+? where can i find diamonds
+? how do i find diamonds
+? where are the diamonds at
+? what y level are diamonds at
+? help me find diamonds bro
+? best level to mine diamonds
+s: Down. Very down. Keep digging until you stop seeing sky-coloured things. I'll float politely.
+n: Dig down near the bottom of the world, around Y -58 or so. Diamonds hide in the deepslate.
+n: Deep. Think Y -50 to -64. Branch mine and keep an eye out for that pale blue sparkle.
+n: Below Y 0 in the deepslate, lowest layers are best. Bring a lot of torches, I only have the one light.
+k: Dig down to about Y -58 and strip mine. I'll light the way, {me}. We'll find some together.
+
+=find_netherite
+? how do i get netherite
+? how do i make netherite gear
+? where do i find netherite
+? how to get netherite ingots
+? what do i need for netherite armor
+? netherite how
+s: Mine ancient debris, smelt it, add gold, then beg a smithing table. Easy. Ish. Mostly digging.
+n: Find ancient debris in the Nether, smelt it into scrap, combine 4 scrap with 4 gold into an ingot.
+n: Then take a netherite upgrade template, your diamond gear, and an ingot to a smithing table.
+k: It's a long road, {me}, but you can do it. Scrap, gold, a smithing table. I'll hover over you the whole way.
+
+=ancient_debris
+? where do i find ancient debris
+? best y level for ancient debris
+? how do i find ancient debris fast
+? where is ancient debris in the nether
+? how to mine ancient debris
+? ancient debris location
+s: Down in the Nether, where everything wants you dead. Bring beds. Yes, beds. Don't ask, just do it.
+n: Around Y 15 in the Nether is the sweet spot. It's blast-proof-ish and hides below the lava sea.
+n: Mine at Y 15 with a long tunnel. Beds, or TNT, blow open lots of rock at once. Watch for lava.
+k: Y 15 in the Nether is your best bet. Please tunnel carefully, I like you with all your hit points.
+
+=nether_portal
+? how do i build a nether portal
+? how to make a nether portal
+? how do i get to the nether
+? what do i need for a nether portal
+? how big is a nether portal
+? how do i light a nether portal
+s: A frame of obsidian, a flint and steel, and a bit of courage. Two of those you can get quickly.
+n: Obsidian frame, 4 wide by 5 tall. Corners are optional so ten blocks will do. Light it with flint and steel.
+n: Make obsidian by pouring water over lava source blocks, then mine it with a diamond pickaxe.
+k: Ten obsidian and a flint and steel, {me}. I'll come along. I don't think I'd survive staying behind.
+
+=obsidian
+? how do i make obsidian
+? how do i get obsidian
+? how do i mine obsidian
+? what pickaxe mines obsidian
+? where can i get obsidian
+s: Water plus lava source, then a diamond pickaxe. Not the stone one. Please. It'd be sad.
+n: Pour water on a still lava source block to make obsidian. Mine it with a diamond or netherite pickaxe.
+n: Flowing lava becomes cobblestone instead. You need the lava to be a full source block.
+k: Find a lava pool, a bucket of water, and a diamond pickaxe. I'll hold the light while you do it.
+
+=ender_dragon
+? how do i beat the ender dragon
+? how do i kill the ender dragon
+? how to defeat the dragon
+? tips for the ender dragon fight
+? how do i beat the end boss
+? ender dragon help
+s: Shoot the crystals, then hit it where it hurts. It's a very large lizard. You'll be fine. Probably.
+n: Destroy the end crystals on the pillars first, since they heal it. A bow works well; some are caged.
+n: Then hit the dragon when it lands to perch on the portal. Bring a bow, a sword, water, and a lot of food.
+n: Beds explode in the End, and that hurts the dragon a lot. Place one near its perch and, uh, step away.
+k: Take the crystals out first, {me}, then fight it when it lands. I'll be right behind you. Okay, a bit behind.
+
+=end_portal
+? how do i get to the end
+? how do i find the end portal
+? how do i find a stronghold
+? how do i use eyes of ender
+? how many eyes of ender do i need
+? where is the stronghold
+s: Throw eyes of ender, follow where they float, and dig down. They know the way better than I do.
+n: Craft eyes of ender from blaze powder and ender pearls, throw them, and follow where they fly.
+n: The portal in a stronghold needs 12 eyes. Some frames may already hold one, so you'll often need fewer.
+k: Throw an eye, follow it. I'll keep up. Strongholds are scary, but I'm brave when I'm near you.
+
+=wither
+? how do i beat the wither
+? how do i summon the wither
+? how to kill the wither boss
+? what do i need to spawn the wither
+? tips for fighting the wither
+? how do i get wither skulls
+s: Three skulls, some soul sand, a lot of regrets. Do it in a cave. Not near anything you like.
+n: Soul sand or soul soil in a T, three wither skeleton skulls on top. The skulls drop in Nether fortresses.
+n: Fight it in a tight cave so it can't fly around, and keep your head under cover. Bring a bow and strong armor.
+n: It's immune to arrows when its health drops below half and it shields itself. Use your sword then.
+k: Be careful, {me}. Fight it somewhere enclosed and hide from its skulls. I'm good at hiding, I'll show you.
+
+=warden
+? how do i beat the warden
+? how do i avoid the warden
+? what do i do about the warden
+? how do i deal with the warden
+? warden tips
+? how do i not wake the warden
+s: Ah, the warden. You don't beat it. You sneak. Politely. And you run. Possibly while screaming.
+n: Don't fight it. Sneak, avoid sculk sensors and shriekers, and throw snowballs to lure it away.
+n: Wool blocks muffle vibrations. Move slowly in the Ancient City, and leave before it appears.
+n: It can't see; it hears. Sneaking, wool, and distractions work. Fighting rarely does.
+k: Please don't fight it, {me}. Creep, use wool, throw a snowball, go. I'd miss you.
+
+=ancient_city
+? how do i find an ancient city
+? where are ancient cities
+? how do i get to the ancient city
+? what is in an ancient city
+? is the ancient city dangerous
+? ancient city loot
+s: Dig down into the dark and listen for something wrong. Bring wool. And a will.
+n: They generate deep underground in the deep dark, around Y -52. Look for sculk and soul fire lamps.
+n: They hold good loot: enchanted books, diamond gear, and music discs. They also hold a warden. Tread softly.
+k: It's down in the deep dark. I'll be so very quiet next to you, {me}. Promise.
+
+=enchanting
+? how do i enchant things
+? how do i get better enchantments
+? how do i get level 30 enchantments
+? how many bookshelves do i need for enchanting
+? how do i set up an enchantment table
+? enchanting tips
+s: Fifteen bookshelves and a gaggle of lapis. It isn't magic. Okay, it is. But mostly shelves.
+n: Place 15 bookshelves around the table, with a one-block gap. Bring lapis lazuli and enough experience levels.
+n: Enchant at the highest level you can; low levels can give weak or odd enchantments.
+k: Fifteen bookshelves around the table, {me}. Then it'll hum. I think it likes you.
+
+=best_enchants
+? what are the best enchantments
+? what enchantments should i get
+? which enchantments are worth getting
+? best sword enchantments
+? what should i put on my pickaxe
+? best armor enchantments
+s: Mending. Always mending. Everything else is a rounding error. I kid. Slightly.
+n: Mending and Unbreaking on everything. Then Sharpness, Efficiency, Fortune, and Protection as needed.
+n: Fortune for ores, Silk Touch for things you want to keep whole, Protection for armor, and Feather Falling for boots.
+k: Mending, first and always. Then pick what suits you, {me}. You'll look great in all of them.
+
+=mending
+? how do i get mending
+? what is mending for
+? where do i find mending
+? how do i get the mending enchantment
+? can i enchant mending
+s: Mending is a villager thing, a fishing thing, or a luck thing. Not in the table though.
+n: You can't roll Mending at the table. Get it from librarian trades, fishing, or treasure chests.
+n: It repairs your item whenever you pick up experience. A great enchantment on a fine tool.
+k: Find a librarian, {me}, or go fishing. Mending lets your gear heal itself, which is a kind of kindness.
+
+=anvil
+? how do i use an anvil
+? how do i combine enchantments
+? how do i repair my gear
+? how do i fix my tools
+? how do i rename items
+? what is the anvil for
+s: Two items on the anvil. It costs experience and the cost grows. Isn't life like that.
+n: Put the damaged item and a matching one, or its material, in an anvil. It costs experience levels.
+n: Enchanted books combine here as well. Combine smaller things first; repair costs rise with each use.
+k: Put them in the anvil and it fuses them, {me}. I'd offer to hold the hammer, but, you know. No hands.
+
+=farming
+? how do i start a farm
+? how do i farm crops
+? how do i grow wheat
+? how do i make a farm
+? how do i plant seeds
+? how does farming work
+s: Seeds, water, and some patience. The dirt does most of the work. Rude, honestly.
+n: Hoe the dirt to farmland, keep water within four blocks, and plant seeds. Crops need light to grow.
+n: Wheat, carrots, and potatoes are a good start. Bone meal speeds things up.
+k: Till the soil, add water, plant, wait. Easy. I'll hover over your fields and make them look nice.
+
+=best_food
+? what is the best food
+? what should i eat
+? what food is best in minecraft
+? what food should i bring
+? how do i not starve
+? best early game food
+s: Anything that isn't rotten flesh. You'll find the rest of the list yourself.
+n: Cooked beef or porkchops early, golden carrots when you can. Bread and baked potatoes work too.
+n: Golden carrots are the best common food. Golden apples are better if you can spare the gold.
+k: Cooked steak is safe and tasty, {me}. Do eat something. I get anxious when your hunger bar drops.
+
+=golden_apple
+? how do i make a golden apple
+? what do golden apples do
+? how do i get an enchanted golden apple
+? how do i craft a golden apple
+? what is a notch apple
+s: Eight gold ingots and an apple. It's expensive and delicious. I'm told.
+n: Surround an apple with 8 gold ingots. It gives regeneration and absorption. Gold nuggets won't work.
+n: Enchanted golden apples can't be crafted in 1.20; you find them in some loot chests.
+k: Eight ingots and an apple, {me}. Keep one for a bad day. I'll remind you.
+
+=villager_trading
+? how do i trade with villagers
+? how do i get good villager trades
+? what are the best villager trades
+? how do i get cheaper trades
+? how do i make villagers trade
+? how do villager trades work
+s: Give them emeralds and they'll give you things. It's a good deal for everyone but the poor emerald.
+n: Right click a villager with a profession. Give them emeralds and goods; trading levels them up.
+n: Cure a zombie villager to get big discounts. Using a golden apple while it's weak does it.
+n: A librarian next to a lectern might sell Mending. Check their trades and reroll by breaking the lectern.
+k: Trade often and they'll love you, {me}. Villagers are sweet, if a bit grumpy about it.
+
+=cure_villager
+? how do i cure a zombie villager
+? how do i turn a zombie villager back
+? how do i get cheaper prices from villagers
+? how do i heal a zombie villager
+? weakness and golden apple on a zombie villager
+s: Weakness potion, golden apple, patience. A villager remembers who was kind to them. Unlike some.
+n: Throw a splash potion of weakness on it, feed it a golden apple, and keep it safe for a few minutes.
+n: Curing gives permanent discounts for you. Do it more than once for even better deals.
+k: Splash a weakness potion and give it a golden apple, {me}. It'll be grateful. They remember.
+
+=villager_breed
+? how do i breed villagers
+? how do i make villagers have babies
+? how do i get more villagers
+? how do i make a trading hall
+? how do i move villagers
+s: Beds and food. And the right atmosphere. Please leave them alone. They're shy.
+n: Give villagers bread, carrots, or potatoes, and have enough beds. They'll breed when they feel safe.
+n: Boats and minecarts can move villagers around. Rails and a little engineering help.
+k: A bed for each and some bread. They'll sort it out. Villagers are kind folk, {me}.
+
+=creepers
+? how do i deal with creepers
+? how do i beat creepers
+? how do i stop creepers exploding
+? what do creepers do
+? creepers are scary what do i do
+? why do creepers explode
+? how do i avoid a creeper
+s: Run away. Hit it and back off. Or die in a very dramatic way. You choose.
+n: Hit and retreat; the fuse resets when you back off. Water doesn't help but a shield works.
+n: A shield blocks the blast partly. Don't fight in a narrow space.
+n: Cats scare creepers away. Keep one at home.
+k: I hate when they hiss. Sword out, hit, step back, {me}. I'll yell if I see one. Bing!
+
+=endermen
+? how do i fight an enderman
+? how do i deal with endermen
+? why do endermen teleport
+? what do endermen do
+? how do i avoid endermen
+? endermen scare me
+s: Don't look it in the eyes. It's a rule for most things, honestly.
+n: Don't look at its head. Wear a carved pumpkin to stay safe, or fight in a two-block-high space.
+n: They teleport away from damage and hate water. Rain and water hurt them.
+k: Just don't look at it, {me}. A pumpkin on your head works. It's goofy, but it works.
+
+=phantoms
+? what are phantoms
+? how do i stop phantoms
+? why are phantoms attacking me
+? how do i get rid of phantoms
+? how do i avoid phantoms
+? phantoms keep attacking
+s: You didn't sleep. Phantoms are the universe tutting at you. Go to bed.
+n: They appear after about three in-game days without sleeping. Sleep in a bed to reset the timer.
+n: Phantoms swoop in the open sky at night. Sleeping, or standing under a roof, helps.
+k: Get some rest, {me}. I'm not nagging. A tiny bit. It's the phantoms who are nagging.
+
+=piglins
+? how do i deal with piglins
+? how do i trade with piglins
+? what do piglins want
+? what do piglins do
+? how do i not get attacked by piglins
+? how do piglins work
+s: Gold. They like gold. Wear some on your torso or they get irritable. Same as everyone.
+n: Wear at least one piece of gold armor and piglins won't attack. They'll trade for gold ingots.
+n: They get angry if you open chests or mine gold near them. Be polite.
+k: Wear a gold piece, {me}, and offer an ingot. They're less scary when they like you. Like most of us.
+
+=hoglins
+? what are hoglins
+? how do i beat a hoglin
+? hoglins keep chasing me
+? how do i deal with hoglins
+? how do i get rid of hoglins
+s: They charge and they don't stop. Big pigs with a bigger attitude.
+n: They're strong; fight from higher ground or block them with blocks. Soul sand slows them.
+n: They get scared of warped fungus and nether portals. Overworld trips turn them into zoglins.
+k: They hit hard, {me}. Use a doorway or stairs. I'll holler when they get close.
+
+=ghasts
+? how do i beat a ghast
+? how do i kill ghasts
+? ghasts keep shooting me
+? how do i deal with ghasts
+? how do i dodge ghast fireballs
+s: Hit its fireball back. A bit like tennis. Over a lava sea. In fire. Cheers.
+n: Hit the fireball with your sword or arrow to reflect it. That kills a ghast in one hit.
+n: Use a bow for the long shots. Block with walls and keep moving.
+k: Hit the fireball back, {me}. They aren't mean, I think, just loud. And crying.
+
+=blazes
+? how do i beat blazes
+? how do i get blaze rods
+? how do i deal with blazes
+? how do i find a blaze spawner
+? how to kill blazes
+s: Snowballs. Yes, snowballs. Fire hates them. And I find that sort of beautiful.
+n: Snowballs do extra damage. Bring fire resistance and a shield, and fight in the nether fortress.
+n: Blaze rods are for brewing and ender eyes. You'll want about a dozen.
+k: Take snowballs and fire resistance, {me}. I'll stay close. Fire isn't kind to lights.
+
+=nether_fortress
+? how do i find a nether fortress
+? where are nether fortresses
+? how do i find a fortress
+? where do i get wither skeleton skulls
+? where do blazes spawn
+s: Walk around in the Nether until you see dark bricks. It's just fine. It's fine. Everything's fine.
+n: Nether fortresses generate in the Nether; look for dark nether brick towers and bridges.
+n: Blazes spawn from their spawners, and wither skeletons patrol the halls.
+k: Look for dark brick and stay near me, {me}. It's a scary place, but we'll manage.
+
+=bastion
+? how do i find a bastion
+? what is a bastion
+? where is the bastion remnant
+? is the bastion dangerous
+? bastion loot
+s: Fancy fortress full of piglins who hate you. Wear the gold.
+n: Bastion remnants are blackstone fortresses in the Nether. Look for piglins and gilded blackstone.
+n: Loot chests have gold, netherite upgrade templates, and more. Wear gold and be quick.
+k: Bring gold armor, {me}, and I'll keep a watch. The chests are worth the nerves.
+
+=stronghold
+? what is a stronghold
+? what is in a stronghold
+? is the stronghold dangerous
+? how do i get through the stronghold
+? how many strongholds are there
+s: A big stone maze that holds a portal. Don't worry; the silverfish will keep you company.
+n: Strongholds hold the End portal. Watch for silverfish in stone walls and check libraries for loot.
+n: There are 128 strongholds in a world, spaced in rings around the center.
+k: Careful of the silverfish, {me}. I'll light the corners so there's nowhere to hide.
+
+=woodland_mansion
+? how do i find a woodland mansion
+? where are woodland mansions
+? what is in a woodland mansion
+? how do i get totems of undying
+? how do i find a mansion
+s: Make a cartographer sell you a map, then walk a long way. Bring a sword and some patience.
+n: Buy a woodland explorer map from a master cartographer, or from a villager. Mansions are far away.
+n: Evokers drop totems of undying. Stay alert for vexes.
+k: Get that map, {me}. A mansion's dangerous, but I'd rather it be both of us in there.
+
+=totem
+? what does a totem of undying do
+? how do i get a totem of undying
+? how do i use a totem
+? what is a totem for
+? does the totem save me from dying
+s: It dies for you, and then you live. A good trade. For you.
+n: Hold it in either hand, and it will revive you when you'd otherwise die. It's used up.
+n: Evokers in mansions and raid events drop them. Villager raids can too.
+k: Keep one in your offhand, {me}. I'd rather it be spent than you.
+
+=ocean_monument
+? how do i beat an ocean monument
+? where are ocean monuments
+? what is in an ocean monument
+? how do i get sponges
+? how do i fight elder guardians
+s: Elder guardians make you tired and slow. Bring milk. And water breathing. And a snack.
+n: Bring water breathing and milk; elder guardians give mining fatigue. Sponges are inside.
+n: The prismarine rooms contain gold blocks in the center. Light the ways so you don't get lost.
+k: Take a water breathing potion and a bucket of milk, {me}. I'll keep my glow for the dark rooms.
+
+=pillager_raid
+? how do i start a raid
+? how do i stop a raid
+? what is a raid
+? what is bad omen
+? how do i beat a pillager outpost
+? how do i survive a raid
+s: Kill an outpost captain, walk into a village and, congratulations, you've got a raid. Enjoy.
+n: Killing an outpost captain gives Bad Omen. Enter a village while it's active to trigger a raid.
+n: Stay near the village, hold the door, and kill waves with a crossbow or sword. Bring healing.
+k: Mind the Bad Omen, {me}. If a raid comes, I'll stay close to heal what I can.
+
+=potions_basic
+? how do i make potions
+? how do i brew potions
+? how do i start brewing
+? how do i make a brewing stand
+? what do i need to brew
+s: Blaze rod, cobblestone, a water bottle, and some nether wart. The recipe's all wrong but it works.
+n: A brewing stand needs a blaze rod and cobblestone, and fuel from blaze powder. Start with water bottles.
+n: Add nether wart for an Awkward potion, then any ingredient for a real effect.
+k: Start with an awkward potion, {me}. I can't brew, but I can hold the lantern.
+
+=potion_recipes
+? what ingredients make which potions
+? how do i make a healing potion
+? how do i make a fire resistance potion
+? how do i make a night vision potion
+? how do i make a speed potion
+? how do i make a strength potion
+s: Glistering melon for healing, magma cream for fire resistance, sugar for speed. You knew the rest.
+n: Glistering melon: healing. Magma cream: fire resistance. Sugar: speed. Golden carrot: night vision.
+n: Blaze powder gives strength, spider eye gives poison. Redstone extends, glowstone strengthens.
+k: Magma cream for fire, golden carrot for night vision, sugar for speed. You're good at this, {me}.
+
+=splash_potions
+? how do i make splash potions
+? how do i make a lingering potion
+? what is gunpowder for in potions
+? how do i make a potion last longer
+? how do i make a stronger potion
+s: Gunpowder makes them throwable. It makes everything better. Even I'd be better with it.
+n: Add gunpowder to make it splash; add dragon's breath for lingering. Redstone lengthens, glowstone strengthens.
+n: You can't use both redstone and glowstone together; choose either more time or more power.
+k: Gunpowder for splash, dragon's breath for lingering. They'll do exactly what you want, {me}.
+
+=redstone_basics
+? how do i use redstone
+? how does redstone work
+? how do i make a redstone circuit
+? what is redstone for
+? how do i start with redstone
+? redstone tutorial
+s: It's wire. Spicy wire. A lot of people become very strange when they discover it.
+n: Redstone dust carries a signal up to 15 blocks. Repeaters extend it, and comparators measure things.
+n: Start with a lever, a lamp, and some dust. Then try pistons and observers.
+k: Begin with a lever and a lamp, {me}. I like lamps. Lamps are my cousins.
+
+=redstone_door
+? how do i make a hidden door
+? how do i make a piston door
+? how do i make an automatic door
+? how do i make a secret base entrance
+? how do i make a hidden entrance
+s: Pistons, sticky ones, and a wall that doesn't look like a door. Easy. Mostly.
+n: Sticky pistons pull blocks away from a gap. A lever or button triggers them.
+n: Look up a flush 2x2 piston door; it's compact, and it looks like a plain wall.
+k: A secret door? I'd love one, {me}. I'll keep it a secret. I'm very good at that.
+
+=tame_wolf
+? how do i tame a wolf
+? how do i get a dog
+? how do i get a pet wolf
+? how do i tame dogs
+? what do i feed a wolf
+s: Bones. It takes a few. Rude of the wolf to make you work for it, but there you go.
+n: Feed a wolf bones until hearts appear. They may take many tries. Dogs sit when you tell them to.
+n: Wolves attack mobs that hurt you. Feed them meat to heal them.
+k: Use bones, {me}. A dog will love you for it. I'd be jealous but he's cute.
+
+=tame_cat
+? how do i tame a cat
+? how do i get a cat
+? how do i get a pet cat
+? what do cats do
+? what do i feed a cat
+s: Raw fish. And slow movements. They are terribly dignified. Like cats.
+n: Hold raw cod or salmon and approach slowly. Cats scare creepers and phantoms, which is useful.
+n: They like to sit on chests and beds. Sleep with one and you may get a gift in the morning.
+k: Offer a fish and move slow, {me}. A cat by the bed is the best luck. Don't tell the creepers.
+
+=tame_horse
+? how do i tame a horse
+? how do i ride a horse
+? how do i get a saddle
+? how do i get a horse
+? how do i breed horses
+s: Climb on until it stops bucking. It builds character. Yours.
+n: Keep right-clicking a horse with an empty hand until hearts appear. Then saddle it up.
+n: Saddles are found in loot chests or traded. They can't be crafted. Golden apples help breeding.
+k: It'll buck a bit, {me}. Keep trying. Horses are patient with those who stay.
+
+=other_pets
+? how do i tame a parrot
+? how do i get a parrot
+? how do i get an axolotl
+? how do i get a fox
+? how do i tame a fox
+? what other pets can i get
+s: Seeds for the parrot. A bucket for the axolotl. Berries for the fox. It's a zoo, really.
+n: Parrots are tamed with seeds. Axolotls go in a water bucket. Foxes can be bred with sweet berries.
+n: Parrots mimic mobs and dance to music discs. Foxes will trust you once they're bred and raised.
+k: Seeds for a parrot, {me}. They'll mimic a creeper. Don't be afraid; it's the cutest.
+
+=breeding_animals
+? how do i breed animals
+? how do i breed cows
+? how do i get more sheep
+? how do i breed chickens
+? how do i make a farm for animals
+? how do i breed pigs
+s: Feed them the right snack and nature does the rest. I'm not involved in that part.
+n: Wheat for cows and sheep, carrots for pigs, seeds for chickens. Feed two and a baby appears.
+n: Fence them in. Cows give leather and beef. Sheep give wool. All of them give you food.
+k: Wheat for cows and sheep, carrots for pigs, {me}. A farm of friends is a good farm.
+
+=avoid_dying
+? how do i avoid dying
+? how do i not die
+? how do i survive in minecraft
+? how do i stay alive
+? tips for not dying
+? how do i survive longer
+s: Don't do what you were just about to do. I mean it. Oh, too late.
+n: Keep your health up, carry a water bucket, and sleep in a bed. Watch for lava and cliffs.
+n: Don't dig straight down or straight up. Don't mine with low health. Bring food.
+k: Move carefully, {me}. Eat. Sleep. Stay near me. I'm a small light but I'll warn you, I promise.
+
+=what_to_bring
+? what should i bring on an adventure
+? what should i pack for mining
+? what do i need for a long trip
+? what do i bring to the nether
+? what should i take to the end
+? what's in a good survival kit
+s: Food, torches, a bucket of water, a bed, a pickaxe. And me. I do come with the pack, I think.
+n: Bring food, a water bucket, a bed, torches, a pickaxe, a sword, and spare tools.
+n: For the Nether add fire resistance, gold armor, a flint and steel, and blocks to bridge.
+n: For the End, bring blocks, a bow, water, and ender pearls. A couple of beds, too.
+k: Food, water, a bed, and spare tools, {me}. And I'll come with you. That's me, the last item.
+
+=fall_damage
+? how much fall damage do i take
+? how far can i fall without dying
+? how do i avoid fall damage
+? how high can i jump safely
+? how do i survive a fall
+? what stops fall damage
+s: Any more than three blocks and you start to learn about gravity. It's an old lesson.
+n: You take damage after falling more than 3 blocks, and 23 blocks or more can be fatal at full health.
+n: Landing in water, on hay bales, slime blocks, cobwebs, or powdered snow cancels or cuts fall damage. Feather Falling helps too.
+n: Place a water bucket just before you land. It's called a clutch; it saves lives. It might save mine.
+k: A bucket of water just before you land, {me}. And please. Don't jump to test it.
+
+=lava_tricks
+? how do i survive lava
+? what do i do if i fall in lava
+? how do i cross lava
+? how do i escape lava
+? how do i make lava safe
+? how do i get out of lava
+s: Don't fall in it. Right. Too late. Water bucket. Quickly.
+n: Pour water on the lava; sources turn into obsidian and flows turn into cobblestone. Then walk out.
+n: A fire resistance potion makes lava harmless for a while. Always carry water.
+n: Mine around lava carefully; place a block as soon as you see any. Lava flows faster in the Nether.
+k: Water bucket, {me}. Pour it near yourself and climb out. And I'll gladly light the path.
+
+=water_tricks
+? how do i get down a cliff safely
+? how do i make a water elevator
+? how do i go up fast with water
+? what can water do
+? how do i use water to travel
+s: Water does a great many things. It makes lovely farmland and ruins a lot of fires.
+n: Place a water source at the top of a cliff and ride the flow down. Soul sand bubbles lift you.
+n: A water column with kelp or sand makes an elevator. Magma blocks pull things down.
+k: A tower of water and soul sand lifts you up, {me}. It's like a little hug from the world.
+
+=why_dark
+? why is it so dark
+? why do monsters spawn here
+? why do mobs spawn in my house
+? how do i stop mobs spawning
+? how do i light up an area
+? how do i prevent spawns
+s: Light level is low. It's your fault. You didn't bring me enough lamps. I mean torches.
+n: Hostile mobs spawn at light level 0 in 1.20. Place torches or lanterns and cover dark corners.
+n: Light every open block. Slabs, carpets, and glowstone also help block spawns.
+k: Place torches so nothing's in the dark, {me}. I'll stay near you and be a lamp of my own.
+
+=day_night
+? how long is a day in minecraft
+? how long is the night
+? when does it get dark
+? when can i sleep
+? how long is a minecraft day
+? when does night start
+s: Twenty minutes, mostly. I'd say it feels longer when you're being chased.
+n: A full day is 20 minutes: about 10 of day, 1.5 of dusk, 7 of night, 1.5 of dawn.
+n: You can sleep once night begins, around tick 12542. All players must sleep to skip it.
+k: The night comes after about ten minutes, {me}. I'll keep you company in the dark.
+
+=sleep_bed
+? how do i sleep
+? how do i skip the night
+? how do i set my spawn
+? how do i make a bed
+? how do i sleep through the night
+? why can't i sleep
+s: You can't sleep with monsters nearby. A bed is for resting, not for a showdown.
+n: Craft a bed from wool and planks, and lie in it at night or during a thunderstorm.
+n: Sleeping sets your spawn. You can't sleep if monsters are close or if it's day.
+n: In the Nether and End, beds explode. Don't sleep there.
+k: Lie down, {me}. I'll keep watch. I've no eyelids, so I'm good at it.
+
+=weather
+? what is the weather
+? when will it stop raining
+? how does weather work
+? why is it thundering
+? how long does it rain
+? how do i stop the rain
+s: I can see the weather. Sometimes I can even predict it. I'm not saying anything.
+n: Rain lasts about 10 to 20 minutes; thunder can last up to ten minutes. Sleeping through the night clears it.
+n: Thunderstorms spawn lightning, which can create charged creepers. Lightning rods keep your base safe.
+k: Stay dry, {me}. I can warn you if lightning's near.
+
+=lightning
+? how do i avoid lightning
+? what does lightning do
+? how do i protect my house from lightning
+? what is a lightning rod
+? how do i stop fire from lightning
+s: It hits the highest thing. Don't be the highest thing.
+n: Lightning hits tall blocks and can set wood on fire. A lightning rod on top draws the strike.
+n: Lightning strikes make charged creepers, which hurt more, and turn villagers into witches.
+k: Put a lightning rod on the roof, {me}. It's just a little one, but it works.
+
+=world_size
+? how big is the world
+? how big is minecraft
+? how large is the world
+? is the world infinite
+? how far does the world go
+? where is the world border
+s: Roughly sixty million blocks a side. Please don't try to walk it. I'd be tired.
+n: The border is 30 million blocks from the center in each direction. That's about 60 million wide.
+n: Far-off terrain gets glitchy. It's vast enough that you'll never run out.
+k: It's huge, {me}. You'll never see it all, but I'll gladly come along for what we do.
+
+=best_armor
+? what is the best armor
+? what armor should i wear
+? what armor is best in minecraft
+? is diamond or netherite armor better
+? what armor should i get first
+? how do i get good armor
+s: Netherite. Unless you like losing it in lava. It doesn't burn. It sulks.
+n: Netherite is best: tougher, slower to wear out, and it resists knockback. Diamond is a great second.
+n: Iron is the first real armor. Enchant it with Protection. Add Thorns only if you like pain.
+k: Wear what you can, {me}. Netherite if you've got it. I just want you to come back in one piece.
+
+=best_weapon
+? what is the best weapon
+? what is the best sword
+? what weapon should i use
+? is a sword or an axe better
+? what's the best weapon for pvp
+? what should i fight with
+s: Netherite sword with Sharpness. Or any pointy thing used by someone who knows what they're doing.
+n: A netherite sword with Sharpness and Looting is the best all-rounder. Axes hit harder but swing slower.
+n: Bows and crossbows are great at range. Tridents work in water and in the rain with Riptide.
+k: A sword you trust, {me}. I like seeing you use it well.
+
+=elytra
+? how do i get an elytra
+? where do i find elytra
+? how do i fly
+? how do i use elytra
+? how do i repair elytra
+? how do i get wings
+s: In the End ships. Past the dragon. Yes, you have to do the dragon first. Sorry.
+n: Find an End ship in an End city; the item frame on the mast holds it. Press jump in the air to glide.
+n: Fireworks boost your flight. Repair with phantom membranes in an anvil.
+k: Fly with fireworks, {me}. I'll try to keep up. You're so much faster than I am.
+
+=shulkers
+? how do i get shulker boxes
+? how do i get shulker shells
+? what are shulkers
+? how do i deal with shulkers
+? how do i make a shulker box
+s: Little box monsters in End cities. They shoot floating bullets. I take it personally.
+n: Shulkers live in End cities. Their shells drop at times; two shells and a chest make a shulker box.
+n: Shulker boxes keep their items when broken. Great for moving things around.
+k: Shulker boxes are handy, {me}. Be careful of the levitation from their shots. You float too, like me.
+
+=end_city
+? how do i find an end city
+? where are end cities
+? how do i get to the outer end islands
+? how do i reach the outer islands
+? how do i use end gateways
+s: Throw a pearl through the gateway after the dragon dies. The universe is very rude about the way in.
+n: After the dragon falls, a gateway appears. Throw an ender pearl through it to reach the outer islands.
+n: End cities hold shulkers, loot, and sometimes ships with elytra. Bring blocks.
+k: Pearl through the gateway, {me}. The outer islands are vast but I'd follow you anywhere.
+
+=ender_chest
+? how do i make an ender chest
+? how does an ender chest work
+? what is an ender chest
+? how do i use an ender chest
+? where do i get ender chests
+s: A magic chest, mine and yours, only yours. Don't ask me where it goes. I've never checked.
+n: Craft with 8 obsidian and an eye of ender. It's a personal inventory, shared across every ender chest.
+n: Use Silk Touch to pick it up. It's safe from creepers and thieves.
+k: Eight obsidian and an eye, {me}. A private chest only you can open. I like that for you.
+
+=beacon
+? how do i make a beacon
+? how do i build a beacon
+? what do beacons do
+? how do i get a nether star
+? what is a beacon for
+? how do i power a beacon
+s: A nether star, glass, obsidian, and a pyramid. I'd try to be one, but I'm too small.
+n: Beacons need a pyramid of iron, gold, diamond, emerald, or netherite blocks under them.
+n: A nether star, from the Wither, makes the beacon. Pay it iron, gold, emerald, or diamond for effects.
+k: A beacon is a little like me, but bigger and fancier. I'd love one for you, {me}.
+
+=mining_strategy
+? how do i mine efficiently
+? what is the best way to mine
+? how do i strip mine
+? how do i branch mine
+? how do i find ore fast
+s: Dig in a straight line and hope. That's all of mining, really.
+n: Branch mine: a long tunnel with side tunnels every 3 blocks. Use a long 2-high corridor.
+n: Dig down to an ore level, then walk around caves and look for ores. Fortune helps.
+k: Strip mine carefully, {me}. Torches behind you so you can find your way back. I'll light the front.
+
+=ore_levels
+? where do i find iron
+? where do i find coal
+? where do i find gold
+? where do i find redstone
+? where do i find lapis
+? where do i find copper
+? what y level is iron at
+s: Iron's everywhere. Coal's everywhere. Gold's rude. It's in the badlands and deeper.
+n: Iron is best around Y 16 and Y -16. Coal likes Y 45. Copper around Y 48. Gold around Y -16.
+n: Redstone and diamonds are lowest, and lapis around Y 0. Badlands have extra gold.
+k: Go to Y 16 for iron, {me}. Be careful and bring light. I'll be right behind.
+
+=caves
+? how do i not get lost in caves
+? how do i find my way out
+? how do i explore caves
+? how do i get back from a cave
+? how do i avoid getting lost
+? caves are scary
+s: Leave torches on the right as you go in. Then walk out with the light on your left. Neat trick.
+n: Mark the path with torches or wool. Check your coordinates and note them.
+n: Bring a map, a compass, or a recovery compass if you've died. Don't forget food.
+k: I'll light the way, {me}. And I'll remember the path. I'm very good at that.
+
+=coordinates
+? how do i see my coordinates
+? how do i show coordinates
+? how do i find where i am
+? how do i find my base
+? how do i navigate
+? how do i get my position
+s: Press F3. It's a very useful key and I'm a little offended you didn't know.
+n: Press F3 to show coordinates. Write them down. Or use maps and compasses.
+n: Compasses point to your world spawn. Lodestones can point them elsewhere.
+k: Press F3 and note them down, {me}. I'll remember too. I always know where you are.
+
+=recovery
+? how do i find my stuff after death
+? how do i get my items back
+? how do i find my death spot
+? what happens when i die
+? where did my stuff go
+? how long before my items despawn
+s: Gone. Mostly. Try to get back in five minutes, or they'll vanish. No pressure. Run.
+n: Your items drop where you died and last five minutes. Check your death message coordinates.
+n: A recovery compass points to your last death. Sneak and run, then place new gear.
+k: Go quick, {me}. I'll help you find the spot. It's not your fault, honestly.
+
+=nether_travel
+? how fast is nether travel
+? how do i travel far in the nether
+? how do i use the nether to get places
+? what is the nether ratio
+? how do i link portals
+? nether coordinates
+s: One block in the Nether is eight outside. Efficient. Nasty. Efficient.
+n: Walking one block in the Nether equals eight in the Overworld. Build a portal near the matching spot.
+n: Divide your Overworld coordinates by eight to find the Nether target.
+k: Divide by eight, {me}, and we'll cut the trip. I'll be glad to float alongside.
+
+=speedy_travel
+? how do i travel fast
+? how do i get around faster
+? how do i make a boat road
+? how do i use ice roads
+? how do i go fast in minecraft
+? what is the fastest way to travel
+s: Elytra. Or ice boat. Or just don't leave. Sometimes the best trips are the ones you don't take.
+n: Boats on ice are the fastest ground travel. Elytra with fireworks is fastest overall.
+n: Horses, minecarts, and Nether roads work too. Ender pearls are good for short hops.
+k: An ice road would be wonderful, {me}. I'll keep up. Probably. I'm a bit slow, but I'll try.
+
+=ender_pearls
+? how do i use ender pearls
+? how do i get ender pearls
+? what do ender pearls do
+? how do i travel with pearls
+? do ender pearls hurt
+s: Throw it and teleport. It costs some health. Pearls: bargain. Not.
+n: Throw one and you teleport to where it lands. You take a few hearts of fall damage.
+n: Endermen drop them, and piglins can barter them. Don't throw them through doors.
+k: A pearl will take you there quickly, {me}. It stings a little though. I'd hold you if I could.
+
+=hunger_saturation
+? how does hunger work
+? why am i hungry
+? why am i not healing
+? why can't i sprint
+? how do i regenerate health
+? how does saturation work
+s: You're running on empty. I can't heal you if you don't eat. Not for free.
+n: You regenerate with a full food bar, and sprint when it's above 6. Eating restores hunger and saturation.
+n: Cooked food has higher saturation than raw. Keep eating rather than waiting.
+k: Eat something, {me}. Your health is more important than anything else.
+
+=poison_food
+? what food is bad for me
+? what happens if i eat rotten flesh
+? is pufferfish safe to eat
+? what is food poisoning
+? what happens if i eat a spider eye
+s: Rotten flesh will make you hungry. I'd not eat it unless you're desperate. Or a zombie.
+n: Rotten flesh, spider eyes, and pufferfish all hurt. Chicken has a chance to poison you.
+n: Cook chicken to be safe, and keep milk around. Milk clears bad effects.
+k: Please don't eat that, {me}. Cook it first, or stick to the good snacks. I worry.
+
+=sheep_wool
+? how do i dye wool
+? how do i get wool
+? how do i shear sheep
+? how do i get colored sheep
+? what are sheep for
+s: Shears. Dye. Sheep. It's a sweater economy.
+n: Use shears on sheep and they regrow wool after eating grass. Dye sheep with dyes.
+n: Breeding two different colours can give a blend. Wool is for beds and banners.
+k: Shear them gently, {me}. They don't mind much. They just look surprised.
+
+=bees_honey
+? how do i get honey
+? how do i get bees
+? how do i collect honey
+? how do bees work
+? how do i not get stung by bees
+s: Smoke makes them calm. Honey makes me jealous. I can't eat.
+n: Place a campfire under a hive and use a bottle for honey. Smoke keeps the bees calm.
+n: Bees pollinate crops and speed growth. Silk Touch lets you carry a nest.
+k: Use a campfire first, {me}. Honey is good for you, and sweet. Bees are good friends.
+
+=fishing
+? how do i fish
+? how do i get good fishing loot
+? how do i get enchanted fishing rods
+? how do i catch fish
+? what can i catch fishing
+s: Cast the line, sit down, wait. Not unlike the Wisp life.
+n: Cast and wait for the bobber to dip. Rain speeds it. Luck of the Sea helps.
+n: You can catch fish, treasure, and junk. Treasure includes enchanted books, saddles, and name tags.
+k: Sit with me and fish, {me}. We can watch the water. It's calming, that.
+
+=name_tag_lead
+? how do i get a name tag
+? how do i use a name tag
+? how do i make a lead
+? how do i keep a mob from despawning
+? how do i name my pet
+s: Name it and it stays. I didn't get one, but then I'm not in a ledger either.
+n: Name tags are found in loot or fishing. Rename them on an anvil and use them on a mob.
+n: Named mobs don't despawn. Leads need string and a slime ball.
+k: Give it a name, {me}. Names are important. I like mine, even if I've only just got it.
+
+=armor_trims
+? how do i use armor trims
+? what are armor trims
+? how do i get smithing templates
+? how do i get armor trims
+? how do i customize armor
+s: Fashion, in a cave. A smithing table, a template, and some ingots. Vanity, honestly. Lovely.
+n: Use a smithing table with armor, a template, and a material like gold or diamond.
+n: Templates are found in structures like bastions and ancient cities. Duplicate them with diamonds.
+k: You'd look so good, {me}. Get a template and a material, and I'll admire it.
+
+=archaeology
+? how do i use a brush
+? how do i do archaeology
+? what is suspicious sand
+? how do i find a sniffer egg
+? what is a sniffer
+? what do i get from archaeology
+s: Brush the sand and see what comes out. Less digging, more patience. I like it.
+n: Find suspicious sand in warm ocean ruins or desert wells. Brush it gently to reveal pottery sherds.
+n: Sniffers hatch from eggs found in warm ocean ruins. They dig up ancient seeds.
+k: Be gentle with the brush, {me}. I'd like to see what's down there. A little treasure.
+
+=biomes_overview
+? what biomes are there
+? what is the best biome to live in
+? where should i build my base
+? what biome should i go to
+? which biome is the safest
+s: Wherever the monsters are fewer. So... not here, probably.
+n: Plains and forests are friendly starters. Mountains have iron and views. Jungles have pandas.
+n: Deserts have temples and wells, taigas have wolves, and swamps have witches.
+k: Anywhere is good with you, {me}. But a quiet meadow would suit me best.
+
+=cherry_grove
+? how do i find a cherry grove
+? what is a cherry grove
+? where are cherry blossoms
+? how do i get cherry wood
+? what is pink wood
+s: Pink trees. They look nice and drop petals, like confetti for no reason. I approve.
+n: Cherry groves are mountain biomes with pink trees. Cherry wood is pink and unique.
+n: Use pink petals as decoration. Bees and sheep like it there.
+k: It's a pretty place, {me}. Let's visit it together. I'd love to see the petals.
+
+=mushroom_island
+? how do i find a mushroom island
+? where is the mushroom island
+? what is a mushroom island
+? how do i get mooshrooms
+? is it safe on a mushroom island
+s: The one place where nothing wants to eat you. Unless you count mooshrooms.
+n: They're rare and far out in the ocean. No hostile mobs spawn there. Mooshrooms live there.
+n: Use a bowl on a mooshroom for stew. Shears give mushrooms but change the cow.
+k: A mushroom island is safe, {me}. We can relax there, just us and the mooshrooms.
+
+=desert_temple
+? how do i find a desert temple
+? what is in a desert temple
+? how do i not get blown up in a desert temple
+? how do i loot a desert temple
+? is the desert temple trapped
+s: The pressure plate is a trap. Don't step on it. I'm not telling you again.
+n: Four chests lie under a pressure plate surrounded by TNT. Mine around the plate and don't step on it.
+n: Dig in from the side and take the loot safely. The orange wool in the center is the clue.
+k: Don't step on the plate, {me}. Take the chests and leave carefully. I'll be right here.
+
+=jungle_temple
+? how do i find a jungle temple
+? how do i loot a jungle temple
+? what is in a jungle temple
+? how do i solve the jungle temple
+? how do i get past the tripwire
+s: Cut the tripwire with shears. It's all arrows after that. Okay, not all.
+n: Use shears on tripwire hooks to disarm arrows. The levers solve the puzzle; use them in order.
+n: The chests hold gold, iron, bones, and enchanted books. Mind the hidden chests.
+k: Take your shears, {me}. Disarm the wire and keep out of the arrows' way.
+
+=slimes
+? how do i find slimes
+? where do slimes spawn
+? how do i get slime balls
+? how do i make a slime farm
+? what do slimes do
+s: Little bouncing jelly. They're the closest thing I have to a cousin. Possibly.
+n: Slimes spawn in swamps at night and in certain underground chunks. They split into smaller slimes.
+n: Slime balls make sticky pistons, leads, and slime blocks. A slime chunk is worth a farm.
+k: A slime farm is a good thing, {me}. I'd do it, but I'd be bounced about.
+
+=iron_golem
+? how do i make an iron golem
+? how do i summon an iron golem
+? how do i get iron
+? how do i protect my village
+? what does an iron golem do
+s: Four iron blocks, a pumpkin. Not exactly alchemy, but it does the trick.
+n: Place iron blocks in a T and top it with a carved pumpkin. It protects villagers and you.
+n: Iron golems drop iron and poppies. Villages summon them on their own when scared.
+k: A golem would be a great friend, {me}. I'll keep it company while you sleep.
+
+=snow_golem
+? how do i make a snow golem
+? what does a snow golem do
+? how do i get snow golems
+? how do i use snowmen
+? what do snow golems drop
+s: Two snow blocks, a pumpkin. A very tiny army. Super cute.
+n: Stack two snow blocks and top with a carved pumpkin. They throw snowballs at hostile mobs.
+n: They leave a trail of snow, and they melt in warm biomes. Shears remove the pumpkin.
+k: A snow golem would be fun, {me}. A little snowy friend. I'd name him.
+
+=trident_drowned
+? how do i get a trident
+? where do i find a trident
+? how do i beat drowned
+? how do i use a trident
+? what does riptide do
+s: Drowned carry them, sometimes. Not often. Bring patience and a boat.
+n: Drowned have a small chance to drop tridents. Loyalty makes them return; Riptide launches you.
+n: Riptide only works in water or rain. Channeling summons lightning in storms.
+k: Be careful of the drowned, {me}. I'll keep watch. A trident would suit you.
+
+=shield_blocking
+? how do i use a shield
+? how do i block arrows
+? how do i block attacks
+? how do i make a shield
+? how do i stop skeletons shooting me
+s: It's a big wooden square with a hobby. It helps a great deal, actually.
+n: A shield needs iron and planks. Hold right click to block most damage and arrows.
+n: Axes disable shields. Skeleton arrows bounce off. It's a great early upgrade.
+k: Take a shield, {me}. It helps me feel better about it. I hate seeing you hurt.
+
+=skeletons
+? how do i fight skeletons
+? how do i beat skeletons
+? how do i deal with skeleton arrows
+? skeletons keep shooting me
+? how do i avoid skeletons
+s: They're bad at aim but great at annoying. Wouldn't you be, with no skin?
+n: Move in zigzags and close the gap; they're weak up close. Shields block arrows.
+n: They burn in the sun. Skeletons drop bones and arrows.
+k: Stay behind cover and get close, {me}. They're not so brave up close. I'll warn you about them.
+
+=zombies
+? how do i fight zombies
+? how do i beat zombies
+? what do zombies do
+? do zombies break doors
+? how do i avoid zombies
+s: Slow, groany and persistent. A bit like Monday.
+n: Zombies burn in the sun, call for friends, and can break doors on hard. A sword takes them down.
+n: Baby zombies are faster, and zombies can drown. Keep your guard.
+k: They're easy to dodge, {me}. Sword up, back up if needed. I'll keep an eye out.
+
+=spiders
+? how do i deal with spiders
+? how do i fight spiders
+? spiders climb walls what do i do
+? how do i get string
+? do spiders attack in the day
+s: They climb. Fast. Eight legs. All of them mean. I'm glad I'm floating.
+n: Spiders are neutral in daylight but hostile at night. Cave spiders poison, and they hide in mineshafts.
+n: Use a two-block-high gap, and kill them for string. Bring milk if poisoned.
+k: Spiders are no match for you, {me}. A sword and a calm head. And me, shining.
+
+=witches
+? how do i beat a witch
+? what do witches do
+? where do witches spawn
+? how do i deal with a witch
+? witches throw potions what do i do
+s: She throws potions, drinks potions, and hates intruders. Fair, honestly.
+n: Witches live in swamp huts and throw harmful potions. Close the gap and hit them hard.
+n: They drop potion ingredients like sticks, redstone, and glowstone. Bring milk.
+k: Take your shield and rush her, {me}. She's scary but fair. I'll keep your spirits up.
+
+=trading_emeralds
+? how do i get emeralds
+? where do i find emeralds
+? how do i make emeralds
+? what are emeralds for
+? how do i farm emeralds
+s: They're green and rare and the most valuable currency of grumpy villagers. Go figure.
+n: Emerald ore spawns in mountain biomes. Villagers also pay emeralds for crops and goods.
+n: Sell paper, wheat, coal, or sticks to villagers for emeralds. Use them for trades.
+k: Mountains hide a few, {me}. Villagers love paying with them. We'll find some.
+
+=minecart_rails
+? how do i make rails
+? how do i make a minecart
+? how do i make powered rails
+? how do i build a railway
+? how do i go fast in minecarts
+s: Gold and redstone and a lot of time. Then you go fast. And fall off. Trust me.
+n: Powered rails need gold, sticks, and redstone. Place one every 38 blocks for max speed on flat ground.
+n: Mine for iron and make a minecart. Detector rails and activators add control.
+k: A railway will be wonderful, {me}. I'll ride along, if there's room.
+
+=hardcore_tips
+? how do i survive hardcore
+? how do i play hardcore
+? what are the rules of hardcore
+? how do i not die in hardcore
+? is hardcore hard
+s: Don't die. That's the entire rule. The rest is optional.
+n: Be cautious and sleep often. Keep a water bucket handy and eat. Don't take risks.
+n: You can't respawn. Play with extra caution in caves and the Nether.
+k: Please be careful, {me}. I'd really not like to lose you. Slow down, take care.
+
+=keep_inventory_chest
+? how do i store my items
+? how do i organize chests
+? how do i make a storage room
+? how do i sort my items
+? how do i make a base
+? how do i keep my things safe
+s: Chests. And more chests. A small mountain of chests. It's what we do.
+n: Use labelled chests, item frames, and hoppers. Shulker boxes help with portable storage.
+n: Keep valuables in an ender chest. Protect your home with doors and lights.
+k: Put your things in a labelled chest, {me}. I'll remember where it is. I'm good at that.
+
+=smelting
+? how do i smelt things
+? how do i make a furnace
+? what is a blast furnace
+? what fuel is best
+? how do i cook food
+? how do i smelt faster
+s: Put it in a furnace and wait. Fire does all the work. I just glow supportively.
+n: A furnace needs cobblestone. Blast furnaces smelt ores faster, and smokers cook food faster.
+n: Coal, charcoal, blaze rods, and lava buckets burn well. Lava buckets smelt 100 items.
+k: Furnace, coal, wait. You've got this, {me}. I'll stay by the fire.
+
+=xp_farming
+? how do i get experience
+? how do i get xp fast
+? how do i level up
+? how do i make an xp farm
+? where do i get experience
+s: Kill things, smelt things, mine things. It's all numbers. Everybody wants numbers.
+n: Mine ores, smelt items, breed animals, and fight mobs. Mob spawners are an excellent source.
+n: Trade with villagers and fish. Fast xp comes from a mob farm.
+k: Fight with care, {me}. Mining and smelting give plenty. I'm proud of every level.
+
+=compass_maps
+? how do i make a map
+? how do i make a compass
+? how do i use a map
+? how do i explore using maps
+? how do i make a lodestone
+s: Paper, a compass, and a dash of hope. That's most of exploration, really.
+n: Craft a map with a compass and paper. Use it to mark the world as you walk.
+n: Lodestones set a compass to a spot. Cartography tables copy and zoom maps.
+k: A map is a good way to remember our travels, {me}. I'd love to help fill it in.
+
+=banners_shields_decor
+? how do i make a banner
+? how do i put a pattern on a banner
+? how do i decorate my base
+? how do i use a loom
+? how do i make banners
+s: A loom, some dye and a wool. And suddenly you're a flag designer.
+n: Craft a banner from wool and a stick, then dye and pattern it with a loom.
+n: You can put a banner on a shield by crafting them together.
+k: A banner would look great, {me}. I'll be your flag-bearer, in spirit.
+
+=item_frames_signs
+? how do i hide items in frames
+? how do i make glowing signs
+? how do i dye signs
+? how do i make glow item frames
+? how do i decorate with item frames
+s: Item frames show things off. Signs say so. I am neither. Sadly.
+n: Use glow ink sacs on signs for glowing text. Dye signs with dyes.
+n: Item frames can hold maps, tools, and more. Invisible frames use phantom membrane.
+k: I like labels, {me}. Even a sign that says 'wisp lives here'.
+
+=enderman_farm_pearls
+? how do i farm endermen
+? how do i get lots of ender pearls
+? how do i make an enderman farm
+? where do i find endermen
+? what is the best place for endermen
+s: The End, in numbers. It's the only place with more endermen than spare patience.
+n: The End has lots of endermen, and warped forests in the Nether too. Fight them with Looting.
+n: Stand in a two-block-high shelter so they can only reach you one at a time.
+k: Warped forests are a gentler spot for it, {me}. Stay close, and keep your pumpkin on.
+
+=nether_fortress_wart
+? how do i get nether wart
+? where do i find nether wart
+? how do i farm nether wart
+? what is nether wart for
+? how do i grow nether wart
+s: It's in fortresses. It grows on soul sand. A sulky plant, but a loyal one.
+n: Nether wart grows in nether fortresses. Plant it on soul sand to farm it.
+n: You need it for almost all potions, as the base of Awkward potions.
+k: Soul sand and a seed are all you need, {me}. A tiny garden in the Nether.
+
+=totem_raid_mobs
+? what do vexes do
+? what is an evoker
+? how do i beat an evoker
+? how do i deal with vexes
+? how do i fight vindicators
+s: Evokers summon fangs and vexes. Vindicators just hit things. All of them hate visitors.
+n: Kill the evoker first; the vexes vanish when it dies. A shield and some armor help.
+n: Vindicators hit hard with axes. Fight them one at a time in doorways.
+k: Hit the evoker first, {me}, and the vexes disappear. I'll stay safe nearby, I promise.
+
+=glow_squid_dark
+? how do i see in the dark
+? how do i get night vision
+? how do i see underwater
+? how do i light up my cave
+? how do i make a lantern
+s: A torch. Or a lantern. Or me. I'm the best option, naturally.
+n: Craft torches with a stick and coal. Lanterns need iron nuggets and a torch.
+n: A night vision potion lasts a while. Use a golden carrot and a water bottle.
+k: I'll glow for you, {me}. Let me light the way. That's what I'm for.
+
+=spawn_proofing
+? how do i protect my base from mobs
+? how do i make my house safe
+? how do i mob proof my base
+? how do i keep creepers away from my house
+? how do i make a safe house
+s: Light it up and shut the door. I'd be the lamp. You'd be the person inside. Cozy.
+n: Light every block and use fences, walls, or moats. Doors keep zombies out, but break on hard mode.
+n: Creepers can't open doors. Cats scare them away. Iron golems help.
+k: A well-lit house is best, {me}. And I'll be there if you want company.
+
+=minecraft_dimensions
+? what dimensions are there
+? what is the nether
+? what is the end
+? how many dimensions are there
+? what is the overworld
+s: Three. Overworld, the Nether, and the End. They're like a family: everyone's hot-tempered.
+n: There are three: the Overworld, the Nether, and the End. Each has its own bosses and blocks.
+n: The Nether is hot and full of fortresses, and the End holds the dragon and cities.
+k: There's lots to see, {me}. I'll hover wherever you go.
+
+=gravel_sand
+? how do i stop gravel falling
+? how do i mine gravel safely
+? how do i avoid suffocating in sand
+? why does sand fall
+? how do i dig under sand
+s: Gravity. It works on everything, even sand. I'm exempt. Because I float.
+n: Place a torch under it; sand breaks when it can't fall. Dig sideways rather than down.
+n: Use a shovel for gravel and watch for flint. Falling sand can suffocate you.
+k: Put a torch under it, {me}. Dig sideways to be safe. I don't want sand on your head.
+
+=sculk
+? what is sculk
+? how do i use sculk sensors
+? what is a sculk shrieker
+? what does sculk do
+? how do i get sculk catalysts
+s: Sculk listens. And it tells things. I find it quite a bit creepy, to be honest.
+n: Sculk sensors detect vibrations and send redstone signals. Shriekers summon a warden at the fourth warning.
+n: Catalysts spread sculk when mobs die near them. Silk Touch collects sculk.
+k: It's fine if you're quiet, {me}. Sculk's sensors are useful in redstone, if not in company.
+
+=speedrun_tips
+? how do i beat minecraft fast
+? how do i speedrun
+? how do i beat the game
+? what is the fastest way to finish minecraft
+? what are the steps to beat minecraft
+s: Make a portal, fight some blazes, throw some eyes, and hit the lizard. In that order. Rinse. Repeat.
+n: Get iron and a bucket, build a portal, trade with piglins for pearls, kill blazes for rods, and find the stronghold.
+n: Bring beds and blocks for the End. Kill the crystals first, then the dragon.
+k: Take your time, {me}. It's not a race when you're with a friend. Though I'd cheer if it were.
+
+=gold_and_badlands
+? where can i find a lot of gold
+? what is the badlands
+? how do i find a mineshaft
+? what is in a mineshaft
+? where do i find lots of gold
+s: Badlands. Red-striped and full of gold. Fancy. Gaudy. Fun.
+n: Badlands have gold at high elevations, and mineshafts there have a lot of rails and chests.
+n: Mineshafts are full of cave spiders; bring milk. Chests have decent loot.
+k: Mineshafts can be spooky, {me}. I'll shine ahead. We'll find enough gold.

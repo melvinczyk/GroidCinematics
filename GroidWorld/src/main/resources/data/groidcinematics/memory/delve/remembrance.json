@@ -1,0 +1,377 @@
+{
+ "_comment": "Permanent unlocks bought with Points on the Unlocks screen. The ids are read in Delve and Build: keep them.",
+ "unlocks": [
+  {
+   "id": "old_coin",
+   "name": "Old Coin",
+   "path": "Coin",
+   "cost": 30,
+   "desc": "Start with 20 Fragments",
+   "icon": "reforge_yellow_big1"
+  },
+  {
+   "id": "cartographer",
+   "name": "Long Route",
+   "path": "Boons",
+   "cost": 40,
+   "desc": "Long route always offered",
+   "icon": "scroll1"
+  },
+  {
+   "id": "first_gift",
+   "name": "Starting Boon",
+   "path": "Start",
+   "cost": 60,
+   "desc": "Start with a boon",
+   "icon": "mail"
+  },
+  {
+   "id": "second_wind",
+   "name": "Second Wind",
+   "path": "Survive",
+   "cost": 80,
+   "desc": "Survive one death",
+   "icon": "arkane_domains:ankh_cross"
+  },
+  {
+   "id": "purse",
+   "name": "Bigger Purse",
+   "path": "Coin",
+   "cost": 90,
+   "needs": "old_coin",
+   "desc": "Start with 40 more",
+   "icon": "golden_ring"
+  },
+  {
+   "id": "legend",
+   "name": "Legendary Boons",
+   "path": "Legend",
+   "cost": 100,
+   "desc": "Legendary boons appear",
+   "icon": "mythic_key1"
+  },
+  {
+   "id": "keen_draft",
+   "name": "No Commons",
+   "path": "Boons",
+   "cost": 120,
+   "needs": "cartographer",
+   "desc": "No common boons",
+   "icon": "opposing_force:dicer_lens"
+  },
+  {
+   "id": "mended_mind",
+   "name": "Rest Shield",
+   "path": "Survive",
+   "cost": 140,
+   "needs": "second_wind",
+   "desc": "Rests give a shield",
+   "icon": "wood"
+  },
+  {
+   "id": "favour",
+   "name": "Free Reroll",
+   "path": "Coin",
+   "cost": 150,
+   "needs": "purse",
+   "desc": "1 free reroll a floor",
+   "icon": "normal_ring"
+  },
+  {
+   "id": "armoury_key",
+   "name": "Starting Gear",
+   "path": "Start",
+   "cost": 160,
+   "needs": "first_gift",
+   "desc": "Start with a gear pick",
+   "icon": "iron_key1"
+  },
+  {
+   "id": "codex",
+   "name": "Double Boons",
+   "path": "Boons",
+   "cost": 200,
+   "needs": "keen_draft",
+   "desc": "Two-family boons appear",
+   "icon": "letter_stack"
+  },
+  {
+   "id": "fallen",
+   "name": "Rule-Breaking Boons",
+   "path": "Legend",
+   "cost": 250,
+   "needs": "legend",
+   "desc": "Rule-breaking boons appear",
+   "icon": "dungeonnowloading:skull_of_chaos"
+  },
+  {
+   "id": "class_ranger",
+   "name": "Ranger",
+   "path": "Class",
+   "cost": 70,
+   "desc": "Bow, 5th hit bursts, faster",
+   "icon": "twisted_wood"
+  },
+  {
+   "id": "class_berserker",
+   "name": "Berserker",
+   "path": "Class",
+   "cost": 90,
+   "desc": "Axe, +30% when low, life steal",
+   "icon": "stump"
+  },
+  {
+   "id": "class_duelist",
+   "name": "Duelist",
+   "path": "Class",
+   "cost": 110,
+   "desc": "Crits often, crits give Speed",
+   "icon": "lapis_ring"
+  },
+  {
+   "id": "class_pyromancer",
+   "name": "Pyromancer",
+   "path": "Class",
+   "cost": 130,
+   "desc": "Hits burn, kills explode",
+   "icon": "fire_ring"
+  },
+  {
+   "id": "class_bulwark",
+   "name": "Bulwark",
+   "path": "Class",
+   "cost": 150,
+   "desc": "Heavy armor, kills shield, slow",
+   "icon": "stone_bricks"
+  },
+  {
+   "id": "relic_lore",
+   "name": "Rarer Boons",
+   "path": "Start",
+   "cost": 130,
+   "desc": "More rare boons",
+   "icon": "paper_stack"
+  },
+  {
+   "id": "oath_steel",
+   "name": "Steel",
+   "path": "Trade",
+   "cost": 120,
+   "desc": "+20% damage, no shop heal",
+   "icon": "stone_fragments"
+  },
+  {
+   "id": "oath_collector",
+   "name": "Collector",
+   "path": "Trade",
+   "cost": 150,
+   "desc": "Relic rooms, fewer boon cards",
+   "icon": "copper_ring"
+  },
+  {
+   "id": "oath_pathfinder",
+   "name": "Pathfinder",
+   "path": "Trade",
+   "cost": 120,
+   "desc": "+30% Fragments, -10% health",
+   "icon": "torn_scroll"
+  },
+  {
+   "id": "oath_ash",
+   "name": "Ash",
+   "path": "Trade",
+   "cost": 160,
+   "desc": "Kills heal, no regen",
+   "icon": "fire_key1"
+  },
+  {
+   "id": "oath_tempest",
+   "name": "Tempest",
+   "path": "Trade",
+   "cost": 180,
+   "desc": "+25% attack speed, take +15%",
+   "icon": "reforge_blue_big3"
+  },
+  {
+   "id": "class_stormcaller",
+   "name": "Stormcaller",
+   "path": "Class",
+   "cost": 120,
+   "desc": "Shock on hit, shocked foes take more",
+   "icon": "reforge_purple_big1"
+  },
+  {
+   "id": "class_gambler",
+   "name": "Gambler",
+   "path": "Class",
+   "cost": 100,
+   "desc": "Big crits and Fragments",
+   "icon": "emerald_ring"
+  },
+  {
+   "id": "class_alchemist",
+   "name": "Alchemist",
+   "path": "Class",
+   "cost": 90,
+   "desc": "Consumables, healing +25%",
+   "icon": "diamond_ring"
+  },
+  {
+   "id": "curse_lore",
+   "name": "Curse Lore",
+   "path": "Boons",
+   "cost": 100,
+   "needs": "cartographer",
+   "desc": "Boons that feed on curses appear",
+   "icon": "sticks"
+  },
+  {
+   "id": "exorcist",
+   "name": "Exorcist",
+   "path": "Survive",
+   "cost": 110,
+   "needs": "second_wind",
+   "desc": "Rests lift two curses",
+   "icon": "reforge_red_small1"
+  },
+  {
+   "id": "class_summoner",
+   "name": "Summoner",
+   "path": "Class",
+   "cost": 130,
+   "desc": "Scrolls call allies; strong when surrounded",
+   "icon": "summonerscrolls:skeleton_summoner_scroll"
+  },
+  {
+   "id": "hardy_1",
+   "name": "Vitality I",
+   "path": "Vitality",
+   "cost": 40,
+   "desc": "+2 health (rank 1 of 4)",
+   "icon": "minecraft:golden_apple"
+  },
+  {
+   "id": "hardy_2",
+   "name": "Vitality II",
+   "path": "Vitality",
+   "cost": 80,
+   "desc": "+2 health (rank 2 of 4)",
+   "icon": "minecraft:golden_apple",
+   "needs": "hardy_1"
+  },
+  {
+   "id": "hardy_3",
+   "name": "Vitality III",
+   "path": "Vitality",
+   "cost": 140,
+   "desc": "+2 health (rank 3 of 4)",
+   "icon": "minecraft:golden_apple",
+   "needs": "hardy_2"
+  },
+  {
+   "id": "hardy_4",
+   "name": "Vitality IV",
+   "path": "Vitality",
+   "cost": 220,
+   "desc": "+2 health (rank 4 of 4)",
+   "icon": "minecraft:golden_apple",
+   "needs": "hardy_3"
+  },
+  {
+   "id": "edge_1",
+   "name": "Might I",
+   "path": "Might",
+   "cost": 50,
+   "desc": "+2% damage (rank 1 of 4)",
+   "icon": "minecraft:iron_sword"
+  },
+  {
+   "id": "edge_2",
+   "name": "Might II",
+   "path": "Might",
+   "cost": 100,
+   "desc": "+2% damage (rank 2 of 4)",
+   "icon": "minecraft:iron_sword",
+   "needs": "edge_1"
+  },
+  {
+   "id": "edge_3",
+   "name": "Might III",
+   "path": "Might",
+   "cost": 170,
+   "desc": "+2% damage (rank 3 of 4)",
+   "icon": "minecraft:iron_sword",
+   "needs": "edge_2"
+  },
+  {
+   "id": "edge_4",
+   "name": "Might IV",
+   "path": "Might",
+   "cost": 260,
+   "desc": "+2% damage (rank 4 of 4)",
+   "icon": "minecraft:iron_sword",
+   "needs": "edge_3"
+  },
+  {
+   "id": "swift_1",
+   "name": "Haste I",
+   "path": "Haste",
+   "cost": 40,
+   "desc": "+2% speed (rank 1 of 3)",
+   "icon": "minecraft:feather"
+  },
+  {
+   "id": "swift_2",
+   "name": "Haste II",
+   "path": "Haste",
+   "cost": 90,
+   "desc": "+2% speed (rank 2 of 3)",
+   "icon": "minecraft:feather",
+   "needs": "swift_1"
+  },
+  {
+   "id": "swift_3",
+   "name": "Haste III",
+   "path": "Haste",
+   "cost": 160,
+   "desc": "+2% speed (rank 3 of 3)",
+   "icon": "minecraft:feather",
+   "needs": "swift_2"
+  },
+  {
+   "id": "resolve_1",
+   "name": "Resolve I",
+   "path": "Armor",
+   "cost": 40,
+   "desc": "+1 armor (rank 1 of 4)",
+   "icon": "minecraft:iron_chestplate"
+  },
+  {
+   "id": "resolve_2",
+   "name": "Resolve II",
+   "path": "Armor",
+   "cost": 80,
+   "desc": "+1 armor (rank 2 of 4)",
+   "icon": "minecraft:iron_chestplate",
+   "needs": "resolve_1"
+  },
+  {
+   "id": "resolve_3",
+   "name": "Resolve III",
+   "path": "Armor",
+   "cost": 140,
+   "desc": "+1 armor (rank 3 of 4)",
+   "icon": "minecraft:iron_chestplate",
+   "needs": "resolve_2"
+  },
+  {
+   "id": "resolve_4",
+   "name": "Resolve IV",
+   "path": "Armor",
+   "cost": 220,
+   "desc": "+1 armor (rank 4 of 4)",
+   "icon": "minecraft:iron_chestplate",
+   "needs": "resolve_3"
+  }
+ ]
+}

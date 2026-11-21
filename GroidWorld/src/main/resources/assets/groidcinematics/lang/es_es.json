@@ -1,0 +1,17 @@
+{
+  "block.groidcinematics.minotaur_skull_trophy": "Trofeo de cráneo de minotauro",
+  "item.groidcinematics.minotaur_skull_trophy": "Trofeo de cráneo de minotauro",
+  "objective.groidcinematics.new": "OBJETIVO",
+  "objective.groidcinematics.enter_catacombs": "Entra en las catacumbas",
+  "objective.groidcinematics.enter_catacombs_hint": "Encuentra un camino bajo el laberinto",
+  "objective.groidcinematics.get_brazier_key": "Encuentra la llave del Brasero Maldito",
+  "objective.groidcinematics.get_brazier_key_hint": "Busca en las catacumbas la llave de la cámara sellada",
+  "objective.groidcinematics.defeat_brazier": "Derrota al Brasero Maldito",
+  "objective.groidcinematics.defeat_brazier_hint": "Usa la llave para entrar en su cámara",
+  "objective.groidcinematics.reach_arena_doors": "Llega a las puertas de la arena",
+  "objective.groidcinematics.reach_arena_doors_hint": "Lleva la llave del Minotauro a la entrada de la arena",
+  "objective.groidcinematics.defeat_dead_sun": "Derrota al Sol Muerto",
+  "objective.groidcinematics.defeat_dead_sun_hint": "Sobrevive a la arena y acaba con su campeón",
+  "objective.groidcinematics.open_omega_lock": "Abre la cerradura Omega",
+  "objective.groidcinematics.open_omega_lock_hint": "Usa la llave Omega para abrir el camino"
+}

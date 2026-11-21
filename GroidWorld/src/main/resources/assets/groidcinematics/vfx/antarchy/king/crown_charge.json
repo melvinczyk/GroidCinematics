@@ -1,0 +1,82 @@
+{
+ "layers": [
+  {
+   "tex": "glow",
+   "emit": {
+    "rate": 2
+   },
+   "dur": 40,
+   "shape": {
+    "type": "ring",
+    "r": 8
+   },
+   "offset": [
+    0,
+    8,
+    0
+   ],
+   "pull": 0.05,
+   "life": [
+    10,
+    16
+   ],
+   "size": [
+    0.6,
+    1.2
+   ],
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.4,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "local": true
+  },
+  {
+   "tex": "star4",
+   "emit": {
+    "rate": 1
+   },
+   "dur": 40,
+   "shape": {
+    "type": "ring",
+    "r": 6
+   },
+   "offset": [
+    0,
+    8,
+    0
+   ],
+   "swirl": 0.15,
+   "life": [
+    12,
+    20
+   ],
+   "size": [
+    0.4,
+    0.8
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "local": true
+  }
+ ]
+}

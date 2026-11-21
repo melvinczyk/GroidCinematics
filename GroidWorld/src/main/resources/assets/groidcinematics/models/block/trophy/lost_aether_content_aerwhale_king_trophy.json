@@ -1,0 +1,1 @@
+{"loader": "forge:obj", "model": "groidcinematics:models/block/trophy/lost_aether_content_aerwhale_king_trophy.obj", "flip_v": true, "automatic_culling": false, "shade_quads": true, "render_type": "minecraft:cutout", "textures": {"particle": "groidcinematics:block/trophy/lost_aether_content_aerwhale_king_trophy"}}

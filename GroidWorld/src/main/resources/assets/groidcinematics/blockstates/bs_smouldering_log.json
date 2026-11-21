@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "bestiary:block/smouldering_log"
+  },
+  "axis=x": {
+   "model": "bestiary:block/smouldering_log",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z": {
+   "model": "bestiary:block/smouldering_log",
+   "x": 90
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/froth_bank",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:antarchy_spit_bug",
+  "resident_pos": [
+    16,
+    5,
+    18
+  ]
+}

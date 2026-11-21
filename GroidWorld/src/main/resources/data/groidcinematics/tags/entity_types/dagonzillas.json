@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "benstitans:dagonzilla", "required": false},
+    {"id": "benstitans:dagonzillaevolved", "required": false}
+  ]
+}

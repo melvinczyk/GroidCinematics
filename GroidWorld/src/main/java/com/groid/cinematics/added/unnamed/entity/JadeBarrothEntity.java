@@ -1,0 +1,263 @@
+package com.groid.cinematics.added.unnamed.entity;
+
+import com.groid.cinematics.added.unnamed.UmCombat;
+import com.groid.cinematics.added.unnamed.UmEntities;
+import com.groid.cinematics.added.unnamed.procedures.JadeBarrothTickUpdateProcedure;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.Entity.RemovalReason;
+import net.minecraft.world.entity.SpawnPlacements.Type;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap.Types;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationController.State;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+public class JadeBarrothEntity extends Monster implements GeoEntity, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder {
+   public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(JadeBarrothEntity.class, EntityDataSerializers.BOOLEAN);
+   public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(JadeBarrothEntity.class, EntityDataSerializers.STRING);
+   public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(JadeBarrothEntity.class, EntityDataSerializers.STRING);
+   public static final EntityDataAccessor<Integer> DATA_chooseSkill = SynchedEntityData.defineId(JadeBarrothEntity.class, EntityDataSerializers.INT);
+   public static final EntityDataAccessor<Boolean> DATA_persecutionIsTrue = SynchedEntityData.defineId(JadeBarrothEntity.class, EntityDataSerializers.BOOLEAN);
+   public static final EntityDataAccessor<Boolean> DATA_sleep = SynchedEntityData.defineId(JadeBarrothEntity.class, EntityDataSerializers.BOOLEAN);
+   private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+   private boolean swinging;
+   private boolean lastloop;
+   private long lastSwing;
+   public String animationprocedure = "empty";
+   String prevAnim = "empty";
+
+   public JadeBarrothEntity(PlayMessages.SpawnEntity packet, Level world) {
+      this((EntityType)UmEntities.JADE_BARROTH.get(), world);
+   }
+
+   public JadeBarrothEntity(EntityType<JadeBarrothEntity> type, Level world) {
+      super(type, world);
+      this.moveControl = new com.groid.cinematics.added.beast.BeastMoveControl(this);   // GROID: it swings round, it does not snap
+      this.xpReward = 10;
+      this.setNoAi(false);
+      this.setMaxUpStep(2.0F);
+      this.setPersistenceRequired();
+   }
+
+   protected void defineSynchedData() {
+      super.defineSynchedData();
+      this.entityData.define(SHOOT, false);
+      this.entityData.define(ANIMATION, "undefined");
+      this.entityData.define(TEXTURE, "jade_barroth");
+      this.entityData.define(DATA_chooseSkill, 0);
+      this.entityData.define(DATA_persecutionIsTrue, false);
+      this.entityData.define(DATA_sleep, false);
+   }
+
+   public void setTexture(String texture) {
+      this.entityData.set(TEXTURE, texture);
+   }
+
+   public String getTexture() {
+      return (String)this.entityData.get(TEXTURE);
+   }
+
+   public Packet<ClientGamePacketListener> getAddEntityPacket() {
+      return NetworkHooks.getEntitySpawningPacket(this);
+   }
+
+   protected void registerGoals() {
+      super.registerGoals();
+      this.targetSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.player.Player.class, true, false));   // GROID: they only fought back once hit
+      this.goalSelector.addGoal(1, new com.groid.cinematics.added.beast.BeastEngageGoal(this, 1.2D, false) {
+         protected double getAttackReachSqr(LivingEntity entity) {
+            return 9.0D;
+         }
+      });
+      this.goalSelector.addGoal(2, new RandomStrollGoal(this, 0.7D));
+      this.targetSelector.addGoal(3, (new HurtByTargetGoal(this, new Class[0])).setAlertOthers(new Class[0]));
+      this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+   }
+
+   public MobType getMobType() {
+      return MobType.UNDEFINED;
+   }
+
+   public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+      return false;
+   }
+
+   public SoundEvent getAmbientSound() {
+      return (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:um_entity.barroth.living"));
+   }
+
+   public SoundEvent getHurtSound(DamageSource ds) {
+      return (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:um_entity.barroth.hit"));
+   }
+
+   public SoundEvent getDeathSound() {
+      return (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("groidcinematics:um_entity.barroth.die"));
+   }
+
+   public void addAdditionalSaveData(CompoundTag compound) {
+      super.addAdditionalSaveData(compound);
+      compound.putString("Texture", this.getTexture());
+      compound.putInt("DatachooseSkill", this.entityData.get(DATA_chooseSkill));
+      compound.putBoolean("DatapersecutionIsTrue", this.entityData.get(DATA_persecutionIsTrue));
+      compound.putBoolean("Datasleep", this.entityData.get(DATA_sleep));
+   }
+
+   public void readAdditionalSaveData(CompoundTag compound) {
+      super.readAdditionalSaveData(compound);
+      if (compound.contains("Texture")) {
+         this.setTexture(compound.getString("Texture"));
+      }
+
+      if (compound.contains("DatachooseSkill")) {
+         this.entityData.set(DATA_chooseSkill, compound.getInt("DatachooseSkill"));
+      }
+
+      if (compound.contains("DatapersecutionIsTrue")) {
+         this.entityData.set(DATA_persecutionIsTrue, compound.getBoolean("DatapersecutionIsTrue"));
+      }
+
+      if (compound.contains("Datasleep")) {
+         this.entityData.set(DATA_sleep, compound.getBoolean("Datasleep"));
+      }
+
+   }
+
+   public void baseTick() {
+      super.baseTick();
+      JadeBarrothTickUpdateProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
+      this.refreshDimensions();
+   }
+
+   public EntityDimensions getDimensions(Pose p_33597_) {
+      return super.getDimensions(p_33597_).scale(1.1F);
+   }
+
+   public static void init() {
+      SpawnPlacements.register((EntityType)UmEntities.JADE_BARROTH.get(), Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, (entityType, world, reason, pos, random) -> world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && Mob.checkMobSpawnRules(entityType, world, reason, pos, random));
+   }
+
+   public static AttributeSupplier.Builder createAttributes() {
+      AttributeSupplier.Builder builder = Mob.createMobAttributes();
+      builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3D);
+      builder = builder.add(Attributes.MAX_HEALTH, 950.0D);
+      builder = builder.add(Attributes.ARMOR, 20.0D);
+      builder = builder.add(Attributes.ATTACK_DAMAGE, 23.0D);
+      builder = builder.add(Attributes.FOLLOW_RANGE, 32.0D);
+      builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
+      return builder.add(Attributes.ATTACK_KNOCKBACK, 0.86D);
+   }
+
+   private PlayState movementPredicate(AnimationState event) {
+      return com.groid.cinematics.added.beast.BeastGait.movement(this, event);   // GROID: idle, walk or run by its real speed (BeastGait)
+   }
+
+   private PlayState procedurePredicate(AnimationState event) {
+      if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == State.STOPPED || !this.animationprocedure.equals(this.prevAnim) && !this.animationprocedure.equals("empty")) {
+         if (!this.animationprocedure.equals(this.prevAnim)) {
+            event.getController().forceAnimationReset();
+         }
+
+         event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
+         if (event.getController().getAnimationState() == State.STOPPED) {
+            this.animationprocedure = "empty";
+            event.getController().forceAnimationReset();
+         }
+      } else if (this.animationprocedure.equals("empty")) {
+         this.prevAnim = "empty";
+         return PlayState.STOP;
+      }
+
+      this.prevAnim = this.animationprocedure;
+      return PlayState.CONTINUE;
+   }
+
+   protected void tickDeath() {
+      ++this.deathTime;
+      if (this.deathTime == com.groid.cinematics.added.beast.Hunt.deathTicks(this, 20)) {
+         this.remove(RemovalReason.KILLED);
+         this.dropExperience();
+      }
+
+   }
+
+   public String getSyncedAnimation() {
+      return (String)this.entityData.get(ANIMATION);
+   }
+
+   public void setAnimation(String animation) {
+      this.entityData.set(ANIMATION, animation);
+   }
+
+   public void registerControllers(AnimatableManager.ControllerRegistrar data) {
+      data.add(new AnimationController[]{com.groid.cinematics.added.beast.BeastAnim.Body.of(this, null)});   // GROID 0.250: the action (BeastAnim); its movement is a blend space (BeastPose)
+   }
+
+   public AnimatableInstanceCache getAnimatableInstanceCache() {
+      return this.cache;
+   }
+
+   // GROID: hit zones on the model's own bones, weak and armored (added/beast/BeastParts)
+   private final com.groid.cinematics.added.beast.BeastParts groidParts = com.groid.cinematics.added.beast.BeastParts.of(this);
+
+   public com.groid.cinematics.added.beast.BeastParts groid$parts() {
+      return this.groidParts;
+   }
+
+   @Override
+   public boolean isMultipartEntity() {
+      return this.groidParts != null;
+   }
+
+   @Override
+   public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+      return this.groidParts == null ? null : this.groidParts.parts();
+   }
+
+   @Override
+   public void setId(int id) {
+      super.setId(id);
+      if (this.groidParts != null) this.groidParts.setIds(id);
+   }
+
+   @Override
+   public boolean isPickable() {
+      return this.groidParts == null && super.isPickable();   // the zones take the hits
+   }
+
+   @Override
+   public boolean isPushable() {
+      return false;   // GROID: a giant: it pushes players out of its box, a player does not shove it (it slid)
+   }
+}

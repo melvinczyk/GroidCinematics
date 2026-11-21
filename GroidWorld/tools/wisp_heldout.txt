@@ -1,0 +1,119 @@
+# Held-out wordings for the Wisp's ear (not copied into the phrasebook): INTENT<TAB>sentence. Measures how well it reads sentences it was not written for.
+# java ... WispSense <config/groidcinematics_brain> tools/wisp_heldout.txt
+COLOR	can you be a nice shade of purple
+COLOR	paint yourself red
+COLOR	i think green would suit you
+COLOR	what if you were orange
+COLOR	try being yellow for a bit
+COLOR	could you glow a bit more purple
+COLOR	dye yourself black
+COLOR	how would you look in white
+FETCH	can you go get me some coal
+FETCH	i could use a few torches
+FETCH	hand me my diamonds
+FETCH	yoink me some iron
+HOME	how do i get back to where i sleep
+HOME	which way to my bed from here
+GRAVE	where did i drop all my stuff when i died
+GRAVE	take me to where i croaked
+TIME	is it getting dark soon
+TIME	how much daylight is left
+WEATHER	is it gonna rain
+WEATHER	is a storm coming
+THREATS	is anything trying to kill me
+THREATS	am i about to get jumped
+STATS	how many hearts do i have left
+WHEREAMI	what are my coords
+WHEREAMI	which biome is this
+GO_AWAY	go float somewhere else for a while
+GO_AWAY	give me some room
+SILENCE	can you be quiet for a while
+SILENCE	stop yapping
+COME	get over here
+COME	come to me
+STAY	hang tight here
+JOKE	say something funny
+JOKE	make me laugh
+HELLO	good afternoon
+THANKS	you're a real one
+THANKS	big thanks
+STASH	put all my junk in the chests
+STASH	empty my inventory into storage
+HELP	what are you able to do
+HELP	what can i ask you
+LOCATE	any villages around here
+LOCATE	is there a fortress nearby
+COLOR	switch up your colour to green
+COLOR	go full red mode
+COLOR	i want a yellow wisp
+COLOR	could you look more orange
+COLOR	you should be white
+FETCH	go grab that sword over there
+FETCH	pick up that stuff for me
+FETCH	fetch me a stack of cobble
+FETCH	can i get some arrows
+HOME	take me home
+HOME	where's my house again
+GRAVE	i lost all my gear where is it
+GRAVE	i just died where are my items
+TIME	what time of day is it
+TIME	is it night yet
+WEATHER	what's the weather like
+THREATS	anything dangerous around
+THREATS	are there any mobs coming for me
+STATS	am i about to die
+STATS	how's my hunger
+STATS	check my health
+WHEREAMI	where the heck am i
+WHEREAMI	what dimension am i in
+GO_AWAY	leave me be for now
+GO_AWAY	go away for a bit
+SILENCE	please stop talking so much
+SILENCE	less chatter please
+SILENCE	keep it down
+COME	come back
+COME	where are you, come here
+STAY	stay put
+STAY	don't go anywhere
+JOKE	tell me a joke
+JOKE	got any jokes
+HELLO	hey there little guy
+HELLO	morning
+THANKS	thanks buddy you rock
+THANKS	nice work
+STASH	go store my things
+STASH	dump my inventory
+HELP	what do you do
+HELP	how do i use you
+LOCATE	find me a village
+LOCATE	where's the closest ancient city
+STOP	stop what you're doing
+STOP	cancel that
+PAUSE	stop picking stuff up
+PAUSE	quit grabbing my loot
+RESUME	you can start picking things up again
+WHO	who are you
+WHO	what are you exactly
+HOWRU	how are you doing
+HOWRU	you good?
+INSULT	you're so useless
+SORRY	my bad wisp
+WAYPOINT_SET	remember this spot
+WAYPOINT_SET	save this place as my mine
+TRICK	do a trick
+TRICK	show me something cool
+PHOTO	take a picture
+FEEL	you are the reason i keep playing
+FEEL	i appreciate you being here with me
+FEEL	today honestly sucked
+FEEL	my grandma passed away last week
+FEEL	i got a new puppy today
+FEEL	you are honestly my favourite thing about this server
+FEEL	i feel like nobody cares about me
+FEEL	i am so proud of what i built
+SORT	can you clean up my backpack
+SORT	my chest is such a mess please fix it
+KNOW	what loot do creepers give
+KNOW	where can i find blazes
+TELL	people call me nicky
+RECALL	do you still know my name

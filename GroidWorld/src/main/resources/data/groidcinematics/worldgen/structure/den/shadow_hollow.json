@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:dark_forest"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/shadow_hollow",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:m3h_nargacuga",
+  "resident_pos": [
+    24,
+    4,
+    30
+  ]
+}

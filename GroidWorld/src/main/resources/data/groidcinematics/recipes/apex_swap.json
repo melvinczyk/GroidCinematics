@@ -1,0 +1,7 @@
+{
+  "conditions": [
+    {"type": "forge:mod_loaded", "modid": "geckolib"},
+    {"type": "forge:mod_loaded", "modid": "apotheosis"}
+  ],
+  "type": "groidcinematics:apex_swap"
+}

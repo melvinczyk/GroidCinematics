@@ -1,0 +1,1 @@
+{"textures":{"8":"groidcinematics:cinder/aj_rig/clock/gear_1"},"elements":[{"from":[3.78125,3.78125,6.31249],"to":[12.21875,12.21875,6.31249],"rotation":{"angle":0,"axis":"y","origin":[8,8,8]},"faces":{"north":{"uv":[16,16,0,0],"texture":"#8"},"south":{"uv":[16.18064516129032,0,0,16.18064516129032],"texture":"#8"}}}],"display":{"head":{"rotation":[0,180,0]}}}

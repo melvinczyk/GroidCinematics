@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_turtle_egg",
+ "textures": {
+  "all": "bestiary:block/ash_hen_nest_0",
+  "particle": "bestiary:block/ash_hen_nest_0"
+ }
+}

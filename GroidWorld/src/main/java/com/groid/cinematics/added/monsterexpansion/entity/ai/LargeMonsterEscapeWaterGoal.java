@@ -1,0 +1,67 @@
+package com.groid.cinematics.added.monsterexpansion.entity.ai;
+
+import java.util.EnumSet;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.Goal.Flag;
+import net.minecraft.world.entity.ai.util.LandRandomPos;
+import net.minecraft.world.phys.Vec3;
+import com.groid.cinematics.added.monsterexpansion.entity.custom.AbstractLargeMonster;
+
+public class LargeMonsterEscapeWaterGoal extends Goal {
+   private final PathfinderMob mob;
+   private final double speedModifier;
+   private Vec3 targetPos;
+
+   public LargeMonsterEscapeWaterGoal(PathfinderMob mob, double speedModifier) {
+      this.mob = mob;
+      this.speedModifier = speedModifier;
+      this.setFlags(EnumSet.of(Flag.MOVE));
+   }
+
+   public boolean canUse() {
+      if (!this.mob.isInWater()) {
+         return false;
+      } else if (this.mob.getTarget() != null) {
+         return false;
+      } else {
+         PathfinderMob var2 = this.mob;
+         if (var2 instanceof AbstractLargeMonster) {
+            AbstractLargeMonster<?, ?> largeMonster = (AbstractLargeMonster)var2;
+            if (largeMonster.isAttacking()) {
+               return false;
+            }
+         }
+
+         Vec3 pos = LandRandomPos.getPos(this.mob, 20, 10);
+         if (pos == null) {
+            return false;
+         } else {
+            this.targetPos = pos;
+            return true;
+         }
+      }
+   }
+
+   public boolean canContinueToUse() {
+      if (!this.mob.isInWater()) {
+         return false;
+      } else if (this.mob.getTarget() != null) {
+         return false;
+      } else {
+         PathfinderMob var2 = this.mob;
+         if (var2 instanceof AbstractLargeMonster) {
+            AbstractLargeMonster<?, ?> largeMonster = (AbstractLargeMonster)var2;
+            if (largeMonster.isAttacking()) {
+               return false;
+            }
+         }
+
+         return !this.mob.getNavigation().isDone();
+      }
+   }
+
+   public void start() {
+      this.mob.getNavigation().moveTo(this.targetPos.x, this.targetPos.y, this.targetPos.z, this.speedModifier);
+   }
+}

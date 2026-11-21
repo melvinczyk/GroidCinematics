@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "groidcinematics:m3h_arzuros",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_yian_kut_ku",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_khezu",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_malfestio",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_tetsucabra",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_blangonga",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_uragaan",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_nargacuga",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_deep_sea_somnacanth",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_rhenokaika",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_zamtrios",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_plesioth",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_barioth",
+      "required": false
+    },
+    {
+      "id": "groidcinematics:m3h_basarios",
+      "required": false
+    }
+  ]
+}

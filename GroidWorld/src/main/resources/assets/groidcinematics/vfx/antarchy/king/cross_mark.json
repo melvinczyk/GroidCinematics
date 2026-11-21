@@ -1,0 +1,67 @@
+{
+ "layers": [
+  {
+   "tex": "rune",
+   "emit": {
+    "burst": 14
+   },
+   "shape": {
+    "type": "line",
+    "len": 14
+   },
+   "orient": "flat",
+   "offset": [
+    0,
+    0.08,
+    0
+   ],
+   "life": 18,
+   "size": 1.0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.9
+    ],
+    [
+     1,
+     0.6
+    ]
+   ],
+   "bright": 1.3
+  },
+  {
+   "tex": "glow",
+   "emit": {
+    "burst": 8
+   },
+   "shape": {
+    "type": "line",
+    "len": 14
+   },
+   "orient": "flat",
+   "offset": [
+    0,
+    0.06,
+    0
+   ],
+   "life": 18,
+   "size": 2.0,
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.7
+    ]
+   ]
+  }
+ ]
+}

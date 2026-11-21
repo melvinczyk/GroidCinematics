@@ -1,0 +1,5 @@
+Lu's More Bosses and Mobs 1.3.0 (Forge 1.20.1) by That LucaTube and JorginhoAMM (MCreator, All Rights Reserved).
+Ported into Groid World (com.groid.cinematics.added.morebosses; assets under geo/, animations/, textures/ in an mb/ folder, ids groidcinematics:mb_*).
+PERMISSION: the author's permission must be recorded here before this ships (the owner of the Groid Pack to record the date): NOT YET RECORDED.
+Ported: the Copper Monstrosity, its Wind Burst, and the Oil Engineer and Oil Drop it calls. Not ported: the rest of the mod, items (so its shockwave
+no longer spares players wearing Monstrous Footwear, holding the Copper Glove or carrying the Wave Generator), its boss bar and anti-DPS handlers.

@@ -1,0 +1,96 @@
+{
+  "name": "groidcinematics:archaion/ancient_keep",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/map_room",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/ancient_library",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/storage_room",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/water_room",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/room_down",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/room_up",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/sentinel_barracks",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/sentinel_crossroad",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/tram_station",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "groidcinematics:archaion/ancient_keep/tram_station_2",
+        "processors": "groidcinematics:archaion/ancient_keep/ancient_keep_decay",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

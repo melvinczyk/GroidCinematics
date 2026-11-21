@@ -1,0 +1,3409 @@
+{
+ "thunder": {
+  "sounds": [
+   "bestiary:thunder_1",
+   "bestiary:thunder_2",
+   "bestiary:thunder_3"
+  ]
+ },
+ "crackle": {
+  "sounds": [
+   "bestiary:crackle_1",
+   "bestiary:crackle_2",
+   "bestiary:crackle_3"
+  ]
+ },
+ "charge_up": {
+  "sounds": [
+   "bestiary:charge_up"
+  ]
+ },
+ "antler_break": {
+  "sounds": [
+   "bestiary:antler_break"
+  ]
+ },
+ "groan": {
+  "sounds": [
+   "bestiary:groan_1",
+   "bestiary:groan_2"
+  ]
+ },
+ "hurt": {
+  "sounds": [
+   "bestiary:hurt_1",
+   "bestiary:hurt_2"
+  ]
+ },
+ "death": {
+  "sounds": [
+   "bestiary:death"
+  ]
+ },
+ "stomp": {
+  "sounds": [
+   "bestiary:stomp"
+  ]
+ },
+ "step": {
+  "sounds": [
+   "bestiary:step_1",
+   "bestiary:step_2",
+   "bestiary:step_3"
+  ]
+ },
+ "whoosh": {
+  "sounds": [
+   "bestiary:whoosh"
+  ]
+ },
+ "snort": {
+  "sounds": [
+   "bestiary:snort_1",
+   "bestiary:snort_2"
+  ]
+ },
+ "zap": {
+  "sounds": [
+   "bestiary:zap_1",
+   "bestiary:zap_2",
+   "bestiary:zap_3",
+   "bestiary:zap_4"
+  ]
+ },
+ "spark": {
+  "sounds": [
+   "bestiary:spark_1",
+   "bestiary:spark_2",
+   "bestiary:spark_3"
+  ]
+ },
+ "spear_form": {
+  "sounds": [
+   "bestiary:spear_form"
+  ]
+ },
+ "spear_launch": {
+  "sounds": [
+   "bestiary:spear_launch_1",
+   "bestiary:spear_launch_2"
+  ]
+ },
+ "spear_burst": {
+  "sounds": [
+   "bestiary:spear_burst_1",
+   "bestiary:spear_burst_2"
+  ]
+ },
+ "ambient": {
+  "sounds": [
+   "bestiary:ambient_1",
+   "bestiary:ambient_2",
+   "bestiary:ambient_3"
+  ]
+ },
+ "beast.maw_roar": {
+  "sounds": [
+   "bestiary:maw_roar1",
+   "bestiary:maw_roar2"
+  ]
+ },
+ "beast.maw_burrow": {
+  "sounds": [
+   "bestiary:maw_burrow1",
+   "bestiary:maw_burrow2"
+  ]
+ },
+ "beast.maw_breach": {
+  "sounds": [
+   "bestiary:maw_breach1",
+   "bestiary:maw_breach2"
+  ]
+ },
+ "beast.maw_spit": {
+  "sounds": [
+   "bestiary:maw_spit1",
+   "bestiary:maw_spit2"
+  ]
+ },
+ "beast.maw_slam": {
+  "sounds": [
+   "bestiary:maw_slam1",
+   "bestiary:maw_slam2"
+  ]
+ },
+ "beast.maw_thrash": {
+  "sounds": [
+   "bestiary:maw_thrash1",
+   "bestiary:maw_thrash2"
+  ]
+ },
+ "beast.maw_suck": {
+  "sounds": [
+   "bestiary:maw_suck1",
+   "bestiary:maw_suck2"
+  ]
+ },
+ "beast.drake_roar": {
+  "sounds": [
+   "bestiary:drake_roar1",
+   "bestiary:drake_roar2"
+  ]
+ },
+ "beast.drake_flap": {
+  "sounds": [
+   "bestiary:drake_flap1",
+   "bestiary:drake_flap2"
+  ]
+ },
+ "beast.drake_breath": {
+  "sounds": [
+   "bestiary:drake_breath1",
+   "bestiary:drake_breath2"
+  ]
+ },
+ "beast.drake_bite": {
+  "sounds": [
+   "bestiary:drake_bite1",
+   "bestiary:drake_bite2"
+  ]
+ },
+ "beast.ice_crack": {
+  "sounds": [
+   "bestiary:ice_crack1",
+   "bestiary:ice_crack2"
+  ]
+ },
+ "beast.ice_spike": {
+  "sounds": [
+   "bestiary:ice_spike1",
+   "bestiary:ice_spike2"
+  ]
+ },
+ "beast.drake_sting": {
+  "sounds": [
+   "bestiary:drake_sting1",
+   "bestiary:drake_sting2"
+  ]
+ },
+ "beast.deep_groan": {
+  "sounds": [
+   "bestiary:deep_groan1",
+   "bestiary:deep_groan2"
+  ]
+ },
+ "beast.deep_slam": {
+  "sounds": [
+   "bestiary:deep_slam1",
+   "bestiary:deep_slam2"
+  ]
+ },
+ "beast.deep_jet": {
+  "sounds": [
+   "bestiary:deep_jet1",
+   "bestiary:deep_jet2"
+  ]
+ },
+ "beast.deep_whirl": {
+  "sounds": [
+   "bestiary:deep_whirl1",
+   "bestiary:deep_whirl2"
+  ]
+ },
+ "beast.deep_ink": {
+  "sounds": [
+   "bestiary:deep_ink1",
+   "bestiary:deep_ink2"
+  ]
+ },
+ "beast.ember_roar": {
+  "sounds": [
+   "bestiary:ember_roar1",
+   "bestiary:ember_roar2"
+  ]
+ },
+ "beast.ember_step": {
+  "sounds": [
+   "bestiary:ember_step1",
+   "bestiary:ember_step2"
+  ]
+ },
+ "beast.ember_slam": {
+  "sounds": [
+   "bestiary:ember_slam1",
+   "bestiary:ember_slam2"
+  ]
+ },
+ "beast.ember_flame": {
+  "sounds": [
+   "bestiary:ember_flame1",
+   "bestiary:ember_flame2"
+  ]
+ },
+ "beast.ember_rupture": {
+  "sounds": [
+   "bestiary:ember_rupture1",
+   "bestiary:ember_rupture2"
+  ]
+ },
+ "beast.ember_smoke": {
+  "sounds": [
+   "bestiary:ember_smoke1",
+   "bestiary:ember_smoke2"
+  ]
+ },
+ "beast.ember_rocks": {
+  "sounds": [
+   "bestiary:ember_rocks1",
+   "bestiary:ember_rocks2"
+  ]
+ },
+ "beast.deep_spit": {
+  "sounds": [
+   "bestiary:deep_spit1",
+   "bestiary:deep_spit2"
+  ]
+ },
+ "beast.ink_splat": {
+  "sounds": [
+   "bestiary:ink_splat1",
+   "bestiary:ink_splat2"
+  ]
+ },
+ "beast.deep_arm": {
+  "sounds": [
+   "bestiary:deep_arm1",
+   "bestiary:deep_arm2"
+  ]
+ },
+ "beast.deep_geyser": {
+  "sounds": [
+   "bestiary:deep_geyser1",
+   "bestiary:deep_geyser2"
+  ]
+ },
+ "beast.deep_wave": {
+  "sounds": [
+   "bestiary:deep_wave1",
+   "bestiary:deep_wave2"
+  ]
+ },
+ "beast.drake_shatter": {
+  "sounds": [
+   "bestiary:drake_shatter1",
+   "bestiary:drake_shatter2"
+  ]
+ },
+ "beast.drake_stream": {
+  "sounds": [
+   "bestiary:drake_stream1",
+   "bestiary:drake_stream2"
+  ]
+ },
+ "beast.drake_reform": {
+  "sounds": [
+   "bestiary:drake_reform1",
+   "bestiary:drake_reform2"
+  ]
+ },
+ "beast.drake_inhale": {
+  "sounds": [
+   "bestiary:drake_inhale1",
+   "bestiary:drake_inhale2"
+  ]
+ },
+ "beast.deep_inhale": {
+  "sounds": [
+   "bestiary:deep_inhale1",
+   "bestiary:deep_inhale2"
+  ]
+ },
+ "beast.colossus_roar": {
+  "sounds": [
+   "bestiary:colossus_roar1",
+   "bestiary:colossus_roar2"
+  ]
+ },
+ "beast.colossus_wake": {
+  "sounds": [
+   "bestiary:colossus_wake1",
+   "bestiary:colossus_wake2"
+  ]
+ },
+ "beast.colossus_step": {
+  "sounds": [
+   "bestiary:colossus_step1",
+   "bestiary:colossus_step2"
+  ]
+ },
+ "beast.colossus_stomp": {
+  "sounds": [
+   "bestiary:colossus_stomp1",
+   "bestiary:colossus_stomp2"
+  ]
+ },
+ "beast.colossus_slam": {
+  "sounds": [
+   "bestiary:colossus_slam1",
+   "bestiary:colossus_slam2"
+  ]
+ },
+ "beast.colossus_sweep": {
+  "sounds": [
+   "bestiary:colossus_sweep1",
+   "bestiary:colossus_sweep2"
+  ]
+ },
+ "beast.colossus_inhale": {
+  "sounds": [
+   "bestiary:colossus_inhale1",
+   "bestiary:colossus_inhale2"
+  ]
+ },
+ "beast.colossus_breath": {
+  "sounds": [
+   "bestiary:colossus_breath1",
+   "bestiary:colossus_breath2"
+  ]
+ },
+ "beast.colossus_volley": {
+  "sounds": [
+   "bestiary:colossus_volley1",
+   "bestiary:colossus_volley2"
+  ]
+ },
+ "beast.colossus_crystal": {
+  "sounds": [
+   "bestiary:colossus_crystal1",
+   "bestiary:colossus_crystal2"
+  ]
+ },
+ "beast.colossus_scrape": {
+  "sounds": [
+   "bestiary:colossus_scrape1",
+   "bestiary:colossus_scrape2"
+  ]
+ },
+ "beast.colossus_charge": {
+  "sounds": [
+   "bestiary:colossus_charge1",
+   "bestiary:colossus_charge2"
+  ]
+ },
+ "beast.colossus_crash": {
+  "sounds": [
+   "bestiary:colossus_crash1",
+   "bestiary:colossus_crash2"
+  ]
+ },
+ "beast.colossus_avalanche": {
+  "sounds": [
+   "bestiary:colossus_avalanche1",
+   "bestiary:colossus_avalanche2"
+  ]
+ },
+ "beast.colossus_melt": {
+  "sounds": [
+   "bestiary:colossus_melt1",
+   "bestiary:colossus_melt2"
+  ]
+ },
+ "beast.colossus_snort": {
+  "sounds": [
+   "bestiary:colossus_snort1",
+   "bestiary:colossus_snort2"
+  ]
+ },
+ "beast.colossus_hurt": {
+  "sounds": [
+   "bestiary:colossus_hurt1",
+   "bestiary:colossus_hurt2"
+  ]
+ },
+ "beast.colossus_death": {
+  "sounds": [
+   "bestiary:colossus_death1",
+   "bestiary:colossus_death2"
+  ]
+ },
+ "beast.beast_fall": {
+  "sounds": [
+   "bestiary:beast_fall1",
+   "bestiary:beast_fall2"
+  ]
+ },
+ "weapon.scythe_throw": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/scythe_throw"
+   }
+  ]
+ },
+ "weapon.scythe_hit": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/scythe_hit"
+   }
+  ]
+ },
+ "weapon.scythe_zap": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/scythe_zap"
+   }
+  ]
+ },
+ "weapon.scythe_return": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/scythe_return"
+   }
+  ]
+ },
+ "weapon.chain": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/chain"
+   }
+  ]
+ },
+ "weapon.rift": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/rift"
+   }
+  ]
+ },
+ "weapon.burrow": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/burrow"
+   }
+  ]
+ },
+ "weapon.burst": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/burst"
+   }
+  ]
+ },
+ "weapon.leap": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/leap"
+   }
+  ]
+ },
+ "weapon.forge": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/forge"
+   }
+  ]
+ },
+ "weapon.sickle": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/sickle"
+   }
+  ]
+ },
+ "weapon.maelstrom": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/maelstrom"
+   }
+  ]
+ },
+ "weapon.call": {
+  "sounds": [
+   {
+    "name": "bestiary:weapon/call"
+   }
+  ]
+ },
+ "beast.crown_snap": {
+  "sounds": [
+   "bestiary:crown_snap1",
+   "bestiary:crown_snap2"
+  ]
+ },
+ "beast.crown_rustle": {
+  "sounds": [
+   "bestiary:crown_rustle1",
+   "bestiary:crown_rustle2"
+  ]
+ },
+ "beast.crown_creak": {
+  "sounds": [
+   "bestiary:crown_creak1",
+   "bestiary:crown_creak2"
+  ]
+ },
+ "beast.crown_spit": {
+  "sounds": [
+   "bestiary:crown_spit1",
+   "bestiary:crown_spit2"
+  ]
+ },
+ "beast.crown_spores": {
+  "sounds": [
+   "bestiary:crown_spores1",
+   "bestiary:crown_spores2"
+  ]
+ },
+ "beast.crown_roar": {
+  "sounds": [
+   "bestiary:crown_roar1",
+   "bestiary:crown_roar2"
+  ]
+ },
+ "beast.crown_hurt": {
+  "sounds": [
+   "bestiary:crown_hurt1",
+   "bestiary:crown_hurt2"
+  ]
+ },
+ "beast.crown_death": {
+  "sounds": [
+   "bestiary:crown_death1",
+   "bestiary:crown_death2"
+  ]
+ },
+ "beast.crown_lash": {
+  "sounds": [
+   "bestiary:crown_lash1",
+   "bestiary:crown_lash2"
+  ]
+ },
+ "guard.wolf_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/panting",
+    "pitch": 0.85,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.wolf_growl": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/growl1",
+    "pitch": 0.85,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/growl2",
+    "pitch": 0.85,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/growl3",
+    "pitch": 0.85,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.wolf_howl": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/howl1",
+    "pitch": 0.85,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/howl2",
+    "pitch": 0.85,
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:real/guard_wolf_howl1"
+   },
+   {
+    "name": "bestiary:real/guard_wolf_howl2"
+   },
+   {
+    "name": "bestiary:real/guard_wolf_howl3"
+   }
+  ]
+ },
+ "guard.wolf_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/hurt1",
+    "pitch": 0.85,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/hurt2",
+    "pitch": 0.85,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/hurt3",
+    "pitch": 0.85,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.wolf_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/death",
+    "pitch": 0.85,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.wolf_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/step1",
+    "pitch": 0.9,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/step2",
+    "pitch": 0.9,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/step3",
+    "pitch": 0.9,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/step4",
+    "pitch": 0.9,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/wolf/step5",
+    "pitch": 0.9,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.wolf_gnaw": {
+  "sounds": [
+   {
+    "name": "minecraft:random/eat1",
+    "pitch": 0.7,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:random/eat2",
+    "pitch": 0.7,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:random/eat3",
+    "pitch": 0.7,
+    "volume": 0.8
+   }
+  ]
+ },
+ "guard.wolf_sigh": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/whine",
+    "pitch": 0.75,
+    "volume": 0.6
+   }
+  ]
+ },
+ "guard.wolf_play": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/wolf/bark1",
+    "pitch": 1.45,
+    "volume": 0.7
+   },
+   {
+    "name": "minecraft:mob/wolf/bark2",
+    "pitch": 1.45,
+    "volume": 0.7
+   },
+   {
+    "name": "minecraft:mob/wolf/bark3",
+    "pitch": 1.45,
+    "volume": 0.7
+   }
+  ]
+ },
+ "guard.warden_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/polarbear/idle1",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/idle2",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/idle3",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/idle4",
+    "pitch": 0.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.warden_rouse": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/polarbear/warning1",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/warning2",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/warning3",
+    "pitch": 0.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.warden_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/polarbear/hurt1",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/hurt2",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/hurt3",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/hurt4",
+    "pitch": 0.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.warden_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/polarbear/death1",
+    "pitch": 0.55,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/death2",
+    "pitch": 0.55,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/polarbear/death3",
+    "pitch": 0.55,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.warden_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/ravager/step1",
+    "pitch": 0.8,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:mob/ravager/step2",
+    "pitch": 0.8,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:mob/ravager/step3",
+    "pitch": 0.8,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:mob/ravager/step4",
+    "pitch": 0.8,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:mob/ravager/step5",
+    "pitch": 0.8,
+    "volume": 0.8
+   }
+  ]
+ },
+ "guard.warden_block": {
+  "sounds": [
+   {
+    "name": "minecraft:item/shield/block1",
+    "pitch": 0.65,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:item/shield/block2",
+    "pitch": 0.65,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:item/shield/block3",
+    "pitch": 0.65,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:item/shield/block4",
+    "pitch": 0.65,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:item/shield/block5",
+    "pitch": 0.65,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.frostling_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/allay/idle_without_item1",
+    "pitch": 0.7,
+    "volume": 0.7
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item2",
+    "pitch": 0.7,
+    "volume": 0.7
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item3",
+    "pitch": 0.7,
+    "volume": 0.7
+   },
+   {
+    "name": "minecraft:mob/allay/idle_without_item4",
+    "pitch": 0.7,
+    "volume": 0.7
+   }
+  ]
+ },
+ "guard.frostling_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/allay/hurt1",
+    "pitch": 0.75,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/allay/hurt2",
+    "pitch": 0.75,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.frostling_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/allay/death1",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/allay/death2",
+    "pitch": 0.7,
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.warden_ambient_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/warden_ambient_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/warden_ambient_ice2",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.warden_step_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/warden_step_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/warden_step_ice2",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/warden_step_ice3",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.warden_hurt_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/warden_hurt_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/warden_hurt_ice2",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.warden_death_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/warden_death_ice1",
+    "volume": 0.7
+   },
+   {
+    "name": "bestiary:guard/warden_death_ice2",
+    "volume": 0.7
+   }
+  ]
+ },
+ "guard.warden_slam": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/warden_slam1",
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:guard/warden_slam2",
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.warden_block_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/warden_block_ice1",
+    "volume": 0.7
+   },
+   {
+    "name": "bestiary:guard/warden_block_ice2",
+    "volume": 0.7
+   }
+  ]
+ },
+ "guard.warden_rouse_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/warden_rouse_ice1",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.wolf_ambient_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/wolf_ambient_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/wolf_ambient_ice2",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/wolf_ambient_ice3",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.wolf_growl_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/wolf_growl_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/wolf_growl_ice2",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.wolf_howl_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/wolf_howl_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/wolf_howl_ice2",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.wolf_hurt_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/wolf_hurt_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/wolf_hurt_ice2",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.wolf_death_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/wolf_death_ice1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:guard/wolf_death_ice2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "guard.wolf_bite": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/wolf_bite1",
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:guard/wolf_bite2",
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.frostling_ambient_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/frostling_ambient_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/frostling_ambient_ice2",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/frostling_ambient_ice3",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.frostling_throw": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/frostling_throw1",
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:guard/frostling_throw2",
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.frostling_hurt_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/frostling_hurt_ice1",
+    "volume": 0.45
+   },
+   {
+    "name": "bestiary:guard/frostling_hurt_ice2",
+    "volume": 0.45
+   }
+  ]
+ },
+ "guard.frostling_death_ice": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/frostling_death_ice1",
+    "volume": 0.7
+   },
+   {
+    "name": "bestiary:guard/frostling_death_ice2",
+    "volume": 0.7
+   }
+  ]
+ },
+ "guard.frostling_step": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/frostling_step1",
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:guard/frostling_step2",
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:guard/frostling_step3",
+    "volume": 1.0
+   }
+  ]
+ },
+ "guard.frostling_lantern": {
+  "sounds": [
+   {
+    "name": "bestiary:guard/frostling_lantern1",
+    "volume": 1.0
+   }
+  ]
+ },
+ "rotmire.snake_hiss": {
+  "sounds": [
+   {
+    "name": "bestiary:real/rotmire_snake_hiss1"
+   },
+   {
+    "name": "bestiary:real/rotmire_snake_hiss2"
+   },
+   {
+    "name": "bestiary:real/rotmire_snake_hiss3"
+   }
+  ]
+ },
+ "rotmire.snake_hurt": {
+  "sounds": [
+   {
+    "name": "bestiary:real/rotmire_snake_hurt1"
+   },
+   {
+    "name": "bestiary:real/rotmire_snake_hurt2"
+   },
+   {
+    "name": "bestiary:real/rotmire_snake_hurt3"
+   }
+  ]
+ },
+ "rotmire.snake_death": {
+  "sounds": [
+   {
+    "name": "bestiary:real/rotmire_snake_death1"
+   },
+   {
+    "name": "bestiary:real/rotmire_snake_death2"
+   }
+  ]
+ },
+ "rotmire.toad_ambient": {
+  "sounds": [
+   {
+    "name": "bestiary:real/rotmire_toad_ambient1"
+   },
+   {
+    "name": "bestiary:real/rotmire_toad_ambient2"
+   },
+   {
+    "name": "bestiary:real/rotmire_toad_ambient3"
+   },
+   {
+    "name": "bestiary:real/rotmire_toad_ambient4"
+   },
+   {
+    "name": "bestiary:real/rotmire_toad_ambient5"
+   },
+   {
+    "name": "bestiary:real/rotmire_toad_ambient6"
+   }
+  ]
+ },
+ "rotmire.toad_hurt": {
+  "sounds": [
+   {
+    "name": "bestiary:real/rotmire_toad_hurt1"
+   },
+   {
+    "name": "bestiary:real/rotmire_toad_hurt2"
+   },
+   {
+    "name": "bestiary:real/rotmire_toad_hurt3"
+   }
+  ]
+ },
+ "rotmire.toad_death": {
+  "sounds": [
+   {
+    "name": "bestiary:real/rotmire_toad_death1"
+   },
+   {
+    "name": "bestiary:real/rotmire_toad_death2"
+   }
+  ]
+ },
+ "rotmire.toad_hop": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/frog/step1",
+    "pitch": 0.8,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/frog/step2",
+    "pitch": 0.8,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/frog/step3",
+    "pitch": 0.8,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/frog/step4",
+    "pitch": 0.8,
+    "volume": 0.6
+   }
+  ]
+ },
+ "rotmire.toad_eat": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/frog/eat1",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/eat2",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/eat3",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/eat4",
+    "pitch": 0.7,
+    "volume": 1.0
+   }
+  ]
+ },
+ "rotmire.snake_rattle": {
+  "sounds": [
+   {
+    "name": "bestiary:rotmire/snake_rattle1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:rotmire/snake_rattle2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "rotmire.snake_bite": {
+  "sounds": [
+   {
+    "name": "bestiary:rotmire/snake_bite1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:rotmire/snake_bite2",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:rotmire/snake_bite3",
+    "volume": 0.6
+   }
+  ]
+ },
+ "rotmire.snake_slither": {
+  "sounds": [
+   {
+    "name": "bestiary:rotmire/snake_slither1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:rotmire/snake_slither2",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:rotmire/snake_slither3",
+    "volume": 0.6
+   }
+  ]
+ },
+ "rotmire.toad_inflate": {
+  "sounds": [
+   {
+    "name": "bestiary:rotmire/toad_inflate1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:rotmire/toad_inflate2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "rotmire.dragonfly_buzz": {
+  "sounds": [
+   {
+    "name": "bestiary:real/rotmire_dragonfly_buzz1"
+   },
+   {
+    "name": "bestiary:real/rotmire_dragonfly_buzz2"
+   },
+   {
+    "name": "bestiary:real/rotmire_dragonfly_buzz3"
+   }
+  ]
+ },
+ "rotmire.toad_burst": {
+  "sounds": [
+   {
+    "name": "bestiary:rotmire/toad_burst1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:rotmire/toad_burst2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "folk.troll_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/ravager/idle1",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/idle2",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/idle3",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:real/folk_troll_ambient1"
+   },
+   {
+    "name": "bestiary:real/folk_troll_ambient2"
+   },
+   {
+    "name": "bestiary:real/folk_troll_ambient3"
+   }
+  ]
+ },
+ "folk.troll_roar": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/ravager/roar1",
+    "pitch": 0.6,
+    "volume": 1.4
+   },
+   {
+    "name": "minecraft:mob/ravager/roar2",
+    "pitch": 0.6,
+    "volume": 1.4
+   },
+   {
+    "name": "minecraft:mob/ravager/roar3",
+    "pitch": 0.6,
+    "volume": 1.4
+   },
+   {
+    "name": "minecraft:mob/ravager/roar4",
+    "pitch": 0.6,
+    "volume": 1.4
+   },
+   {
+    "name": "bestiary:real/folk_troll_roar1"
+   },
+   {
+    "name": "bestiary:real/folk_troll_roar2"
+   }
+  ]
+ },
+ "folk.troll_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/ravager/hurt1",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/hurt2",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/hurt3",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/hurt4",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:real/folk_troll_hurt1"
+   },
+   {
+    "name": "bestiary:real/folk_troll_hurt2"
+   },
+   {
+    "name": "bestiary:real/folk_troll_hurt3"
+   }
+  ]
+ },
+ "folk.troll_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/ravager/death1",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/death2",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/death3",
+    "pitch": 0.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "folk.troll_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/ravager/step1",
+    "pitch": 0.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/ravager/step2",
+    "pitch": 0.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/ravager/step3",
+    "pitch": 0.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/ravager/step4",
+    "pitch": 0.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/ravager/step5",
+    "pitch": 0.7,
+    "volume": 0.6
+   }
+  ]
+ },
+ "folk.troll_slam": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/ravager/bite1",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/bite2",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/ravager/bite3",
+    "pitch": 0.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "folk.kobold_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/piglin/idle1",
+    "pitch": 1.45,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:mob/piglin/idle2",
+    "pitch": 1.45,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:mob/piglin/idle3",
+    "pitch": 1.45,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:mob/piglin/idle4",
+    "pitch": 1.45,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:mob/piglin/idle5",
+    "pitch": 1.45,
+    "volume": 0.8
+   }
+  ]
+ },
+ "folk.kobold_giggle": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/piglin/celebrate1",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/piglin/celebrate2",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/piglin/celebrate3",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/piglin/celebrate4",
+    "pitch": 1.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "folk.kobold_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/piglin/hurt1",
+    "pitch": 1.5,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/piglin/hurt2",
+    "pitch": 1.5,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/piglin/hurt3",
+    "pitch": 1.5,
+    "volume": 1.0
+   }
+  ]
+ },
+ "folk.kobold_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/piglin/death1",
+    "pitch": 1.5,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/piglin/death2",
+    "pitch": 1.5,
+    "volume": 1.0
+   }
+  ]
+ },
+ "folk.kobold_knock": {
+  "sounds": [
+   {
+    "name": "minecraft:dig/stone1",
+    "pitch": 0.6,
+    "volume": 0.9
+   },
+   {
+    "name": "minecraft:dig/stone2",
+    "pitch": 0.6,
+    "volume": 0.9
+   },
+   {
+    "name": "minecraft:dig/stone3",
+    "pitch": 0.6,
+    "volume": 0.9
+   },
+   {
+    "name": "minecraft:dig/stone4",
+    "pitch": 0.6,
+    "volume": 0.9
+   }
+  ]
+ },
+ "folk.flutter_ambient": {
+  "sounds": [
+   {
+    "name": "bestiary:real/folk_flutter_ambient1"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_ambient2"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_ambient3"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_ambient4"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_ambient5"
+   }
+  ]
+ },
+ "folk.flutter_screech": {
+  "sounds": [
+   {
+    "name": "bestiary:real/folk_flutter_screech1"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_screech2"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_screech3"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_screech4"
+   }
+  ]
+ },
+ "folk.flutter_bite": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/phantom/bite1",
+    "pitch": 1.2,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/phantom/bite2",
+    "pitch": 1.2,
+    "volume": 1.0
+   }
+  ]
+ },
+ "folk.flutter_hurt": {
+  "sounds": [
+   {
+    "name": "bestiary:real/folk_flutter_hurt1"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_hurt2"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_hurt3"
+   }
+  ]
+ },
+ "folk.flutter_death": {
+  "sounds": [
+   {
+    "name": "bestiary:real/folk_flutter_death1"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_death2"
+   }
+  ]
+ },
+ "folk.flutter_wings": {
+  "sounds": [
+   {
+    "name": "bestiary:real/folk_flutter_wings1"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_wings2"
+   },
+   {
+    "name": "bestiary:real/folk_flutter_wings3"
+   }
+  ]
+ },
+ "folk.wisp_hum": {
+  "sounds": [
+   {
+    "name": "minecraft:block/amethyst/shimmer",
+    "pitch": 0.7,
+    "volume": 0.4
+   }
+  ]
+ },
+ "folk.wisp_out": {
+  "sounds": [
+   {
+    "name": "minecraft:block/candle/extinguish1",
+    "pitch": 0.8,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:block/candle/extinguish2",
+    "pitch": 0.8,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:block/candle/extinguish3",
+    "pitch": 0.8,
+    "volume": 0.8
+   }
+  ]
+ },
+ "folk.nix_song": {
+  "sounds": [
+   {
+    "name": "bestiary:real/nix_song1",
+    "volume": 0.9,
+    "attenuation_distance": 40
+   },
+   {
+    "name": "bestiary:real/nix_song2",
+    "volume": 0.9,
+    "attenuation_distance": 40
+   },
+   {
+    "name": "bestiary:real/nix_song3",
+    "volume": 0.9,
+    "attenuation_distance": 40
+   },
+   {
+    "name": "bestiary:real/nix_song4",
+    "volume": 0.9,
+    "attenuation_distance": 40
+   },
+   {
+    "name": "bestiary:real/nix_song5",
+    "volume": 0.9,
+    "attenuation_distance": 40
+   },
+   {
+    "name": "bestiary:real/nix_song6",
+    "volume": 0.9,
+    "attenuation_distance": 40
+   },
+   {
+    "name": "bestiary:real/nix_song7",
+    "volume": 0.9,
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "folk.nix_grab": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/drowned/water/idle1",
+    "pitch": 0.8
+   },
+   {
+    "name": "minecraft:mob/drowned/water/idle2",
+    "pitch": 0.8
+   }
+  ]
+ },
+ "folk.nix_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/drowned/hurt1",
+    "pitch": 0.9
+   },
+   {
+    "name": "minecraft:mob/drowned/hurt2",
+    "pitch": 0.9
+   }
+  ]
+ },
+ "folk.nix_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/drowned/death1",
+    "pitch": 0.9
+   }
+  ]
+ },
+ "cinder.lizard_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/frog/hurt1",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/hurt2",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/hurt3",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/hurt4",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/hurt5",
+    "pitch": 1.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.lizard_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/frog/death1",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/death2",
+    "pitch": 1.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/death3",
+    "pitch": 1.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.lizard_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/silverfish/step1",
+    "pitch": 1.4,
+    "volume": 0.25
+   },
+   {
+    "name": "minecraft:mob/silverfish/step2",
+    "pitch": 1.4,
+    "volume": 0.25
+   },
+   {
+    "name": "minecraft:mob/silverfish/step3",
+    "pitch": 1.4,
+    "volume": 0.25
+   },
+   {
+    "name": "minecraft:mob/silverfish/step4",
+    "pitch": 1.4,
+    "volume": 0.25
+   }
+  ]
+ },
+ "cinder.newt_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/frog/hurt1",
+    "pitch": 1.25,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/hurt2",
+    "pitch": 1.25,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/hurt3",
+    "pitch": 1.25,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/hurt4",
+    "pitch": 1.25,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/hurt5",
+    "pitch": 1.25,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.newt_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/frog/death1",
+    "pitch": 1.25,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/death2",
+    "pitch": 1.25,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/frog/death3",
+    "pitch": 1.25,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.newt_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/slime/small1",
+    "pitch": 1.5,
+    "volume": 0.2
+   },
+   {
+    "name": "minecraft:mob/slime/small2",
+    "pitch": 1.5,
+    "volume": 0.2
+   },
+   {
+    "name": "minecraft:mob/slime/small3",
+    "pitch": 1.5,
+    "volume": 0.2
+   },
+   {
+    "name": "minecraft:mob/slime/small4",
+    "pitch": 1.5,
+    "volume": 0.2
+   },
+   {
+    "name": "minecraft:mob/slime/small5",
+    "pitch": 1.5,
+    "volume": 0.2
+   }
+  ]
+ },
+ "cinder.iguana_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/turtle/idle1",
+    "pitch": 0.85,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/turtle/idle2",
+    "pitch": 0.85,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/turtle/idle3",
+    "pitch": 0.85,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.iguana_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/turtle/hurt1",
+    "pitch": 0.9,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/turtle/hurt2",
+    "pitch": 0.9,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.iguana_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/turtle/death1",
+    "pitch": 0.9,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/turtle/death2",
+    "pitch": 0.9,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.iguana_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/turtle/walk1",
+    "pitch": 1.1,
+    "volume": 0.4
+   },
+   {
+    "name": "minecraft:mob/turtle/walk2",
+    "pitch": 1.1,
+    "volume": 0.4
+   },
+   {
+    "name": "minecraft:mob/turtle/walk3",
+    "pitch": 1.1,
+    "volume": 0.4
+   }
+  ]
+ },
+ "cinder.beetle_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/silverfish/hit1",
+    "pitch": 1.3,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit2",
+    "pitch": 1.3,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/silverfish/hit3",
+    "pitch": 1.3,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.beetle_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/silverfish/kill",
+    "pitch": 1.2,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.beetle_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/silverfish/step1",
+    "pitch": 1.6,
+    "volume": 0.15
+   },
+   {
+    "name": "minecraft:mob/silverfish/step2",
+    "pitch": 1.6,
+    "volume": 0.15
+   },
+   {
+    "name": "minecraft:mob/silverfish/step3",
+    "pitch": 1.6,
+    "volume": 0.15
+   },
+   {
+    "name": "minecraft:mob/silverfish/step4",
+    "pitch": 1.6,
+    "volume": 0.15
+   }
+  ]
+ },
+ "cinder.slag_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/armadillo/hurt_reduced1",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/armadillo/hurt_reduced2",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/armadillo/hurt_reduced3",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/armadillo/hurt_reduced4",
+    "pitch": 0.7,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.slag_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/armadillo/death1",
+    "pitch": 0.65,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/armadillo/death2",
+    "pitch": 0.65,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/armadillo/death3",
+    "pitch": 0.65,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/armadillo/death4",
+    "pitch": 0.65,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.slag_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/armadillo/step1",
+    "pitch": 0.65,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:mob/armadillo/step2",
+    "pitch": 0.65,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:mob/armadillo/step3",
+    "pitch": 0.65,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:mob/armadillo/step4",
+    "pitch": 0.65,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:mob/armadillo/step5",
+    "pitch": 0.65,
+    "volume": 0.5
+   }
+  ]
+ },
+ "cinder.slag_eat": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/armadillo/eat1",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/armadillo/eat2",
+    "pitch": 0.7,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/armadillo/eat3",
+    "pitch": 0.7,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.hen_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/chicken/hurt1",
+    "pitch": 0.75,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/chicken/hurt2",
+    "pitch": 0.75,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.hen_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/chicken/hurt1",
+    "pitch": 0.6,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:mob/chicken/hurt2",
+    "pitch": 0.6,
+    "volume": 1.0
+   }
+  ]
+ },
+ "cinder.hen_step": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/chicken/step1",
+    "pitch": 0.8,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:mob/chicken/step2",
+    "pitch": 0.8,
+    "volume": 0.5
+   }
+  ]
+ },
+ "cinder.lizard_scuttle": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/lizard_scuttle1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/lizard_scuttle2",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/lizard_scuttle3",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.iguana_sneeze": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/iguana_sneeze1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/iguana_sneeze2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.newt_sizzle": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/newt_sizzle1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/newt_sizzle2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.beetle_click": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/beetle_click1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/beetle_click2",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/beetle_click3",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.bombardier_pop": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/bombardier_pop1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/bombardier_pop2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.slag_rasp": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/slag_rasp1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/slag_rasp2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.slag_scrape": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/slag_scrape1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/slag_scrape2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.beetle_buzz": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/beetle_buzz1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/beetle_buzz2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.hen_call": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/hen_call1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/hen_call2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.hen_dig": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/hen_dig1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/hen_dig2",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/hen_dig3",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.iguana_hiss": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/iguana_hiss1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/iguana_hiss2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "cinder.hen_ambient": {
+  "sounds": [
+   {
+    "name": "bestiary:cinder/hen_ambient1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/hen_ambient2",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/hen_ambient3",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:cinder/hen_ambient4",
+    "volume": 0.6
+   }
+  ]
+ },
+ "spark.bleat": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/goat/idle1",
+    "pitch": 1.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/goat/idle2",
+    "pitch": 1.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/goat/idle3",
+    "pitch": 1.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/goat/idle4",
+    "pitch": 1.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/goat/idle5",
+    "pitch": 1.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/goat/idle6",
+    "pitch": 1.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/goat/idle7",
+    "pitch": 1.7,
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:mob/goat/idle8",
+    "pitch": 1.7,
+    "volume": 0.6
+   }
+  ]
+ },
+ "spark.crackle": {
+  "sounds": [
+   {
+    "name": "bestiary:spark/crackle1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:spark/crackle2",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:spark/crackle3",
+    "volume": 0.6
+   }
+  ]
+ },
+ "spark.zap": {
+  "sounds": [
+   {
+    "name": "bestiary:spark/zap1",
+    "volume": 0.6
+   },
+   {
+    "name": "bestiary:spark/zap2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "spark.fade": {
+  "sounds": [
+   {
+    "name": "bestiary:spark/fade1",
+    "volume": 0.6
+   }
+  ]
+ },
+ "folk.owl_call": {
+  "sounds": [
+   {
+    "name": "bestiary:owl/uhu_call1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "bestiary:owl/uhu_call2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "bestiary:owl/uhu_call3",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "bestiary:owl/uhu_call4",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "bestiary:owl/uhu_call5",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "folk.owl_hiss": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/cat/hiss1",
+    "pitch": 0.75
+   },
+   {
+    "name": "minecraft:mob/cat/hiss2",
+    "pitch": 0.75
+   },
+   {
+    "name": "minecraft:mob/cat/hiss3",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "folk.owl_clack": {
+  "sounds": [
+   {
+    "name": "bestiary:owl/clack1"
+   },
+   {
+    "name": "bestiary:owl/clack2"
+   }
+  ]
+ },
+ "folk.owl_strike": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/fox/bite1",
+    "pitch": 0.8
+   },
+   {
+    "name": "minecraft:mob/fox/bite2",
+    "pitch": 0.8
+   },
+   {
+    "name": "minecraft:mob/fox/bite3",
+    "pitch": 0.8
+   }
+  ]
+ },
+ "folk.owl_flap": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/phantom/flap1",
+    "pitch": 1.3,
+    "volume": 0.4
+   },
+   {
+    "name": "minecraft:mob/phantom/flap2",
+    "pitch": 1.3,
+    "volume": 0.4
+   },
+   {
+    "name": "minecraft:mob/phantom/flap3",
+    "pitch": 1.3,
+    "volume": 0.4
+   }
+  ]
+ },
+ "folk.owl_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/parrot/hurt1",
+    "pitch": 0.6
+   },
+   {
+    "name": "minecraft:mob/parrot/hurt2",
+    "pitch": 0.6
+   }
+  ]
+ },
+ "folk.owl_death": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/parrot/death1",
+    "pitch": 0.6
+   },
+   {
+    "name": "minecraft:mob/parrot/death2",
+    "pitch": 0.6
+   },
+   {
+    "name": "minecraft:mob/parrot/death3",
+    "pitch": 0.6
+   },
+   {
+    "name": "minecraft:mob/parrot/death4",
+    "pitch": 0.6
+   }
+  ]
+ },
+ "folk.owlet_beg": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/cat/hiss1",
+    "pitch": 1.5,
+    "volume": 0.35
+   },
+   {
+    "name": "minecraft:mob/cat/hiss2",
+    "pitch": 1.5,
+    "volume": 0.35
+   },
+   {
+    "name": "minecraft:mob/cat/hiss3",
+    "pitch": 1.5,
+    "volume": 0.35
+   }
+  ]
+ },
+ "relic.molten_on": {
+  "sounds": [
+   {
+    "name": "bestiary:relic/molten_on"
+   }
+  ]
+ },
+ "relic.molten_step": {
+  "sounds": [
+   {
+    "name": "bestiary:relic/molten_step"
+   }
+  ]
+ },
+ "relic.molten_windup": {
+  "sounds": [
+   {
+    "name": "bestiary:relic/molten_windup"
+   }
+  ]
+ },
+ "relic.molten_slam": {
+  "sounds": [
+   {
+    "name": "bestiary:relic/molten_slam"
+   }
+  ]
+ },
+ "relic.molten_off": {
+  "sounds": [
+   {
+    "name": "bestiary:relic/molten_off"
+   }
+  ]
+ },
+ "folk.troll_scrape": {
+  "sounds": [
+   {
+    "name": "minecraft:step/gravel1",
+    "pitch": 0.6,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:step/gravel2",
+    "pitch": 0.6,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:step/gravel3",
+    "pitch": 0.6,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:step/gravel4",
+    "pitch": 0.6,
+    "volume": 0.8
+   }
+  ]
+ },
+ "desert.fennec_ambient": {
+  "sounds": [
+   {
+    "name": "bestiary:desert/fennec_call1",
+    "pitch": 1.0,
+    "volume": 0.8
+   },
+   {
+    "name": "bestiary:desert/fennec_call2",
+    "pitch": 1.0,
+    "volume": 0.8
+   },
+   {
+    "name": "bestiary:desert/fennec_call3",
+    "pitch": 1.0,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:entity.fox.ambient",
+    "type": "event",
+    "pitch": 1.35,
+    "volume": 0.6
+   }
+  ]
+ },
+ "desert.fennec_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.fox.hurt",
+    "type": "event",
+    "pitch": 1.35,
+    "volume": 1
+   },
+   {
+    "name": "bestiary:real/desert_fennec_hurt1"
+   },
+   {
+    "name": "bestiary:real/desert_fennec_hurt2"
+   },
+   {
+    "name": "bestiary:real/desert_fennec_hurt3"
+   }
+  ]
+ },
+ "desert.fennec_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.fox.death",
+    "type": "event",
+    "pitch": 1.35,
+    "volume": 1
+   },
+   {
+    "name": "bestiary:real/desert_fennec_death1"
+   },
+   {
+    "name": "bestiary:real/desert_fennec_death2"
+   }
+  ]
+ },
+ "desert.jerboa_ambient": {
+  "sounds": [
+   {
+    "name": "bestiary:real/desert_jerboa_ambient1"
+   },
+   {
+    "name": "bestiary:real/desert_jerboa_ambient2"
+   },
+   {
+    "name": "bestiary:real/desert_jerboa_ambient3"
+   },
+   {
+    "name": "bestiary:real/desert_jerboa_ambient4"
+   },
+   {
+    "name": "bestiary:real/desert_jerboa_ambient5"
+   }
+  ]
+ },
+ "desert.jerboa_hurt": {
+  "sounds": [
+   {
+    "name": "bestiary:real/desert_jerboa_hurt1"
+   },
+   {
+    "name": "bestiary:real/desert_jerboa_hurt2"
+   },
+   {
+    "name": "bestiary:real/desert_jerboa_hurt3"
+   }
+  ]
+ },
+ "desert.jerboa_death": {
+  "sounds": [
+   {
+    "name": "bestiary:real/desert_jerboa_death1"
+   },
+   {
+    "name": "bestiary:real/desert_jerboa_death2"
+   }
+  ]
+ },
+ "desert.jerboa_hop": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.rabbit.jump",
+    "type": "event",
+    "pitch": 1.3,
+    "volume": 0.5
+   }
+  ]
+ },
+ "desert.scorpion_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.silverfish.ambient",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 0.5
+   }
+  ]
+ },
+ "desert.scorpion_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.silverfish.hurt",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.scorpion_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.silverfish.death",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.scorpion_sting": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.bee.sting",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:entity.silverfish.hurt",
+    "type": "event",
+    "pitch": 1.2,
+    "volume": 0.4
+   }
+  ]
+ },
+ "desert.scorpion_step": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.silverfish.step",
+    "type": "event",
+    "pitch": 0.8,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.camel_spider_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.spider.ambient",
+    "type": "event",
+    "pitch": 1.5,
+    "volume": 0.5
+   }
+  ]
+ },
+ "desert.camel_spider_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.spider.hurt",
+    "type": "event",
+    "pitch": 1.4,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.camel_spider_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.spider.death",
+    "type": "event",
+    "pitch": 1.4,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.camel_spider_step": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.spider.step",
+    "type": "event",
+    "pitch": 1.6,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.viper_rasp": {
+  "sounds": [
+   {
+    "name": "bestiary:desert/viper_rasp1",
+    "pitch": 1.0,
+    "volume": 0.9
+   },
+   {
+    "name": "bestiary:desert/viper_rasp2",
+    "pitch": 1.0,
+    "volume": 0.9
+   }
+  ]
+ },
+ "desert.viper_strike": {
+  "sounds": [
+   {
+    "name": "bestiary:desert/viper_hiss1",
+    "pitch": 1.0,
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:desert/viper_hiss2",
+    "pitch": 1.0,
+    "volume": 1.0
+   }
+  ]
+ },
+ "desert.vulture_ambient": {
+  "sounds": [
+   {
+    "name": "bestiary:desert/vulture_hiss1",
+    "pitch": 1.0,
+    "volume": 0.9
+   },
+   {
+    "name": "bestiary:desert/vulture_hiss2",
+    "pitch": 1.0,
+    "volume": 0.9
+   },
+   {
+    "name": "bestiary:desert/vulture_hiss3",
+    "pitch": 1.0,
+    "volume": 0.9
+   }
+  ]
+ },
+ "desert.vulture_hurt": {
+  "sounds": [
+   {
+    "name": "bestiary:real/desert_vulture_hurt1"
+   },
+   {
+    "name": "bestiary:real/desert_vulture_hurt2"
+   }
+  ]
+ },
+ "desert.vulture_death": {
+  "sounds": [
+   {
+    "name": "bestiary:real/desert_vulture_death1"
+   }
+  ]
+ },
+ "desert.vulture_flap": {
+  "sounds": [
+   {
+    "name": "bestiary:real/desert_vulture_flap1"
+   },
+   {
+    "name": "bestiary:real/desert_vulture_flap2"
+   },
+   {
+    "name": "bestiary:real/desert_vulture_flap3"
+   },
+   {
+    "name": "bestiary:real/desert_vulture_flap4"
+   }
+  ]
+ },
+ "desert.beetle_step": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.silverfish.step",
+    "type": "event",
+    "pitch": 1.6,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.beetle_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.silverfish.hurt",
+    "type": "event",
+    "pitch": 1.6,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.beetle_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.silverfish.death",
+    "type": "event",
+    "pitch": 1.6,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.oryx_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.goat.ambient",
+    "type": "event",
+    "pitch": 0.75,
+    "volume": 0.8
+   },
+   {
+    "name": "bestiary:real/desert_oryx_ambient1"
+   },
+   {
+    "name": "bestiary:real/desert_oryx_ambient2"
+   },
+   {
+    "name": "bestiary:real/desert_oryx_ambient3"
+   },
+   {
+    "name": "bestiary:real/desert_oryx_ambient4"
+   }
+  ]
+ },
+ "desert.oryx_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.goat.hurt",
+    "type": "event",
+    "pitch": 0.75,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.oryx_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.goat.death",
+    "type": "event",
+    "pitch": 0.75,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.oryx_step": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.goat.step",
+    "type": "event",
+    "pitch": 0.9,
+    "volume": 1
+   }
+  ]
+ },
+ "desert.oryx_snort": {
+  "sounds": [
+   {
+    "name": "bestiary:real/desert_oryx_snort1"
+   },
+   {
+    "name": "bestiary:real/desert_oryx_snort2"
+   }
+  ]
+ },
+ "tomb.mummy_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.husk.ambient",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:block.wool.break",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 0.4
+   }
+  ]
+ },
+ "tomb.mummy_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.husk.hurt",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:block.wool.hit",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 0.6
+   }
+  ]
+ },
+ "tomb.mummy_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.husk.death",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:block.sand.break",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 0.8
+   }
+  ]
+ },
+ "tomb.guard_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.skeleton.ambient",
+    "type": "event",
+    "pitch": 0.75,
+    "volume": 1
+   }
+  ]
+ },
+ "tomb.guard_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.skeleton.hurt",
+    "type": "event",
+    "pitch": 0.75,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:block.chain.hit",
+    "type": "event",
+    "pitch": 0.8,
+    "volume": 0.5
+   }
+  ]
+ },
+ "tomb.guard_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.skeleton.death",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:block.chain.break",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 0.8
+   }
+  ]
+ },
+ "tomb.guard_step": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.skeleton.step",
+    "type": "event",
+    "pitch": 0.8,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:block.chain.step",
+    "type": "event",
+    "pitch": 1.0,
+    "volume": 0.6
+   }
+  ]
+ },
+ "tomb.jackal_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.wolf.growl",
+    "type": "event",
+    "pitch": 0.55,
+    "volume": 0.7
+   },
+   {
+    "name": "minecraft:block.sand.step",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 0.4
+   }
+  ]
+ },
+ "tomb.jackal_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.wolf.hurt",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 1
+   }
+  ]
+ },
+ "tomb.jackal_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.wolf.death",
+    "type": "event",
+    "pitch": 0.55,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:block.sand.break",
+    "type": "event",
+    "pitch": 0.8,
+    "volume": 0.8
+   }
+  ]
+ },
+ "tomb.priest_ambient": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.evoker.ambient",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:particle.soul_escape",
+    "type": "event",
+    "pitch": 0.8,
+    "volume": 1
+   }
+  ]
+ },
+ "tomb.priest_hurt": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.evoker.hurt",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:entity.skeleton.hurt",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 0.5
+   }
+  ]
+ },
+ "tomb.priest_death": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.evoker.death",
+    "type": "event",
+    "pitch": 0.55,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:block.soul_sand.break",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 1
+   }
+  ]
+ },
+ "tomb.priest_cast": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.evoker.prepare_summon",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 1
+   },
+   {
+    "name": "minecraft:particle.soul_escape",
+    "type": "event",
+    "pitch": 0.6,
+    "volume": 1
+   }
+  ]
+ },
+ "stag_bellow": {
+  "sounds": [
+   {
+    "name": "bestiary:stag_bellow1",
+    "volume": 1.0
+   },
+   {
+    "name": "bestiary:stag_bellow2",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stag_groan": {
+  "sounds": [
+   {
+    "name": "bestiary:stag_groan1",
+    "volume": 0.8
+   },
+   {
+    "name": "bestiary:stag_groan2",
+    "volume": 0.8
+   },
+   {
+    "name": "bestiary:stag_groan3",
+    "volume": 0.8
+   },
+   {
+    "name": "bestiary:stag_groan4",
+    "volume": 0.8
+   },
+   {
+    "name": "bestiary:stag_groan5",
+    "volume": 0.8
+   }
+  ]
+ },
+ "stag_snort": {
+  "sounds": [
+   {
+    "name": "bestiary:stag_snort1",
+    "volume": 0.9
+   },
+   {
+    "name": "bestiary:stag_snort2",
+    "volume": 0.9
+   },
+   {
+    "name": "bestiary:stag_snort3",
+    "volume": 0.9
+   }
+  ]
+ },
+ "stag_stamp": {
+  "sounds": [
+   {
+    "name": "bestiary:stag_stamp1",
+    "volume": 0.8
+   },
+   {
+    "name": "bestiary:stag_stamp2",
+    "volume": 0.8
+   }
+  ]
+ },
+ "beast.boar_ambient": {
+  "sounds": [
+   {
+    "name": "bestiary:real/beast_boar_ambient1"
+   },
+   {
+    "name": "bestiary:real/beast_boar_ambient2"
+   },
+   {
+    "name": "bestiary:real/beast_boar_ambient3"
+   },
+   {
+    "name": "bestiary:real/beast_boar_ambient4"
+   },
+   {
+    "name": "bestiary:real/beast_boar_ambient5"
+   },
+   {
+    "name": "bestiary:real/beast_boar_ambient6"
+   }
+  ]
+ },
+ "beast.boar_hurt": {
+  "sounds": [
+   {
+    "name": "bestiary:real/beast_boar_hurt1"
+   },
+   {
+    "name": "bestiary:real/beast_boar_hurt2"
+   },
+   {
+    "name": "bestiary:real/beast_boar_hurt3"
+   }
+  ]
+ },
+ "beast.boar_death": {
+  "sounds": [
+   {
+    "name": "bestiary:real/beast_boar_death1"
+   },
+   {
+    "name": "bestiary:real/beast_boar_death2"
+   }
+  ]
+ },
+ "beast.ent_creak": {
+  "sounds": [
+   {
+    "name": "bestiary:real/beast_ent_creak1"
+   },
+   {
+    "name": "bestiary:real/beast_ent_creak2"
+   },
+   {
+    "name": "bestiary:real/beast_ent_creak3"
+   },
+   {
+    "name": "bestiary:real/beast_ent_creak4"
+   },
+   {
+    "name": "bestiary:real/beast_ent_creak5"
+   },
+   {
+    "name": "bestiary:real/beast_ent_creak6"
+   }
+  ]
+ },
+ "beast.ent_groan": {
+  "sounds": [
+   {
+    "name": "bestiary:real/beast_ent_groan1"
+   },
+   {
+    "name": "bestiary:real/beast_ent_groan2"
+   },
+   {
+    "name": "bestiary:real/beast_ent_groan3"
+   }
+  ]
+ }
+}

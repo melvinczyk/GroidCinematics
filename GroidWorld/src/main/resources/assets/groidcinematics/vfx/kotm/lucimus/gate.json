@@ -1,0 +1,68 @@
+{
+ "layers": [
+  {
+   "tex": "cf_ringbreak",
+   "emit": {
+    "burst": 1
+   },
+   "life": 12,
+   "size": 6,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "ring",
+   "tex": "band",
+   "dur": 60,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     0.6
+    ],
+    [
+     1,
+     0.6
+    ]
+   ],
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "axisDir": true
+  }
+ ]
+}

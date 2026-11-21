@@ -1,0 +1,20 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:stony_peaks",
+    "minecraft:stony_shore",
+    "minecraft:windswept_gravelly_hills"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/boulder_field",
+  "placement": "ground",
+  "sink": 3,
+  "resident": "groidcinematics:m3h_basarios",
+  "resident_pos": [
+    21,
+    4,
+    26
+  ]
+}

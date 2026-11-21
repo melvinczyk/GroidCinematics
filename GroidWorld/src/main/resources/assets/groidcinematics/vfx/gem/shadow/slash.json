@@ -1,0 +1,141 @@
+{
+ "layers": [
+  {
+   "tex": "cfx_slash",
+   "emit": {
+    "burst": 1
+   },
+   "life": 7,
+   "size": 5,
+   "rot": [
+    -40,
+    40
+   ],
+   "offset": [
+    0,
+    1.1,
+    0
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint2"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "cf_smoke",
+   "emit": {
+    "burst": 6
+   },
+   "life": [
+    10,
+    18
+   ],
+   "size": [
+    1.0,
+    1.8
+   ],
+   "blend": "alpha",
+   "color": "#120d1c",
+   "shape": {
+    "type": "sphere",
+    "r": 0.6
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.05,
+     0.14
+    ]
+   },
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.15,
+     0.7
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    1.0,
+    0
+   ]
+  },
+  {
+   "tex": "streak",
+   "emit": {
+    "burst": 10
+   },
+   "life": [
+    6,
+    13
+   ],
+   "size": [
+    0.12,
+    0.26
+   ],
+   "stretch": 3.0,
+   "offset": [
+    0,
+    1.0,
+    0
+   ],
+   "vel": {
+    "mode": "rand",
+    "speed": [
+     0.3,
+     0.8
+    ],
+    "spread": 70
+   },
+   "gravity": 0.05,
+   "drag": 0.9,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

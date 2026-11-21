@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:cf/block/glass2",
+    "up": "groidcinematics:cf/block/glass2",
+    "north": "groidcinematics:cf/block/glass2",
+    "east": "groidcinematics:cf/block/glass2",
+    "south": "groidcinematics:cf/block/glass2",
+    "west": "groidcinematics:cf/block/glass2",
+    "particle": "groidcinematics:cf/block/glass2"
+  },
+  "render_type": "translucent"
+}

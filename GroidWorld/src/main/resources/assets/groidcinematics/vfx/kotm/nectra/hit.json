@@ -1,0 +1,85 @@
+{
+ "layers": [
+  {
+   "tex": "honey",
+   "emit": {
+    "burst": 8
+   },
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    0.3,
+    0.5
+   ],
+   "vel": {
+    "mode": "dir",
+    "speed": [
+     0.2,
+     0.4
+    ],
+    "spread": 60
+   },
+   "gravity": 0.05,
+   "collide": true,
+   "color": [
+    [
+     0,
+     "#fff0b0"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "blend": "alpha",
+   "stretch": 0.6
+  },
+  {
+   "tex": "hex",
+   "emit": {
+    "burst": 1
+   },
+   "life": 6,
+   "size": 2,
+   "orient": "dir",
+   "rot": 0,
+   "color": "tint",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.3
+    ]
+   ]
+  }
+ ]
+}

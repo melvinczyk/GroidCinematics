@@ -1,0 +1,33 @@
+{
+  "textures": {
+    "particle": "groidcinematics:block/chalk_cross_red",
+    "tex": "groidcinematics:block/chalk_cross_red"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.02,
+        0
+      ],
+      "to": [
+        16,
+        0.02,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 0,
+          "texture": "#tex"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

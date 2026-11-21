@@ -1,0 +1,53 @@
+{
+ "layers": [
+  {
+   "tex": "streak",
+   "emit": {
+    "rate": 8
+   },
+   "dur": 60,
+   "shape": {
+    "type": "ring",
+    "r": 1.8
+   },
+   "shapeOnDir": true,
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.3,
+     0.6
+    ]
+   },
+   "gravity": 0.04,
+   "life": [
+    6,
+    10
+   ],
+   "size": [
+    0.12,
+    0.2
+   ],
+   "stretch": 4,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# Deliveries the Wisp picks up: WANT<TAB>message — WANT = who the delivery names (NONE = nobody: a fetch or chatter).
+# java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispGive --cases tools/wisp_give_cases.txt
+david	wisp give david a raw iron
+david	wisp give david raw iron
+carter	wisp give carter reaw iron
+nick	wisp give nick 32 string
+steve	send 5 iron to steve
+steve	pass my iron ingots to steve
+sam	wisp take this to sam
+david	wisp hand david my sword
+NONE	give me 5 iron
+NONE	give me the torches
+NONE	hand me the sword
+NONE	wisp bring me 2 apples

@@ -1,0 +1,266 @@
+{
+ "comment": "docs/proposals/ENDGAME_REWARDS.md: entity id (groidcinematics:) -> class, element gem, calamity unique gem and template",
+ "beasts": {
+  "m3h_arzuros": {
+   "class": "beast",
+   "element": "nature",
+   "gem": "nature"
+  },
+  "um_great_jagras": {
+   "class": "beast",
+   "element": "nature",
+   "gem": "nature"
+  },
+  "m3h_rhenokaika": {
+   "class": "beast",
+   "element": "nature",
+   "gem": "nature"
+  },
+  "um_anjanath": {
+   "class": "beast",
+   "element": "fire",
+   "gem": "fire"
+  },
+  "um_rathalos": {
+   "class": "beast",
+   "element": "fire",
+   "gem": "fire"
+  },
+  "m3h_uragaan": {
+   "class": "beast",
+   "element": "fire",
+   "gem": "fire"
+  },
+  "um_zinogre": {
+   "class": "beast",
+   "element": "lightning",
+   "gem": "lightning"
+  },
+  "m3h_khezu": {
+   "class": "beast",
+   "element": "lightning",
+   "gem": "lightning"
+  },
+  "m3h_barioth": {
+   "class": "beast",
+   "element": "ice",
+   "gem": "ice"
+  },
+  "m3h_blangonga": {
+   "class": "beast",
+   "element": "ice",
+   "gem": "ice"
+  },
+  "m3h_zamtrios": {
+   "class": "beast",
+   "element": "ice",
+   "gem": "ice"
+  },
+  "m3h_plesioth": {
+   "class": "beast",
+   "element": "water",
+   "gem": "water"
+  },
+  "m3h_deep_sea_somnacanth": {
+   "class": "beast",
+   "element": "water",
+   "gem": "water"
+  },
+  "m3h_basarios": {
+   "class": "beast",
+   "element": "stone",
+   "gem": "stone"
+  },
+  "m3h_tetsucabra": {
+   "class": "beast",
+   "element": "stone",
+   "gem": "stone"
+  },
+  "um_barroth": {
+   "class": "beast",
+   "element": "swamp",
+   "gem": "swamp"
+  },
+  "um_jade_barroth": {
+   "class": "beast",
+   "element": "swamp",
+   "gem": "swamp"
+  },
+  "um_jyuratodus": {
+   "class": "beast",
+   "element": "swamp",
+   "gem": "swamp"
+  },
+  "um_great_girros": {
+   "class": "beast",
+   "element": "swamp",
+   "gem": "swamp"
+  },
+  "antarchy_emperor_scorpion": {
+   "class": "beast",
+   "element": "swamp",
+   "gem": "swamp"
+  },
+  "antarchy_manticore": {
+   "class": "beast",
+   "element": "blood",
+   "gem": "blood"
+  },
+  "antarchy_stratoshark": {
+   "class": "beast",
+   "element": "wind",
+   "gem": "wind"
+  },
+  "m3h_nargacuga": {
+   "class": "beast",
+   "element": "shadow",
+   "gem": "shadow"
+  },
+  "antarchy_nightmare": {
+   "class": "beast",
+   "element": "ender",
+   "gem": "ender"
+  },
+  "m3h_bulldrome": {
+   "class": "lesser"
+  },
+  "m3h_popo": {
+   "class": "lesser"
+  },
+  "antarchy_springbug": {
+   "class": "lesser"
+  },
+  "antarchy_spit_bug": {
+   "class": "lesser"
+  },
+  "antarchy_hercules_beetle": {
+   "class": "lesser"
+  },
+  "antarchy_mantis": {
+   "class": "lesser"
+  },
+  "antarchy_basilisk": {
+   "class": "lesser"
+  },
+  "kotm_vissiyah": {
+   "class": "calamity",
+   "gem": "boss_gems/infernal_overlord",
+   "template": "vissiyah",
+   "element": "fire"
+  },
+  "kotm_titanoserpant": {
+   "class": "calamity",
+   "gem": "boss_gems/howling_storm",
+   "template": "titanoserpant",
+   "element": "water"
+  },
+  "antarchy_kraken": {
+   "class": "calamity",
+   "gem": "boss_gems/ruler_of_abyss",
+   "template": "kraken",
+   "element": "water"
+  },
+  "kotm_grugantuar": {
+   "class": "calamity",
+   "gem": "boss_gems/void_guardian",
+   "template": "grugantuar",
+   "element": "stone"
+  },
+  "kotm_anguirus": {
+   "class": "calamity",
+   "gem": "boss_gems/withered_sentinel",
+   "template": "anguirus",
+   "element": "stone"
+  },
+  "kotm_kinghog": {
+   "class": "calamity",
+   "gem": "boss_gems/guardian_of_hell",
+   "template": "kinghog",
+   "element": "fire"
+  },
+  "kotm_caligan": {
+   "class": "calamity",
+   "gem": "boss_gems/blood_tyrant",
+   "template": "caligan",
+   "element": "blood"
+  },
+  "kotm_dragan": {
+   "class": "calamity",
+   "gem": "boss_gems/fallen_warrior",
+   "template": "dragan",
+   "element": "ice"
+  },
+  "kotm_lucimus": {
+   "class": "calamity",
+   "gem": "compat/divine_stone",
+   "template": "lucimus",
+   "element": "holy"
+  },
+  "kotm_nostarion": {
+   "class": "calamity",
+   "gem": "compat/nyxite_crystal",
+   "template": "nostarion",
+   "element": "ender"
+  },
+  "kotm_nectra": {
+   "class": "calamity",
+   "gem": "compat/verdanite_shard",
+   "template": "nectra",
+   "element": "nature"
+  },
+  "kotm_fish_nectra": {
+   "class": "calamity",
+   "gem": "compat/iceandfire/abyssal_pearl",
+   "template": "nectra",
+   "element": "water"
+  },
+  "kotm_titanosalmon": {
+   "class": "calamity",
+   "gem": "compat/thunderheart_fragment",
+   "template": "titanosalmon",
+   "element": "lightning"
+  },
+  "kotm_skewdan": {
+   "class": "calamity",
+   "gem": "compat/voidmancers_eye",
+   "template": "skewdan",
+   "element": "shadow"
+  },
+  "kotm_grumpzilla": {
+   "class": "calamity",
+   "gem": "compat/power_eldritch",
+   "template": "grumpzilla",
+   "element": "shadow"
+  },
+  "kotm_anglopine": {
+   "class": "calamity",
+   "gem": "compat/emberheart_shard",
+   "template": "anglopine",
+   "element": "swamp"
+  },
+  "kotm_king_gumborah": {
+   "class": "calamity",
+   "gem": "compat/spell_general",
+   "template": "gumborah",
+   "element": "swamp"
+  },
+  "kotm_jet_oxuwar": {
+   "class": "calamity",
+   "gem": "compat/spell_fire",
+   "template": "jetoxuwar",
+   "element": "wind"
+  },
+  "antarchy_king": {
+   "class": "calamity",
+   "gem": "compat/frostvein_crystal",
+   "template": "antarchy_king",
+   "element": "ice"
+  },
+  "antarchy_queen": {
+   "class": "calamity",
+   "gem": "compat/hemolith_shard",
+   "template": "antarchy_queen",
+   "element": "blood"
+  }
+ }
+}

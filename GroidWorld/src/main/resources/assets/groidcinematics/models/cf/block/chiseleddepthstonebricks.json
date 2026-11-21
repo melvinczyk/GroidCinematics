@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "groidcinematics:cf/block/carved_depths_stone_bricks_top",
+    "particle": "groidcinematics:cf/block/carved_depths_stone_bricks_top"
+  },
+  "render_type": "solid"
+}

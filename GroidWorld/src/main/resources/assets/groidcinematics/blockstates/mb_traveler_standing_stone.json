@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "half=lower": { "model": "mebahelelderscrollscore:block/traveler_standing_stone" },
+    "half=upper": { "model": "mebahelelderscrollscore:block/traveler_standing_stone_upper" }
+  }
+}

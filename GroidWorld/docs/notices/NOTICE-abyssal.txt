@@ -1,0 +1,5 @@
+Abyssal Corrupter 1.0.0 (Forge 1.20.1) by EdDYON. Copyright (c) EdDYON.
+Ported into Groid World (com.groid.cinematics.added.abyssal; resources under */abyssal/, made by tools/port_mod_assets.py) with the
+author's permission (obtained by the Groid Pack owner, recorded 2026-11-01). All rights in the original remain the author's; Groid World
+claims no authorship of his code, design, UI, text or assets.
+The boss model is by Black Star Glitters (https://blackstarglitters.blogspot.com/p/blog-page_16.html), used under that author's terms.

@@ -1,0 +1,1 @@
+{"loader": "forge:obj", "model": "groidcinematics:models/block/trophy/arkane_domains_dark_shaman_trophy.obj", "flip_v": true, "automatic_culling": false, "shade_quads": true, "render_type": "minecraft:cutout", "textures": {"particle": "groidcinematics:block/trophy/arkane_domains_dark_shaman_trophy"}}

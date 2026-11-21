@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "legendary_monsters:annihilation_pursuer",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,4371 @@
+# Whole sentences the Wisp's brain (WispSense) learns from, on top of the phrasebook. They are not cues: the phrasebook never matches them, they only
+# become points the brain compares an unread sentence with. INTENT|slot|sentence (slot may be empty; for GIFT, LOCATE, LORE, TALLY and CHAT it is the value a
+# sentence like this one means when its own words name none). Written as players type: typos, slang, rambles, indirect asks.
+# Never copy a line from tools/wisp_heldout*.txt in here: those sets measure the brain.
+SORT||can you tidy up my inventory for me
+SORT||my inventory is a total mess
+SORT||sort my items out please
+SORT||organize my hotbar
+SORT||clean my inventory up a bit
+SORT||put my items in some kind of order
+SORT||my stuff is all over the place can you sort it
+SORT||group my things together
+SORT||make my inventory neat
+SORT||sort my backpack
+SORT||rearrange my inventory
+SORT||organise everything im carrying
+STASH||put my extra stuff away in the chests
+STASH||store my cobblestone in a chest
+STASH||my inventory is full can you put stuff in storage
+STASH||take my junk to the chests
+STASH||deposit my blocks in storage
+STASH||unload my inventory into the chest
+STASH||put the stuff i dont need in my chests
+STASH||go stash my loot
+STASH||clear out my inventory into storage
+STASH||drop off my extra blocks in a chest
+STASH||im out of space put some things away
+STASH||can you empty my pockets into the chests
+STASH||throw everything i dont need in storage
+STASH||store all my ores
+FETCH||get me 10 iron from my chests
+FETCH||go grab some torches for me
+FETCH||i need a stack of wood
+FETCH||can you fetch my sword
+FETCH||bring me my pickaxe
+FETCH||i want some cooked beef
+FETCH||get my diamonds out of storage
+FETCH||could you bring over a few arrows
+FETCH||go get me a bucket
+FETCH||i could really use some coal
+FETCH||grab me 2 stacks of stone
+FETCH||bring me back some bread from the chest
+FETCH||fetch my armor from storage
+FETCH||i need more arrows bring me some
+FETCH||can i get some steak
+FETCH||hand me some planks from my chests
+FETCH||go get 16 glass
+GIFT|mend|heal me up please
+GIFT|mend|im hurt can you heal me
+GIFT|mend|patch me up im almost dead
+GIFT|mend|give me some health
+GIFT|mend|can you restore my hearts
+GIFT|mend|i need my health back
+GIFT|mend|fix my wounds
+GIFT|mend|regen me
+GIFT|cure|i got poisoned cure me
+GIFT|cure|get rid of this poison
+GIFT|cure|remove my bad effects
+GIFT|cure|im withering help
+GIFT|cure|can you cure this wither effect
+GIFT|cure|take away my poison
+GIFT|cure|i have hunger effect can you fix it
+GIFT|breathe|i cant breathe underwater
+GIFT|breathe|give me water breathing
+GIFT|breathe|im running out of air
+GIFT|breathe|let me breathe underwater
+GIFT|breathe|i keep running out of breath in the water
+GIFT|feather|give me slow falling
+GIFT|feather|im gonna fall catch me
+GIFT|feather|make me fall slowly
+GIFT|feather|i dont want fall damage
+GIFT|swift|give me a speed boost
+GIFT|swift|make me faster
+GIFT|swift|i want to go fast
+GIFT|swift|can you speed me up
+GIFT|swift|boost my speed
+GIFT|lantern|its so dark i cant see anything
+GIFT|lantern|light the way for me
+GIFT|lantern|can you be my light
+GIFT|lantern|give me some light down here
+GIFT|lantern|this cave is too dark
+GIFT|lantern|give me night vision
+GIFT|glow|make me glow
+GIFT|glow|light me up
+GIFT|glow|make me shine
+LOCATE|village|where is the nearest village
+LOCATE|village|find me a village to trade with
+LOCATE|village|is there a town around here
+LOCATE|village|i need to find villagers
+LOCATE|fortress|wheres a nether fortress
+LOCATE|fortress|i need to find a fortress for blaze rods
+LOCATE|fortress|point me to the closest fortress
+LOCATE|bastion_remnant|where is a bastion
+LOCATE|bastion_remnant|find me a piglin bastion
+LOCATE|ancient_city|where is the nearest ancient city
+LOCATE|ancient_city|i want to find a deep dark city
+LOCATE|woodland_mansion|find a woodland mansion
+LOCATE|woodland_mansion|where is the closest mansion
+LOCATE|ocean_monument|is there an ocean monument nearby
+LOCATE|ocean_monument|find me a water temple
+LOCATE|pillager_outpost|where is a pillager outpost
+LOCATE|pillager_outpost|is there an outpost close by
+LOCATE|ruined_portal|any ruined portals near here
+LOCATE|ruined_portal|find a broken portal
+LOCATE||whats the closest structure
+LOCATE||find me something to explore
+LORE|helvar|who is helvar anyway
+LORE|helvar|tell me about helvar
+LORE|helvar|whats helvars deal
+LORE|rider|what are the soul riders
+LORE|rider|who are those riders
+LORE|camp|what are the camps
+LORE|host|what is the host
+LORE|host|who are the army guys
+LORE|standard|what is the banner guy
+LORE|hound|what are those hounds
+LORE|clone|why are there copies of me
+LORE|brand|what is this brand on me
+LORE|beast|what is the beast
+LORE||tell me some lore
+LORE||whats the story of this world
+LORE||explain the history here
+TALLY|deaths|how many times did i die
+TALLY|deaths|whats my death count
+TALLY|deaths|how often have i died
+TALLY|kills|how many things have i killed
+TALLY|kills|whats my kill count
+TALLY|kills|how many mobs did i slay
+TALLY|time|how long have i been playing
+TALLY|time|whats my playtime
+TALLY|time|how many hours have i played
+CHAT|age|how old r u
+CHAT|sleep|do you ever sleep
+CHAT|eat|do you eat anything
+CHAT|fav|whats your favourite thing
+CHAT|fear|what are you scared of
+CHAT|friends|do you have any friends
+CHAT|pet|can i pet you
+CHAT|dream|do you dream
+CHAT|alive|are you even alive
+CHAT|secret|tell me a secret
+CHAT|story|tell me a story
+CHAT|feelings|do you have feelings
+CHAT|want|what do you want
+THREATS||is it safe around here
+THREATS||is anything going to attack me
+THREATS||am i safe right now
+THREATS||is there danger nearby
+THREATS||should i be scared
+THREATS||is something hunting me
+THREATS||am i gonna get ambushed
+THREATS||is this area dangerous
+THREATS||is it safe to go outside
+THREATS||anything hostile around
+THREATS||do i need to worry about mobs
+MOBCHECK||are there any zombies nearby
+MOBCHECK||any creepers around
+MOBCHECK||do you see any spiders
+MOBCHECK||is there an enderman close
+MOBCHECK||any skeletons near me
+AROUND||what is near me
+AROUND||whats around here
+AROUND||look around for me
+AROUND||what mobs are close by
+AROUND||give me a scan of the area
+STATS||am i hurt
+STATS||how hungry am i
+STATS||whats my health at
+STATS||how much food do i have left
+STATS||do i have any effects on me
+STAT||show me my stats
+STAT||what are all my attributes
+STAT||list my character stats
+WHEREAMI||whats my location
+WHEREAMI||what biome am i in
+WHEREAMI||i have no idea where i am
+WHEREAMI||what dimension is this
+HOME||how do i get back to my base
+HOME||guide me back to my house
+HOME||where is my base from here
+HOME||lead me home
+HOME||which direction is home
+HOME||how far is my house
+HOME||i want to go back to base
+GRAVE||where is my stuff from when i died
+GRAVE||take me to my grave
+GRAVE||show me my death point
+GRAVE||i died and lost my items
+GRAVE||lead me to where i died
+GRAVE||help me get my loot back from my death
+GRAVE||where did i drop everything
+FIND||which chest is my iron in
+FIND||do i have any gold stored
+FIND||where did i leave my sword
+FIND||find my emeralds in my chests
+FIND||where do i keep my food
+WAYPOINT_SET||save this location
+WAYPOINT_SET||mark this place
+WAYPOINT_SET||remember this spot for me
+WAYPOINT_SET||set a waypoint here
+WAYPOINT_SET||call this place my farm
+WAYPOINT_LIST||what spots have you saved
+WAYPOINT_LIST||list my waypoints
+WAYPOINT_LIST||show me my saved places
+WAYPOINT_FORGET||remove that waypoint
+WAYPOINT_FORGET||forget that place
+WAYPOINT_FORGET||delete my saved spot
+COME||come to me wisp
+COME||get over here now
+COME||where are you
+COME||come back to me
+COME||i need you over here
+COME||show yourself
+COME||where did you go
+STAY||stay with me
+STAY||dont leave me
+STAY||keep following me around
+STAY||stick close
+STAY||stay near me
+STAY||wait for me here
+STAY||hang around
+STOP||stop doing that right now
+STOP||cancel it
+STOP||stop it please
+STOP||quit what youre doing
+STOP||abort
+STOP||halt wisp
+SILENCE||you talk way too much
+SILENCE||shush
+SILENCE||give the chatter a rest
+SILENCE||less talking please
+SILENCE||can you stop yapping
+GO_AWAY||leave me be
+GO_AWAY||i want to be alone
+GO_AWAY||i dont need you right now
+GO_AWAY||go hang out somewhere else
+GOODBYE||bye wisp
+GOODBYE||see you later
+GOODBYE||im heading off now
+GOODBYE||goodnight
+GOODBYE||im gonna log off
+GOODBYE||catch you tomorrow
+GOODBYE||cya
+HELLO||hi there
+HELLO||hey wisp
+HELLO||good morning wisp
+HELLO||yo whats good
+HELLO||hello little light
+HELLO||hey hey
+HELLO||im back
+HELLO||greetings
+THANKS||thank you
+THANKS||thanks a bunch
+THANKS||you helped a lot thanks
+THANKS||appreciate you
+THANKS||ty wisp
+THANKS||much appreciated
+THANKS||thanks for the help
+THANKS||youre a lifesaver
+SORRY||im sorry
+SORRY||i didnt mean it
+SORRY||my apologies
+SORRY||please forgive me
+INSULT||youre useless
+INSULT||you suck
+INSULT||you are so dumb
+INSULT||worst companion ever
+INSULT||youre garbage
+INSULT||idiot wisp
+INSULT||you are annoying and stupid
+YES||yes
+YES||yeah sure
+YES||of course
+YES||absolutely
+YES||go ahead
+NO||no thank you
+NO||nah not right now
+NO||dont bother
+NO||i dont want that
+HOWRU||how are you
+HOWRU||hows your day
+HOWRU||how are you feeling wisp
+WHO||where did you come from
+WHO||who created you
+WHO||whats a wisp
+JOKE||know any good jokes
+LAUGH||lol
+LAUGH||haha thats funny
+LAUGH||lmao good one
+LAUGH||you crack me up
+HELP||what can you do
+HELP||what commands are there
+HELP||show me what you can help with
+HELP||what are you good for
+HELP||list your abilities
+TIME||how long until night
+TIME||when is morning
+WEATHER||will there be a storm
+WEATHER||when will the rain stop
+TRICK||spin in a circle
+COLOR||change your color
+COLOR||turn blue
+COLOR||be blue
+COLOR||can you glow blue
+COLOR||switch to blue
+PRESENT||i got you something
+PRESENT||here this is for you
+PRESENT||take this present
+PRESENT||have a treat
+FEEL||im sad
+FEEL||today was awful
+FEEL||im so happy right now
+FEEL||i feel alone
+FEEL||im really stressed out
+FEEL||im bored
+FEEL||im angry
+FEEL||nobody likes me
+FEEL||im excited
+ADVICE||what should i do now
+ADVICE||any tips for me
+ADVICE||give me a suggestion
+ADVICE||what do you recommend
+ADVICE||im stuck what do i do
+ADVICE||any advice
+PROGRESS||which boss is next
+PROGRESS||who should i fight next
+PROGRESS||what boss should i go for
+PROGRESS||whats my next goal
+BOSSCOUNT||how many bosses have i beaten
+BOSSCOUNT||how many bosses are left
+DAYS||what day is it
+DAYS||how many days have i survived
+ITEMINFO||what is this item
+ITEMINFO||what does this do
+ITEMINFO||what am i holding
+PACKSPACE||how much room do i have
+PACKSPACE||how many free slots do i have
+PHOTO||take a picture of me
+PHOTO||snap a photo
+IMPRESSION||do an impression
+IMPRESSION||imitate a creeper
+TIMER||set a timer
+TIMER||remind me in 5 minutes
+TIMER||let me know in ten minutes
+RECIPE||how do i craft a chest
+RECIPE||whats the recipe for a pickaxe
+RECIPE||how do i make a torch
+RECALL||whats my name
+RECALL||do you remember me
+RECALL||what do you know about me
+FORGET||forget everything about me
+FORGET||forget what i told you
+PAUSE||stop highlighting mobs
+PAUSE||turn off the warnings
+PAUSE||no more lore hints
+PAUSE||stop healing me
+PAUSE||disable your comments
+PAUSE||stop picking things up
+RESUME||turn the warnings back on
+RESUME||you can heal me again
+RESUME||resume your comments
+CHATTY||talk more
+CHATTY||i like hearing you talk
+CHATTY||chat with me more often
+CHATTY||dont be so quiet
+UNDO||put it all back
+UNDO||reverse what you did
+UNDO||undo the last thing
+PLAYERS||who else is online
+PLAYERS||is anyone else on
+PLAYERS||are there other players around
+PING||mark that mob
+PING||highlight that thing
+PING||tag that creature
+WHATISTHAT||what is that
+WHATISTHAT||what kind of mob is that
+WHATISTHAT||what am i looking at
+CHESTLOOK||whats in this chest
+CHESTLOOK||whats inside that barrel
+WEAR||how good is my gear
+WEAR||rate my armor
+HEAT||is helvar watching me
+HEAT||when does the next rider come
+HEAT||am i being hunted by helvar
+STATUS||are you mad at me
+STATUS||what mood are you in
+SETTINGS||what settings are on
+SETTINGS||what have i turned off
+COOLDOWN||whats your cooldown
+COOLDOWN||when can you heal me again
+# From the server's unread log (mostly voice slips): the real requests in it, and noise that means nothing (UNKNOWN), so the brain does not act on noise.
+GIFT|mend|can you heral me
+GIFT|mend|can you heel me
+GIFT|mend|wisp hael me
+THANKS||hank you wisp
+THANKS||thank yu wisp
+THANKS||tank you
+HELP||what can youdo
+HELP||wat can u do
+COLOR||i like you blue
+COLOR||io liek you blue
+COLOR||you look good in blue
+SORT||can you sort my chests
+SORT||can you sort my chests wisp
+FEEL||wisp you have a beautiful smile
+FEEL||you are so pretty wisp
+FEEL||me too wisp
+UNKNOWN||on a national honors
+UNKNOWN||what was like service
+UNKNOWN||the experimental anger
+UNKNOWN||there's you just you i'm automatically
+UNKNOWN||yesterday a very to
+UNKNOWN||he did you some it out
+UNKNOWN||so momentary
+UNKNOWN||it makes us
+UNKNOWN||i just really
+UNKNOWN||it really does your less death
+UNKNOWN||what are your on us
+UNKNOWN||can you highlight the main of the fog for me
+UNKNOWN||i killed out your the fighter guys and they dropped like and
+UNKNOWN||wisp can you increase your relative mass by a factor of two
+UNKNOWN||well wisp is this is actually crazy
+UNKNOWN||the rhythm
+UNKNOWN||and retort
+UNKNOWN||was it shaking
+UNKNOWN||on occasion
+UNKNOWN||the kitchen
+UNKNOWN||it already
+UNKNOWN||not ideal
+GIVE_TO||wisp can you give steve my diamond sword
+GIVE_TO||give nate 5 iron
+GIVE_TO||take this to alex for me
+GIVE_TO||send melvin some bread please
+GIVE_TO||hey wisp bring my pickaxe over to jake
+GIVE_TO||can you pass sam a stack of torches
+GIVE_TO||give my buddy notch 10 golden apples
+GIVE_TO||wisp hand dani the elytra
+GIVE_TO||deliver 32 cobblestone to kyle
+GIVE_TO||fly this over to emma
+GIVE_TO||gift tyler my spare bow
+GIVE_TO||i want mia to have my shield can you take it
+GIVE_TO||toss ryan a few arrows
+GIVE_TO||please send zoe all my coal
+GIVE_TO||give steev my diamonds
+GIVE_TO||sned nate 5 iron
+GIVE_TO||wisp gve alex my sword
+GIVE_TO||can u take my axe to melvn
+GIVE_TO||giv jake some food
+GIVE_TO||pass sma the lapis plz
+GIVE_TO||hand this to dnai
+GIVE_TO||wisp could you carry this over to kyle
+GIVE_TO||go give emma what im holding
+GIVE_TO||take 20 steak to tyler wisp
+GIVE_TO||yo send mia a water bucket
+GIVE_TO||nate needs some torches can you give him mine
+GIVE_TO||my friend alex is out of food give him my bread
+GIVE_TO||share my emeralds with ryan
+GIVE_TO||get this to zoe for me
+GIVE_TO||drop my spare armor off with chris
+GIVE_TO||would you mind delivering this to steve
+GIVE_TO||bring steve this
+GIVE_TO||lemme give nate this stack can you carry it
+GIVE_TO||wisp mail sam my map
+GIVE_TO||send over 2 stacks of oak logs to jake
+GIVE_TO||give him my sword the guy named kyle
+GIVE_TO||gimme a hand and give emma these potions
+# --- generated by tools/gen_brain_examples.py: edit the script, not the lines below ---
+FETCH||brnig me 2 stacks of torches please
+FETCH||briing me a few dirt
+FETCH||can you bring me a couple ender pearls lol
+FETCH||hey wisp bring me like 20 torches
+FETCH||bro bing me 10 my elytra now
+FETCH||wisp can you bring me a stack of arrows pls
+FETCH||hey wisp can you get me a few lapis pls
+FETCH||can you get me more food
+FETCH||can you get me like 20 stone brics
+FETCH||um can you get me 2 stacks of bones
+FETCH||can you get me like 20 obsidian
+FETCH||can you get me 2 stacks of cooked chicken
+FETCH||ok i need 32 copper now
+FETCH||hey i need 32 bread
+FETCH||i need a few my eytra
+FETCH||hey wisp i need 5 arrows wisp
+FETCH||um i need 2 stacks of my sword pls
+FETCH||i need gold
+FETCH||go grab 2 stacs of emeralds from my chests
+FETCH||go grab a few string from my chests please
+FETCH||hey go grab 32 planks from my chests bro
+FETCH||wisp go grab steak from my chests
+FETCH||yo go grab like 20 bread from my cehsts wisp
+FETCH||go grab a stack of potatoes from my chests please
+FETCH||bro fetch 32 food for me
+FETCH||wisp fetch some planks for me pls
+FETCH||hey wisp fetch a few coal for me
+FETCH||can you fetch some my helmet for me now
+FETCH||wisp fetch a few bones for me lol
+FETCH||bro fetch emeralds for me bro
+FETCH||wisp could you bring a few a bucekt over
+FETCH||could you bring more copper over
+FETCH||bro could you bring 5 oak logs over please
+FETCH||wisp could you bring 2 stacks of steak over rn
+FETCH||yo could you bring more oak logs over bro
+FETCH||bro could you bring 32 my bow over lol
+FETCH||wisp can you get a few my sword out of storage pls
+FETCH||um get 5 food out of storage rn
+FETCH||ok get a couple torches out of storage lol
+FETCH||bro get a stack of bones out of storage wisp
+FETCH||get 10 redstone out of storage
+FETCH||could you get some food out of storage
+FETCH||i want a couple my elytra
+FETCH||wisp i want 32 lapis now
+FETCH||i want more steak lol
+FETCH||i want some steak
+FETCH||i want arrows
+FETCH||hey i want like 20 iron pls
+FETCH||um go get a stack of a bucket now
+FETCH||could you go get 32 planks
+FETCH||wisp go get oak logs lol
+FETCH||go get a stack of torches
+FETCH||go get bread rn
+FETCH||um go get some bonees now
+FETCH||wisp hand me more cobblestone rn
+FETCH||hand me a few arrows wisp
+FETCH||hey hand me a stack of steak
+FETCH||hand me a couple emeralds rn
+FETCH||hey hand me a water bucket wisp
+FETCH||yo hand me 2 stacks of my pickaxe bro
+FETCH||can i have stone bricks from the chhests now
+FETCH||um can i have 32 bones from the chests
+FETCH||yo can i have 10 my helmet from the cests
+FETCH||can i have a stack of glass from the chests wisp
+FETCH||can i have a few my shield from the chsts lol
+FETCH||yo can i have more lapis from the chests
+FETCH||bro run and get planks
+FETCH||bro run and get more potatoes wisp
+FETCH||run and get like 20 obsiidan
+FETCH||run and get oak logs please
+FETCH||run and get 5 obsidian pls
+FETCH||hey wisp run and get some cooked chicken lol
+FETCH||yo im out of palnks bring me some lol
+FETCH||hey wisp im out of lapis bring me some pls
+FETCH||im out of bread bring me some lol
+FETCH||hey im out of redstone bring me some wisp
+FETCH||ok im out of my shield brig me some pls
+FETCH||im out of wool bring me some
+FETCH||ok need 10 steak real quick
+FETCH||ok need a couple planks real quick
+FETCH||need 5 obsidian real quick now
+FETCH||um need some stone bricks real quick
+FETCH||hey wisp need 2 stackks of obsidian real quick wisp
+FETCH||bro need more string real quick
+FETCH||um yo grab me a stack of copper bro
+FETCH||yo grab me 2 stacks of glass rn
+FETCH||bro yo grab me a few torches
+FETCH||yo grab me 2 stacks of diamonds rn
+FETCH||yo grab me like 20 my elytra rn
+FETCH||bro yo grab me like 20 a waater bucket wisp
+FETCH||i ran out of diamonds can you get more lol
+FETCH||um i ran out of a bucet can you get more bro
+FETCH||i ran out of lapis can you get more
+FETCH||i ran out of sand can you get more
+FETCH||hey wisp i ran out of redstone can you get more
+FETCH||hey wisp i ran out of my sword can you get more
+STASH||um put my stuff i dont need in a chest please
+STASH||can you put my ores in a chet
+STASH||could you put my junk in a chest
+STASH||yo put my gravel in a chest rn
+STASH||hey put my extra items in a chest wisp
+STASH||yo put my stuff i dont need in a chest pls
+STASH||sotre my loot
+STASH||store my dirt
+STASH||store my rotten flesh plase
+STASH||hey wisp store my cobble wisp
+STASH||wisp can you store my junk please
+STASH||can you store my stuff i dont need
+STASH||stash my junk
+STASH||stash my junk rn
+STASH||stash my blocks lol
+STASH||yo satsh my dirt
+STASH||hey wisp stash my seeds wisp
+STASH||stassh my ores
+STASH||hey wisp take my rotten flesh to sttorage rn
+STASH||wisp can you take my extra blocks to storage
+STASH||can you take my loot to storagge
+STASH||take my extra items to storage pls
+STASH||take my cobbe to storage
+STASH||take my junk to storage pls
+STASH||um dump my loot in the chests now
+STASH||wisp dump my junk in the chests please
+STASH||wisp dump my blocks in the chests please
+STASH||ok dump my ores in the chests plese
+STASH||ok dump my extra blocks in the chests
+STASH||hey wisp dump my extra iteems in the chests please
+STASH||um get my gravel out of my inventory and into a chest
+STASH||can you get my blocks out of my inventory and into a chest please
+STASH||could you get my extra items out of my inventory and into a chest wisp
+STASH||wisp can you get my extra blocks out of my inventory and into a chest lol
+STASH||hey get my gravel out of my inventory and into a chest
+STASH||ok get my loot out of my inventory and into a cest bro
+STASH||hey wisp my inventory is full of extra items store it
+STASH||bro my inventory is full of ores store it now
+STASH||my inventory is full of rotten flesh store it now
+STASH||hey wisp my inventory is full of ores store it wisp
+STASH||my inventory is full of blocks store it
+STASH||yo my inventory is full of cobble store it
+STASH||hey go put my ores away now
+STASH||can you go put my rotten flesh away please
+STASH||yo go put my loot away
+STASH||wisp can you go put my extra items away rn
+STASH||hey wisp go put my extra blocks away now
+STASH||yo go put my blocks away pls
+STASH||yo can you deposit my extra blocks wisp
+STASH||wisp can you deposit my junk
+STASH||wisp can you deposit my junk rn
+STASH||can you depsoit my seeds lol
+STASH||can you deposit my rotten flesh please
+STASH||can you deposit my cobble wisp
+STASH||offlod the junk into storage please
+STASH||offload the extra blocks into storage
+STASH||wisp offload the rotten flesh into storage lol
+STASH||offload the dirt into storage pls
+STASH||um offload the cobble into storage please
+STASH||ok offload the cobble into storage
+STASH||hey i dont need this cobble put it away pls
+STASH||i dont need this extra itmes put it away
+STASH||i dont need this loot put it away wisp
+STASH||um i dont need this blocks put it away wisp
+STASH||wisp i dont need this dirt put it away
+STASH||yo i dont need this ores put it away
+STASH||um clear my extra items into the chests
+STASH||wisp clear my extra blocks into the chests now
+STASH||hey wisp clear my dirt into the chests now
+STASH||clear my extra blocks into the chests
+STASH||clear my rottn flesh into the chests lol
+STASH||clear my loot into the chests bro
+SORT||sort my hotbar
+SORT||sort my inv
+SORT||hey wisp sort my stuff rn
+SORT||sort my inv pls
+SORT||um sort my iems bro
+SORT||bro sort my items wisp
+SORT||hey wisp organize my backpack rn
+SORT||bro organize my bag pls
+SORT||organize my inventory
+SORT||wisp can you organize my inventory rn
+SORT||yo organize my backpack
+SORT||hey organize my bag
+SORT||tidy up my items lol
+SORT||wisp tidy up my htbar bro
+SORT||wisp tidy up my hotbar
+SORT||tidy up my ittems lol
+SORT||hey tidy up my inv
+SORT||yo tidy up my inv
+SORT||clean up my inv bro
+SORT||wisp clean up my bag lol
+SORT||hey clean up my stuff lol
+SORT||clean up my items please
+SORT||clean up my items
+SORT||wisp clean up my items pls
+SORT||wisp my bag is a mess pls
+SORT||hey my inv is a mess
+SORT||my bag is a mess pls
+SORT||yo my hotbar is a mess please
+SORT||wisp my inventory is a mess bro
+SORT||wisp can you arrange my bag
+SORT||um can you arrange my bag
+SORT||can you arrange my inv pelase
+SORT||can you arrange my bag please
+SORT||hey wisp can you arrange my bag bro
+SORT||wisp fix up my backpack its so messy lol
+SORT||fix up my stuff its so messy wisp
+SORT||fix up my items its so messy
+SORT||ok fix up my inv its so messy
+SORT||fix up my iteems its so messy
+SORT||fix up my hotbar its so messy pls
+SORT||hey put my items in order rn
+SORT||um put my inv in oder
+SORT||yo put my bag in order
+SORT||put my backpack in order
+SORT||ok put my backppack in order
+SORT||wisp can you put my backpack in order pls
+SORT||my bag is cluttered pls
+SORT||bro my bag is clluttered
+SORT||yo my inventory is cluttered
+SORT||wisp my suff is cluttered please
+SORT||my sutff is cluttered wisp
+SORT||yo my backpack is cluttered lol
+SORT||um reorganize my items
+SORT||reorganize my bag
+SORT||wisp reorganize my items rn
+SORT||wisp reorganize my inventory please
+SORT||hey reorganize my backpack now
+SORT||wisp reorganize my bag
+LOCATE|village|wisp where is the neaarest town
+LOCATE|village|wherre is the nearest village
+LOCATE|village|um find me a town
+LOCATE|village|find me a town
+LOCATE|village|hey is there a village near here lol
+LOCATE|village|ok is thre a town near here pls
+LOCATE|village|any villagers close by rn
+LOCATE|village|any village closse by lol
+LOCATE|village|hey wisp how far is the closest villagers bro
+LOCATE|village|how far is the clsest villagers
+LOCATE|village|help me find a villagers rn
+LOCATE|village|bro help me find a town
+LOCATE|village|point me to a town
+LOCATE|village|i need to find a town now
+LOCATE|village|um i need to find a town please
+LOCATE|village|could you locate a town please
+LOCATE|village|wisp can you loacte a village bro
+LOCATE|village|bro wheres a town around here please
+LOCATE|village|hey wheres a town around here pls
+LOCATE|village|wisp can you find the neaest town
+LOCATE|village|can you find the nearest village lol
+LOCATE|village|um which way to a villagers
+LOCATE|village|wisp which way to a village
+LOCATE|fortress|yo where is the nearest nether fortress pls
+LOCATE|fortress|bro where is the nearest fortress now
+LOCATE|fortress|yo find me a fortress
+LOCATE|fortress|ok find me a fortess
+LOCATE|fortress|um is there a enther fortress near here
+LOCATE|fortress|is there a fortress near here now
+LOCATE|fortress|any nether fortress closse by please
+LOCATE|fortress|any nether frtress close by wisp
+LOCATE|fortress|how far is the closest fortress please
+LOCATE|fortress|um how far is the closest nether fortress pls
+LOCATE|fortress|um help me find a fortress pls
+LOCATE|fortress|bro help me find a fortress
+LOCATE|fortress|can you point me to a fortress
+LOCATE|fortress|point me to a fortress
+LOCATE|fortress|ok i need to find a nether fortress bro
+LOCATE|fortress|i need to find a nether fortress
+LOCATE|fortress|locate a fortress wisp
+LOCATE|fortress|can you locate a nether fortress
+LOCATE|fortress|bro wheres a fortress around here lol
+LOCATE|fortress|wisp wheres a nether fortress around here now
+LOCATE|fortress|can you find the neearest fortress bro
+LOCATE|fortress|bro can you find the nearest fortress lol
+LOCATE|fortress|which way to a fortress lol
+LOCATE|fortress|hey wisp which way to a fortress bro
+LOCATE|bastion_remnant|um where is the nearest bastion bro
+LOCATE|bastion_remnant|where is the nearest piglin bastion wisp
+LOCATE|bastion_remnant|can you find me a bastion please
+LOCATE|bastion_remnant|find me a piglin bastion now
+LOCATE|bastion_remnant|is there a bastion near here
+LOCATE|bastion_remnant|um is therre a piglin bastion near here pls
+LOCATE|bastion_remnant|wisp any bastion cloe by rn
+LOCATE|bastion_remnant|any bastion close by lol
+LOCATE|bastion_remnant|wisp how far is the closest bastion now
+LOCATE|bastion_remnant|how far is the closest bastion
+LOCATE|bastion_remnant|ok help me find a piglin bastion pls
+LOCATE|bastion_remnant|hey help me find a bastion lol
+LOCATE|bastion_remnant|wisp can you point me to a piglin bastion lol
+LOCATE|bastion_remnant|bro point me to a bastion now
+LOCATE|bastion_remnant|um i need to find a bastion
+LOCATE|bastion_remnant|i need to find a basstion
+LOCATE|bastion_remnant|locate a bastion wisp
+LOCATE|bastion_remnant|wisp locate a bastion
+LOCATE|bastion_remnant|um wheres a piglin bastion around here
+LOCATE|bastion_remnant|bro wheres a piglin bastion around here bro
+LOCATE|bastion_remnant|can you find the nearest bastion
+LOCATE|bastion_remnant|can you find the nearest batsion bro
+LOCATE|bastion_remnant|bro which way to a piglin bastion
+LOCATE|bastion_remnant|which way to a piglin bastion
+LOCATE|ancient_city|where is the nearest deep dark city now
+LOCATE|ancient_city|where is the nearest deep dark city
+LOCATE|ancient_city|yo find me a deep dark city
+LOCATE|ancient_city|can you find me a deep dark city bro
+LOCATE|ancient_city|is there a deep dark city near here pls
+LOCATE|ancient_city|um is there a ancient city near here
+LOCATE|ancient_city|yo any ancient city close by
+LOCATE|ancient_city|any ancient city close by
+LOCATE|ancient_city|hey how far is the closest deep dark city
+LOCATE|ancient_city|how far is the cllosest ancient city
+LOCATE|ancient_city|help me find a deep dark city now
+LOCATE|ancient_city|wisp can you help me find a deep dark city wisp
+LOCATE|ancient_city|hey point me to a deep dark city bro
+LOCATE|ancient_city|ok point me to a deep dark city
+LOCATE|ancient_city|bro i need to find a deep dark city
+LOCATE|ancient_city|i need to find a ancient city
+LOCATE|ancient_city|ok locate a deep dark city now
+LOCATE|ancient_city|can you locate a deep dark city
+LOCATE|ancient_city|yo wheres a ancient city around here
+LOCATE|ancient_city|wheres a deep dark city around here
+LOCATE|ancient_city|ok can you find the nearest ancient city please
+LOCATE|ancient_city|ok can you find the nearet deep dark city lol
+LOCATE|ancient_city|which way to a deep dark city
+LOCATE|ancient_city|which way to a ancient city
+LOCATE|woodland_mansion|hey where is the nearest woodland mansion lol
+LOCATE|woodland_mansion|where is the nearest mansion pls
+LOCATE|woodland_mansion|find me a woodland mansion
+LOCATE|woodland_mansion|hey find me a mansion plaese
+LOCATE|woodland_mansion|is there a mansion near here pls
+LOCATE|woodland_mansion|is there a woodland mansion near here please
+LOCATE|woodland_mansion|any mansion close by lol
+LOCATE|woodland_mansion|hey wisp any mansion close by please
+LOCATE|woodland_mansion|bro how far is the closest maansion lol
+LOCATE|woodland_mansion|hey wisp how far is the colsest mansion bro
+LOCATE|woodland_mansion|help me find a woodland mansion lol
+LOCATE|woodland_mansion|ok help me find a woodland mansion
+LOCATE|woodland_mansion|point me to a woodland mansion please
+LOCATE|woodland_mansion|could you point me to a mansion please
+LOCATE|woodland_mansion|ok i need to find a woodland mansion
+LOCATE|woodland_mansion|um i need to find a woodland mansion lol
+LOCATE|woodland_mansion|locate a mansion now
+LOCATE|woodland_mansion|can you locate a mansion bro
+LOCATE|woodland_mansion|wheres a mansion around here wisp
+LOCATE|woodland_mansion|wheres a woodland mansion arounnd here wisp
+LOCATE|woodland_mansion|can you find the nearest mansion pls
+LOCATE|woodland_mansion|can you find the nearest mansion lol
+LOCATE|woodland_mansion|hey which way to a woodland mansion please
+LOCATE|woodland_mansion|which way to a woodland mansion
+LOCATE|ocean_monument|where is the nearest water temple
+LOCATE|ocean_monument|hey where is the nearest ocean monument please
+LOCATE|ocean_monument|yo find me a ocean monument please
+LOCATE|ocean_monument|wisp find me a water temple lol
+LOCATE|ocean_monument|bro is there a ocean monument near here wisp
+LOCATE|ocean_monument|is thhere a water temple near here wisp
+LOCATE|ocean_monument|wisp any water temple close by pls
+LOCATE|ocean_monument|wisp any water temple close by
+LOCATE|ocean_monument|how far is the closest ocean monument now
+LOCATE|ocean_monument|wisp how far is the closest water teple bro
+LOCATE|ocean_monument|hey wisp help me find a water temple rn
+LOCATE|ocean_monument|ok help me find a ocean monumnet
+LOCATE|ocean_monument|ok point me to a water temple wisp
+LOCATE|ocean_monument|point me to a ocean monument rn
+LOCATE|ocean_monument|um i need to find a ocean monument bro
+LOCATE|ocean_monument|ok i need to find a ocean monumeent lol
+LOCATE|ocean_monument|hey locate a ocean monument
+LOCATE|ocean_monument|locate a water temple now
+LOCATE|ocean_monument|hey wisp wheres a water temple around here wisp
+LOCATE|ocean_monument|wheres a ocean monument around here now
+LOCATE|ocean_monument|can you find the nearest ocean monument
+LOCATE|ocean_monument|can you find the nearest water temple now
+LOCATE|ocean_monument|wihch way to a water temple
+LOCATE|ocean_monument|which way to a occean monument wisp
+LOCATE|pillager_outpost|wisp where is the nearest pillager outpost
+LOCATE|pillager_outpost|um where is the nearest plilager outpost wisp
+LOCATE|pillager_outpost|hey find me a pilllager outpost bro
+LOCATE|pillager_outpost|bro find me a pillgaer outpost
+LOCATE|pillager_outpost|is there a outpost near here rn
+LOCATE|pillager_outpost|is there a pilager outpost near here now
+LOCATE|pillager_outpost|any outpost close by
+LOCATE|pillager_outpost|wisp any outpost close by
+LOCATE|pillager_outpost|wisp how far is the closest pillager outpost
+LOCATE|pillager_outpost|how far is the closest outpost lol
+LOCATE|pillager_outpost|could you help me find a pillager outpost
+LOCATE|pillager_outpost|help me find a pillager outpost
+LOCATE|pillager_outpost|ok point me to a pillager outpost
+LOCATE|pillager_outpost|hey wisp point me to a outpost please
+LOCATE|pillager_outpost|i need to find a outpost
+LOCATE|pillager_outpost|hey i need to find a outpost bro
+LOCATE|pillager_outpost|can you locate a outpost
+LOCATE|pillager_outpost|um locate a outpost now
+LOCATE|pillager_outpost|wheres a outpost around here rn
+LOCATE|pillager_outpost|wisp wheres a outpost around here
+LOCATE|pillager_outpost|can you find the nearst outpost
+LOCATE|pillager_outpost|can you find the nearest outpost rn
+LOCATE|pillager_outpost|which way to a pillager outpost please
+LOCATE|pillager_outpost|whhich way to a outpost lol
+LOCATE|ruined_portal|where is the nearest ruined portal rn
+LOCATE|ruined_portal|hey wisp where is the nearest broken portal wisp
+LOCATE|ruined_portal|wisp can you find me a ruined portal
+LOCATE|ruined_portal|find me a broken portal lol
+LOCATE|ruined_portal|is there a broken portal near here wisp
+LOCATE|ruined_portal|is there a ruined portal near here
+LOCATE|ruined_portal|hey any ruined portal close by
+LOCATE|ruined_portal|hey wisp any broken portal close by now
+LOCATE|ruined_portal|how far is the closest broken portal pls
+LOCATE|ruined_portal|how far is the closest ruined portal bro
+LOCATE|ruined_portal|wisp help me find a broken portal rn
+LOCATE|ruined_portal|can you help me find a broken portal
+LOCATE|ruined_portal|wisp can you point me to a ruined portal pls
+LOCATE|ruined_portal|can you point me to a broken portal lol
+LOCATE|ruined_portal|bro i need to find a broken portal now
+LOCATE|ruined_portal|wisp i need to find a broken portal pls
+LOCATE|ruined_portal|hey wisp loocate a broken portal bro
+LOCATE|ruined_portal|um locate a broken portal
+LOCATE|ruined_portal|wheres a broken portal around here
+LOCATE|ruined_portal|wheres a broken portal around here now
+LOCATE|ruined_portal|wisp can you find the nearest ruined portal now
+LOCATE|ruined_portal|ok can you find the nearest broken portal wisp
+LOCATE|ruined_portal|wisp which way to a boken portal now
+LOCATE|ruined_portal|which way to a ruined portal
+LORE|helvar|um who is helvar bro
+LORE|helvar|bro who is helvar lol
+LORE|helvar|what is helvar lol
+LORE|helvar|what is heelvar
+LORE|helvar|um tell me abuot helvar
+LORE|helvar|ok tell me about helvar
+LORE|helvar|whats the deal with helvar please
+LORE|helvar|whats the deal with helvar wisp
+LORE|helvar|explain helvar to me
+LORE|helvar|yo explain helvar to me wisp
+LORE|helvar|wisp what do you know about helvar lol
+LORE|helvar|hey what do you know about helvar rn
+LORE|helvar|hwats the story behind helvar
+LORE|helvar|bro whats the story behind helvar please
+LORE|helvar|um i want to know about helvar now
+LORE|helvar|wisp i want to know about helvar wisp
+LORE|rider|yo who is soul riders
+LORE|rider|who is soul riders wisp
+LORE|rider|hey wisp what is soul riders lol
+LORE|rider|what is the riders pls
+LORE|rider|wisp tell me about soul riders lol
+LORE|rider|wisp can you tell me about soul riders
+LORE|rider|hey whats the deal with the riders
+LORE|rider|hey wisp whats the deal with the riders
+LORE|rider|wisp explain the riders to me now
+LORE|rider|bro explain the riders to me
+LORE|rider|bro what do you know abot soul riders
+LORE|rider|hey what do you know about soul riders
+LORE|rider|whats the story behind the riders
+LORE|rider|hey wisp whats the story behind soul riders rn
+LORE|rider|i want to know about the riiders
+LORE|rider|ok i want to know about soul riders lol
+LORE|host|who is the host
+LORE|host|wisp who is the host
+LORE|host|what is the host lol
+LORE|host|what is the army please
+LORE|host|tell me about the army wisp
+LORE|host|yo tell me baout the army
+LORE|host|wisp whats the deal with the host
+LORE|host|whats the deal with the army
+LORE|host|ok explain the army to me
+LORE|host|ok explain the army to me wisp
+LORE|host|what do you know aobut the host now
+LORE|host|what do you know about the host
+LORE|host|hey whats the story behind the army wisp
+LORE|host|whats the story behind the army lol
+LORE|host|i want to know about the host
+LORE|host|um i want to know about the host lol
+LORE|camp|hey wisp who is those camps
+LORE|camp|who is the camps now
+LORE|camp|bro what is those cammps lol
+LORE|camp|yo what is the camps pleae
+LORE|camp|tell me about the camps now
+LORE|camp|could you tell me about the caamps now
+LORE|camp|ok whats the deal with those camps wisp
+LORE|camp|wisp whats the deal with those camps
+LORE|camp|hey wisp explain the camps to me now
+LORE|camp|explain the cams to me please
+LORE|camp|what do you know abut those camps pls
+LORE|camp|what do you know about the camps bro
+LORE|camp|wisp whats the story behind the camps bro
+LORE|camp|hey whats the tsory behind those camps rn
+LORE|camp|wisp i want to know about the camps plesae
+LORE|camp|hey i want to know about those camps bro
+LORE|hound|who is the hounds
+LORE|hound|who is the houdns
+LORE|hound|wisp what is the hounds lol
+LORE|hound|wisp what is the houndds
+LORE|hound|could you tell me about the hounds lol
+LORE|hound|um tell me about the hounds now
+LORE|hound|whats the deal with the hounds
+LORE|hound|bro whats the deal with the hounds lol
+LORE|hound|explain the hounds to me wisp
+LORE|hound|wisp explain the hounds to me
+LORE|hound|what do you know about the hounds pls
+LORE|hound|ok what do you know about the houunds now
+LORE|hound|um whats the story behind the hounds
+LORE|hound|whats the story behind the hounds
+LORE|hound|i want to know aboout the hounds
+LORE|hound|bro i want to know about the hounds please
+LORE|standard|um who is the banner carrier
+LORE|standard|who is the standard bearer now
+LORE|standard|hey what is the standard bearer
+LORE|standard|what is the banner carrier wisp
+LORE|standard|tell me about the banner carrier bro
+LORE|standard|could you tell me about the standard bearer now
+LORE|standard|ok whats the deal with the standard bearer wisp
+LORE|standard|wisp whats the deal with the banner carrier bro
+LORE|standard|hey explain the standard bearer to me
+LORE|standard|explain the banner carrrier to me
+LORE|standard|bro what do you know about the banner carrier please
+LORE|standard|wisp what do you know about the standard bearer
+LORE|standard|whats the story behind the banner carrier lol
+LORE|standard|bro whats the story behind the standard bearer now
+LORE|standard|ok i want to know about the banner carrier lol
+LORE|standard|wisp i want to know about the standard bearer lol
+LORE|beast|who is the beast rn
+LORE|beast|um who is the beast
+LORE|beast|what is the beast now
+LORE|beast|what is the beat lol
+LORE|beast|could you tell me about the beast
+LORE|beast|hey tell me about the beast wisp
+LORE|beast|whats the deal with the beast
+LORE|beast|whatts the deal with the beast
+LORE|beast|yo explain the beast to me
+LORE|beast|wisp explain the beast to me now
+LORE|beast|bro what do you know abut the beast now
+LORE|beast|hey wisp what do you know about the beaast
+LORE|beast|whats the story behind the beast wisp
+LORE|beast|whats the story behind the beast now
+LORE|beast|hey wisp i want to know about the beast rn
+LORE|beast|i want to know about the beast please
+LORE|clone|yo who is the clones please
+LORE|clone|hey wisp who is the clones bro
+LORE|clone|wisp what is the clones pls
+LORE|clone|wisp what is the clones
+LORE|clone|hey wisp tell me baout the clones
+LORE|clone|bro tell me about the colnes
+LORE|clone|wisp whats the deal with the clones
+LORE|clone|whats the deal with the clones bro
+LORE|clone|explain the clones to me
+LORE|clone|hey explain the clones to me bro
+LORE|clone|hey what do you know about the clones pls
+LORE|clone|bro what do you know about the clones now
+LORE|clone|whats the story behind the clones lol
+LORE|clone|whats the story behind the cloes lol
+LORE|clone|um i want to know about the clones pls
+LORE|clone|um i want to know about the clones bro
+LORE|brand|who is the brand please
+LORE|brand|who is the brand bro
+LORE|brand|um what is the brand bro
+LORE|brand|hey wisp what is the brand
+LORE|brand|yo tell me about the brannd now
+LORE|brand|ok tell me about the band pls
+LORE|brand|yo whats the deal with the brand pls
+LORE|brand|whats the deal with the brand
+LORE|brand|ok explain the brand to me pls
+LORE|brand|explain the brand to me
+LORE|brand|ok what do you know about the brand
+LORE|brand|hey wisp what do you know about the brand wisp
+LORE|brand|hey wisp whats the story behind the brand wisp
+LORE|brand|wisp whats the story behind the brand pls
+LORE|brand|i want to know about the brand now
+LORE|brand|hey wisp i want to know about the brand rn
+MOBCHECK||any witces around lol
+MOBCHECK||ok any phantoms around please
+MOBCHECK||any drowned around pleae
+MOBCHECK||hey are there skeletons near me wisp
+MOBCHECK||wisp are there slimes near me now
+MOBCHECK||are there spiders near me
+MOBCHECK||um do you see any blazes please
+MOBCHECK||do you see any witches please
+MOBCHECK||wisp do you see any creepers now
+MOBCHECK||are phantoms nearby
+MOBCHECK||bro are zombies nearby bro
+MOBCHECK||are creepers nearby please
+MOBCHECK||hey wisp check for drowned please
+MOBCHECK||wisp can you check for creepers
+MOBCHECK||check for pillagers now
+MOBCHECK||hey is there any pillagers close lol
+MOBCHECK||bro is there any creepers close
+MOBCHECK||hey wisp is there any spiders close now
+MOBCHECK||look for creepers
+MOBCHECK||look for drowned rn
+MOBCHECK||um look for blazes now
+MOBCHECK||bro any endermen in this cave lol
+MOBCHECK||any zombies in this cave
+MOBCHECK||um any blazes in this cave please
+COLOR||hey wisp turn green lol
+COLOR||bro turn blue lol
+COLOR||can you turn grreen
+COLOR||turn pink please
+COLOR||bro turn rgeen
+COLOR||wisp can you turn yellow
+COLOR||hey go cyan bro
+COLOR||hey wisp go gold
+COLOR||wisp can you go cyan wisp
+COLOR||go orange
+COLOR||can you go yellow
+COLOR||ok go gold rn
+COLOR||be gold
+COLOR||wisp be pink
+COLOR||bro be purple
+COLOR||yo be yellow
+COLOR||um be cyan bro
+COLOR||be pink now
+COLOR||hey change to blue
+COLOR||yo change to white bro
+COLOR||wisp can you change to green bro
+COLOR||change to gold
+COLOR||wisp change to purple please
+COLOR||can you change to pink bro
+COLOR||switch your color to gold
+COLOR||switch your color to orange now
+COLOR||yo switch your color to blue
+COLOR||switch your color to red now
+COLOR||um switch your color to green
+COLOR||hey wisp swittch your color to blue now
+COLOR||wisp can you glow cyan lol
+COLOR||can you glow red
+COLOR||hey wisp can you glow green
+COLOR||can you glow blue please
+COLOR||can you glow cyan
+COLOR||can you glow uprple
+COLOR||can you make yourself gold pls
+COLOR||um make yourself purple pls
+COLOR||wisp make yourself orange now
+COLOR||make yourself white
+COLOR||hey make yourself pink
+COLOR||make yourself purple please
+COLOR||i want you gold
+COLOR||hey wisp i want you red
+COLOR||i want you white
+COLOR||i want you blue please
+COLOR||wisp i want you cyan pls
+COLOR||try yelow
+COLOR||try green please
+COLOR||try yellow
+COLOR||try purplle
+COLOR||hey try white
+COLOR||can you change your colour to blue pease bro
+COLOR||bro change your colour to cyan please rn
+COLOR||can you change your colour to gold please pls
+COLOR||um change your colour to orange please pls
+COLOR||ok change your colour to yellow please lol
+COLOR||could you change your colour to pink please now
+COLOR||orange looks better on you rn
+COLOR||wisp red looks better on you
+COLOR||cyan loooks better on you
+COLOR||hey cyan lookks better on you
+COLOR||wisp purple looks better on you
+COLOR||ok purple looks bettter on you bro
+COLOR||ok be blue for me bro
+COLOR||wisp be yellow for me wisp
+COLOR||be red for me wisp
+COLOR||wisp be green for me lol
+COLOR||be cyan for me bro
+COLOR||wisp be purple for me
+GIFT|mend|heal me bro
+GIFT|mend|hey wisp heal me bro
+GIFT|mend|heal me lol
+GIFT|mend|im dying heal me
+GIFT|mend|im dying heal me bro
+GIFT|mend|wisp im dying heal me bro
+GIFT|mend|im dyng heal me
+GIFT|mend|i need health
+GIFT|mend|bro i need health rn
+GIFT|mend|i need health lol
+GIFT|mend|i need health bro
+GIFT|mend|give me hearts
+GIFT|mend|give me hearts wisp
+GIFT|mend|give me heartts
+GIFT|mend|restore my health
+GIFT|mend|um restore my health
+GIFT|mend|restore my health please
+GIFT|mend|can you heal my wounds
+GIFT|mend|can you heal my wounds pls
+GIFT|mend|can you heal my wounds please
+GIFT|mend|wisp can you heal my wounds
+GIFT|mend|fix me up
+GIFT|mend|fix me up wisp
+GIFT|mend|hey wisp fix me up lol
+GIFT|mend|im low on hearts
+GIFT|mend|yo im low on heartts
+GIFT|mend|im low on hearts lol
+GIFT|mend|yo im low on hearts please
+GIFT|mend|top up my health
+GIFT|mend|hey top up my health
+GIFT|mend|wisp top up my health
+GIFT|mend|ok top up my health
+GIFT|mend|regenerate my health
+GIFT|mend|bro regenerate my helath
+GIFT|mend|regenerate my heealth
+GIFT|mend|wisp regenerate my health
+GIFT|mend|i need to heal
+GIFT|mend|wisp i need to heal bro
+GIFT|mend|bro i need to heal bro
+GIFT|mend|help me recover
+GIFT|mend|can you help me recover now
+GIFT|mend|yo help me recover pls
+GIFT|mend|wisp help me recover
+GIFT|mend|mend me
+GIFT|mend|mend me bro
+GIFT|mend|hey wisp mend me wisp
+GIFT|mend|mend me wisp
+GIFT|mend|can you give me regen
+GIFT|mend|wisp can you give me regen wisp
+GIFT|mend|um can you give me reen wisp
+GIFT|mend|ok can you give me regen
+GIFT|mend|i got hurt bad heal me
+GIFT|mend|um i got hurt bad heal me lol
+GIFT|mend|yo i got hurt bad heal me lol
+GIFT|mend|i got hurt bad heal me rn
+GIFT|mend|make me better
+GIFT|mend|can you make me better pleaase
+GIFT|mend|hey wisp make me better
+GIFT|mend|hey wisp make me better rn
+GIFT|cure|cure me
+GIFT|cure|cure me please
+GIFT|cure|bro cure me
+GIFT|cure|can you cure me
+GIFT|cure|im poisoned
+GIFT|cure|im poisoned please
+GIFT|cure|im poisoned wisp
+GIFT|cure|bro im piosoned
+GIFT|cure|fix my poison
+GIFT|cure|fix my poison bro
+GIFT|cure|yo fix my opison rn
+GIFT|cure|um fix my poison now
+GIFT|cure|get this effect off me
+GIFT|cure|could you get this effect off me
+GIFT|cure|hey get this effect off me pls
+GIFT|cure|remove the wither
+GIFT|cure|remove the wither plaese
+GIFT|cure|yo remove the wither pleease
+GIFT|cure|wisp remove the wither now
+GIFT|cure|i have nausea fix it
+GIFT|cure|i have nausea fix it wisp
+GIFT|cure|clear my effects
+GIFT|cure|wisp clear my efefcts rn
+GIFT|cure|clear my effects pls
+GIFT|cure|take the poison away
+GIFT|cure|um take the poison away
+GIFT|cure|could you take the poison away
+GIFT|cure|im sick cure me
+GIFT|cure|bro im sick cure me bro
+GIFT|cure|ok im sick cure me now
+GIFT|cure|i have a bad potion effect
+GIFT|cure|i have a bad potin effect please
+GIFT|cure|wisp i have a bad potion effect please
+GIFT|cure|hey i have a bad potion effect now
+GIFT|cure|get rid of the debuffs
+GIFT|cure|hey get rid of the debuffs lol
+GIFT|cure|hey get rid of the debuffs
+GIFT|cure|um get rid of the debuffs
+GIFT|cure|cure my wither
+GIFT|cure|bro cure my wither
+GIFT|cure|ok cure my wither bro
+GIFT|breathe|i need air
+GIFT|breathe|wisp i need air lol
+GIFT|breathe|ok i need air wisp
+GIFT|breathe|hey wisp i need air pls
+GIFT|breathe|im drowning
+GIFT|breathe|im drownig lol
+GIFT|breathe|um im drowning
+GIFT|breathe|help me breathe
+GIFT|breathe|help me breathe lol
+GIFT|breathe|hey wisp help me breathe
+GIFT|breathe|wisp can you help me breathe lol
+GIFT|breathe|water breathing please
+GIFT|breathe|hey wisp water breathnig please pls
+GIFT|breathe|water breathing please rn
+GIFT|breathe|water breathing please now
+GIFT|breathe|let me breathe
+GIFT|breathe|wisp let me breahte bro
+GIFT|breathe|ok let me breathe please
+GIFT|breathe|ok let me braethe pls
+GIFT|breathe|i cant hold my breath
+GIFT|breathe|bro i cant hold my breath wisp
+GIFT|breathe|yo i cant hold my breath now
+GIFT|breathe|i cant hold my breath rn
+GIFT|breathe|give me air underwater
+GIFT|breathe|ok give me air underwater wisp
+GIFT|breathe|ok give me air underwater pls
+GIFT|breathe|bro give me air underwater
+GIFT|breathe|im suffocating in the water
+GIFT|breathe|yo im suffoctaing in the water
+GIFT|breathe|hey im suffocating in the wter pls
+GIFT|breathe|im suffocating in the water rn
+GIFT|breathe|make me breathe underwater
+GIFT|breathe|hey wisp make me breathe underwater
+GIFT|breathe|hey make me breathe underwater bro
+GIFT|breathe|make me breathe udnerwater lol
+GIFT|feather|catch me
+GIFT|feather|hey wisp cach me
+GIFT|feather|um catch me rn
+GIFT|feather|wisp catch me rn
+GIFT|feather|slow my fall
+GIFT|feather|ok slow my fall
+GIFT|feather|could you slow my fall lol
+GIFT|feather|slow my fall rn
+GIFT|feather|im falling
+GIFT|feather|ok im falling now
+GIFT|feather|im falling rn
+GIFT|feather|yo im flaling rn
+GIFT|feather|give me feather falling
+GIFT|feather|hey wisp give me feather falling
+GIFT|feather|hey give me feather falling please
+GIFT|feather|dont let me die from falling
+GIFT|feather|bro dont let me die from falling
+GIFT|feather|wisp dont let me die from falling pls
+GIFT|feather|dont let me die from falling please
+GIFT|feather|i need slow fall
+GIFT|feather|hey i need slow fall
+GIFT|feather|ok i need slow fall bro
+GIFT|feather|hey wisp i need slow fall wisp
+GIFT|feather|im about to jump off a cliff
+GIFT|feather|um im about to jump off a cliff
+GIFT|feather|hey im about to jump off a cliff now
+GIFT|feather|im aobut to jump off a cliff please
+GIFT|feather|save me from fall damage
+GIFT|feather|can you save me from fall damage
+GIFT|feather|can you save me from fall daage
+GIFT|feather|wisp can you save me from fall damage
+GIFT|swift|speed me up
+GIFT|swift|speed me up wisp
+GIFT|swift|hey speed me up
+GIFT|swift|um speed me up
+GIFT|swift|give me speed
+GIFT|swift|um give me pseed bro
+GIFT|swift|can you give me sped please
+GIFT|swift|wisp can you give me speed bro
+GIFT|swift|make me quick
+GIFT|swift|wisp can you make me quick wisp
+GIFT|swift|wisp make me quick bro
+GIFT|swift|could you make me quick now
+GIFT|swift|i need to go faster
+GIFT|swift|i need to go faster rn
+GIFT|swift|wisp i need to go faster
+GIFT|swift|um i need to go faster
+GIFT|swift|speed boost please
+GIFT|swift|yo speed boost please
+GIFT|swift|um speed boost please pls
+GIFT|swift|speed boost please pls
+GIFT|swift|let me run fast
+GIFT|swift|let me run fast wisp
+GIFT|swift|bro let me run fast wisp
+GIFT|swift|let me run fast bro
+GIFT|swift|i want speed
+GIFT|swift|um i want speed bro
+GIFT|swift|wisp i want speed
+GIFT|swift|um i want speed
+GIFT|swift|make me sprint faster
+GIFT|swift|make me sprint faster pls
+GIFT|swift|make me sprint faster please
+GIFT|swift|can you make me sprint faster bro
+GIFT|lantern|its dark
+GIFT|lantern|hey its dark lol
+GIFT|lantern|wisp its dark please
+GIFT|lantern|wisp its dark lol
+GIFT|lantern|i cant see
+GIFT|lantern|wisp i cant see
+GIFT|lantern|light it up
+GIFT|lantern|wisp can you light it up rn
+GIFT|lantern|light it up wisp
+GIFT|lantern|too dark in here
+GIFT|lantern|wisp too dark in here bro
+GIFT|lantern|ok too dark in here pls
+GIFT|lantern|bro too dark in here pelase
+GIFT|lantern|hey wisp give me light pls
+GIFT|lantern|give me ligght bro
+GIFT|lantern|give me light rn
+GIFT|lantern|light up the cave
+GIFT|lantern|wisp light up the cave now
+GIFT|lantern|light up the cave please
+GIFT|lantern|be my torch
+GIFT|lantern|be my torch please
+GIFT|lantern|yo be my torch pls
+GIFT|lantern|brighten this place up
+GIFT|lantern|brighten this place up rn
+GIFT|lantern|brighten this place up lol
+GIFT|lantern|i need light
+GIFT|lantern|wisp i need light pls
+GIFT|lantern|i need light now
+GIFT|lantern|make it brighter
+GIFT|lantern|wisp can you make it brighter pls
+GIFT|lantern|hey make it brighter
+GIFT|lantern|could you make it briighter pls
+GIFT|glow|make me glowing
+GIFT|glow|wisp make me glowing wisp
+GIFT|glow|ok make me glowing rn
+GIFT|glow|make me glowing now
+GIFT|glow|outline me
+GIFT|glow|hey outline me bro
+GIFT|glow|outline me lpease
+GIFT|glow|make me visible
+GIFT|glow|bro make me visible wisp
+GIFT|glow|make me visible plase
+GIFT|glow|give me the glow effect
+GIFT|glow|bro give me the glow effect lol
+GIFT|glow|hey wisp give me the glow effect wisp
+GIFT|glow|um give me the glow effect wisp
+TALLY|deaths|how many deaths
+TALLY|deaths|ok how many deaths wisp
+TALLY|deaths|hey how many deaths bro
+TALLY|deaths|um how many edaths pls
+TALLY|deaths|count my deaths
+TALLY|deaths|count my deaths pls
+TALLY|deaths|yo count my deaths
+TALLY|deaths|how many times have i died so far
+TALLY|deaths|how many times have i died so far bro
+TALLY|deaths|death counter
+TALLY|deaths|death counter lol
+TALLY|deaths|deatth counter
+TALLY|deaths|how much have i died
+TALLY|deaths|wisp how much have i died please
+TALLY|deaths|how much have i died rn
+TALLY|deaths|wisp how much have i died rn
+TALLY|kills|how many kills
+TALLY|kills|wisp how many kills please
+TALLY|kills|hey how many killls please
+TALLY|kills|count my kills
+TALLY|kills|um count my kils
+TALLY|kills|count my kills wisp
+TALLY|kills|um count my kills wisp
+TALLY|kills|kill counter
+TALLY|kills|kill counter pls
+TALLY|kills|hey wisp kill counter lol
+TALLY|kills|ok kill counter
+TALLY|kills|how many monsters have i killed
+TALLY|kills|how many monsters have i killed please
+TALLY|kills|how many monsters have i killed pls
+TALLY|kills|how many monsterrs have i killed
+TALLY|kills|whats my body count
+TALLY|kills|hey whats my body count
+TALLY|kills|whats my body counnt
+TALLY|kills|whats my body count lol
+TALLY|time|how much time have i played
+TALLY|time|bro how much time have i played
+TALLY|time|how much time have i played bro
+TALLY|time|total playtime
+TALLY|time|wisp total playtime please
+TALLY|time|total playtime lol
+TALLY|time|how long have i been on
+TALLY|time|wisp how long have i been on
+TALLY|time|how long have i been on pls
+TALLY|time|how many hours do i have
+TALLY|time|bro how many hours do i have lol
+TALLY|time|bro how many hours do i have
+TALLY|time|ok how many hours do i have
+THREATS||is it safe
+THREATS||yo is it safe bro
+THREATS||is it safe rn
+THREATS||hey is it safe lpease
+THREATS||am i safe here
+THREATS||um am i safe here please
+THREATS||hey wisp am i safe here now
+THREATS||ok am i safe here lol
+THREATS||is anything coming for me
+THREATS||ok is anything coming for me lol
+THREATS||ok is anything coming for me
+THREATS||ok is anything coming for me please
+THREATS||should i run
+THREATS||ok should i run
+THREATS||shhould i run
+THREATS||bro should i run now
+THREATS||is something after me
+THREATS||um is something after me
+THREATS||is soemthing after me
+THREATS||yo is someting after me lol
+THREATS||is it dangerous here
+THREATS||is it dangerous here bro
+THREATS||is it dangerous here please
+THREATS||yo is it dangerous here
+THREATS||are there threats around
+THREATS||are there threats around wisp
+THREATS||ok are there threats around rn
+THREATS||are htere threats around
+THREATS||am i being hunted
+THREATS||hey wisp am i being hunted rn
+THREATS||am i being huted please
+THREATS||is this place safe
+THREATS||wisp is this place safe bro
+THREATS||hey wisp is this place safe
+THREATS||wisp is this palce safe
+THREATS||is there anything that can kill me
+THREATS||bro is there anyhing that can kill me please
+THREATS||is there anything that can kill me lol
+THREATS||any danger
+THREATS||any danger now
+THREATS||any danger bro
+THREATS||am i gonna die out here
+THREATS||bro am i gonna die out here rn
+THREATS||am i gonnna die out here bro
+THREATS||is it safe to sleep
+THREATS||bro is it safe to sleep
+THREATS||is it safe to sleeep wisp
+THREATS||wisp is it safe to sleep lol
+THREATS||is it safe to explore
+THREATS||hey is it safe to explore bro
+THREATS||wisp is it safe to explore
+THREATS||something feels off is it safe
+THREATS||ok something feels off is it safe bro
+THREATS||something feels off is it safe lol
+THREATS||do i need to hide
+THREATS||yo do i need to hide
+THREATS||do i need to hide pls
+THREATS||should i be careful
+THREATS||hey should i be careful bro
+THREATS||what is attacking me
+THREATS||ok what is attacking me
+THREATS||wisp what is attacking me bro
+THREATS||wisp is the coast clear now
+THREATS||is the coast cleaar wisp
+THREATS||can i go out yet
+THREATS||can i go out yet pls
+THREATS||um can i go out yet lol
+AROUND||what is around me
+AROUND||yo what is around me pls
+AROUND||what is around me bro
+AROUND||what is aronud me pls
+AROUND||whats nearby
+AROUND||um whats nearby please
+AROUND||whaats nearby rn
+AROUND||whats nearby wisp
+AROUND||scan around
+AROUND||ok scan around
+AROUND||hey scan around rn
+AROUND||scan aound now
+AROUND||what do you see around
+AROUND||what do you see around now
+AROUND||what mobs are around
+AROUND||what mobs are around rn
+AROUND||um what mobs are around
+AROUND||look around
+AROUND||ok look around rn
+AROUND||look around wisp
+AROUND||look aroud
+AROUND||anything near us
+AROUND||yo anything near us wisp
+AROUND||annything near us pls
+AROUND||check the surroundings
+AROUND||check the surroundings pls
+AROUND||hey wisp check the surroundings rn
+AROUND||could you check the surroundings rn
+AROUND||what is close to me
+AROUND||yo what is cloe to me now
+AROUND||hey what is close to me please
+AROUND||what is close to me bro
+AROUND||survey the area
+AROUND||yo usrvey the area lol
+AROUND||survey the area bro
+AROUND||survey the area rn
+STATS||how is my health
+STATS||bro how is my health
+STATS||ok how is my health rn
+STATS||am i hurt bad
+STATS||ok am i hurt bad pls
+STATS||hey wisp am i hurt bad
+STATS||hey am i hurt bad wisp
+STATS||whats my health
+STATS||bro whats my health wisp
+STATS||yo whats my health pls
+STATS||how many hearts do i have
+STATS||how many haerts do i have
+STATS||wisp how many hearts do i have lol
+STATS||bro how many hearts do i have rn
+STATS||am i starving
+STATS||am i starvinng
+STATS||wisp am i starving
+STATS||how much hunger
+STATS||how much uhnger wisp
+STATS||hey wisp how much hunger bro
+STATS||how much hunger please
+STATS||what effects do i have
+STATS||what efects do i have pls
+STATS||hey what effects do i have lol
+STATS||how is my food
+STATS||how is my food lol
+STATS||check on me
+STATS||hey wisp chek on me now
+STATS||can you check on me pls
+STATS||check on me wisp
+STATS||am i okay
+STATS||ok am i okay now
+STATS||um am i okay
+STATS||how low is my health
+STATS||bro how low is my health wisp
+STATS||hey wisp how low is my health
+STATS||how low is my health lol
+STATS||do i need to eat
+STATS||do i need to eat bro
+STATS||ok do i need to eat
+STATS||how am i looking
+STATS||wisp how am i looikng
+STATS||what potion effects are on me
+STATS||bro what potion effects are on me wisp
+STATS||what potion effects are on me wisp
+STATS||what potin effects are on me lol
+STATS||am i poisoned
+STATS||hey am i poisoned rn
+STATS||ok am i poisoned rn
+STATS||hey am i poisoned lol
+STAT||show my stats
+STAT||yo show my stats pls
+STAT||can you show my stts
+STAT||wisp show my sttats
+STAT||my attributes
+STAT||my attribuets now
+STAT||wisp my attributes wisp
+STAT||my attributes pls
+STAT||all of my stats
+STAT||all of my stats bro
+STAT||full stat sheet
+STAT||yo full stat sheet lol
+STAT||hey wisp full stat sheet please
+STAT||um full stat sheet wisp
+STAT||what are my attribute values
+STAT||what are my attribute values now
+STAT||um what are my attribute values
+STAT||ok what are my attribute values
+STAT||how much armor do i have
+STAT||yo how much armor do i have pls
+STAT||hey how much armor do i have please
+STAT||how much armor do i have pls
+WHEREAMI||wisp where am i please
+WHEREAMI||yo where am i please
+WHEREAMI||whats my position
+WHEREAMI||whats my position please
+WHEREAMI||hey wisp whats my position now
+WHEREAMI||whats my position pls
+WHEREAMI||hey what are my coordinates please
+WHEREAMI||bro what are my coordinates wisp
+WHEREAMI||wisp what biome is this
+WHEREAMI||what biiome is this lol
+WHEREAMI||which biome am i in
+WHEREAMI||hey which biome am i in
+WHEREAMI||wisp which biome am i in rn
+WHEREAMI||coords please
+WHEREAMI||coords pleaase now
+WHEREAMI||coords please pls
+WHEREAMI||where are we
+WHEREAMI||hey wisp hwere are we bro
+WHEREAMI||where are we bro
+WHEREAMI||wisp whre are we lol
+WHEREAMI||im lost where am i
+WHEREAMI||im lost where am i please
+WHEREAMI||um im lost where am i now
+WHEREAMI||wisp im lost where am i now
+WHEREAMI||what place is this
+WHEREAMI||wisp what lpace is this lol
+WHEREAMI||bro what pllace is this lol
+WHEREAMI||tell me my location
+WHEREAMI||hey wisp tell me my location pls
+WHEREAMI||tell me my location please
+WHEREAMI||what dimension am i in wisp
+WHEREAMI||whats this area called
+WHEREAMI||whats this area called now
+WHEREAMI||whats this area called please
+HOME||take me back home
+HOME||yo take me back home rn
+HOME||wisp can you take me back home lol
+HOME||where is home
+HOME||hey whree is home bro
+HOME||wheere is home please
+HOME||um were is home
+HOME||how do i get home now
+HOME||coud you lead me back to base now
+HOME||um lead me back to base
+HOME||bro lead me back to base rn
+HOME||which way is my house
+HOME||whhich way is my house
+HOME||ok which way is my house
+HOME||bro which way is my house
+HOME||show me the way home
+HOME||bro show me the way home pls
+HOME||can you show me the way home
+HOME||i want to go home
+HOME||hey wisp i want to go home
+HOME||direction to my base
+HOME||hey direction to my base rn
+HOME||bro direction to my base
+HOME||how far to base
+HOME||wisp how far to base pls
+HOME||hey wisp how far to base
+HOME||guide me home
+HOME||hey guide me home bro
+HOME||ok guide me home
+HOME||get me back to my house
+HOME||ok get me back to my house
+HOME||wisp can you get me back to my house lol
+HOME||hey wisp get me back to my house wisp
+HOME||where did i build my base
+HOME||where did i build my base wisp
+HOME||hey where did i buuild my base
+HOME||where did i build my base rn
+HOME||point me home
+HOME||hey pint me home
+HOME||wisp point me home wisp
+HOME||go home with me
+HOME||can you go home with me lol
+HOME||hey go home with me pls
+HOME||go home with me now
+HOME||how do i get back to base from here
+HOME||hey how do i get back to base from here
+HOME||yo how do i get back to base from here pllease
+GRAVE||wisp where did i die
+GRAVE||where did i die bro
+GRAVE||um where did i die rn
+GRAVE||where is my death spot
+GRAVE||bro where is my dath spot
+GRAVE||where is my death spot wisp
+GRAVE||hey where is my death spot
+GRAVE||where did my items drop
+GRAVE||ok where did my items drop lol
+GRAVE||bro where did my items drop rn
+GRAVE||take me to my death location
+GRAVE||hey wisp take me to my death location bro
+GRAVE||take me to my death location lol
+GRAVE||could you take me to my death location now
+GRAVE||how do i get my stuff back
+GRAVE||how do i get my stuff back rn
+GRAVE||wisp how do i get my stuuff back lol
+GRAVE||um how do i get my stuff back
+GRAVE||where are my dropped items
+GRAVE||where are my dropped items now
+GRAVE||where are my dropped items wisp
+GRAVE||i died wherre is my loot now
+GRAVE||i died where is my loot please
+GRAVE||wisp i died where is my loot bro
+GRAVE||lead me to my body
+GRAVE||can you lead me to my body
+GRAVE||lead me to my body pls
+GRAVE||um lead me to my body lol
+GRAVE||my items are gone where did i die
+GRAVE||my items are gone where did i die please
+GRAVE||hey wisp my items are gone where did i die wisp
+GRAVE||my items are gone hwere did i die
+GRAVE||show me my grave
+GRAVE||could you show me my grave pls
+GRAVE||um show me my grave
+GRAVE||hey wisp show me my grave bro
+GRAVE||where did i lose my gear
+GRAVE||where did i lose my gear bro
+GRAVE||hey wisp where did i lose my gear wisp
+GRAVE||how far is my grave
+GRAVE||hey wisp how far is my grave pls
+GRAVE||bro how far is my gravve
+GRAVE||how far is my grave rn
+GRAVE||what killed me
+GRAVE||what killed me please
+GRAVE||what killed me lol
+GRAVE||how did i die
+GRAVE||how did i die rn
+GRAVE||yo how did i die rn
+FIND||where are my my bow
+FIND||where are my torches
+FIND||bro where are my stone bricks lol
+FIND||where are my endr pearls rn
+FIND||which chest has arrows
+FIND||which chest has a bucket rn
+FIND||wisp which chest has my sword rn
+FIND||yo which chest has string now
+FIND||where did i store sand
+FIND||hwere did i store arrows wisp
+FIND||ok where did i store redstone rn
+FIND||where did i store food bro
+FIND||do i have cobblestone anywhere
+FIND||wisp do i have sand anywhere wisp
+FIND||hey wisp do i have ender pearls anywhere rn
+FIND||do i have a bucket anywhere
+FIND||find food in my chests
+FIND||find potatoes in my chests
+FIND||find food in my chests rn
+FIND||hey find my axe in my chests
+FIND||where is the chest with golden apples
+FIND||hey wisp where is the chest with copper
+FIND||bro where is the chest with my helmet
+FIND||ok where is the cehst with my axe
+FIND||did i keep any steak
+FIND||wisp did i keep any a bucket pls
+FIND||wisp did i keep any planks rn
+FIND||wisp did i keep any copper please
+FIND||how much steak do i have stored
+FIND||hey how much string do i have stored pls
+FIND||how much my axe do i have stored now
+FIND||how much diamonds do i have stored bro
+WAYPOINT_SET||save this place
+WAYPOINT_SET||yo save this place bro
+WAYPOINT_SET||hey wisp save this plcae
+WAYPOINT_SET||save this lpace please
+WAYPOINT_SET||mark this spot
+WAYPOINT_SET||yo mark this spot please
+WAYPOINT_SET||um mark this spot lol
+WAYPOINT_SET||remember where we are
+WAYPOINT_SET||remember where we are lol
+WAYPOINT_SET||bro remember where we are rn
+WAYPOINT_SET||set a marker here
+WAYPOINT_SET||ok set a marker here
+WAYPOINT_SET||yo set a marker here please
+WAYPOINT_SET||ok set a marker here please
+WAYPOINT_SET||add a waypoint
+WAYPOINT_SET||bro add a waypoint bro
+WAYPOINT_SET||yo add a waypoint rn
+WAYPOINT_SET||add a waypoint rn
+WAYPOINT_SET||save this as my base
+WAYPOINT_SET||can you save this as my base lol
+WAYPOINT_SET||wisp save this as my base rn
+WAYPOINT_SET||hey wisp save this as my base bro
+WAYPOINT_SET||call this spot the mine
+WAYPOINT_SET||call this spot the mine pls
+WAYPOINT_SET||hey wisp call this spot the mine
+WAYPOINT_SET||remember this location for later
+WAYPOINT_SET||yo remember this location for later pls
+WAYPOINT_SET||could you remember this location for later rn
+WAYPOINT_SET||hey remember this location for later lol
+WAYPOINT_SET||pin this location
+WAYPOINT_SET||wisp pin this location rn
+WAYPOINT_SET||this is my farm remember it
+WAYPOINT_SET||this is my farm remember it bro
+WAYPOINT_SET||yo this is my farm remember it rn
+WAYPOINT_SET||um this is my farm remember it bro
+WAYPOINT_LIST||what waypoints do i have
+WAYPOINT_LIST||what wayypoints do i have pls
+WAYPOINT_LIST||hey what waypoints do i have
+WAYPOINT_LIST||what waypoints do i have wisp
+WAYPOINT_LIST||show my waypoints
+WAYPOINT_LIST||show my waypoints pls
+WAYPOINT_LIST||bro show my waypoints lol
+WAYPOINT_LIST||what places did you save
+WAYPOINT_LIST||hey wisp what places did you save now
+WAYPOINT_LIST||what places did you save please
+WAYPOINT_LIST||list the saved spots
+WAYPOINT_LIST||bro list the saved spots rn
+WAYPOINT_LIST||list the saved sptos pls
+WAYPOINT_LIST||wisp list the saved spos please
+WAYPOINT_LIST||what locations do you know
+WAYPOINT_LIST||hey what locatons do you know please
+WAYPOINT_LIST||hey what locations do you know rn
+WAYPOINT_LIST||wisp what locations do you know pls
+WAYPOINT_LIST||which spots have i marked
+WAYPOINT_LIST||ok which spots have i marked please
+WAYPOINT_LIST||wisp which spos have i marked pls
+WAYPOINT_LIST||which spots have i marked rn
+WAYPOINT_FORGET||delete the waypoint
+WAYPOINT_FORGET||yo delete the waypoint
+WAYPOINT_FORGET||hey delete the waypoint rn
+WAYPOINT_FORGET||dellete the waypoint
+WAYPOINT_FORGET||forget this spot
+WAYPOINT_FORGET||forget this spot pls
+WAYPOINT_FORGET||forgeet this spot
+WAYPOINT_FORGET||remove my marker
+WAYPOINT_FORGET||remove my marker rn
+WAYPOINT_FORGET||remove my marker bro
+WAYPOINT_FORGET||hey remove my marker please
+WAYPOINT_FORGET||unmark this place
+WAYPOINT_FORGET||ok unark this place wisp
+WAYPOINT_FORGET||wisp unmark this place
+WAYPOINT_FORGET||unmark this place pllease
+WAYPOINT_FORGET||clear that waypoint
+WAYPOINT_FORGET||clear that waypoint wisp
+WAYPOINT_FORGET||um clear that waypoint
+WAYPOINT_FORGET||clear that waypoint lol
+WAYPOINT_FORGET||forget my base location
+WAYPOINT_FORGET||foret my base location pls
+WAYPOINT_FORGET||bro forget my base location
+WAYPOINT_FORGET||hey forget my base location
+COME||wisp come here please
+COME||come here rn
+COME||ok come here pls
+COME||come back bro
+COME||hey come back
+COME||could you get over here rn
+COME||wisp can you get over here now
+COME||get over here bro
+COME||where are you rn
+COME||yo come to me please
+COME||i need you here
+COME||hey i need you here
+COME||ok i need you here lol
+COME||come closer
+COME||wisp come clooser
+COME||wisp come colser
+COME||come closer wisp
+COME||wisp wherre did you go wisp
+COME||wisp where did you go
+COME||wisp where are you
+COME||ok wisp where are you
+COME||wisp where are you wisp
+COME||hey wisp wisp hwere are you
+COME||come find me
+COME||come find me now
+COME||come find me wisp
+COME||ok come find me now
+COME||hurry over here
+COME||ok hurry over here wisp
+COME||hurry over here wisp
+COME||come back here
+COME||ok come back here pleasse
+COME||um come back here please
+COME||appear
+COME||wisp appear
+COME||hey wisp appear
+COME||bro appear
+COME||show up
+COME||could you show up rn
+COME||yo show up now
+COME||wisp can you show up
+COME||i called you come here
+COME||hey i called you come here
+COME||wisp i called you come here lol
+COME||i called you come here lol
+STAY||hey wisp stay with me now
+STAY||stay with me rn
+STAY||bro stay with me pls
+STAY||wisp dont leave
+STAY||um dont leave now
+STAY||stick around please
+STAY||sttick around please
+STAY||stick around rn
+STAY||stay close
+STAY||ok stay close rn
+STAY||yo stay cllose please
+STAY||stay close lol
+STAY||keep near me
+STAY||hey keep near me
+STAY||um keep near me
+STAY||yo keep near me
+STAY||follow me around
+STAY||follow me aruond
+STAY||follow me aound pls
+STAY||ofllow me around
+STAY||dont go
+STAY||dont go lol
+STAY||um dont go
+STAY||dont go please
+STAY||keep me company
+STAY||um keep me company
+STAY||wisp keep me company now
+STAY||hey keep me company
+STAY||dont run away
+STAY||dont run away rn
+STAY||dont run away bro
+STAY||hey wisp dont run away please
+STAY||stay by my side
+STAY||wisp stay by my side lol
+STAY||um stay by my side now
+STAY||wait for me
+STAY||hang around me
+STAY||ok hang aroud me pls
+STAY||ok hang around me
+STAY||bro hang around me pls
+STAY||stay here with me
+STAY||stay here with me pls
+STAY||wisp stay here with me
+STOP||wisp stop rn
+STOP||um stop plesae
+STOP||bro stop lol
+STOP||stop it
+STOP||stop it bro
+STOP||bro stop it lol
+STOP||hey wisp stop that please
+STOP||stop that rn
+STOP||bro quit it
+STOP||hey wisp quit it rn
+STOP||cancel
+STOP||um canceel
+STOP||ok cancel please
+STOP||cancel wisp
+STOP||abort that
+STOP||ok abort that bro
+STOP||yo abort that rn
+STOP||stop right now
+STOP||ok stop right now now
+STOP||um stop right now rn
+STOP||enough of that
+STOP||enough of that now
+STOP||hey enough of that rn
+STOP||wisp enough of that
+STOP||stop what you are doing
+STOP||stop what you are doing lol
+STOP||wisp stop what you are doing please
+STOP||hey stop what you are doing now
+STOP||ok halt rn
+STOP||yo halt
+STOP||stop doing that bro
+STOP||hey stop doing that bro
+STOP||cut that out
+STOP||cut that out bro
+STOP||bro cut that out lol
+STOP||cancel the task
+STOP||yo cancel the task
+STOP||cancel the task bro
+SILENCE||shut up
+SILENCE||shut up lol
+SILENCE||shut up rn
+SILENCE||wisp shut up wisp
+SILENCE||be quiet pelase
+SILENCE||yo be quiet rn
+SILENCE||stop talking rn
+SILENCE||hey stop talking pls
+SILENCE||ok stop taalking pls
+SILENCE||quiet down now
+SILENCE||wisp quiet down
+SILENCE||ok uqiet down lol
+SILENCE||less talking
+SILENCE||wisp less talknig
+SILENCE||less talkinng rn
+SILENCE||you talk too much
+SILENCE||hey wisp you talk too much pls
+SILENCE||um you talk too much bro
+SILENCE||hush
+SILENCE||wisp hush
+SILENCE||hush now
+SILENCE||zip it
+SILENCE||zip it rn
+SILENCE||wisp zip it now
+SILENCE||stop chatting
+SILENCE||stop chattnig
+SILENCE||stop chatting rn
+SILENCE||stop chatting lol
+SILENCE||no more talking
+SILENCE||hey no more talking now
+SILENCE||hey wisp no more talking rn
+SILENCE||hey wisp no more talkking lol
+SILENCE||give it a rest
+SILENCE||wisp can you give it a rest pls
+SILENCE||yo give it a rest
+SILENCE||hey wisp give it a rest bro
+SILENCE||bro stop yapping lol
+SILENCE||stop yappig
+SILENCE||silence please
+SILENCE||silence please now
+SILENCE||yo silence please
+SILENCE||silence please pls
+SILENCE||too much chatter
+SILENCE||bro too much chatter now
+SILENCE||wisp too much chatter please
+GO_AWAY||um go away wisp
+GO_AWAY||can you go away now
+GO_AWAY||could you go away
+GO_AWAY||um leave me alone
+GO_AWAY||ok leeave me alone lol
+GO_AWAY||get lost
+GO_AWAY||um get lost wisp
+GO_AWAY||get lost please
+GO_AWAY||i need space
+GO_AWAY||i need space lol
+GO_AWAY||wisp i need space bro
+GO_AWAY||i need space rn
+GO_AWAY||go somewhere else
+GO_AWAY||can you go somewhere else now
+GO_AWAY||ok go somewhere else
+GO_AWAY||wisp go soomewhere else lol
+GO_AWAY||wisp leave
+GO_AWAY||bro leave wisp
+GO_AWAY||scram
+GO_AWAY||scram bro
+GO_AWAY||scrm
+GO_AWAY||csram now
+GO_AWAY||um i want to be alone
+GO_AWAY||wisp i want to be alone
+GO_AWAY||i want to be alone lol
+GO_AWAY||wisp go away for now wisp
+GO_AWAY||can you go away for now pls
+GO_AWAY||hey wisp go away for now please
+GO_AWAY||go off and do your thing
+GO_AWAY||um go off and do your thing please
+GO_AWAY||could you go off and do your thing lol
+GO_AWAY||bro go off and do your thing
+GO_AWAY||i dont need you now
+GO_AWAY||ok i dont need you now
+GO_AWAY||ok i dont need you now bro
+GO_AWAY||um i dont need you now
+GO_AWAY||leave me be for a while
+GO_AWAY||leave me be for a while rn
+GO_AWAY||leave me be for a while now
+GO_AWAY||ok leave me be for a while now
+GO_AWAY||give me space
+GO_AWAY||could you give me space bro
+GO_AWAY||ok give me space
+GOODBYE||bye
+GOODBYE||hey bye now
+GOODBYE||hey wisp bye rn
+GOODBYE||goodbye
+GOODBYE||goodbye bro
+GOODBYE||wisp ogodbye please
+GOODBYE||bro goobdye now
+GOODBYE||see ya
+GOODBYE||see ya now
+GOODBYE||ok see ya pls
+GOODBYE||see ya bro
+GOODBYE||hey wisp see you laer bro
+GOODBYE||see you later now
+GOODBYE||gotta go
+GOODBYE||wisp gotta go pls
+GOODBYE||hey gtta go
+GOODBYE||im logging off
+GOODBYE||wisp im logging off pls
+GOODBYE||im logging off pleaase
+GOODBYE||hey im logging off pls
+GOODBYE||good night
+GOODBYE||hey good night pls
+GOODBYE||um good night
+GOODBYE||um good night now
+GOODBYE||later wisp
+GOODBYE||hey later wisp please
+GOODBYE||later wisp pls
+GOODBYE||im out
+GOODBYE||im out lol
+GOODBYE||hey wisp im out wisp
+GOODBYE||bye bye
+GOODBYE||um bye bye please
+GOODBYE||bye bye rn
+GOODBYE||bye bye now
+GOODBYE||see you tomorrow
+GOODBYE||um see you tomorrow now
+GOODBYE||um see you tomorrow
+GOODBYE||yo see you tomorrow
+GOODBYE||im going to bed
+GOODBYE||um im going to bed pls
+GOODBYE||im going to bed wisp
+GOODBYE||im going to bed now
+GOODBYE||peace out
+GOODBYE||pace out please
+GOODBYE||hey wisp peace out
+GOODBYE||peace out rn
+GOODBYE||talk later
+GOODBYE||ok talk later now
+GOODBYE||talk lateer
+GOODBYE||wisp talk later lol
+HELLO||hi
+HELLO||hi pls
+HELLO||yo hi wisp
+HELLO||hello
+HELLO||yo hello wisp
+HELLO||hello plaese
+HELLO||wisp helo
+HELLO||hey
+HELLO||hey bro
+HELLO||wisp hey
+HELLO||bro yo wisp
+HELLO||wisp yo
+HELLO||sup
+HELLO||bro sup
+HELLO||hey wisp sup plase
+HELLO||hey wisp sup
+HELLO||bro hey thhere lol
+HELLO||um hey there now
+HELLO||hey there lol
+HELLO||hiya
+HELLO||wisp hiya pls
+HELLO||ok hiya pls
+HELLO||um hiya lol
+HELLO||good morning
+HELLO||wisp good morning now
+HELLO||wisp good mornning
+HELLO||good morning rn
+HELLO||good evening
+HELLO||hey good evening
+HELLO||hey wisp good evening wisp
+HELLO||wisp howdy rn
+HELLO||hey wisp howdy
+HELLO||wisp howdy
+HELLO||hello wisp
+HELLO||bro hello wisp
+HELLO||hello wisp please
+HELLO||hey little guy
+HELLO||hey little guy lol
+HELLO||um hey ilttle guy now
+HELLO||hey wisp hey little guy
+HELLO||im back wisp
+HELLO||im back wisp please
+HELLO||bro im back wisp rn
+HELLO||hi friend
+HELLO||hey hi friend wisp
+HELLO||wisp hi friend
+HELLO||um hi friend
+HELLO||heya
+HELLO||bro heya wisp
+HELLO||heya wisp
+THANKS||thanks
+THANKS||hey thanks wisp
+THANKS||wisp thanks bro
+THANKS||hey wisp thanks
+THANKS||thank you lol
+THANKS||thx
+THANKS||thx pls
+THANKS||hey thx bro
+THANKS||ty rn
+THANKS||um ty
+THANKS||thanks so much
+THANKS||thans so much
+THANKS||thanks so much pls
+THANKS||thanks so much wisp
+THANKS||thank you wisp
+THANKS||wisp thank you wisp pleease
+THANKS||um thank you wisp lol
+THANKS||cheers
+THANKS||um cheers bro
+THANKS||cheers pls
+THANKS||um cheers lol
+THANKS||um appreciate it lol
+THANKS||um appreciate it please
+THANKS||hey wisp appreciate it now
+THANKS||much love thanks
+THANKS||much love thaanks lol
+THANKS||much love thanks rn
+THANKS||much love thanks pls
+THANKS||thanks buddy
+THANKS||wisp thanks buddy bro
+THANKS||wisp thanks buddy
+THANKS||hey thanks buddy lol
+THANKS||you saved me thanks
+THANKS||hey wisp you saved me thanks
+THANKS||thanks for that
+THANKS||thanks for that lol
+THANKS||thanks for that pls
+THANKS||hey wisp big thanks wisp
+THANKS||ok big tanks bro
+THANKS||hey wisp big thhanks
+THANKS||thank u
+THANKS||thank u rn
+THANKS||ok thaank u
+SORRY||sorry
+SORRY||um sorry bro
+SORRY||wisp sorry please
+SORRY||wisp im sorry rn
+SORRY||hey wisp im sorry
+SORRY||wisp im sorry
+SORRY||hey wisp my bad wisp
+SORRY||bro my bad lol
+SORRY||um i apologize lol
+SORRY||yo i apologize
+SORRY||i apologize wisp
+SORRY||forgive me
+SORRY||forgive me now
+SORRY||yo forgive me lol
+SORRY||wisp ofrgive me please
+SORRY||sorry about that now
+SORRY||sorry about that please
+SORRY||soorry about that
+SORRY||didnt mean to
+SORRY||wisp didnt mean to now
+SORRY||didnt mean to pls
+SORRY||oops sorry
+SORRY||um oops soorry
+SORRY||hey wisp oops sorry bro
+SORRY||hey wisp oops srory
+SORRY||im sorry wisp
+SORRY||hey im sorry wisp lol
+SORRY||im sorry wisp bro
+SORRY||im srry wisp pls
+SORRY||sorry for yelling
+SORRY||ok sorry for yelling pls
+SORRY||wisp sorry for yelling
+SORRY||hey sorry for yelling wisp
+SORRY||i was wrong sorry
+SORRY||um i was wrong soorry bro
+SORRY||wisp i was wrong sorry wisp
+SORRY||i was wrong sorry lol
+INSULT||you suck now
+INSULT||wisp you suck please
+INSULT||yo you suck rn
+INSULT||youre useless bro
+INSULT||hey wisp youre useless bro
+INSULT||yo youre useless now
+INSULT||dumb wisp
+INSULT||wisp dumb wisp wisp
+INSULT||ok dumb wisp rn
+INSULT||you are stupid
+INSULT||hey you are stupid
+INSULT||wisp you are supid pls
+INSULT||you are stupid now
+INSULT||youre traash pls
+INSULT||hey wisp youre trash bro
+INSULT||hey youre trash
+INSULT||worst wisp
+INSULT||worst wisp pls
+INSULT||wisp woorst wisp wisp
+INSULT||you are terrible
+INSULT||you are terrbile now
+INSULT||hey wisp you are terrible please
+INSULT||you are etrrible
+INSULT||useless light
+INSULT||yo useless liht rn
+INSULT||bro useless light please
+INSULT||useless light pleae
+INSULT||you are annoying
+INSULT||yo you are annoying pls
+INSULT||um you are annoying now
+INSULT||wisp you are annoying rn
+INSULT||i hate you
+INSULT||i hate you rn
+INSULT||youre so dumb
+INSULT||bro youre so dumb wisp
+INSULT||wisp youre so dumb
+INSULT||um youre so dumb lol
+INSULT||you are pathetic
+INSULT||hey you are pathetic
+INSULT||ok you are pathetic
+INSULT||bro you are pathetic
+INSULT||what a useless thing
+INSULT||what a useless thing wisp
+INSULT||what a useless thing please
+INSULT||um what a useless thing rn
+YES||hey yes
+YES||wisp yes lol
+YES||yes now
+YES||ok yeah rn
+YES||hey wisp yeah please
+YES||yeah wisp
+YES||yep
+YES||yep now
+YES||ok yep
+YES||hey yep wisp
+YES||sure
+YES||wisp sure pls
+YES||bro sure pls
+YES||ok do it
+YES||wisp ok do it please
+YES||bro ok do it now
+YES||hey wisp go ahead pls
+YES||hey wisp go ahead
+YES||hey wisp go ahead now
+YES||yes please wisp
+YES||wisp of course rn
+YES||bro of course pls
+YES||ok of course
+YES||definitely
+YES||hey wisp definitely now
+YES||do it
+YES||do it pls
+YES||bro do it
+YES||please do
+YES||ok please do rn
+YES||hey please do now
+YES||yea sure
+YES||um yea sure rn
+YES||yea sure wisp
+YES||yo yea sure
+NO||no bro
+NO||no now
+NO||hey nope wisp
+NO||wisp nope
+NO||wisp nah
+NO||um nah
+NO||nah lol
+NO||ok no thanks pls
+NO||um no thanks
+NO||yo no thanks pls
+NO||no thank you bro
+NO||no thannk you
+NO||dont
+NO||wisp dont
+NO||dont bro
+NO||hey dont wisp
+NO||not now
+NO||hey not now
+NO||not now wisp
+NO||yo not now
+NO||nah im fine
+NO||wisp nah im fine now
+NO||bro nah im fine
+NO||i said no
+NO||wisp i said no
+NO||um i said no wisp
+NO||yo i said no rn
+NO||no dont do that
+NO||ok no dont do that now
+NO||yo no dont do that
+NO||no dont do that please
+NO||nevermind
+NO||um nevermind
+NO||nevermind bro
+NO||hey nevermind
+HOWRU||how are you bro
+HOWRU||bro how are you rn
+HOWRU||wisp how are you
+HOWRU||how are you doing rn
+HOWRU||yo how are you doing pls
+HOWRU||how are you doing bro
+HOWRU||hows it going lol
+HOWRU||wisp hows it going bro
+HOWRU||yo hows it gooing wisp
+HOWRU||you ok
+HOWRU||yo you ok rn
+HOWRU||how have you been
+HOWRU||hey how have you been lol
+HOWRU||how have you been wisp
+HOWRU||um how have you been
+HOWRU||hows life
+HOWRU||wisp hows life
+HOWRU||bro hows life
+HOWRU||are you alright
+HOWRU||are you alright lol
+HOWRU||wisp are you alright now
+HOWRU||um are you alright
+HOWRU||how you feeling
+HOWRU||how you feeeling
+HOWRU||hey wisp how you feeling pls
+HOWRU||wisp how you feeling
+WHO||who are you now
+WHO||bro who are you lol
+WHO||um who are you
+WHO||ok what are you lol
+WHO||um what are you bro
+WHO||what are you wisp
+WHO||what is a wisp
+WHO||what is a wisp wisp
+WHO||wisp what is a wisp pleae
+WHO||bro who made you rn
+WHO||hey wisp who made you
+WHO||where are you from
+WHO||yo where are you from wisp
+WHO||wisp wherre are you from
+WHO||where are you from lol
+WHO||what kind of thing are you
+WHO||wisp what kind of thing are you bro
+WHO||hey wisp what kind of thing are you rn
+WHO||um what kind of thing are you
+WHO||who sent you
+WHO||ok who sent you pls
+WHO||wisp who sent you pls
+WHO||um who sent you pls
+JOKE||hey tell me a joke
+JOKE||tell me a joke wisp
+JOKE||tell me a joke now
+JOKE||joke please
+JOKE||joke please now
+JOKE||bro joke please lol
+JOKE||say somtehing funny please
+JOKE||um say something funny
+JOKE||ok say something funny please
+JOKE||make me laguh pls
+JOKE||yo make me alugh please
+JOKE||um make me laugh pls
+JOKE||got a joke
+JOKE||got a joke now
+JOKE||got a joke lol
+JOKE||ok got a joke pls
+JOKE||tell a joke
+JOKE||wisp tell a joke
+JOKE||ok tell a joke
+JOKE||tell a joke now
+JOKE||any good jokes
+JOKE||any good jokes pls
+JOKE||bro any good ojkes pls
+JOKE||um any good jokes rn
+LAUGH||wisp lol
+LAUGH||haha
+LAUGH||haha now
+LAUGH||hey haha wisp
+LAUGH||haha pls
+LAUGH||lmao
+LAUGH||hey wisp lmao pls
+LAUGH||wisp lmao
+LAUGH||hahaha
+LAUGH||ok hahaha
+LAUGH||wisp hahaha
+LAUGH||ahhaha bro
+LAUGH||thats funny
+LAUGH||thats funny wisp
+LAUGH||ok thats fuunny
+LAUGH||good one
+LAUGH||hey good one pls
+LAUGH||wisp good one rn
+LAUGH||hey good one please
+LAUGH||lmfao
+LAUGH||bro lmfao lol
+LAUGH||wisp lmfao rn
+LAUGH||rofl
+LAUGH||bro rofl bro
+LAUGH||yo rofl
+LAUGH||hey wisp rofl lol
+LAUGH||that was hilarious
+LAUGH||um that was hilarious pls
+LAUGH||yo that was hilarious pls
+LAUGH||that was hilarious lol
+LAUGH||im dying lol
+LAUGH||um im dying lol pls
+HELP||help
+HELP||um help
+HELP||bro help now
+HELP||bro help rn
+HELP||what can you do now
+HELP||yo what can you do
+HELP||what can you do wisp
+HELP||what do you do lol
+HELP||yo what do you do please
+HELP||how do you work
+HELP||wisp how do you work pleae
+HELP||what commans are there
+HELP||yo what commands are there
+HELP||hey wisp what can i ask you lol
+HELP||yo what can i ask you
+HELP||show me the commands
+HELP||hey show me the commands rn
+HELP||show me the commands please
+HELP||wisp can you show me the commands
+HELP||yo what are you able to do wisp
+HELP||hey wisp what are you able to do wisp
+HELP||ok what are you able to do pls
+HELP||list what you can do
+HELP||wisp list what you can do
+HELP||hey list what you can do now
+HELP||how do i talk to you
+HELP||bro how do i talk to you rn
+HELP||how do i talk to you bro
+HELP||what can you help me with
+HELP||um what can you help me with pls
+HELP||bro what can you help me with
+HELP||what can you help me with pls
+TIME||what time is it lol
+TIME||hey what time is it
+TIME||ok what time is it
+TIME||is it day
+TIME||wisp is it day now
+TIME||wisp is it day plaese
+TIME||is it night
+TIME||is it night pls
+TIME||um is it night
+TIME||hey wisp how long till night now
+TIME||hey wisp how long till night rn
+TIME||when is sunrise
+TIME||hey when is sunrise pls
+TIME||when is sunrise now
+TIME||bro when is surnise wisp
+TIME||time check
+TIME||time check please
+TIME||time check wisp
+TIME||time check pls
+TIME||what time of day is it rn
+TIME||what time of day is it pls
+TIME||is it getting dark
+TIME||hey is it getting dark please
+TIME||hey is it getting dark bro
+WEATHER||wisp is it raining
+WEATHER||is it raining lpease
+WEATHER||is it raining now
+WEATHER||um whats the weather now
+WEATHER||wisp whatts the weather
+WEATHER||hey whats the weather
+WEATHER||is a storm coming pls
+WEATHER||is a storm coming lol
+WEATHER||will it rain
+WEATHER||yo will it rain rn
+WEATHER||wisp will it rain pease
+WEATHER||bro will it rain
+WEATHER||is it thundering
+WEATHER||is it thunedring wisp
+WEATHER||is it thunddering lol
+WEATHER||when does the rain end
+WEATHER||wisp when does the rain end
+WEATHER||wisp when does the rain end please
+WEATHER||wisp when does the rain end now
+TRICK||do a trick pls
+TRICK||bro do a tick
+TRICK||dance
+TRICK||dance lol
+TRICK||dance now
+TRICK||wisp daance
+TRICK||do a dance
+TRICK||wisp do a dance
+TRICK||do a dance wisp
+TRICK||spin
+TRICK||wisp spin bro
+TRICK||wisp can you spin
+TRICK||spin rn
+TRICK||do a flip pls
+TRICK||um do a flip wisp
+TRICK||bro do a flip pls
+TRICK||show me a trick
+TRICK||ok show me a trick bro
+TRICK||can you show me a trick
+TRICK||hey show me a trick now
+TRICK||do something cool
+TRICK||wisp do something cool rn
+TRICK||ok do something cool
+TRICK||do something cool rn
+TRICK||do a spin
+TRICK||hey wisp do a spin rn
+TRICK||um do a spin
+TRICK||hey do a spin lol
+TRICK||entertain me
+TRICK||wisp enterain me bro
+TRICK||wisp entetain me bro
+TRICK||enteratin me bro
+TRICK||show me your moves
+TRICK||show me your moves rn
+TRICK||ok show me your moves wisp
+TRICK||um show me your moves pls
+PRESENT||wisp here have this
+PRESENT||here have this bro
+PRESENT||i have a gift for you
+PRESENT||ok i have a gift for you
+PRESENT||bro i have a gift for you wisp
+PRESENT||i have a gift for you lol
+PRESENT||this is for you
+PRESENT||um this is for you
+PRESENT||yo this is for you
+PRESENT||this is for you please
+PRESENT||take this
+PRESENT||take this rn
+PRESENT||ok take this
+PRESENT||have a cookie
+PRESENT||um have a cookkie bro
+PRESENT||bro have a cooie bro
+PRESENT||um have a cookiie wisp
+PRESENT||i brought you something
+PRESENT||ok i brought you something please
+PRESENT||um i borught you something lol
+PRESENT||i brought you something lol
+PRESENT||a present for you now
+PRESENT||wisp a present for you bro
+PRESENT||want a snack
+PRESENT||want a snack lol
+PRESENT||want a snack bro
+PRESENT||hey want a snack lol
+PRESENT||here have an apple
+PRESENT||um here have an apple rn
+PRESENT||yo here have an apple rn
+FEEL||um im sad bro
+FEEL||wisp im sad rn
+FEEL||im lonely
+FEEL||wisp im loonely
+FEEL||i feel down
+FEEL||hey wisp i feel down wisp
+FEEL||i feel down now
+FEEL||wisp i feel down pls
+FEEL||im happy
+FEEL||wisp im happy
+FEEL||im happy lol
+FEEL||today was great
+FEEL||wisp today was great pls
+FEEL||um today was great
+FEEL||hey today was great now
+FEEL||im tired
+FEEL||bro im tired lol
+FEEL||wisp im tired now
+FEEL||hey im tired
+FEEL||im frustrated
+FEEL||im frustratd please
+FEEL||wisp im frustrated bro
+FEEL||im frustrated please
+FEEL||im stressed
+FEEL||im stressed pleae
+FEEL||bro im stressed wisp
+FEEL||im stressed bro
+FEEL||i had a bad day
+FEEL||hey i had a bad day please
+FEEL||bro i had a bad day now
+FEEL||i feel great
+FEEL||yo i feel great
+FEEL||hey wisp i feel great wisp
+FEEL||hey i feel great lol
+FEEL||im scared of the dark
+FEEL||im scared of the dark pls
+FEEL||im scared of the dark rn
+FEEL||im upset
+FEEL||wisp im upsset
+FEEL||wisp im upset bro
+FEEL||nobody plays with me
+FEEL||nobody plays with me lol
+FEEL||nobody plys with me lol
+FEEL||i miss my friends
+FEEL||im so bored
+FEEL||ok im so boed bro
+FEEL||im so bored please
+FEEL||im so boored lol
+FEEL||im angry right now
+FEEL||im nagry right now pls
+FEEL||hey wisp im angry right now please
+FEEL||hey im angry right now
+FEEL||life is hard
+FEEL||wisp life is hard bro
+FEEL||life is hard lpease
+FEEL||life is hard bro
+FEEL||i feel good today
+FEEL||i feel good today pls
+FEEL||i feel good today rn
+FEEL||i feel good tday bro
+FEEL||im anxious
+FEEL||bro im anxious
+FEEL||im anxiious rn
+FEEL||hey im axnious bro
+FEEL||im proud of my base
+FEEL||hey im proud of my base bro
+FEEL||ok im rpoud of my base
+FEEL||wisp im prod of my base wisp
+ADVICE||what should i do rn
+ADVICE||what shouuld i do
+ADVICE||bro what should i do wisp
+ADVICE||any tips lol
+ADVICE||give me advice
+ADVICE||um give me advice wisp
+ADVICE||yo give me advice please
+ADVICE||bro give me advice lol
+ADVICE||what do you suggest
+ADVICE||ok what do you suggest
+ADVICE||hey wisp what do you suggest
+ADVICE||yo what should i do next
+ADVICE||hey what should i do next wisp
+ADVICE||hey what shoulld i do next pls
+ADVICE||help me decide what to do
+ADVICE||could you help me decide what to do wisp
+ADVICE||wisp can you help me decide what to do now
+ADVICE||yo help me decide what to do now
+ADVICE||any ideas what to do
+ADVICE||any ideas what to do lol
+ADVICE||um any ideas what to do rn
+ADVICE||wisp any ideas what to do bro
+ADVICE||what would you do
+ADVICE||wisp what would you do
+ADVICE||um what would you do plese
+ADVICE||what would you do pls
+ADVICE||how should i spend my time
+ADVICE||hey how should i sped my time rn
+ADVICE||hey how should i spend my time pls
+ADVICE||yo how should i spend my time
+ADVICE||im bored what should i do
+ADVICE||im bored what should i do wisp
+ADVICE||wisp im bored what shoulld i do lol
+PROGRESS||which boss next
+PROGRESS||wisp which boss next now
+PROGRESS||hwich boss next now
+PROGRESS||who do i fight next
+PROGRESS||wisp who do i fight next lol
+PROGRESS||wisp who do i fight next wisp
+PROGRESS||yo who do i fight next please
+PROGRESS||what boss is next
+PROGRESS||yo what boss is next rn
+PROGRESS||wisp what boss is next bro
+PROGRESS||what boss is next lol
+PROGRESS||next boss please
+PROGRESS||wisp next boss please
+PROGRESS||bro next boss please now
+PROGRESS||yo next boss please wisp
+PROGRESS||what should i fight next
+PROGRESS||yo what should i fght next bro
+PROGRESS||bro what hsould i fight next bro
+PROGRESS||what shhould i fight next pls
+PROGRESS||which boss should i kill first
+PROGRESS||wisp which boss should i kill first
+PROGRESS||hey which boss should i kill first
+PROGRESS||what bosses should i do next
+PROGRESS||what bosses should i do next please
+PROGRESS||what bosses should i do next lol
+BOSSCOUNT||how many bosses did i kill
+BOSSCOUNT||how many bsoses did i kill rn
+BOSSCOUNT||ok how many bosses did i kill
+BOSSCOUNT||how many bosses are there
+BOSSCOUNT||how many bosses are there please
+BOSSCOUNT||yo how many bosses are there
+BOSSCOUNT||wisp how many bosses are there bro
+BOSSCOUNT||boss count
+BOSSCOUNT||boss cuont
+BOSSCOUNT||um boss count bro
+BOSSCOUNT||how many bosses left
+BOSSCOUNT||wisp how many boses left bro
+BOSSCOUNT||hey how many bosses left bro
+BOSSCOUNT||hey wisp how many bosses left now
+DAYS||bro what day is it rn
+DAYS||wisp what day is it wisp
+DAYS||how many days
+DAYS||hey wisp how many days wisp
+DAYS||how many days wisp
+DAYS||how many days have passed
+DAYS||how many days have passsed
+DAYS||wisp how many days have passed please
+DAYS||what day are we on
+DAYS||what day are we on lol
+DAYS||hey what day are we on lol
+DAYS||hey what day are we on
+TIMER||set a timer for 3 minutes
+TIMER||um set a timer for 1 minutes rn
+TIMER||set a timer for 15 minutes now
+TIMER||could you set a timer for 3 minutes
+TIMER||remind me in 15 minutes
+TIMER||um remind me in 2 minutes
+TIMER||remind me in 5 minnutes wisp
+TIMER||remind me in 1 minutes bro
+TIMER||timer 1 minutes
+TIMER||bro timer 3 miinutes now
+TIMER||hey wisp timer 1 minutes rn
+TIMER||timer 2 minutes please
+TIMER||tell me in 5 minutes
+TIMER||tell me in 15 mniutes bro
+TIMER||tell me in 5 minutes please
+TIMER||tell me in 30 minutes pls
+TIMER||alarm in 10 minutes
+TIMER||hey alarm in 10 minutes wisp
+TIMER||hey wisp alarm in 30 minues wisp
+TIMER||ok alarm in 2 minutes lol
+TIMER||ping me in 10 minutes
+TIMER||ok ping me in 2 minutes wisp
+TIMER||ping me in 1 minutes pls
+RECIPE||how do i craft a pickaxe
+RECIPE||how do i craft a bow rn
+RECIPE||yo how do i caft a sword
+RECIPE||recipe for a boat
+RECIPE||bro recipe for an anvil
+RECIPE||recipe for a crafting table
+RECIPE||ok recipe for a crafting table wisp
+RECIPE||how do you make a furnace
+RECIPE||bro how do you make a crafting table pls
+RECIPE||bro how do you make a furnace lol
+RECIPE||um how do you make a pickaxe wisp
+RECIPE||what do i need for a torch
+RECIPE||hey wisp what do i need for berad bro
+RECIPE||hey wisp what do i need for a boat bro
+RECIPE||wisp what do i need for an anvil now
+RECIPE||crafting recipe for a shield
+RECIPE||ok crafting recipe for a sword
+RECIPE||bro crafting recipe for an anvil
+RECIPE||yo crafting recipe for a bed rn
+RECIPE||how to make a furnace
+RECIPE||how to make a crafting table
+RECIPE||how to make bread wisp
+RECIPE||wisp how to make a bed pls
+RECALL||hey whats my name pls
+RECALL||um whats my name
+RECALL||yo hwats my name
+RECALL||do you know my name
+RECALL||wisp do you know my name rn
+RECALL||bro do you know my name
+RECALL||what do you remember about me
+RECALL||bro what do you remember about me now
+RECALL||yo what do you remember about me
+RECALL||um do you remember me
+RECALL||hey wisp do you remember me lol
+RECALL||hey wisp do you remember me now
+RECALL||what have i told you
+RECALL||what have i told you wisp
+RECALL||what have i told you rn
+FORGET||forget me
+FORGET||yo forget me please
+FORGET||hey wisp forget me
+FORGET||forget me please
+FORGET||forget everything
+FORGET||bro forget everything lol
+FORGET||forget everything pls
+FORGET||wisp foret everything bro
+FORGET||forget what i said
+FORGET||bro forget what i said
+FORGET||hey forget what i said bro
+FORGET||ok forget what i said please
+FORGET||erase what you know about me
+FORGET||hey wisp erase what you know about me
+FORGET||erase what you know about me bro
+FORGET||wisp erase what you know about me
+PAUSE||stop highlighting
+PAUSE||hey stop highlighting
+PAUSE||bro stop highlighting please
+PAUSE||turn off highlights
+PAUSE||yo turn off highlights
+PAUSE||wisp turn off highlights lol
+PAUSE||turn off highlihgts
+PAUSE||stop warning me
+PAUSE||ok stop warning me
+PAUSE||bro stop warning me pls
+PAUSE||no more warnings
+PAUSE||bro no more warnings bro
+PAUSE||bro no more warnnigs
+PAUSE||bro no more wrnings
+PAUSE||stop the lore hints
+PAUSE||bro stop the lore hints
+PAUSE||stop the lore hints please
+PAUSE||stop commenting
+PAUSE||stop commenting lol
+PAUSE||wisp stop commenting
+PAUSE||stop healing me bro
+PAUSE||stop healig me
+PAUSE||ok stop healing me please
+PAUSE||dont heal me
+PAUSE||wisp dont heal me
+PAUSE||wisp dont heal me now
+PAUSE||stop picking up items
+PAUSE||yo stop picking up items
+PAUSE||wisp stop picking up items bro
+PAUSE||wisp stop picking up items pls
+PAUSE||turn off your comments
+PAUSE||wisp turn off your comments lol
+PAUSE||yo turn off your comments wisp
+PAUSE||disable the warnings
+PAUSE||wisp disable the warnings wisp
+PAUSE||disable the warnings lol
+PAUSE||no more mob glowing
+PAUSE||no more mob glowing now
+PAUSE||wisp no more mob glowing
+RESUME||start highlighting again
+RESUME||start highlighting agaiin bro
+RESUME||start highlighting again pls
+RESUME||yo start highlighting again pls
+RESUME||turn highlights back on
+RESUME||hey wisp turn highlights back on
+RESUME||turn hihglights back on
+RESUME||warn me again
+RESUME||warn me aain rn
+RESUME||warn me again bro
+RESUME||um warn me again bro
+RESUME||you can comment again
+RESUME||hey you can comment again please
+RESUME||hey wisp you can comment again bro
+RESUME||heal me again from now on
+RESUME||wisp heal me again from now on now
+RESUME||could you heal me again from now on bro
+RESUME||heal me again from now on now
+RESUME||turn on lore hints
+RESUME||hey wisp turn on lore hints
+RESUME||turn on lore hints bro
+RESUME||could you turn on lore hints pls
+RESUME||resume warnings
+RESUME||um resume warnings now
+RESUME||resume warnings rn
+RESUME||wisp resume warnings wisp
+RESUME||enable comments again
+RESUME||yo enable comments again please
+RESUME||um enable comments again
+RESUME||enable comments again bro
+RESUME||you can pick things up again
+RESUME||wisp you can pick things up again
+RESUME||bro you can pick things up again
+RESUME||you can pick things up again please
+CHATTY||yo talk more
+CHATTY||hey wisp talk more
+CHATTY||um talk more
+CHATTY||talk to me
+CHATTY||talk to me pls
+CHATTY||ok talk to me now
+CHATTY||i like when you chat
+CHATTY||hey i like when you chat
+CHATTY||hey i like when you chat pls
+CHATTY||i like when you chat bro
+CHATTY||dont be shy talk
+CHATTY||dont be shy talk now
+CHATTY||dont be shy talk lol
+CHATTY||say more things
+CHATTY||wisp say more things bro
+CHATTY||hey say more thinngs
+CHATTY||be more chatty
+CHATTY||be more chatty pls
+CHATTY||hey wisp be more chaty
+CHATTY||yo be more chatty please
+CHATTY||keep talking
+CHATTY||hey keep talking pls
+CHATTY||um keep talking
+CHATTY||bro keep talking bro
+UNDO||undo
+UNDO||wisp undo rn
+UNDO||bro undo lol
+UNDO||yo undo now
+UNDO||undo that now
+UNDO||bro undo that wisp
+UNDO||wisp undo that now
+UNDO||put it back
+UNDO||put it back please
+UNDO||wisp put it back pls
+UNDO||yo put it back bro
+UNDO||reverse that
+UNDO||hey reverse that now
+UNDO||revese that pls
+UNDO||hey wisp reverse that
+UNDO||take it back
+UNDO||take it back rn
+UNDO||can you take it back pls
+UNDO||hey wisp take it back lol
+UNDO||undo the sort
+UNDO||wisp undo the sort
+UNDO||ok undo the sort
+UNDO||give me my stuff back
+UNDO||wisp can you give me my stuff back
+UNDO||can you give me my stuff back please
+UNDO||hey wisp give me my stuff back
+UNDO||undo what you did
+UNDO||ok undo what you did pls
+UNDO||yo undo what you did pls
+PLAYERS||who is online
+PLAYERS||hey wisp who is online now
+PLAYERS||who is online wisp
+PLAYERS||whos on
+PLAYERS||whos on now
+PLAYERS||bro whos on
+PLAYERS||whos on pls
+PLAYERS||any other players
+PLAYERS||any other plaers please
+PLAYERS||wisp any oher players
+PLAYERS||hey any other players now
+PLAYERS||is anyone online
+PLAYERS||wisp is anyone online
+PLAYERS||is anyone online wisp
+PLAYERS||how many players are on
+PLAYERS||how many players are on lol
+PLAYERS||ok how many players are on lol
+PLAYERS||who else is here
+PLAYERS||hey who else is here
+PLAYERS||ok who else is here now
+PLAYERS||yo who else is here wisp
+PING||mark that
+PING||mark that lol
+PING||wisp mark that pls
+PING||can you mark that
+PING||highlight it
+PING||hey wisp highlight it now
+PING||yo highlight it rn
+PING||wisp highlight it
+PING||tag that mob
+PING||hey tag that mob wisp
+PING||yo tag that mob pls
+PING||wisp tag that mob
+PING||ping that
+PING||wisp ping that please
+PING||ping that lol
+PING||mark that creature
+PING||ok mark that creature
+PING||bro mark that creature
+PING||make that glow
+PING||make that glow pls
+PING||hey wisp make that glow now
+PING||ok make that glow wisp
+PING||point that out
+PING||point that out now
+PING||poit that out pls
+WHATISTHAT||yo what is that
+WHATISTHAT||what is that rn
+WHATISTHAT||what is this
+WHATISTHAT||what is this wisp
+WHATISTHAT||what mob is this
+WHATISTHAT||ok what mob is this
+WHATISTHAT||bro what mob is this
+WHATISTHAT||bro what mob is this rn
+WHATISTHAT||whats that creature
+WHATISTHAT||whats that creature now
+WHATISTHAT||whats that creature pls
+WHATISTHAT||whats that creature lol
+WHATISTHAT||what am i fighting
+WHATISTHAT||ok what am i fighting
+WHATISTHAT||bro what am i fighting now
+WHATISTHAT||hey what am i fighting please
+WHATISTHAT||what is that thing over there
+WHATISTHAT||hey what is that thinng over there now
+WHATISTHAT||um what is that thing over there
+WHATISTHAT||what is that thing over there now
+CHESTLOOK||wisp whats in this chest bro
+CHESTLOOK||wisp whats in this chest now
+CHESTLOOK||whats in this chest now
+CHESTLOOK||check this chest
+CHESTLOOK||um check this chest
+CHESTLOOK||could you check this chest
+CHESTLOOK||yo check this chest now
+CHESTLOOK||what is in the barrel
+CHESTLOOK||wisp what is in the barrrel bro
+CHESTLOOK||bro what is in the abrrel
+CHESTLOOK||hey what is in the barrel pls
+CHESTLOOK||look inside this chest
+CHESTLOOK||look inside this chest bro
+CHESTLOOK||bro look insde this chest now
+CHESTLOOK||could you look insside this chest now
+CHESTLOOK||whats in here
+CHESTLOOK||wisp whtas in here
+CHESTLOOK||whats in here rn
+WEAR||check my armor
+WEAR||ceck my armor
+WEAR||um hceck my armor wisp
+WEAR||yo check my armor
+WEAR||how good is my amror wisp
+WEAR||how good is my armor bro
+WEAR||how good is my armor wisp
+WEAR||rate my gear
+WEAR||ok rate my gear rn
+WEAR||hey rate my gear bro
+WEAR||hey wisp rate my gear
+WEAR||is my armor good
+WEAR||is my armor good lol
+WEAR||hey is my ramor good
+WEAR||wisp is my armor good plesae
+WEAR||what does my armor do
+WEAR||hey what does my armor do rn
+WEAR||what does my armor do lol
+WEAR||yo what does my armor do
+WEAR||check my sword
+WEAR||check my wsord
+WEAR||check my sword wisp
+HEAT||is helvar after me rn
+HEAT||is helvaar after me wisp
+HEAT||yo is helvar after me
+HEAT||am i being watched
+HEAT||hey wisp am i being watched please
+HEAT||ok am i being watched pls
+HEAT||when is the next rider
+HEAT||wisp when is the next rider please
+HEAT||yo when is the next rider pls
+HEAT||when is the next rider bro
+HEAT||check my heat
+HEAT||hey check my heat now
+HEAT||hey check my heat pls
+HEAT||wisp can you check my heat please
+HEAT||how much does helvar want me
+HEAT||how much does hevlar want me bro
+HEAT||hey wisp how much does ehlvar want me lol
+HEAT||hey wisp how much does helvar want me
+HEAT||is a rider coming
+HEAT||is a rider cominng lol
+HEAT||is a rider coming lol
+HEAT||is a rider coming pls
+HEAT||am i a target
+HEAT||bro am i a target
+HEAT||hey wisp am i a target please
+HEAT||am i a traget
+ITEMINFO||what is this item lol
+ITEMINFO||um what is this item pls
+ITEMINFO||hey what is this item
+ITEMINFO||what does this item do
+ITEMINFO||what does this item do lol
+ITEMINFO||um what does this item do pleae
+ITEMINFO||um what does this item do
+ITEMINFO||what am i holding rn
+ITEMINFO||hey what am i holding please
+ITEMINFO||what am i holding please
+ITEMINFO||whats in my hand
+ITEMINFO||wisp whats in my hand
+ITEMINFO||hey wisp hwats in my hand please
+ITEMINFO||whats in my hand pls
+ITEMINFO||tell me about this item
+ITEMINFO||tell me about this item now
+PACKSPACE||how full is my inventory
+PACKSPACE||how full is my inventory please
+PACKSPACE||hey how full is my inventory lol
+PACKSPACE||how full is my inventory wisp
+PACKSPACE||how much space do i have
+PACKSPACE||how much spae do i have bro
+PACKSPACE||wisp how much space do i have bro
+PACKSPACE||how many empty slots
+PACKSPACE||hey wisp how many empty slots rn
+PACKSPACE||how many epty slots rn
+PACKSPACE||how many empty slots now
+PACKSPACE||is my inventory full
+PACKSPACE||um is my inventory full pls
+PHOTO||take a picture now
+PHOTO||hey wisp take a piccture
+PHOTO||take a photo
+PHOTO||can you take a photo wisp
+PHOTO||bro take a photo lol
+PHOTO||hey take a photo bro
+PHOTO||screenshot this
+PHOTO||yo screenshot this wisp
+PHOTO||um screenshot this
+PHOTO||hey screenshot this pls
+PHOTO||snap a pic of me
+PHOTO||bro snap a pic of me rn
+PHOTO||wisp snap a pic of me
+PHOTO||snap a pic of me pls
+SETTINGS||what settings do you have
+SETTINGS||what settinggs do you have
+SETTINGS||what settings do you have rn
+SETTINGS||what is turned off
+SETTINGS||wisp what is turned off bro
+SETTINGS||what is utrned off wisp
+SETTINGS||show your settings
+SETTINGS||um show your settngs lol
+SETTINGS||show your settings pleease
+SETTINGS||hey show your settings pleease
+SETTINGS||what features are on
+SETTINGS||hey wisp what features are on please
+SETTINGS||what features are on now
+SETTINGS||um what features are on plese
+COOLDOWN||wisp whats your cooldown rn
+COOLDOWN||wisp whats your cooldown
+COOLDOWN||yo whtas your cooldown
+COOLDOWN||how long until you can heal
+COOLDOWN||how long nutil you can heal rn
+COOLDOWN||how long until you can heal please
+COOLDOWN||when can you light again
+COOLDOWN||wisp when can you light again lol
+COOLDOWN||when can you light again now
+COOLDOWN||wisp when can you light again please
+COOLDOWN||how long is your cooldown
+COOLDOWN||how long is your cooldwon lol
+COOLDOWN||bro how long is your cooldown
+COOLDOWN||hey wisp how long is your cooldown
+STATUS||ok are you mad at me pls
+STATUS||are you mad at me pls
+STATUS||are you happy with me
+STATUS||um are you happy with me please
+STATUS||yo are you happpy with me pls
+STATUS||wisp what mood are you in plaese
+STATUS||what mood are you in bro
+STATUS||yo what mood are you in pls
+STATUS||do you like me
+STATUS||do you like me pls
+STATUS||do you like me bro
+STATUS||ok do you like me
+STATUS||are we good
+STATUS||are we good pls
+STATUS||are we good please
+GIVE_TO||can you give ben 2 stacks of ender pearls
+GIVE_TO||give tess 2 stacks of food
+GIVE_TO||ok give fred wool lol
+GIVE_TO||hey give lily 5 redstone now
+GIVE_TO||give kyle like 20 copper
+GIVE_TO||give rita a couple lapis
+GIVE_TO||bro give fred a couple gold rn
+GIVE_TO||yo give 2 stacks of bread to jon pls
+GIVE_TO||give copper to jey
+GIVE_TO||hey wisp give a couple my pickaxe to ntae rn
+GIVE_TO||wisp can you give a few cobblestone to tom wisp
+GIVE_TO||wisp give 10 my bow to dani bro
+GIVE_TO||wisp give a stack of bnes to noah
+GIVE_TO||give more ender pearls to dani
+GIVE_TO||send ben 5 potatoes
+GIVE_TO||send kai glass
+GIVE_TO||wisp send alex my axe wisp
+GIVE_TO||hey send emma 10 a bucket wisp
+GIVE_TO||send vic 5 bread
+GIVE_TO||send bobby my helmet
+GIVE_TO||send joey like 20 cobblestone
+GIVE_TO||send 2 stacks of my pickaxe to fred
+GIVE_TO||yo send a couple my helmet to ferd
+GIVE_TO||ok send 5 string to emma bro
+GIVE_TO||send 32 my shield to joey
+GIVE_TO||send more obsiidan to jon
+GIVE_TO||send 2 stacks of coal to noah
+GIVE_TO||send my shield to sam please
+GIVE_TO||pass dani 32 steak please
+GIVE_TO||wisp pass vic 5 wool please
+GIVE_TO||pass tses more a bucket
+GIVE_TO||wisp pass jon like 20 cooked chicken lol
+GIVE_TO||pass notch 5 cobblestone
+GIVE_TO||pass jon 10 stone bricks
+GIVE_TO||pass sam 32 my helmet
+GIVE_TO||hand more my helemt to dave now
+GIVE_TO||hand 10 planks to ella wisp
+GIVE_TO||hand some glass to dani
+GIVE_TO||hey wisp hand more steak to dave now
+GIVE_TO||ok hand 32 oak logs to fred wisp
+GIVE_TO||wisp hand 5 copper to tom lol
+GIVE_TO||hand some gold to tyler
+GIVE_TO||bro can you give kyle 5 ender pearls
+GIVE_TO||can you give lily like 20 copper
+GIVE_TO||can you give zoe copper lol
+GIVE_TO||can you give melvin 5 cooked chicken lol
+GIVE_TO||can you give kai 5 food
+GIVE_TO||can you give dave a stack of redstone
+GIVE_TO||bro can you give kai like 20 my elytra
+GIVE_TO||could you take 2 stacks of dirt to pete rn
+GIVE_TO||could you take carrots to ryan
+GIVE_TO||could you take 5 torhces to melivn pls
+GIVE_TO||ok could you take coal to ryan pls
+GIVE_TO||could you take 10 iron to dave
+GIVE_TO||hey could you take some carrots to ben rn
+GIVE_TO||could you take 5 my bow to ela
+GIVE_TO||take 32 ender pearls over to naoh
+GIVE_TO||hey take 5 my shiield over to tom
+GIVE_TO||hey take 5 arrows over to baby bro
+GIVE_TO||take a few my axe over to ante
+GIVE_TO||take 32 lapis over to dave
+GIVE_TO||take a few potatoes over to melvin
+GIVE_TO||take emeralds over to ruby
+GIVE_TO||bring a stack of stone bricks to noah
+GIVE_TO||um bring 32 my axe to notch lol
+GIVE_TO||bring potatoes to epte wisp
+GIVE_TO||bring a water bucket to owen
+GIVE_TO||bring a stack of arrows to hana
+GIVE_TO||bring like 20 ender pearls to emma
+GIVE_TO||bring 32 stone bricks to emma now
+GIVE_TO||deliver copper to jon
+GIVE_TO||deliver more gold to jon lol
+GIVE_TO||deliver 10 glass to dave
+GIVE_TO||deliver a couple coal to jon
+GIVE_TO||hey deliver like 20 cobblestone to mia lol
+GIVE_TO||bro deliver a stack of cobblestone to alex now
+GIVE_TO||deliver a couple torches to steve rn
+GIVE_TO||deliver mia 32 bread pls
+GIVE_TO||deliver dave 32 golden appls now
+GIVE_TO||deliver kai more redstone pls
+GIVE_TO||ok deliver zoe 10 my helmet
+GIVE_TO||deliver emma a couple ender pearls
+GIVE_TO||deliver yran my helmet
+GIVE_TO||deliver rita a stack of redstone
+GIVE_TO||gift fred more iron
+GIVE_TO||gift joey more golden apples
+GIVE_TO||gift kyle a few torches
+GIVE_TO||hey gift rita like 20 lappis bro
+GIVE_TO||gift dave 2 stacks of potatoes
+GIVE_TO||gift notch arrows
+GIVE_TO||gift kyle more my wsord
+GIVE_TO||yo toss kai a few golden apples please
+GIVE_TO||toss sam a couple my helmet bro
+GIVE_TO||toss tom 2 stacks of iron
+GIVE_TO||hey wisp toss ben a few planks
+GIVE_TO||toss lily some a water bucket
+GIVE_TO||hey wisp toss zoe like 20 golden apples pls
+GIVE_TO||hey wisp toss lily more steak please
+GIVE_TO||thow some my bow to dave
+GIVE_TO||throw a couple my sword to ruby
+GIVE_TO||hey wisp throw a couple glass to steve rn
+GIVE_TO||throw like 20 golden apples to fred wisp
+GIVE_TO||throw obsidian to vic lol
+GIVE_TO||throw 5 my shiield to chris lol
+GIVE_TO||wisp throw my axe to ben
+GIVE_TO||fly 10 bones over to kai lol
+GIVE_TO||fly a stack of lapis over to ruby bro
+GIVE_TO||fly a couple my helmet over to ela
+GIVE_TO||fly a stack of my bow over to tyler lol
+GIVE_TO||fly like 20 potatoes over to steve
+GIVE_TO||hey fly 2 stacks of oak logs over to nate bro
+GIVE_TO||fly a stack of glass over to lily
+GIVE_TO||ok carry like 20 my elytra to jake pls
+GIVE_TO||carry potatoes to kai
+GIVE_TO||carry 10 my pickaxe to emma
+GIVE_TO||carry 10 iron to boby
+GIVE_TO||ok carry some my pickaxe to luna rn
+GIVE_TO||ok carry a couple stone bricks to tler bro
+GIVE_TO||wisp carry like 20 torches to ryan
+GIVE_TO||i want jake to have 10 my wsord
+GIVE_TO||wisp i want joey to have 32 ender pearls lol
+GIVE_TO||i want ptee to have like 20 steak
+GIVE_TO||i want lua to have wool rn
+GIVE_TO||i want onah to have 2 stacks of redstone
+GIVE_TO||um i want tess to have more copper
+GIVE_TO||i want ruby to have 10 glass pease
+GIVE_TO||fred needs 32 my helmet can you give it please
+GIVE_TO||owen needs gold can you give it
+GIVE_TO||chris needs 2 stacks of oak logs can you give it pls
+GIVE_TO||wisp alex needs golden apples can you give it rn
+GIVE_TO||bobby needs more diamonds can you give it rn
+GIVE_TO||luna needs more string can you give it
+GIVE_TO||steve needs a stack of obsidian can you give it now
+GIVE_TO||wisp sam could use a stack of planks send some now
+GIVE_TO||wisp dai coould use more golden apples send some please
+GIVE_TO||mia could use a stack of stone bricks send some
+GIVE_TO||ben could use a stack of a water bucket send some
+GIVE_TO||tyler could use a stack of my elytra send some
+GIVE_TO||chris could use 10 glass send some
+GIVE_TO||dani could use a couple emeralds send some
+GIVE_TO||drop like 20 food off with zoe bro
+GIVE_TO||wisp drop a few wool off with jake
+GIVE_TO||drop a few oak logs off with notch
+GIVE_TO||drop 2 stacks of potatoes off with ruby lol
+GIVE_TO||hey drop 5 carrots off with chris pelase
+GIVE_TO||drop some emeralds off with aex
+GIVE_TO||drop lapis off with nate
+GIVE_TO||mail owen some stone bricks
+GIVE_TO||hey wisp mail joey 10 my pickxae wisp
+GIVE_TO||hey mail noah 2 stacks of my axe
+GIVE_TO||mail ryan 2 stacks of steak
+GIVE_TO||hey wisp mail ntae my shield
+GIVE_TO||mail pete my bow
+GIVE_TO||hey wisp mail jon a few lapis
+GIVE_TO||give this to abby
+GIVE_TO||ok give this to pete
+GIVE_TO||could you give this to steve please
+GIVE_TO||hey wisp give this to fred rn
+GIVE_TO||give this to naoh
+GIVE_TO||give this to melin rn
+GIVE_TO||give this to carl lol
+GIVE_TO||yo send this over to ella lol
+GIVE_TO||bro send this over to ntch please
+GIVE_TO||bro send this over to owen
+GIVE_TO||wisp send this over to jake
+GIVE_TO||send this over to joey
+GIVE_TO||send this over to alex
+GIVE_TO||send this over to ahna wisp
+GIVE_TO||could you take this to emma
+GIVE_TO||take this to abby
+GIVE_TO||take this to noah
+GIVE_TO||take this to kyle
+GIVE_TO||take this to bobby now
+GIVE_TO||take this to ontch
+GIVE_TO||take this to rita
+GIVE_TO||yo hand dave what im holding lol
+GIVE_TO||hand rita what im holding
+GIVE_TO||hand kai what im holding
+GIVE_TO||wisp hand jon what im holding now
+GIVE_TO||hand vic what im holding
+GIVE_TO||hand sam what im holding
+GIVE_TO||bro hand tom what im hoolding pls
+GIVE_TO||yo lend ella glass rn
+GIVE_TO||lend joey potatoes wisp
+GIVE_TO||lend nate 32 glass pls
+GIVE_TO||lend emma 32 wool
+GIVE_TO||lend ella 32 bones pls
+GIVE_TO||ok lend aelx a satck of steak lol
+GIVE_TO||lend dani a bucket
+GIVE_TO||gve rita a few my bow
+GIVE_TO||gve dve 2 stacks of my elytra now
+GIVE_TO||gve nate 10 string
+GIVE_TO||gve joy lapis
+GIVE_TO||um gve sam steak
+GIVE_TO||gve tess a couple oak logs
+GIVE_TO||gve lily a few diamonds
+GIVE_TO||sned lily 10 dirt
+GIVE_TO||sned notch arrows
+GIVE_TO||wisp sned emma sand wisp
+GIVE_TO||um sned kyle setak bro
+GIVE_TO||sned jake 2 stacks of copper
+GIVE_TO||wisp sned boby 5 my helmet pls
+GIVE_TO||sned abby torches
+GIVE_TO||giv carrots to melvn
+GIVE_TO||giv 32 diamonds to jon
+GIVE_TO||giv 2 stacks of sand to emma
+GIVE_TO||wisp giv sand to rayn lol
+GIVE_TO||giv a stack of redstone to crhis
+GIVE_TO||hey wisp giv 32 diamonds to bobby now
+GIVE_TO||hey wisp giv a couple glass to joey
+GIVE_TO||pas notch like 20 cooked chicken
+GIVE_TO||yo pas kai a few lapis now
+GIVE_TO||bro pas lily 32 ender pearls lol
+GIVE_TO||hey pas boby some string pls
+GIVE_TO||pas bobby some my shield
+GIVE_TO||ok pas ben 10 redstone
+GIVE_TO||pas alex 32 obsidian lol
+GIVE_TO||delivr more my pickaxe to jake rn
+GIVE_TO||delivr 5 emeralds to pete bro
+GIVE_TO||delivr some a bucket to dave
+GIVE_TO||delivr a couple cooked chicken to dani
+GIVE_TO||delivr 10 diamonds to dani
+GIVE_TO||delivr 10 diamonds to emma
+GIVE_TO||yo delivr cooked chicken to chris pls
+GIVE_TO||give jon emeralds plz
+GIVE_TO||hey give nate 2 stacs of copper plz wisp
+GIVE_TO||yo give jake some bread plz
+GIVE_TO||hey give jake like 20 cooked chicken plz
+GIVE_TO||give ajke iron plz
+GIVE_TO||can you give sam a couple my elytra plz
+GIVE_TO||bro give hana some ender pearls plz
+GIVE_TO||send 32 coal to fred pls pls
+GIVE_TO||um send more string to kai pls
+GIVE_TO||send 32 my sword to alx pls pls
+GIVE_TO||ok send a few my axe to joey pls
+GIVE_TO||wisp send a few torches to jon pls plese
+GIVE_TO||yo send like 20 my shielld to noah pls lol
+GIVE_TO||send like 20 iron to ella pls
+GIVE_TO||yo wisp give stvee 32 a water bucket wisp
+GIVE_TO||wisp give dae a few sand
+GIVE_TO||wisp give sam my shield
+GIVE_TO||wisp give bobby some steak
+GIVE_TO||wisp give emma 5 wool pls
+GIVE_TO||wisp give jon some a water bucket pls
+GIVE_TO||wisp give rayn a stack of glass
+GIVE_TO||wisp can you send kye a stack of my elytra bro
+GIVE_TO||wisp can you send ben a stack of glass wisp
+GIVE_TO||wisp can you send kyle 5 a water bucket
+GIVE_TO||wisp can you send ben 5 my pickaxe
+GIVE_TO||wisp can you send chris 32 golden apples
+GIVE_TO||hey wisp can you send tyler cobblestone
+GIVE_TO||bro wisp can you send noth a stack of glass rn
+GIVE_TO||hey wisp take a few diamonds to fred
+GIVE_TO||bro hey wisp take 10 a waer bucket to tyler wisp
+GIVE_TO||ok hey wisp take 10 my bow to notch lol
+GIVE_TO||hey wisp take a few oak logs to steve
+GIVE_TO||hey hey wisp take more a bucket to nte
+GIVE_TO||hey wisp take 32 cobblestone to luna
+GIVE_TO||um hey wisp take a coule cobblestone to irta now
+GIVE_TO||yo yo wisp deliver like 20 golden apples to pete bro
+GIVE_TO||um yo wisp deliver a stck of my bow to luna please
+GIVE_TO||yo wisp deliver 2 stacks of wool to nae
+GIVE_TO||hey yo wisp deliver 10 my bow to ella please
+GIVE_TO||yo yo wisp deliver ender pearls to sam please
+GIVE_TO||yo wisp deliver a couple cobblestone to notch
+GIVE_TO||yo wisp deliver more sand to chris
+GIVE_TO||wisp send steve the a bucket lol
+GIVE_TO||send dani the oak logs
+GIVE_TO||send klye the a bucket bro
+GIVE_TO||send owen the ender pearls
+GIVE_TO||send mia the food
+GIVE_TO||send emma the potatoes now
+GIVE_TO||send sam the stone bricks
+GIVE_TO||share 32 oak logs with tom
+GIVE_TO||um share 2 stacks of coal with ytler now
+GIVE_TO||yo share like 20 my bow with carl now
+GIVE_TO||share 5 potatoes with melin
+GIVE_TO||share 32 gold with ruby
+GIVE_TO||um share 2 stacks of copper with tom
+GIVE_TO||share 5 my elytra with nate
+GIVE_TO||drop this off with tess
+GIVE_TO||bro drop this off with carl bro
+GIVE_TO||drop this off with melvin
+GIVE_TO||drop this off with sam
+GIVE_TO||drop this off with cal
+GIVE_TO||wisp drop this off with chris
+GIVE_TO||drop this off with vic now
+GIVE_TO||pass this to emma for me
+GIVE_TO||hey wisp pass this to notch for me now
+GIVE_TO||wisp pass this to lliy for me please
+GIVE_TO||um pass this to abby for me now
+GIVE_TO||um pass this to noah for me rn
+GIVE_TO||pass this to melvin for me
+GIVE_TO||wisp pass this to hana for me
+GIVE_TO||i need you to take this to kyle
+GIVE_TO||i need you to take this to zoe
+GIVE_TO||i need you to take this to emma bro
+GIVE_TO||i need you to take this to dvae
+GIVE_TO||hey i need you to take this to kai lol
+GIVE_TO||i need you to take this to chris now
+GIVE_TO||yo i need you to take this to vic now
+GIVE_TO||take these my pickaxe to zoe
+GIVE_TO||take these bread to mia pls
+GIVE_TO||wisp can you take these wool to chris
+GIVE_TO||wisp take these food to pte now
+GIVE_TO||um take these redstone to owen lol
+GIVE_TO||could you take these iron to ruby wisp
+GIVE_TO||take these diamonds to ria
+GIVE_TO||bring golden apples over to alex lol
+GIVE_TO||bring a water bucket over to notch
+GIVE_TO||bring a bucket over to ella
+GIVE_TO||hey wisp bring copper over to hana
+GIVE_TO||bring steak over to zoe
+GIVE_TO||wisp bring glass over to steve lol
+GIVE_TO||bring my bow over to jon
+GIVE_TO||bro wisp give carl what is in my hand
+GIVE_TO||um wisp give sam what is in my hand
+GIVE_TO||wisp give joey what is in my hand
+GIVE_TO||wisp give sam what is in my hand
+GIVE_TO||yo wisp give kyle what is in my hand
+GIVE_TO||wisp give jae what is in my hand now
+GIVE_TO||wisp give tess what is in my hand
+GIVE_TO||hand over some torches to oewn please lol
+GIVE_TO||hand over 2 stacks of potatoes to vic please
+GIVE_TO||hand over 5 cooked chicekn to fred please
+GIVE_TO||hand over ender pearls to abby please
+GIVE_TO||wisp hand over like 20 copper to jake pleasse please
+GIVE_TO||hand over 2 stacks of emeraldds to tyler please wisp
+GIVE_TO||hand over like 20 torches to chris please wisp
+GIVE_TO||get 2 stacks of iron to naoh
+GIVE_TO||hey wisp get 5 my sheld to abby lol
+GIVE_TO||get a few my axe to bobby
+GIVE_TO||hey get some my bow to ella bro
+GIVE_TO||get 5 cobblestone to ntae wisp
+GIVE_TO||um get like 20 iron to ntooch
+GIVE_TO||ok get some copper to owen wisp
+GIVE_TO||give jake a few arrows real quick
+GIVE_TO||give kai more my sword real quick
+GIVE_TO||give klye gold real quick
+GIVE_TO||give kyle like 20 copper real quick
+GIVE_TO||give pete 10 obsidian real quick
+GIVE_TO||hey give bobby a cuple stone bricks real quick
+GIVE_TO||give vic a couple wool real quick
+GIVE_TO||send ruby one of my dirt
+GIVE_TO||send steve one of my golden apples plaese
+GIVE_TO||send jeoy one of my potatoes
+GIVE_TO||bro send bobby one of my torches
+GIVE_TO||send acrl one of my iron pls
+GIVE_TO||send ema one of my planks
+GIVE_TO||send tyler one of my glass
+GIVE_TO||ok go give sam 10 emeralds rn
+GIVE_TO||um go give nte 10 my sheild lol
+GIVE_TO||go give dave iron pls
+GIVE_TO||go give nae 10 diamonds
+GIVE_TO||go give crl 2 stacks of redsone
+GIVE_TO||hey wisp go give ben more gold lol
+GIVE_TO||go give kai 5 gold
+GIVE_TO||can u send mia 5 my helmet now
+GIVE_TO||can u send sam like 20 coblestone pls
+GIVE_TO||hey wisp can u send klye some diamonds bro
+GIVE_TO||can u send acrl 32 glass
+GIVE_TO||can u send sam a few wool
+GIVE_TO||can u send pete a few gold
+GIVE_TO||can u send kai a few a buccket lol
+GIVE_TO||hey wisp take a few a water bucket to ruby please
+GIVE_TO||wisp wisp take a stack of a bucket to bobbby now
+GIVE_TO||wisp take a stack of diamonds to luna
+GIVE_TO||bro wisp take some copper to ella please
+GIVE_TO||wisp take like 20 food to kyle
+GIVE_TO||wisp take 5 my bow to abby
+GIVE_TO||wisp wisp take 5 glass to carl
+GIVE_TO||wisp i owe chris a stack of emeralds can you hand it over
+GIVE_TO||i owe emma some torhces can you hand it over now
+GIVE_TO||i owe mia 32 potates can you hand it over rn
+GIVE_TO||i owe kai 10 gold can you hand it over
+GIVE_TO||wisp i owe luna like 20 my elyrta can you hand it over lol
+GIVE_TO||i owe ruby a stack of my sword can you hand it over
+GIVE_TO||bro i owe dani 32 tsring can you hand it over lol
+GIVE_TO||my fried tyelr wants like 20 sand send it lol
+GIVE_TO||wisp my friend steve wants bread send it
+GIVE_TO||my friend vic wants like 20 stone bricks send it
+GIVE_TO||wisp my friend rbuy wants like 20 arrows send it
+GIVE_TO||my friend tyler wants 32 redstone send it
+GIVE_TO||my friend ptee wants a stack of my elytra send it
+GIVE_TO||my friend ella wants like 20 oak logs send it
+GIVE_TO||tell aelx thanks and give them like 20 potatoes lol
+GIVE_TO||could you tell owen thanks and give them arrows
+GIVE_TO||wisp tell jae thanks and give them some dirt rn
+GIVE_TO||tell kai thanks and give them a couple food
+GIVE_TO||tell carl thanks and give them more my helmet
+GIVE_TO||could you tell ben thanks and give them a couple planks wisp
+GIVE_TO||hey wisp tell ella thanks and give them 10 my bow bro
+GIVE_TO||dave asekd for 5 my sword can you run it over
+GIVE_TO||wisp melvin askd for like 20 sand can you run it over
+GIVE_TO||abby asked for some planks can you run it over lol
+GIVE_TO||um tes asked for my axe can you run it over
+GIVE_TO||kyle asked for some my helmet can you run it over
+GIVE_TO||aby asked for a bucket can you run it over please
+GIVE_TO||noah asked for 5 lapis can you run it over please
+GIVE_TO||give mevlin my golden apples
+GIVE_TO||give jake my bones
+GIVE_TO||um give nate my arows rn
+GIVE_TO||um give jake my my sword please
+GIVE_TO||hey give tom my wool
+GIVE_TO||ok give tess my lapis wisp
+GIVE_TO||give luna my bones
+THANKS||thanks dawg
+THANKS||wisp thanks twin
+THANKS||thanks homie
+THANKS||thx boi
+THANKS||thx broski
+THANKS||thx twin
+THANKS||ty g
+THANKS||wisp ty blud rn
+THANKS||ty bro
+THANKS||appreciate you bro
+THANKS||wisp appreciate you bruh
+THANKS||bro appreciae you fam bro
+THANKS||love you my guy
+THANKS||love you gang wisp
+THANKS||love you brodie
+THANKS||you the goat my bro
+THANKS||you the goat blud
+THANKS||you the goat broski wisp
+THANKS||brodie youre goated
+THANKS||bruh youre goated
+THANKS||my man youre goated
+THANKS||bro that was clean twin please
+THANKS||that was clean broski
+THANKS||that was clean bro
+THANKS||wisp good looks gang please
+THANKS||good looks my guy
+THANKS||good looks my bro
+THANKS||hey wisp good looking out twin please
+THANKS||good looking out bestie now
+THANKS||bro good looking out fam
+THANKS||brodie you saved me
+THANKS||hey wisp niga you saved me
+THANKS||niga you saved me
+THANKS||facts bruhh thanks
+THANKS||facts my man thanks
+THANKS||facts fam thanks
+THANKS||no cap you the best gang
+THANKS||no cap you the best broski bro
+THANKS||um no cap you the best homie rn
+THANKS||hey boi thats my guy lol
+THANKS||g thats my guy
+THANKS||brodie thats my guy
+THANKS||thans wisp gang
+THANKS||hey thanks wisp brodie now
+THANKS||thanks wisp bruh
+THANKS||ayy bruh thank you
+THANKS||hey wisp ayy bro thank you
+THANKS||ayy twin thank you
+THANKS||wisp you a legend twin pease
+THANKS||bro you a legend brodie
+THANKS||you a legend bro
+THANKS||w wisp bestie
+THANKS||w wisp niga
+THANKS||w wisp gang
+THANKS||bless you twin wisp
+THANKS||bless you broski now
+THANKS||bles you nigga lol
+THANKS||bestie i owe you one
+THANKS||my bro i owe you one
+THANKS||bro broski i owe you one wisp
+THANKS||respect rbuhh
+THANKS||wisp resepct dawg now
+THANKS||respect bro pls
+THANKS||fam ily now
+THANKS||fam ily
+THANKS||bro g ily bro
+THANKS||um much love boi now
+THANKS||much love g
+THANKS||much love bruh
+THANKS||you the man g
+THANKS||you the man g lol
+THANKS||wisp ride or die brodie
+THANKS||um ride or die bro now
+THANKS||um ride or die niga
+THANKS||you got my back brodie now
+THANKS||hey you got my back nigga please
+THANKS||wisp you got my back dawg bro
+THANKS||ayy broski you cooked
+THANKS||bro ayy bruh you cokoed rn
+THANKS||ok ayy my bro you cooked please
+INSULT||fuck you my bro rn
+INSULT||fuck you blud
+INSULT||fuck you fam
+INSULT||fuk u niga now
+INSULT||hey wisp fuk u my guy
+INSULT||fuk u nigga
+INSULT||wisp homie youre trash
+INSULT||bro g youre trash wisp
+INSULT||bruh youre trash
+INSULT||um youre useless homie please
+INSULT||youre useless twin
+INSULT||wisp youre useless my bro please
+INSULT||boi you suck
+INSULT||g you suck
+INSULT||niga you suck
+INSULT||um shut the fuck up gang pls
+INSULT||wisp shut the fuck up dawg now
+INSULT||ok shut the fuck up rbodie wisp
+INSULT||my guy youre dumb as hell
+INSULT||blud youre dumb as hell
+INSULT||broski youre dumb as hell
+INSULT||hey stupid ass wisp my nigga wisp
+INSULT||ok stupid ass wisp g
+INSULT||stupid ass wisp twin
+INSULT||nigga youre ass
+INSULT||hey g youe ass bro
+INSULT||um my man youre ass
+INSULT||hey wisp you dumbass my man pleae
+INSULT||you dumbass g
+INSULT||you dumbass homie
+INSULT||yo bestie nobody asked lol
+INSULT||dawg nobody asked
+INSULT||my man nobody asked now
+INSULT||g youre so annoying
+INSULT||yo twin youre so anoying please
+INSULT||dawg youre so annoying
+INSULT||bad wisp bro
+INSULT||yo bad wisp niga bro
+INSULT||bad wisp boi
+INSULT||wisp ur garbage dawg
+INSULT||wisp ur garbage boi lol
+INSULT||wisp ur garbage bro wisp
+INSULT||dawg i hate you pls
+INSULT||broski i hate you
+INSULT||gang i hate you lol
+INSULT||you useless piece of shit gang
+INSULT||bro you useless piece of shit bro
+INSULT||you useless piece of shit blud
+INSULT||twin youre a joke
+INSULT||wisp boi youre a joke please
+INSULT||wisp twin youre a joke
+INSULT||stfu bro rn
+INSULT||stfu bro
+INSULT||stfu bestie
+INSULT||bruh get fucked
+INSULT||wisp g get fucked please
+INSULT||my man get fucked
+SILENCE||wisp shut up broie wisp
+SILENCE||shut up boi
+SILENCE||shut up bestie
+SILENCE||bestie be quiet
+SILENCE||my bro be quiet
+SILENCE||nigga be quiet wisp
+SILENCE||wisp stfu my guy
+SILENCE||wisp stfu homie bro
+SILENCE||wisp stfu nigga please
+SILENCE||hey fam stop takling wisp
+SILENCE||bro boi stop talknig rn
+SILENCE||fam stop talking please
+SILENCE||um bestie shush rn
+SILENCE||yo gang shush please
+SILENCE||yo boi shush please
+SILENCE||zip it bruhh
+SILENCE||zip it dawg
+SILENCE||hey wisp zip it blud pls
+SILENCE||bestie qiet down pls
+SILENCE||my bro quiet down
+SILENCE||my nigga quiet down lol
+SILENCE||twin too much talking
+SILENCE||wisp broski too much talking bro
+SILENCE||bruh too much talknig now
+SILENCE||bestie hush
+SILENCE||bruh hush
+SILENCE||brodie hush
+GO_AWAY||my guy go away
+GO_AWAY||bestie go away wisp
+GO_AWAY||um dawg go away
+GO_AWAY||leave me alone brodie
+GO_AWAY||leave me alone nigga wisp
+GO_AWAY||laeve me alone bruhh
+GO_AWAY||my man get lost
+GO_AWAY||nigga get lost
+GO_AWAY||homie get lost
+GO_AWAY||fam beat it please
+GO_AWAY||hey homie beat it wisp
+GO_AWAY||blud beat it
+GO_AWAY||scram twin lol
+GO_AWAY||scram g rn
+GO_AWAY||yo scram my bro wisp
+GO_AWAY||bestie not now
+GO_AWAY||my bro not now bro
+GO_AWAY||wisp niga not now rn
+GO_AWAY||gang give me space
+GO_AWAY||dawg give me space
+GO_AWAY||bruhh give me space
+GO_AWAY||buzz off my guy now
+GO_AWAY||ok buzz off fam now
+GO_AWAY||yo buzz off boi
+GO_AWAY||twin fuck off
+GO_AWAY||bro broski fuck off
+GO_AWAY||bro fuck off
+GO_AWAY||go hide my bro
+GO_AWAY||go hide gang
+GO_AWAY||go hide fam
+HELLO||yo my bro
+HELLO||yo blud
+HELLO||yo gang
+HELLO||ayo nigga
+HELLO||ayo brodie bro
+HELLO||ok ayo bestie wisp
+HELLO||sup my guy
+HELLO||um sup gang bro
+HELLO||sup bestie please
+HELLO||boi wsg
+HELLO||blud wsg wisp
+HELLO||niga wsg
+HELLO||hey wassup bruhh now
+HELLO||wassup broski now
+HELLO||wassup my bro
+HELLO||yo wisp my man
+HELLO||yo wisp g bro
+HELLO||yo wisp boi wisp
+HELLO||hey my guy lol
+HELLO||ok hey my nigga
+HELLO||hey bestie
+HELLO||ayy my nigga whats good
+HELLO||ayy my man whats good
+HELLO||ayy broski whatts good wisp
+HELLO||hey fam you theere please
+HELLO||wisp my nigga you thhere lol
+HELLO||bro you there
+HELLO||hey heyyy bestie now
+HELLO||bro heyyy bestie rn
+HELLO||heyyy gang
+HELLO||wsup my bro
+HELLO||wsup my bro pls
+HELLO||wsup g
+HELLO||homie im back
+HELLO||my nigga im back
+HELLO||fam im back
+HELLO||ayo wisp brodie
+HELLO||ok ayo wisp broski wisp
+HELLO||ayo wisp nigga
+GOODBYE||bye my nigga please
+GOODBYE||bye g
+GOODBYE||bye niga rn
+GOODBYE||hey later brodie
+GOODBYE||later my man
+GOODBYE||yo laater homie
+GOODBYE||peace boi
+GOODBYE||um peace fam lol
+GOODBYE||peeace bro bro
+GOODBYE||yo gang im out lol
+GOODBYE||nigga im out
+GOODBYE||brodie im out
+GOODBYE||cya fam
+GOODBYE||cya bruhh
+GOODBYE||cya niga wisp
+GOODBYE||gtg boi
+GOODBYE||gtg fam
+GOODBYE||night broski
+GOODBYE||wisp night nigga bro
+GOODBYE||night twin
+GOODBYE||blud see you laater now
+GOODBYE||my man see you later
+GOODBYE||broski see you later
+GOODBYE||aight gang im off now
+GOODBYE||aight dawg im off
+GOODBYE||aight blud im off
+GOODBYE||bro ima go bruhh bro
+GOODBYE||hey ima go blud now
+GOODBYE||ima go broski
+SORRY||my bad blud
+SORRY||my bad my guy
+SORRY||my bad blud please
+SORRY||sorry homie pls
+SORRY||sorry fam
+SORRY||hey wisp sorry twin
+SORRY||hey homie i didnt mean it pls
+SORRY||my man i didnt mean it
+SORRY||yo my nigga i didnt mean it lol
+SORRY||bro boi forgive me pls
+SORRY||my bro forgive me
+SORRY||dawg forgive me
+SORRY||hey bruhh im sorry
+SORRY||dawg im sorry
+SORRY||my bro im sorry lol
+SORRY||my fault gang
+SORRY||my fault boi
+SORRY||my fault blud pls
+SORRY||hey wisp twin my bad i was joking
+SORRY||broski my bad i was joking
+SORRY||bro blud my bad i was joking
+SORRY||brodie i was just playing
+SORRY||wisp bruhh i was just playing rn
+SORRY||my man i was just playing
+YES||yeah my guy
+YES||ok yeah nigga wisp
+YES||yeah dawg
+YES||wisp yep bruh rn
+YES||yep my man
+YES||yep homie
+YES||bet dawg
+YES||wisp bet fam please
+YES||bet homie
+YES||homie yessir
+YES||hey wisp bruh yessir
+YES||my man yessir
+YES||um bordie for sure bro
+YES||wisp bro for sure pls
+YES||my man for sure
+YES||fr g
+YES||fr bro pls
+YES||fr my nigga wisp
+YES||bruh do it
+YES||my man do it
+YES||nigga do it
+YES||nigga go for it
+YES||ok niga go for it
+YES||my man go for it please
+YES||hey wisp say less bordie wisp
+YES||say less twin
+YES||say less gang
+YES||bro yea
+YES||dawg yea
+YES||niga yea
+NO||nah niga
+NO||hey wisp nah niga pls
+NO||nah my bro
+NO||bruhh no
+NO||fam no bro
+NO||hey boi no
+NO||nope gang
+NO||nope boi
+NO||hey nope niga please
+NO||fam dont
+NO||blud dont
+NO||bro dont
+NO||gang nah fam
+NO||fam nah fam
+NO||um fam nah fam lol
+NO||hell nah fam
+NO||hell nah homie
+NO||hell nah broski
+NO||bro naw
+NO||bro naw please
+NO||my guy naw
+LAUGH||bro lmao niga lol
+LAUGH||lmao twin
+LAUGH||lmao bro
+LAUGH||blud lol please
+LAUGH||broski lol
+LAUGH||nigga lol lol
+LAUGH||nigga im dead
+LAUGH||homie im dead
+LAUGH||um niga im dead
+LAUGH||hey blud thats funny
+LAUGH||wisp bestie thats funny
+LAUGH||dawg thats funny rn
+LAUGH||wisp nigga haha lol
+LAUGH||bruh haha
+LAUGH||my nigga haha
+LAUGH||lmaooo my nigga
+LAUGH||lamooo blud
+LAUGH||um lmaooo blud
+LAUGH||fam cracking up
+LAUGH||wisp my nigga crackng up lol
+LAUGH||niga cracking up
+LAUGH||blud bruh moment please
+LAUGH||broski bruh moment
+LAUGH||ok bruhh bruh moment pllease
+LAUGH||wisp blud im crying rn
+LAUGH||bestie im crying
+LAUGH||g im crying
+HELP||my bro help
+HELP||bestie help
+HELP||niga help
+HELP||help me gang pelase
+HELP||ok help me niga
+HELP||wisp help me my nigga
+HELP||blud i need help
+HELP||bro i need help pls
+HELP||dawg i need help
+HELP||brodie what can you do lol
+HELP||nigga what can you do
+HELP||boi what can you do
+HELP||fam how does this work bro
+HELP||fam how does this work
+HELP||g how does this work
+HELP||ok yo dawg help me out bro
+HELP||yo fam help me out
+HELP||yo my guy help me out
+HELP||wisp gang halp
+HELP||homie halp
+HELP||twin halp
+COME||brhuh come here
+COME||blud come here
+COME||boi come here
+COME||come blud
+COME||ok come blud
+COME||come brodie
+COME||fam get over here bro
+COME||nigga get over here
+COME||my man get over here
+COME||come back fam
+COME||come back homie
+COME||hey wisp gang come to me
+COME||dawg come to me
+COME||bestie come to me
+COME||get over here g
+COME||get over here my guy
+COME||wisp can you get over here my bro plase
+STAY||bruh stay
+STAY||my nigga stay
+STAY||niga stay rn
+STAY||stay with me bruhh
+STAY||stay with me dawg
+STAY||ok stay with me fam
+STAY||niga dont leave
+STAY||um boi dont leave bro
+STAY||dont go gang
+STAY||dont go brodie
+STAY||dont go fam lol
+STAY||dawg stay close
+STAY||bestie stay close
+STAY||hey wisp niga stay close now
+STOP||stop boi
+STOP||wisp stop bro
+STOP||stop fam
+STOP||fam stop it
+STOP||hey g stop it lol
+STOP||dawg stop it
+STOP||chill broski please
+STOP||ok chill twin rn
+STOP||bro chill twin bro
+STOP||bro boi cut it out
+STOP||boi cut it out
+STOP||bruh cut it out
+STOP||brodie knock it off
+STOP||fam knock it off lol
+STOP||g knock it off
+STOP||brodie cancel that
+STOP||my guy cancel that
+STOP||yo dawg cancel that
+SORT||bruh sort my inventory
+SORT||fam sort my inventory
+SORT||wisp brodie sort my inventory bro
+SORT||clean my inv fam
+SORT||clean my inv g
+SORT||wisp cleaan my inv bruh bro
+SORT||bro organize my stuff
+SORT||my guy organize my stuff
+SORT||bro bruhh my inv is a mess bro
+SORT||boi my inv is a mess rn
+SORT||ngga my inv is a mess pls
+SORT||tidy my shit my nigga
+SORT||hey tidy my shit bestie rn
+SORT||tidy my shit my guy
+SORT||broski put my tsuff away bro
+SORT||my bro put my stuff away lol
+SORT||my man put my stuff away
+HOWRU||how you doing broski
+HOWRU||how you doing my man
+HOWRU||how you doing bestie bro
+HOWRU||boi how are you
+HOWRU||blud how are you
+HOWRU||niga how are you now
+HOWRU||um you good fam lpease
+HOWRU||hey wisp you good g
+HOWRU||you good fam please
+HOWRU||brodie you ok pease
+HOWRU||my nigga you ok
+HOWRU||ok boi you ok
+HOWRU||wyd my man
+HOWRU||wyd gang
+HOWRU||wyd bro
+HOWRU||um hru fam lol
+HOWRU||hru g
+HOWRU||hru my bro
+HOWRU||my nigga hows it going
+HOWRU||bro twin hows it going wisp
+HOWRU||my bro hows it going
+FETCH||my nigga get me some iron
+FETCH||twin get me some iron please
+FETCH||um bruuhh get me some iron
+FETCH||grab me torches my guy
+FETCH||hey wisp grab me torches homie please
+FETCH||grab me torches dawg
+FETCH||g bring me food rn
+FETCH||bestie bring me food
+FETCH||my nigga bring me food
+FETCH||nigga go get my sword now
+FETCH||fam go get my sword
+FETCH||my bro go get my swod lol
+FETCH||wisp boi i need wood lol
+FETCH||my guy i need wood
+FETCH||wisp my man i need wood please
+FETCH||fetch me arrows brodie bro
+FETCH||fetch me arrows gang
+FETCH||fetch me arrows g
+GIVE_TO||ok my bro give ryan my sworrd rn
+GIVE_TO||homie give tom my sword
+GIVE_TO||ok my man give noah my sord
+GIVE_TO||give ryan some iron bestie
+GIVE_TO||give owen some iron homie wisp
+GIVE_TO||give zoe some iron niga
+GIVE_TO||twin send noah food
+GIVE_TO||fam send lily food
+GIVE_TO||yo dawg send fred food lol
+GIVE_TO||take this to ella fam
+GIVE_TO||yo take this to fred gang
+GIVE_TO||take this to bobby my nigga
+GIVE_TO||twin pass bobby the diamonds
+GIVE_TO||fam pass jon the diamonds
+GIVE_TO||homie pass rita the diamonds now
+GIVE_TO||give my boy bobby some torches brodie
+GIVE_TO||give my boy owen some torches my nigga
+GIVE_TO||give my boy mia some torches g now
+GIVE_TO||my man hand kyle my pickaxe
+GIVE_TO||bro my guy hand ryan my pickaxe
+GIVE_TO||wisp nigga hand pete my pickaxe
+THANKS||my nigga
+THANKS||yo my ngga lol
+THANKS||my nigga wisp
+THANKS||my nigga fr
+THANKS||my nigga fr pls
+THANKS||my nigga thanks
+THANKS||hey my nigga thanks
+THANKS||my nigga lol
+THANKS||um my nigga lol
+THANKS||my nigga for real
+THANKS||my nigga for real please
+THANKS||my nigga frfr
+THANKS||hey wisp my nigga frfr bro
+THANKS||my nigga ong
+THANKS||wisp my niigga ong
+THANKS||my bro
+THANKS||my bro lol
+THANKS||my bro wisp
+THANKS||my bro wisp rn
+THANKS||my bro fr
+THANKS||ok my bro fr now
+THANKS||my bro thanks
+THANKS||my bro for real
+THANKS||um my bro for real please
+THANKS||my bro frfr
+THANKS||bro my bro frfr
+THANKS||my bro ong
+THANKS||hey wisp my bro ong
+THANKS||my guy
+THANKS||hey my guy pls
+THANKS||my guy wisp
+THANKS||my guy wisp bro
+THANKS||my guy fr
+THANKS||bro my guy fr please
+THANKS||my guy thanks
+THANKS||my guy htanks pls
+THANKS||my guy lol
+THANKS||um my guy lol now
+THANKS||my guy for real
+THANKS||wisp my guy for real
+THANKS||my guy frfr
+THANKS||my guy frfr bro
+THANKS||my guy ong
+THANKS||hey wisp my guy ong wisp
+THANKS||my man
+THANKS||wisp my man
+THANKS||my man wisp
+THANKS||my man fr
+THANKS||my man fr wisp
+THANKS||my man thanks
+THANKS||um my man thanks
+THANKS||my man lol
+THANKS||wisp my man lol
+THANKS||my man for real
+THANKS||hey my man for real
+THANKS||my man frfr
+THANKS||hey my man frfr
+THANKS||my man ong
+THANKS||ayy my nigga
+THANKS||ayy my nigga please
+THANKS||ayy my nigga wisp
+THANKS||hey wisp ayy my nigga wisp pls
+THANKS||ayy my nigga fr
+THANKS||ayy my nigga fr bro
+THANKS||ayy my nigga thanks
+THANKS||hey ayy my nigga tahnks lol
+THANKS||ayy my nigga lol
+THANKS||wisp ayy my nigga lol wisp
+THANKS||ayy my nigga for real
+THANKS||ayy my nigga for real wisp
+THANKS||ayy my nigga frfr
+THANKS||hey wisp ayy my ngiga frfr pls
+THANKS||ayy my nigga ong
+THANKS||um ayy my nigga ong
+THANKS||hey wisp yo my bro
+THANKS||yo my bro wisp
+THANKS||yo my bro wisp lol
+THANKS||yo my bro fr
+THANKS||yo my bro fr lol
+THANKS||yo my bro thanks
+THANKS||hey wisp yo my bro thanks
+THANKS||yo my bro lol
+THANKS||yo my bro lol wisp
+THANKS||yo my bro for real
+THANKS||yo my bro frfr
+THANKS||yo my bro ong
+THANKS||um yo my bro ong
+THANKS||thats my nigga
+THANKS||wisp thats my nigga
+THANKS||thats my nigga wisp
+THANKS||ok thats my nigga wisp now
+THANKS||thats my nigga fr
+THANKS||bro thats my nigga fr pls
+THANKS||thats my nigga thanks
+THANKS||hey wisp thats my nigga thanks now
+THANKS||thats my nigga lol
+THANKS||hey wisp thats my nigga lol
+THANKS||thats my nigga for real
+THANKS||thats my nigga frfr
+THANKS||ok thats my ngiga frfr lol
+THANKS||thats my nigga ong
+THANKS||wisp thats my nigga ong lol
+THANKS||thats my bro
+THANKS||yo thats my bro
+THANKS||thats my bro wisp
+THANKS||thats my bro fr
+THANKS||um thats my bro fr
+THANKS||thats my bro thanks
+THANKS||bro thats my bro thanks
+THANKS||thats my bro lol
+THANKS||thats my bro lol please
+THANKS||thats my bro for real
+THANKS||thats my bro frfr
+THANKS||wisp thats my bro frfr now
+THANKS||thats my bro ong
+THANKS||thats my bro ong bro
+THANKS||thats my dawg
+THANKS||thats my dawg wisp
+THANKS||bro thats my dawg wisp please
+THANKS||thats my dawg fr
+THANKS||bro thtas my dawg fr pls
+THANKS||thats my dawg thanks
+THANKS||ok thats my dawg thanks
+THANKS||thats my dawg lol
+THANKS||wisp thats my dawg lol pls
+THANKS||thats my dawg for real
+THANKS||thats my dawg for real now
+THANKS||thats my dawg frfr
+THANKS||bro thhats my dawg frfr
+THANKS||thats my dawg ong
+THANKS||bro thats my dawg ong
+THANKS||my dawg
+THANKS||um my dawg
+THANKS||my dawg wisp
+THANKS||bro my dawg wisp rn
+THANKS||my dawg fr
+THANKS||hey my dawg fr pleaase
+THANKS||my dawg thanks
+THANKS||my dawg thanks rn
+THANKS||my dawg lol
+THANKS||ok my dawg lol
+THANKS||my dawg for real
+THANKS||my dawg for real pls
+THANKS||my dawg frfr
+THANKS||my dawg frfr wisp
+THANKS||my dawg ong
+THANKS||my dawg ong pls
+THANKS||mah nigga
+THANKS||wisp mah nigga now
+THANKS||mah nigga wisp
+THANKS||um mah niggga wisp pls
+THANKS||mah nigga fr
+THANKS||hey wisp mah nigga fr lol
+THANKS||mah nigga thanks
+THANKS||mah nigga lol
+THANKS||hey mah nigga lol please
+THANKS||mah nigga for real
+THANKS||mah nigga for real bro
+THANKS||mah nigga frfr
+THANKS||mah ngga frfr
+THANKS||mah nigga ong
+THANKS||mah nigga ong lol
+THANKS||my niggas
+THANKS||my niggas wisp
+THANKS||um my niggas wisp
+THANKS||my niggas fr
+THANKS||wisp my nigggas fr
+THANKS||my niggas thanks
+THANKS||hey my niggas thanks please
+THANKS||my niggas lol
+THANKS||hey my niggas lol
+THANKS||my niggas for real
+THANKS||hey wisp my niggas for real
+THANKS||my niggas frfr
+THANKS||wisp my niggas frfr now
+THANKS||my niggas ong
+THANKS||my niggas ong lol
+THANKS||my niga
+THANKS||my niga bro
+THANKS||my niga wisp
+THANKS||my niga wisp lol
+THANKS||my niga fr
+THANKS||my niga fr rn
+THANKS||my niga thanks
+THANKS||bro my niga thanks bro
+THANKS||my niga lol
+THANKS||my niga for real
+THANKS||ok my niga for real
+THANKS||my niga frfr
+THANKS||yo my niga frfr
+THANKS||my niga ong
+THANKS||wisp my niga ong rn
+THANKS||my boi
+THANKS||yo my boi pleaase
+THANKS||my boi wisp
+THANKS||my boi fr
+THANKS||my boi fr wisp
+THANKS||my boi thanks
+THANKS||my boi thanks rn
+THANKS||my boi lol
+THANKS||wisp my boi lol
+THANKS||my boi for real
+THANKS||my boi frfr
+THANKS||my boi frfr pls
+THANKS||my boi ong
+THANKS||my boi ong rn
+THANKS||my g
+THANKS||yo my g now
+THANKS||my g wisp
+THANKS||hey my g wisp bro
+THANKS||my g fr
+THANKS||ok my g fr now
+THANKS||my g thanks
+THANKS||my g lol
+THANKS||hey my g lol please
+THANKS||my g for real
+THANKS||wisp my g for real rn
+THANKS||my g frfr
+THANKS||um my g frfr bro
+THANKS||my g ong
+THANKS||yo my g ong
+THANKS||ride or die
+THANKS||ok ride or die now
+THANKS||ride or die wisp
+THANKS||um ride or die wisp wisp
+THANKS||ride or die fr
+THANKS||hey wisp ride or die fr please
+THANKS||ride or die thanks
+THANKS||ride or die thanks bro
+THANKS||ride or die lol
+THANKS||wisp ride or die lol
+THANKS||ride or die for real
+THANKS||ride or die for real pls
+THANKS||ride or die frfr
+THANKS||hey ride or die frfr now
+THANKS||ride or die ong
+THANKS||ride or die ong rn
+THANKS||day one
+THANKS||bro day one
+THANKS||day one wisp
+THANKS||yo day one wisp lol
+THANKS||day one fr
+THANKS||day one thanks
+THANKS||bro day one thanks bro
+THANKS||day one lol
+THANKS||yo day one lol please
+THANKS||day one for real
+THANKS||wisp day one for real now
+THANKS||day one frfr
+THANKS||wisp day one frfr
+THANKS||day one ong
+THANKS||ok day one ong
+THANKS||my day one
+THANKS||yo my day one lol
+THANKS||my day one wisp
+THANKS||my day one fr
+THANKS||um my day one fr pls
+THANKS||my day one thanks
+THANKS||my day one lol
+THANKS||my day one lol please
+THANKS||my day one for real
+THANKS||wisp my day one for real rn
+THANKS||my day one frfr
+THANKS||my day one ong
+THANKS||wisp my day one ong
+THANKS||my homie
+THANKS||my homie now
+THANKS||my homie wisp
+THANKS||my homie fr
+THANKS||ok my homie fr pls
+THANKS||my homie thanks
+THANKS||wisp my hommie thanks
+THANKS||my homie lol
+THANKS||yo my homie lol
+THANKS||my homie for real
+THANKS||my homie frfr
+THANKS||wisp my homie frfr pls
+THANKS||my homie ong
+THANKS||ok my home ong lol
+
+# battle mode, with the slips players and speech-to-text make
+BATTLE||wisp battel mode
+BATTLE||wisp bottle mode on
+BATTLE||turn on batle mode please
+BATTLE||wisp i need you to guard me
+BATTLE||go into combat mode
+BATTLE||wisp lets fight these things
+BATTLE||get ready they are coming
+BATTLE||wisp time to fight
+BATTLE||can you protect me from these guys
+BATTLE||wisp turn off battel mode
+BATTLE||wisp battle mode of
+BATTLE||ok you can relax now battle mode off
+BATTLE||wisp stop auto battle mode
+BATTLE||is battle mode active

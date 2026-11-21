@@ -1,0 +1,20 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:nether_wastes",
+    "minecraft:crimson_forest",
+    "minecraft:basalt_deltas"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/kinghog_caldera",
+  "placement": "nether_floor",
+  "sink": 3,
+  "resident": "groidcinematics:kotm_kinghog",
+  "resident_pos": [
+    25,
+    4,
+    34
+  ]
+}

@@ -1,0 +1,2802 @@
+# Held-out test sentences for the Wisp's parser: EXPECTED_INTENT[/slot] <tab> what a player might type. Run: java -cp build/classes/java/main:build/resources/main com.groid.cinematics.wisp.WispTalk --cases tools/wisp_cases.txt
+HELLO	yo wisp
+HELLO	bruh wisp
+HELLO	heyyyy wisp whats good
+HELLO	ayooo
+HELLO	wsg wisp
+HELLO	hey bro
+THANKS	thanks bro
+THANKS	ty wisp ur the goat
+THANKS	bruh that was clutch
+THANKS	appreciate it man
+THANKS	nice save wisp
+THANKS	lifesaver fr
+SORRY	my bad wisp
+SORRY	sorry bro i didnt mean it
+SORRY	mb wisp
+GOODBYE	gtg wisp
+GOODBYE	bro im gonna log off
+GOODBYE	aight im out
+GOODBYE	brb wisp
+GOODBYE	heading to bed
+GOODBYE	cya later wisp
+GO_AWAY	bruh go away
+GO_AWAY	wisp leave rn
+GO_AWAY	not now wisp
+GO_AWAY	i got this you can go
+GO_AWAY	scram
+GO_AWAY	bro give me some space
+SILENCE	wisp shut up
+SILENCE	bruh stfu
+SILENCE	you talk too much bro
+SILENCE	wisp only warn me about danger
+SILENCE	stop yapping
+SILENCE	be quiet
+NEVER	turn off wisp
+NEVER	never come back
+NEVER	i dont want you around anymore
+NEVER	wisp disable yourself
+STAY	wisp stay
+STAY	dont leave bro
+STAY	stick around a bit
+STAY	dont go yet
+CHATTY	talk to me more wisp
+CHATTY	dont shut up
+CHATTY	i like when you talk
+CHATTY	come around more often
+ALERT	help me wisp
+ALERT	bruh im about to die
+ALERT	im low save me
+ALERT	i need backup
+ALERT	someone help me
+STATS	how am i doing wisp
+STATS	how much hp do i have
+STATS	am i ok
+STATS	check my health bro
+WHEREAMI	where am i
+WHEREAMI	wisp wat biome is this
+WHEREAMI	im lost wisp
+WHEREAMI	whats my y level
+WHEREAMI	bro where tf am i
+GRAVE	where did i die
+GRAVE	wisp where is my stuff
+GRAVE	i lost all my gear
+GRAVE	what killed me
+GRAVE	take me to my grave
+HOME	where is my bed
+HOME	which way is home
+HOME	take me home wisp
+HOME	where do i respawn
+HEAT	how hot am i
+HEAT	is helvar watching me
+HEAT	will a rider come
+HEAT	check my heat
+THREATS	is it safe here
+THREATS	anything hunting me
+THREATS	any danger nearby
+THREATS	bro is the coast clear
+TIME	what time is it
+TIME	wisp when does it get dark
+TIME	how long until night
+TIME	is it night yet
+WEATHER	whats the weather
+WEATHER	is it gonna rain
+WEATHER	wisp will it storm
+HELP	what can you do
+HELP	wisp help
+HELP	how do i use you
+HELP	list your commands
+JOKE	tell me a joke wisp
+JOKE	got any jokes
+JOKE	im bored make me laugh
+WHO	who are you
+WHO	what even are you
+CHAT/name	whats your name
+HOWRU	how are you wisp
+HOWRU	hows it going
+HOWRU	you good bro
+LAUGH	lmaooo
+LAUGH	hahaha
+LAUGH	thats hilarious
+YES	yeah do it
+YES	yup
+YES	sure thing
+NO	nah forget it
+NO	never mind
+NO	nope not that one
+ACK	ok
+ACK	aight bet
+ACK	got it wisp
+COME	come back wisp
+COME	wisp come here
+COME	where did you go
+COME	bruh i need you
+COME	get over here
+FETCH	grab that for me
+FETCH	wisp pick up my drops
+FETCH	bro get my sword
+FETCH	collect the loot
+FETCH	bring me 6 diamonds
+FETCH	snag those
+WHATISTHAT	what is that
+WHATISTHAT	bruh whats that thing
+WHATISTHAT	wtf is that
+WHATISTHAT	what mob is that
+PING	mark that wisp
+PING	ping that mob
+WAYPOINT_SET	remember this spot as camp
+WAYPOINT_SET	save this place wisp
+WAYPOINT_LIST	what places do you remember
+WAYPOINT_FORGET	forget this spot
+GIFT/glow	wisp glow
+GIFT/glow	go inside me
+GIFT/lantern	its too dark wisp
+GIFT/lantern	i cant see shit
+GIFT/mend	heal me
+GIFT/mend	patch me up bro
+GIFT/breathe	i cant breathe
+GIFT/breathe	water breathing please
+GIFT/feather	slow fall wisp
+GIFT/feather	catch me wisp
+GIFT/cure	cure me
+GIFT/cure	im poisoned bro
+GIFT/swift	give me speed
+GIFT/swift	speed wisp
+STOP	wisp stop
+STOP	stop wisp
+STOP	bruh get out of me
+STOP	stop glowing
+STOP	cancel that
+PAUSE/pickup	stop picking up drops for me
+PAUSE/pickup	bro dont pick up my stuff
+PAUSE/aid	dont heal me wisp
+PAUSE/aid	stop healing me bro
+PAUSE/pickup	ill pick it up myself
+RESUME/pickup	you can pick up drops again
+RESUME/aid	heal me again wisp
+RESUME/all	resume
+LOCATE/village	where is the nearest village
+LOCATE/fortress	wisp is there a nether fortress near me
+MOBCHECK	is there a creeper near me
+MOBCHECK	do you see any zombies
+TALLY/deaths	how many times have i died
+TALLY/kills	how many kills do i have
+TALLY/time	how long have i played
+MORE	tell me more
+LORE/rider	what is a soul rider
+LORE/camp	what is a camp
+LORE/standard	tell me about the standard bearer
+CHAT/pet	can i pet you
+CHAT/fav	whats your favorite color
+# 0.44: sorting, knowledge, feelings, memory
+SORT/chest	sort my chest
+SORT/inventory	sort my inventory
+SORT/inventory	wisp can you organise my stuff
+SORT/chest	tidy up this barrel
+STASH	put my stuff away
+KNOW	what does a blaze drop
+KNOW	what drops ender pearls
+KNOW	what does mending do
+KNOW	what is slime used for
+KNOW	how much health does the warden have
+KNOW	how do i get netherite
+RECIPE	how do i craft a torch
+STATS	how much hp do i have
+FEEL/LOVE	wisp i love you and you mean a lot to me
+FEEL/LOVE	you mean the world to me
+FEEL/SAD	i had a really bad day
+FEEL/GRIEF	my dog died
+FEEL/MISSED	i missed you
+FEEL/HAPPY	im so happy
+FEEL/ANGRY	i hate this game
+INSULT	i dont love you
+THANKS	thanks
+TELL/NAME	my name is nick
+TELL/FAV	my favourite food is pizza
+TELL/LIKE	i love building castles
+TELL/PET	i have a dog named rex
+TELL/GOAL	i want to beat the ender dragon
+RECALL	whats my name
+RECALL	what do you know about me
+RECALL	whats my favourite food
+FORGET	forget what i told you
+OPINION	wisp what do you think about me
+OPINION	what do you think of me
+OPINION	am i annoying
+OPINION	do you trust me
+OPINION	are you mad at me
+OPINION	what do you think about it
+OPINION	is that dangerous
+OPINION	do you like my base
+OPINION	what do you think of this place
+ADVICE	what should i do
+ADVICE	im bored what should i do
+PRESENT	here have a cookie
+PRESENT	this is for you
+PRESENT	i got you a flower
+KNOW	what is 64 times 9
+KNOW	how many stacks is 300 ender pearls
+KNOW	my nether coords
+KNOW	how far is 100 64 -300
+THREATS	is it safe here
+ACK	were cool
+THANKS	my nigga
+THANKS	thanks my nigga
+FEEL	love you nigga
+THANKS	ayy my bro wisp
+THANKS	wisp ur the goat bruh
+THANKS	thx nigga
+THANKS	my niga
+THANKS	mah nigguh
+SILENCE	shut the fuck up nigga
+SILENCE	fuck off nigga
+SILENCE	stfu bruh
+GO_AWAY	nigga go away
+HELLO	yo nigga
+THANKS	ayo my nigga wisp
+
+# Common ways to ask for a sort, stash or fetch
+SORT/inventory	wisp sort my stuff out
+SORT/inventory	sort out my inventory
+SORT/inventory	sort through my inventory
+SORT/inventory	sort my bag
+SORT/inventory	sort my backpack
+SORT/inventory	sort my junk
+SORT/inventory	sort all my items
+SORT/inventory	sort everything i have
+SORT/inventory	can you sort my inventory please
+SORT/inventory	could you sort my items
+SORT/inventory	wisp please sort my loot
+SORT/inventory	go sort my stuff
+STASH	sort my stuff into chests
+SORT/inventory	sort this mess
+SORT/inventory	sort my things
+SORT/inventory	organise my inventory
+SORT/inventory	organize my stuff
+SORT/inventory	organize my items please
+SORT/inventory	wisp organise my loot
+SORT/inventory	tidy my inventory
+SORT/inventory	tidy up my stuff
+SORT/inventory	tidy my bag
+SORT/inventory	clean up my inventory
+STASH	clean out my inventory
+SORT/inventory	clear out my inventory
+STASH	clear my inventory out
+STASH	declutter my bag
+STASH	put my stuff in the chests
+STASH	store my stuff
+STASH	store my items in chests
+STASH	put my loot away
+STASH	put everything away
+STASH	stash my stuff
+STASH	stash my loot
+STASH	stash my inventory
+STASH	stash everything
+STASH	wisp stash my junk
+STASH	file my items away
+STASH	file my stuff
+SORT/inventory	my inventory is a mess sort it
+STASH	my bag is full put it away
+SORT/inventory	i have too much stuff sort it
+STASH	wisp my inventory is full
+STASH	wisp make space in my inventory
+STASH	free up my inventory
+STASH	free up some space in my bag
+STASH	dump my stuff in chests
+STASH	dump my loot into storage
+STASH	empty my inventory into chests
+STASH	empty my bag into the chests
+STASH	unload my inventory
+STASH	unload my stuff
+STASH	offload my stuff
+STASH	offload my items
+STASH	deposit my items
+STASH	deposit my stuff into chests
+STASH	deposit my loot
+STASH	wisp take my stuff to the chests
+STASH	take my stuff to storage
+STASH	carry my loot to the chests
+STASH	move my stuff to chests
+STASH	move my items into storage
+STASH	send my stuff to the chests
+STASH	throw my stuff in the chests
+STASH	pack my stuff away
+STASH	wisp pack away my items
+SORT/chest	sort this chest
+SORT/chest	sort that chest
+SORT/chest	sort the chest
+SORT/chest	sort my chests
+SORT/chest	sort this barrel
+SORT/chest	sort this storage
+SORT/chest	sort this container
+SORT/chest	sort my storage
+SORT/chest	sort what is in this chest
+SORT/chest	sort out this chest
+SORT/chest	organise this chest
+SORT/chest	organize this chest
+SORT/chest	organize the chest please
+SORT/chest	organise my chests
+SORT/chest	tidy this chest
+SORT/chest	tidy up this chest
+SORT/chest	clean up this chest
+SORT/chest	clean this chest
+SORT/chest	declutter this chest
+SORT/chest	wisp sort the chest in front of me
+SORT/chest	wisp can you sort this box
+SORT/chest	sort this crate
+SORT/chest	sort my shulker
+SORT/chest	sort this shulker box
+SORT/chest	sort the barrel
+STASH	wisp put my stuff away
+STASH	please put my stuff away
+STASH	put my things away
+STASH	can you put my stuff away
+FETCH	wisp get me some iron
+FETCH	grab me some food
+FETCH	bring me my pickaxe
+FETCH	get me my sword
+FETCH	wisp get me 3 stacks of cobblestone
+FETCH	i need 20 oak logs
+FETCH	can you grab me a bow
+FETCH	wisp restock my arrows
+FETCH	could you bring me some torches
+FETCH	go get me some bread
+COME	wisp come to me
+COME	come over here wisp
+COME	wisp where are you
+COME	wisp i need you
+COME	come back to me
+STOP	wisp stop that
+STOP	wisp cancel
+STOP	wisp nevermind stop
+STOP	forget it wisp stop
+STOP	wisp stop what you are doing
+UNDO	wisp undo that
+UNDO	wisp put it back
+UNDO	wisp undo what you just did
+UNDO	wisp give me my stuff back
+
+# Everyday phrasings across intents
+HELLO	hello wisp
+HOWRU	hey wisp whats up
+HELLO	yo wisp
+HELLO	hi there wisp
+HELLO	heya wisp
+HELLO	good morning wisp
+HELLO	good evening wisp
+HELLO	sup wisp
+HOWRU	hiya wisp how are you doing
+HELLO	oh hey wisp
+HELLO	wisp hello
+HELLO	ayo wisp
+THANKS	thanks wisp
+THANKS	thank you wisp
+THANKS	thx wisp
+THANKS	ty wisp
+THANKS	wisp thanks a lot
+THANKS	thanks so much wisp
+THANKS	appreciate it wisp
+THANKS	wisp you are the best thank you
+THANKS	cheers wisp
+THANKS	nice one wisp thanks
+FEEL/THANKS	thanks for the help wisp
+THANKS	thank you so much wisp
+THANKS	wisp i appreciate you
+THANKS	much appreciated wisp
+SORRY	sorry wisp
+SORRY	wisp im sorry
+SORRY	i apologize wisp
+SORRY	my bad wisp
+SORRY	wisp i didnt mean that
+SORRY	sorry about that wisp
+SORRY	forgive me wisp
+SORRY	im really sorry wisp
+GOODBYE	bye wisp
+GOODBYE	goodbye wisp
+GOODBYE	see you later wisp
+GOODBYE	wisp see ya
+GOODBYE	gotta go wisp bye
+GOODBYE	cya wisp
+GOODBYE	later wisp
+GOODBYE	im heading out wisp
+GOODBYE	good night wisp
+GOODBYE	wisp im logging off
+COME	wisp come here
+COME	wisp come to me please
+COME	come here wisp
+COME	wisp get over here
+COME	wisp i need you here
+COME	wisp where did you go
+COME	wisp come back
+COME	come closer wisp
+COME	wisp over here
+STAY	wisp stay here
+STAY	wisp wait here
+STAY	stay wisp
+STAY	wisp dont move
+STAY	wisp hold still
+STAY	wisp wait for me
+STAY	wisp stay put
+STAY	wisp stay right there
+STOP	wisp stop
+STOP	wisp stop it
+STOP	wisp cancel that
+STOP	wisp abort
+NO	wisp nevermind
+NO	wisp forget it
+STOP	wisp stop doing that
+STOP	wisp halt
+SILENCE	wisp shut up
+SILENCE	wisp be quiet
+SILENCE	wisp quiet please
+SILENCE	wisp stop talking
+SILENCE	wisp hush
+SILENCE	wisp zip it
+SILENCE	wisp enough talking
+SILENCE	wisp too much chatter
+SILENCE	wisp can you stop talking
+SILENCE	wisp please be quiet
+GO_AWAY	wisp go away
+GO_AWAY	wisp leave me alone
+GO_AWAY	wisp disappear
+GO_AWAY	wisp scram
+GO_AWAY	wisp get lost
+GO_AWAY	wisp i want to be alone
+GO_AWAY	wisp vanish
+GO_AWAY	wisp go home
+GO_AWAY	wisp leave
+GO_AWAY	wisp please go away
+HOME	where is my bed
+HOME	wisp where is my home
+HOME	wisp which way is my bed
+HOME	wisp point me home
+HOME	wisp where is my spawn
+HOME	wisp take me to my bed
+HOME	wisp how do i get home
+HOME	wisp where is my base
+GRAVE	wisp where did i die
+GRAVE	wisp where is my grave
+GRAVE	wisp where are my things i died
+GRAVE	wisp where is my death pile
+GRAVE	wisp find my death spot
+GRAVE	wisp where is my stuff i died
+TIME	wisp what time is it
+TIME	wisp is it day or night
+TIME	wisp how long until morning
+TIME	wisp when is sunset
+TIME	wisp what is the time
+TIME	wisp is it dark out
+WEATHER	wisp is it raining
+WEATHER	wisp whats the weather like
+WEATHER	wisp will it rain
+WEATHER	wisp is a storm coming
+WEATHER	wisp is it thundering
+WEATHER	wisp how is the weather
+WHEREAMI	wisp where am i
+WHEREAMI	wisp what are my coordinates
+WHEREAMI	wisp whats my position
+WHEREAMI	wisp what are my coords
+WHEREAMI	wisp which biome am i in
+WHEREAMI	wisp what biome is this
+WHEREAMI	wisp where are we
+THREATS	wisp is anything dangerous nearby
+THREATS	wisp any threats nearby
+THREATS	wisp is it safe here
+THREATS	wisp are there enemies near me
+THREATS	wisp anything hostile around
+THREATS	wisp should i be worried
+MOBCHECK	wisp what mobs are around
+AROUND	wisp what is nearby
+MOBCHECK	wisp what monsters are near me
+MOBCHECK	wisp list mobs around me
+HELP	wisp help
+HELP	wisp what can you do
+HELP	wisp what commands do you have
+HELP	wisp how do i use you
+HELP	wisp help me understand you
+HELP	wisp what are you capable of
+HELP	wisp show me what you can do
+HELP	wisp tell me what you can do
+JOKE	wisp tell me a joke
+JOKE	wisp say something funny
+JOKE	wisp make me laugh
+JOKE	wisp got any jokes
+JOKE	wisp joke please
+HOWRU	wisp how are you
+HOWRU	wisp how are you feeling
+HOWRU	wisp how are you doing today
+HOWRU	wisp you good
+HOWRU	wisp how is it going
+HOWRU	wisp are you okay
+WHO	wisp who are you
+WHO	wisp what are you
+WHO	wisp what is your name
+WHO	wisp who made you
+WHO	wisp introduce yourself
+PLAYERS	wisp who is online
+PLAYERS	wisp who else is on
+PLAYERS	wisp list the players
+PLAYERS	wisp who is on the server
+PLAYERS	wisp are there other players online
+PROGRESS	wisp who is next
+PROGRESS	wisp what boss is next
+PROGRESS	wisp what should i fight next
+PROGRESS	wisp what is left
+PROGRESS	wisp whats my next boss
+PROGRESS	wisp give me a hint about the next boss
+BOSSCOUNT	wisp how many bosses have i beaten
+BOSSCOUNT	wisp how many bosses did i kill
+BOSSCOUNT	wisp what bosses have i killed
+BOSSCOUNT	wisp which bosses have i beaten
+BOSSCOUNT	wisp how far along am i
+BOSSCOUNT	wisp what is my boss progress
+UNDO	wisp undo that
+UNDO	wisp undo
+UNDO	wisp undo the last thing
+UNDO	wisp put it all back
+UNDO	wisp take that back
+UNDO	wisp revert that
+PAUSE/pickup	wisp stop picking up my drops
+PAUSE/pickup	wisp dont collect my items
+PAUSE/pickup	wisp stop collecting loot
+PAUSE/pickup	wisp leave my drops alone
+RESUME/pickup	wisp pick up my drops again
+RESUME/pickup	wisp you can collect loot again
+RESUME/pickup	wisp start picking up stuff again
+PAUSE/aid	wisp stop healing me
+PAUSE/aid	wisp dont help me
+PAUSE/aid	wisp no more healing
+RESUME/aid	wisp you can heal me again
+RESUME/aid	wisp help me again
+RESUME/all	wisp go back to normal
+RESUME/all	wisp carry on
+FETCH	wisp get me some wood
+FETCH	wisp bring me iron
+FETCH	wisp grab me a pickaxe
+FETCH	wisp fetch me food
+FETCH	wisp go get my sword
+FETCH	wisp pick that up
+FETCH	wisp grab my drops
+FETCH	wisp collect my loot
+FETCH	wisp bring me some torches
+FETCH	wisp get me 10 arrows
+STASH	wisp put my stuff away
+STASH	wisp stash my things
+STASH	wisp store my loot
+STASH	wisp put everything in the chests
+STASH	wisp send my junk to storage
+STASH	wisp store everything
+STASH	wisp put my items in the chest
+STASH	wisp stash all my stuff
+SORT/chest	wisp sort this chest
+SORT/chest	wisp organise this chest
+SORT/chest	wisp clean this chest up
+SORT/chest	wisp tidy the chest
+SORT/chest	wisp sort that barrel
+SORT/chest	wisp can you sort this chest for me
+SORT/inventory	wisp sort my inventory
+SORT/inventory	wisp organise my inventory
+SORT/inventory	wisp sort my items
+SORT/inventory	wisp sort my loot please
+SORT/inventory	wisp tidy up my inventory
+SORT/inventory	wisp sort my stuff
+YES	yes wisp
+YES	yeah wisp
+YES	yep
+YES	yes please wisp
+YES	sure wisp
+YES	do it wisp
+NO	no wisp
+NO	nope
+NO	no thanks wisp
+NO	no dont do that wisp
+LAUGH	lol wisp
+LAUGH	haha wisp
+LAUGH	wisp thats funny
+LAUGH	lmao wisp
+ACK	ok wisp
+ACK	okay wisp
+ACK	alright wisp
+ACK	got it wisp
+ACK	cool wisp
+FEEL/PRAISE	sounds good wisp
+INSULT	wisp you are stupid
+INSULT	wisp youre useless
+INSULT	wisp you suck
+INSULT	wisp i hate you
+INSULT	wisp you are dumb
+INSULT	wisp youre the worst
+
+# Generated broad pass: common cores with prefixes and suffixes
+BOSSCOUNT	can you list the bosses i beat pls
+BOSSCOUNT	can you what bosses have i defeated wisp
+BOSSCOUNT	could you how many bosses have i defeated wisp
+BOSSCOUNT	could you which bosses have i beaten thanks
+BOSSCOUNT	hey wisp can you how many bosses have i beaten now
+BOSSCOUNT	hey wisp how many bosses did i kill please
+BOSSCOUNT	how far along am i
+BOSSCOUNT	how many bosses are left
+BOSSCOUNT	how many bosses did i kill
+BOSSCOUNT	how many bosses have i beaten
+BOSSCOUNT	how many bosses have i defeated
+BOSSCOUNT	list the bosses i beat
+BOSSCOUNT	ok wisp how many bosses did i kill wisp
+BOSSCOUNT	ok wisp what is my boss progress for me
+BOSSCOUNT	ok wisp what is my boss progress wisp
+BOSSCOUNT	please how many bosses are left pls
+BOSSCOUNT	please how many bosses have i beaten for me
+BOSSCOUNT	please what bosses have i killed
+BOSSCOUNT	pls what bosses have i killed when you can
+BOSSCOUNT	what bosses have i defeated
+BOSSCOUNT	what bosses have i killed
+BOSSCOUNT	what is my boss progress
+BOSSCOUNT	which bosses have i beaten
+BOSSCOUNT	wisp can you how many bosses did i kill please
+BOSSCOUNT	wisp can you how many bosses have i defeated for me
+BOSSCOUNT	wisp can you what is my boss progress pls
+BOSSCOUNT	wisp could you list the bosses i beat
+BOSSCOUNT	wisp could you which bosses have i beaten pls
+BOSSCOUNT	wisp go list the bosses i beat for me
+BOSSCOUNT	wisp go what bosses have i killed please
+BOSSCOUNT	wisp how many bosses have i beaten when you can
+BOSSCOUNT	wisp what bosses have i defeated wisp
+BOSSCOUNT	wisp which bosses have i beaten now
+BOSSCOUNT	wisp would you how far along am i bro
+BOSSCOUNT	wisp would you how far along am i now
+BOSSCOUNT	wisp would you how many bosses are left bro
+BOSSCOUNT	wisp would you how many bosses have i defeated wisp
+BOSSCOUNT	wisp would you what bosses have i defeated bro
+COME	come back
+COME	come back to me
+COME	come closer
+COME	come here
+COME	come over here
+COME	come over here bro
+COME	come to me
+COME	get over here
+COME	hey wisp over here
+COME	i need you here
+COME	ok wisp where are you for me
+COME	over here
+COME	over here now
+COME	please come back to me
+COME	please get over here when you can
+COME	pls come back to me now
+COME	pls come over here for me
+COME	where are you
+COME	wisp come back when you can
+COME	wisp come back wisp
+COME	wisp come closer bro
+COME	wisp come closer please
+COME	wisp come here
+COME	wisp come here for me
+COME	wisp come to me please
+COME	wisp get over here
+COME	wisp i need you here please
+COME	wisp i need you here when you can
+COME	wisp please come to me for me
+COME	wisp please i need you here for me
+COME	yo wisp come to me when you can
+COME	yo wisp where are you please
+FETCH	bring me a bow
+FETCH	bring me a bow wisp
+FETCH	bring me bread
+FETCH	bring me some food
+FETCH	bring me some food pls
+FETCH	bring me torches
+FETCH	bring me torches now
+FETCH	can you bring me bread when you can
+FETCH	can you bring me some food bro
+FETCH	can you pick that up for me
+FETCH	collect my drops
+FETCH	could you get me iron
+FETCH	fetch my sword
+FETCH	get me 10 arrows
+FETCH	get me 10 arrows for me
+FETCH	get me iron
+FETCH	get me iron pls
+FETCH	get me some wood
+FETCH	go get my drops
+FETCH	grab me a pickaxe
+FETCH	grab me diamonds
+FETCH	grab my loot
+FETCH	hey wisp bring me some food please
+FETCH	hey wisp can you grab my loot now
+FETCH	hey wisp fetch my sword when you can
+FETCH	hey wisp get me 10 arrows thanks
+FETCH	hey wisp grab me a pickaxe please
+FETCH	hey wisp grab me diamonds
+FETCH	ok wisp collect my drops for me
+FETCH	ok wisp grab me a pickaxe bro
+FETCH	pick that up
+FETCH	please collect my drops now
+FETCH	please get me iron pls
+FETCH	please grab me diamonds now
+FETCH	pls fetch my sword thanks
+FETCH	pls fetch my sword when you can
+FETCH	pls grab me diamonds now
+FETCH	pls grab my loot thanks
+FETCH	restock my arrows
+FETCH	wisp can you collect my drops wisp
+FETCH	wisp could you go get my drops now
+FETCH	wisp get me some wood please
+FETCH	wisp go go get my drops wisp
+FETCH	wisp please bring me a bow
+FETCH	wisp please bring me bread bro
+FETCH	wisp please go get my drops when you can
+FETCH	wisp please pick that up bro
+FETCH	wisp please pick that up for me
+FETCH	wisp would you get me some wood wisp
+FETCH	wisp would you grab me a pickaxe bro
+FETCH	wisp would you restock my arrows pls
+FETCH	yo wisp bring me torches thanks
+FETCH	yo wisp get me some wood thanks
+GOODBYE	bye
+GOODBYE	cya
+GOODBYE	good night
+GOODBYE	goodbye
+GOODBYE	gotta go
+GOODBYE	hey wisp cya
+GOODBYE	hey wisp im logging off pls
+GOODBYE	hey wisp see ya
+GOODBYE	im logging off
+GOODBYE	later
+GOODBYE	ok wisp good night
+GOODBYE	please im logging off
+GOODBYE	pls talk to you later
+GOODBYE	see ya
+GOODBYE	see you later
+GOODBYE	talk to you later
+GOODBYE	wisp bye bro
+GOODBYE	wisp bye pls
+GOODBYE	wisp bye wisp
+GOODBYE	wisp good night
+GOODBYE	wisp goodbye
+GOODBYE	wisp gotta go
+GOODBYE	wisp gotta go bro
+GOODBYE	wisp gotta go please
+GOODBYE	wisp later
+GOODBYE	wisp later please
+GOODBYE	wisp see ya
+GOODBYE	wisp see ya please
+GOODBYE	wisp see you later
+GOODBYE	wisp see you later pls
+GOODBYE	wisp talk to you later
+GOODBYE	yo wisp cya
+GO_AWAY	begone
+GO_AWAY	disappear
+GO_AWAY	get lost
+GO_AWAY	go away
+GO_AWAY	go home
+GO_AWAY	go home please
+GO_AWAY	hey wisp get lost bro
+GO_AWAY	hey wisp scram now
+GO_AWAY	leave
+GO_AWAY	leave me alone
+GO_AWAY	ok wisp shoo when you can
+GO_AWAY	ok wisp vanish for me
+GO_AWAY	please go home for me
+GO_AWAY	scram
+GO_AWAY	shoo
+GO_AWAY	vanish
+GO_AWAY	wisp begone
+GO_AWAY	wisp begone for me
+GO_AWAY	wisp disappear pls
+GO_AWAY	wisp disappear thanks
+GO_AWAY	wisp get lost pls
+GO_AWAY	wisp get lost when you can
+GO_AWAY	wisp go away please
+GO_AWAY	wisp leave me alone bro
+GO_AWAY	wisp leave me alone now
+GO_AWAY	wisp leave thanks
+GO_AWAY	wisp leave when you can
+GO_AWAY	wisp please go away when you can
+GO_AWAY	wisp please scram wisp
+GO_AWAY	wisp scram bro
+GO_AWAY	wisp shoo when you can
+GO_AWAY	wisp vanish for me
+GO_AWAY	yo wisp disappear
+GO_AWAY	yo wisp go home bro
+GO_AWAY	yo wisp leave for me
+GRAVE	could you take me to my grave when you can
+GRAVE	could you where is my grave pls
+GRAVE	find my death spot
+GRAVE	find my grave
+GRAVE	hey wisp can you where did i die
+GRAVE	hey wisp i died where is my stuff now
+GRAVE	hey wisp i died where is my stuff wisp
+GRAVE	hey wisp where is my corpse when you can
+GRAVE	i died where is my stuff
+GRAVE	please take me to my grave wisp
+GRAVE	please where did i die now
+GRAVE	pls find my death spot please
+GRAVE	pls where did i die for me
+GRAVE	pls where is my stuff from when i died for me
+GRAVE	take me to my grave
+GRAVE	where are my things i died with
+GRAVE	where did i die
+GRAVE	where is my corpse
+GRAVE	where is my death pile
+GRAVE	where is my grave
+GRAVE	where is my stuff from when i died
+GRAVE	wisp can you find my grave pls
+GRAVE	wisp can you where are my things i died with please
+GRAVE	wisp could you where is my death pile
+GRAVE	wisp could you where is my grave bro
+GRAVE	wisp could you where is my grave now
+GRAVE	wisp go find my death spot
+GRAVE	wisp go take me to my grave now
+GRAVE	wisp go where is my corpse bro
+GRAVE	wisp go where is my corpse thanks
+GRAVE	wisp please find my death spot bro
+GRAVE	wisp please where is my death pile wisp
+GRAVE	wisp please where is my stuff from when i died please
+GRAVE	wisp where is my death pile wisp
+GRAVE	wisp where is my stuff from when i died when you can
+GRAVE	wisp would you find my grave when you can
+GRAVE	yo wisp i died where is my stuff bro
+GRAVE	yo wisp where are my things i died with thanks
+HELLO	good evening
+HELLO	good morning
+HELLO	hello
+HELLO	hey
+HELLO	hey wisp hello
+HELLO	heya
+HELLO	hi
+HELLO	hiya
+HELLO	ok wisp yo please
+HELLO	please hey bro
+HELLO	please heya
+HELLO	please hi
+HELLO	please hi wisp
+HELLO	sup
+HELLO	wisp good evening
+HELLO	wisp good morning
+HELLO	wisp good morning pls
+HELLO	wisp hello bro
+HELLO	wisp hey
+HELLO	wisp hey bro
+HELLO	wisp heya
+HELLO	wisp heya bro
+HELLO	wisp hi bro
+HELLO	wisp hiya
+HELLO	wisp sup
+HELLO	wisp yo
+HELLO	yo
+HELLO	yo wisp hiya
+HELLO	yo wisp sup
+HELP	help
+HELP	help me understand you
+HELP	hey wisp help wisp
+HELP	how do i use you
+HELP	how do you work
+HELP	how do you work pls
+HELP	list your commands
+HELP	ok wisp what are your features wisp
+HELP	please how do i use you
+HELP	please how do you work bro
+HELP	please show me what you can do
+HELP	pls list your commands when you can
+HELP	pls what are your features wisp
+HELP	pls what commands do you have pls
+HELP	show me what you can do
+HELP	what are you capable of
+HELP	what are your features
+HELP	what can you do
+HELP	what commands do you have
+HELP	what commands do you have wisp
+HELP	wisp help bro
+HELP	wisp help me understand you for me
+HELP	wisp help me understand you pls
+HELP	wisp help when you can
+HELP	wisp how do i use you
+HELP	wisp how do i use you please
+HELP	wisp list your commands for me
+HELP	wisp show me what you can do now
+HELP	wisp show me what you can do when you can
+HELP	wisp what are you capable of for me
+HELP	wisp what are you capable of please
+HELP	wisp what are you capable of pls
+HELP	wisp what are your features pls
+HELP	wisp what can you do for me
+HELP	wisp what can you do when you can
+HELP	wisp what can you do wisp
+HELP	wisp what commands do you have
+HOME	can you where is my base wisp
+HOME	can you where is my home bro
+HOME	can you where is my home wisp
+HOME	could you where is my bed wisp
+HOME	hey wisp can you where do i respawn bro
+HOME	hey wisp can you where is my base thanks
+HOME	hey wisp can you where is my bed wisp
+HOME	hey wisp can you where is my spawn pls
+HOME	how do i get home
+HOME	ok wisp point me home please
+HOME	ok wisp where do i respawn when you can
+HOME	ok wisp where is my home for me
+HOME	please point me home
+HOME	please take me home bro
+HOME	please where is my spawn pls
+HOME	pls how do i get home
+HOME	point me home
+HOME	take me home
+HOME	where do i respawn
+HOME	where is my base
+HOME	where is my bed
+HOME	where is my home
+HOME	where is my spawn
+HOME	which way is home
+HOME	which way is my bed
+HOME	wisp can you which way is my bed bro
+HOME	wisp could you how do i get home
+HOME	wisp could you where is my base real quick
+HOME	wisp go how do i get home wisp
+HOME	wisp go take me home when you can
+HOME	wisp go which way is home please
+HOME	wisp please point me home wisp
+HOME	wisp where is my spawn for me
+HOME	wisp which way is my bed for me
+HOME	wisp would you which way is my bed
+HOME	yo wisp where is my bed bro
+HOWRU	are you alright
+HOWRU	are you alright now
+HOWRU	are you okay
+HOWRU	can you how are you doing bro
+HOWRU	can you how are you feeling for me
+HOWRU	can you hows it going pls
+HOWRU	can you you good bro
+HOWRU	could you you good now
+HOWRU	hey wisp can you are you alright please
+HOWRU	hey wisp can you how is it going wisp
+HOWRU	hey wisp how you doing
+HOWRU	how are you
+HOWRU	how are you doing
+HOWRU	how are you feeling
+HOWRU	how do you feel
+HOWRU	how is it going
+HOWRU	how you doing
+HOWRU	hows it going
+HOWRU	hows it going when you can
+HOWRU	please how are you doing for me
+HOWRU	please how are you doing wisp
+HOWRU	wisp are you alright wisp
+HOWRU	wisp could you how are you bro
+HOWRU	wisp go how are you now
+HOWRU	wisp how are you feeling now
+HOWRU	wisp how do you feel wisp
+HOWRU	wisp please are you okay pls
+HOWRU	wisp please how are you
+HOWRU	wisp please how is it going bro
+HOWRU	wisp would you how you doing now
+HOWRU	wisp would you how you doing pls
+HOWRU	wisp you good for me
+HOWRU	yo wisp how do you feel now
+HOWRU	you good
+JOKE	can you know any jokes when you can
+JOKE	cheer me up with a joke
+JOKE	could you know any jokes please
+JOKE	got any jokes
+JOKE	hey wisp can you cheer me up with a joke bro
+JOKE	hey wisp can you cheer me up with a joke now
+JOKE	hey wisp can you say a pun bro
+JOKE	hey wisp can you tell me a joke pls
+JOKE	joke please
+JOKE	know any jokes
+JOKE	make me laugh
+JOKE	ok wisp joke please bro
+JOKE	please make me laugh please
+JOKE	pls cheer me up with a joke please
+JOKE	pls got any jokes
+JOKE	pls joke please now
+JOKE	pls tell a joke when you can
+JOKE	say a pun
+JOKE	say something funny
+JOKE	tell a joke
+JOKE	tell me a joke
+JOKE	tell me a joke please
+JOKE	tell me something funny
+JOKE	wisp can you say a pun please
+JOKE	wisp can you say something funny
+JOKE	wisp can you tell a joke wisp
+JOKE	wisp could you make me laugh bro
+JOKE	wisp go say something funny bro
+JOKE	wisp please joke please
+JOKE	wisp say a pun
+JOKE	wisp say something funny now
+JOKE	wisp tell me something funny pls
+JOKE	wisp would you got any jokes for me
+JOKE	wisp would you make me laugh pls
+JOKE	wisp would you tell me something funny please
+JOKE	yo wisp tell me a joke wisp
+MOBCHECK	any mobs nearby
+MOBCHECK	are there mobs near me
+MOBCHECK	hey wisp can you any mobs nearby when you can
+MOBCHECK	hey wisp can you how many mobs are near real quick
+MOBCHECK	hey wisp can you what creatures are close real quick
+MOBCHECK	hey wisp can you whats lurking nearby for me
+MOBCHECK	hey wisp how many mobs are near wisp
+MOBCHECK	hey wisp what mobs are close thanks
+MOBCHECK	how many mobs are near
+MOBCHECK	list mobs around me
+MOBCHECK	ok wisp what monsters are near me now
+MOBCHECK	please list mobs around me
+MOBCHECK	please what mobs are around for me
+MOBCHECK	please what mobs are around wisp
+MOBCHECK	what creatures are close
+MOBCHECK	what mobs are around
+MOBCHECK	what mobs are close
+MOBCHECK	what monsters are near me
+MOBCHECK	whats lurking nearby
+MOBCHECK	wisp are there mobs near me
+MOBCHECK	wisp can you what is around me now
+MOBCHECK	wisp could you list mobs around me when you can
+MOBCHECK	wisp could you what mobs are close for me
+MOBCHECK	wisp go any mobs nearby real quick
+MOBCHECK	wisp go what mobs are around now
+MOBCHECK	wisp go whats lurking nearby now
+MOBCHECK	wisp please list mobs around me when you can
+MOBCHECK	wisp what creatures are close when you can
+MOBCHECK	wisp what monsters are near me for me
+MOBCHECK	wisp whats lurking nearby please
+MOBCHECK	wisp would you any mobs nearby wisp
+MOBCHECK	wisp would you what is around me bro
+MOBCHECK	wisp would you what mobs are close wisp
+MOBCHECK	yo wisp how many mobs are near for me
+MOBCHECK	yo wisp what creatures are close pls
+PLAYERS	are there other players online
+PLAYERS	can you who else is on now
+PLAYERS	can you who is here pls
+PLAYERS	can you who is online thanks
+PLAYERS	can you who is playing please
+PLAYERS	could you who is on the server wisp
+PLAYERS	could you who is online please
+PLAYERS	hey wisp can you who is on the server when you can
+PLAYERS	hey wisp who is on the server now
+PLAYERS	how many players are on
+PLAYERS	list the players
+PLAYERS	ok wisp show me the players now
+PLAYERS	ok wisp who is here now
+PLAYERS	please are there other players online pls
+PLAYERS	please how many players are on pls
+PLAYERS	show me the players
+PLAYERS	who else is on
+PLAYERS	who is here
+PLAYERS	who is here pls
+PLAYERS	who is on the server
+PLAYERS	who is online
+PLAYERS	who is playing
+PLAYERS	wisp could you list the players bro
+PLAYERS	wisp could you list the players now
+PLAYERS	wisp could you show me the players thanks
+PLAYERS	wisp go are there other players online
+PLAYERS	wisp go how many players are on thanks
+PLAYERS	wisp go show me the players real quick
+PLAYERS	wisp go who else is on thanks
+PLAYERS	wisp how many players are on bro
+PLAYERS	wisp please list the players thanks
+PLAYERS	wisp who is online thanks
+PLAYERS	wisp who is playing please
+PLAYERS	wisp would you are there other players online when you can
+PLAYERS	wisp would you who else is on for me
+PROGRESS	can you give me a hint about the next boss
+PROGRESS	can you what should i fight next bro
+PROGRESS	could you what boss is next please
+PROGRESS	could you who is next pls
+PROGRESS	give me a hint about the next boss
+PROGRESS	give me a hint about the next boss when you can
+PROGRESS	hey wisp can you give me a hint about the next boss when you can
+PROGRESS	hey wisp can you whats my next boss for me
+PROGRESS	hey wisp what boss do i need to kill next pls
+PROGRESS	ok wisp what boss do i need to kill next real quick
+PROGRESS	ok wisp what boss is after this pls
+PROGRESS	please what boss do i need to kill next when you can
+PROGRESS	please what bosses are left pls
+PROGRESS	please what is left
+PROGRESS	please what is left now
+PROGRESS	pls what boss is next thanks
+PROGRESS	what boss do i need to kill next
+PROGRESS	what boss is after this
+PROGRESS	what boss is next
+PROGRESS	what bosses are left
+PROGRESS	what is left
+PROGRESS	what should i fight next
+PROGRESS	whats my next boss
+PROGRESS	which boss should i fight
+PROGRESS	which boss should i fight now
+PROGRESS	who is next
+PROGRESS	wisp can you what is left pls
+PROGRESS	wisp could you what boss is after this for me
+PROGRESS	wisp could you what boss is after this wisp
+PROGRESS	wisp go what bosses are left now
+PROGRESS	wisp please which boss should i fight bro
+PROGRESS	wisp please who is next please
+PROGRESS	wisp what should i fight next wisp
+PROGRESS	wisp which boss should i fight please
+PROGRESS	wisp who is next pls
+PROGRESS	wisp would you what boss is next please
+SILENCE	be quiet
+SILENCE	enough talking
+SILENCE	hey wisp pipe down bro
+SILENCE	hush
+SILENCE	ok wisp shut up when you can
+SILENCE	pipe down
+SILENCE	pipe down now
+SILENCE	please hush wisp
+SILENCE	please stop talking please
+SILENCE	pls enough talking now
+SILENCE	pls quiet down please
+SILENCE	quiet down
+SILENCE	shut up
+SILENCE	stop chatting
+SILENCE	stop talking
+SILENCE	too much talking
+SILENCE	wisp be quiet
+SILENCE	wisp be quiet for me
+SILENCE	wisp enough talking bro
+SILENCE	wisp pipe down please
+SILENCE	wisp please enough talking pls
+SILENCE	wisp please hush wisp
+SILENCE	wisp please stop chatting pls
+SILENCE	wisp please stop talking please
+SILENCE	wisp quiet down thanks
+SILENCE	wisp shut up now
+SILENCE	wisp stop chatting bro
+SILENCE	wisp stop chatting when you can
+SILENCE	wisp too much talking
+SILENCE	wisp too much talking bro
+SILENCE	wisp too much talking for me
+SILENCE	wisp zip it please
+SILENCE	wisp zip it wisp
+SILENCE	yo wisp be quiet for me
+SILENCE	yo wisp hush for me
+SILENCE	yo wisp quiet down now
+SILENCE	yo wisp shut up when you can
+SILENCE	zip it
+SORRY	forgive me
+SORRY	hey wisp forgive me
+SORRY	hey wisp i apologize bro
+SORRY	i apologize
+SORRY	i didnt mean that
+SORRY	im really sorry
+SORRY	im sorry
+SORRY	my bad
+SORRY	ok wisp i didnt mean that
+SORRY	ok wisp im really sorry
+SORRY	ok wisp im sorry
+SORRY	ok wisp my bad please
+SORRY	please forgive me
+SORRY	please i apologize thanks
+SORRY	please sorry about that
+SORRY	pls i didnt mean that pls
+SORRY	sorry
+SORRY	sorry about earlier
+SORRY	sorry about that
+SORRY	wisp i apologize
+SORRY	wisp im really sorry thanks
+SORRY	wisp im sorry bro
+SORRY	wisp im sorry wisp
+SORRY	wisp my bad pls
+SORRY	wisp please forgive me
+SORRY	wisp please forgive me pls
+SORRY	wisp please sorry thanks
+SORRY	wisp sorry
+SORRY	wisp sorry about earlier
+SORRY	wisp sorry about earlier please
+SORRY	wisp sorry about that
+SORRY	wisp sorry about that wisp
+SORRY	wisp sorry wisp
+SORRY	yo wisp i didnt mean that
+SORRY	yo wisp my bad thanks
+SORT/chest	can you organize this chest pls
+SORT/chest	can you sort the barrel please
+SORT/chest	can you sort this shulker box real quick
+SORT/chest	clean up this chest
+SORT/chest	could you sort this chest for me
+SORT/chest	hey wisp can you clean up this chest
+SORT/chest	hey wisp can you organise the chest in front of me for me
+SORT/chest	hey wisp clean up this chest please
+SORT/chest	hey wisp sort my storage bro
+SORT/chest	ok wisp sort the barrel real quick
+SORT/chest	organise the chest in front of me
+SORT/chest	organize this chest
+SORT/chest	please sort my chests pls
+SORT/chest	please sort my storage pls
+SORT/chest	pls sort my chests wisp
+SORT/chest	pls tidy this chest real quick
+SORT/chest	sort my chests
+SORT/chest	sort my storage
+SORT/chest	sort that chest out
+SORT/chest	sort the barrel
+SORT/chest	sort the barrel pls
+SORT/chest	sort this chest
+SORT/chest	sort this chest real quick
+SORT/chest	sort this shulker box
+SORT/chest	tidy this chest
+SORT/chest	wisp can you sort that chest out bro
+SORT/chest	wisp can you tidy this chest for me
+SORT/chest	wisp could you organise the chest in front of me when you can
+SORT/chest	wisp could you sort that chest out wisp
+SORT/chest	wisp go organize this chest
+SORT/chest	wisp go sort that chest out for me
+SORT/chest	wisp please clean up this chest pls
+SORT/chest	wisp please organise the chest in front of me bro
+SORT/chest	wisp please organize this chest wisp
+SORT/chest	wisp sort my chests now
+SORT/chest	wisp sort my storage please
+SORT/chest	wisp would you sort this shulker box for me
+SORT/chest	yo wisp sort this chest bro
+SORT/chest	yo wisp sort this shulker box
+SORT/chest	yo wisp tidy this chest
+SORT/inventory	could you sort my inventory pls
+SORT/inventory	hey wisp organize my inventory real quick
+SORT/inventory	hey wisp sort my backpack real quick
+SORT/inventory	hey wisp sort my backpack thanks
+SORT/inventory	hey wisp sort through my things please
+SORT/inventory	ok wisp sort my backpack wisp
+SORT/inventory	organise my bag
+SORT/inventory	organise my bag pls
+SORT/inventory	organize my inventory
+SORT/inventory	please organise my bag now
+SORT/inventory	please organize my inventory when you can
+SORT/inventory	please sort my inventory real quick
+SORT/inventory	pls sort my items for me
+SORT/inventory	pls sort my loot now
+SORT/inventory	pls sort through my things when you can
+SORT/inventory	sort my backpack
+SORT/inventory	sort my inventory
+SORT/inventory	sort my items
+SORT/inventory	sort my loot
+SORT/inventory	sort my stuff
+SORT/inventory	sort my stuff please
+SORT/inventory	sort through my things
+SORT/inventory	tidy up my inventory
+SORT/inventory	wisp can you organize my inventory for me
+SORT/inventory	wisp can you sort my loot pls
+SORT/inventory	wisp can you tidy up my inventory please
+SORT/inventory	wisp could you sort my inventory please
+SORT/inventory	wisp could you sort my items real quick
+SORT/inventory	wisp go organise my bag
+SORT/inventory	wisp please sort my stuff for me
+SORT/inventory	wisp sort my items
+SORT/inventory	wisp sort my loot
+SORT/inventory	wisp sort through my things
+SORT/inventory	wisp tidy up my inventory when you can
+SORT/inventory	wisp tidy up my inventory wisp
+SORT/inventory	wisp would you sort my stuff bro
+STASH	can you dump my stuff in the chests please
+STASH	can you put away my things bro
+STASH	can you store my items thanks
+STASH	could you file my stuff away bro
+STASH	could you put away my things please
+STASH	deposit my loot
+STASH	deposit my loot bro
+STASH	dump my stuff in the chests
+STASH	empty my inventory into chests
+STASH	file my stuff away
+STASH	hey wisp can you deposit my loot please
+STASH	hey wisp can you put my junk away pls
+STASH	hey wisp can you send my stuff to storage real quick
+STASH	hey wisp put everything in the chests
+STASH	hey wisp put my loot in chests real quick
+STASH	hey wisp stash my inventory thanks
+STASH	hey wisp store everything i have pls
+STASH	ok wisp put my loot in chests for me
+STASH	ok wisp send my stuff to storage thanks
+STASH	ok wisp stash all my items please
+STASH	please stash my inventory
+STASH	please stash my loot pls
+STASH	pls empty my inventory into chests thanks
+STASH	pls put my stuff away thanks
+STASH	pls put my stuff away when you can
+STASH	put away my things
+STASH	put everything in the chests
+STASH	put everything in the chests when you can
+STASH	put my junk away
+STASH	put my junk away thanks
+STASH	put my loot in chests
+STASH	put my stuff away
+STASH	send my stuff to storage
+STASH	stash all my items
+STASH	stash my inventory
+STASH	stash my loot
+STASH	store everything i have
+STASH	store my items
+STASH	wisp can you store my items please
+STASH	wisp could you empty my inventory into chests when you can
+STASH	wisp could you put everything in the chests pls
+STASH	wisp could you stash my loot please
+STASH	wisp go put my loot in chests
+STASH	wisp go stash all my items now
+STASH	wisp please dump my stuff in the chests for me
+STASH	wisp please file my stuff away thanks
+STASH	wisp please file my stuff away wisp
+STASH	wisp please put my stuff away wisp
+STASH	wisp please send my stuff to storage when you can
+STASH	wisp put away my things thanks
+STASH	wisp put my junk away for me
+STASH	wisp store my items pls
+STASH	wisp would you stash my inventory bro
+STASH	yo wisp deposit my loot wisp
+STASH	yo wisp store everything i have bro
+STAY	dont move
+STAY	hang on here
+STAY	hey wisp dont move for me
+STAY	hey wisp hang on here when you can
+STAY	hey wisp stay there wisp
+STAY	hold still
+STAY	ok wisp stay close bro
+STAY	ok wisp wait here wisp
+STAY	please stay close wisp
+STAY	please stay right there for me
+STAY	please wait here wisp
+STAY	pls dont move when you can
+STAY	pls hang on here bro
+STAY	stay close
+STAY	stay here
+STAY	stay put
+STAY	stay right there
+STAY	stay there
+STAY	wait for me
+STAY	wait for me pls
+STAY	wait here
+STAY	wisp dont move when you can
+STAY	wisp hold still pls
+STAY	wisp hold still real quick
+STAY	wisp hold still when you can
+STAY	wisp please stay here please
+STAY	wisp stay here
+STAY	wisp stay here when you can
+STAY	wisp stay put pls
+STAY	wisp stay put when you can
+STAY	wisp stay right there when you can
+STAY	wisp stay there when you can
+STAY	wisp wait for me
+STAY	wisp wait for me when you can
+STAY	yo wisp stay right there when you can
+STOP	abort
+STOP	cancel
+STOP	cancel that
+STOP	halt
+STOP	ok wisp stop please
+STOP	ok wisp stop that now
+STOP	ok wisp stop what youre doing for me
+STOP	ok wisp stop what youre doing pls
+STOP	please abort please
+STOP	please abort pls
+STOP	please stop when you can
+STOP	stop
+STOP	stop doing that
+STOP	stop it
+STOP	stop that
+STOP	stop what youre doing
+STOP	wisp abort pls
+STOP	wisp cancel for me
+STOP	wisp cancel that
+STOP	wisp cancel that for me
+STOP	wisp halt bro
+STOP	wisp halt when you can
+STOP	wisp please cancel when you can
+STOP	wisp please halt when you can
+STOP	wisp please stop bro
+STOP	wisp please stop doing that for me
+STOP	wisp stop doing that wisp
+STOP	wisp stop it
+STOP	wisp stop it for me
+STOP	wisp stop that for me
+STOP	wisp stop what youre doing wisp
+STOP	yo wisp stop doing that wisp
+STOP	yo wisp stop it when you can
+THANKS	appreciate it
+THANKS	cheers
+THANKS	hey wisp nice one thanks please
+THANKS	hey wisp thank you so much wisp
+THANKS	much appreciated
+THANKS	nice one thanks
+THANKS	ok wisp much appreciated
+THANKS	please much appreciated thanks
+THANKS	please nice one thanks wisp
+THANKS	please thx please
+THANKS	pls nice one thanks pls
+THANKS	pls thank you pls
+THANKS	thank you
+THANKS	thank you so much
+THANKS	thanks
+THANKS	thanks a lot
+THANKS	thx
+THANKS	ty
+THANKS	wisp appreciate it
+THANKS	wisp cheers
+THANKS	wisp much appreciated
+THANKS	wisp please appreciate it
+THANKS	wisp please cheers
+THANKS	wisp thank you
+THANKS	wisp thank you pls
+THANKS	wisp thank you so much
+THANKS	wisp thank you so much please
+THANKS	wisp thanks a lot
+THANKS	wisp thanks a lot please
+THANKS	wisp thanks bro
+THANKS	wisp thanks please
+THANKS	wisp thanks thanks
+THANKS	wisp thx
+THANKS	wisp ty
+THANKS	wisp ty pls
+THREATS	am i in danger
+THREATS	any threats nearby
+THREATS	anything hostile around
+THREATS	are there enemies near me
+THREATS	can you am i in danger wisp
+THREATS	can you is it safe here
+THREATS	could you anything hostile around pls
+THREATS	could you is anything dangerous nearby bro
+THREATS	could you should i be worried pls
+THREATS	hey wisp any threats nearby for me
+THREATS	hey wisp can you are there enemies near me please
+THREATS	hey wisp can you are there enemies near me when you can
+THREATS	hey wisp can you is anything coming for me
+THREATS	hey wisp can you is it safe here when you can
+THREATS	is anything coming for me
+THREATS	is anything dangerous nearby
+THREATS	is anything dangerous nearby now
+THREATS	is it safe
+THREATS	is it safe here
+THREATS	please is it safe here please
+THREATS	pls am i in danger when you can
+THREATS	pls is anything coming for me now
+THREATS	pls is it safe
+THREATS	should i be worried
+THREATS	wisp am i in danger pls
+THREATS	wisp anything hostile around when you can
+THREATS	wisp can you is it safe please
+THREATS	wisp could you anything hostile around for me
+THREATS	wisp go are there enemies near me bro
+THREATS	wisp go is anything coming for me
+THREATS	wisp go is it safe for me
+THREATS	wisp is anything dangerous nearby real quick
+THREATS	yo wisp should i be worried please
+THREATS	yo wisp should i be worried when you can
+TIME	can you how long until morning when you can
+TIME	can you is it night yet please
+TIME	can you when does it get dark when you can
+TIME	could you how long till sunrise when you can
+TIME	could you is it dark out bro
+TIME	hey wisp can you is it dark out
+TIME	hey wisp how long till sunrise now
+TIME	hey wisp how long until night please
+TIME	hey wisp when is sunset please
+TIME	how long till sunrise
+TIME	how long until morning
+TIME	how long until night
+TIME	is it dark out
+TIME	is it day or night
+TIME	is it day or night for me
+TIME	is it night yet
+TIME	please when is sunset now
+TIME	pls what time is it
+TIME	pls what time is it please
+TIME	pls when is sunset bro
+TIME	what is the time
+TIME	what time is it
+TIME	when does it get dark
+TIME	when is sunset
+TIME	wisp can you how long till sunrise for me
+TIME	wisp can you what is the time pls
+TIME	wisp could you is it dark out please
+TIME	wisp could you what is the time wisp
+TIME	wisp go when does it get dark now
+TIME	wisp please how long until morning for me
+TIME	wisp please how long until night bro
+TIME	wisp would you is it night yet pls
+TIME	yo wisp is it day or night thanks
+TIME	yo wisp what is the time wisp
+UNDO	give me my stuff back
+UNDO	hey wisp give me my stuff back
+UNDO	hey wisp take that back thanks
+UNDO	ok wisp take that back for me
+UNDO	ok wisp undo
+UNDO	ok wisp undo the sort thanks
+UNDO	please undo wisp
+UNDO	pls revert that wisp
+UNDO	put it all back
+UNDO	revert that
+UNDO	take that back
+UNDO	undo
+UNDO	undo that
+UNDO	undo the last thing
+UNDO	undo the sort
+UNDO	undo the sort wisp
+UNDO	undo what you just did
+UNDO	wisp give me my stuff back when you can
+UNDO	wisp give me my stuff back wisp
+UNDO	wisp please take that back now
+UNDO	wisp put it all back for me
+UNDO	wisp put it all back pls
+UNDO	wisp put it all back wisp
+UNDO	wisp revert that wisp
+UNDO	wisp undo that when you can
+UNDO	wisp undo the last thing for me
+UNDO	wisp undo the last thing please
+UNDO	wisp undo the last thing thanks
+UNDO	wisp undo the sort please
+UNDO	wisp undo what you just did now
+UNDO	wisp undo what you just did please
+UNDO	wisp undo what you just did thanks
+UNDO	yo wisp revert that when you can
+UNDO	yo wisp undo bro
+UNDO	yo wisp undo that
+WEATHER	can you is a storm coming for me
+WEATHER	could you is it raining pls
+WEATHER	could you is it storming now
+WEATHER	hey wisp can you is it thundering now
+WEATHER	hey wisp can you whats the weather like pls
+WEATHER	hey wisp is it clear out when you can
+WEATHER	hey wisp is it going to rain wisp
+WEATHER	how is the weather
+WEATHER	is a storm coming
+WEATHER	is it clear out
+WEATHER	is it going to rain
+WEATHER	is it going to rain for me
+WEATHER	is it raining
+WEATHER	is it storming
+WEATHER	is it thundering
+WEATHER	ok wisp is it clear out pls
+WEATHER	ok wisp is it storming please
+WEATHER	ok wisp whats the weather for me
+WEATHER	ok wisp will it rain for me
+WEATHER	please is it raining now
+WEATHER	pls whats the weather like please
+WEATHER	pls whats the weather like wisp
+WEATHER	pls will it rain please
+WEATHER	whats the weather
+WEATHER	whats the weather bro
+WEATHER	whats the weather like
+WEATHER	will it rain
+WEATHER	wisp can you how is the weather pls
+WEATHER	wisp can you is it raining bro
+WEATHER	wisp go is it thundering when you can
+WEATHER	wisp please how is the weather pls
+WEATHER	wisp please how is the weather when you can
+WEATHER	wisp would you is it clear out wisp
+WEATHER	yo wisp is a storm coming pls
+WHEREAMI	can you where are we thanks
+WHEREAMI	can you which biome am i in please
+WHEREAMI	can you which biome am i in wisp
+WHEREAMI	could you whats my location bro
+WHEREAMI	could you where am i right now bro
+WHEREAMI	hey wisp can you what biome is this pls
+WHEREAMI	hey wisp what are my coordinates thanks
+WHEREAMI	ok wisp what biome is this when you can
+WHEREAMI	ok wisp where am i right now when you can
+WHEREAMI	ok wisp where are we
+WHEREAMI	please whats my location thanks
+WHEREAMI	pls whats my position
+WHEREAMI	what are my coordinates
+WHEREAMI	what are my coords
+WHEREAMI	what biome is this
+WHEREAMI	what dimension am i in
+WHEREAMI	whats my location
+WHEREAMI	whats my position
+WHEREAMI	whats my position wisp
+WHEREAMI	where am i
+WHEREAMI	where am i right now
+WHEREAMI	where are we
+WHEREAMI	which biome am i in
+WHEREAMI	wisp can you where am i please
+WHEREAMI	wisp can you which biome am i in when you can
+WHEREAMI	wisp could you what are my coordinates pls
+WHEREAMI	wisp could you what are my coords wisp
+WHEREAMI	wisp go what are my coords bro
+WHEREAMI	wisp please whats my position bro
+WHEREAMI	wisp what are my coordinates wisp
+WHEREAMI	wisp what are my coords bro
+WHEREAMI	wisp what dimension am i in bro
+WHEREAMI	wisp where am i for me
+WHEREAMI	wisp where are we wisp
+WHEREAMI	yo wisp what dimension am i in thanks
+WHEREAMI	yo wisp whats my location pls
+WHEREAMI	yo wisp where am i right now when you can
+WHO	are you a person
+WHO	can you what are you pls
+WHO	could you who made you bro
+WHO	hey wisp what exactly are you for me
+WHO	hey wisp who are you bro
+WHO	introduce yourself
+WHO	please what exactly are you pls
+WHO	please who made you when you can
+WHO	pls introduce yourself bro
+WHO	pls what should i call you bro
+WHO	what are you
+WHO	what exactly are you
+WHO	what exactly are you real quick
+WHO	what is your name
+WHO	what kind of thing are you
+WHO	what should i call you
+WHO	who are you
+WHO	who made you
+WHO	wisp are you a person for me
+WHO	wisp can you are you a person bro
+WHO	wisp can you introduce yourself when you can
+WHO	wisp can you what is your name
+WHO	wisp can you what is your name when you can
+WHO	wisp can you what should i call you for me
+WHO	wisp please what kind of thing are you wisp
+WHO	wisp what is your name for me
+WHO	wisp what kind of thing are you
+WHO	wisp what kind of thing are you now
+WHO	wisp would you introduce yourself now
+WHO	wisp would you what should i call you when you can
+
+# Second generated pass
+BOSSCOUNT	bosses i have beaten
+BOSSCOUNT	can you bosses i have beaten when you get a chance
+BOSSCOUNT	can you how many bosses are behind me for me
+BOSSCOUNT	can you how many bosses do i have left pls
+BOSSCOUNT	can you list my boss kills
+BOSSCOUNT	can you what bosses have i taken down for me
+BOSSCOUNT	could you how many bosses are down
+BOSSCOUNT	could you how many have i beaten if you can
+BOSSCOUNT	could you which bosses are dead wisp
+BOSSCOUNT	hey wisp can you how many bosses did i beat
+BOSSCOUNT	how many bosses are behind me
+BOSSCOUNT	how many bosses are down
+BOSSCOUNT	how many bosses did i beat
+BOSSCOUNT	how many bosses do i have left
+BOSSCOUNT	how many bosses do i have left wisp
+BOSSCOUNT	how many bosses have i killed so far
+BOSSCOUNT	how many bosses have i killed so far when you get a chance
+BOSSCOUNT	how many bosses have i slain
+BOSSCOUNT	how many have i beaten
+BOSSCOUNT	list my boss kills
+BOSSCOUNT	list my boss kills buddy
+BOSSCOUNT	my boss count
+BOSSCOUNT	oh wisp what bosses are done pls
+BOSSCOUNT	ok wisp how many bosses are down
+BOSSCOUNT	ok wisp show my boss progress pls
+BOSSCOUNT	please how many bosses have i killed so far if you can
+BOSSCOUNT	please what bosses are done thanks
+BOSSCOUNT	please which bosses have i killed please
+BOSSCOUNT	pls bosses i have beaten if you can
+BOSSCOUNT	pls which bosses are dead for me
+BOSSCOUNT	show my boss progress
+BOSSCOUNT	what bosses are done
+BOSSCOUNT	what bosses have i taken down
+BOSSCOUNT	which bosses are dead
+BOSSCOUNT	which bosses have i killed
+BOSSCOUNT	wisp buddy how many bosses have i slain my dude
+BOSSCOUNT	wisp buddy how many have i beaten
+BOSSCOUNT	wisp could you show my boss progress ok
+BOSSCOUNT	wisp could you which bosses have i killed ok
+BOSSCOUNT	wisp how many bosses are behind me
+BOSSCOUNT	wisp my friend how many bosses have i slain please
+BOSSCOUNT	wisp please how many bosses did i beat thanks
+BOSSCOUNT	wisp please my boss count thanks
+BOSSCOUNT	wisp quick my boss count wisp
+BOSSCOUNT	wisp quick what bosses have i taken down when you get a chance
+COME	come find me
+COME	come hang with me
+COME	come help me
+COME	come here buddy
+COME	come near me
+COME	come on over
+COME	come over
+COME	come to me
+COME	come to my side
+COME	could you come to my side if you can
+COME	drift over to me
+COME	float over here
+COME	get back here
+COME	get here
+COME	get over here now
+COME	head over here
+COME	hey wisp can you come to me ok
+COME	hey wisp head over here if you can
+COME	hey wisp meet me here buddy
+COME	i need you over here
+COME	meet me here
+COME	oh wisp come to my side wisp
+COME	ok wisp come help me wisp
+COME	please get over here now pls
+COME	please swing by pls
+COME	pls come to me ok
+COME	pls float over here buddy
+COME	swing by
+COME	where did you go
+COME	wisp buddy meet me here when you get a chance
+COME	wisp can you come help me buddy
+COME	wisp come here buddy
+COME	wisp could you come hang with me when you get a chance
+COME	wisp could you float over here if you can
+COME	wisp get over here now when you get a chance
+COME	wisp my friend come over wisp
+COME	wisp my friend head over here please
+COME	wisp quick come hang with me buddy
+COME	wisp swing by
+FETCH	bring me a bucket
+FETCH	bring me a stack of cobble
+FETCH	bring me ender pearls
+FETCH	bring me gold
+FETCH	bring me my armor
+FETCH	bring me my sword
+FETCH	bring me some steak
+FETCH	bring me the iron
+FETCH	could you bring me my armor if you can
+FETCH	could you bring me the iron buddy
+FETCH	fetch me a crossbow
+FETCH	fetch me a crossbow wisp
+FETCH	fetch me a shield
+FETCH	fetch me an axe
+FETCH	fetch me some bread
+FETCH	fetch some wood
+FETCH	get me a stack of dirt
+FETCH	get me a torch
+FETCH	get me food
+FETCH	get me food wisp
+FETCH	get me my elytra
+FETCH	get me some arrows
+FETCH	get me some coal
+FETCH	go get me some iron
+FETCH	grab me a stack of logs
+FETCH	grab me some redstone
+FETCH	grab me some string
+FETCH	grab me three diamonds
+FETCH	grab my pickaxe
+FETCH	grab my pickaxe my dude
+FETCH	hey wisp bring me gold buddy
+FETCH	hey wisp can you fetch me a shield
+FETCH	hey wisp can you get me a stack of dirt ok
+FETCH	hey wisp fetch me an axe wisp
+FETCH	oh wisp bring me some steak pls
+FETCH	oh wisp grab me a stack of logs
+FETCH	oh wisp grab me three diamonds ok
+FETCH	oh wisp grab my pickaxe if you can
+FETCH	ok wisp bring me a bucket wisp
+FETCH	ok wisp bring me ender pearls for me
+FETCH	ok wisp bring me my sword buddy
+FETCH	ok wisp fetch me a shield please
+FETCH	ok wisp fetch me some bread thanks
+FETCH	ok wisp get me a torch ok
+FETCH	ok wisp get me a torch please
+FETCH	ok wisp go get me some iron when you get a chance
+FETCH	please bring me a bucket for me
+FETCH	pls bring me gold pls
+FETCH	pls bring me my armor pls
+FETCH	pls get me my elytra buddy
+FETCH	pls grab me some string please
+FETCH	wisp bring me some steak
+FETCH	wisp buddy fetch me an axe if you can
+FETCH	wisp can you get me food pls
+FETCH	wisp can you get me my elytra buddy
+FETCH	wisp could you bring me a stack of cobble ok
+FETCH	wisp could you fetch me some bread if you can
+FETCH	wisp could you grab me some redstone
+FETCH	wisp could you grab me some string for me
+FETCH	wisp fetch some wood pls
+FETCH	wisp grab me three diamonds if you can
+FETCH	wisp my friend bring me a stack of cobble pls
+FETCH	wisp my friend go get me some iron ok
+FETCH	wisp please bring me the iron if you can
+FETCH	yo wisp fetch me a crossbow thanks
+FETCH	yo wisp get me some coal buddy
+FETCH	yo wisp grab me a stack of logs for me
+FETCH	yo wisp grab me some redstone wisp
+GOODBYE	bye for now
+GOODBYE	can you time for me to go thanks
+GOODBYE	catch you later
+GOODBYE	catch you later buddy
+GOODBYE	could you goodnight buddy
+GOODBYE	could you goodnight for me
+GOODBYE	could you see you next time please
+GOODBYE	farewell
+GOODBYE	goodbye for now
+GOODBYE	goodnight
+GOODBYE	have a good night
+GOODBYE	hey wisp can you goodbye for now buddy
+GOODBYE	hey wisp can you have a good night for me
+GOODBYE	hey wisp can you im off now ok
+GOODBYE	hey wisp can you until next time please
+GOODBYE	hey wisp have a good night wisp
+GOODBYE	i have to go now
+GOODBYE	im going to bed
+GOODBYE	im leaving now
+GOODBYE	im off now
+GOODBYE	oh wisp im off now for me
+GOODBYE	pls bye for now my dude
+GOODBYE	pls farewell please
+GOODBYE	pls signing off buddy
+GOODBYE	see you next time
+GOODBYE	see you tomorrow
+GOODBYE	signing off
+GOODBYE	time for me to go
+GOODBYE	until next time
+GOODBYE	wisp buddy i have to go now please
+GOODBYE	wisp farewell
+GOODBYE	wisp my friend catch you later buddy
+GOODBYE	wisp my friend goodbye for now if you can
+GOODBYE	wisp my friend see you next time if you can
+GOODBYE	wisp my friend until next time please
+GOODBYE	wisp please i have to go now if you can
+GOODBYE	wisp please time for me to go
+GO_AWAY	away with you
+GO_AWAY	can you scoot buddy
+GO_AWAY	can you you can go wisp
+GO_AWAY	could you give me space if you can
+GO_AWAY	could you give me space thanks
+GO_AWAY	get out of here
+GO_AWAY	give me space
+GO_AWAY	go away for a while
+GO_AWAY	go away now
+GO_AWAY	go hide
+GO_AWAY	go somewhere else
+GO_AWAY	hey wisp can you go away for a while thanks
+GO_AWAY	hey wisp get out of here my dude
+GO_AWAY	hey wisp leave me be pls
+GO_AWAY	i dont need you right now
+GO_AWAY	i want to be alone
+GO_AWAY	i want to be alone buddy
+GO_AWAY	leave for now
+GO_AWAY	leave me be
+GO_AWAY	oh wisp please go away thanks
+GO_AWAY	ok wisp go hide for me
+GO_AWAY	please go away
+GO_AWAY	please go somewhere else thanks
+GO_AWAY	pls scoot thanks
+GO_AWAY	pls you can leave now wisp
+GO_AWAY	scoot
+GO_AWAY	wisp buddy get out of here pls
+GO_AWAY	wisp could you i want to be alone please
+GO_AWAY	wisp could you leave for now ok
+GO_AWAY	wisp i dont need you right now wisp
+GO_AWAY	wisp leave me be if you can
+GO_AWAY	wisp my friend go away now for me
+GO_AWAY	wisp please away with you buddy
+GO_AWAY	wisp please go hide my dude
+GO_AWAY	yo wisp go somewhere else please
+GO_AWAY	yo wisp i dont need you right now wisp
+GO_AWAY	yo wisp you can go if you can
+GO_AWAY	yo wisp you can leave now my dude
+GO_AWAY	you can go
+GO_AWAY	you can leave now
+GRAVE	can you where is my dropped gear thanks
+GRAVE	find my tombstone
+GRAVE	find my tombstone ok
+GRAVE	find where i died
+GRAVE	guide me to my grave
+GRAVE	hey wisp can you take me to my death spot when you get a chance
+GRAVE	hey wisp quick where is my loot from dying
+GRAVE	hey wisp where did my stuff drop when i died for me
+GRAVE	hey wisp where is my body for me
+GRAVE	hey wisp where is my tombstone thanks
+GRAVE	how do i get back to my grave
+GRAVE	oh wisp guide me to my grave for me
+GRAVE	oh wisp how do i get back to my grave buddy
+GRAVE	oh wisp where is the place i died please
+GRAVE	ok wisp take me to my death spot please
+GRAVE	please find where i died if you can
+GRAVE	please where did i die last for me
+GRAVE	pls how do i get back to my grave for me
+GRAVE	pls where is my death location
+GRAVE	show me where i died
+GRAVE	take me to my death spot
+GRAVE	where did i die last
+GRAVE	where did my stuff drop when i died
+GRAVE	where did my stuff drop when i died wisp
+GRAVE	where is my body
+GRAVE	where is my death chest
+GRAVE	where is my death location
+GRAVE	where is my dropped gear
+GRAVE	where is my loot from dying
+GRAVE	where is my tombstone
+GRAVE	where is the place i died
+GRAVE	wisp buddy find where i died please
+GRAVE	wisp can you where did i die last please
+GRAVE	wisp could you show me where i died
+GRAVE	wisp my friend where is my tombstone
+GRAVE	wisp please where is my death chest buddy
+GRAVE	wisp please where is my loot from dying my dude
+GRAVE	wisp quick where is my death location wisp
+GRAVE	yo wisp find my tombstone pls
+GRAVE	yo wisp where is my death chest buddy
+GRAVE	yo wisp where is my dropped gear buddy
+HELLO	can you hello there ok
+HELLO	evening
+HELLO	good afternoon
+HELLO	greetings
+HELLO	hello friend
+HELLO	hello hello
+HELLO	hello there
+HELLO	hey buddy
+HELLO	hey hey
+HELLO	hey there
+HELLO	hey wisp can you hi hi for me
+HELLO	hey wisp can you morning
+HELLO	hey wisp evening wisp
+HELLO	hi friend
+HELLO	hi hi
+HELLO	hi there
+HELLO	howdy
+HELLO	howdy pls
+HELLO	oh wisp good afternoon
+HELLO	ok wisp hi friend buddy
+HELLO	please hello there buddy
+HELLO	well hello
+HELLO	well hello if you can
+HELLO	wisp could you hey hey buddy
+HELLO	wisp could you hi hi pls
+HELLO	wisp good afternoon wisp
+HELLO	wisp my friend hey buddy wisp
+HELLO	wisp my friend hey there if you can
+HELLO	wisp please evening if you can
+HELLO	wisp please hello hello if you can
+HELLO	wisp please hello hello please
+HELLO	wisp please hey buddy
+HELLO	wisp please hi friend please
+HELLO	yo wisp well hello pls
+HELP	can you what can i ask you my dude
+HELP	explain what you can do
+HELP	give me a list of commands
+HELP	help me out
+HELP	help me use you
+HELP	hey wisp can you what are you for ok
+HELP	hey wisp show me your commands please
+HELP	hey wisp what can you help with if you can
+HELP	how can you help
+HELP	list what you can do
+HELP	ok wisp help me out for me
+HELP	please explain what you can do my dude
+HELP	please what are your abilities
+HELP	show me your commands
+HELP	teach me how to use you
+HELP	what are you for
+HELP	what are your abilities
+HELP	what can i ask you
+HELP	what can you help with
+HELP	what can you help with for me
+HELP	what do you do
+HELP	wisp can you help me out ok
+HELP	wisp could you how can you help if you can
+HELP	wisp could you teach me how to use you
+HELP	wisp give me a list of commands please
+HELP	wisp my friend explain what you can do
+HELP	wisp my friend how can you help wisp
+HELP	wisp please what do you do ok
+HELP	wisp quick give me a list of commands pls
+HOME	can you show me where my bed is buddy
+HOME	direction of my bed
+HOME	guide me home
+HOME	guide me to my bed
+HOME	hey wisp can you lead me home wisp
+HOME	hey wisp whereabouts is my home
+HOME	hey wisp whereabouts is my home buddy
+HOME	how do i get back home
+HOME	how do i get back home when you get a chance
+HOME	how do i get back to base
+HOME	lead me home
+HOME	ok wisp guide me home please
+HOME	ok wisp show me the way home ok
+HOME	ok wisp where is my home base thanks
+HOME	please where did i set my spawn pls
+HOME	please where is my house buddy
+HOME	pls where did i set my spawn if you can
+HOME	point to my bed
+HOME	show me the way home
+HOME	show me where my bed is
+HOME	where did i set my spawn
+HOME	where is my home base
+HOME	where is my house
+HOME	where is my respawn point
+HOME	whereabouts is my home
+HOME	which direction is my bed
+HOME	wisp can you guide me home pls
+HOME	wisp can you which direction is my bed buddy
+HOME	wisp could you how do i get back to base my dude
+HOME	wisp could you point to my bed if you can
+HOME	wisp could you show me where my bed is
+HOME	wisp please how do i get back to base buddy
+HOME	wisp please where is my home base if you can
+HOME	yo wisp how do i get back home buddy
+HOME	yo wisp where is my respawn point for me
+HOWRU	are you doing okay
+HOWRU	are you having a good day
+HOWRU	can you hows life
+HOWRU	could you how are things ok
+HOWRU	could you how are you today ok
+HOWRU	could you you doing alright for me
+HOWRU	everything okay with you
+HOWRU	how are things
+HOWRU	how are you holding up
+HOWRU	how are you today
+HOWRU	how do you feel today
+HOWRU	how have you been
+HOWRU	how is your day going
+HOWRU	hows it hanging
+HOWRU	hows life
+HOWRU	hows your day
+HOWRU	oh wisp are you doing okay pls
+HOWRU	ok wisp everything okay with you
+HOWRU	please how do you feel today buddy
+HOWRU	please hows it hanging if you can
+HOWRU	please hows it hanging pls
+HOWRU	pls how is your day going wisp
+HOWRU	what is up with you
+HOWRU	wisp buddy are you doing okay ok
+HOWRU	wisp buddy hows life buddy
+HOWRU	wisp buddy what is up with you ok
+HOWRU	wisp can you how are things thanks
+HOWRU	wisp can you how have you been wisp
+HOWRU	wisp my friend are you having a good day please
+HOWRU	wisp please how have you been
+HOWRU	wisp quick everything okay with you for me
+HOWRU	yo wisp you feeling good
+HOWRU	you doing alright
+HOWRU	you feeling good
+JOKE	can you got a joke for me please
+JOKE	can you make a joke pls
+JOKE	could you do you know a good joke buddy
+JOKE	could you do you know a good joke pls
+JOKE	could you tell me something amusing for me
+JOKE	crack a joke
+JOKE	do you know a good joke
+JOKE	entertain me with a joke
+JOKE	give me a joke
+JOKE	got a joke for me
+JOKE	got any puns
+JOKE	hey wisp can you tell me another joke if you can
+JOKE	hey wisp crack a joke please
+JOKE	hey wisp give me a joke ok
+JOKE	hit me with a joke
+JOKE	hit me with a joke wisp
+JOKE	joke time
+JOKE	make a joke
+JOKE	make me smile
+JOKE	make me smile if you can
+JOKE	pls tell me another joke pls
+JOKE	say a joke
+JOKE	tell me a funny one
+JOKE	tell me a pun
+JOKE	tell me another joke
+JOKE	tell me something amusing
+JOKE	wisp buddy entertain me with a joke
+JOKE	wisp buddy give me a joke please
+JOKE	wisp can you got any puns wisp
+JOKE	wisp can you tell me a funny one if you can
+JOKE	wisp could you got any puns for me
+JOKE	wisp could you make a joke buddy
+JOKE	wisp could you say a joke ok
+JOKE	wisp entertain me with a joke wisp
+JOKE	wisp my friend tell me a pun buddy
+JOKE	wisp please joke time for me
+JOKE	wisp tell me something amusing for me
+JOKE	yo wisp got a joke for me please
+MOBCHECK	anything alive around here
+MOBCHECK	are there any mobs
+MOBCHECK	can you what is out there please
+MOBCHECK	check for mobs
+MOBCHECK	could you show me nearby mobs ok
+MOBCHECK	count the mobs near me
+MOBCHECK	hey wisp are there any mobs buddy
+MOBCHECK	list nearby mobs
+MOBCHECK	oh wisp tell me what mobs are close
+MOBCHECK	oh wisp tell me what mobs are close for me
+MOBCHECK	oh wisp what animals are near me if you can
+MOBCHECK	ok wisp check for mobs
+MOBCHECK	ok wisp what is nearby for me
+MOBCHECK	ok wisp what monsters are nearby buddy
+MOBCHECK	pls show me nearby mobs buddy
+MOBCHECK	pls what animals are near me buddy
+MOBCHECK	scan for mobs
+MOBCHECK	show me nearby mobs
+MOBCHECK	tell me what mobs are close
+MOBCHECK	what animals are near me
+MOBCHECK	what creatures are around me
+MOBCHECK	what mobs are nearby
+MOBCHECK	what monsters are nearby
+MOBCHECK	wisp buddy what mobs are nearby if you can
+MOBCHECK	wisp buddy what monsters are nearby wisp
+MOBCHECK	wisp can you anything alive around here pls
+MOBCHECK	wisp could you anything alive around here pls
+MOBCHECK	wisp could you what creatures are around me for me
+MOBCHECK	wisp could you what is around here my dude
+MOBCHECK	wisp could you what is nearby ok
+MOBCHECK	wisp my friend what is around here
+MOBCHECK	wisp quick are there any mobs my dude
+PLAYERS	anyone else on the server
+PLAYERS	are others online
+PLAYERS	can you are others online if you can
+PLAYERS	can you who is on when you get a chance
+PLAYERS	could you which players are online if you can
+PLAYERS	could you who is logged in if you can
+PLAYERS	could you who is on the server now pls
+PLAYERS	hey wisp can you show me who is online pls
+PLAYERS	hey wisp players online when you get a chance
+PLAYERS	hey wisp quick how many people are online thanks
+PLAYERS	hey wisp quick which players are online when you get a chance
+PLAYERS	hey wisp quick who else is playing ok
+PLAYERS	hey wisp who is in the game wisp
+PLAYERS	hey wisp who is on the server now when you get a chance
+PLAYERS	how many people are online
+PLAYERS	is anyone else on
+PLAYERS	list online players
+PLAYERS	oh wisp how many people are online when you get a chance
+PLAYERS	oh wisp list online players thanks
+PLAYERS	players online
+PLAYERS	please is anyone else on when you get a chance
+PLAYERS	please list online players if you can
+PLAYERS	pls who is in the game wisp
+PLAYERS	show me who is online
+PLAYERS	which players are online
+PLAYERS	who else is playing
+PLAYERS	who is in the game
+PLAYERS	who is logged in
+PLAYERS	who is logged in my dude
+PLAYERS	who is on
+PLAYERS	who is on the server now
+PLAYERS	who is online right now
+PLAYERS	who is playing right now
+PLAYERS	wisp are others online thanks
+PLAYERS	wisp buddy is anyone else on when you get a chance
+PLAYERS	wisp buddy who is online right now when you get a chance
+PLAYERS	wisp buddy who is playing right now
+PLAYERS	wisp can you anyone else on the server thanks
+PLAYERS	wisp can you players online my dude
+PLAYERS	wisp can you who is online right now thanks
+PLAYERS	wisp my friend show me who is online when you get a chance
+PLAYERS	wisp my friend who is on if you can
+PLAYERS	wisp please anyone else on the server for me
+PLAYERS	wisp quick who else is playing buddy
+PROGRESS	can you hint at my next boss ok
+PROGRESS	could you give me a hint on the next boss when you get a chance
+PROGRESS	could you hint me on the next fight wisp
+PROGRESS	could you whats my next fight pls
+PROGRESS	give me a hint on the next boss
+PROGRESS	hey wisp what is the next boss if you can
+PROGRESS	hint at my next boss
+PROGRESS	hint me on the next fight
+PROGRESS	oh wisp what boss comes after this one ok
+PROGRESS	oh wisp what should i kill next my dude
+PROGRESS	ok wisp hint at my next boss when you get a chance
+PROGRESS	ok wisp hint me on the next fight when you get a chance
+PROGRESS	ok wisp show me my next boss
+PROGRESS	ok wisp whats next for me to fight for me
+PROGRESS	please what boss is next for me for me
+PROGRESS	please what should i kill next please
+PROGRESS	pls what boss comes after this one if you can
+PROGRESS	pls which boss should i do next ok
+PROGRESS	show me my next boss
+PROGRESS	tell me about the next boss
+PROGRESS	what boss comes after this one
+PROGRESS	what boss is next for me
+PROGRESS	what do i need to beat next
+PROGRESS	what do i need to beat next wisp
+PROGRESS	what is the next boss
+PROGRESS	what should i kill next
+PROGRESS	whats my next fight
+PROGRESS	whats next for me to fight
+PROGRESS	which boss is next
+PROGRESS	which boss is next my dude
+PROGRESS	which boss should i do next
+PROGRESS	who should i fight next
+PROGRESS	who should i fight next please
+PROGRESS	wisp buddy tell me about the next boss for me
+PROGRESS	wisp buddy what is the next boss when you get a chance
+PROGRESS	wisp buddy whats my next fight wisp
+PROGRESS	wisp can you give me a hint on the next boss ok
+PROGRESS	wisp can you which boss is next please
+PROGRESS	wisp my friend which boss should i do next pls
+PROGRESS	wisp please tell me about the next boss for me
+PROGRESS	wisp show me my next boss ok
+PROGRESS	yo wisp what do i need to beat next please
+PROGRESS	yo wisp whats next for me to fight if you can
+SILENCE	be silent
+SILENCE	can you be quiet
+SILENCE	can you give me some quiet ok
+SILENCE	can you no more talking wisp
+SILENCE	could you be silent if you can
+SILENCE	could you hush now pls
+SILENCE	could you less talking wisp
+SILENCE	dont talk
+SILENCE	give me some quiet
+SILENCE	give me some quiet thanks
+SILENCE	hey wisp can you can you be quiet thanks
+SILENCE	hey wisp dont talk
+SILENCE	hey wisp hush now if you can
+SILENCE	hush now
+SILENCE	less talking
+SILENCE	no more talking
+SILENCE	oh wisp stop the chatter please
+SILENCE	ok wisp less talking if you can
+SILENCE	please be quiet
+SILENCE	please stop talking
+SILENCE	please stop the chatter ok
+SILENCE	pls quiet please for me
+SILENCE	quiet please
+SILENCE	stop talking so much
+SILENCE	stop the chatter
+SILENCE	stop yapping
+SILENCE	wisp buddy please stop talking if you can
+SILENCE	wisp buddy stop yapping ok
+SILENCE	wisp buddy stop yapping pls
+SILENCE	wisp can you be quiet buddy
+SILENCE	wisp can you be silent please
+SILENCE	wisp can you no more talking if you can
+SILENCE	wisp can you please be quiet please
+SILENCE	wisp could you please stop talking buddy
+SILENCE	wisp could you you talk too much pls
+SILENCE	wisp dont talk thanks
+SILENCE	wisp my friend stop talking so much thanks
+SILENCE	wisp stop talking so much
+SILENCE	yo wisp please be quiet wisp
+SILENCE	you talk too much
+SORRY	apologies
+SORRY	can you i am sorry thanks
+SORRY	can you so sorry pls
+SORRY	could you i was wrong sorry wisp
+SORRY	hey wisp can you i didnt mean to be mean buddy
+SORRY	hey wisp can you so sorry if you can
+SORRY	hey wisp can you sorry i yelled my dude
+SORRY	hey wisp i am sorry for me
+SORRY	hey wisp sorry for being rude thanks
+SORRY	hey wisp sorry i snapped ok
+SORRY	i am sorry
+SORRY	i didnt mean to be mean
+SORRY	i shouldnt have said that
+SORRY	i take it back
+SORRY	i was wrong sorry
+SORRY	im sorry i said that
+SORRY	my apologies
+SORRY	oh wisp i shouldnt have said that wisp
+SORRY	ok wisp im sorry i said that please
+SORRY	pardon me
+SORRY	please apologies
+SORRY	please i didnt mean to be mean if you can
+SORRY	please im sorry i said that please
+SORRY	please sorry about the insult
+SORRY	please sorry for being rude my dude
+SORRY	so sorry
+SORRY	sorry about the insult
+SORRY	sorry for being rude
+SORRY	sorry i snapped
+SORRY	sorry i yelled
+SORRY	wisp apologies for me
+SORRY	wisp buddy pardon me for me
+SORRY	wisp can you i was wrong sorry ok
+SORRY	wisp could you i shouldnt have said that thanks
+SORRY	wisp could you sorry about the insult ok
+SORRY	wisp could you sorry i snapped for me
+SORRY	wisp pardon me thanks
+SORRY	wisp please my apologies if you can
+SORRY	wisp sorry i yelled
+SORRY	yo wisp my apologies ok
+SORT/chest	arrange the chest
+SORT/chest	arrange the chest wisp
+SORT/chest	arrange this chest
+SORT/chest	can you sort my shulker box if you can
+SORT/chest	can you sort this chest for me please
+SORT/chest	can you sort this container for me
+SORT/chest	clean this barrel
+SORT/chest	could you sort the chest next to me my dude
+SORT/chest	hey wisp can you sort my shulker box ok
+SORT/chest	hey wisp clean this barrel if you can
+SORT/chest	hey wisp organise my chest thanks
+SORT/chest	hey wisp quick clean this barrel if you can
+SORT/chest	hey wisp quick sort this chest out please
+SORT/chest	hey wisp tidy the barrel please
+SORT/chest	organise my chest
+SORT/chest	organise this barrel
+SORT/chest	organize the storage here
+SORT/chest	please sort these chests
+SORT/chest	pls sort this chest out
+SORT/chest	sort everything in this chest
+SORT/chest	sort everything in this chest my dude
+SORT/chest	sort my shulker box
+SORT/chest	sort out the chest in front of me
+SORT/chest	sort out this storage
+SORT/chest	sort that box
+SORT/chest	sort the chest next to me
+SORT/chest	sort the chest next to me when you get a chance
+SORT/chest	sort the crate
+SORT/chest	sort these chests
+SORT/chest	sort this chest for me
+SORT/chest	sort this chest out
+SORT/chest	sort this container
+SORT/chest	tidy the barrel
+SORT/chest	tidy up this storage
+SORT/chest	wisp can you sort everything in this chest thanks
+SORT/chest	wisp can you sort these chests if you can
+SORT/chest	wisp my friend arrange this chest if you can
+SORT/chest	wisp my friend organise my chest ok
+SORT/chest	wisp my friend organise this barrel for me
+SORT/chest	wisp my friend sort out the chest in front of me buddy
+SORT/chest	wisp my friend sort this chest for me
+SORT/chest	wisp my friend tidy the barrel ok
+SORT/chest	wisp please arrange the chest my dude
+SORT/chest	wisp please sort that box
+SORT/chest	wisp please sort this container when you get a chance
+SORT/chest	wisp quick sort out the chest in front of me pls
+STASH	can you get my loot into the chests my dude
+STASH	can you put these away please
+STASH	can you stash this stuff if you can
+STASH	clear my pockets into storage
+STASH	could you drop my stuff off in the chests buddy
+STASH	could you pack my stuff into chests my dude
+STASH	could you stash my haul please
+STASH	drop my stuff off in the chests
+STASH	dump all my loot
+STASH	dump all my loot for me
+STASH	get my loot into the chests
+STASH	get this stuff stored
+STASH	hey wisp can you put my materials away buddy
+STASH	hey wisp can you stash everything i dont need thanks
+STASH	hey wisp can you take all of this and store it my dude
+STASH	hey wisp drop my stuff off in the chests when you get a chance
+STASH	hey wisp quick put my materials away
+STASH	move my inventory to the chests
+STASH	oh wisp stash my supplies if you can
+STASH	ok wisp put my haul away buddy
+STASH	ok wisp stash my haul buddy
+STASH	pack my stuff into chests
+STASH	please stash this stuff ok
+STASH	please store my items
+STASH	pls get my loot into the chests buddy
+STASH	pls stash my ore pls
+STASH	pls store all my loot my dude
+STASH	pls store my gear wisp
+STASH	put away my materials
+STASH	put my blocks away
+STASH	put my haul away
+STASH	put my materials away
+STASH	put my things in storage
+STASH	put these away
+STASH	put these away buddy
+STASH	stash everything i dont need
+STASH	stash my haul
+STASH	stash my ore
+STASH	stash my supplies
+STASH	stash my supplies ok
+STASH	stash this stuff
+STASH	store all my loot
+STASH	store my gear
+STASH	store my ores
+STASH	store what i dont need
+STASH	stow my things
+STASH	take all of this and store it
+STASH	take all of this and store it wisp
+STASH	wisp buddy pack my stuff into chests for me
+STASH	wisp can you put away my materials please
+STASH	wisp could you move my inventory to the chests ok
+STASH	wisp could you move my inventory to the chests wisp
+STASH	wisp could you please store my items when you get a chance
+STASH	wisp could you put my things in storage buddy
+STASH	wisp could you store what i dont need when you get a chance
+STASH	wisp dump all my loot ok
+STASH	wisp get this stuff stored
+STASH	wisp my friend stash everything i dont need wisp
+STASH	wisp my friend stash my ore pls
+STASH	wisp please put my things in storage thanks
+STASH	wisp please store my gear pls
+STASH	wisp please store my ores pls
+STASH	wisp put my blocks away for me
+STASH	wisp put my haul away buddy
+STASH	wisp quick get this stuff stored if you can
+STASH	wisp quick put my blocks away thanks
+STASH	wisp store all my loot buddy
+STASH	yo wisp clear my pockets into storage if you can
+STASH	yo wisp clear my pockets into storage please
+STASH	yo wisp put away my materials when you get a chance
+STASH	yo wisp store what i dont need if you can
+STASH	yo wisp stow my things please
+STAY	can you dont go anywhere if you can
+STAY	can you dont go anywhere pls
+STAY	can you stay where you are please
+STAY	could you stay around
+STAY	dont follow me
+STAY	dont follow me for me
+STAY	dont go anywhere
+STAY	hey wisp can you stay around my dude
+STAY	hey wisp dont follow me my dude
+STAY	hey wisp stay in place wisp
+STAY	hey wisp wait right here please
+STAY	hold position
+STAY	hover here
+STAY	just wait here
+STAY	just wait here wisp
+STAY	oh wisp hover here ok
+STAY	ok wisp hold position please
+STAY	ok wisp wait a sec here pls
+STAY	please stay here for now
+STAY	stay and wait
+STAY	stay around
+STAY	stay behind
+STAY	stay here for now
+STAY	stay here for now buddy
+STAY	stay in place
+STAY	stay put for a moment
+STAY	stay where you are
+STAY	stay where you are ok
+STAY	wait a sec here
+STAY	wait right here
+STAY	wait there
+STAY	wisp can you stay and wait pls
+STAY	wisp can you stay behind wisp
+STAY	wisp my friend hover here pls
+STAY	wisp my friend stay in place wisp
+STAY	wisp my friend stay put for a moment buddy
+STAY	wisp please stay behind when you get a chance
+STAY	wisp please wait there ok
+STAY	wisp stay and wait my dude
+STAY	wisp wait a sec here ok
+STAY	wisp wait right here when you get a chance
+STAY	yo wisp hold position pls
+STOP	cancel
+STOP	could you freeze please
+STOP	freeze
+STOP	halt that
+STOP	hey wisp can you freeze wisp
+STOP	hold it
+STOP	knock it off
+STOP	never mind stop
+STOP	oh wisp knock it off please
+STOP	ok wisp stop that now my dude
+STOP	pls cancel my dude
+STOP	pls quit it please
+STOP	pls stop right there my dude
+STOP	quit it
+STOP	stand down
+STOP	stop doing that
+STOP	stop everything
+STOP	stop right there
+STOP	stop that now
+STOP	stop what you are doing
+STOP	that is enough
+STOP	wisp buddy halt that if you can
+STOP	wisp buddy quit it if you can
+STOP	wisp buddy stop doing that ok
+STOP	wisp buddy stop what you are doing my dude
+STOP	wisp can you stop right there
+STOP	wisp can you that is enough please
+STOP	wisp could you never mind stop wisp
+STOP	wisp my friend stand down ok
+STOP	wisp my friend stop what you are doing my dude
+STOP	wisp please halt that my dude
+STOP	wisp please hold it pls
+STOP	wisp please stand down wisp
+STOP	wisp please stop everything wisp
+STOP	wisp please stop that now please
+STOP	yo wisp hold it wisp
+STOP	yo wisp never mind stop buddy
+STOP	yo wisp that is enough buddy
+THANKS	appreciate you
+THANKS	big thanks
+THANKS	could you thanks a bunch ok
+THANKS	could you thanks pal buddy
+THANKS	hey wisp thank you kindly for me
+THANKS	hey wisp thanks buddy
+THANKS	hey wisp thanks for that for me
+THANKS	many thanks
+THANKS	many thanks ok
+THANKS	oh wisp thanks a bunch
+THANKS	oh wisp thanks for that my dude
+THANKS	oh wisp thanks so much thanks
+THANKS	ok wisp thanks again
+THANKS	please thanks pal for me
+THANKS	pls thanks a ton
+THANKS	thank you kindly
+THANKS	thank you so much for that
+THANKS	thank you very much
+THANKS	thanks a bunch
+THANKS	thanks a ton
+THANKS	thanks a ton wisp
+THANKS	thanks again
+THANKS	thanks buddy
+THANKS	thanks for that
+THANKS	thanks for your help
+THANKS	thanks mate
+THANKS	thanks pal
+THANKS	thanks so much
+THANKS	wisp appreciate you
+THANKS	wisp buddy thank you so much for that ok
+THANKS	wisp buddy thanks so much wisp
+THANKS	wisp can you thank you kindly please
+THANKS	wisp can you thanks again
+THANKS	wisp could you thanks for your help
+THANKS	wisp my friend thanks buddy for me
+THANKS	wisp my friend thanks for your help my dude
+THANKS	wisp please big thanks please
+THANKS	wisp please thank you very much
+THANKS	wisp thank you so much for that thanks
+THANKS	yo wisp big thanks
+THREATS	am i safe here
+THREATS	any danger
+THREATS	anything dangerous around
+THREATS	anything scary around me
+THREATS	are enemies close
+THREATS	are monsters nearby
+THREATS	are monsters nearby thanks
+THREATS	are there any threats
+THREATS	are there hostile mobs close
+THREATS	can you anything dangerous around buddy
+THREATS	could you any danger buddy
+THREATS	could you is it dangerous here pls
+THREATS	do i need to worry
+THREATS	hey wisp are enemies close if you can
+THREATS	is anything hostile nearby
+THREATS	is it dangerous here
+THREATS	is it safe nearby
+THREATS	is the area safe
+THREATS	is there danger nearby
+THREATS	ok wisp am i safe here ok
+THREATS	ok wisp are monsters nearby thanks
+THREATS	please are there any threats please
+THREATS	pls any danger buddy
+THREATS	pls anything scary around me ok
+THREATS	pls are there any threats ok
+THREATS	watch for danger
+THREATS	wisp are there hostile mobs close wisp
+THREATS	wisp buddy are there hostile mobs close wisp
+THREATS	wisp buddy is the area safe ok
+THREATS	wisp can you do i need to worry ok
+THREATS	wisp can you is there danger nearby wisp
+THREATS	wisp could you are enemies close wisp
+THREATS	wisp is anything hostile nearby pls
+THREATS	wisp my friend anything dangerous around wisp
+THREATS	wisp please anything scary around me ok
+THREATS	wisp please is it safe nearby wisp
+THREATS	yo wisp is anything hostile nearby thanks
+THREATS	yo wisp watch for danger
+TIME	can you is it daytime ok
+TIME	can you when will it be night if you can
+TIME	could you is it nighttime for me
+TIME	could you what time is it in game wisp
+TIME	hey wisp can you will it be dark soon wisp
+TIME	hey wisp quick will it be dark soon please
+TIME	how long until dawn
+TIME	how long until nightfall
+TIME	how long until nightfall for me
+TIME	how long until the sun comes up
+TIME	how much daylight is left
+TIME	is it day
+TIME	is it daytime
+TIME	is it nighttime
+TIME	is the sun going down soon
+TIME	ok wisp is it daytime pls
+TIME	please how much daylight is left ok
+TIME	please is it day if you can
+TIME	pls how much daylight is left please
+TIME	time check
+TIME	what is the time right now
+TIME	what part of the day is it
+TIME	what time is it in game
+TIME	when does the night end
+TIME	when will it be night
+TIME	will it be dark soon
+TIME	wisp buddy is the sun going down soon for me
+TIME	wisp can you what is the time right now ok
+TIME	wisp could you is the sun going down soon
+TIME	wisp how long until dawn ok
+TIME	wisp please when does the night end wisp
+TIME	yo wisp how long until the sun comes up ok
+UNDO	can you revert what you did please
+UNDO	could you undo the last action please
+UNDO	give back my items
+UNDO	go back to how it was
+UNDO	hey wisp can you give back my items ok
+UNDO	hey wisp can you reverse that ok
+UNDO	hey wisp can you take it back wisp
+UNDO	hey wisp can you undo that please wisp
+UNDO	hey wisp return my items please
+UNDO	oh wisp return my items thanks
+UNDO	oh wisp undo the stash if you can
+UNDO	ok wisp revert what you did when you get a chance
+UNDO	please undo the last sort please
+UNDO	pls undo my last request pls
+UNDO	pls undo my last request wisp
+UNDO	put it all back where it was
+UNDO	put my stuff back please
+UNDO	restore my inventory
+UNDO	return my items
+UNDO	reverse that
+UNDO	reverse that ok
+UNDO	revert what you did
+UNDO	take it back
+UNDO	undo my last request
+UNDO	undo that please
+UNDO	undo the last action
+UNDO	undo the last sort
+UNDO	undo the stash
+UNDO	undo what you did
+UNDO	wisp buddy undo what you did pls
+UNDO	wisp can you put it all back where it was please
+UNDO	wisp can you undo the last action when you get a chance
+UNDO	wisp could you put my stuff back please buddy
+UNDO	wisp could you undo the stash please
+UNDO	wisp go back to how it was if you can
+UNDO	wisp please undo that please ok
+UNDO	wisp please undo the last sort
+UNDO	wisp put it all back where it was pls
+UNDO	wisp quick go back to how it was wisp
+UNDO	wisp quick restore my inventory my dude
+UNDO	wisp restore my inventory for me
+UNDO	yo wisp give back my items when you get a chance
+UNDO	yo wisp take it back my dude
+WEATHER	can you is it a clear day buddy
+WEATHER	check the weather
+WEATHER	could you check the weather please
+WEATHER	could you when will the rain stop pls
+WEATHER	do we have rain
+WEATHER	hey wisp can you check the weather ok
+WEATHER	hey wisp can you is the sky clear please
+WEATHER	hey wisp can you weather report for me
+WEATHER	hey wisp is it raining right now
+WEATHER	hey wisp quick is a thunderstorm coming when you get a chance
+WEATHER	hey wisp quick is it a clear day
+WEATHER	how is the weather outside
+WEATHER	is a thunderstorm coming
+WEATHER	is it a clear day
+WEATHER	is it going to storm
+WEATHER	is it raining right now
+WEATHER	is it sunny
+WEATHER	is the sky clear
+WEATHER	is the weather clear
+WEATHER	is there a thunderstorm
+WEATHER	oh wisp will the rain stop please
+WEATHER	please is a thunderstorm coming pls
+WEATHER	pls is the weather clear
+WEATHER	weather report
+WEATHER	whats the weather doing
+WEATHER	when will the rain stop
+WEATHER	will the rain stop
+WEATHER	wisp can you is there a thunderstorm pls
+WEATHER	wisp could you is there a thunderstorm buddy
+WEATHER	wisp do we have rain please
+WEATHER	wisp is the sky clear
+WEATHER	wisp my friend how is the weather outside pls
+WEATHER	wisp my friend is it sunny ok
+WEATHER	wisp please is it going to storm ok
+WEATHER	wisp weather report please
+WHEREAMI	can you where am i right now thanks
+WHEREAMI	can you which way am i facing if you can
+WHEREAMI	could you tell me where i am ok
+WHEREAMI	could you what are my current coordinates thanks
+WHEREAMI	give me my coordinates
+WHEREAMI	hey wisp can you what are my current coordinates please
+WHEREAMI	hey wisp can you what are the coordinates here pls
+WHEREAMI	hey wisp can you what is my current location wisp
+WHEREAMI	hey wisp can you where exactly am i if you can
+WHEREAMI	hey wisp quick what is my x y z please
+WHEREAMI	hey wisp what biome am i standing in pls
+WHEREAMI	oh wisp what are my xyz if you can
+WHEREAMI	oh wisp what world am i in wisp
+WHEREAMI	ok wisp what dimension is this
+WHEREAMI	pls what is my current location buddy
+WHEREAMI	tell me my coords
+WHEREAMI	tell me my coords for me
+WHEREAMI	tell me where i am
+WHEREAMI	what are my current coordinates
+WHEREAMI	what are my xyz
+WHEREAMI	what are the coordinates here
+WHEREAMI	what biome am i standing in
+WHEREAMI	what dimension is this
+WHEREAMI	what dimension is this for me
+WHEREAMI	what is my current location
+WHEREAMI	what is my x y z
+WHEREAMI	what world am i in
+WHEREAMI	where am i right now
+WHEREAMI	where exactly am i
+WHEREAMI	which biome is this
+WHEREAMI	which way am i facing
+WHEREAMI	wisp buddy what are my xyz my dude
+WHEREAMI	wisp buddy what world am i in for me
+WHEREAMI	wisp buddy where exactly am i pls
+WHEREAMI	wisp can you give me my coordinates if you can
+WHEREAMI	wisp can you tell me my coords wisp
+WHEREAMI	wisp can you what biome am i standing in if you can
+WHEREAMI	wisp can you where am i right now thanks
+WHEREAMI	wisp could you which biome is this please
+WHEREAMI	wisp tell me where i am thanks
+WHEREAMI	wisp what is my x y z ok
+WHO	are you a robot
+WHO	are you real
+WHO	could you who built you
+WHO	give me your name
+WHO	hey wisp can you what is your name again please
+WHO	hey wisp give me your name for me
+WHO	hey wisp who are you exactly for me
+WHO	oh wisp what do i call you buddy
+WHO	ok wisp what even are you please
+WHO	ok wisp what kind of creature are you wisp
+WHO	pls are you a robot pls
+WHO	tell me who you are
+WHO	what are you called
+WHO	what are you called buddy
+WHO	what are you supposed to be
+WHO	what are you supposed to be wisp
+WHO	what do i call you
+WHO	what even are you
+WHO	what is your name again
+WHO	what kind of creature are you
+WHO	who am i talking to
+WHO	who are you exactly
+WHO	who built you
+WHO	wisp are you real please
+WHO	wisp buddy are you real ok
+WHO	wisp buddy who built you pls
+WHO	wisp can you give me your name if you can
+WHO	wisp can you what are you supposed to be for me
+WHO	wisp could you are you a robot if you can
+WHO	wisp could you what even are you if you can
+WHO	wisp my friend what do i call you buddy
+WHO	wisp my friend who are you exactly for me
+WHO	wisp please what kind of creature are you buddy
+WHO	yo wisp what is your name again
+MOBCHECK	wisp where is the nearest miniboss near me
+MOBCHECK	where is the closest miniboss
+MOBCHECK	find the nearest miniboss
+MOBCHECK	scan for minibosses
+MOBCHECK	nearest miniboss
+MOBCHECK	any minibosses nearby
+MOBCHECK	where is the nearest boss near me
+MOBCHECK	where are the minibosses
+MOBCHECK	where are the nearest minibosses
+MOBCHECK	where are the bosses
+MOBCHECK	how many minibosses are near me
+MOBCHECK	what modded minibosses are near
+MOBCHECK	any elites around
+MOBCHECK	nearest elites
+MOBCHECK	any modded bosses nearby
+BOSSCOUNT	which minibosses are left
+BOSSCOUNT	what minibosses have i killed
+BOSSCOUNT	how many minibosses have i killed
+BOSSCOUNT	which minibosses have i beaten
+BOSSCOUNT	how many minibosses are left
+BOSSCOUNT	list the minibosses i killed
+BOSSCOUNT	how many minibosses have we beaten
+BOSSCOUNT	how many minibosses have we killed
+BOSSCOUNT	which minibosses have we killed
+BOSSCOUNT	what minibosses have we beaten
+BOSSCOUNT	how many mini bosses have we beaten
+BOSSCOUNT	how many bosses have we beaten
+BOSSCOUNT	which bosses have we killed
+BOSSCOUNT	how many minibosses have i defeated
+HOWRU	whayts up
+HOWRU	whatys up
+COLOR	i lik eyou red
+BOSSCOUNT	what bosses have we fought
+BOSSCOUNT	which bosses have we slain
+BOSSCOUNT	what minibosses have we fought
+BOSSCOUNT	which minibosses have we killed
+MORE	can you list them
+MORE	list them all
+MORE	list them all then
+MORE	name them
+MORE	which ones
+MORE	which ones are left
+MORE	the rest
+MORE	the full list
+MORE	what are they
+
+# battle mode through slips (canon in WispBattleTalk is applied by the caller; these are the canonical-after-fix readings)
+
+# battle mode through slips
+BATTLE	wisp battel mode
+BATTLE	wisp bottle mode
+BATTLE	wisp battle moad off
+BATTLE	wisp batlemode
+BATTLE	wisp paddle mood
+BATTLE	wisp bttle mode on
+BATTLE	wisp gaurd mode
+BATTLE	wisp escourt mode
+BATTLE	wisp turn off battel mode
+BATTLE	wisp ready for batle
+BATTLE	wisp fight mode
+BATTLE	wisp war mode
+BATTLE	wisp are we in battle mode
+BATTLE	wisp activate battle mode
+BATTLE	battlemoad off
+BATTLE	combat moed on
+BATTLE	wisp battle mode of
+
+# a bare sort is the inventory sort
+SORT/inventory	wisp sort
+SORT/inventory	sort
+SORT/inventory	wisp sort please
+SORT/inventory	wisp sorting
+SORT/inventory	wisp sort up

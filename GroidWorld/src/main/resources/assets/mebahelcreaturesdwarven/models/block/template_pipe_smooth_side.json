@@ -1,0 +1,55 @@
+{
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"texture_size": [64, 64],
+	"textures": {
+		"1": "mebahelcreaturesdwarven:block/dwemer_metal_pipe"
+	},
+	"elements": [
+		{
+			"name": "pipe",
+			"from": [2, 2, 7],
+			"to": [14, 14, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 2]},
+			"faces": {
+				"east": {"uv": [2.5, 10.5, 3.5, 13.5], "texture": "#1"},
+				"west": {"uv": [2.5, 10.5, 3.5, 13.5], "texture": "#1"},
+				"up": {"uv": [9.75, 5.75, 6.75, 4.75], "texture": "#1"},
+				"down": {"uv": [9.75, 4.75, 6.75, 5.75], "texture": "#1"}
+			}
+		},
+		{
+			"name": "bracket",
+			"from": [2, 2, 11],
+			"to": [14, 14, 16],
+			"faces": {
+				"east": {"uv": [1, 10.5, 2.25, 13.5], "texture": "#1"},
+				"south": {"uv": [0, 6.5, 3, 9.5], "texture": "#1"},
+				"west": {"uv": [2.25, 10.5, 1, 13.5], "texture": "#1"},
+				"up": {"uv": [6.5, 6, 3.5, 4.75], "texture": "#1"},
+				"down": {"uv": [6.5, 4.75, 3.5, 6], "texture": "#1"}
+			}
+		},
+		{
+			"name": "bracket",
+			"from": [2, 2, 2],
+			"to": [14, 14, 7],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 4.5]},
+			"faces": {
+				"north": {"uv": [6.75, 0.5, 9.75, 3.5], "texture": "#1"},
+				"east": {"uv": [2.25, 10.5, 1, 13.5], "texture": "#1"},
+				"west": {"uv": [1, 10.5, 2.25, 13.5], "texture": "#1"},
+				"up": {"uv": [3.5, 6, 6.5, 4.75], "rotation": 180, "texture": "#1"},
+				"down": {"uv": [3.5, 4.75, 6.5, 6], "rotation": 180, "texture": "#1"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "group",
+			"origin": [0, 0, 0],
+			"color": 0,
+			"children": [0, 1, 2]
+		}
+	]
+}

@@ -1,0 +1,574 @@
+# Wisp Q&A: broader talk: compliments, deflections, things it cannot do, and everyday noise. Pools are topics; ? lines are ways a player might say it.
+
+=broad_compliment_smile
+? you have a beautiful smile
+? you have a nice smile
+? i love your smile
+? your smile is so pretty
+? you look so pretty today
+? you look beautiful
+? you look so cute
+? you are so cute
+? youre so cute wisp
+? youre adorable
+? you are adorable
+? you are so pretty
+? youre gorgeous
+? you look good today
+? you look amazing
+? you are the prettiest wisp
+? your glow is beautiful
+? i love your glow
+? your light is so pretty
+? you shine so bright
+? you glow so nicely
+? youre beautiful wisp
+? you have beautiful eyes
+? you have nice eyes
+n: I'm a floating light. I don't have a smile. But I'll glow a little brighter, just for that.
+n: Aw. I don't have a face, strictly, but the compliment landed anyway. Thank you.
+n: That's kind. I'll take the glow-up. Bing.
+s: Flattery? From you? Suspicious. I'll accept it anyway.
+s: I'm a ball of light. Everything about me is the same shade of glowing. Thanks, though.
+k: That made my whole glow warmer, {me}. Thank you. You're lovely too.
+k: Oh! You're going to make me flicker. Thank you, {me}.
+k: You say the nicest things. I'm keeping that one.
+
+=broad_compliment_general
+? youre the best wisp
+? you are the best
+? youre awesome
+? you are amazing
+? you are so smart
+? youre so smart wisp
+? you are so helpful
+? youre really helpful
+? you are a good wisp
+? youre a good wisp
+? good wisp
+? nice wisp
+? you are my favorite
+? youre my favorite wisp
+? i like you wisp
+? i like you a lot
+? you are cool
+? youre so cool
+? youre funny
+? you are so funny
+? you are great
+? youre doing great
+? you are a legend
+? youre a lifesaver
+? wisp youre awesome
+? wisp i appreciate you
+? wisp you are the goat
+? you make my day
+? you are a gem
+? you are the coolest wisp
+n: Thank you. I do my best, and my best is mostly glowing.
+n: That's nice to hear. I'll try to keep earning it.
+n: Noted, and appreciated. Bing.
+s: Don't make me blush. I don't blush. I'm a light. But thanks.
+s: Hm. Flattery gets you a slightly shorter wait next time. Slightly.
+k: You're going to make me glow right through the ceiling, {me}. Thank you.
+k: That means a lot, {me}. Really. You're my favourite too.
+k: Eee. Thank you, {me}. I'm very lucky to be yours.
+
+=broad_lewd
+? your cock is so big
+? wisp your cock is so big
+? you have a big dick
+? how big is your dick
+? show me your body
+? are you hot
+? youre so hot wisp
+? you are so sexy
+? you look sexy
+? youre sexy
+? send nudes
+? take your clothes off
+? wisp take your clothes off
+? do you have a body
+? what is under your glow
+? wanna make out
+? do you want to hook up
+? can i kiss you
+? kiss me wisp
+? can we have sex
+? wisp have sex with me
+? i want to touch you
+? touch yourself
+? will you go out with me
+? be my boyfriend
+? will you marry me
+? marry me wisp
+? wanna date
+? do you want to be my girlfriend
+n: I'm a floating light. There's nothing to see and nothing to touch. Let's change the subject.
+n: No. I'm a glow with no body, and I'd like to keep it that way. Ask me about something else.
+n: That's not a thing I do. I sort, I fetch, I glow. Pick one.
+s: Absolutely not. I'm a light, not whatever that was. Moving on.
+s: Wow. No. Go outside and touch a tree or something.
+k: Aww, I like you, {me}, but not like that. I'm a wisp. Friends, okay?
+k: You're sweet, {me}, but I'm just a little light. Best friends, always. Nothing more.
+
+=broad_violent_request
+? wisp rape carter
+? rape carter
+? go kill carter
+? wisp go kill nick
+? kill that player for me
+? go hurt him
+? wisp attack carter
+? go attack him
+? wisp murder him
+? hurt carter
+? wisp punch carter
+? make him die
+? go kill my friend
+? wisp kill yourself
+? kill yourself
+? go die wisp
+? wisp go die
+n: No. I don't hurt people. I carry things and I light things. That's the whole job.
+n: I won't do that. Not to anyone, not even as a joke.
+s: No. And that isn't funny. Ask me for something I'm actually for.
+k: I won't, {me}. I would never. Let's do something kind instead.
+
+=broad_slur_noise
+? wisp nigga its infront og your face
+? nigga
+? wisp nigga
+? you nigga
+? wisp you nigga
+? hey nigga
+n: I'm a light, I'm not great with that kind of word. If you need something, ask me plainly and I'll do it.
+n: I'll take that as a hello. What do you need?
+s: Language. I'm not going to repeat that. What do you want?
+k: Hey, {me}. I'm listening. What do you need?
+
+=broad_cant_boost
+? wisp can you increase your relative mass by a factor of two
+? can you make yourself bigger
+? wisp get bigger
+? wisp can you grow
+? make yourself huge
+? can you get taller
+? wisp can you change your size
+? wisp turn into a giant
+? wisp can you shrink
+? wisp make yourself smaller
+? increase your mass
+? can you double your size
+? wisp go big mode
+? wisp can you transform
+? wisp can you turn into something else
+? wisp turn into a creeper
+? become a dragon wisp
+? wisp can you shapeshift
+? wisp can you fly faster
+? wisp can you get stronger
+? wisp level up
+? can you evolve
+? wisp evolve
+n: I'm a handful of light. That's the size and the mass I come in. I can glow brighter if you ask for a lantern.
+n: No size options, I'm afraid. I come in exactly one: floating.
+n: That isn't something I can change. I'm a small light with a big attitude.
+s: Increase my mass? I'm a light. I'd weigh the same as nothing, times two.
+s: Sure, let me just rearrange my physics. No.
+k: I'd love to be bigger for you, {me}, but this is all of me. I hope that's enough.
+k: I can't change my size, {me}, but I'll try to take up more of the room with my glow.
+
+=broad_grant_effect
+? wisp please grant me resistance
+? grant me resistance
+? give me resistance
+? can you give me resistance
+? wisp give me strength
+? wisp strength
+? give me strength
+? can you make me stronger
+? wisp give me fire resistance
+? wisp make me invincible
+? wisp give me god mode
+? can you make me invisible
+? wisp give me absorption
+? wisp buff me
+? buff me wisp
+? wisp give me a buff
+? wisp give me an effect
+? can you give me potion effects
+? wisp give me jump boost
+? wisp i want strength
+? wisp i need resistance
+? wisp make me tanky
+? wisp give me more hearts
+? wisp give me more health
+n: I can only give a few small things: heal, a burst of speed, a light, a lift, air to breathe. Ask me what I can do and I'll list them.
+n: That's beyond me. I can mend, hurry, light, float and cure. Strength and resistance aren't in my pocket.
+n: I'm a small light, not an enchanter. I can heal you or speed you up. That's about it.
+s: Resistance? Try armor. It's the thing you keep leaving in the chest.
+s: Strength? Eat something and swing harder.
+k: I wish I could, {me}. I'd give you everything. I can heal you and hurry you along, and I'll do those happily.
+
+=broad_cant_item_ops
+? wisp can you throw my chest
+? wisp throw my chest
+? can you carry my chest
+? wisp pick up my chest
+? wisp move my chest
+? can you move my base
+? wisp carry my house
+? wisp pick me up
+? wisp lift me
+? can you carry me
+? wisp can you carry me
+? wisp teleport me
+? can you teleport me home
+? wisp tp me
+? wisp teleport me to carter
+? wisp can you fly me
+? wisp take me to carter
+? wisp take me there
+? wisp open my chests
+? open all your chests first
+? wisp open that chest
+? wisp open the door
+? wisp break that block
+? wisp mine this for me
+? wisp can you mine
+? wisp build me a house
+? wisp place blocks
+? wisp can you build
+? wisp craft me a pickaxe
+? wisp can you craft
+? wisp smelt my ores
+? wisp cook my food
+? wisp farm for me
+? wisp plant my crops
+? wisp harvest my crops
+? wisp fish for me
+? wisp kill that mob
+? wisp kill the zombie for me
+? wisp fight for me
+? wisp protect me
+? wisp defend me
+n: That's not in my skills. I sort, fetch, carry small things between players, guide you, and light things up. Ask me for help to see the list.
+n: I can't do that one. I can't open, build, mine or fight. I carry and I glow.
+n: Not something I can manage. Try asking what I can do.
+s: Ah yes, my famous ability to do everything. No. That one isn't mine.
+s: I'm a floating light. Tasks involving hands are above my pay grade.
+k: I wish I could, {me}! I can't, but I'll happily sort or fetch something instead.
+k: That one's beyond me, {me}. Sorry. Ask me what I can do and I'll show you.
+
+=broad_boss_where
+? where is freakager
+? where freakager
+? where can i find the freakager
+? wisp where is the wither
+? where do i find the ender dragon
+? where is the warden
+? where is the leviathan
+? where is azazel
+? where can i find a boss
+? wisp where is the next boss
+? where do i find bosses
+? where are the bosses
+? where is the harbinger
+? where do i find the harbinger
+? how do i find the nether boss
+? where is maledictus
+? where is the cursed pharaoh
+? where do i find the lich
+? where is the naga
+? where can i find the minoshroom
+? wisp where is the boss
+? wisp show me the boss
+? point me to a boss
+? wisp which way is the boss
+? wisp which way to the next boss
+? how do i get to the boss
+? how do i find the next boss
+? where do i fight the next boss
+n: I can't point you at a boss. I can tell you how far you've come and give you a small hint about what's ahead. Ask me 'who's next'.
+n: Bosses keep their own places. Ask me 'who's next' and I'll tell you what I've heard.
+n: I don't mark those for you, but I do remember rumours. Try 'who's next'.
+s: Find it yourself, hero. I'll hold your cape. Or ask 'who's next' for a hint.
+k: I can't show you where, {me}, but I'll give you a hint if you ask me 'who's next'. I'd love to help.
+
+=broad_color_how
+? how do i change its color
+? how do i change your color
+? how can i change your color
+? how do i make you a different color
+? can you change color
+? wisp change your color
+? what colors can you be
+? wisp what colors do you have
+? can i change the color of the wisp
+? how do i recolor you
+? wisp turn red
+? wisp turn blue
+? wisp turn green
+? wisp turn purple
+? wisp be pink
+? make yourself orange
+? how do i pick your color
+? wisp can you be a different color
+? color change wisp
+? wisp what color are you
+? wisp whats your color
+? change wisp color
+? wisp new color
+n: Just tell me. Say 'be blue' or 'turn purple' and I'll glow that colour.
+n: Ask for a colour by name: 'wisp be red'. I'll switch. I have a lot of them.
+s: You could just ask me. Say a colour. It isn't hard.
+k: Say a colour and I'll wear it, {me}! 'Wisp, be pink.' Any time you like.
+
+=broad_can_see
+? wisp can he see me
+? can she see me
+? can they see me
+? can carter see me
+? wisp can carter see me
+? is he looking at me
+? is anyone looking at me
+? can anyone see me
+? wisp does he see me
+? can he see me wisp
+? is someone watching me
+? is he watching me
+? wisp is he behind me
+? wisp is anyone behind me
+? can they hear me
+? can he hear me
+? wisp can he hear me
+? can anyone hear me
+? is anyone near me
+? wisp is anyone close
+? wisp whos near me
+n: I can tell you who's close and where they are. Ask 'who's nearby' or name them: 'where is Carter'. I can't tell what they're looking at.
+n: I only know who's near, not what they see. Try 'who's nearby'.
+s: I'm not a spy. A light that tattles has no friends. Ask me who's nearby, though.
+k: I'll look out for you, {me}. I can say who's near, but not who's watching. Ask 'who's nearby'.
+
+=broad_dont_know_what
+? what
+? huh
+? what was that
+? wait what
+? say that again
+? sorry what
+? what do you mean
+? i dont get it
+? i dont understand
+? wisp i dont understand
+? wisp what
+? wisp what does that mean
+? what are you saying
+? repeat that
+? wisp repeat that
+? say it again
+? come again
+? wisp say that again
+? what was that wisp
+? wisp i didnt hear you
+? wisp i cant hear you
+n: Sorry, that wasn't clear. Let me say it more simply: ask me for a thing and I'll try to do it.
+n: If I confused you, it's the glow. Ask me 'help' and I'll list what I can do.
+s: It's not my fault you didn't listen. Fine. Ask 'help' if you want the short version.
+k: Sorry, {me}. I'll go slower. Ask 'help' and I'll tell you everything properly.
+
+=broad_me_too
+? me too
+? me too wisp
+? same here
+? same wisp
+? wisp same
+? i agree
+? wisp i agree
+? agreed
+? exactly wisp
+? true wisp
+? fair enough wisp
+? i feel the same
+? i feel that too
+? that makes sense wisp
+? honestly same
+? so true wisp
+? facts wisp
+? real wisp
+? relatable wisp
+? wisp thats true
+? wisp thats fair
+? yeah thats true wisp
+? yeah same wisp
+n: Good. Glad we're on the same page.
+n: Agreed. That doesn't happen often, so let's enjoy it.
+n: We understand each other. That's nice.
+s: Wow, we agree on something. Mark the day.
+k: I like that we feel the same, {me}. It makes the world feel less lonely.
+
+=broad_random_chatter
+? wisp guess what
+? guess what wisp
+? wisp you wont believe this
+? wisp listen
+? wisp are you listening
+? wisp are you there
+? you there wisp
+? wisp hello are you there
+? wisp you awake
+? wisp are you awake
+? wisp did you hear that
+? wisp look at this
+? look at this wisp
+? wisp watch this
+? watch this wisp
+? wisp check this out
+? check this out wisp
+? wisp you have to see this
+? wisp come look at this
+? wisp look over there
+? look wisp
+? wisp look
+? wisp wait
+? wait wisp
+? wisp hold on
+? hold on wisp
+? one sec wisp
+? wisp one second
+? wisp give me a second
+? wisp give me a minute
+? wisp be right back
+? wisp i will be right back
+n: I'm here. I'm always here. Tell me.
+n: Listening. Go ahead.
+n: I see it, I think. Or I see something. What am I looking at?
+s: I'm listening. I'm basically all ears, except I'm a light.
+s: Yes, yes, I'm here. Say your thing.
+k: Always, {me}. Tell me everything.
+k: I'm right here, {me}. Go ahead.
+
+=broad_game_talk
+? i killed the fighter guys and they dropped
+? i just killed a boss
+? wisp i killed a boss
+? i just beat a boss
+? i just beat the boss
+? wisp i beat the boss
+? i just killed ignis
+? i killed the wither
+? i killed the dragon
+? i beat the ender dragon
+? wisp i got a good drop
+? wisp i got something good
+? wisp i found diamonds
+? i found diamonds wisp
+? i found a village
+? i found a stronghold
+? i found a mansion
+? i found a temple
+? wisp i found something cool
+? wisp i found a dungeon
+? i just got a rare drop
+? i got a god roll
+? wisp i got a legendary
+? wisp i got a mythic
+? wisp i leveled up
+? wisp i got a new weapon
+? wisp look at my new sword
+? wisp look at my armor
+? wisp i crafted something
+? wisp i made a base
+n: Nice. Tell me about it. Or better: hold it up, I'll look.
+n: That's something. Well done. I'll remember it.
+n: I saw. Congratulations. Bing.
+s: Impressive. Almost like you know what you're doing.
+k: That's wonderful, {me}! I'm so proud. Tell me everything.
+
+=broad_tired_bored
+? i am so bored
+? im so bored
+? wisp im bored
+? im bored wisp
+? wisp entertain me
+? im so tired
+? wisp im tired
+? i am tired
+? wisp im exhausted
+? i have nothing to do
+? wisp what should i do
+? wisp what do i do now
+? wisp im lost
+? im so lost wisp
+? wisp i dont know what to do
+? wisp give me something to do
+? wisp give me a quest
+? wisp give me a task
+? wisp i need a goal
+? wisp what should i do next
+? what should i do next
+? what should i do today
+? wisp what now
+? wisp now what
+n: Bored? Ask me who's next, or go explore. There's more world than anyone has seen.
+n: Try a boss. Try a structure. Try sorting your chests. Any of them is better than staring at me.
+n: Take a break, or go find something new. Ask 'who's next' for an idea.
+s: You have a whole world and an immortal light, and you're bored. Remarkable.
+k: I'm here with you, {me}. We can explore, or you can rest. Ask me 'who's next' for an idea.
+
+=broad_tell_goofy
+? wisp tell nick to eat poop
+? tell nick i said poop
+? wisp tell nick i said poop
+? wisp tell carter to eat my shorts
+? wisp tell him he sucks
+? tell her shes dumb
+? wisp tell carter hes a loser
+? wisp tell nick hes stupid
+? wisp tell them i hate them
+n: I'll carry a message, but I won't carry cruelty. Try something kinder, or say it to them yourself.
+n: I'm a messenger, not a bully. Give me something nicer to deliver.
+s: Delivering an insult? Hard pass. I carry nicer things than that.
+k: Let me carry something kind instead, {me}. I'll tell them whatever sweet thing you like.
+
+=broad_noise
+? the
+? and
+? well
+? hm
+? um
+? uh
+? ummm
+? mm
+? okay so
+? like
+? so
+? yeah
+? right
+? anyway
+? whatever
+? never mind
+? nothing
+? forget it
+? its nothing
+? nothing wisp
+? wisp nothing
+? wisp never mind
+? wisp forget it
+? wisp disregard that
+? wisp ignore that
+? wisp ignore me
+? ignore that wisp
+? wisp it was nothing
+? wisp i wasnt talking to you
+? not you wisp
+? wisp not you
+? wisp i was talking to someone else
+? sorry wisp wasnt talking to you
+n: No problem. I'll be here.
+n: Understood. Back to floating.
+n: Okay. Say the word when you want something.
+s: Make up your mind. I'm just floating here.
+k: No worries, {me}. I'm right here when you need me.

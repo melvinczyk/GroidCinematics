@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "cross": "groidcinematics:block/asterion/short_grass",
+    "particle": "groidcinematics:block/asterion/short_grass"
+  }
+}

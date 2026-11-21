@@ -1,0 +1,69 @@
+{
+ "layers": [
+  {
+   "tex": "dust",
+   "blend": "alpha",
+   "emit": {
+    "rate": 6
+   },
+   "offset": [
+    0,
+    0.2,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 1.5
+   },
+   "vel": {
+    "mode": "up",
+    "speed": [
+     0.06,
+     0.14
+    ],
+    "spread": 40
+   },
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    1.5,
+    2.5
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.8,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#d8c08a",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.6
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "dur": 40,
+   "anim": "random"
+  }
+ ]
+}

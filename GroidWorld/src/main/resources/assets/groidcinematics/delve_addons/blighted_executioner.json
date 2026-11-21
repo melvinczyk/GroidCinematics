@@ -1,0 +1,160 @@
+{
+ "texture": [
+  128,
+  160
+ ],
+ "glow": true,
+ "cubes": [
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body"
+   ],
+   "box": [
+    -3.0,
+    -14.5,
+    -8.2,
+    6,
+    6,
+    1.6
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    16,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body"
+   ],
+   "box": [
+    0.5,
+    -16.5,
+    5.0,
+    6,
+    14,
+    6
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    32,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body"
+   ],
+   "box": [
+    -6.5,
+    -16.5,
+    5.0,
+    6,
+    14,
+    6
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    56,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body",
+    "leftArmor"
+   ],
+   "box": [
+    4.5,
+    -6.9410000000000025,
+    -0.6398999999999999,
+    2.5,
+    6,
+    2.5
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    0,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body",
+    "leftArmor"
+   ],
+   "box": [
+    1.0,
+    -5.9410000000000025,
+    3.8601,
+    2.5,
+    5,
+    2.5
+   ],
+   "inflate": 0,
+   "mirror": false,
+   "uv": [
+    8,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body",
+    "rightArmor"
+   ],
+   "box": [
+    -7.0,
+    -6.9410000000000025,
+    -0.6398999999999999,
+    2.5,
+    6,
+    2.5
+   ],
+   "inflate": 0,
+   "mirror": true,
+   "uv": [
+    0,
+    128
+   ]
+  },
+  {
+   "chain": [
+    "root",
+    "upper",
+    "body",
+    "rightArmor"
+   ],
+   "box": [
+    -3.5,
+    -5.9410000000000025,
+    3.8601,
+    2.5,
+    5,
+    2.5
+   ],
+   "inflate": 0,
+   "mirror": true,
+   "uv": [
+    8,
+    128
+   ]
+  }
+ ]
+}

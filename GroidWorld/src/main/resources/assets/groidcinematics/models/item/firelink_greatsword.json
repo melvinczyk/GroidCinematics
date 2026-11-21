@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/firelink_greatsword",
+  "overrides": [
+    {
+      "predicate": { "custom_model_data": 1 },
+      "model": "minecraft:item/netherite_sword_custom"
+    }
+  ]
+}

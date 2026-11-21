@@ -1,0 +1,50 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "hum": {
+   "loop": true,
+   "animation_length": 0.2,
+   "bones": {
+    "spine": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       -3
+      ],
+      "0.1": [
+       0,
+       0,
+       3
+      ],
+      "0.2": [
+       0,
+       0,
+       -3
+      ]
+     }
+    }
+   }
+  },
+  "fly": {
+   "loop": true,
+   "animation_length": 0.4,
+   "bones": {
+    "spine": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       0,
+       360
+      ]
+     }
+    }
+   }
+  }
+ }
+}

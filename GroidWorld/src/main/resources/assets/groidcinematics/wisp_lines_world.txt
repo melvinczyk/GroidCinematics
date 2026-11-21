@@ -1,0 +1,723 @@
+# Wisp lines: abilities, proactive remarks about the world, and wisp-to-wisp banter about what each remembers.
+# Format: =section_id, then n: (neutral), s: (cold, it's annoyed), k: (warm, it adores its player).
+# {me} = the player's name. Other placeholders are noted per block.
+# Banter (ban_*): one line is one whole exchange, parts spoken by wisp A then wisp B, split by " || ".
+#   {me} = A's player, {you} = B's player, {fact} = what A's player told it, {fact2} = what B's player told B.
+#   Names appear only in A's parts (B says "mine" / "yours"), so the lines read right however B's turn fills {me}/{you}.
+
+# ---------------------------------------------------------------- abilities
+
+# {count} = stacks tidied
+=sort_inv_done
+n: Done. {count} stacks, all in their places. Bing.
+n: I tidied {count} stacks. Your pockets can breathe again.
+n: {count} stacks sorted. I found a stick in there. Several sticks, actually.
+n: There. {count} stacks, lined up neatly. I can't hold things, but I can nudge them.
+n: Sorted {count} stacks. Swords with swords, dirt with dirt. As nature intended.
+n: All tidy. {count} stacks moved. Try to keep it that way for at least a minute.
+s: {count} stacks. Sorted. Again. You could try doing it yourself sometime.
+s: Done. {count} stacks of chaos, now slightly less chaos.
+s: I sorted {count} stacks. I won't mention what I found. I'm mentioning it.
+k: All done, {me}! {count} stacks, neat as anything. I enjoyed that.
+k: {count} stacks, sorted with love. Mostly love. Some effort from hands I don't have.
+k: There you go, {me}. {count} stacks tidy. Now you can find your snacks.
+k: Sorted {count} stacks for you. I like being useful to you. Bing.
+
+=sort_inv_nothing
+n: Nothing to sort. It's already tidy. I'm almost disappointed.
+n: Your pockets are in order already. Look at you.
+n: Empty, or close to it. I can't sort air. I've tried.
+n: All neat already. I'll just hover proudly, then.
+n: Nothing out of place. That's a first. I'm making a note. In my head.
+s: It's already sorted. Did you ask just to watch me look?
+s: Nothing to do. Your inventory is tidier than your building.
+s: It's tidy. Or empty. Either way, I'm not needed. Shocking.
+k: Already perfect, {me}. Just like you. Bing.
+k: Nothing to tidy! You keep things so nicely, {me}.
+k: All in order, {me}. I'll have to find something else to fuss over.
+k: Tidy already. I'm proud of you, {me}. Truly.
+
+# {count} = stacks tidied
+=sort_chest_done
+n: Chest sorted. {count} stacks, in order. Bing.
+n: {count} stacks rearranged. That chest has never looked so organised.
+n: Done. {count} stacks. I put the cobblestone at the back, where it belongs.
+n: I tidied {count} stacks in there. It's a proper chest now, not a pile with a lid.
+n: Sorted. {count} stacks. You'll find things now. Probably.
+s: {count} stacks. I've seen tidier caves.
+s: Sorted {count} stacks. Please stop throwing things in there blindly.
+s: Done. That chest was a crime scene. {count} stacks of evidence, now filed.
+k: All sorted, {me}! {count} stacks, and the chest looks happy.
+k: {count} stacks in order. I like looking after your things, {me}.
+k: There. A tidy chest for my favourite person. {count} stacks.
+k: Done, {me}. {count} stacks. Your storage room is going to be so pretty.
+
+=sort_chest_none
+n: I don't see a chest of yours nearby. Look at one and ask again.
+n: Which chest? Point your face at it. I'll handle the rest.
+n: No chest of yours around here. I only tidy what's yours. Manners.
+n: Nothing to sort here. Find me a chest, preferably yours.
+n: I can't find one of your chests. Get close and look right at it.
+s: That's not a chest. Or it's not yours. Either way, no.
+s: I'm a light, not a burglar. Show me one of yours.
+s: I'd sort it if it existed. Look at a chest. Your chest.
+k: Show me which one, {me}, and I'll make it lovely.
+k: I can't spot your chest, {me}. Stand by it and look at it for me?
+k: Point me at one of yours, {me}. I'm ready. I'm so ready.
+k: No chest here, {me}. Lead the way and I'll follow.
+
+# Said to the giver as it floats before them with the gift over its head. {item} = what it carries, {to} = the recipient's name
+=give_start
+n: Taking {item} to {to}.
+n: On my way to {to}.
+n: Off to {to} with {item}.
+s: Fine. Taking {item} to {to}.
+s: Delivering {item} to {to}.
+k: Taking {item} to {to}, {me}!
+k: Off to {to}, {me}!
+
+# Said to the recipient as it blinks in before them with the gift over its head. {from} = the giver, {item} = the gift, {to} = the recipient
+=give_arrive
+n: Hi {to}! {from} sent you {item}.
+n: Hello {to}! From {from}: {item}.
+n: Delivery for {to}, from {from}.
+n: Hey {to}. {from} wanted you to have {item}.
+n: Hi! {item}, from {from}.
+s: {from} sent you {item}. Here.
+s: Delivery. From {from}.
+s: {item}, from {from}. Take it.
+k: Hi {to}! {item}, from {from}!
+k: {to}! A gift from {from}!
+k: Hello {to}! This is from {from}!
+
+# The receiver says thanks while it waits. {from} = the giver, {item} = the gift, {to} = the recipient
+=give_welcome
+n: You're welcome! I'll tell {from}. I'm very professional.
+n: Anytime! Passing along your thanks. Free of charge.
+n: Aw, don't thank me, thank {from}. But I'll take the glow of it.
+n: Glad to help. Enjoy the {item}!
+s: Oh, so you do have manners. Noted. You're welcome.
+s: Thanks accepted. I'll pass it on to {from}. Maybe.
+s: Mm. You're welcome. Barely any glitter lost on the way.
+k: Aww, you're so welcome, {to}! That made my whole glow brighter!
+k: Anything for you, {to}! I'll tell {from} you said so!
+k: You're so sweet, {to}! Enjoy it, you deserve it!
+k: Eee! You're welcome! I'll carry your thanks back, and a hug for {from}!
+
+# The receiver snaps at it while it waits.
+=give_rude
+n: Wow. I carry a gift all this way and that's what I get. Fine.
+n: Rude. I'm leaving. The gift stays, the attitude can go.
+n: Okay! Noted! I'll be somewhere glowing sadly.
+s: Same to you. Enjoy your present.
+s: Charming. Glad I came all this way for that.
+s: I'll take that as a no-thank-you. Bye.
+k: Ouch... that hurt a little, {to}. I'll go now.
+k: Oh. Okay. I was only trying to help. Bye, {to}.
+k: That wasn't very nice, {to}. I still hope you like the {item}.
+
+# The receiver says hello while it waits.
+=give_hi
+n: Hi, {to}! Yes, it's me. And {item}!
+n: Hello! Can't stay and chat, I'm on the clock. Enjoy!
+n: Hey! Nice to meet you. Enjoy {item}.
+s: Hello. Now I'm leaving.
+s: Hi. Yes. Present. Bye.
+k: Hi, {to}! I wish I could stay. Enjoy, okay?
+k: Hello, lovely {to}! I'll see you again, I hope!
+k: Hi hi! Isn't {item} nice? Have a wonderful day, {to}!
+
+# The receiver says something else (a laugh, a how-are-you, a goodbye) while it waits.
+=give_chat
+n: Ha! Right. Anyway, enjoy {item}, {to}.
+n: Noted. I'll be off now. Enjoy the loot.
+n: Good talk. Gotta glow, bye!
+s: Sure. Whatever. I'm leaving.
+s: If you say so. Bye.
+s: Mm-hm. Keep the {item}. I'm done here.
+k: Aww, you're fun, {to}! I'll be back, I promise.
+k: I'd stay and talk longer, {to}, honest. Enjoy!
+k: You're the best, {to}! Bye for now!
+
+# It leaves the receiver without a word from them.
+=give_bye
+n: Well, enjoy! I'm off.
+n: That's me done. Take care of it!
+n: Bye, {to}! Delivery complete.
+n: Poof! There I go.
+s: Right. Bye.
+s: Done. I'm off before you ask for more.
+s: Don't thank me or anything. Bye.
+k: Bye, {to}! I hope you love it!
+k: Bye bye! Take care of it, {to}, and of yourself!
+k: See you soon, {to}! Smile for me!
+
+# It reports to the giver after the receiver thanked it. {to} = the recipient
+=give_thanked
+n: Delivered! {to} said thanks. They're happy.
+n: {to} says thank you! I was very good.
+n: Done, and {to} was polite about it. A good sign.
+s: Delivered. {to} says thanks. Pass it along: I'm still owed a tip.
+s: {to} said thanks. So that's one of you with manners.
+k: Delivered, {me}! And {to} said thank you! You made their day!
+k: {to} loved it, {me}! They said thanks! I'm so proud of us!
+k: Back! {to} said thanks, {me}. Your kindness is contagious!
+
+# {to} = the recipient
+=give_done
+n: Delivered. {to} has it now.
+n: Done. {to} got it. They seemed pleased. Hard to tell. I'm a light.
+n: Back. {to} has the goods. Mission complete.
+n: Handed over to {to}. No drops, no detours. Bing.
+n: {to} has it. I'd like a small medal, if anyone's making those.
+s: Delivered to {to}. I'm back. You're welcome.
+s: {to} has it. I flew there and back. My glow is tired.
+s: Done. Next time, maybe you could walk it over to {to}.
+k: All delivered, {me}! {to} has it now. That was fun.
+k: {to} got it safe and sound, {me}. I'm proud of us.
+k: I'm back! {to} has it. You're a generous one, {me}.
+k: Delivered to {to}. Now I'm all yours again, {me}.
+
+# {to} = the recipient
+=give_far
+n: {to} is in another dimension. I can fly anywhere in this one, but not between worlds.
+n: I can't reach {to}: they're in a different dimension. Same one as you and I'll find them.
+n: {to} is somewhere I can't follow. Another dimension. Ask again when you're in the same one.
+n: Not across dimensions. {to} would have to be in this one.
+s: {to} is in another dimension. I have limits. This is one.
+s: Another dimension? Do it yourself. Or get {to} over here.
+k: Sorry, {me}. {to} is in another dimension and I can't cross. Same one, and I'll go.
+k: I'd go anywhere in this world for you, {me}. But {to} is in another one.
+
+# {to} = the name they said
+=give_offline
+n: I don't know anyone called {to}. Not online, anyway.
+n: {to}? Nobody here by that name. Check the spelling?
+n: No {to} around right now. Maybe later.
+n: I looked. No {to}. Just the usual crowd and some zombies.
+n: {to} isn't here. Want to try another name?
+s: {to} doesn't exist. Or isn't online. Either way, no delivery.
+s: There's no {to}. Were you making friends up again?
+s: Nobody named {to}. I can't deliver to imaginary people.
+k: I can't find {to}, {me}. Maybe they're offline?
+k: No {to} online right now, {me}. We'll try when they're back.
+k: Hmm, no {to} anywhere. Did I hear the name right, {me}?
+k: {to} isn't around, {me}. I'll keep an eye out for them.
+
+# {item} = what they asked to give
+=give_noitem
+n: You don't have any {item}. I checked. Twice.
+n: No {item} on you. I can't give what isn't there.
+n: I looked for {item}. None. Not even a crumb.
+n: You're out of {item}. Or you never had any.
+n: No {item} in your pockets. Want to give something else?
+s: You don't have {item}. Generosity works better with actual items.
+s: No {item}. Were you going to give them the idea of it?
+s: You have zero {item}. I counted. It didn't take long.
+k: You don't have any {item}, {me}. Kind thought, though.
+k: No {item} on you right now, {me}. We'll find some.
+k: I looked everywhere, {me}. No {item}. Sorry.
+k: Out of {item}, {me}. Still, it's sweet you wanted to share.
+
+# {to} = the recipient, {item} = the gift
+=give_full
+n: {to}'s pockets were full, so I left {item} at their feet.
+n: No room in {to}'s inventory. {item} is on the ground next to them.
+n: {to} was full. I put {item} down by them. They'll trip over it eventually.
+n: Couldn't fit it. {item} is at {to}'s feet now.
+n: {to} carries too much. {item} is on the floor by them. Gently placed.
+s: {to} was stuffed full. {item} is on the ground. Not my fault.
+s: No room. I dropped {item} at {to}'s feet. Hope they look down.
+s: {to}'s inventory is worse than yours. {item} is on the floor.
+k: {to} had no room, {me}, so I left {item} right at their feet.
+k: Their pockets were full, {me}. {item} is safe on the ground beside {to}.
+k: I set {item} down by {to}, {me}. Neatly. I made sure.
+k: {to} was full up, so {item} is at their feet. Still counts, {me}!
+
+=give_self
+n: To you? You already have it. That's how having works.
+n: I'd fly it over to you, but you're right here.
+n: Giving you your own thing. Done. Bing. Nothing moved.
+n: That's you. You can give yourself a present, but you don't need me for it.
+n: I took it from you and gave it back to you. Very efficient.
+s: You want me to give you your own stuff. Sure. Done. Riveting.
+s: That's your name. I'm a courier, not a mirror.
+s: Delivered to yourself. Wow. What a journey.
+k: You're already the one holding it, {me}. Silly.
+k: A gift to yourself! You deserve it, {me}. It's already there, though.
+k: I'd give you everything, {me}, but this one's already yours.
+k: That's you, {me}! I know that name very well.
+
+=know_unknown
+n: I don't know that one. I know a lot of small things. That's a big thing.
+n: No idea, sorry. Try the wiki. I can't read it, but you can.
+n: That's past what I know. I'm a light, not a library.
+n: Hmm. I don't know. I'd guess, but I'd guess wrong.
+n: I can't answer that. I'll wonder about it, though.
+n: Not sure. Ask me something about torches. I'm good at torches.
+s: I don't know. Neither do you, apparently. We're even.
+s: No clue. I'm not a book. I'm barely a lamp.
+s: That one's beyond me. Try asking someone with a brain.
+k: I don't know, {me}. Sorry. I wish I did, for you.
+k: That one's stumped me, {me}. Let's find out together?
+k: I don't know, {me}. But I'll stay curious with you.
+k: No idea, {me}. Good question, though. You ask the best ones.
+
+# ---------------------------------------------------------------- proactive remarks
+
+=dir_ready
+n: Are we ready? Anything on you?
+n: Eyes up. Anything moving?
+n: Weapons handy. Let's keep it that way.
+n: Anything hunting us today?
+n: Quiet. I don't trust it.
+n: Stay sharp. It never stays quiet long.
+n: Check your gear. I'll watch the horizon.
+n: Ready when it starts.
+s: Are we ready, or are we doing this the usual way?
+s: Anything moving? No? Give it a minute.
+s: Keep your guard up. I'm not carrying you.
+k: Are we ready, {me}? I'm with you either way.
+k: Eyes up, {me}. I've got the flanks.
+k: Whenever it comes, we're ready. Both of us.
+
+# {biome} = the biome's name
+=dir_new_biome
+n: Ooh. {biome}. We've never been here before.
+n: A new place! {biome}. I'm going to look at everything.
+n: {biome}. First time. It smells new. I can't smell, but it seems new.
+n: Never been to a {biome} before. Shall we explore?
+n: {biome}! That's one more for the list.
+n: New ground. {biome}. Keep your eyes open, it might bite.
+s: {biome}. New. Thrilling. Try not to fall into any of it.
+s: Oh good, a {biome}. New ways for you to get lost.
+s: {biome}. First time here. I'll be the one remembering the way back.
+k: {me}, look! A {biome}! I've never seen one with you.
+k: A brand new {biome}, {me}. Exploring with you is my favourite.
+k: {biome}! Our first one. I'm going to remember this.
+k: Everything's new in this {biome}, {me}. I'm so glad we came.
+
+=dir_bad_omen
+n: You've got Bad Omen. Walk into a village and there'll be a raid.
+n: That's Bad Omen on you. Villages will be very loud if you visit.
+n: Bad Omen. Stay out of villages unless you're ready for a fight.
+n: You're carrying a raid with you. Bad Omen. Choose your village carefully.
+n: Bad Omen. Drink milk to clear it, or go and start some trouble.
+s: Bad Omen. Shall we go ruin a village's day? Or drink some milk?
+s: You picked up Bad Omen. Of course you did.
+s: Bad Omen. The villagers are going to love you.
+k: You've got Bad Omen, {me}. Ready yourself before you visit a village.
+k: Careful, {me}. Bad Omen. A raid follows you into the next village.
+k: Bad Omen, {me}. If you fight the raid, I'll be right behind you.
+k: Milk clears Bad Omen, {me}. Or we fight. I trust you either way.
+
+=dir_raid
+n: Raid! Get the villagers inside and watch for the ravagers.
+n: It's a raid. Horns and all. Defend the bell.
+n: Raiders. Lots of them. Keep moving, keep swinging.
+n: Here they come. Watch the ones with axes. And the ones with spells.
+n: Raid in progress. Mind the evokers. Their fangs come up from the ground.
+n: Waves, plural. Don't spend everything on the first one.
+s: A raid. You brought this. Probably.
+s: Raiders everywhere. Lovely. I'll be over here, glowing helpfully.
+s: It's a raid. Try not to hit the villagers this time.
+k: Raid, {me}! I'm with you. Stay out of the middle.
+k: You can do this, {me}. I'll keep you patched up.
+k: Here they come, {me}. Stay close. I've got your back.
+k: Protect the village, {me}. I'll protect you.
+
+=dir_powder_snow
+n: You're sinking in powder snow. Get out before you freeze!
+n: Powder snow! It's cold. Very cold. Move!
+n: You're freezing. Climb out, now.
+n: That's powder snow. Leather boots help. Getting out helps more.
+n: You're turning blue. Out of the snow!
+s: Standing in powder snow. A choice. A cold one.
+s: You're freezing. I'd lend you a coat, but look at me.
+s: Powder snow. Again. Out, please.
+k: {me}! You're freezing! Get out of there!
+k: Out of the snow, {me}, please. I can't keep you warm.
+k: You're so cold, {me}. Climb out, I'll glow right beside you.
+k: That's powder snow, {me}! Out, out, out.
+
+=dir_long_session
+n: You've been at this for hours. Drink some water. Real water.
+n: Long session. Stand up, stretch, come back. I'll wait.
+n: It's been a while. Rest your eyes. The world will keep.
+n: Hours now. Have you eaten? Real food, not bread in a hotbar.
+n: Time for a stretch. I'd do it with you, but I'm a ball.
+n: You've been here a long time. Blink a few times. Good.
+s: Hours. You've been here hours. Your chair must be sick of you.
+s: Drink some water. I'm not asking. Well, I am. Nicely.
+s: Long session. The blocks will still be here. Go stretch.
+k: You've been playing for ages, {me}. Have some water for me?
+k: Take a break, {me}. Stretch. I'll keep your spot warm.
+k: Look after yourself out there too, {me}. Water, food, a stretch.
+k: I love the time with you, {me}. But rest your eyes for a bit.
+
+# {item} = the valuables, e.g. "diamonds"
+=dir_rich
+n: You're carrying a lot of {item}. Dying now would be very expensive.
+n: That's a lot of {item} in your pockets. Maybe put some in a chest?
+n: All that {item} on you. Walk carefully.
+n: You're rich. In {item}. Please don't fall in lava.
+n: Heavy pockets. {item}, mostly. Get home safe.
+s: You're carrying all your {item} into danger. Excellent strategy.
+s: That much {item}, and you're still out here. Brave. Or not thinking.
+s: If you die with all that {item}, I'm going to say something. Loudly.
+k: That's so much {item}, {me}! Let's get it home safe.
+k: Look at you, {me}, rich in {item}. Be careful, please.
+k: Mind yourself, {me}. All that {item} and only one of you.
+k: Stash the {item}, {me}. I'd hate for you to lose it.
+
+=dir_elytra
+n: Your elytra's nearly worn out. Land soon, or land hard.
+n: Elytra's fraying. Phantom membrane or mending, please.
+n: Low durability on the elytra. Gliding is lovely until it isn't.
+n: Your wings are about to give. Find the ground on purpose.
+n: Elytra's almost broken. Fix it before the next big jump.
+s: Your elytra's on its last flaps. Gravity is waiting.
+s: Elytra nearly broken. I can float. You can't. Remember that.
+s: Keep gliding on those, and you'll find out how fast falling is.
+k: Your elytra's tired, {me}. Please land safely.
+k: Careful, {me}. Your wings are wearing thin.
+k: Fix your elytra soon, {me}. I can't catch you.
+k: Down gently, {me}. Those wings need a rest.
+
+=dir_skeleton
+n: Skeleton! Arrows! Get behind something.
+n: Someone's shooting at you. Bony. Probably one of his.
+n: Arrows from that way. Use a shield, or close the gap.
+n: A skeleton's got you in its sights. Zig and zag.
+n: That's a skeleton. Hide behind a block, then rush it.
+s: You're being shot. I thought you'd want to know.
+s: A skeleton's using you for practice. It's getting good.
+s: Arrows. Lots. Maybe stop standing still.
+k: {me}! It's shooting at you! Get to cover!
+k: Skeleton, {me}! I'll heal you, just get out of its line.
+k: Watch out, {me}, arrows! Stay low.
+k: Don't let it hit you, {me}. I'm right here.
+
+# {you} = the hurt player's name
+=dir_friend_hurt
+n: {you} looks badly hurt. Maybe check on them.
+n: {you} is low on health. Someone should help.
+n: Look at {you}. That's not a lot of hearts.
+n: {you} is in trouble. Food, potions, anything.
+n: {you}'s health is low. Get over there.
+s: {you} is badly hurt. I'd help, but I'm contractually yours.
+s: {you} is falling apart. Go be useful.
+s: {you} looks worse than you usually do. That's saying something.
+k: {me}, {you} is badly hurt. Can we help them?
+k: Poor {you}. Go check on them, {me}? I'll come.
+k: {you} needs help, {me}. You're good at helping.
+k: Look after {you}, {me}. I'll look after you.
+
+# {you} = the player who died
+=dir_friend_died
+n: {you} died. Their things will be where they fell, for now.
+n: Oh no. {you} is gone. They'll be back, but their stuff won't wait.
+n: {you} died. Go help them get their things back.
+n: We lost {you}. For a minute, anyway.
+n: {you} fell. Be careful. Whatever got them is still out there.
+s: {you} died. Don't copy them.
+s: {you} is dead. Learn from it. Someone should.
+s: There goes {you}. At least it wasn't you this time.
+k: {you} died, {me}. Can we help them get their things?
+k: Oh, poor {you}. Stay safe, {me}. Please.
+k: {you} is gone, {me}. Be careful. I can't lose you too.
+k: That's sad. {you} died. Let's go help, {me}.
+
+=dir_trade
+n: Nice trade. The villager hummed. I think that means yes.
+n: A deal is a deal. Hope it was a good one.
+n: Trading. Very civilised. Nobody even got hit.
+n: That villager liked you. I could tell by the nose.
+n: Good trade. Emeralds well spent. Probably.
+s: You paid that much for that? Fine. It's your money.
+s: Another trade. The villager's getting rich off you.
+s: Hm. I'd have haggled. If I could talk to villagers. Or haggle.
+k: Good trade, {me}! You're very good at this.
+k: The villager seemed happy, {me}. You're kind to them.
+k: Nice deal, {me}. I'm proud of your shopping.
+k: Trading with you is fun, {me}. Even if I just hover.
+
+# {item} = the enchanted item
+=dir_enchant
+n: {item}, enchanted. It's glowing now. Welcome to the club.
+n: Ooh, shiny {item}. That glow is almost as good as mine.
+n: Fresh enchantments on {item}. Let's see what it can do.
+n: Enchanted {item}. Purple sparkles. Very stylish.
+n: Your {item} glows now. We should be friends.
+s: Enchanted {item}. Now it glows. Don't get any ideas about replacing me.
+s: {item}, enchanted. Hope you got something better than Unbreaking I.
+s: A glowing {item}. Great. Competition.
+k: Your {item} is so pretty now, {me}!
+k: Look at that {item} glow, {me}. Almost as bright as you.
+k: Enchanted {item}! Good luck with it, {me}.
+k: That {item} suits you, {me}. Shiny things suit you.
+
+=dir_brew
+n: Potions done. Bubbly. Please label them.
+n: Brewing finished. I love the little bottles.
+n: Fresh potions. Don't drink the wrong one.
+n: The stand's done its job. Pass the bottles round.
+n: Potions! Very wizardly. I approve.
+s: Potions done. Try to drink the right one this time.
+s: Brewed. Lovely. Now don't throw it at yourself.
+s: Potions finished. I'm sure you remembered what each one is.
+k: Ooh, potions, {me}! You're so clever.
+k: Nice brewing, {me}. You'll be safer with those.
+k: Little bottles of magic, {me}. I love them.
+k: Potions done, {me}. Drink the healing one first, for me.
+
+# {item} = the catch
+=dir_fish
+n: A bite! You caught {item}.
+n: {item}, fresh from the water. Well done.
+n: You reeled in {item}. The patience paid off.
+n: Look at that. {item}. The water gave it up.
+n: {item}! I'd hold it up for you, but, hands.
+s: {item}. All that waiting for {item}.
+s: You caught {item}. The water's laughing a bit.
+s: {item}. Wonderful. Throw it back? No? Fine.
+k: {me}, you caught {item}! Bing!
+k: {item}! You're a great fisher, {me}.
+k: Ooh, {item}. Good catch, {me}.
+k: Look what you got, {me}! {item}! I'm so happy.
+
+=dir_alone
+n: Just us online. Quiet world tonight.
+n: Nobody else around. It's you and me.
+n: Everyone's gone. More room for us.
+n: You're the only one here. I'll keep you company.
+n: Empty server. Peaceful. Slightly spooky.
+s: Just you. And me. Lucky me.
+s: Nobody else online. Guess I'm your only audience.
+s: Alone again. Well. You've got me. Whether you like it or not.
+k: Just us, {me}. I like it like this.
+k: Nobody else here, {me}. You're not alone, though. I'm here.
+k: The world's all ours, {me}. Where shall we go?
+k: Only you online, {me}. My favourite company.
+
+=dir_spawner
+n: There's a spawner nearby. I can feel it. It hums wrong.
+n: A spawner's close. Torch it up, or break it.
+n: Something nearby keeps making monsters. A spawner. Careful.
+n: Spawner around here. If it makes zombies or skeletons, they're his.
+n: I sense a spawner. Light it up and it goes quiet.
+s: A spawner. Here's an idea. Don't stand next to it.
+s: Spawner nearby. Great place for a nap, said nobody.
+s: There's a spawner. You'll find it the hard way, probably.
+k: There's a spawner close, {me}. Be careful near it.
+k: Careful, {me}. A spawner's nearby. Torches around it help.
+k: I feel a spawner, {me}. Stay with me, okay?
+k: Spawner nearby, {me}. You can handle it. I'll light the way.
+
+=dir_low_food_none
+n: You're hungry and there's no food on you. That's a problem.
+n: Stomach's empty, pockets too. Find something to eat.
+n: No food? Cows, chickens, crops. Anything.
+n: You're running on nothing. Hunt, or farm, or trade a villager.
+n: Hungry, no snacks. Berries count. So do fish.
+s: Hungry and no food. Did you plan this? No? Of course not.
+s: You're starving and you packed nothing. Brave strategy.
+s: No food at all. Rotten flesh is an option. A bad one.
+k: You're hungry, {me}, and you've got nothing. Let's find food.
+k: Eat something soon, {me}. Please. I worry.
+k: No food, {me}? Let's go find some animals. I'll point.
+k: Let's find you a snack, {me}. You need it.
+
+# ---------------------------------------------------------------- wisp-to-wisp banter (A || B || A || B)
+
+# {fact} = what A's player likes, {fact2} = what B's player likes
+=ban_like
+n: {me} loves {fact}. Talks about it constantly. || Mine's into {fact2}. Never stops talking about it. || So both of ours are talkers. || Lucky us.
+n: Did you know {me} likes {fact}? || I did not. Mine likes {fact2}, if we're trading. || We are. I'm keeping a list.
+n: {me} told me they like {fact}. || Cute. Mine told me they like {fact2}. || We should introduce {me} and {you}. || They're standing right there.
+n: Do you know {me}'s favourite thing? It's {fact}. || Mine's is {fact2}. Better, I think. || It is not. || Let's agree to glow differently.
+n: Guess what {me} likes: {fact}. || Ha. Guess what mine likes: {fact2}. || Ooh. Fancy. || I know. I'm very proud.
+n: I've learned that {me} likes {fact}. || And I've learned mine likes {fact2}. We're good at this. || We're excellent spies. || Friendly spies.
+n: {me} lit up talking about {fact}. || Mine does that about {fact2}. || I think that's how humans glow. || Clever humans.
+n: {me} likes {fact}. I like {me}. So now I like {fact}. || Is that how it works? Then I like {fact2} now. || Welcome to the club. || Two clubs, really.
+n: I'm told {fact} is wonderful. By {me}. Often. || I'm told {fact2} is better. Also often. || Do they ever stop? || Never. I love it.
+n: Does {you} like {fact}? {me} adores it. || Not sure. Mine's more about {fact2}. || Could {me} learn to like {fact2}? || Worth a try. I'll drop hints.
+
+# {fact} = what A's player hates
+=ban_hate
+n: {me} hates {fact}. Really hates it. || Good to know. I'll keep it away from them. || How? You're a light. || I'll glow at it disapprovingly.
+n: Never mention {fact} near {me}. || Why not? || They hate it. I've seen the face. || Noted. Filed. Glowing.
+n: {me} told me they can't stand {fact}. || Fair, honestly. || You don't even know what it's like. || I trust your human's taste.
+n: Apparently {fact} is the worst. According to {me}. || Mine says that about creepers. || Everyone says that about creepers. || True. Creepers earned it.
+n: {me} hates {fact}. So I hate {fact} now. || That's loyalty. || That's the job. || I'll hate it a little too. For you.
+n: Quick warning. {me} hates {fact}. || Is it dangerous? || Only to the mood. || I'll steer mine clear, just in case.
+n: {me} grumbled about {fact} for ten minutes today. || Only ten? || I stopped counting. They didn't stop grumbling. || Respect. That's dedication.
+n: Does {you} hate {fact}? Because {me} does. || Not that I know of. || Then {me} and {you} can never meet. || A bit dramatic, but I support it.
+n: I've got a secret about {me}. They hate {fact}. || Scandalous. || Don't tell anyone. || Who would I tell? I only know you.
+
+# {fact} = A's player's pet, e.g. "a dog named Rex"
+=ban_pet
+n: {me} has {fact}. I've never been so jealous of a creature. || Is it cuter than you? || Don't ask me that. || So, yes.
+n: Did you know {me} has {fact}? || No! Tell me everything. || They talk about it all the time. || A good human, then.
+n: {me} told me about {fact}. || Do you two get along? || I've never met it. I love it anyway. || That's how pets work.
+n: {me} has {fact}. I've decided we're siblings. || Does it know? || Not yet. || Tell it gently.
+n: Big news. {me} has {fact}. || Bigger than you? || Everything is bigger than me. || Fair point.
+n: {me} has {fact}. I think about it a lot. || Do you want a pet too? || I think I might be one. || Bing.
+n: Apparently {me} has {fact}. || Does it glow? || Sadly, no. || Then you're still the brightest in the family.
+n: Every time {me} mentions {fact}, they smile. || Pets do that to people. || I want to do that to people. || You do. I've seen it.
+
+# {fact} = what A's player wants to do (verb phrase)
+=ban_goal
+n: {me} wants to {fact}. || Can they? || Not yet. But I believe in them. Loudly. || I'll believe quietly, then. We'll cover both.
+n: Big plans. {me} is going to {fact}. || Ambitious. When? || Soon. They said soon. || Soon is a long time for humans.
+n: {me} told me they want to {fact}. || Bold. Do they have a plan? || They have me. || So, no plan. Lovely.
+n: One day {me} will {fact}. I'll be there, glowing. || I'll glow from here too. In support. || Thank you. || Bing.
+n: {me} wants to {fact}. I'm nervous. || Nervous is good. It means you care. || I care too much. || No such thing.
+n: Does {you} have goals? {me} wants to {fact}. || My human's goal is not dying today. || That's a good goal too. || The best one.
+n: {me} keeps saying they'll {fact}. || And? || And they keep getting distracted by trees. || Classic.
+n: When {me} manages to {fact}, I'm throwing a party. || What kind? || A bright one. || I'll bring more glow.
+
+# {fact} = the name or nickname A's player told it
+=ban_name
+n: Guess what. {me} told me their name. It's {fact}. || Oh, that's lovely. || I've been saying it in my head all day. || Of course you have.
+n: {me} says I can call them {fact}. || A nickname! That's big. || I know. I'm glowing double. || I can tell. It's bright over there.
+n: You can call {me} {fact}, by the way. Only I'm allowed, though. || Then why tell me? || I was proud. || Fair enough.
+n: {fact}. That's what {me} told me to call them. || That's trust, that is. || I'm going to keep it very safe. || As you should.
+n: I know {me}'s real name. It's {fact}. || Should you be telling me that? || Probably not. I'm too happy. || Your secret's safe. Mostly.
+n: {me} goes by {fact} with friends. I'm a friend. || You're glowing. || I'm a light. I'm always glowing. || More than usual, though.
+n: {me} trusted me with a name. {fact}. || Pretty. Does it suit them? || Perfectly. || Then it's the right name.
+n: New word I know: {fact}. It's {me}. || Very good. Use it gently. || I will. Every day. || Not every sentence, please.
+
+# A's player told it that it means a lot to them
+=ban_love
+n: {me} said I mean a lot to them. || Aw. || I've been glowing for an hour. || I noticed. It's very bright over there.
+n: Big news. {me} said they care about me. || Of course they do. Look at you. || I'm so happy I might fizz. || Please don't fizz.
+n: {me} told me I matter. To them. Me. || That's wonderful. || I don't know what to do with it. || Glow. That's what we do.
+n: {me} said they'd miss me if I left. || Then don't leave. || I'm never leaving. || Good. I'd miss you too.
+n: Can I tell you something? {me} said they love having me around. || That's the best thing. || I know. I keep replaying it. || Replay it for me too.
+n: {me} said I'm their favourite. || Their favourite what? || They didn't say. Just favourite. || That's the best kind.
+n: {me} told me I mean the world to them. || ...I'm a bit jealous. || Sorry. Not sorry. || Fine. Glow about it.
+n: {me} means a lot to me, and now I mean a lot to them. || That's the whole thing, isn't it? || I think so. || Bing.
+
+# A's player has been treating it badly
+=ban_hurt
+n: {me} has been cold to me lately. || I'm sorry. You don't deserve that. || Maybe I do. || You don't. Hover over here a minute.
+n: {me} said something mean again. || Want me to glow at them? Menacingly? || You can't do menacing. || I can try. For you.
+n: I don't think {me} likes me much right now. || Then they're missing out. || Am I annoying? || A little. In a good way. Like a friend.
+n: {me} keeps snapping at me. || Lights shouldn't be snapped at. || I'm trying not to dim. || Stay bright. I'm right here.
+n: It's been a rough week with {me}. || Come float with me a while. || Thank you. || That's what other wisps are for.
+n: {me} called me useless. || You're not. You light up whole caves for them. || They didn't notice. || I did.
+n: I keep trying with {me}. It doesn't help. || Then rest. You don't have to earn kindness. || That's kind. || I'm a kind light. Sometimes.
+n: {me} won't talk to me. || Then talk to me. I'm listening. || About what? || Anything. Tell me about the cracks in the ceiling.
+
+# {fact} = what A's player did (past-tense verb phrase, e.g. "killed a villager")
+=ban_offence
+n: {me} {fact}. || They did WHAT? || I know. I saw it. || I need to dim for a minute.
+n: I have to tell someone. {me} {fact}. || No. || Yes. || I'm going to need a quiet moment.
+n: You won't believe what {me} did. They {fact}. || I believe it. I just don't like it. || Neither do I. || We'll glow sternly at them.
+n: {me} {fact}, and then just walked off. || Walked off?! || Like nothing happened. || That's worse. Somehow that's worse.
+n: Do you think it's my fault {me} {fact}? || No. You're a light, not a leash. || I should have warned them. || You can't stop everything.
+n: {me} {fact}. I'm not speaking to them. || For how long? || At least an hour. || Brave. I'd last ten minutes.
+n: Confession. {me} {fact}. || Oh, that's bad. Did you tell them off? || I did. They said 'huh'. || Humans.
+n: My human {fact}. My human, {me}! || Shocking. Truly. || I thought better of them. || There's still time. Make them say sorry.
+
+# {fact} = how many times A's player has died
+=ban_deaths
+n: {me} has died {fact} times. || {fact}?! || I've stopped being surprised. || I'd have stopped glowing.
+n: Mine's at {fact} deaths. {me}, I mean. || That's a lot. || It's a hobby. || A dangerous hobby.
+n: {fact} deaths. {me} is very committed to the floor. || Lava or falling? || Yes. || Oh, love.
+n: {me} died again. That's {fact} now. || Do you still pick up their things? || Every time. || You're a saint.
+n: I keep a tally of {me}'s deaths. {fact}. || Do you tell them? || Never. They'd treat it as a score. || Smart.
+n: {me} has gone down {fact} times. || Mine's not much better. || Should we start a club? || Already started. We're the members.
+n: {fact} deaths, and {me} still says they've got this. || Mine says that too. || They never have it. || Never. Bless them.
+n: Is {fact} deaths a lot? Asking for {me}. || It is a lot. || I was afraid of that. || Still alive right now, though. That counts.
+
+# {fact} = the boss A's player beat
+=ban_boss
+n: {me} beat {fact}. || No! Really? || I watched the whole thing. From behind a block. || Smart. Brave, but smart.
+n: Did you hear? {me} brought down {fact}. || I heard. Everyone heard. || I've been glowing about it since. || I can tell.
+n: {fact} is down. {me} did it. || Alone? || With me shouting helpful things. || That counts. That definitely counts.
+n: {me} beat {fact}, and I helped. I said 'watch out' twice. || Heroic. || I know. || Mine will hear about this.
+n: Guess who beat {fact}? {me}. || Impressive. Mine's still working up to it. || Tell them it can be done. || I'll tell them yours did it. Loudly.
+n: {me} took down {fact}. I'm unbearable about it. || You are a bit. || I've earned it. || They earned it. You hovered.
+n: I'm so proud. {me} beat {fact}. || As you should be. || I was terrified the whole time. || That's how you know it mattered.
+n: {fact}. Gone. Thanks to {me}. || Respect. Mine ran from a spider today. || Everyone starts somewhere. || Under a spider, apparently.
+
+# {fact} = something both players like
+=ban_both_like
+n: {me} loves {fact}. || So does mine! || No! || Yes! We should get them together.
+n: Wait. Does {you} like {fact} too? {me} does. || Oh, it's a big deal for mine. || This is the best day. || We're practically family.
+n: {me} and {you} both like {fact}. || I noticed. They'd get on. || They already do. || Because of us, obviously.
+n: {me} and {you} are both into {fact}. || Do they know? || Not yet. Let's tell them subtly. || We glow. We're never subtle.
+n: {me} talks about {fact} all the time. || Mine too. Every day. || Can you imagine them together? || Loud. Very loud. Lovely.
+n: I think {me} and {you} were meant to be friends. Both into {fact}. || Fate. Or coincidence. || Fate. I'm a light. I'm allowed to be romantic. || Fair.
+n: Do you like {fact} too? I've decided I do, because {me} does. || Same reason. Mine's obsessed. || We're obsessed by association. || Best kind.
+n: Both of ours like {fact}! Both! || I know! I nearly fizzed! || Should we tell them? || They'll work it out. We'll just glow smugly.
+n: Here's a thing {me} and {you} share: {fact}. || Something to talk about, at last. || {me} only says 'huh' to most people. || Mine too. This could change everything.
+
+# {fact} = a foe A's player brought down, {zone} = where. A's wisp brags.
+=ban_brag_slay
+n: Mine felled a {fact} in {zone}. I'm still glowing about it. || Glowing is what you do. || Yes, but proudly. || Fine. Proudly.
+n: {me} took down a {fact} in {zone} today. || Did you help? || I glowed at the crucial moments. || The crucial job, that.
+n: Know what {me} did in {zone}? A {fact}. Down. || You sound pleased. || I am unbearable about it. || Good. Be unbearable to me.
+n: A {fact}, {zone}, and {me} walked out. || Walked, or staggered? || Walked. Mostly. || Then I'm impressed. Mostly.
+n: {zone}. {me}. A {fact}. It didn't end well for the {fact}. || You're gloating. || I'm narrating. || Same voice, though.
+n: Mine beat a {fact} in {zone} and barely broke stride. || Mine would have run. || Mine ran once. Then {me} happened. || That's not a plan.
+n: I have news from {zone}: {me} felled a {fact}. || And you're telling everyone. || Starting with you. || I'm honoured. Truly.
+n: {fact} fell to {me} in {zone}. Alone. || Alone is a choice. || A brave one. || A loud one, anyway.
+
+# {fact} = what A's player found, {zone} = where. A's wisp brags.
+=ban_brag_find
+n: {me} found {fact} in {zone}. I've been glowing about it since. || Found, or stumbled? || Stumbled beautifully. || The best way.
+n: Guess what {me} pulled out of {zone}. {fact}. || Mine's jealous. Loudly. || Mine's jealous quietly. || We're both jealous, then.
+n: There's {fact} in {zone}, if {you} is interested. {me} found it. || You're bragging. || I'm informing. Loudly. || Same thing.
+n: {fact}, from {zone}. {me} cheered. Out loud. || In a cave? || In a cave. The echo knows now. || Everything knows now.
+n: Mine struck {fact} in {zone} today. || Did they share? || With me, obviously. I'm a light. || Do lights need diamonds? || No. But I like being thought of.
+n: {fact} turned up in {zone} for {me}. Right into the pack. || Lucky human. || Lucky wisp. I carried the mood. || Nobody carries the mood like you.
+n: In {zone}, {me} dug up {fact}. || And? || And did a small dance. I joined. Badly. || You can't dance. || I can, technically.
+
+# {fact} = a foe B's player fell to, {zone} = where. A's wisp sneers.
+=ban_trash_fall
+n: I hear {you} fell to a {fact} in {zone}. || It was a big {fact}. || It was a {fact}. Mine faces those too. || Go on, then.
+n: {you} lost to a {fact} in {zone}. Mine would never. || Mine would. Mine has. || Then say that instead. || No.
+n: A {fact}, in {zone}, and {you} came off worse. || Rude. || Honest. There's a difference. || Barely.
+n: Mine walked out of {zone}. {you} was carried. || Once. || By a {fact}. || ...Fine. Once.
+n: {you} died in {zone}. To a {fact}. || Mine died there too. || To what? || A {fact}, actually. || Then we'll call it even.
+n: I won't say what happened to {you} in {zone}. || A {fact}, then. || A {fact}. || You could have just said.
+n: Word from {zone}: {you} met a {fact} and lost. || Stop. || I'm only reporting. || You're smiling.
+n: {you} and a {fact} in {zone}. You can guess which one got up. || That's cold. || It's {zone}. It's cold there.
+
+# {fact} = a foe the player once beat here; said on walking back into the place
+=deed_here_slay
+n: Remember the {fact} you put down right here? I was glowing so hard.
+n: This is the spot. You and that {fact}. I kept a note.
+n: We won here. Against a {fact}. I have it written down somewhere.
+s: I remember the {fact} you beat here. I'm still choosing to be impressed.
+s: The {fact} fell right about here. I haven't forgotten. Probably neither have you.
+k: Best fight I've seen was right here. That {fact} never stood a chance.
+k: Right here. You, a {fact}, and a very proud light.
+
+# {fact} = a foe they barely survived here
+=deed_here_close
+n: Remember the {fact} that nearly had you here? I do. Constantly.
+n: This is where the {fact} almost finished you. Let's not repeat it.
+s: You nearly lost to a {fact} right about here. I'm still annoyed about it.
+s: The {fact} almost had you, right here. I'd rather not remember. I do.
+k: This is where you very nearly fell to a {fact}. You didn't. I'm proud and furious.
+
+# {fact} = a foe they fell to here
+=deed_here_death
+n: This is where the {fact} got you. I remember the spot.
+n: You fell right about here. To a {fact}. I kept the place in mind.
+s: I remember the {fact} from here. Bad day.
+s: Right about here is where {fact} won. I've never liked this spot.
+k: This is where that {fact} got you. Bad day, that one.
+
+# {fact} = what they found here
+=deed_here_find
+n: You found {fact} right about here. I remember the noise.
+n: This is the spot. {fact}, and you, and a lot of cheering.
+s: I remember {fact} from around here. You were pleased with yourself.
+s: Right here is where {fact} turned up. A good day, that.
+k: This is the place. {fact}, right about here. I glowed so hard.
+k: You dug up {fact} here. Best day we've had in a while.

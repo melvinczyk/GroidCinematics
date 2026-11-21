@@ -1,0 +1,142 @@
+{
+ "layers": [
+  {
+   "tex": "cfx_impact",
+   "emit": {
+    "burst": 1
+   },
+   "life": 6,
+   "size": 3.2,
+   "rot": [
+    0,
+    360
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint2"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "tex": "smoke",
+   "blend": "alpha",
+   "emit": {
+    "burst": 8
+   },
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 0.6
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.08,
+     0.16
+    ],
+    "spread": 40
+   },
+   "life": [
+    12,
+    20
+   ],
+   "size": [
+    1.2,
+    1.8
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     1.8,
+     "out"
+    ]
+   ],
+   "drag": 0.93,
+   "spin": [
+    -3,
+    3
+   ],
+   "color": "#8a7660",
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0.55
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "ring",
+   "tex": "shock",
+   "dur": 6,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": [
+    [
+     0,
+     0.2
+    ],
+    [
+     1,
+     2.6,
+     "out"
+    ]
+   ],
+   "width": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0.1
+    ]
+   ],
+   "color": "white",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "axisDir": true
+  }
+ ]
+}

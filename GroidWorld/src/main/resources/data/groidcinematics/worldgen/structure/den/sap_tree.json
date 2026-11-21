@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/sap_tree",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:antarchy_hercules_beetle",
+  "resident_pos": [
+    20,
+    5,
+    24
+  ]
+}

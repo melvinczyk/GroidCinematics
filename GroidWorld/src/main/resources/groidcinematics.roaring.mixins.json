@@ -1,0 +1,22 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.groid.cinematics.compat.roaring.kaizo.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "com.groid.cinematics.compat.roaring.kaizo.mixin.KaizoMixinPlugin",
+  "mixins": [
+    "TickProcedureMixin",
+    "AttackManagerMixin",
+    "MusicMixin",
+    "DarkCrystalMixin",
+    "DarkPrismMixin",
+    "BladeMixin",
+    "BulletMixin",
+    "SlashMixin",
+    "QuickSlashMixin",
+    "StarCrystalMixin"
+  ],
+  "client": [
+    "BossBarMixin"
+  ]
+}

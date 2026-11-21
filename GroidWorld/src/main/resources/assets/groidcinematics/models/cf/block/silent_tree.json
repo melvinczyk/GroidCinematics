@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:cf/block/silent_tree",
+    "up": "groidcinematics:cf/block/silent_tree",
+    "north": "groidcinematics:cf/block/qwe2",
+    "east": "groidcinematics:cf/block/qwe2",
+    "south": "groidcinematics:cf/block/qwe2",
+    "west": "groidcinematics:cf/block/qwe2",
+    "particle": "groidcinematics:cf/block/silent_tree"
+  },
+  "render_type": "solid"
+}

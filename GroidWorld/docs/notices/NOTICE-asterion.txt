@@ -1,0 +1,6 @@
+Asterion 1.6.9 (Forge 1.20.1) by DarkFox and Kronoz (AMALGAM Proprietary License, all rights reserved).
+Ported into Groid World (com.groid.cinematics.added.asterion; assets under geo/, animations/, textures/, sounds/, structures/ in an asterion/ folder) with the authors'
+permission (obtained by the Groid Pack owner, recorded 2026-11-02). All rights in the original remain the authors'.
+Ported: the Minotaur and its axe and swords, its arena (the nine catacomb arena parts) with the blocks they need, three labyrinth ruins and their shale blocks, the boss's sound effects.
+Not ported: the labyrinth dimension and its maze generation, the catacombs, the forge, the beetles and centipede, the construct, the items and crafting, the ambient and music sound
+(90 MB of the original), the boss's cinematics and ragdolls, the Dead Sun event and the saved world state.

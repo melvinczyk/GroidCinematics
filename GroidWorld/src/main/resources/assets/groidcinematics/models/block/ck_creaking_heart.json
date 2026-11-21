@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "groidcinematics:block/ck/creaking_heart_off_top",
+    "up": "groidcinematics:block/ck/creaking_heart_off_top",
+    "north": "groidcinematics:block/ck/creaking_heart_off",
+    "east": "groidcinematics:block/ck/creaking_heart_off",
+    "south": "groidcinematics:block/ck/creaking_heart_off",
+    "west": "groidcinematics:block/ck/creaking_heart_off",
+    "particle": "groidcinematics:block/ck/creaking_heart_off_top"
+  },
+  "render_type": "solid"
+}

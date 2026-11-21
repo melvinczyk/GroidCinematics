@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.groid.cinematics.compat.ydtwo.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "com.groid.cinematics.compat.ydtwo.mixin.TwistedMixinPlugin",
+  "mixins": [
+    "TwistedIntroMixin"
+  ],
+  "client": [
+    "TwistedBoomMixin",
+    "TwistedModelMixin"
+  ]
+}

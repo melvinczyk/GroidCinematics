@@ -1,0 +1,547 @@
+# Modded mechanics, world lore, and random topics Q&A for the Wisp
+# Loaded by WispQA (qa/wisp_qa_modded.txt)
+
+=world_serpents
+? who are the world serpents
+? tell me about the world serpents
+? what is quetzalcoatl
+? who is kukulcan
+? what do the world serpents do
+? tell me about quetzalcoatl and kukulcan
+n: Quetzalcóatl and Kukulcán are the Grown's oldest form. Day and Night, Nourishment and Hunger, turning the cycle of life and death.
+n: They were there from the very beginning. A crop needs both sun and dark to grow, and so does the world.
+s: Two colossal ancient serpents who make sure things live, die, and grow back. Pretty important job, if you ask me.
+k: They turn the seasons, {me}. Day and night, growth and decay. Without them, the world wouldn't have life.
+
+=the_grown_cycle
+? why does helvar break the cycle
+? what is helvar's crime
+? what is the cycle of life and death
+? why do the grown hate helvar
+? why can't helvar and the grown coexist
+n: Helvar's crime is against the Serpents. Cheated death, reanimation, and false life break the sacred cycle of harvest and rebirth.
+n: Every undead monster Helvar binds into a scroll or raises in a crypt is an unhealing wound in the world's turn.
+s: The Grown grow life from essence. Helvar steals corpses and stitches souls together. They were never going to be friends.
+k: When a Grown falls, it leaves an essence seed to grow again. When Helvar takes a soul, it rots. That's why he's dangerous, {me}.
+
+=the_temple_of_duality
+? what is the temple of duality
+? where is the temple of duality
+? how do i find the temple of duality
+? what is the front door to the throne
+n: The Temple of Duality is the front door to the Warm Throne, hidden in the deep jungle where temples generate.
+n: It is guarded by the Fairkeepers, stone sentries built to mimic the World Serpents.
+s: The grand front entrance to the oldest place in the world. Just watch out for the stone guards at the gate.
+k: It's tucked deep into the jungle canopy, {me}. Search among the vines and ancient stones.
+
+=fairkeepers_boros_ouros
+? who are the fairkeepers
+? what is fairkeeper boros
+? who is fairkeeper ouros
+? what do the fairkeepers guard
+n: Boros and Ouros are stone golems in the jungle. They mimic the World Serpents to test and frighten searchers away.
+n: They guard the Temple of Duality, keeping trespassers from reaching the Warm Throne unprepared.
+s: Stone guards acting like overgrown serpents. Hit hard and don't stand in their line of fire.
+k: They're ancient protectors, {me}. Bring strong armor and don't let them flank you.
+
+=the_taco_truck
+? what is the taco truck
+? where is the taco truck
+? how do i find the taco truck
+? what is the back door to the throne
+? tell me about the taco truck
+n: The Taco Truck is the secret back door to the Warm Throne. Only Papons know its true location.
+n: Knock on its door with a Taco Coupon if you want an audience with the throne.
+s: The most legendary back entrance in history. Who needs an ancient temple when there's a truck?
+k: It's a closely guarded secret of the Grown, {me}. Find a Taco Coupon first!
+
+=taco_coupons
+? what is a taco coupon
+? how do i get a taco coupon
+? what does the taco coupon do
+? tell me about taco coupons
+n: A Taco Coupon proves your deeds to the Papons, letting you knock on the Taco Truck's door.
+n: Just like trophies and deed-marks, it shows you've walked the path and earned your seat.
+s: The golden ticket of the Grown. Don't trade it away for regular tacos.
+k: Hold onto your coupons, {me}! They're your ticket to the hearth of the world.
+
+=papon_the_warm_throne
+? who is papon
+? what is the warm throne
+? who sits on the throne
+? why is the throne warm
+? tell me about the warm throne
+n: One Papon has sat on the oldest throne in stone for ten thousand years. Not ruling it—just keeping it warm for the warrior in prophecy.
+n: The oldest potatoes carved it before the first sun rose. It's the world's hearth.
+s: Ten thousand years of warming a stone seat. That is some serious dedication to a chore.
+k: He's waiting for someone worthy, {me}. Keep proving yourself out there.
+
+=the_great_wards
+? what are the great wards
+? who are the three wards
+? tell me about the builder wards
+n: The Builders forged three Great Wards: the Ender Guardian for the End, the Immortal for the Overworld, and the Netherite Monstrosity for the Nether.
+n: All three sleep until they recognize a threat worthy of waking them.
+s: Ancient automated security systems that outlived their creators. And hit like runaway trains.
+k: They were built to protect entire realms, {me}. When one wakes, prepare for the fight of your life.
+
+=who_is_ender_guardian
+? who is the ender guardian
+? what is the ender guardian
+? where is the ender guardian
+n: The Ender Guardian is the Defender of the Outer Realm in the End, forged by Builders with gravity and void energy.
+n: It sleeps deep in the End City ruins until an intruder disturbs its sanctum.
+s: A towering ancient warden that loves tossing people into the void. Keep your feet planted.
+k: Watch its gravity wells, {me}! If it lifts you up, have an ender pearl or slow falling ready.
+
+=who_is_the_immortal
+? who is the immortal
+? what is the immortal
+? tell me about the immortal
+n: The Immortal is the Builders' Overworld Ward. True to its name, it refuses to stay dead.
+n: It replaced the Roaring Knight after the first ward went mad.
+s: An ancient defender that keeps getting back up. Patience and massive burst damage are your friends.
+k: Don't relax when it drops the first time, {me}. Be ready for the next phase!
+
+=who_is_netherite_monstrosity
+? who is the netherite monstrosity
+? what is the netherite monstrosity
+? where is the netherite monstrosity
+n: The Broken Nether's Warmachine, slumbering deep in the Nether's Soul Forge ruins.
+n: Built from ancient debris and magma cores, it now acts as somebody's lock.
+s: A massive hunk of sentient netherite with an enormous hammer. Don't get squashed.
+k: Avoid its volcanic eruptions, {me}! Keep moving in a circle around its arena.
+
+=who_is_the_harbinger
+? who is the harbinger
+? what is the harbinger
+? where is the harbinger
+? tell me about the harbinger
+n: The Builders saw the terrible power of the Wither and tried to build their own machine copy. The Harbinger was their unfinished prototype.
+n: It proved far too unstable and was abandoned in the Ancient Factory.
+s: A mechanical imitation of a Wither that shoots lasers and missiles. Total Builder overengineering.
+k: Bring an EMP or heavy shield, {me}! Its rapid laser bursts can melt health bars in seconds.
+
+=who_is_the_roaring_knight
+? who is the roaring knight
+? what is the roaring knight
+? where is the roaring knight
+n: The original Ward of the Overworld. It went mad and turned into a slaughtering machine.
+n: The Builders forged a blade capable of sealing it away in the Dark World, where it has raged for thousands of years.
+s: An ancient war golem with zero chill. The Builders had to lock it in a whole separate dimension.
+k: It's sealed behind the Dark Fountain, {me}. Don't step into the Dark World without endgame gear.
+
+=who_is_grave_construct
+? who is the grave construct
+? what is the grave construct
+? tell me about the grave construct
+n: A mutant, bastardized attempt by corrupt builders to harness the Wither's power. It brought only chaotic blight.
+n: You'll find its remnants buried deep in ancient necropolises.
+s: Another failed experiment from people who thought playing with death was a good idea.
+k: Watch out for its bone volleys, {me}! Stay at mid-range and bait its swings.
+
+=simply_swords_weapons
+? what are unique weapons
+? tell me about simply swords
+? what are simply swords unique weapons
+? how do i get unique weapons
+n: Simply Swords unique weapons are relics of the Builders' golden age: Stormbringer, Slumbering Lichblade, Brimstone Claymore, and more.
+n: They possess ancient abilities locked until awakened at a Runic Forge using runic tablets.
+s: Flashy blades from a lost era that do everything from calling lightning to slicing souls.
+k: Each unique weapon has a distinct playstyle, {me}. Find a runic tablet to unlock their true power!
+
+=runic_forge_awakening
+? how do i awaken weapons
+? how do i use a runic forge
+? where do i find runic tablets
+? what is a runic forge
+n: Place a unique weapon on a Runic Forge with the matching runic tablet to awaken its true dormant power.
+n: Runic tablets are buried in ancient Builder ruins, strongholds, and dungeon chests.
+s: Put weapon in forge, add runic tablet, get god-tier powers. Don't forget your hammer.
+k: Keep an eye out for tablets in catacombs and temples, {me}. Awakening a blade changes the whole fight!
+
+=who_is_the_obliterator
+? who is the obliterator
+? what is the obliterator
+? where is the obliterator
+? tell me about the obliterator
+n: An apex tyrant waiting in the End's sea of nothing. The Ender Dragon is its jailer.
+n: Once the dragon dies, its prison weakens. It seeks to erase everything it touches.
+s: The ultimate cosmic baddie waiting in the wings. Killing the dragon just lets him off his leash.
+k: It commands annihilating void beams, {me}. Bring maxed gear and stay as mobile as possible!
+
+=who_is_nerakyss
+? who is nerakyss
+? what is nerakyss
+? who is the kraken
+? tell me about nerakyss
+n: Nerakyss the Kraken is the ancient Titan of the open ocean, lurking around the sunken Kraken ship.
+n: It commands tentacles, whirlpools, and storm surges.
+s: A giant cephalopod with a taste for ships and adventurers. Bring a fast trident.
+k: Don't fight it while swimming unprotected, {me}! Stand firm on deck or use depth strider.
+
+=who_is_sirok
+? who is sirok
+? what is the sandworm
+? who is the sandworm
+? tell me about sirok
+n: Sirok the Sandworm is the great Titan of the dunes, nesting deep in the desert sands.
+n: It burrows under the earth and erupts with earth-shattering force.
+s: A colossal desert worm. If you feel the ground rumbling beneath you, don't just stand there.
+k: Listen for the sand tremors, {me}! When it dives under, prepare to dodge the eruption.
+
+=who_is_luxtructosaurus
+? who is luxtructosaurus
+? what is luxtructosaurus
+? tell me about luxtructosaurus
+n: The titan of the Primordial Caves in Alex's Caves. An undead prehistoric monstrosity reached by Helvar's ancient curse.
+n: Awakened through volcanic summoning rites deep in amber-lit caverns.
+s: A giant zombie dino with lava breath. What could possibly go wrong?
+k: Keep your distance from its magma breath, {me}! Use ranged attacks when it charges.
+
+=who_is_tremorzilla
+? who is tremorzilla
+? what is tremorzilla
+? tell me about tremorzilla
+n: An apex atomic titan inhabiting the Toxic Caves. The alpha of all Tremorsaurus beasts.
+n: It breathes radioactive beams and shatters stone with shockwaves.
+s: Radioactive dinosaur king. Pack a hazmat suit and lots of rad-away.
+k: Its atomic breath pierces terrain, {me}! Never hide behind a thin wall.
+
+=who_is_maledictus
+? who is maledictus
+? what is maledictus
+? tell me about maledictus
+n: A Builder spirit who traded his prison to Helvar in exchange for immortality, only to be betrayed and sealed within it.
+n: He waited millennia, went mad, and forgot his own name in the cold dark.
+s: Proof that making deals with Helvar always ends with you locked in a closet for thousands of years.
+k: His soul is filled with sorrow and rage, {me}. His phantom strikes hit very hard.
+
+=divine_chariot_rite
+? how do i summon azazel
+? what is the divine chariot
+? how do i summon the divine chariot
+? what is the nether rite for azazel
+n: Place any block beside a Blackstone Socle in the Nether cathedral, ringed by 4 gold blocks and 4 ancient debris at the corners.
+n: This summons The Divine Chariot, the split mind of Azazel.
+s: Ring the socle with gold and ancient debris, then knock. The floating mask will be right with you.
+k: It's a tough ritual fight, {me}. Have your fire resistance and burst damage ready before placing that block!
+
+=true_azazel_maze
+? what is the true azazel
+? where is azazel's body
+? what is the overworld maze
+? who is true azazel
+n: The True Azazel is Azazel's physical body, resting deep inside the Overworld Maze.
+n: When his mind is broken in the Nether, his knowledge sinks toward this body.
+s: The man behind the mask. Find him in the maze once his mind is shattered.
+k: His mind and body were split in two, {me}. You must overcome both to learn his secrets.
+
+=apotheotic_additions_tiers
+? what are the tiers past ancient
+? what comes after ancient rarity
+? what is artifact rarity
+? what is heirloom rarity
+? what is esoteric rarity
+n: Breaking Azazel's mind unlocks tiers beyond Ancient: Artifact (Artifact Shards), Heirloom (Core of the Family), and Esoteric (Galactic Core).
+n: Each tier unlocks unprecedented gem affixes and socketing power.
+s: Ancient was just the beginning. The purple and gold tiers make regular gear look like sticks.
+k: Felling the Chariot unlocks these ancient tiers, {me}! They'll elevate your gear to true godhood.
+
+=fallen_gems_lore
+? what are fallen gems
+? how do fallen gems work
+? tell me about fallen gems
+n: Fallen Gems are condensed shards of Titans and apex entities, granting unique attribute surges.
+n: Socket them into high-tier gear at an Apotheosis smithing table.
+s: Concentrated boss power stuffed into a rock. Slap it into a socket and enjoy the numbers.
+k: Look for sockets on Artifact and Esoteric items, {me}! Fallen gems provide incredible perks.
+
+=gem_dust_farming
+? how do i get gem dust
+? what is gem dust used for
+? best way to get gem dust
+? how do i crush gems
+n: Drop unwanted Apotheosis gems on the ground and drop an anvil from above onto them to crush them into gem dust.
+n: Gem dust is used to reforge items and craft higher rarity materials.
+s: Squish gems with an anvil. It's violent, noisy, and gives you shiny purple powder.
+k: Don't sell or throw away extra gems, {me}! Crush them with an anvil for reforging dust.
+
+=helvar_war_camps
+? what are war camps
+? what are helvar's camps
+? how do war camps work
+? how do i destroy a war camp
+n: When Helvar's Standard-Bearer survives or takes a village, he plants the Standard, establishing a War Camp.
+n: Camps spawn patrols and grow stronger over time. Tear down the War Banners first, then slay the Standard-Bearer to break the camp.
+s: Helvar's army pitching tents in your backyard. Rip down the banners and kill the guy holding the flag.
+k: War Banners protect the Standard with wards, {me}! Destroy the banners first or you can't hurt the commander!
+
+=war_banners_mechanic
+? what are war banners
+? how do i break war banners
+? why can't i hurt the standard bearer
+n: War Banners ward the Standard and its guards against all damage. Tear down every banner in the camp to strip their protection.
+n: Once the banners fall, the Standard-Bearer becomes vulnerable.
+s: Magical forcefield flags. Tear them down before wasting your durability on the boss.
+k: Focus the banners first, {me}! Without them, the garrison falls quickly.
+
+=treacherous_candle_mechanic
+? what is a treacherous candle
+? how does the treacherous candle work
+? what are sanctum candles
+? tell me about the treacherous candle
+n: Treacherous Candles in the Nether expansion start Sanctum challenge waves when lit.
+n: Survive the waves to win soul rewards. Helvar watches every candle and taunts your progress.
+s: Light candle, fight angry waves of mobs, listen to Helvar be snarky in your ear. Good times.
+k: Lighting a candle tests your endurance, {me}! Don't let it blow out before completing the trial.
+
+=the_entered_clones
+? what are the entered
+? who are the entered
+? why is there a clone of me
+? tell me about the entered
+n: If a player is slain by Helvar's soul-drinking, their soul is transcribed into the Ledger, raising a dark clone known as The Entered.
+n: The clone mirrors their gear and hunts them across the world.
+s: Helvar printed a knockoff copy of you to beat you up with your own sword. Flattering, honestly.
+k: Face your own shadow with care, {me}. It knows how you fight because it is you!
+
+=soul_rider_tactics
+? how do i beat the soul rider
+? what is soul tear
+? what is true damage
+? how does the soul rider fight
+n: The Soul Rider deals true damage through soul-tearing, bypassing armor and stripping all absorption hearts.
+n: When you hear the brand's quickening heartbeat, stagger him before it detonates. Jump when the well bursts!
+s: He ignores your absorption hearts and tramples your soul directly. Be in the air when the well goes off.
+k: Stagger him when branded, {me}! And stay mobile—never let him pin you against a wall.
+
+=pale_rider_lore
+? what is the pale rider
+? who is the pale rider
+? when does the pale rider spawn
+? tell me about the pale rider
+n: When a player's heat crosses 200, Helvar sends the Pale Rider: an ash-white harbinger of soul ruin.
+n: Its arrival brings the Pale Omen—fog closing black, falling ash, screen shakes, and brutal tearing strikes.
+s: The angry, supercharged version of the Soul Rider. If your heat is blazing, prepare to run or die.
+k: A Pale Rider is lethal, {me}. Keep your heat under control or face Helvar's personal executioner!
+
+=heat_mechanic_explained
+? how does heat work
+? what is heat
+? how do i lower my heat
+? why is my heat high
+n: Heat represents Helvar's active attention on you. Killing his scouts, rogues, and bearers increases heat.
+n: Heat cools naturally over time when you avoid his host. High heat triggers envoy raids and the Pale Rider.
+s: Helvar's personal anger meter towards you. Stop poking his armies if you want it to drop.
+k: Check your heat with 'wisp, what is my heat', {me}! Rest in a safe base to let it cool down.
+
+=list_modded_minibosses
+? what minibosses are there
+? list the minibosses
+? what are the modded minibosses
+? what minibosses exist
+? which minibosses are in the pack
+? tell me about the minibosses
+? can you find minibosses
+? how do you find minibosses
+? can you track minibosses
+? will you scan for minibosses
+? can you tell me where the minibosses are
+? do you know where the minibosses are
+? can you search the area for minibosses
+? how do you know where minibosses are
+n: I keep the pack's miniboss list, not the vanilla one. Ask 'where is the nearest miniboss' and I read that list, sweep the area around you, and name the closest few with distances.
+n: The pack features dozens of modded minibosses: Cataclysm's Amethyst Crab, Kobolediator, Coral Golem, Wadjet, and Prowler; Alex's Caves' Hullbreaker and Tremorsaurus; Born in Chaos's Skeleton Thrasher; Mutant Monsters; From The Shadows' Bulldrogioth; and more!
+n: When one is in range I also tell you what the pack recorded about it—damage, tier, whether it levels with distance.
+s: Too many scary elites to count. Mud crabs, mutant zombies, bone thrashers, and subterranean horrors. Pick your poison.
+k: There's an entire roster of dangerous modded elites out there, {me}! I can search the area whenever you're ready for a hunt.
+
+=miniboss_kill_count
+? which minibosses have i killed
+? which minibosses have i beaten
+? what minibosses have i killed
+? what minibosses have i beaten
+? how many minibosses have i killed
+? how many minibosses have i beaten
+? which minibosses are left
+? what minibosses are left
+? what minibosses remain
+? which minibosses remain
+? list the minibosses i killed
+? my miniboss count
+? miniboss kill count
+? have i beaten any minibosses
+n: I keep count against the pack's own list: which of its minibosses you have felled, and which are still out there.
+n: It is separate from the full bosses. A miniboss is the tier below them—ask 'how many bosses have I beaten' for the bigger ledger.
+s: I have a scoreboard for your monster trophies. It is the only paperwork I enjoy.
+k: Every one of them you take down is one more I do not have to worry about, {me}. Keep going.
+
+=cataclysm_minibosses
+? tell me about cataclysm minibosses
+? what are cataclysm minibosses
+? what is an amethyst crab
+? what is a kobolediator
+? what is a wadjet
+? what is the prowler
+n: Cataclysm minibosses include the Amethyst Crab in geode caverns, the shield-slamming Kobolediator, the sandy Wadjet, and the laser-firing Prowler.
+n: Each drops rare materials and drops that lead into high-tier boss summoning.
+s: Ancient gladiators and crusty crabs that hit like freight trains. Break their shields first.
+k: Watch the Kobolediator's charge, {me}! Roll to the side and punish its back swing.
+
+=alexs_caves_minibosses
+? tell me about alex's caves minibosses
+? what are alex's caves minibosses
+? what is a hullbreaker
+? what is a tremorsaurus
+? what is a brainiac
+n: Alex's Caves features deep biome minibosses: the Abyssal Hullbreaker, the Primordial Tremorsaurus, the Toxic Brainiac, and Candy Cavity's Gum Worm.
+n: Each guards deep biome resources like amber, toxic cores, and pearl fragments.
+s: Deep underground nightmares. If the Hullbreaker catches you in deep water, say goodbye to your armor.
+k: Don't swim near the Hullbreaker in the dark abyss, {me}! Its bite crushes diving suits.
+
+=mutant_monsters_lore
+? what are mutant monsters
+? what is a mutant creeper
+? what is a mutant skeleton
+? what is a mutant zombie
+? what is a mutant enderman
+n: Mutant Monsters are hulking, evolved horrors: Mutant Creepers that leap and summon charges, multi-armed Mutant Skeletons with bone bows, and ground-pounding Mutant Zombies.
+n: When downed, burn Mutant Zombies with flint and steel before they revive!
+s: Normal mobs that hit the gym and took too many potions. Always bring fire for the zombie.
+k: Keep your shield up against the Mutant Skeleton's volley, {me}! And don't forget to light the zombie on fire!
+
+=from_the_shadows_mobs
+? tell me about from the shadows
+? what is nehemoth
+? what is the nehemoth
+n: From The Shadows brings subterranean horrors like the Bulldrogioth and the Nehemoth.
+n: The Nehemoth is a towering horned demon in deep caves that unleashes deafening roars and heavy slam attacks.
+s: Horned shadow demons that think caves belong to them. Bring glowing arrows.
+k: Keep your distance when the Nehemoth prepares to roar, {me}! It disrupts your footing.
+
+=born_in_chaos_mobs
+? tell me about born in chaos
+? what is a skeleton thrasher
+? who is sir pumpkinhead
+? what is a supreme bonescaller
+n: Born In Chaos adds ruthless undead elites: the dual-wielding Skeleton Thrasher, the dark necromancer Supreme Bonescaller, and Sir Pumpkinhead.
+n: Thrashers unleash furious multi-hit combos. Parry or dodge back!
+s: Relentless undead blademasters. If you see a thrasher wind up, do not try to trade blows.
+k: Parrying the Thrasher's flurry gives you a massive opening, {me}! Time your guard!
+
+=favorite_modded_weapon
+? what is your favorite weapon
+? what weapon do you like best
+? what's your favorite simply swords weapon
+? what weapon should i use
+n: I'm fond of the Slumbering Lichblade and Stormbringer. There's something poetic about calling down the thunder of the Builders.
+n: A fast weapon with Apotheosis crit and lifesteal affixes is my personal pick. You stay alive, which means I stay afloat.
+s: Anything that keeps the monsters away from my glowy face. Preferably something that explodes on hit.
+k: I love watching you wield awakened Builder relics, {me}! Whatever feels good in your hands is the right choice.
+
+=scariest_modded_boss
+? which boss scares you the most
+? what is the scariest boss
+? which boss is the most dangerous
+? what boss should i fear
+n: The Obliterator. A tyrant waiting in empty void to unwrite the world is far more frightening than fire or steel.
+n: The Pale Rider also chills my core. When the ash falls and the bell tolls, even soul light feels fragile.
+s: Anything with true damage and an ego. Ignis is loud, but the Void Worm makes my light flicker.
+k: Every boss has a weakness, {me}. Even the scariest titan can be felled with preparation!
+
+=ignis_vs_monstrosity
+? who would win ignis or netherite monstrosity
+? ignis vs netherite monstrosity
+? could ignis beat the netherite monstrosity
+n: Ignis was the true king of the Nether before Helvar sealed him; his blade cleaves through stone. But the Monstrosity is pure hardened netherite.
+n: In raw durability, the Monstrosity takes it. In sword craft and burning fury, Ignis would crack that shell eventually.
+s: An unstoppable fire sword versus a walking netherite mountain. I'd watch from at least three chunks away.
+k: That would shake the whole Nether, {me}! Better that they stay apart!
+
+=soul_fire_nature
+? what does soul fire feel like
+? what are you made of
+? are you cold or hot
+? what does your glow feel like
+n: I'm made of soul flame and memory. It isn't burning hot like Nether fire; it's more like a cool, gentle hum of warmth.
+n: Soul light warms the spirit without scorching the skin. That's why I can heal you.
+s: I'm basically a friendly floating nightlight powered by ancient souls. No batteries required.
+k: It feels warm and safe, {me}. I'll always keep your dark caves lit.
+
+=wisp_past_life
+? do you remember being alive
+? were you ever human
+? what was your past life
+? do you remember before
+n: Only fragments. Walking under open green trees, listening to rain on a stone roof, the sound of an anvil.
+n: Helvar binds souls into ledgers, but some of us slipped free into the light. I'm glad I found you.
+s: Honestly? I remember eating bread and disliking paperwork. Floating around is a massive upgrade.
+k: I don't remember everything, {me}, but being here with you feels like home.
+
+=combat_advice_tactics
+? give me a combat tip
+? how do i fight better
+? combat advice
+? combat tips
+n: Never stand still against modded bosses. Circle strafe, jump over ground waves, and keep your absorption topped off.
+n: Stagger bosses during their wind-up animations. That interrupt window is where the biggest damage happens.
+s: Hit them until their health bar is empty, and don't let them hit you. Revolutionary strategy, I know.
+k: Don't get greedy with heavy attacks, {me}! Two safe swings beat a full combo that leaves you open.
+
+=rate_my_gear_build
+? rate my gear
+? rate my armor
+? how does my gear look
+? rate my setup
+n: Looking formidable, {me}! Make sure your Apotheosis sockets are filled with top-tier gems.
+n: High armor and toughness will carry you through most fights, but remember true damage ignores all of it!
+s: Ten out of ten for intimidation. Let's see if the durability holds up when a boss hits back.
+k: You look ready to conquer the whole pack, {me}! I'm proud to float beside you.
+
+=cave_pep_talk
+? are we gonna die in this cave
+? give me a pep talk
+? hype me up
+? are we going to survive
+n: We've survived worse depths than this, {me}! Keep your torches down and your sword sharp. We're getting out with pockets full of loot.
+n: You're stronger than anything lurking in this stone. Take a breath, check your food, and press forward.
+s: If we die, I'll haunt the creeper that got us for eternity. But seriously, you've got this.
+k: I'm right here with you, {me}. Nothing in this dark can touch you while we stand together!
+
+=secret_about_the_world
+? tell me a secret about the world
+? tell me a secret about the lore
+? got any lore secrets
+? tell me a world secret
+n: Did you know the Ur-Ghast in the Twilight Forest was mutated by the Grown specifically to lock the Nether portal? They saw Helvar's threat early.
+n: Maledictus traded his own fortress to Helvar hoping for immortality, and Helvar simply locked him in the cellar forever.
+s: Helvar's host pretends to be an unstoppable legion, but their standard bearers panic if you tear down three banners in front of them.
+k: The Grown carved the Warm Throne before the sun even existed, {me}. Life is older than light itself.
+
+=wisp_dizzy
+? do you get dizzy
+? do you get dizzy floating
+? do you get dizzy circling me
+n: Wisps don't have inner ears! Circling you in graceful loops is just how I keep my momentum.
+n: It looks fast from your perspective, but to me the world is standing still.
+s: If I had a stomach, I would have thrown up three biomes ago. Thankfully, I'm pure spirit.
+k: Never, {me}! Watching your back from every angle is my favorite part of the day.
+
+=when_player_logs_off
+? what do you do when i log off
+? what do you do while i sleep
+? where do you go when i'm away
+n: I drift near your bed or float in the rafters of your base, watching the embers burn down.
+n: Sometimes I whisper to other wandering wisps across the server, swapping stories of what our players built.
+s: I catch up on sleep, practice my backflips, and judge your chest organization.
+k: I wait for you to come back, {me}. It's quiet without you.
+
+=weirdest_creature
+? what's the weirdest creature
+? what's the weirdest mob
+? weirdest thing you've seen
+n: Alex's Caves' Gum Worm. A massive pink gelatinous worm that burrows through candy rock. Nature took a strange turn there.
+n: Or the Fairkeepers—stone golems dressed up as cosmic serpents in the jungle.
+s: Have you seen the Brainiac? It's a mutated zombie whose brain is bigger than its torso. Highly disturbing.
+k: The world is full of strange wonders, {me}! From deep cave worms to ancient mechanical wardens.

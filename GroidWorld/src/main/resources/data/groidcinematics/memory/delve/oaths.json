@@ -1,0 +1,91 @@
+{
+ "_comment": "Oaths (docs/delve/OVERHAUL.md section 7): one per delve, chosen at the entrance, each a trade. Bought in the Remembrance tree (oath_<id>).",
+ "oaths": [
+  {
+   "id": "steel",
+   "name": "Steel",
+   "cost": "No shop heal",
+   "desc": "+20% damage, no shop heal",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_damage",
+     "op": "multiply_base",
+     "v": 0.2
+    }
+   ],
+   "no_shop_heal": true,
+   "icon": "stone_fragments",
+   "gain": "+20% damage"
+  },
+  {
+   "id": "collector",
+   "name": "Collector",
+   "cost": "Fewer boon cards",
+   "desc": "Relic rooms, fewer boon cards",
+   "fx": [],
+   "draft": 2,
+   "relics": true,
+   "icon": "copper_ring",
+   "gain": "Relic rooms"
+  },
+  {
+   "id": "pathfinder",
+   "name": "Pathfinder",
+   "cost": "-10% health",
+   "desc": "+30% Fragments, -10% health",
+   "fx": [
+    {
+     "t": "frag_mult",
+     "v": 0.3
+    },
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.max_health",
+     "op": "multiply_base",
+     "v": -0.1
+    }
+   ],
+   "nemesis": true,
+   "icon": "torn_scroll",
+   "gain": "+30% Fragments"
+  },
+  {
+   "id": "ash",
+   "name": "Ash",
+   "cost": "No regen",
+   "desc": "Kills heal, no regen",
+   "fx": [
+    {
+     "t": "no_heal"
+    },
+    {
+     "t": "kill_heal",
+     "v": 2
+    }
+   ],
+   "icon": "fire_key1",
+   "gain": "Kills heal"
+  },
+  {
+   "id": "tempest",
+   "name": "Tempest",
+   "cost": "Take +15%",
+   "desc": "+25% attack speed, take +15%",
+   "fx": [
+    {
+     "t": "attr",
+     "attr": "minecraft:generic.attack_speed",
+     "op": "multiply_base",
+     "v": 0.25
+    },
+    {
+     "t": "taken_mult",
+     "v": 0.15
+    }
+   ],
+   "icon": "reforge_blue_big3",
+   "gain": "+25% attack speed"
+  }
+ ]
+}

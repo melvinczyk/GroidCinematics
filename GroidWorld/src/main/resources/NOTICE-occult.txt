@@ -1,0 +1,23 @@
+The Occultore, Seeping and Weaver models, animations and textures (assets/groidcinematics/{geo,animations,textures}/entity/hand/{occultore,seeping,weaver}.*)
+are from the mod "Occult" by ListedNightmare, released under the MIT License (its mods.toml: license="MIT License"). Animation names were prefixed
+"animation.<mob>." to match this mod's convention; nothing else about the assets was changed.
+
+MIT License. Copyright (c) ListedNightmare.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+The Hierophant's body (assets/groidcinematics/{geo,animations,textures}/entity/hand/hierophant.*) is the Manipulator of the mod "Cult of Azazel" with that mod's Azazel wings set on its
+back, and the cult's guards' skins (occultore/seeping/weaver.png and their glow masks) are Occult's textures recoloured from Cult of Azazel textures: both built by tools/gen_hand_assets.py
+from the Cult of Azazel's own files, which are released under the MIT License (its mods.toml: license="MIT"). Same terms as above; Cult of Azazel's copyright notice applies to its parts.
+
+Also from Cult of Azazel, by the same script: the Believer (believer.*: its Believer model, animations and praying texture), the Bell-Ringer (bell_ringer.*: its Bellemoth model,
+texture and animations, with "rise" and "toll" clips added), the Gehinnom Guard's sun-disc worn by the Occultore, the Gilded Occultore and the Weaver (its texture placed on their
+atlases and gilded), and the Gilded Golem's golds that the guards' trims and the Gilded Occultore (gilded_occultore.*, Occult's Occultore) are coloured from.

@@ -1,0 +1,525 @@
+# Wisp Q&A: battle mode, quick-swap and fighting alongside it
+=battle_what
+? what is battle mode
+? what is battlemode
+? what does battle mode do
+? tell me about battle mode
+? explain battle mode
+? what happens in battle mode
+? whats battle mode
+? what is your battle mode for
+n: Battle mode is me being serious. I mark the nearest threat, tell you which side it's on, spend my glow on you the moment you're hurt, and nag about food. Say 'battlemode' to bring it up.
+n: It's the loud version of the ordinary watch. In battle mode I call out threats by direction and count, keep the nearest one lit, and heal you sooner. 'battlemode off' or 'stand down' ends it.
+n: War face on, lookout sharpened. I track what's after you, where it is, and how many; I spend aid the moment your health dips; I remind you to eat. That's battle mode.
+s: It's me doing the part of a companion that actually matters. Which is new, I know.
+k: Battle mode is me watching you properly, {me}. Nothing gets to surprise us. Say the word.
+
+=battle_use
+? how do i use battle mode
+? how do i turn on battle mode
+? how do i start battle mode
+? how do i activate battle mode
+? how do i enter battle mode
+? what do i say for battle mode
+? battle mode command
+? how do i get you into battle mode
+? how do i make you fight
+? how do i ready you
+n: Say 'battlemode', 'battle mode', 'combat mode' or 'ready for battle'. I take it up and stay until you stand me down.
+n: Just say 'battlemode' or 'ready for battle'. If a fight finds you first, I take it up on my own.
+n: Tell me 'battlemode', or ask 'are you ready for battle'. I'll do the rest.
+s: You say the words 'battle mode'. I do the work. It's a good arrangement for one of us.
+k: Say 'battlemode', {me}, or just shout at the thing chasing you. I'll know.
+
+=battle_off_how
+? how do i turn off battle mode
+? how do i stop battle mode
+? turn off battle mode
+? how do i end battle mode
+? battle mode off
+? how do i stand you down
+? make battle mode stop
+n: Say 'battlemode off', 'combat mode off', 'stand down' or just 'stop'. I put the war face away.
+n: 'battle mode off' ends it, or 'stand down'. I also end it myself once the quiet holds.
+n: Tell me to stop or stand down. No drama.
+s: Say 'off'. I'm not going to guess at an angry silence.
+k: Just say 'stand down', {me}. Or 'battle mode off'. You never have to worry about hurting my feelings.
+
+=battle_auto
+? does battle mode turn on by itself
+? do you enter battle mode automatically
+? will you go into battle mode on your own
+? does battle mode activate on its own
+? why did you enter battle mode
+? do you start battle mode without me asking
+? does it turn off by itself
+? does battle mode turn off automatically
+? will battle mode end on its own
+? does battle mode wear off
+n: If something starts hunting you, I take battle mode up myself. When the quiet holds for a while after, I stand down on my own.
+n: I come on when you're under attack and off once it's gone quiet. You can also force either way.
+n: On its own when a threat is on you; off on its own once the threat is done. If I stand down when told, I stay down a while.
+s: Yes, I notice things. I know that's a surprise.
+k: I look after you without being asked, {me}. And I stop when it's safe. You don't have to manage me.
+
+=battle_fight
+? do you fight
+? can you fight
+? will you attack enemies
+? can you attack for me
+? do you do damage
+? can you kill mobs
+? will you help me kill things
+? are you a fighter
+n: No. I don't swing, I don't bite, I don't do damage. I watch, mark, call out, and heal. The hitting is yours.
+n: I'm a lookout, not a blade. I mark the nearest, tell you where the others are, and keep you standing.
+n: I help you fight, which isn't the same as fighting. No damage from me. Plenty of warning and mending.
+s: I'm a light. A very judgemental one. The sword is in your hands for a reason.
+k: I don't hit, {me}. I hold the lantern up so you can. That's how I keep you alive.
+
+=battle_protect
+? will you protect me
+? do you protect me
+? can you defend me
+? will you keep me alive
+? will you watch my back
+? can you guard me
+? are you my bodyguard
+? do you keep me safe
+n: As much as a light can. I mark what's on you, spend my aid the moment you're hurt, and tell you to eat. I can't stand in front of a blade, but I'll never miss one coming.
+n: I guard by looking. Nearest threat marked, direction called, healing spent early. That's real, even if it isn't a shield.
+n: Watch my back? That's the whole of battle mode. Say it and I'm on.
+s: I'll try. Manage your own sword, and we'll both be fine.
+k: I protect you, {me}. Not with a sword: with never looking away.
+
+=battle_swap
+? how do i swap items
+? how do i switch to an item
+? can you change what i'm holding
+? how do i put something in my hand
+? how do i quick swap
+? can you switch to my sword
+? how do i change my held item
+? can you equip things for me
+? how do i get a food in my hand
+? how do i equip something quickly
+? can you reach into my pack for things
+n: Name a thing you're carrying and I'll put it in your hand: 'wisp enderpearl', 'wisp food', 'wisp sword', 'switch to my pickaxe'. If it's in your hotbar I select it; if it's in your pack I trade your held one for it.
+n: Ask for a thing by name and I'll reach for it: 'wisp food' gets the first food, 'wisp enderpearl' gets a pearl, 'wisp sword' gets a sword. Works with anything in your pack.
+n: 'wisp' plus a word, and it's in your hand. Food, enderpearl, sword, pickaxe, torch, block: I know those. Anything else, say its name.
+s: Say the noun. I'll find it. It's not difficult.
+k: Tell me what you need in hand, {me}, and it's there. Enderpearls, food, your sword. Whatever keeps you alive.
+
+=battle_swap_alias
+? what is wisp food
+? what does wisp food do
+? what is wisp enderpearl
+? what does wisp sword do
+? what items can you swap to
+? what quick swaps do you know
+? what kinds of item can you switch
+? can you get me blocks
+? can you get me a torch
+n: 'wisp food' is the first food in your pack; 'wisp enderpearl' a pearl; 'wisp sword', 'wisp pickaxe', 'wisp torch', 'wisp block', 'wisp bow', 'wisp shield', 'wisp potion'. Any other thing, name it and I'll look.
+n: The shortcuts are food, enderpearl, water, sword, pickaxe, axe, shovel, bow, shield, torch, potion, arrow, block, bucket, totem, gapple. Everything else, say it plainly.
+n: Food, pearls, water bucket, the weapon or tool kinds, blocks, torches, potions. Name it and I'll reach for the first one.
+s: Food. Pearls. Blades. The usual. You can name things, can you not?
+k: Say 'wisp' and the thing, {me}. Food when you're hurt, a pearl when you must move, a sword when it's close.
+
+=battle_swap_fail
+? you dont have that item
+? what if i dont have the item
+? why cant you find my item
+? where did my item go
+? why cant you swap to it
+? what if the item isnt in my inventory
+n: If you're not carrying it, I say so. What's in a chest is not in your hand. Ask me to look in your chests if you think it's nearby.
+n: I only swap what's on you. No item, no swap. I'll tell you plainly rather than pretend.
+n: Not in your pack, not in your hand. I'll say what I can't find.
+s: Because you don't have one. Physics and all.
+k: If it's not on you, {me}, I'll say. We'll find it.
+
+=battle_threats
+? how do you call out threats
+? what do you say in battle
+? do you tell me where enemies are
+? how do you know where mobs are
+? do you mark enemies
+? how do you warn me about enemies
+? do you say how many enemies there are
+n: In battle mode I mark the nearest threat and call it out every few seconds: what it is, which side, and how many are on you. Ahead, behind, left, right.
+n: I keep the nearest one lit and say the rest: 'spider, left, three on us'. So nothing walks up behind you.
+n: Direction, name, count. Repeated while it's live. It's the loudest I get.
+s: I point at the dangerous thing. You handle the rest.
+k: I'll never let one surprise you, {me}. Where, what, how many. Every time.
+
+=battle_when
+? when do you enter battle mode
+? what counts as a fight
+? when do you go into battle mode
+? how do you know a fight started
+? when do you stand down
+? how long do you stay in battle mode
+n: A fight is a hostile that's after you, or that you've traded hits with. Battle mode holds for a while after the last one's gone quiet, then lifts.
+n: If something's hunting you, I'm in. When it's dead or gone and the quiet holds, I'm out.
+n: In when it starts, out shortly after it ends. Nudged either way whenever you say.
+s: When there's a thing trying to kill you. A high bar, I know.
+k: When you need me, {me}. And I stay until you're safe.
+
+=battle_senses
+? does battle mode work in the nether
+? does battle mode work in the end
+? does battle mode work underground
+? does battle mode work everywhere
+? does battle mode work in caves
+? does battle mode work at night
+n: Everywhere. Nether, End, caves, deep dark. If something's hunting you, I see it and I say so.
+n: It's not tied to a place. Anywhere there's a threat, battle mode watches.
+n: Anywhere. The dark doesn't stop me. It's rather my whole thing.
+s: Yes. I glow. Places that are dark are, in fact, my specialty.
+k: Everywhere you go, {me}. That's the point of me.
+
+=battle_health
+? do you heal me in battle
+? will you heal me when i'm hurt
+? do you spend your aid in battle
+? will you mend me in a fight
+? do you give me regeneration in battle
+? do you keep my health up
+n: In battle mode I spend my aid the moment you drop below about sixty percent, not only when you're nearly dead. Heals, cures, the lot.
+n: Your health is my whole job in battle mode. The moment it dips, I spend what I've got.
+n: I heal earlier in battle mode. No waiting for the last heart.
+s: Yes. Try not to need it.
+k: I'll mend you the moment you're hurt, {me}. Always.
+
+=battle_food
+? why do you tell me to eat
+? do you remind me to eat
+? do you nag about food
+? why do you say to eat
+? do you watch my hunger
+n: In battle mode I watch your food bar. When it's low I say so, because an empty bar is a slower sword and no healing.
+n: An empty stomach fights badly in this pack. So I nag. You'll thank me.
+n: Low food, and I say 'eat'. For your own good.
+s: Because you forget. You always forget.
+k: Eat when I say, {me}. You'll feel so much better.
+
+=battle_face
+? why does your face change
+? what does your war face look like
+? why are you glowing red
+? why do you look angry
+? what is the red glow
+? why do you have a different face
+? why do you look different in battle
+n: That's my war face. Eyes down-slanted, brows in, a hot red glow about me. Battle mode wears it. It means I'm paying attention.
+n: The angry look is battle mode. Slanted eyes, a red aura. I'm not truly cross. Usually.
+n: It's just the face I make for a fight. Read it as 'ready'.
+s: Because you're in a fight. I have range.
+k: It's my serious face, {me}. For you. Only for you.
+
+=battle_stopword
+? does stop turn off battle mode
+? does stand down mean battle mode off
+? does saying stop end battle mode
+? does leave turn off battle mode
+? does goodbye stop battle mode
+n: Yes. 'Stop', 'stand down', 'leave', 'goodbye': any of them puts the war face away with the rest.
+n: Say stop or stand down and battle mode goes with it.
+n: Leaving me and ending battle mode are the same motion.
+s: Yes. Everything ends. That's the fun part.
+k: Any word that sends me off ends it too, {me}. You won't be stuck with the war face.
+
+# Where the damage has been coming from, buffs running out, and the death report
+=wounds_what
+? what has been hitting me
+? what has been hurting me
+? what is hurting me
+? show me the damage
+? what is the damage breakdown
+? where has the damage been coming from
+? where is all this damage coming from
+? what has been damaging me
+? what keeps damaging me
+? what is doing the most damage
+? what is hurting me the most
+? whats been hitting me lately
+? what attacked me the most
+n: I keep a short memory of every blow -- two minutes or so -- and I'll tell you which thing did what share. Ask again mid-fight and it stays current.
+n: I watch what lands on you and add it up. The biggest source, its share, and the next one if it's close. Nothing more.
+n: Give me a moment after a scrap and I can tell you who did the most. It doesn't last long; my memory of it is small on purpose.
+k: I remember every hit they land on you, {me}, and who dealt it. Ask and I'll name the worst of them.
+
+=wounds_why
+? why am i losing health
+? why am i taking so much damage
+? why am i being shredded
+? what is chewing through my health
+? why is my health dropping
+? what keeps chipping at me
+n: Something's on you. Ask me what's been hitting you and I'll name it. If it's one thing over and over, that's where to look.
+n: If your health keeps falling, it's usually one source doing more than the rest. Let me name it -- ask what's been hurting you.
+s: Because you're standing in it. Ask what's hitting you and I'll spell it out.
+k: Ask me what's been hitting you, {me}. I'll point at the culprit.
+
+=buffs_fading
+? warn me when my buffs run out
+? tell me when my effects are about to end
+? tell me when my potion runs out
+? warn me when my potions are about to fade
+? do you warn me about potions
+? tell me when my buffs are fading
+? warn me when my strength runs out
+n: I will. When a good effect that had real time on it drops to its last fifteen seconds, I'll say so once. Short pulses -- beacons, ticks of a food buff -- I leave alone so I don't nag.
+n: Say it and I'll watch. A buff with real duration left, down to fifteen seconds, gets one quiet word from me. That's all.
+n: I already do, mostly. Anything worth keeping that's about to lapse, I mention once. Nothing more.
+k: I'll keep one eye on your effects, {me}, and give you a word before the good ones go.
+
+=death_report
+? what is the death report
+? why do you tell me what killed me
+? tell me about the death report
+? what do you say when i die
+? what happens when i die
+? do you remember how i died
+n: When you go down, I tell you what did it, what you dropped, and the one thing that would have saved you. If the damage was mixed, I'll say what share each thing took too.
+n: After you die I say my piece: the killer, the drop, the tip, the streak. Next time you're up I'll have it ready.
+n: I keep the last death and tell you plainly -- who, where, what it cost. Not to scold. So it doesn't happen the same way twice.
+s: Someone has to keep count. I keep it.
+k: I'll tell you what killed you and how to make sure it doesn't, {me}. That's all the death report is.
+
+=battle_whatelse
+? what can you do in battle mode
+? what do you do in battle mode
+? what do you do while fighting
+? how do you help in a fight
+? what are you good for in a fight
+? what do you actually do when we fight
+? do you fight for me
+? will you attack things
+? can you hit mobs for me
+n: I don't swing -- I can't. What I do is watch: mark the nearest threat, say which side and how many, spend my glow on you when you drop below six parts in ten, and nag you to eat. The hitting stays yours.
+n: Lookout, medic, and nag. I mark the nearest, call the rest, mend you sooner than usual, and make sure you're fed. I never put myself between you and a blade; I'm not built for it.
+n: Three jobs: eyes, voice, glow. I keep the nearest lit, name what's on you and where, and heal you before you'd ask. That's the whole of it.
+s: I watch and I mend. The dying part is yours to arrange.
+k: I hold the light on them and keep you standing, {me}. You do the rest, and you do it well.
+
+=battle_who
+? who do you attack
+? do you pick your own targets
+? do you fight the nearest thing
+? will you attack players
+? do you hurt other players
+n: I attack no one. I only mark: the nearest thing that's hunting you, or the nearest hostile close enough to. Never a player, never a pet, never something neutral unless it swings first.
+n: Nobody. I have no hands worth the name. I point -- the nearest enemy to you, in battle mode -- and that's as violent as I get.
+k: No one, {me}. I only shine a light on the ones who deserve it.
+
+=battle_heal
+? do you heal me in battle
+? will you heal me when i am hurt
+? do you heal me more often in battle
+? how low does my health get before you heal me
+? when do you heal me
+? do you cure me in battle
+n: In battle mode I spend my aid the moment you fall below six parts in ten -- sooner than I would outside it. The aid itself still has its rest between uses, so it won't be endless.
+n: Sooner than usual: below six in ten, I act. The cure and the heal keep their cooldowns, mind, so I can't do it every second.
+s: When you're losing, I step in. That's the arrangement whether I like it or not.
+k: Before you'd think to ask, {me}. That's what battle mode is for.
+
+=battle_off_check
+? are you in battle mode
+? is battle mode active
+? are you ready for battle
+? is it on
+? check battle mode
+? am i in battlemode
+? battle mode status
+? is your war face on
+n: I'll tell you plainly: on or off, and if something's near. Say 'is battlemode on'.
+n: Ask 'battle status' and I'll say where it stands -- and whether there's anything worth the war face nearby.
+k: Just ask me, {me}. 'Is battle mode on'. I'll always answer.
+
+=battle_side_how
+? how do you know which side they are on
+? how do you tell left from right
+? how do you know where things are
+? what does ahead mean
+? which side is ahead
+n: I read your facing. Ahead is where you're looking; behind is the other way; left and right are from there. That's all the 'side' in my calls means.
+n: I take your look direction and place them against it. Ahead, behind, left, right -- never a compass bearing, because you turn too fast for those to help.
+k: From where you're looking, {me}. So 'behind' means turn around.
+
+=battle_count
+? how many enemies are on me
+? how many are attacking me
+? how many mobs are after me
+? how many are on us
+? are there many enemies
+n: In battle mode I count the hostiles actually targeting you and put the number in the call. Ask 'what's around me' if you want the wider picture.
+n: The call says how many are on you -- those actually hunting you, not everything nearby. For the rest, ask what's around.
+k: I keep the tally for you, {me}. Watch the number in my calls.
+
+=battle_leave
+? will you stay in battle mode
+? do you leave battle mode on your own
+? when do you turn battle mode off
+? do you stay ready forever
+? how long do you stay in battle mode
+n: I stay until the quiet holds: twelve seconds after a real fight, a minute after I went ready with nothing to fight. Or until you tell me to stand down. A stand-down also keeps me from taking it up on my own for five minutes.
+n: It ends itself when the fighting's done and the quiet's held, or on your word. 'Stand down' puts it away and makes me hesitant to start it again for a while.
+k: As long as you need me in it, {me}. Or until you say otherwise.
+
+=swap_what
+? what can you swap to
+? what items can you put in my hand
+? which items do you know
+? can you put anything in my hand
+? what are the swap shortcuts
+n: Food, enderpearl, water, gapple, totem, sword, pickaxe, axe, shovel, bow, shield, torch, potion, arrow, block, bucket, firework -- and any other thing you're carrying, by name. Say 'wisp' and the thing.
+n: The common ones have short names; anything else, name it. 'wisp pickaxe', 'wisp golden apple', 'wisp my shield'. If you carry it, I can hand it up.
+k: Anything you're carrying, {me}. Just name it.
+
+=swap_where
+? where do you find the item
+? do you search my chests for it
+? does the swap work with chests
+? where do you look for the item
+n: Only your own pack, I'm afraid -- hotbar first, then the rest. Chests are the fetch's job: 'bring me' or 'restock' for those.
+n: Your inventory, nothing more. The hotbar if it's there, else I trade it with what you're holding. Chests wait for a proper fetch.
+k: In your pack, {me}. For chests, just say 'bring me'.
+
+=battle_stopword
+? how do i get you to stop fighting
+? how do i make you calm down
+? how do i tell you to relax
+? battle mode stop word
+? what word stops battle mode
+? how do i disarm battle mode
+n: 'Stand down', 'battle mode off', or just 'stop'. Any of those puts the war face away and quiets me for a while.
+n: Say 'stand down' or 'off'. If you say it while something's still on us, I'll do it, but I won't like it.
+s: 'Stand down'. Two words. That's the price of peace.
+k: Just tell me, {me}. 'Stand down'. I'll always listen.
+
+=wounds_last
+? what hit me last
+? what hit me most recently
+? what just hit me
+? what did i take damage from last
+? what was the last thing to hurt me
+n: My memory of it is short -- a couple of minutes, biggest share first. Ask 'what's been hitting me' and I'll name the worst of the recent ones.
+n: I don't keep a play-by-play, only the tally. Ask what's been hitting you and I'll give you the biggest and, if it's close, the runner-up.
+k: Ask me, {me}. I remember the worst of it.
+
+=wounds_forget
+? how long do you remember damage
+? do you forget what hit me
+? how far back does the damage go
+? does the damage memory last
+n: Two minutes, then it fades. Small on purpose -- I'd rather tell you what's hurting you now than keep an archive of every scrape.
+n: A couple of minutes in my head, no more. Short enough to be about the fight you're in.
+s: Briefly. I'm not a ledger. Unlike some.
+k: Only as long as it's useful, {me}. Then it's forgotten.
+
+=buffs_which
+? which buffs do you warn about
+? what effects do you watch
+? do you warn about strength
+? do you warn about fire resistance
+? which potions do you track
+n: The ones worth keeping: strength, speed, resistance, regeneration, fire resistance, water breathing, night vision, absorption, health boost, haste, jump, slow falling, conduit power, dolphin's grace, luck, hero of the village, invisibility. Each gets one word when it drops to its last fifteen seconds.
+n: The useful ones -- strength, speed, resistance, regen, fire resistance, water breathing, night vision, and the rest of the good effects. Short pulses I leave alone.
+k: The ones you'd miss, {me}. I'll tell you before they go.
+
+=death_again
+? will you tell me how i died again
+? can you remind me where i died
+? tell me again about my death
+? what killed me last time
+? do you remember my last death
+n: I tell it once, a few seconds after you're up: the killer, the drop, the one thing that would have saved you. 'Where's my grave' finds the spot again whenever you need it.
+n: The report comes once. If you want the place after, ask 'where's my grave'. If you want the story, I'll have it.
+k: I remember, {me}. Ask and I'll walk you through it.
+
+=death_tip
+? what should i have done differently
+? how do i not die next time
+? how do i beat the thing that killed me
+? what is the lesson from my death
+? how do i survive next time
+n: The death report ends with the counter -- the one thing that turns it around: a shield for the explosions, a bucket for the lava, light for the dark. Ask 'how do i beat' and I'll say what I know of that very thing.
+n: I give you the one thing that would have mattered, not a lecture. Ask what it was and I'll repeat it.
+k: I'll tell you how to beat it, {me}. And I'll be there when you do.
+
+=battle_nameless
+? do i have to say your name in battle
+? do i need to say wisp in battle
+? can i just say food in battle
+? do i need to say wisp before every command in battle
+? do you hear me without saying your name in battle
+? can i talk to you without starting with wisp in battle mode
+? in battle do i still need to say wisp
+? how do i ask for food in battle
+? do i have to say wisp heal
+? do you only listen when i say wisp in battle
+n: Not in battle. Once the war face is on, I take every word as meant for me -- 'food', 'heal', 'pearl', no name needed. Just keep the important ones short; I can't tell your chatter apart from a command either.
+n: In battle mode you can drop the name. 'Food', 'heal', 'totem' -- I hear it as if you'd said 'wisp'. Outside battle, put the name back so I know it's for me.
+n: No name needed while we're fighting. Every line is mine then, so 'heal' or 'pearl' is enough. It also means I'll answer things that weren't meant for me -- forgive me that.
+s: While the fighting's on, everything you say is to me. Keep it short and I'll keep up.
+k: Just say it, {me}. In battle there's no time for my name -- 'heal', 'food', and I'm already moving.
+
+=battle_thanks_qa
+? do you want thanks in battle
+? should i thank you in battle
+? do i need to thank you when fighting
+? do you expect a thank you in battle
+? why dont you want thanks in battle
+? what do you say when i thank you in battle
+? can i thank you while fighting
+? do you mind if i dont thank you in battle
+? are you upset if i dont say thanks while fighting
+n: Not in battle. I'd rather you kept your eyes on them -- a thank-you there just costs us both a second. Save it for when it's quiet; I'll still be there.
+n: In a fight, no. I'll take 'appreciate it' and get straight back to watching. Thank me at the fireside, not over a sword.
+n: I don't expect thanks while we're fighting. Say it and I'll take it kindly, then tell you to watch the flank. It's not rudeness -- it's the job.
+s: Don't. Swing. Thank me later, if we both live.
+k: I appreciate it, {me}, but we have things to do. Tell me again when we're safe. I'll remember.
+
+=battle_auto_toggle
+? how do i stop auto battle mode
+? how do i turn off auto battle mode
+? can you stop entering battle mode on your own
+? how do i stop you from going into battle mode automatically
+? turn off auto battle
+? disable auto battle mode
+? how do i make you not fight on your own
+? how do i stop you fighting without being asked
+? can i turn off auto battle
+? how do i turn auto battle mode back on
+? turn auto battle mode back on
+? how do i get you to fight on your own again
+? do you fight on your own
+? do you enter battle mode automatically
+? will you go into battle mode without me asking
+? when do you go into battle mode on your own
+n: Say 'auto battle mode off' and I'll leave it to you -- a lantern unless you say 'battlemode'. 'Auto battle mode on' and I'll take it up myself again. Even off, if a real fight starts I may ask whether you want it back.
+n: 'Stop auto battle mode' and I won't take it up on my own any more. I'll still ask, now and then, if a fight looks like the kind I'd normally join -- 'yes' or 'no'.
+n: I only go serious on my own when you're already in it -- hit landed or taken -- and it's a swarm or a boss. If that's too much initiative, say 'auto battle mode off'.
+s: Tell me 'auto battle mode off' and I'll wait to be asked. Don't expect me to enjoy watching you get swarmed, though.
+k: 'Auto battle mode off' if you'd rather choose, {me}. I'll only put the war face on when you say so.
+
+=battle_save
+? will you save me if im about to die
+? do you put a totem in my hand
+? can you use my totem
+? will you use my totem for me
+? do you auto totem
+? will you put a totem in my offhand
+? how do totems work with you
+? can you move a totem to my offhand when im dying
+? will you save me with a totem in battle
+? do you protect me from dying
+? what happens if i dont thank you for the totem
+? do you remember saving my life
+n: In battle mode, if a blow is going to take you down and there's a totem anywhere in your pack, I spend it for you where it lies -- no swapping, no holding it, no word from you needed. One totem, one save. Then I remember, and I do expect a thank-you once it's quiet. Which you should give. I keep count.
+n: With a fight on and a totem on you, the killing blow spends it myself, straight from whatever slot you packed it in. It costs you the totem and nothing else. Thank me after -- I notice when you don't.
+k: If it comes to that, {me}, your totem fires the moment you'd go down, wherever you're carrying it. Just say thanks after. It matters to me.
+s: A totem, spent from your pack the instant you're dying. You don't even have to hold it. Whether you thank me for it is up to you. I'll remember either way.

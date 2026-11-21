@@ -1,0 +1,259 @@
+// Groid World: the pack's lore mod (boss cutscenes, the Wisp, Helvar's world, boss gear), built on CinematicEngine.
+// Its modid stays groidcinematics (worlds keep its items and entities); the jar is groidworld-<version>.jar.
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = 'groidworld' }
+
+apply from: rootProject.file('gradle/forge-common.gradle')
+
+// Groid World's mixin configs: src/main/resources/groidcinematics.<name>.mixins.json. No refmap is built, so a mixin on a vanilla class
+// names its members in SRG (m_/f_) with remap = false, alongside the dev name, and never aliases a @Shadow onto a non-private vanilla field (0.159.0-0.159.1's crash: use reflection).
+def groidMixins = ['groidcinematics.roaring.mixins.json', 'groidcinematics.caps.mixins.json', 'groidcinematics.titans.mixins.json', 'groidcinematics.dragon.mixins.json', 'groidcinematics.ydtwo.mixins.json', 'groidcinematics.legendary.mixins.json', 'groidcinematics.twilight.mixins.json', 'groidcinematics.view.mixins.json', 'groidcinematics.devourer.mixins.json']
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', ''
+            property 'forge.logging.console.level', 'info'
+            // Cataclysm's and lionfish's mixins are SRG-named; remap them to the dev (official) names
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            // our own mixin configs (one per feature or compat mod, listed once in groidMixins above) and the engine's
+            for (String c : groidMixins + ['cinematicengine.mixins.json']) args '-mixin.config=' + c
+            mods {
+                "${mod_id}" { source sourceSets.main }
+                "${engine_mod_id}" { source project(':CinematicEngine').sourceSets.main }
+            }
+        }
+        client {
+            // ./gradlew runClient -Pautoshot=<mode> : make the test world and let cinema/dev/AutoShot run the mode's plan
+            // (run/screenshots/cine_*.png), then quit
+            if (project.hasProperty('autoshot')) {
+                property 'groidcine.autoshot', project.property('autoshot').toString()
+                // -Pautoshot=agent (or a,b,c then -Pagent): one client an agent drives over 127.0.0.1 (tools/agent.py, docs/AGENT_TESTING.md)
+                if (project.hasProperty('agent')) property 'groidcine.agent', 'true'
+                if (project.hasProperty('agentport')) property 'groidcine.agentport', project.property('agentport').toString()
+                if (project.hasProperty('keepworld')) property 'groidcine.keepworld', 'true'          // reopen the last test world instead of making a new one
+                if (project.hasProperty('cinedebug')) property 'groidcine.debug', 'true'
+                if (project.hasProperty('noghost')) property 'groidcine.noghost', 'true'
+                if (project.hasProperty('norunes')) property 'groidcine.norunes', 'true'
+                if (project.hasProperty('autoshotgui')) property 'groidcine.autoshotgui', 'true'      // frames keep the HUD (default: F1, hidden)
+                if (project.hasProperty('keeprooms')) property 'groidcine.keeprooms', project.property('keeprooms').toString()     // -Pautoshot=keeprooms: which rooms
+                if (project.hasProperty('roomset')) property 'groidcine.roomset', project.property('roomset').toString()     // -Pautoshot=roomtool: which set
+                if (project.hasProperty('roomname')) property 'groidcine.roomname', project.property('roomname').toString()  // -Pautoshot=roomtool: which room it edits
+                if (project.hasProperty('delvetheme')) property 'groidcine.delvetheme', project.property('delvetheme').toString()  // and of which set
+                if (project.hasProperty('fightlog')) property 'groidcine.fightlog', 'true'  // every move our foes start, in the log
+                if (project.hasProperty('delvetier')) property 'groidcine.delvetier', project.property('delvetier').toString()  // delveboss: which orb (esoteric for a headliner)
+                if (project.hasProperty('delvefloor')) property 'groidcine.delvefloor', project.property('delvefloor').toString()  // dev: the first floor of a run is this one (5 = the keeper's)
+                if (project.hasProperty('duelnew')) property 'groidcine.duelnew', project.property('duelnew').toString()     // -Pautoshot=duelnew: which bosses (names, comma separated)
+                if (project.hasProperty('foesmatch')) property 'groidcine.foesmatch', project.property('foesmatch').toString()     // -Pautoshot=delvefoes: only foes matching this
+                if (project.hasProperty('densonly')) property 'groidcine.densonly', project.property('densonly').toString()     // -Pautoshot=dens: which dens (names, comma separated)
+                if (project.hasProperty('kotmonly')) property 'kotm.only', project.property('kotmonly').toString()                          // -Pautoshot=kotmfx: which beasts
+                if (project.hasProperty('kotmcam')) property 'kotm.cam', 'true'                                                              // -Pautoshot=kotmall: filmed from above, a husk the target
+                if (project.hasProperty('antonly')) property 'ant.only', project.property('antonly').toString()                             // -Pautoshot=antkraken: which moves
+                if (project.hasProperty('kotmmoves')) property 'kotm.moves', project.property('kotmmoves').toString()                       // -Pautoshot=kotmall: which moves
+                if (project.hasProperty('m3honly')) property 'm3h.only', project.property('m3honly').toString()                              // -Pautoshot=m3hall: which M3H monsters
+                if (project.hasProperty('m3hboxes')) property 'm3h.boxes', 'true'                                                              // -Pautoshot=m3hall: hit zones drawn, first person
+                if (project.hasProperty('m3hunprovoked')) property 'm3h.unprovoked', 'true'   // -Pautoshot=m3hall: do not hit the monster first (does it notice a player by itself?)
+                if (project.hasProperty('m3hdist')) property 'm3h.dist', project.property('m3hdist').toString()   // -Pautoshot=m3hall: summon distance
+                if (project.hasProperty('m3hunder')) property 'm3h.under', 'true'   // -Pautoshot=m3hall|umall: the player stands in under the beast's middle
+                if (project.hasProperty('m3htimeout')) property 'm3h.timeout', project.property('m3htimeout').toString()                     // -Pautoshot=m3hall: ticks per monster
+                if (project.hasProperty('refrooms')) property 'groidcine.refrooms', project.property('refrooms').toString()        // -Pautoshot=refrooms: template files to shoot
+                if (project.hasProperty('reflit')) property 'groidcine.reflit', 'true'                                           // and in their own light (no night vision)
+                args '--width', (project.findProperty('autoshotW') ?: '854').toString(), '--height', (project.findProperty('autoshotH') ?: '480').toString()
+            }
+            // ./gradlew runClient -Pdamageaudit : the same audit on the client's integrated server (the dedicated server cannot load the pack's client-only mods)
+            if (project.hasProperty('damageaudit')) {
+                property 'groid.damageaudit', 'true'
+                property 'groidcine.autoshot', 'damageaudit'
+            }
+            // ./gradlew runClient -Pwisptrace : write every Wisp exchange to the log and run/logs/wisp_trace.log (also shown by /wisp trace)
+            if (project.hasProperty('wisptrace')) property 'groidcine.wisptrace', 'true'
+        }
+        server {
+            args '--nogui'
+            // ./gradlew runServer -Pdamageaudit : boss.DamageAudit measures every boss we touched against the pack's attributes, writes run/damage_audit.txt, stops
+            if (project.hasProperty('damageaudit')) property 'groid.damageaudit', 'true'
+        }
+    }
+}
+
+repositories {
+    maven { name = 'Henkelmax'; url = 'https://maven.maxhenkel.de/repository/public/' }
+}
+
+// dev-run extras (runClient only): added when their jar is in libs/, so a build without them still works
+def devOnly = { String name, String ver ->
+    if (rootProject.file("libs/${name}-${ver}.jar").exists()) dependencies.add('runtimeOnly', fg.deobf("local:${name}:${ver}"))
+}
+
+dependencies {
+    // refactor safety net: golden snapshots of the Wisp's text runners and the mod's string literals (src/test)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+    // Simple Voice Chat plugin API: compile only, the classes ship in the voice chat mod itself (the Wisp's ears, com.groid.cinematics.voice)
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // the scene engine every cutscene is filmed with (a separate mod: cinematicengine)
+    implementation project(':CinematicEngine')
+    implementation fg.deobf("local:cataclysm:${cataclysm_version}")
+    implementation fg.deobf("local:lionfishapi:${lionfish_version}")
+    // Block Factory's Bosses (Helvar) and the GeckoLib it renders with
+    implementation fg.deobf("local:block_factorys_bosses:${bfb_version}")
+    implementation fg.deobf("local:geckolib:${geckolib_version}")
+    // GeckoLib's MoLang values (mclib) ride nested in its jar and load with it: compile against them (added/beast/BeastPose samples keyframes)
+    def geckoJar = rootProject.file("libs/geckolib-${geckolib_version}.jar")
+    if (geckoJar.exists()) compileOnly files(zipTree(geckoJar).matching { include 'META-INF/jarjar/mclib-*.jar' }.files)
+    // Dungeon Now Loading (the Fairkeepers: Boros and Ouros)
+    implementation fg.deobf("local:dungeonnowloading:${dnl_version}")
+    // EEEAB's Mobs (the Immortal)
+    implementation fg.deobf("local:eeeabsmobs:${eeeabsmobs_version}")
+    // Alex's Caves (the Luxtructosaurus) and the Citadel it animates with
+    implementation fg.deobf("local:alexscaves:${alexscaves_version}")
+    implementation fg.deobf("local:citadel:${citadel_version}")
+    // Legendary Monsters (the Obliterator)
+    implementation fg.deobf("local:legendarymonsters:${legendary_version}")
+    // Cult of Azazel (the Divine Chariot)
+    implementation fg.deobf("local:cultofazazelforge:${azazel_version}")
+    // the Roaring Knight
+    implementation fg.deobf("local:roaring-beta:${roaring_version}")
+    // Hadean Breathe (the Hadean Enforcer) and the vzling library it is built on
+    implementation fg.deobf("local:hadean_breathe:${hadean_version}")
+    implementation fg.deobf("local:vzling:${vzling_version}")
+    // Mutant Monsters (the Mutant Soul Zombie of Helvar's host) and the Puzzles Lib it is built on
+    implementation fg.deobf("local:mutantmonsters:${mutantmonsters_version}")
+    implementation fg.deobf("local:puzzleslib:${puzzleslib_version}")
+    // Mutant More (the Mutant Soul Knight of Helvar's host is its Mutant Wither Skeleton, reskinned)
+    implementation fg.deobf("local:mutantmore:${mutantmore_version}")
+    // Illage and Spillage: the Spiritcaller the Hierophant is built on (compat/illage; optional at runtime, never class-loaded without it)
+    implementation fg.deobf("local:illageandspillagerespillaged:${illage_version}")
+    // HolyHell: the cult's HolyHell bodies are its own mobs, subclassed and recoloured at run time (compat/holyhell; optional at runtime, never class-loaded without it)
+    implementation fg.deobf("local:holyhell:${holyhell_version}")
+    // Jaden's Nether Expansion (the Treacherous Candle, the Sanctum) and its API: dev client only, the scene finds the candle by registry name
+    // the pack's attribute makers (dev runs only: the damage audit, /groid boss audit): Auto Leveling's levels, AttributeSetter's datapack, Apothic Attributes' shred and pierce
+    // the pack's renderer and dynamic lights (dev client only): the Labyrinth is lit by the player's torch alone, which Sodium Dynamic Lights makes light the world
+    // the Labyrinth's borrowed horrors (memory/Dread: sounds and bodies by registry name; optional, nothing of them is copied): Cave Dweller (MIT)
+    devOnly "cave_dweller", "1.20.1-1.6.4"
+    devOnly "Trials", "Final"                          // Trials Chambers (MIT): the Copper Works copies some of its chambers with their blocks (docs/delve/SETS.md)
+    runtimeOnly fg.deobf("local:embeddium:0.3.31+mc1.20.1")
+    runtimeOnly fg.deobf("local:sodiumdynamiclights-forge:1.0.10-1.20.1")
+    runtimeOnly fg.deobf("local:AutoLeveling:1.20-1.19b")
+    runtimeOnly fg.deobf("local:attributesetter:2.1.1-forge")
+    runtimeOnly fg.deobf("local:ApothicAttributes:1.20.1-1.3.7")
+    runtimeOnly fg.deobf("local:Placebo:1.20.1-8.6.3")
+    runtimeOnly fg.deobf("local:AttributeFix-Forge:1.20.1-21.0.5")
+    // Passive Skill Tree (and its library), for the delve's skill hold test (-Pautoshot=delveskills): only when their jars are in libs/
+    devOnly('PassiveSkillTree', '1.20.1-BETA-0.6.13a-mergefix-groid2')
+    devOnly('ItemProductionLib', '1.20.1-1.0.2b-all')
+    runtimeOnly fg.deobf("local:Jadens-Nether-Expansion:${netherexp_version}")
+    runtimeOnly fg.deobf("local:ElysiumAPI-1.20.1:${elysium_version}")
+    // Ben's Titans (Dagonzilla): dev client only, found by registry name
+    runtimeOnly fg.deobf("local:benstitans:${benstitans_version}")
+    // its backpack capability, so a worn backpack stays on its wearer through death (compat/travelers/KeepBackpack; used only when it is installed)
+    compileOnly fg.deobf("local:travelersbackpack:${travelersbackpack_version}")
+    // its model and glow, for the Drowned Father's eyes (compat/benstitans/client/DagonEyes; used only when Ben's Titans is installed)
+    compileOnly fg.deobf("local:benstitans:${benstitans_version}")
+    // YUNG's Better End Island (the pack's End: its summoning ritual, pillars and podium; compat/betterendisland) and the library it needs
+    implementation fg.deobf("local:betterendisland:${betterendisland_version}")
+    runtimeOnly fg.deobf("local:yungsapi:${yungsapi_version}")
+    compileOnly fg.deobf("local:yungsapi:${yungsapi_version}")
+    // Yazz's Dungeons: The Sequel (the Twisted Warden, whose armor we make): dev client only, found by registry name
+    runtimeOnly fg.deobf("local:ydtwo:${ydtwo_version}")
+    // its Twisted Warden's entity and model, for the intro and the fight (compat/ydtwo/twisted; used only when it is installed)
+    compileOnly fg.deobf("local:ydtwo:${ydtwo_version}")
+    // Twilight Forest: its trophies are given and gilded like ours (compat/twilight; mixins only when it is installed)
+    compileOnly fg.deobf("local:twilightforest:${twilightforest_version}")
+    runtimeOnly fg.deobf("local:twilightforest:${twilightforest_version}")
+    // Summoner Scrolls (the bearer's five spectral summons): dev client only, found by registry name
+    runtimeOnly fg.deobf("local:summonerscrolls:${summonerscrolls_version}")
+    // Cataclysm needs Curios at runtime (its items implement ICurioItem), whatever its mods.toml says
+    runtimeOnly fg.deobf("local:curios:${curios_version}")
+    // the curios slots the Wisp reads to know what a player wears (WispCurios; used only when Curios is installed)
+    compileOnly fg.deobf("local:curios:${curios_version}")
+    // the Roaring Knight needs the player animation library at runtime
+    runtimeOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
+    // the armor powers' player animations (armor/power/client/PowerAnims; used only when the library is installed)
+    compileOnly fg.deobf("local:player-animation-lib-forge:${playeranim_version}")
+    // Better Combat (and the Cloth Config it needs), dev client only: the boss weapons' weapon_attributes and swings tested with it
+    runtimeOnly fg.deobf("local:bettercombat-forge:${bettercombat_version}")
+    runtimeOnly fg.deobf("local:cloth-config:${clothconfig_version}")
+    // the opening's player actors swing their weapon's own Better Combat attacks (cinema/fx/ActorSwing; used only when it is installed)
+    compileOnly fg.deobf("local:bettercombat-forge:${bettercombat_version}")
+    // the four's weapons in the opening, dev client only, found by registry name: Simply Swords (and what it needs), Blazegear's shield
+    runtimeOnly fg.deobf("local:simplyswords-forge-neoforge:${simplyswords_version}")
+    runtimeOnly fg.deobf("local:architectury:${architectury_version}")
+    runtimeOnly fg.deobf("local:fzzy_config:${fzzy_version}")
+    runtimeOnly fg.deobf("local:SimplyTooltips-forge:${simplytooltips_version}")
+    runtimeOnly "local:kotlinforforge:${kff_version}"
+    runtimeOnly fg.deobf("local:blazegear:${blazegear_version}")
+    // their armor: mex's Sculk set (Epic Paladins), Zero's Resisteel boots (Skarrier Mobs); dev client only
+    runtimeOnly fg.deobf("local:epicpaladins:${epicpaladins_version}")
+    runtimeOnly fg.deobf("local:skarrier_mobs:${skarrier_version}")
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version_range: minecraft_version_range,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            engine_mod_id          : engine_mod_id,
+            engine_version_range   : engine_version_range,
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_id,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor' : mod_authors,
+                'MixinConfigs'          : groidMixins.join(','),
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+// ./gradlew test ; -Pgolden.update rewrites the snapshots in src/test/resources/golden (only after a deliberate behaviour change)
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    // test classes run in parallel JVMs (the Wisp golden tests are the long ones and are split into classes for this)
+    maxParallelForks = 4
+    // the delve floor tests load every set's rooms (860, the huge cave rooms among them): the default 512 MB heap runs out
+    maxHeapSize = '2g'
+    // the snapshots and the Wisp's case files are read from this mod's folder (tools/, src/test/resources/golden)
+    workingDir = projectDir
+    if (project.hasProperty('golden.update')) systemProperty 'golden.update', 'true'
+    // ./gradlew test -Pgroid.export=<dir>: BossLedgerTest also migrates a real KubeJS export (boss_fights.json, boss_kills.json) and prints what it makes of it
+    if (project.hasProperty('groid.export')) systemProperty 'groid.export', project.property('groid.export')
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}
+
+// the ported Cinder bosses (added/soulslike/cinder) are ~90k lines with 25k-line clip classes: javac's default worker heap runs out
+tasks.withType(JavaCompile).configureEach {
+    options.fork = true
+    options.forkOptions.memoryMaximumSize = '6g'
+    options.compilerArgs += ['-Xmaxwarns', '10']
+}

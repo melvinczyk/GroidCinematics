@@ -1,0 +1,1495 @@
+# Wisp Q&A: the Wisp's own features, settings and how to use it
+=feat_what_can_do
+? what are you able to do
+? what do you do exactly
+? wisp what can you help with
+? what are your features
+? tell me what you can do for me
+n: Small things. Warn you, light the way, heal a little, fetch items, remember places, mark mobs, answer questions. Say 'wisp' and ask.
+n: I warn, fetch, light, mend a bit, and keep notes on places. I can't fight. I'm a light, mostly. Bing.
+n: Favours, warnings, fetching, stashing, remembering three places, and talking. That's the list.
+s: Mostly I put up with you. Past that, I warn, fetch and heal. Ask nicely.
+k: Anything small that keeps you safe, {me}. Ask, and I'll try.
+
+=feat_commands_list
+? what commands do you have
+? what commands can i use
+? is there a wisp command list
+? how do i control you
+? what slash commands are there for you
+? how do i use you
+n: In chat, say 'wisp' and ask. For settings there's /wisp on, off, quiet, chatty and status.
+n: Talk to me by name, or just talk. The slash command is /wisp, with on, off, quiet, chatty, status.
+n: Mostly I listen to plain words. /wisp status shows my settings if you like numbers.
+s: Try talking like a person. It's less work for both of us.
+k: Just talk to me, {me}. I'll work out the rest.
+
+=feat_listen_window
+? do i have to say your name every time
+? do i need to say wisp each time
+? do i need to say wisp
+? do i have to say wisp
+? how long do you keep listening
+? why do you answer without my saying your name
+? do i need to start every message with wisp
+? will you keep listening after i talk to you
+n: Not every time. I keep listening about 75 seconds after you last spoke to me, and short questions work without my name.
+n: After you talk to me, I stay tuned for around 75 seconds. Then I need my name again.
+n: Say it once, and chat for a bit. After a minute or so of quiet, I need a reminder.
+s: Because you just talked to me. I do have a short memory, but not that short.
+k: I linger for you, {me}. About 75 seconds, then I need to be called again.
+
+=feat_how_long_stay
+? how long do you stay
+? how long are you around
+? how long will you be here
+? when do you leave
+? do you stay with me forever
+? how long do you hang out
+n: Depends on my mood setting. Normal is a decent visit, chatty stays longer, quiet is brief.
+n: I visit and I wander off. Chatty keeps me longer. Or just ask me to stay.
+n: Not forever. I come and go, unless you set me to chatty.
+s: Until you get boring. So, briefly, apparently.
+k: As long as you'll have me, {me}.
+
+=feat_make_stay
+? how do i make you stay
+? can you stay longer
+? how do i keep you around
+? stop leaving me
+? how do i get you to stay near me
+? can you stay with me all the time
+n: Set me to chatty. I stay longer and visit more. /wisp chatty, or just ask.
+n: Say 'wisp, chatty' or use /wisp chatty. I linger more that way.
+n: Chatty mode keeps me close. I can't promise forever, but I try.
+s: Chatty mode. Then I'll stay, and talk, and you'll regret it.
+k: I'll stay close, {me}. Chatty mode makes it easier, though.
+
+=feat_why_left
+? why did you leave
+? why did you go away
+? where did you go
+? why did you disappear
+? why did you vanish
+? you left me why
+n: I come and go. Quiet and normal moods have me wandering off after a while. Call me and I'll come back.
+n: Either I drifted off, or you sent me away. Say 'wisp, come back'.
+n: Maybe I was told to go, or I just ran out of visit. Ask me back.
+s: You told me to, or you ignored me long enough. Either way, here I am.
+k: I never go far, {me}. Call and I'll come.
+
+=feat_why_back
+? why did you come back
+? why are you back
+? why did you return
+? why are you here again
+? what made you come back
+? you are back why
+n: Someone called, or I felt something worth watching. Or I got lonely. Bing.
+n: I come back when you ask, or when something interesting happens near you.
+n: Sometimes I just drift back. You seemed like good company.
+s: You asked for me. Or did you not? Fine, I can leave.
+k: I missed you, {me}. Small lights get lonely.
+
+=feat_come_back
+? how do i get you to come back
+? how do i call you back
+? can you come back
+? wisp come back
+? how do i bring you back after sending you away
+? i sent you away how do i undo that
+n: Say 'wisp, come back'. I'll be there shortly.
+n: Call me by name and ask me back. That's all it takes.
+n: Type 'wisp, come back', unless you said never to come, which also works to undo.
+s: Say please. I'll consider it.
+k: Of course, {me}. Say the word and I'm already there.
+
+=feat_send_away
+? how do i send you away
+? how do i make you go away
+? can you leave me alone
+? how do i tell you to go
+? i want you to leave for a while
+? can i dismiss you
+n: Say 'wisp, leave' or 'go away'. I'll drift off. Calling me back works any time.
+n: Just tell me to go away. I won't be offended. Much.
+n: 'Leave' or 'go away' does it. It lasts until you call me back.
+s: Say 'go away'. I'll pretend that doesn't sting.
+k: If you need quiet, {me}, say so. I'll go, and I'll be a call away.
+
+=feat_never_come
+? how do i stop you coming at all
+? can you never come again
+? how do i make you never appear
+? i never want to see you again how
+? how do i get rid of you for good
+? can i ban you from showing up
+n: Say 'never come again'. I'll stop visiting. Anyone can say it, no operator needed.
+n: 'Wisp, never come again' does it. And 'wisp, come back' undoes it.
+n: That works for anyone. I'll stay away until you call me.
+s: Say 'never come again'. I'll take it quietly. Ouch.
+k: If you truly want that, {me}, say 'never come again'. I'll miss you, though.
+
+=feat_off_completely
+? can i turn you off completely
+? how do i disable you
+? can you be switched off
+? how do i turn the wisp off
+? how do i shut you off
+? is there an off switch
+n: /wisp off needs an operator. Without that, 'never come again' works for anyone.
+n: An operator can use /wisp off. Otherwise tell me 'never come again'.
+n: There's /wisp off for operators, and the plain words for everyone else.
+s: Operators can switch me off. The rest of you must live with me.
+k: Please don't, {me}. But yes, /wisp off if you're an operator.
+
+=feat_mood_modes
+? what moods can you have
+? what modes do you have
+? what are your settings
+? what is quiet and normal and chatty
+? how many modes do you have
+? what modes can i set you to
+n: Three. Quiet, only urgent things. Normal, balanced. Chatty, stays longer and visits more.
+n: Quiet, normal, chatty. /wisp quiet, /wisp on, /wisp chatty.
+n: I have a volume knob of sorts. Quiet, normal, chatty.
+s: Quiet, normal, chatty. Quiet is the one you probably want.
+k: Quiet, normal, chatty, {me}. I'll be whatever you like.
+
+=feat_quiet_vs_chatty
+? what is the difference between quiet and chatty
+? what does quiet mode do
+? what does chatty mode do
+? quiet vs chatty
+? how is chatty different from normal
+? which mode is better quiet or chatty
+n: Quiet keeps me to urgent things only. Chatty keeps me longer and visits more.
+n: Quiet means urgent warnings. Chatty means company. Normal's in the middle.
+n: In quiet I only speak when it matters. In chatty I might not shut up.
+s: Quiet is peace. Chatty is me. Choose wisely.
+k: Quiet if you want to focus, chatty if you want me near, {me}.
+
+=feat_set_quiet
+? how do i set you to quiet
+? can you be quieter
+? be quiet mode how
+? how do i shush you
+? set mode to quiet
+? how do i make you less chatty
+n: Say 'wisp, quiet' or /wisp quiet. Only urgent things from then on.
+n: /wisp quiet or just ask me to be quiet. I'll keep to warnings.
+n: Tell me to be quiet. I'll speak up only when it counts.
+s: 'Wisp, quiet.' Easy. I'll take the hint.
+k: Say 'quiet' and I'll hush, {me}. I'll still warn you if it matters.
+
+=feat_set_chatty
+? how do i set you to chatty
+? can you talk more
+? how do i make you more talkative
+? set mode to chatty
+? i want you to talk more
+? how do i get more chatter from you
+n: Say 'wisp, chatty' or /wisp chatty. I'll stay longer and visit more.
+n: /wisp chatty does it. Or just ask me to talk more.
+n: Chatty mode. Tell me and I'll be around more.
+s: You asked for it. Chatty. Do not complain later.
+k: Chatty it is, {me}. I like that setting.
+
+=feat_set_normal
+? how do i set you back to normal
+? how do i reset your mood
+? set mode to normal
+? how do i put you in the default mode
+? undo quiet mode
+? undo chatty mode
+n: Say 'wisp, normal' or /wisp on. That puts me back in the middle.
+n: /wisp on returns me to normal.
+n: Ask me to go normal. I'll be balanced again.
+s: Normal. The boring one. As you wish.
+k: Back to normal, {me}. Whenever you want.
+
+=feat_check_settings
+? how do i check your settings
+? how do i see what you have turned on
+? what is your current mode
+? show me your settings
+? how can i see your status
+? is there a status command for you
+n: /wisp status shows what's on and what I'm doing.
+n: Try /wisp status. It tells you my mood and what's switched off.
+n: The status command shows my mood and settings. Easier than asking.
+s: /wisp status. It's one command, I believe in you.
+k: /wisp status, {me}. It shows everything I'm up to.
+
+=feat_status_command
+? what does wisp status do
+? what does /wisp status show
+? what is in the status output
+? what does the status command tell me
+? why would i use wisp status
+? what will /wisp status say
+n: It shows my mood, whether I'm on, and what's been turned off.
+n: Status lists my current mode and your switches. Plain information.
+n: A quick look at how I'm set up. Nothing secret.
+s: It tells you what I'm doing. Occasionally that's nothing.
+k: It shows how I'm set up for you, {me}. No secrets.
+
+=feat_what_off_toggles
+? what can i turn off
+? what features can i disable
+? which things can i switch off
+? can i turn parts of you off
+? what can i disable about you
+? what can i stop you from doing
+n: Highlighting, warnings, comments, lore hints, chatter, pickups and healing. Just say 'stop' and the thing.
+n: Seven groups. Highlighting, warnings, quips, lore hints, chatter, pickups, healing and aid.
+n: Tell me what to stop. 'Stop commenting' or 'no more lore hints'. I'll obey.
+s: Plenty. I'd list them, but you'd turn that off too.
+k: Whatever bothers you, {me}. Tell me and it stops.
+
+=feat_turn_back_on
+? how do i turn things back on
+? how do i re enable a feature you stopped
+? can i undo stop commenting
+? how do i get the warnings back
+? how do i turn your features back on
+? i turned something off how do i get it back
+n: Ask for it. 'Highlight again', 'warn me again', 'resume comments'. Plain words work.
+n: Just say the opposite. 'Highlight again' or 'start warning me again'.
+n: Say 'again' or 'resume' after the thing. I'll pick it back up.
+s: Ask. You turned it off, you can turn it on.
+k: Just ask, {me}. I'll start again right away.
+
+=feat_why_highlight
+? why did you highlight that mob
+? why is that mob glowing
+? why did you make that thing glow
+? why do you keep marking mobs
+? why did that mob start glowing
+? what's with the glowing mob
+n: I marked it so you'd notice. Either you asked what it was, or it looked like a threat.
+n: I make mobs glow for a few seconds when they matter. Threats, or when you ask what something is.
+n: That was me. Ordinary mobs only, and only for a short while.
+s: Because you didn't see it. I did the noticing for you.
+k: I wanted you to see it before it saw you, {me}.
+
+=feat_stop_highlight
+? how do i turn off highlighting
+? can you stop highlighting mobs
+? stop making mobs glow
+? how do i stop you marking things
+? i don't want mobs to glow
+? disable highlight how
+n: Say 'stop highlighting' or 'stop marking things'. I'll leave them alone.
+n: Tell me to stop highlighting. 'Highlight again' brings it back.
+n: Just say 'stop marking things'. Done.
+s: 'Stop highlighting.' Three words. I'll sulk but obey.
+k: Say 'stop highlighting', {me}. I'll keep my light to myself.
+
+=feat_resume_highlight
+? how do i turn highlighting back on
+? highlight things again
+? can you start marking mobs again
+? bring back the glowing mobs
+? i want highlighting again
+? start highlighting again
+n: Say 'highlight again'. I'll mark things when it matters.
+n: 'Highlight again' does it. I'm happy to.
+n: Ask me to highlight again and I will.
+s: Fine. 'Highlight again' and I'll go back to glowing things.
+k: Happily, {me}. Say 'highlight again'.
+
+=feat_highlight_how_long
+? how long does the glow last
+? how long do mobs stay highlighted
+? how long is the highlight
+? does the glow wear off
+? how many seconds does the highlight last
+? is the highlight permanent
+n: A few seconds. Just long enough to spot it.
+n: Short. The glow fades quickly, so keep your eyes up.
+n: Not permanent. A few seconds, then it goes out.
+s: Long enough for a careful person. Maybe not you.
+k: A few seconds, {me}. I'll mark it again if needed.
+
+=feat_highlight_bosses
+? why won't you highlight bosses
+? can you highlight a boss
+? why don't you mark minibosses
+? can you make a boss glow
+? why does the boss not glow
+? will you highlight the ender dragon
+n: Bosses and minibosses are too strong for me. My light just doesn't take.
+n: I only mark ordinary mobs. Bosses are beyond me.
+n: A boss won't glow for me. I'm a small light.
+s: Bosses ignore me. I'd say it's mutual.
+k: I'm sorry, {me}. Bosses are too big for my light.
+
+=feat_highlight_range
+? how far can you highlight
+? what is the highlight range
+? can you mark mobs far away
+? why won't you highlight that distant mob
+? why can't you highlight things far away
+? can you highlight through walls
+n: Only a limited area around you. Things far off or behind walls are beyond me.
+n: Nearby mobs only. I can't see through walls, either.
+n: A modest radius. If it's too far, I can't reach it.
+s: Near enough to see. Distant mobs are your problem.
+k: I do what I can near you, {me}. It's not far, sadly.
+
+=feat_highlight_trigger
+? how do i make you highlight something
+? how do i get you to mark a mob
+? how do i ask what that is
+? what do i say to highlight a mob
+? can you mark that thing
+? how do i make a mob glow
+n: Say 'what is that' or 'mark that'. I'll look at what's near and make it glow.
+n: Ask 'wisp, what is that?' and I'll light it up.
+n: 'Mark that' works. I pick the thing in front of you.
+s: Ask what it is. I'll light it, then judge you for asking.
+k: Just ask, {me}. I'll point it out.
+
+=feat_warnings_list
+? what do you warn me about
+? what kind of warnings do you give
+? what dangers do you warn about
+? what are you going to warn me about
+? what do you watch out for
+? what warnings do i get
+n: Creepers hissing behind you, drowning, burning, falling, darkness, Soul Riders hunting you, hosts and hounds.
+n: The dangerous stuff. Creepers, air, fire, falls, dark places, and the pack's nastier hunters.
+n: Creepers, drowning, burning, falling, darkness, Soul Riders, hosts, hounds. I keep watch.
+s: Everything you ignore. Constantly.
+k: Anything that could hurt you, {me}.
+
+=feat_stop_warn_creeper
+? can you stop warning me about creepers
+? stop telling me about creepers
+? i don't need creeper warnings
+? how do i turn off creeper warnings
+? no more creeper alerts
+? you keep warning me about creepers
+n: Say 'stop warning me' and I'll turn warnings off. I'll still help if you ask.
+n: Tell me to stop warning you. I'll hold my tongue about big threats.
+n: I can drop warnings entirely. That's all of them, not just that.
+s: Sure. I'll just watch from afar.
+k: If that's what you want, {me}. But I'll worry.
+
+=feat_stop_warn_all
+? how do i turn off warnings
+? stop warning me
+? can you stop giving me warnings
+? disable warnings
+? no more warnings please
+? i don't want warnings
+n: Tell me 'stop warning me'. I'll go quiet about danger until you say otherwise.
+n: Say 'stop warning me'. 'Warn me again' brings them back.
+n: I can do that. The warnings go away, but so does my early notice.
+s: As you wish. Good luck with the creepers.
+k: I'll stop, {me}. Say 'warn me again' any time.
+
+=feat_resume_warn
+? how do i get warnings back
+? warn me again
+? can you start warning me again
+? turn warnings back on
+? bring back the danger warnings
+? start warning me about danger again
+n: Say 'warn me again'. I'll watch out for you.
+n: 'Warn me again' does it.
+n: I'll start again. Ask me to warn you.
+s: Changed your mind. I knew you would.
+k: Gladly, {me}. Say 'warn me again'.
+
+=feat_why_warn_nothing
+? why did you warn me about nothing
+? why did you say creeper when there was none
+? why do you give false warnings
+? you warned me and nothing happened
+? why do you keep warning me
+? why are you so jumpy
+n: I only know what happens near me. Sometimes the danger moves off or it wasn't quite what I thought.
+n: Better to warn too early than too late. I'm a small light, I worry.
+n: A false alarm costs little. I'd rather warn and be wrong.
+s: Better a false alarm than a funeral. You can thank me later.
+k: I'd rather scare you than lose you, {me}.
+
+=feat_why_talking
+? why do you keep talking
+? can you stop talking so much
+? you never stop talking
+? why are you so chatty
+? why do you talk all the time
+n: Probably chatty mode, or I'm commenting on a fight. Say 'stop talking so much' and I'll ease up.
+n: I idle with chatter now and then. Tell me to stop and I will.
+n: I'm easy to quiet. 'Stop commenting' or set me to quiet.
+s: Because there's no one else to talk to. Say the word and I'll stop.
+k: I like talking to you, {me}. But tell me if it's too much.
+
+=feat_stop_chatter
+? how do i stop the chatter
+? stop talking so much
+? can you stop idle chatter
+? i don't want you to chat randomly
+? turn off chatter
+? how do i make you stop talking randomly
+n: Say 'stop talking so much' or 'no more chatter'. I'll keep to what you ask.
+n: Tell me to stop the chatter. I'll still answer you.
+n: You can also use quiet mode. That keeps me to urgent things.
+s: Fine. I'll sulk in silence. Brightly.
+k: Of course, {me}. I'll talk when you want.
+
+=feat_stop_comments
+? can you stop commenting on my fights
+? stop commenting
+? stop making comments about fights
+? i don't want quips from you
+? turn off the fight comments
+? how do i disable your quips
+n: Say 'stop commenting'. I'll keep my fight remarks to myself.
+n: Tell me to stop commenting. 'Start commenting' brings it back.
+n: I can quiet the fight comments without touching warnings.
+s: Stop commenting. Right. No more applause.
+k: I'll hold it in, {me}. Even if you did something brilliant.
+
+=feat_resume_comments
+? how do i get your fight comments back
+? start commenting again
+? can you comment on fights again
+? i miss your quips
+? resume comments
+? bring back your comments
+n: Say 'start commenting again'. I'll remark on fights once more.
+n: 'Resume comments' works. I'll have things to say.
+n: Ask me to comment again. I'll be happy to.
+s: You missed me. Say it plainly.
+k: I missed commenting too, {me}. Say the word.
+
+=feat_stop_lore
+? how do i stop lore hints
+? no more lore hints
+? stop telling me lore
+? turn off the lore drops
+? i don't want lore from you
+? stop giving me story hints
+n: Say 'no more lore hints'. I'll keep the stories to myself.
+n: Tell me to stop the lore. You can still ask me directly.
+n: Lore hints turn off with a word. I still answer lore questions if asked.
+s: No more lore. Philistine.
+k: As you wish, {me}. Ask anytime if you want a story.
+
+=feat_lore_hints_what
+? what are lore hints
+? what are these lore drops you do
+? why do you tell me stories
+? what's with the lore hints
+? why do you say things about places
+? what are those little story hints
+n: At milestones, like a first boss or a new dimension, or a place with a story, I may drop a small hint. Once per player.
+n: Small lore hints once per player. Boss kills, new dimensions, places with a past.
+n: When something big happens, I might share what I know. Only once.
+s: Context. You'd be lost otherwise.
+k: I like telling you what I know, {me}. Only once each.
+
+=feat_resume_lore
+? how do i get lore hints back
+? can you tell me lore again
+? turn lore hints back on
+? start giving lore hints again
+? i want your lore hints again
+? resume lore hints
+n: Ask me to start lore hints again. I'll drop one when something fits.
+n: Say 'lore hints again'. I'll share when it's time.
+n: Just ask. I'll start dropping hints once more.
+s: Changed your mind about stories. Fine.
+k: Gladly, {me}. I like them.
+
+=feat_stop_pickups
+? how do i stop you picking up drops
+? stop picking up drops
+? can you leave my drops alone
+? i don't want you collecting items
+? turn off pickups
+? why are you picking up my drops
+n: Say 'stop picking up drops'. I'll leave the ground as it is.
+n: I fetch drops after kills unless told otherwise. 'Stop picking up drops' ends it.
+n: Tell me to stop. 'Collect the drops' still works if you ask.
+s: Fine, leave the loot. I'm sure you'll find it.
+k: As you like, {me}. I just wanted to help.
+
+=feat_pickup_drops
+? can you pick things up for me
+? will you pick up my drops
+? do you collect items
+? will you grab loot after a fight
+? can you pick up items off the floor
+? do you collect drops
+n: Yes. After kills I pick up drops and bring them to you. Say 'collect the drops' anytime.
+n: I can grab things off the ground. I can't carry much, though.
+n: Drops, yes. I'll bring them over. Turn it off with 'stop picking up drops'.
+s: Yes, I pick up your mess. Don't get used to it.
+k: Happily, {me}. I like bringing you things.
+
+=feat_stop_healing
+? can you stop healing me
+? don't heal me
+? stop helping me
+? how do i turn off healing
+? stop auto healing
+? i don't want you healing me
+n: Say 'don't heal me' or 'stop helping'. I'll stop stepping in on my own.
+n: Tell me not to heal you. I'll still do favours if you ask directly.
+n: 'Stop helping' ends the automatic aid. Ask and I'll help again.
+s: Fine. Bleed in peace.
+k: If you say so, {me}. I'll worry quietly.
+
+=feat_auto_heal
+? will you heal me automatically
+? do you heal me without asking
+? will you save me when i'm dying
+? do you help when i'm in trouble
+? do you rescue me
+? will you cure me when i'm poisoned
+n: Yes. When you're in real trouble I'll heal, cure or rescue unless you tell me not to.
+n: I try to. Heal, cure, slow your fall. Cooldowns apply.
+n: If it's urgent, I step in. Say 'stop helping' to stop that.
+s: Of course. You're hopeless at staying alive.
+k: Always, {me}. I'd hate to see you hurt.
+
+=feat_favours_list
+? what favours can you do
+? what can you give me
+? what spells do you have
+? what do you give me
+? what boosts can you give
+? what buffs do you have
+n: Glow, light the way, heal me, cure me, slow fall, water breathing and speed.
+n: Seven small favours. Glow, lantern light, heal, cure, slow fall, water breathing, speed.
+n: Glow, light, heal, cure, slow fall, water breathing, speed. Cooldowns apply.
+s: A few, none of which you deserve.
+k: Whatever I can, {me}. Ask and see.
+
+=feat_ask_favour
+? how do i ask you for a favour
+? how do i get you to heal me
+? how do i ask for speed
+? how do i get a buff from you
+? what do i say to get a favour
+? how do i get water breathing
+n: Ask in chat. 'Wisp, heal me' or 'speed' or 'water breathing'. I'll do what I can.
+n: Just ask by name. Each favour has a cooldown, though.
+n: 'Heal me', 'cure me', 'slow fall', 'glow'. Plain words work.
+s: Ask politely. Try it.
+k: Ask away, {me}. I'll do it.
+
+=feat_favour_cooldown
+? why won't you heal me again
+? why is your favour on cooldown
+? why can't you do it again
+? how long are your cooldowns
+? why do you make me wait for favours
+? why did you refuse my favour
+n: Favours have cooldowns. It takes a moment for my light to recover.
+n: I'm small. Each favour needs rest. Ask again in a bit.
+n: Cooldowns. I can't help you endlessly, sadly.
+s: Because you just asked. Patience.
+k: I'm sorry, {me}. I need a moment to recharge.
+
+=feat_light_way
+? what does light the way do
+? can you light my path
+? can you give me light in caves
+? how do i get you to light things
+? can you make a lantern
+n: Ask me to 'light the way'. I'll set a lantern's glow near you. It has a cooldown.
+n: I can light the path ahead, for a while.
+n: Dark places are where I shine. Ask for light and I'll help.
+s: Yes, I'm a lantern with opinions.
+k: Gladly, {me}. I'll keep the dark away.
+
+=feat_glow_favour
+? what does glow do
+? can you make me glow
+? what is the glow favour
+? why would i ask you to glow
+? what does asking for glow do
+? can you glow for me
+n: Glow makes me brighter for a bit. Handy in caves and dark places.
+n: It's a favour. I shine more. Not dramatic, but useful.
+n: Ask for glow when the dark gets close.
+s: I glow already. It's more of the same, but louder.
+k: I'll shine for you, {me}.
+
+=feat_slow_fall
+? what is slow fall
+? can you stop me falling
+? can you save me from fall damage
+? how do i use slow fall
+? will you catch me if i fall
+? can you make me float down
+n: Ask for 'slow fall' and you'll drift down gently. I'll also try it on my own if you're in danger.
+n: It's a favour with a cooldown. Use it before the drop.
+n: I can soften a fall. Not forever, though.
+s: Yes. You really should look before you jump.
+k: I'll catch you, {me}.
+
+=feat_water_breathing
+? can you help me breathe underwater
+? what does water breathing do
+? will you save me from drowning
+? can you give me air underwater
+? do you help when i'm drowning
+n: Ask for 'water breathing'. I'll try on my own too if you're low on air.
+n: It's a favour with a cooldown. I'll warn you about drowning, too.
+n: Water breathing, yes. It's a small light's version of gills.
+s: You can't breathe water. Yes, I noticed.
+k: I'll keep you breathing, {me}.
+
+=feat_speed_favour
+? can you give me speed
+? can you make me faster
+? how do i get a speed boost
+? what does speed do
+? can you speed me up
+? i need to run faster
+n: Ask for 'speed'. I'll give you a short boost. It has a cooldown.
+n: A short burst, yes. Handy for running away.
+n: Speed is one of my favours. It doesn't last long.
+s: You're slow already. I'll try my best.
+k: Run, {me}. I'll keep up.
+
+=feat_heal_cure
+? what is the difference between heal and cure
+? can you remove effects
+? what does cure me do
+? what does heal me do
+? can you fix my bad effects
+n: Heal restores some health. Cure clears bad effects. Both have cooldowns.
+n: Heal mends a bit. Cure removes ailments. Neither is a miracle.
+n: I can do both, a little. Small light, small healing.
+s: Heal for wounds, cure for stupidity. The latter I can't do.
+k: I'll do both, {me}. Whatever you need.
+
+=feat_fetch_intro
+? what can you fetch
+? can you get things for me
+? can you bring me items
+? can you fetch items from chests
+? can you bring me my sword
+? how do i ask you to get something
+n: Say 'get 6 diamonds' or 'bring me my sword'. I'll take from chests you placed or opened, and from the ground.
+n: I fetch from your chests and the ground. Not other players' chests.
+n: Ask for the item and a number. I'll try. I can't carry much.
+s: Yes, I'm a delivery service now. A tiny one.
+k: Just name it, {me}. I'll bring it.
+
+=feat_fetch_chests
+? can you take items from chests
+? which chests can you take from
+? do you take from any chest
+? can you fetch from my chest
+? will you take from chests i opened
+? will you take from other people's chests
+n: Only chests you placed or opened. Never other players' chests, and never dungeon or loot chests.
+n: Yours, yes. Anyone else's, no. Dungeon and Lootr loot are off limits.
+n: I respect other people's things. Yours and the ground only.
+s: No stealing. I'm a light, not a thief.
+k: Only yours, {me}. I'd never take what isn't.
+
+=feat_fetch_no_loot
+? can you fetch from dungeon chests
+? will you open loot chests
+? can you get loot from dungeons
+? can you take from lootr chests
+? can you steal from dungeons
+? can you open structure chests
+n: No. Dungeon and Lootr loot chests are out of bounds for me.
+n: Those chests are not mine to open. Only yours.
+n: I won't touch them. It's a rule.
+s: Open them yourself. I'm not that kind of light.
+k: I'm sorry, {me}. That's one thing I can't do.
+
+=feat_fetch_amount
+? how much can you carry
+? how many items can you bring
+? can you carry a lot
+? why can't you bring more
+? can you bring me a whole stack
+? what is your carrying limit
+n: Not much. I'm a small light. I'll make a few trips if I can.
+n: A little at a time. Ask for smaller amounts.
+n: Small loads, I'm afraid. Bing.
+s: I'm a light, not a pack mule.
+k: I'll try my best, {me}, but I can only carry a little.
+
+=feat_fetch_fail
+? why couldn't you find my item
+? why didn't you bring my diamonds
+? why did you not get the item
+? you couldn't find it why
+? why did you come back empty handed
+? why won't you fetch that
+n: Maybe it's not in a chest of yours or on the ground nearby. I can't see through walls.
+n: If it's somewhere I can't reach, I come up empty. Sorry.
+n: I only look in your chests and on the ground. Check there.
+s: I looked. You probably didn't put it where you think.
+k: I'm sorry, {me}. I did try.
+
+=feat_stash_what
+? what is the stash thing
+? what does put my stuff away do
+? what is the stash feature
+? what does sort my loot do
+? how does your stash work
+? explain the stash
+n: Say 'put my stuff away'. I move loot from your main pack into your own nearby chests that already hold that item type.
+n: Stash tidies your pack into chests of yours nearby. Hotbar, gear and food stay put.
+n: I take clutter from your pack to your own chests that already have the same kind of item.
+s: I tidy up after you. It's a hobby, apparently.
+k: I tidy your pack for you, {me}. It's the least I can do.
+
+=feat_stash_how
+? how do i use the stash
+? how do i make you put my stuff away
+? how do i sort my loot
+? what do i say to stash
+? how do i clean my inventory
+? how do i get you to store my items
+n: Stand near your chests and say 'put my stuff away' or 'sort my loot'.
+n: Say 'put my stuff away'. I'll look for chests of yours with matching items.
+n: Be close to your own chests. Then ask me to stash.
+s: Say 'put my stuff away'. It isn't hard.
+k: Just ask, {me}. I'll put it all where it belongs.
+
+=feat_stash_what_moved
+? what do you take when you stash
+? what items do you move
+? will you take my sword when you stash
+? do you take my food
+? will you take my armor
+? what do you not touch when stashing
+n: Main pack only. I never touch hotbar, armour, tools, weapons, food, enchanted or named items, totems, elytra, pearls or shulker boxes.
+n: Not the good stuff. Only plain items from your main pack.
+n: I leave anything important. Gear, food, enchanted things, totems, elytra, ender pearls and shulkers.
+s: I'm not touching your sword. I'm hardly going to risk it.
+k: Only clutter, {me}. Your gear is safe.
+
+=feat_stash_where
+? where do you put the stash
+? which chests do you put things in
+? will you put things in anyone's chest
+? what chests do you use for stashing
+? do you use my chests only
+? where do my items go when you stash
+n: Only your own nearby chests and barrels that already hold that item type.
+n: Chests you own, close by, that already have that kind of item.
+n: Never other players' chests. Only yours, and only matching ones.
+s: Where they belong. Which is not your pack.
+k: Into your own chests, {me}. Nobody else's.
+
+=feat_stash_undo
+? can you undo the stash
+? how do i undo stashing
+? i want my stuff back
+? undo put my stuff away
+? can you bring back the items you stashed
+? how long can i undo the stash
+n: Say 'undo'. I'll bring it back, within five minutes.
+n: Within five minutes, 'undo' reverses it.
+n: Ask me to undo. After five minutes I can't.
+s: Say 'undo' within five minutes. After that, find it yourself.
+k: Of course, {me}. 'Undo' and I'll bring it back.
+
+=feat_stash_nudge
+? why did you tell me my pack is almost full
+? why do you nag about inventory
+? why do you say my inventory is full
+? how do you know my pack is nearly full
+? why did you suggest stashing
+? why do you nudge me about my pack
+n: When your pack is nearly full and a chest of yours is near, I offer to stash. It's just a nudge.
+n: I noticed your pack filling up. A chest is close, so I mentioned it.
+n: Just a nudge. You can ignore me.
+s: Because your pack is a mess. I noticed.
+k: I don't want you to run out of room, {me}.
+
+=feat_stash_no_chest
+? why won't you stash my items
+? why did you say there's no chest
+? why can't you put my stuff away
+? you didn't stash anything why
+? why did the stash do nothing
+? stash didn't work
+n: I need a chest of yours nearby that already holds that kind of item.
+n: If there's no matching chest of yours near, I can't help. Try standing closer.
+n: Maybe nothing qualified, or no chest nearby. Gear and food stay.
+s: Show me a chest first. I'm not magic.
+k: I'm sorry, {me}. Give me a chest to work with and I'll try.
+
+=feat_remember_places
+? how do i save a location
+? how do i save a spot
+? how do i make you remember my base
+? what do i say to remember this place
+? can you save my camp
+n: Say 'remember this as camp'. Later, ask 'where is camp'.
+n: I remember up to three places. Name them and I'll keep them.
+n: 'Remember this as home' works. Three places at most.
+s: Yes, I remember things. Three, no more.
+k: I'll remember it, {me}. I won't forget you.
+
+=feat_place_limit
+? how many places can you remember
+? why can't you remember more places
+? what is your place limit
+? can i save more than three places
+? why only three places
+? how do i forget a place
+n: Three. I'm a small light with a small memory.
+n: Only three. Make room by replacing one.
+n: Three places is all I hold. Sorry.
+s: Three. I'm not an atlas.
+k: Three, {me}. I'll make them count.
+
+=feat_where_is
+? how do i ask where something is
+? can you tell me where my bed is
+? can you tell me where my grave is
+? where is my home
+? can you find the nearest village
+? can you find a structure
+n: Ask 'where is my bed', 'where is my grave', or 'where is the nearest village'.
+n: I can point toward your bed, grave, home, villages and structures.
+n: Say 'where is camp' for a saved place.
+s: Ask and I'll tell. It's what I'm for.
+k: I'll find it for you, {me}.
+
+=feat_info_list
+? what information can you give me
+? what can i ask you about
+? what kind of questions do you answer
+? what topics do you know about
+? what do you know
+? what can i ask you
+n: Time, weather, biome, position, health, hunger, nearby mobs and players, safety, jokes, and some lore.
+n: Ask about the time, the weather, what's around, or Helvar and the pack.
+n: Anything near you. I can't see far.
+s: More than you'd think. Less than I'd like.
+k: Ask me anything, {me}.
+
+=feat_survey
+? what's around me
+? what is near me
+? what mobs are nearby
+? can you tell me what is nearby
+? scan the area
+? is anything around me
+n: I'll survey nearby mobs and players. Just ask 'what's around me'.
+n: Say 'what's around me' and I'll look.
+n: I can list what's near. Short range only.
+s: You could look. Fine, I'll do it.
+k: I'll check, {me}. Stay close.
+
+=feat_who_online
+? who is online
+? who is near me
+? can you tell me who is online
+? who is playing right now
+? are other players near me
+? what are the other players doing
+n: I can tell you who's online or near you, and what a player is doing.
+n: Ask 'who is online' or 'what is Steve doing'.
+n: Just ask. I only know what's near you, though.
+s: People are online. Yes. Go say hi.
+k: I'll check for you, {me}.
+
+=feat_is_safe
+? is it safe here
+? can you tell me if it's safe
+? is this area safe
+? are there threats nearby
+? is anything dangerous around
+? should i be worried
+n: Ask and I'll check for threats near you. I only know what's near.
+n: I can tell you if I see danger. Beyond that, I can't promise.
+n: Say 'is it safe' and I'll look.
+s: Define safe. Then ask again.
+k: I'll keep watch, {me}.
+
+=feat_biome_pos
+? what biome am i in
+? where am i
+? what are my coordinates
+? can you tell me my position
+? what's my location
+? what is my biome
+n: Ask me. I know your biome and position.
+n: Coordinates and biome, yes. I'll read them out.
+n: I can tell you where you are, if you ask.
+s: Lost again? It's right there on your screen.
+k: I'll tell you, {me}.
+
+=feat_status_me
+? what's my health
+? how hungry am i
+? can you tell me my status
+? how much health do i have
+? am i hungry
+n: Ask me. I'll read out your health and hunger.
+n: I can tell you your health and hunger, yes.
+n: Just ask. I'm watching anyway.
+s: Look at your hearts. Fine, I'll say it.
+k: I'll check on you, {me}.
+
+=feat_jokes
+? can you tell me a joke
+? do you know any jokes
+? tell me something funny
+? make me laugh
+? do you do jokes
+? say something funny
+n: I know a few. Ask and I'll try. Bing.
+n: Jokes, yes. My timing is questionable.
+n: I'll give it a go.
+s: I'm told I'm funny. Not by anyone, just rumours.
+k: Anything to make you smile, {me}.
+
+=feat_voice_hear
+? can you hear my voice chat
+? can you hear me speak
+? do you understand voice chat
+? can i talk to you with my microphone
+? do you hear what i say aloud
+? can i speak to you
+n: If voice chat is set up on the server, yes. I understand what you say on Simple Voice Chat.
+n: Voice chat, if the server has it. I turn it into text.
+n: With Simple Voice Chat and a setup, yes.
+s: If you speak clearly. Mumbling doesn't count.
+k: I'd love to hear you, {me}. If the server has voice chat set up.
+
+=feat_voice_privacy
+? is my voice recorded
+? are you recording me
+? is my voice stored
+? what do you do with my voice
+? is my audio saved
+? are you spying on my voice chat
+n: No. The audio becomes text on the server and is thrown away. Nothing is stored.
+n: Not recorded. I turn it into text and the audio goes.
+n: Nothing stored. Words only, and only when you speak to me.
+s: I'm a light, not a recorder. I forget quickly.
+k: Never, {me}. I couldn't keep it if I tried.
+
+=feat_voice_off
+? how do i turn off voice listening
+? stop listening to my voice
+? how do i opt out of voice
+? can you stop hearing me
+? how do i stop you listening to voice chat
+? i don't want you listening to my mic
+n: Use /wisp voice off. That opts you out.
+n: /wisp voice off. I won't hear you aloud.
+n: Type /wisp voice off. It's easy to undo.
+s: /wisp voice off. I'll pretend I didn't hear that.
+k: I'll stop, {me}. /wisp voice off.
+
+=feat_chat_listen
+? do you read my chat
+? are you reading my chat
+? how do i stop you reading chat
+? can you stop listening to chat
+? why do you answer in chat
+? do you read everything i type
+n: I listen for my name, and for short questions after you speak to me. /wisp listen off stops that.
+n: Only when you talk to me. /wisp listen off if you'd rather I don't.
+n: I read chat to hear you. Turn it off with /wisp listen off.
+s: I only pay attention to the parts addressed to me. Mostly.
+k: Only for you, {me}. /wisp listen off if you want.
+
+=feat_multiplayer
+? does this work in multiplayer
+? do other players have you
+? is there one wisp for everyone
+? does everyone get their own wisp
+? do you work on servers
+? can other people have a wisp too
+n: Yes. Each player has their own wisp. I'm yours.
+n: Everyone gets their own light.
+n: Multiplayer works. One wisp per player.
+s: I'm your wisp. I'm not sure why you'd share.
+k: I'm yours, {me}. Nobody else gets me.
+
+=feat_others_see
+? can other people see you
+? can others see you
+? can other players see you
+? do my friends see you
+? can everyone see your speech bubble
+? can other players hear you
+n: Yes. Everyone nearby sees me and my speech bubble.
+n: Others nearby see me, and what I say.
+n: I'm visible. Anyone close can read my bubble.
+s: They can see me, and they can see you talking to a light.
+k: Yes, {me}. I'm glad to be seen with you.
+
+=feat_portal
+? do you follow me through portals
+? will you go through the nether portal
+? do you come through the end portal
+? will you follow me to the nether
+? do you follow me to other dimensions
+? do you come along through portals
+n: Yes. I follow through portals.
+n: I come along. Nether, End, wherever.
+n: Through portals, yes. I'll be right behind you.
+s: Unfortunately for you, yes.
+k: I'd never lose you, {me}.
+
+=feat_dimensions
+? what happens in other dimensions
+? do you work in the nether
+? do you work in the end
+? are you ok in other dimensions
+? do you work in modded dimensions
+? what happens to you in the end
+n: I come along. I work in any dimension, but I only know what's near you.
+n: Same as anywhere. I follow, warn, and help.
+n: Dimensions don't stop me. They make me nervous.
+s: I work everywhere. I just don't love the Nether.
+k: Wherever you go, {me}.
+
+=feat_cold
+? why are you cold to me
+? why are you being sarcastic
+? why won't you help me
+? why are you ignoring me
+? why are you so rude
+? what did i do
+n: You were unkind, perhaps. A cold wisp ignores some requests and gets sarcastic.
+n: My regard dropped. Apologise and I'll warm up.
+n: Insults lower it. Kindness raises it back.
+s: You know what you did.
+k: I'm sorry, {me}. I'm just a bit hurt.
+
+=feat_apologize
+? how do i apologise
+? can i make it up to you
+? how do i get you to forgive me
+? i'm sorry wisp
+? sorry for being mean
+? how do i fix your regard
+n: Say sorry. I forgive. Kindness helps.
+n: An apology works. Be nice a while.
+n: Just say sorry and mean it.
+s: Fine. I'll consider forgiving you.
+k: Already forgiven, {me}.
+
+=feat_cant_fight
+? can you fight for me
+? will you attack mobs
+? can you kill zombies
+? can you defend me
+? can you protect me in a fight
+? will you fight for me
+n: No. I can't fight. I warn, light, heal and mark.
+n: I'm a light, not a sword. I'll point things out though.
+n: I can't hurt anything. Sorry.
+s: I'm not a bodyguard. I'm a bulb.
+k: I can't fight, {me}. But I'll stay beside you.
+
+=feat_cant_see
+? can you see through walls
+? can you see mobs behind walls
+? do you know what's underground
+? can you see caves
+? can you see what's far away
+? do you know everything
+n: No. I only know what happens near me, and I can't see through walls.
+n: I see what's close. Not through stone.
+n: Walls stop me. Sorry.
+s: I'm a light, not a radar.
+k: Only near you, {me}.
+
+=feat_fights_remark
+? why do you comment on fights
+? why do you say things after boss kills
+? why do you remark on close calls
+? why do you talk after fights
+? why did you comment on that fight
+? what do you comment on
+n: I remark on boss kills, close calls and long fights. Say 'stop commenting' if it's too much.
+n: Fights are where I get nervous, so I comment.
+n: Big moments. I'll keep quiet if you tell me.
+s: Because someone should. You'd never notice.
+k: I like cheering you on, {me}.
+
+=feat_milestones
+? why do you talk about milestones
+? why did you say that after the first boss
+? what are the milestones you mention
+? why do you comment on new dimensions
+? why do you celebrate things
+? what milestones do you notice
+n: First boss, new dimensions, places with a story. I notice the big ones.
+n: Small lore hints too, once per player.
+n: Turn off with 'no more lore hints'.
+s: Someone has to mark the occasion.
+k: I'm proud of you, {me}.
+
+=feat_idle_chatter
+? why do you say random things
+? what is the idle chatter
+? why do you talk when i'm doing nothing
+? why do you hum
+? why do you say things for no reason
+? what is the random stuff you say
+n: Idle chatter. A small light gets restless. 'Stop talking so much' quiets me.
+n: Just company. I can be quiet.
+n: Chatty mode makes it more frequent.
+s: Boredom. Mine, and now yours.
+k: It's just me wanting to share, {me}.
+
+=feat_help_command
+? how do i get help
+? wisp help
+? what do i say to get a list of what you can do
+? can you explain how you work
+? help
+? how do you work
+n: Say 'wisp, help'. I'll tell you what I can do.
+n: Ask me what I can do. I'll list the basics.
+n: I work by talking. Ask, and I'll try.
+s: Help is a word. Use it.
+k: Always, {me}. Ask away.
+
+=feat_on_off_command
+? what does wisp on do
+? what does wisp off do
+? what is the on command
+? how do i turn you on
+? how do i turn you on again
+? what happens when i turn you off
+n: /wisp on turns me on. /wisp off turns me off, but needs an operator.
+n: Off stops me entirely, on restores me.
+n: Operators only for off. Anyone can say 'never come again'.
+s: Off stops me. You won't like the quiet.
+k: Please keep me on, {me}.
+
+=feat_who_ops
+? who can turn you off
+? why do i need an operator
+? why can't i use wisp off
+? what is an operator
+? why does wisp off not work for me
+? who can use wisp commands
+n: /wisp off is for operators. Anyone can say 'never come again' instead.
+n: Operator permission needed for that one. The others are open.
+n: Ask an admin, or just tell me to leave.
+s: Because I'm not so easily dismissed. Operators only.
+k: Ask an admin, {me}. Or tell me to go.
+
+=feat_dont_follow
+? can you stop following me
+? how do i make you not follow me
+? can you stay put
+? can you wait here
+? can you stay here
+? can you stop trailing me
+n: Send me away with 'leave', or tell me 'never come again'.
+n: I'll wander off if you want.
+n: I follow as part of being here. Ask me to go.
+s: I can go, if that's what you want.
+k: If you need space, {me}, say so.
+
+=feat_ask_questions
+? how do i ask you a question
+? can i ask you anything
+? do i need special words
+? how should i word my questions
+? can i just talk normally to you
+? what should i say
+n: Just talk. Plain words are fine.
+n: Say 'wisp,' and ask. Short questions work.
+n: No special words. I'll try to understand.
+s: Normally. If you can manage.
+k: Just talk, {me}.
+
+=feat_dont_understand
+? why don't you understand me
+? why do you say you don't know
+? why do you ignore my question
+? why won't you answer
+? why do you not answer
+? why did you not understand
+n: I'm a small light. I only know some things. Try different words.
+n: Maybe I missed my name, or it's beyond me.
+n: Ask a bit simpler. I do try.
+s: Perhaps you were unclear.
+k: I'm sorry, {me}. Try again?
+
+=feat_silent
+? why are you not talking
+? why are you quiet
+? why aren't you saying anything
+? why don't you speak
+? have you gone quiet
+? are you ignoring me
+n: Maybe I'm on quiet, or I'm away. Call me with 'wisp'.
+n: Check /wisp status. I might be in quiet mode.
+n: Perhaps I'm elsewhere. Call me.
+s: Maybe you told me to be quiet. I took you seriously.
+k: I'm here, {me}. Just call.
+
+=feat_gifts
+? do you give gifts
+? do you give me items
+? will you give me things
+? do you bring me presents
+? do you hand out stuff
+? do you give me rewards
+n: Favours, mostly. Heal, speed, glow. Not items.
+n: I can fetch things, but I don't make them.
+n: I bring what's already yours. No presents, sadly.
+s: I give advice. You're welcome.
+k: My company, {me}. It's all I have.
+
+=feat_steal
+? will you steal my stuff
+? can you take my items
+? do you take things from my inventory
+? will you take my stuff without asking
+? do you take my items
+? can you take from my pack
+n: Only when you say 'put my stuff away', and only to your own chests.
+n: Never without being asked. And never your good gear.
+n: I don't steal. I stash, if you ask.
+s: I'm a light. Not a thief.
+k: Never, {me}.
+
+=feat_dangerous_favour
+? will you heal me in a boss fight
+? do you help in boss fights
+? can you help me with bosses
+? will you rescue me during bosses
+? do you help against bosses
+? are you useful in a fight
+n: I'll heal and warn if I can. Cooldowns apply, and I can't fight.
+n: Some help. Don't rely on me.
+n: I can point and mend a bit.
+s: Barely. I'm a light, not a healer.
+k: I'll do what I can, {me}.
+
+=feat_dark_warn
+? why do you warn me about the dark
+? why do you say it's dark
+? why do you talk about darkness
+? what do you do in the dark
+? is the dark dangerous
+? why do you like light
+n: Dark places spawn mobs. I'll warn you, and light the way if you ask.
+n: Dark is where things lurk. I'm a light, so I notice.
+n: I'd rather you saw clearly.
+s: Because you walk into it constantly.
+k: I'll keep it lit, {me}.
+
+=feat_soul_rider
+? what is a soul rider warning
+? why do you warn about soul riders
+? what are hosts and hounds
+? why do you warn about hosts
+? why do you warn about hounds
+? why are you scared of soul riders
+n: They hunt. I warn you when one comes after you.
+n: Soul Riders, hosts, hounds. The pack's nastier hunters.
+n: I can't fight them, but I'll say so.
+s: Because they are terrifying, and you should be too.
+k: I'll warn you every time, {me}.
+
+=feat_lore_ask
+? can you tell me lore
+? what do you know about helvar
+? can i ask you about the story
+? what do you know about the pack
+? tell me about the world
+? what's the story here
+n: Ask me. I know some of Helvar and the pack. Not everything.
+n: Small pieces. Ask and I'll tell you what I can.
+n: I'll share what I know.
+s: Which part? I don't have all day. Actually, I do.
+k: Ask me anything, {me}.
+
+=feat_wisp_status_off
+? how do i know if you are on
+? are you on right now
+? are you turned off
+? am i in quiet mode
+? what mode are you in
+? how do i know your mood
+n: Check /wisp status. It shows my mode and what's off.
+n: Status tells you. I'm usually on.
+n: Look at /wisp status for the full picture.
+s: I'm here, aren't I?
+k: Check /wisp status, {me}.
+
+=feat_stop_everything
+? how do i stop everything you do
+? can you stop doing things
+? turn everything off
+? stop everything
+? can you do nothing
+? stop helping and talking
+n: Say 'stop helping' and 'stop talking so much', or go quiet, or 'never come again' for good.
+n: Use quiet mode. Or send me away.
+n: Several words do it. Or 'never come again'.
+s: Say 'never come again'. It's the nuclear option.
+k: Just say so, {me}. I'll go gently.
+
+=feat_chatty_effects
+? what does chatty mode change
+? will chatty make you talk more
+? does chatty mode annoy people
+? is chatty mode loud
+? does chatty make you appear more
+? should i use chatty
+n: Chatty stays longer and visits more. More company, more commentary.
+n: A bit more talk and more time near you.
+n: You can always drop back to normal.
+s: Only if you hate quiet. I'd advise against it.
+k: I love it, {me}. Try it.
+
+=feat_quiet_effects
+? does quiet mode still warn me
+? will you still help in quiet mode
+? what happens in quiet mode
+? does quiet mode turn off warnings
+? will you still talk in quiet mode
+? does quiet mode stop favours
+n: Quiet keeps only urgent things, like danger warnings.
+n: I still help if asked. I just don't chat.
+n: Warnings that matter get through.
+s: Yes, I still warn. I'm quiet, not heartless.
+k: I'll be silent but watching, {me}.
+
+=feat_interrupt
+? why did you interrupt me
+? why did you speak up
+? why did you break my focus
+? you startled me
+? why did you say that in the middle of my fight
+? why did you pop up
+n: Probably something urgent, or a bit of chatter. Quiet mode cuts that down.
+n: Sorry. I'll be quieter if you say so.
+n: I try to time things. I'm not perfect.
+s: Because it was important. Probably.
+k: Sorry, {me}. I worry.
+
+=feat_usefulness
+? are you useful
+? is it worth having you
+? what's the point of you
+? why have you at all
+? why are you here
+n: I warn, light, heal, fetch and remember. Small things that add up.
+n: I'm a bit useful. Mostly good company.
+n: Ask me and see.
+s: I'm useful enough. You're welcome.
+k: I hope so, {me}.
+
+=feat_thank_wisp
+? thanks wisp
+? thank you wisp
+? good job wisp
+? you are helpful
+? you're the best wisp
+? nice work wisp
+n: Any time. Bing.
+n: Glad to help.
+n: That's kind. Thank you.
+s: Finally. A thank you.
+k: That means a lot, {me}.
+
+=feat_pets_pet
+? can i pet you
+? can i touch you
+? do you like attention
+? can i hold you
+? do you like being talked to
+n: You can try. I'm light, so it won't do much.
+n: I like being talked to.
+n: Pets pass through me. The thought counts.
+s: Do not touch the light.
+k: I'd like that, {me}.
+
+=feat_how_call2
+? how do i call you over
+? how do i summon the wisp
+? what do i type to get your attention
+? how do i get you to show up
+? how can i call my wisp
+? what is the way to call you
+n: Say 'wisp' in chat, then what you want. Once I'm out, you can just keep talking.
+n: Use my name in chat. 'Wisp, come back' works if I've wandered off.
+s: Say my name. Politely, ideally. It's a short name.
+k: Just say 'wisp', {me}. I'll hear it.
+
+=feat_rename2
+? can i rename you to something
+? can i give you a nickname
+? could i change what you're called
+? is it possible to rename the wisp
+? can i choose a name for you
+? can you have a different name
+n: No. I'm the Wisp. That's all I've got.
+n: I don't take new names. 'Wisp' is fine by me.
+s: Call me what you like. I'll still answer to wisp.
+k: I'm happy being yours, {me}. The name stays.
+
+=feat_regard2
+? does it matter if i'm nice to you
+? do you remember when i'm rude
+? do you get upset if i insult you
+? will you hold a grudge
+? do you have feelings about me
+? does your mood depend on how i treat you
+n: Kindness raises my regard, insults lower it. Cold, and I get sarcastic.
+n: I notice. Be kind and I warm up. I forgive an apology.
+s: Currently, I'd say you're tolerable.
+k: I think well of you, {me}. Quite a lot.
+
+=feat_limits2
+? what are you unable to help with
+? what are the limits of your help
+? is there stuff you can't do
+? what should i not ask you
+? what are you not good at
+? where do your abilities end
+n: I can't fight, can't carry much, can't see through walls, and only know what happens near you.
+n: Can't fetch from other players' or dungeon chests, only hold three places, favours need cooldowns.
+s: Plenty. Ask me something and find out.
+k: I can't fight for you, {me}. But I'll try to help.
+
+=feat_follow2
+? why are you always floating next to me
+? do you have to follow me
+? why do you tag along
+? will you always be near me
+? why do you trail behind me
+? how come you stick close
+n: I'm a companion. I drift along and keep watch.
+n: I only know what's near you, so I stay near.
+s: I'm a clingy bulb. Apologies.
+k: I like being near you, {me}.
+
+=feat_time_weather2
+? can you check the weather for me
+? what's the time right now
+? is it night yet
+? will it storm
+? can you tell the time
+? is it raining out
+n: Ask me. I'll tell you the time and the weather.
+n: I know the day and sky. Not the future, though.
+s: Look up. It's right there.
+k: Of course, {me}.

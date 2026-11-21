@@ -1,0 +1,85 @@
+# Wisp whispers: id|trigger|gate|title
+# trigger: place:<structure path substring> | echo:<boss entity path substring> | night
+# gate: - or comma list of boss:<id>, nether, end (ALL required)
+# --- places
+candles|place:sanctum|nether|The Candles
+ancient_city|place:ancient_city|-|The Quiet City
+stronghold|place:stronghold|-|The Old Stronghold
+fortress|place:fortress|nether|The Fortress
+bastion|place:bastion_remnant|nether|The Piglin Hall
+village|place:village|-|Small Gardens
+mansion|place:mansion|-|The Tall House
+monument|place:monument|-|The Wet Halls
+desert_pyramid|place:desert_pyramid|-|Dry Stone
+jungle_pyramid|place:jungle_pyramid|-|Green Stone
+shipwreck|place:shipwreck|-|Water Logbooks
+ruined_portal|place:ruined_portal|-|Broken Doors
+pillager_outpost|place:pillager_outpost|-|The Outpost
+mineshaft|place:mineshaft|-|Old Timber
+end_city|place:end_city|end|Purple Towers
+igloo|place:igloo|-|The Cold Hut
+swamp_hut|place:swamp_hut|-|The Mud Hut
+ocean_ruin|place:ocean_ruin|-|Drowned Stones
+buried_treasure|place:buried_treasure|-|Buried Things
+builder|place:builder|boss:builderguard|Builder Stones
+catacomb|place:catacomb|-|The Crypts
+temple_of_duality|place:temple_of_duality|boss:fairkeepers|Two Doors
+frosted_prison|place:frosted_prison|boss:maledictus|The Cold Prison
+cursed_pyramid|place:cursed_pyramid|boss:pharaoh|The Dry King's Seat
+acropolis|place:acropolis|boss:scylla|The Sea Seat
+burning_arena|place:burning_arena|boss:ignis|The King's Cage
+nether_mansion|place:mansion_boss|boss:azazel|The Mind's House
+overworld_maze|place:maze_lpart|boss:azazel|The Sleeper's Maze
+space_station|place:space_station|boss:obliterator|The Long Door
+underworld_arena|place:underworld_arena|boss:helvar|The Clerk's Field
+enforcer_arena|place:enforcer_arena|boss:enforcer|The Held Door
+# --- echoes
+e_helvar|echo:helvar|nether|The Clerk's Hall
+e_ignis|echo:ignis|nether|The Chained King
+e_enforcer|echo:hadean_enforcer|nether|The Held Gate
+e_azazel|echo:azazel|nether|The Teacher
+e_obliterator|echo:obliterator|end|The Nothing
+e_guardian|echo:ender_guardian|end|The Ward of the Edge
+e_dragon|echo:ender_dragon|end|The Jailer
+e_wither|echo:wither|-|The Original
+e_warden|echo:warden|-|The Silence-Keeper
+e_monstrosity|echo:netherite_monstrosity|nether|The Gate That Holds
+e_leviathan|echo:the_leviathan|-|The Deep
+e_scylla|echo:scylla|-|The Keeper of the Sea
+e_harbinger|echo:harbinger|-|The Prototype
+e_maledictus|echo:maledictus|-|So Many Winters
+e_beheaded|echo:beheaded_knight|-|The Kept
+e_resurrected|echo:resurrected_knight|-|The Risen
+e_pharaoh|echo:cursed_pharaoh|-|The Bone King
+e_paladin|echo:posessed_paladin|-|The Cursed Oath
+e_graves|echo:grave_construct|-|The Bad Copy
+e_immortal|echo:immortal|-|The Other Ward
+e_unbreakable|echo:unbreakable|-|The Champion
+e_warlock|echo:corpse_warlock|-|The Apprentice
+e_chesed|echo:chesed|-|The First Shell
+e_geburah|echo:geburah|-|The Second Shell
+e_malkuth|echo:malkuth|-|The Third Shell
+# --- night
+n_dark|night|-|The Dark Is Older
+n_cycle|night|-|Day and Night
+n_candle|night|-|Small Light
+n_stars|night|-|What Stars Remember
+n_nether|night|nether|The Warm Place Below
+n_end|night|end|Beyond the Edge
+n_helvar|night|boss:helvar|The Ledger
+n_azazel|night|boss:azazel|The Hand
+n_dragon|night|boss:dragon|The Jail
+n_wither|night|boss:wither|Copies
+n_serpents|night|boss:fairkeepers|Stone Serpents
+n_harbinger|night|boss:harbinger|The Factory
+n_ignis|night|boss:ignis|The King's Sky
+n_maledictus|night|boss:maledictus|The Scratched Name
+n_wards|night|boss:builderguard|The Wards
+n_urghast|night|boss:urghast|The Gatekeeper
+n_kept|night|boss:helvar|The Kept
+n_walkers|night|boss:helvar|The Marching
+n_faithful|night|boss:azazel|The Faithful
+n_mutants|night|boss:azazel|The Changed
+n_station|night|boss:obliterator|The Long Night
+n_old_ones|night|boss:titans|The Old Ones
+n_throne|night|boss:fairkeepers|The Warm Seat

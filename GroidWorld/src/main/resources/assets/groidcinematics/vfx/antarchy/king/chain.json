@@ -1,0 +1,87 @@
+{
+ "layers": [
+  {
+   "type": "beam",
+   "tex": "energy",
+   "dur": 6,
+   "width": [
+    [
+     0,
+     0.6
+    ],
+    [
+     0.8,
+     0.6
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint2"
+    ]
+   ],
+   "repeat": 2,
+   "segments": 14,
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     0.8,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "jitter": 1.0,
+   "rejitter": 2,
+   "branches": 2
+  },
+  {
+   "tex": "cf_star4",
+   "emit": {
+    "burst": 1
+   },
+   "life": 5,
+   "size": 3,
+   "color": "tint2",
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "sizeLife": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.3,
+     1,
+     "out"
+    ],
+    [
+     1,
+     0.8
+    ]
+   ],
+   "at": "target"
+  }
+ ]
+}

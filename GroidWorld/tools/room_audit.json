@@ -1,0 +1,692 @@
+{
+ "archaion": {
+  "remove": [
+   "epic_great_hall_b",
+   "well_shaft",
+   "keep_stair",
+   "wrd_prison_cornerright_1",
+   "wrd_crypt_straight_3",
+   "wrd_prison_sideroom_1",
+   "wrd_prison_sideroom_2"
+  ],
+  "resize": [
+   {
+    "id": "smithy",
+    "from": "17x9x15",
+    "to": "23x10x21",
+    "why": "clear 4; the bench blocks the east door; becomes a real medium"
+   },
+   {
+    "id": "armory",
+    "from": "19x9x17",
+    "to": "25x10x23",
+    "why": "clear 4, a fight room"
+   },
+   {
+    "id": "ore_store",
+    "from": "19x9x17",
+    "to": "25x10x21",
+    "why": "clear 4, flat one level"
+   },
+   {
+    "id": "pendulum_hall",
+    "from": "15x11x33",
+    "to": "19x11x33",
+    "why": "clear 4: 13 wide leaves no way round a trap"
+   },
+   {
+    "id": "crusher_hall",
+    "from": "15x12x29",
+    "to": "19x12x29",
+    "why": "clear 5 and narrow"
+   },
+   {
+    "id": "bell_tower",
+    "from": "15x32x15",
+    "to": "19x32x19",
+    "why": "clear 4, doors split"
+   },
+   {
+    "id": "archive_stack",
+    "from": "17x18x17",
+    "to": "21x18x21",
+    "why": "clear 4"
+   },
+   {
+    "id": "tram_station",
+    "from": "32x13x39",
+    "to": "32x16x39",
+    "why": "head 4 over the floor: same plan, more air"
+   },
+   {
+    "id": "tram_station_2",
+    "from": "32x13x39",
+    "to": "32x16x39",
+    "why": "head 4; keep the plan"
+   },
+   {
+    "id": "epic_tunnel_a",
+    "from": "11x11x48",
+    "to": "13x11x48",
+    "why": "3 wide between curbs: make the walk 5 wide"
+   }
+  ],
+  "quiet": [
+   "collapsed_floor",
+   "wrd_crypt_endroom_1",
+   "wrd_crypt_endroom_2",
+   "wrd_crypt_endroom_3",
+   "wrd_crypt_miniboss_1",
+   "wrd_prison_puzzle_1",
+   "wrd_prison_endroom_1",
+   "wrd_prison_endroom_2",
+   "wrd_prison_endroom_3",
+   "wrd_prison_minigames_1"
+  ]
+ },
+ "asterion": {
+  "remove": [
+   "epic_great_hall_b",
+   "fallen_bridge",
+   "stair_tower",
+   "puzzle_vault",
+   "ossuary",
+   "catacomb_niche",
+   "brazier_hall",
+   "maze_stair",
+   "wrd_maze_straight_3",
+   "wrd_maze_straight_4"
+  ],
+  "resize": [
+   {
+    "id": "bull_stalls",
+    "from": "19x10x19",
+    "to": "23x12x23",
+    "why": "clear 4, 41% low head"
+   },
+   {
+    "id": "lamenters_crypt",
+    "from": "19x9x15",
+    "to": "23x10x19",
+    "why": "clear 4"
+   },
+   {
+    "id": "fire_works",
+    "from": "19x11x17",
+    "to": "23x11x21",
+    "why": "clear 4"
+   },
+   {
+    "id": "counting_house",
+    "from": "19x11x17",
+    "to": "23x11x21",
+    "why": "clear 5, tight"
+   },
+   {
+    "id": "sealed_tomb",
+    "from": "21x10x21",
+    "to": "25x12x25",
+    "why": "clear 3"
+   },
+   {
+    "id": "ossuary_gallery",
+    "from": "25x12x19",
+    "to": "25x12x23",
+    "why": "clear 4"
+   },
+   {
+    "id": "bone_store",
+    "from": "17x12x21",
+    "to": "21x13x23",
+    "why": "48% low head"
+   },
+   {
+    "id": "pit_crossing",
+    "from": "17x18x17",
+    "to": "21x18x21",
+    "why": "clear 5, doors blocked by rises"
+   },
+   {
+    "id": "catacomb_cross",
+    "from": "19x31x19",
+    "to": "19x20x19",
+    "why": "SMALLER: walked in 17 of 31; ladders to stairs"
+   },
+   {
+    "id": "vine_crossing",
+    "from": "19x31x19",
+    "to": "19x20x19",
+    "why": "SMALLER: walked in 16 of 31; 6 ladder lofts to stairs"
+   },
+   {
+    "id": "catacomb_fork",
+    "from": "19x31x19",
+    "to": "19x14x19",
+    "why": "SMALLER: walked in 10 of 31"
+   },
+   {
+    "id": "brazier_crossing",
+    "from": "19x31x19",
+    "to": "19x14x19",
+    "why": "SMALLER: walked in 11 of 31"
+   }
+  ],
+  "quiet": [
+   "bone_climb",
+   "wrd_maze_endroom_1",
+   "wrd_maze_endroom_2",
+   "wrd_maze_endroom_3"
+  ]
+ },
+ "toxic": {
+  "remove": [
+   "epic_great_hall_b",
+   "wrd_illagerarchives_straight_4",
+   "wrd_illagerarchives_treasureroom_1",
+   "wrd_prison_cornerright_1",
+   "wrd_prison_sideroom_1",
+   "wrd_prison_sideroom_2",
+   "seep",
+   "sinkhole"
+  ],
+  "resize": [
+   {
+    "id": "subway_platform",
+    "from": "23x13x17",
+    "to": "27x13x21",
+    "why": "clear 3, 20% low head"
+   },
+   {
+    "id": "rotten_floor",
+    "from": "19x13x17",
+    "to": "23x13x21",
+    "why": "clear 3, doors blocked"
+   },
+   {
+    "id": "observation_post",
+    "from": "17x14x15",
+    "to": "21x14x19",
+    "why": "clear 5, 193 floor"
+   },
+   {
+    "id": "flame_gallery",
+    "from": "23x10x13",
+    "to": "23x10x17",
+    "why": "13 deep is a corridor with a fight in it"
+   },
+   {
+    "id": "cell_wing",
+    "from": "19x9x17",
+    "to": "23x10x21",
+    "why": "clear 5, tight"
+   },
+   {
+    "id": "mine_shaft",
+    "from": "15x20x17",
+    "to": "19x20x19",
+    "why": "clear 5"
+   },
+   {
+    "id": "reactor_pit",
+    "from": "25x14x25",
+    "to": "29x14x29",
+    "why": "clear 4 round the pit, door blocked"
+   },
+   {
+    "id": "shaft_junction",
+    "from": "31x32x31",
+    "to": "31x22x31",
+    "why": "SMALLER: mostly rock, 3 ladder lofts"
+   },
+   {
+    "id": "shaft_bend",
+    "from": "31x32x31",
+    "to": "31x22x31",
+    "why": "SMALLER: mostly rock, 248 cells with no way back"
+   }
+  ],
+  "quiet": [
+   "wrd_prison_puzzle_1",
+   "wrd_prison_endroom_1",
+   "wrd_prison_endroom_2",
+   "wrd_prison_endroom_3",
+   "wrd_prison_minigames_1",
+   "wrd_illagerarchives_endroom_3"
+  ]
+ },
+ "tomb": {
+  "remove": [
+   "epic_great_hall_b",
+   "dig_cavern",
+   "desert_well",
+   "pillared_court",
+   "wrd_tomb_straight_4",
+   "wrd_tomb_cornerleft_2",
+   "wrd_crypt_straight_3",
+   "sarcophagus_hall",
+   "sand_court",
+   "wrd_tomb_endroom_2"
+  ],
+  "resize": [
+   {
+    "id": "embalming_house",
+    "from": "17x9x15",
+    "to": "23x10x21",
+    "why": "clear 4, all 3 doors split by hops"
+   },
+   {
+    "id": "scarab_pit",
+    "from": "19x12x19",
+    "to": "23x12x23",
+    "why": "clear 4, doors split"
+   },
+   {
+    "id": "offering_hall",
+    "from": "21x11x19",
+    "to": "25x12x23",
+    "why": "clear 4"
+   },
+   {
+    "id": "hypostyle",
+    "from": "21x11x19",
+    "to": "25x12x23",
+    "why": "clear 5 among pillars"
+   },
+   {
+    "id": "treasury",
+    "from": "15x10x21",
+    "to": "19x10x23",
+    "why": "a door opens on a wall, clear 5"
+   },
+   {
+    "id": "well_of_souls",
+    "from": "15x18x15",
+    "to": "19x18x19",
+    "why": "clear 3"
+   },
+   {
+    "id": "sunken_barque",
+    "from": "23x12x17",
+    "to": "27x12x21",
+    "why": "clear 4"
+   },
+   {
+    "id": "buried_halls",
+    "from": "48x48x48",
+    "to": "48x24x48",
+    "why": "SMALLER: 32% low head, 1051 cells with no way back; keep the good storey"
+   }
+  ],
+  "quiet": [
+   "wrd_tomb_boss_active",
+   "wrd_crypt_endroom_2",
+   "wrd_crypt_endroom_3",
+   "wrd_crypt_miniboss_1",
+   "wrd_cursedsepulchres_endroom_1",
+   "wrd_cursedsepulchres_endroom_3"
+  ]
+ },
+ "copper": {
+  "remove": [
+   "epic_great_hall_b",
+   "wrd_magmachambers_split_1",
+   "wrd_magmachambers_cross_1",
+   "wrd_magmachambers_cross_2",
+   "wrd_magmachambers_puzzle_1",
+   "wrd_magmachambers_endroom_3",
+   "hammer_floor",
+   "tower_chamber",
+   "snow_hall"
+  ],
+  "resize": [
+   {
+    "id": "pen_chamber",
+    "from": "15x8x15",
+    "to": "19x9x19",
+    "why": "clear 4, 138 floor"
+   },
+   {
+    "id": "foremans_office",
+    "from": "13x10x17",
+    "to": "17x10x19",
+    "why": "clear 4"
+   },
+   {
+    "id": "knight_chamber",
+    "from": "15x14x15",
+    "to": "19x14x19",
+    "why": "clear 4"
+   },
+   {
+    "id": "evoker_chamber",
+    "from": "15x14x15",
+    "to": "19x14x19",
+    "why": "150 floor; the set is small-heavy"
+   },
+   {
+    "id": "illusion_chamber",
+    "from": "15x14x15",
+    "to": "19x14x19",
+    "why": "155 floor"
+   },
+   {
+    "id": "press_floor",
+    "from": "15x10x17",
+    "to": "19x10x19",
+    "why": "176 floor"
+   },
+   {
+    "id": "quench_floor",
+    "from": "17x10x17",
+    "to": "21x10x21",
+    "why": "198 floor"
+   },
+   {
+    "id": "assay_line",
+    "from": "11x9x23",
+    "to": "15x9x23",
+    "why": "144 floor, 9 wide inside"
+   },
+   {
+    "id": "pattern_store",
+    "from": "15x9x13",
+    "to": "19x9x17",
+    "why": "a door opens on a wall, clear 3"
+   }
+  ],
+  "quiet": [
+   "corner_chamber",
+   "geode_chamber",
+   "frost_chamber",
+   "wrd_theforge_endroom_1",
+   "wrd_theforge_endroom_2",
+   "wrd_theforge_miniboss_1",
+   "mine_hub"
+  ]
+ },
+ "frozen": {
+  "remove": [
+   "epic_great_hall_b",
+   "buried_hamlet",
+   "glacial_gorge",
+   "frozen_temple",
+   "ice_vaults",
+   "frost_colonnade",
+   "ice_cistern",
+   "wrd_frosthold_treasureroom_1",
+   "wrd_frosthold_puzzle_1",
+   "wrd_glacier_puzzle_1"
+  ],
+  "resize": [
+   {
+    "id": "interrogation",
+    "from": "17x10x17",
+    "to": "21x10x21",
+    "why": "clear 3, all doors split"
+   },
+   {
+    "id": "mess_hall",
+    "from": "19x9x15",
+    "to": "23x10x19",
+    "why": "clear 3"
+   },
+   {
+    "id": "ice_chimney",
+    "from": "15x20x15",
+    "to": "19x20x19",
+    "why": "clear 3"
+   },
+   {
+    "id": "icicle_gallery",
+    "from": "19x10x15",
+    "to": "23x10x19",
+    "why": "188 floor, door blocked"
+   },
+   {
+    "id": "crevasse",
+    "from": "21x16x17",
+    "to": "25x16x21",
+    "why": "clear 3, a door on a wall"
+   },
+   {
+    "id": "kitchen",
+    "from": "17x11x23",
+    "to": "21x11x23",
+    "why": "clear 5, tight"
+   },
+   {
+    "id": "barracks",
+    "from": "27x10x19",
+    "to": "27x10x23",
+    "why": "clear 5"
+   },
+   {
+    "id": "watch_stair",
+    "from": "13x32x13",
+    "to": "17x32x17",
+    "why": "190 floor, doors blocked"
+   }
+  ],
+  "quiet": [
+   "glacier_heart",
+   "ice_rampart",
+   "wrd_tombofice_puzzle_1",
+   "wrd_tombofice_endroom_2",
+   "wrd_tombofice_endroom_3"
+  ]
+ },
+ "stone_labyrinth": {
+  "remove": [
+   "epic_great_hall_b",
+   "deep_well",
+   "wrd_ruins_puzzle_1",
+   "wrd_maze_straight_3",
+   "wrd_maze_straight_4",
+   "skeleton_bridge",
+   "overgrown_court"
+  ],
+  "resize": [
+   {
+    "id": "maze_chapel",
+    "from": "25x9x13",
+    "to": "25x10x19",
+    "why": "clear 3: 13 deep"
+   },
+   {
+    "id": "barrel_store",
+    "from": "15x9x17",
+    "to": "19x9x21",
+    "why": "clear 3, 25% low head"
+   },
+   {
+    "id": "sealed_archive",
+    "from": "13x11x13",
+    "to": "17x11x17",
+    "why": "93 floor, door blocked"
+   },
+   {
+    "id": "warders_post",
+    "from": "15x10x13",
+    "to": "19x10x17",
+    "why": "126 floor"
+   },
+   {
+    "id": "spike_checker",
+    "from": "17x9x17",
+    "to": "21x9x21",
+    "why": "clear 5, a trap room with no way round"
+   },
+   {
+    "id": "drowned_cloister",
+    "from": "41x8x41",
+    "to": "41x12x41",
+    "why": "8 high over 41 across, clear 3"
+   },
+   {
+    "id": "ore_deposit",
+    "from": "19x12x19",
+    "to": "23x12x23",
+    "why": "a door opens on a wall, 8 cells blocked"
+   }
+  ],
+  "quiet": [
+   "catacomb_maze",
+   "long_gallery",
+   "wrd_maze_endroom_1",
+   "wrd_maze_endroom_2",
+   "wrd_maze_endroom_3",
+   "wrd_ruins_endroom_1",
+   "wrd_ruins_endroom_2",
+   "wrd_ruins_miniboss_1"
+  ]
+ },
+ "magnetic": {
+  "remove": [
+   "epic_great_hall_b",
+   "gear_crossing"
+  ],
+  "resize": [
+   {
+    "id": "lodestone_pit",
+    "from": "19x16x19",
+    "to": "23x16x23",
+    "why": "clear 3, doors split without hops"
+   },
+   {
+    "id": "drift_isles",
+    "from": "21x16x19",
+    "to": "25x16x23",
+    "why": "clear 4, doors split"
+   },
+   {
+    "id": "swarf_drifts",
+    "from": "23x11x19",
+    "to": "27x12x23",
+    "why": "clear 4"
+   },
+   {
+    "id": "polarity_span",
+    "from": "21x14x19",
+    "to": "25x14x21",
+    "why": "clear 3"
+   },
+   {
+    "id": "coil_dais",
+    "from": "17x13x17",
+    "to": "21x13x21",
+    "why": "clear 3, 62 cells by ladder"
+   },
+   {
+    "id": "spire_shaft",
+    "from": "15x24x15",
+    "to": "19x24x19",
+    "why": "clear 5, 220 floor"
+   },
+   {
+    "id": "magnet_house",
+    "from": "23x13x21",
+    "to": "27x14x25",
+    "why": "68% reached, doors blocked"
+   },
+   {
+    "id": "engine_bridge",
+    "from": "19x29x13",
+    "to": "19x29x17",
+    "why": "13 deep, 31% low head"
+   }
+  ],
+  "quiet": [
+   "winding_crossing",
+   "wrd_theforge_endroom_1",
+   "wrd_theforge_endroom_2",
+   "wrd_theforge_miniboss_1"
+  ]
+ },
+ "sanctum": {
+  "remove": [
+   "epic_great_hall_b",
+   "crossroads_hall",
+   "church",
+   "soul_tower",
+   "drowned_temple",
+   "shaft_of_echoes",
+   "echo_well",
+   "stepped_gallery",
+   "burning_sinkhole",
+   "sinkhole_court",
+   "ring_of_ash",
+   "slate_cavern",
+   "tiered_hall",
+   "rampart",
+   "crypt_stair"
+  ],
+  "resize": [
+   {
+    "id": "long_gallery",
+    "from": "48x19x13",
+    "to": "48x19x17",
+    "why": "11 wide, 5 doors split, ladders to stairs"
+   },
+   {
+    "id": "tomb_hall",
+    "from": "19x7x19",
+    "to": "23x8x23",
+    "why": "7 high with 5 ladder lofts: flatten and widen"
+   },
+   {
+    "id": "hanging_cell",
+    "from": "17x17x17",
+    "to": "21x17x21",
+    "why": "clear 5"
+   },
+   {
+    "id": "colonnade",
+    "from": "25x10x33",
+    "to": "29x10x33",
+    "why": "clear 5 among columns"
+   },
+   {
+    "id": "warren",
+    "from": "43x11x43",
+    "to": "43x13x43",
+    "why": "head 4 over 41 across"
+   },
+   {
+    "id": "arena_undercroft",
+    "from": "39x11x39",
+    "to": "39x13x39",
+    "why": "head tight for its width"
+   },
+   {
+    "id": "bone_throne",
+    "from": "19x16x25",
+    "to": "23x16x25",
+    "why": "4 ladder lofts, doors split"
+   },
+   {
+    "id": "broken_spire",
+    "from": "17x35x17",
+    "to": "21x35x21",
+    "why": "clear 5, tall and thin"
+   },
+   {
+    "id": "ossuary_spire",
+    "from": "17x48x17",
+    "to": "17x32x17",
+    "why": "SMALLER: 48 high for clear 5"
+   },
+   {
+    "id": "street_straight",
+    "from": "21x26x17",
+    "to": "21x18x17",
+    "why": "SMALLER: 26 high for clear 5"
+   }
+  ],
+  "quiet": [
+   "wrd_necropolis_puzzle_1",
+   "wrd_catacombs_endroom_3",
+   "wrd_cursedsepulchres_endroom_1",
+   "wrd_cursedsepulchres_endroom_3"
+  ]
+ }
+}

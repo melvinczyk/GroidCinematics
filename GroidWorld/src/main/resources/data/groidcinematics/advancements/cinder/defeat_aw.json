@@ -1,0 +1,34 @@
+{
+  "parent": "groidcinematics:soulslike/root",
+  "display": {
+    "icon": {
+      "item": "groidcinematics:firelink_greatsword"
+    },
+    "title": {
+      "text": "The Legion’s Final Rest",
+      "color": "white",
+      "italic": true
+    },
+    "description": {
+      "text": "Defeat the Abyss Watchers",
+      "color": "white",
+      "italic": true
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "x": 1.0,
+    "y": 0.0
+  },
+  "criteria": {
+    "defeat_abyss_watchers": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "defeat_abyss_watchers"
+    ]
+  ]
+}

@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": "groidcinematics:graveyard_lich_trophy"}]}], "random_sequence": "groidcinematics:blocks/graveyard_lich_trophy"}

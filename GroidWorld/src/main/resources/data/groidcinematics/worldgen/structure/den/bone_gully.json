@@ -1,0 +1,20 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/bone_gully",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:rakoth",
+  "resident_pos": [
+    21,
+    5,
+    8
+  ]
+}

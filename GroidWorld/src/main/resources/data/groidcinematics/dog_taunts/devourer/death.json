@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "dog.death.taunt.slop",
+    "dog.death.taunt.delicious",
+    "dog.death.taunt.staydead",
+    "dog.death.taunt.weak",
+    "dog.death.taunt.pathetic"
+  ]
+}

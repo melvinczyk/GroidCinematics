@@ -1,0 +1,175 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "bestiary:block/crown_root_bark",
+  "bark": "bestiary:block/crown_root_bark",
+  "end": "bestiary:block/crown_root_end",
+  "thorn": "bestiary:block/crown_root_thorn",
+  "stem": "bestiary:block/crown_root_stem",
+  "leaf": "bestiary:block/crown_root_leaf"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    5
+   ],
+   "to": [
+    11,
+    7,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bark"
+    },
+    "south": {
+     "texture": "#bark"
+    },
+    "east": {
+     "texture": "#bark"
+    },
+    "west": {
+     "texture": "#bark"
+    },
+    "up": {
+     "texture": "#end"
+    },
+    "down": {
+     "texture": "#end"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    7,
+    6
+   ],
+   "to": [
+    10,
+    12,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bark"
+    },
+    "south": {
+     "texture": "#bark"
+    },
+    "east": {
+     "texture": "#bark"
+    },
+    "west": {
+     "texture": "#bark"
+    },
+    "up": {
+     "texture": "#end"
+    },
+    "down": {
+     "texture": "#end"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    12,
+    7
+   ],
+   "to": [
+    9,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#thorn"
+    },
+    "south": {
+     "texture": "#thorn"
+    },
+    "east": {
+     "texture": "#thorn"
+    },
+    "west": {
+     "texture": "#thorn"
+    },
+    "up": {
+     "texture": "#thorn"
+    },
+    "down": {
+     "texture": "#thorn"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    4,
+    7
+   ],
+   "to": [
+    5,
+    5,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#thorn"
+    },
+    "south": {
+     "texture": "#thorn"
+    },
+    "east": {
+     "texture": "#thorn"
+    },
+    "west": {
+     "texture": "#thorn"
+    },
+    "up": {
+     "texture": "#thorn"
+    },
+    "down": {
+     "texture": "#thorn"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    8,
+    8
+   ],
+   "to": [
+    13.5,
+    9,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#thorn"
+    },
+    "south": {
+     "texture": "#thorn"
+    },
+    "east": {
+     "texture": "#thorn"
+    },
+    "west": {
+     "texture": "#thorn"
+    },
+    "up": {
+     "texture": "#thorn"
+    },
+    "down": {
+     "texture": "#thorn"
+    }
+   }
+  }
+ ]
+}

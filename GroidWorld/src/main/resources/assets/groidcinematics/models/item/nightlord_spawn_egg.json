@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "groidcinematics:item/soulslike/nightlord_spawn_egg"
+  }
+}

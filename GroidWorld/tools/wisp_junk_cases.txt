@@ -1,0 +1,72 @@
+# Junk list phrasings the Wisp reads as LIST or CLEAR (run WispJunkAsk with each as an argument)
+show my junk list
+show me my junk list
+show junk
+display my junk list
+view my junk list
+see my junk list
+can i see my junk list
+check my junk list
+open my junk list
+pull up my junk list
+list my junk
+list junk
+list all my junk
+what is on my junk list
+whats on my junk list
+what junk do i have
+which junk do i have
+what items are junk
+what items are on my junk list
+which items are on the junk list
+what things are on my junk list
+what are you keeping away from me
+what are you stopping me from picking up
+what do you stop me from collecting
+how many junk items do i have
+junk list please
+my junk list
+the junk list
+whats my junk
+what is my junk
+whats in my trash
+show my trash list
+list my trash
+do i have any junk
+what is junk
+clear my junk list
+reset my junk list
+wipe my junk list
+empty my junk list
+purge my junk list
+remove everything from my junk list
+take it all off my junk list
+nothing is junk anymore
+junk menu
+open the junk menu
+manage my junk
+let me pick what is junk
+i want to declare junk
+how do i declare junk
+what items can i mark as junk
+edit my junk list
+junk gui
+can i see a junk menu
+show me the junk menu
+mark items as junk
+# bare "junk": straight to the screen
+junk
+wisp junk
+trash
+wisp trash
+my junk
+the junk
+
+# throw out the junk they carry (PURGE), not the list
+clear my junk
+wisp clear my junk
+dump my junk
+get rid of my junk
+empty my trash
+throw out the junk
+clean out my junk from my inventory

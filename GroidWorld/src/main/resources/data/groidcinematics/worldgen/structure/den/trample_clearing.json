@@ -1,0 +1,21 @@
+{
+  "type": "groidcinematics:den",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "groidcinematics:den/trample_clearing",
+  "placement": "ground",
+  "sink": 4,
+  "resident": "groidcinematics:mhef_anjanath",
+  "resident_pos": [
+    23,
+    6,
+    27
+  ]
+}

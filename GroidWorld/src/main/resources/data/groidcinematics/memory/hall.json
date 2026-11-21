@@ -1,0 +1,1410 @@
+{
+ "_comment": "The Memory Hall's altars (docs/delve/MEMORY_HALL.md): positions from tools/memory_hall/hubedit.py; orb = the Memory orb tier its altar takes (artifact, heirloom or esoteric): no boss difficulty, the orb is the gate (wins pay more; the Ascended form pays more again). 0.311: hub2.py: one block per altar (lodestone and a floating head per boss, a pedestal and a floating block per dungeon). 0.314: hub3.py: altars mirrored about x=64, dungeons and the Portal together in the north alcove.",
+ "flame": [
+  64,
+  9,
+  71
+ ],
+ "shrines": [
+  {
+   "boss": "groidcinematics:mb_copper_monstrosity",
+   "name": "Copper Monstrosity",
+   "orb": "artifact",
+   "pos": [
+    73,
+    15,
+    85
+   ],
+   "summon": "groid mb summon copper_monstrosity",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/copper_hall",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     100,
+     22,
+     78
+    ],
+    "player": [
+     50,
+     68
+    ],
+    "boss": [
+     50,
+     34
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    73.5,
+    17.2,
+    85.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "groidcinematics:cf_injured_ancient_guard",
+   "name": "Marble Guardian",
+   "orb": "artifact",
+   "pos": [
+    75,
+    19,
+    59
+   ],
+   "summon": "groid cf summon marble_guardian",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/marble_forge",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     75,
+     61
+    ],
+    "player": [
+     30,
+     52
+    ],
+    "boss": [
+     30,
+     30
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    75.5,
+    21.2,
+    59.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:cf_agonysoul",
+   "name": "Agony Soul",
+   "orb": "artifact",
+   "pos": [
+    76,
+    15,
+    85
+   ],
+   "summon": "groid cf summon agony_soul",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/agony_court",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     62,
+     50,
+     72
+    ],
+    "player": [
+     31,
+     64
+    ],
+    "boss": [
+     31,
+     30
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    76.5,
+    17.2,
+    85.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "groidcinematics:cf_deepdarkestspawn",
+   "name": "Deepest Spawn",
+   "orb": "artifact",
+   "pos": [
+    52,
+    15,
+    85
+   ],
+   "summon": "groid cf summon deep_darkest_spawn",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/deepest_basin",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     70,
+     44,
+     72
+    ],
+    "player": [
+     35,
+     64
+    ],
+    "boss": [
+     35,
+     34
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    52.5,
+    17.2,
+    85.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "groidcinematics:slopstrocity",
+   "name": "Slopstrocity",
+   "orb": "artifact",
+   "pos": [
+    55,
+    15,
+    85
+   ],
+   "summon": "groid slopstrocity summon",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:slopstrocity/slopping_arena/slopping_arena_2",
+      0,
+      0,
+      0
+     ],
+     [
+      "groidcinematics:slopstrocity/slopping_arena/slopping_arena_1",
+      48,
+      0,
+      0
+     ],
+     [
+      "groidcinematics:slopstrocity/slopping_arena/slopping_arena_4",
+      0,
+      0,
+      48
+     ],
+     [
+      "groidcinematics:slopstrocity/slopping_arena/slopping_arena_3",
+      48,
+      0,
+      48
+     ]
+    ],
+    "processors": "groidcinematics:slopstrocity/slopping_arena",
+    "size": [
+     84,
+     36,
+     83
+    ],
+    "player": [
+     42,
+     72
+    ],
+    "boss": [
+     42,
+     42
+    ],
+    "boss_inside": true
+   },
+   "head": [
+    55.5,
+    17.2,
+    85.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "groidcinematics:mech_monstrosity",
+   "name": "Mech Monstrosity",
+   "orb": "artifact",
+   "pos": [
+    67,
+    21,
+    90
+   ],
+   "summon": "groid mechmonstrosity summon",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/proving_ground",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     80,
+     30,
+     64
+    ],
+    "player": [
+     40,
+     54
+    ],
+    "boss": [
+     40,
+     18
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    67.5,
+    23.2,
+    90.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "groidcinematics:last_of_deepslate",
+   "name": "Last of Deepslate",
+   "orb": "artifact",
+   "pos": [
+    73,
+    19,
+    60
+   ],
+   "summon": "groid archaion summon lod; groid archaion wake",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:archaion/ancient_keep/arena",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     32,
+     61
+    ],
+    "player": [
+     30,
+     50
+    ],
+    "boss": [
+     30,
+     14
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    73.5,
+    21.2,
+    60.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:mb_draugr_overlord",
+   "name": "Draugr Overlord",
+   "orb": "artifact",
+   "pos": [
+    81,
+    16,
+    81
+   ],
+   "summon": "",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/draugr_crypt",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     45,
+     28,
+     71
+    ],
+    "player": [
+     22,
+     62
+    ],
+    "boss": [
+     22,
+     30
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    81.5,
+    18.2,
+    81.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:ei_ice_sentinel",
+   "name": "Ice Sentinel",
+   "orb": "artifact",
+   "pos": [
+    79,
+    21,
+    55
+   ],
+   "summon": "groid ei summon ice_sentinel",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:ember/ice_sentinel_arena",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     63,
+     39,
+     63
+    ],
+    "player": [
+     31,
+     51
+    ],
+    "boss": [
+     31,
+     31
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    79.5,
+    23.2,
+    55.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:ei_fire_gargoyle",
+   "name": "Fire Gargoyle",
+   "orb": "artifact",
+   "pos": [
+    53,
+    19,
+    59
+   ],
+   "summon": "groid ei summon fire_gargoyle",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:ember/fire_gargoyle_arena",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     99,
+     33,
+     101
+    ],
+    "player": [
+     50,
+     80
+    ],
+    "boss": [
+     50,
+     51
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    53.5,
+    21.2,
+    59.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:asterion_minotaur",
+   "name": "Minotaur of Asterion",
+   "orb": "heirloom",
+   "pos": [
+    46,
+    16,
+    78
+   ],
+   "summon": "",
+   "arena": {
+    "kind": "minotaur"
+   },
+   "head": [
+    46.5,
+    18.2,
+    78.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:dodo_dead_horn",
+   "name": "Dead Horn",
+   "orb": "heirloom",
+   "pos": [
+    83,
+    16,
+    76
+   ],
+   "summon": "",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/fossil_quarry",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     64,
+     34,
+     100
+    ],
+    "player": [
+     32,
+     74
+    ],
+    "boss": [
+     32,
+     46
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    83.5,
+    18.2,
+    76.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:lothric",
+   "name": "Lothric",
+   "orb": "heirloom",
+   "pos": [
+    62,
+    25,
+    41
+   ],
+   "summon": "groid soulslike lothric spawn",
+   "arena": {
+    "kind": "structure",
+    "id": "groidcinematics:cinder/lothric_castle",
+    "marker": "lothric_castle",
+    "player": [
+     0,
+     14
+    ],
+    "own_boss": true
+   }
+  },
+  {
+   "boss": "groidcinematics:abyss_watcher",
+   "name": "Abyss Watcher",
+   "orb": "heirloom",
+   "pos": [
+    66,
+    25,
+    41
+   ],
+   "summon": "groid soulslike abyss_watcher spawn",
+   "arena": {
+    "kind": "structure",
+    "id": "groidcinematics:cinder/catacombs_of_carthus",
+    "marker": "aw_arena_center",
+    "player": [
+     0,
+     14
+    ],
+    "own_boss": true
+   }
+  },
+  {
+   "boss": "groidcinematics:abyssal_corrupter",
+   "name": "Tide Sourcer",
+   "orb": "heirloom",
+   "pos": [
+    61,
+    21,
+    90
+   ],
+   "summon": "",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/reliquary",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     71,
+     34,
+     71
+    ],
+    "player": [
+     35,
+     58
+    ],
+    "boss": [
+     35,
+     28
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    61.5,
+    23.2,
+    90.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "groidcinematics:soul_of_cinder",
+   "name": "Soul of Cinder",
+   "orb": "esoteric",
+   "pos": [
+    64,
+    25,
+    41
+   ],
+   "summon": "groid soulslike soul_of_cinder spawn",
+   "arena": {
+    "kind": "structure",
+    "id": "groidcinematics:cinder/kiln_of_the_first_flame",
+    "marker": "soc_arena_center",
+    "player": [
+     0,
+     16
+    ],
+    "own_boss": true
+   }
+  },
+  {
+   "boss": "groidcinematics:nightlord",
+   "name": "Nightlord",
+   "orb": "esoteric",
+   "pos": [
+    68,
+    25,
+    41
+   ],
+   "summon": "groid soulslike nightlord spawn",
+   "arena": {
+    "kind": "tree",
+    "player": [
+     0,
+     14
+    ],
+    "boss": [
+     0,
+     0
+    ],
+    "anchor": "groidcinematics:nightlord",
+    "own_boss": true
+   }
+  },
+  {
+   "boss": "groidcinematics:time_eraser",
+   "name": "Time Eraser",
+   "orb": "esoteric",
+   "pos": [
+    60,
+    25,
+    41
+   ],
+   "summon": "groid soulslike time_eraser spawn",
+   "arena": {
+    "kind": "structure",
+    "id": "groidcinematics:soulslike/melkors_keep",
+    "local": [
+     46,
+     0,
+     44
+    ],
+    "player": [
+     0,
+     14
+    ],
+    "boss": [
+     0,
+     -6
+    ],
+    "anchor": "groidcinematics:melkor"
+   }
+  },
+  {
+   "boss": "groidcinematics:lb_herobrine",
+   "name": "Herobrine",
+   "orb": "esoteric",
+   "pos": [
+    68,
+    19,
+    57
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "herobrine"
+   },
+   "head": [
+    68.5,
+    21.2,
+    57.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:lb_null",
+   "name": "Null",
+   "orb": "esoteric",
+   "pos": [
+    49,
+    21,
+    55
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "null"
+   },
+   "head": [
+    49.5,
+    23.2,
+    55.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:lb_entity_303",
+   "name": "Entity 303",
+   "orb": "esoteric",
+   "pos": [
+    66,
+    19,
+    56
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "entity_303"
+   },
+   "head": [
+    66.5,
+    21.2,
+    56.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:lb_notch",
+   "name": "Notch",
+   "orb": "esoteric",
+   "pos": [
+    64,
+    19,
+    56
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "notch"
+   },
+   "head": [
+    64.5,
+    21.2,
+    56.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:lb_naeus",
+   "name": "Naeus",
+   "orb": "esoteric",
+   "pos": [
+    60,
+    19,
+    57
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "naeus"
+   },
+   "head": [
+    60.5,
+    21.2,
+    57.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:lb_blackbone",
+   "name": "BlackBone",
+   "orb": "esoteric",
+   "pos": [
+    62,
+    19,
+    56
+   ],
+   "summon": "",
+   "arena": {
+    "legend": "blackbone"
+   },
+   "head": [
+    62.5,
+    21.2,
+    56.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:devourer_head",
+   "name": "Devourer of Gods",
+   "orb": "esoteric",
+   "pos": [
+    61,
+    21,
+    93
+   ],
+   "world": true,
+   "summon": "groid devourer summon",
+   "arena": {
+    "kind": "overworld",
+    "style": "grass",
+    "player": [
+     0,
+     24
+    ],
+    "boss": [
+     0,
+     -24
+    ]
+   },
+   "head": [
+    61.5,
+    23.2,
+    93.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "",
+   "name": "Thunder King",
+   "orb": "artifact",
+   "pos": [
+    77,
+    17,
+    92
+   ],
+   "head": [
+    77.5,
+    19.2,
+    92.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "groidcinematics:wr_abyssal_warden",
+   "name": "Abyssal Warden",
+   "orb": "heirloom",
+   "pos": [
+    55,
+    19,
+    60
+   ],
+   "summon": "groid wr summon",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/echo_well",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     64,
+     50,
+     64
+    ],
+    "player": [
+     32,
+     48
+    ],
+    "boss": [
+     32,
+     24
+    ],
+    "boss_inside": false
+   },
+   "night": true,
+   "head": [
+    55.5,
+    21.2,
+    60.5
+   ],
+   "court": "The Court of Legends"
+  },
+  {
+   "boss": "groidcinematics:ck_creaking_bossfight",
+   "name": "The Cruncher",
+   "orb": "heirloom",
+   "pos": [
+    82,
+    16,
+    78
+   ],
+   "summon": "groid ck summon cruncher",
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:creaking/boss_room",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     28,
+     19,
+     28
+    ],
+    "player": [
+     14,
+     23
+    ],
+    "boss": [
+     14,
+     14
+    ],
+    "boss_inside": false
+   },
+   "mood": "pale",
+   "head": [
+    82.5,
+    18.2,
+    78.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:bs_skarrn",
+   "name": "Skarrn",
+   "orb": "heirloom",
+   "pos": [
+    47,
+    16,
+    81
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/skarrn_lodge",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     34,
+     61
+    ],
+    "player": [
+     30,
+     46
+    ],
+    "boss": [
+     30,
+     18
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    47.5,
+    18.2,
+    81.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:bs_ice_colossus",
+   "name": "Ice Colossus",
+   "orb": "heirloom",
+   "pos": [
+    45,
+    16,
+    72
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/glacier_cathedral",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     47,
+     36,
+     79
+    ],
+    "player": [
+     23,
+     62
+    ],
+    "boss": [
+     23,
+     24
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    45.5,
+    18.2,
+    72.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:bs_deep_mother",
+   "name": "The Deep Mother",
+   "orb": "heirloom",
+   "pos": [
+    44,
+    16,
+    70
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/drowned_sanctum",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     63,
+     46,
+     63
+    ],
+    "player": [
+     31,
+     50
+    ],
+    "boss": [
+     31,
+     31
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    44.5,
+    18.2,
+    70.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:bs_sand_maw",
+   "name": "The Sand Maw",
+   "orb": "heirloom",
+   "pos": [
+    45,
+    16,
+    76
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/sand_hypostyle",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     34,
+     61
+    ],
+    "player": [
+     30,
+     48
+    ],
+    "boss": [
+     30,
+     28
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    45.5,
+    18.2,
+    76.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:bs_ember_heart",
+   "name": "The Ember Heart",
+   "orb": "heirloom",
+   "pos": [
+    84,
+    16,
+    70
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/foundry_caldera",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     63,
+     42,
+     63
+    ],
+    "player": [
+     31,
+     52
+    ],
+    "boss": [
+     31,
+     31
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    84.5,
+    18.2,
+    70.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:bs_trap_crown",
+   "name": "The Trap Crown",
+   "orb": "heirloom",
+   "pos": [
+    83,
+    16,
+    72
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:memory/arena/hollow_stump",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     61,
+     40,
+     61
+    ],
+    "player": [
+     30,
+     50
+    ],
+    "boss": [
+     30,
+     20
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    83.5,
+    18.2,
+    72.5
+   ],
+   "court": "The Bestiary"
+  },
+  {
+   "boss": "groidcinematics:exo_stellar_mech",
+   "name": "The Exo Mechs",
+   "orb": "esoteric",
+   "pos": [
+    51,
+    17,
+    92
+   ],
+   "world": true,
+   "summon": "groid exo summon",
+   "arena": {"kind": "overworld", "style": "steel", "player": [0, 36], "boss": [0, 0]},
+   "head": [
+    51.5,
+    19.2,
+    92.5
+   ],
+   "court": "The Works and the Deep"
+  },
+  {
+   "boss": "groidcinematics:zaevorath",
+   "name": "Zaevorath",
+   "orb": "esoteric",
+   "pos": [
+    67,
+    21,
+    93
+   ],
+   "arena": {
+    "pieces": [
+     [
+      "groidcinematics:toxic/delve/zaevorath_lab",
+      0,
+      0,
+      0
+     ]
+    ],
+    "size": [
+     111,
+     40,
+     111
+    ],
+    "player": [
+     40,
+     55
+    ],
+    "boss": [
+     64,
+     55
+    ],
+    "boss_inside": false
+   },
+   "head": [
+    67.5,
+    23.2,
+    93.5
+   ],
+   "court": "The Works and the Deep"
+  }
+ ],
+ "gates": [
+  {
+   "set": "asterion",
+   "name": "The Labyrinth of Asterion",
+   "pos": [
+    62,
+    12,
+    57
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 13653306,
+   "block": "red_terracotta"
+  },
+  {
+   "set": "archaion",
+   "name": "The Ancient Keep",
+   "pos": [
+    66,
+    12,
+    57
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 10115792,
+   "block": "polished_deepslate"
+  },
+  {
+   "set": "magnetic",
+   "name": "The Magnetic Caves",
+   "pos": [
+    61,
+    12,
+    58
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 5929952,
+   "block": "exposed_copper"
+  },
+  {
+   "set": "copper",
+   "name": "The Copper Works",
+   "pos": [
+    67,
+    12,
+    58
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 4175520,
+   "block": "copper_block"
+  },
+  {
+   "set": "frozen",
+   "name": "The Frozen Prison",
+   "pos": [
+    58,
+    12,
+    60
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 8376552,
+   "block": "blue_ice"
+  },
+  {
+   "set": "toxic",
+   "name": "The Toxic Caves",
+   "pos": [
+    70,
+    12,
+    60
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 8311098,
+   "block": "slime_block"
+  },
+  {
+   "set": "sanctum",
+   "name": "The Soul Sanctum",
+   "pos": [
+    58,
+    12,
+    61
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 5232360,
+   "block": "soul_soil"
+  },
+  {
+   "set": "tomb",
+   "name": "The Cursed Tomb",
+   "pos": [
+    70,
+    12,
+    61
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 15909997,
+   "block": "gold_block"
+  },
+  {
+   "set": "draugr",
+   "name": "The Draugr Barrow",
+   "pos": [
+    58,
+    12,
+    62
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 10127992,
+   "block": "dark_oak_planks"
+  },
+  {
+   "set": "stone_labyrinth",
+   "name": "The Stone Labyrinth",
+   "pos": [
+    70,
+    12,
+    62
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 10137722,
+   "block": "mossy_stone_bricks"
+  },
+  {
+   "set": "dwemer",
+   "name": "The Dwemer Ruin",
+   "pos": [
+    59,
+    12,
+    62
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 14263361,
+   "block": "waxed_cut_copper"
+  },
+  {
+   "name": "",
+   "pos": [
+    64,
+    12,
+    56
+   ],
+   "door": [
+    64.5,
+    12,
+    59.5
+   ],
+   "yaw": 0.0,
+   "color": 16740096
+  }
+ ]
+}

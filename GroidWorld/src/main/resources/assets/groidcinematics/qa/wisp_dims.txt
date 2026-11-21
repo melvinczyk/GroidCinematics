@@ -1,0 +1,121 @@
+# Wisp dimension context. Format: =group, ~ dimension-id fragments, e: enter lines, i: idle lines, w: warnings.
+=overworld
+~ minecraft:overworld
+e: Home ground. Familiar sky, familiar dirt. Mind the things that came with it.
+e: The Overworld again. It looks peaceful, which is how it gets you.
+e: Back on the surface. The grass is greener when nothing is chasing you.
+i: Builders walked this ground once. Their ruins are still down there if you dig.
+i: Mobs grow stronger the farther you wander from spawn, and the deeper you dig. Just so you know.
+i: Chests out here are generous with gear only now and then. Check them anyway.
+i: The sky is quiet. Suspiciously quiet.
+i: Sleep, eat, repair. In that order, or whatever order keeps you alive.
+i: Somewhere under all this stone, something old is sleeping. I would let it.
+i: Bosses sometimes spawn under open sky out here. They announce themselves, at least.
+i: The seasons turn on their own schedule. I only supply the commentary.
+w: The deeper you dig, the stronger the mobs. Levels climb below sea level too.
+w: Far from spawn, the mobs are leveled up. Bring more than a sword and optimism.
+w: A glowing mob that appears with a horn blast is a boss. It will not be polite.
+=the_nether
+~ minecraft:the_nether
+e: The Nether. Warm, loud, and nobody here is happy to see you.
+e: Hot air, hot lava, hot tempers. Stay close.
+e: You have crossed over. The Grown's lock on this place is open now. Do not waste it.
+i: They call this place the War-Torn Homeland. It does look like it lost something.
+i: The ghasts cry here. I have never asked why. I think I know.
+i: Gold glints in the dark. So do the things guarding it.
+i: Nether chests are more generous with gear than overworld ones. Do mind the bastions though.
+i: Fortresses, bastions, and the modded ones too. The place has plenty of ruins to rob.
+i: I am a light in a very hot place. I do not enjoy it.
+i: Somewhere here a king has been caged a very long time. Ghasts remember him.
+i: Do not trust the ground. Do not trust the ceiling. Trust me, a little.
+w: Lava is everywhere and it does not negotiate. Look before you jump.
+w: Nether bosses spawn rarely, but they do. Keep an escape route behind you.
+w: Fire resistance is not a luxury here. Neither is a spare helmet.
+=the_end
+~ minecraft:the_end
+e: The End. Quiet, and somehow worse than loud.
+e: The void is watching. I am watching the void back.
+e: Endstone and a sky with nothing in it. Do not fall.
+i: Something here is a jailer. Something else is a prisoner. Try not to meet either unprepared.
+i: The Endermen mostly mind their own business. Mostly.
+i: The outer islands are lovely, if you like emptiness. I am developing a taste.
+i: The Seal on this place was made of eyes, the old stories say. Each carries its own history.
+i: The sea of nothing is out there. I would prefer not to describe it.
+i: Chorus plants are the only things growing. Even they look nervous.
+i: Gear dropped here tends to be the best the pack offers. That is worth a detour, perhaps.
+w: Do not look at an Enderman and then argue with it.
+w: A fall into the void is a fall forever. Keep blocks in your hand.
+w: Bosses can wander up on the outer islands. They are louder than the quiet.
+=aether
+~ aether:the_aether
+e: The Aether. Clouds underfoot and nothing for them to hold up but you.
+e: A whole world of sky, and it is very bright. I may feel overdressed.
+e: Welcome to the floating islands. The ground is optimistic here.
+i: This realm is isolated from the rest. It has its own rules, and its own manners.
+i: The sky here is pleasant. The things in it are not always.
+i: Bosses spawn up here too, a little more often than at home.
+i: Deep Aether and the Ancient Aether have added their own secrets. Look for strange ruins.
+i: Dungeon chests up here are worth the hunt. They always are.
+i: The clouds are soft. Do not test how soft.
+i: Everything here floats. I am almost at home.
+w: There is no ground beneath the islands. Do not step off without a plan.
+w: A fall from here is a long one. Bring something to slow it.
+w: The dungeons are guarded by something old. It does not appreciate guests.
+=twilight_forest
+~ twilightforest:twilight_forest
+e: The Twilight. A forest that was never meant for visitors.
+e: Dusk, forever. I do rather like the lighting.
+e: The Grown's nursery. Walk softly, we are trespassers.
+i: The Grown cultivated life here. Their bosses were grown, not built, and they grow back faster.
+i: There are curses here, left as locks. Each is held by something nearby.
+i: The forest is beautiful. The things in it are mostly rude.
+i: Boss chests here are less generous with gear than others, but the bosses are not generous either.
+i: Trophies prove deeds even in this place. I like that about it.
+i: The Lich is a trespasser, as are we. We are at least better behaved.
+i: The thorn jungles hide things worth finding. They also hide things worth leaving alone.
+w: The curses here are real: darkness, acid rain, fire swamp, blizzard. Prepare for the one you enter.
+w: Twilight bosses regrow faster than most. Do not assume a clear arena stays clear.
+w: Dark forests are mobbed. Light your way, or let me.
+=the_maelstrom
+~ aquamirae:the_maelstrom
+e: The Maelstrom. Cold and wet, and I would say I am sorry for you but I am not sorry for me.
+e: A frozen sea, a dark sky and the sound of ships breaking. Lovely.
+e: Gloom, ice and water. Take a moment, you will want one.
+i: The sea has a guardian. She is neutral until she is not.
+i: Ship graveyards and storms that follow the guardian's anger. All of it is here.
+i: The Abyss is below us. The Leviathan was sealed in it, supposedly.
+i: A frozen place with a great deal of water in it. The designers had a sense of humour.
+i: The cold gets in. Even in a light like me.
+i: Whatever sank those ships was not a rock.
+i: Eel-like things drift out of the dark. I would keep walking.
+w: The water is cold and the things in it are hungry. Do not swim without need.
+w: Ice cracks. Keep to solid footing, especially near ship wrecks.
+w: This is boss country. Do not come here underprepared.
+=graveyard_past
+~ graveyard:past
+e: A place that is somehow older than it should be. Step lightly.
+e: The Past. I am not sure it is finished with us.
+e: Graves, mist and old crypts. Even I feel watched.
+i: The Builders buried their dead in places like this. Helvar's curse woke them.
+i: The Lich Prison is somewhere in the old stories. Do not go looking for it carelessly.
+i: Corrupted things escape their prisons sometimes. This is why.
+i: Every crypt here has a lid. Most of them are open.
+i: I like graveyards. They are the only places that stay quiet when I talk.
+i: The fog hides the stones. The stones hide the things under them.
+w: Undead gather in crowds in places like this. Do not be the only living thing in the room.
+w: Graves do not stay closed here. Check your corners before you loot.
+w: Corrupted champions are patient and strong. Do not let one catch you alone.
+=dark_world
+~ roaring:dark_world
+e: The Dark World. This place was built to be a prison.
+e: Everything here is black and white and wrong. I dislike it.
+e: Something sealed this place for thousands of years. It remembers.
+i: A Builder blade was used to seal a knight here. It was a mad machine then. I doubt it improved.
+i: The Dark Fountain is how you came in. It is how you leave, probably.
+i: The light I give is not much here. It is still all I have.
+i: There is a knight at the end of this place. It has been waiting a very long time.
+i: The silence here is not peaceful. It is held.
+i: The darkness here is very nearly a character.
+w: This is the Roaring Knight's prison. Do not wake what is bound here without being ready.
+w: A mythic boss lives at the end of this realm. Come with the best you have.
+w: There is no safe ground. Assume every dark tile is a trap, and be pleasantly surprised.

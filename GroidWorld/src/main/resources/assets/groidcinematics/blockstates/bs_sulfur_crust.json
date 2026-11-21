@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "bestiary:block/sulfur_crust",
+    "y": 0
+   },
+   {
+    "model": "bestiary:block/sulfur_crust",
+    "y": 90
+   },
+   {
+    "model": "bestiary:block/sulfur_crust",
+    "y": 180
+   },
+   {
+    "model": "bestiary:block/sulfur_crust",
+    "y": 270
+   }
+  ]
+ }
+}

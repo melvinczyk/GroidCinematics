@@ -1,0 +1,19 @@
+{
+  "_comment": "One trial boss is drawn per run from the orb's tier. health/damage multiply the boss's own; the Unquiet orb multiplies both again (config-free for now). Stand-ins from the roster until the empowered bosses exist (docs/proposals/POST_AZAZEL.md).",
+  "artifact": [
+    {"boss": "illageandspillage:spiritcaller", "health": 3.0, "damage": 1.5},
+    {"boss": "eeeabsmobs:corpse_warlock", "health": 3.0, "damage": 1.5},
+    {"boss": "twilightforest:ur_ghast", "health": 3.0, "damage": 1.5},
+    {"boss": "legendary_monsters:dune_sentinel", "health": 3.0, "damage": 1.5}
+  ],
+  "heirloom": [
+    {"boss": "alexscaves:luxtructosaurus", "health": 2.5, "damage": 1.5},
+    {"boss": "block_factorys_bosses:kraken", "health": 2.5, "damage": 1.5},
+    {"boss": "alexsmobs:void_worm", "health": 2.5, "damage": 1.5}
+  ],
+  "esoteric": [
+    {"boss": "cataclysm:ignis", "health": 2.0, "damage": 1.5},
+    {"boss": "cataclysm:netherite_monstrosity", "health": 2.0, "damage": 1.5},
+    {"boss": "cataclysm:the_harbinger", "health": 2.0, "damage": 1.5}
+  ]
+}

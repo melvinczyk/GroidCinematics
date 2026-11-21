@@ -1,0 +1,123 @@
+package com.groid.cinematics.trophy;
+
+import com.mojang.brigadier.StringReader;
+import net.minecraft.commands.arguments.ParticleArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+/**
+ * A boss's trophy: faces whoever places it; right-click plays the boss and shows its stats. A gold one (its {@link Owner} has soloed its
+ * boss, live: {@code client/TrophyTier}; or {@code solo=true}, set from the item's {@link Solo}) shows the boss's last phase (its _solo
+ * model), glints gold ({@code client/TrophyGold}) and sparks ({@code client/TrophyFx}).
+ */
+public class TrophyBlock extends HorizontalDirectionalBlock implements EntityBlock {
+    public static final BooleanProperty SOLO = BooleanProperty.create("solo");
+    private final Trophies.Row row;
+    private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
+
+    public TrophyBlock(Trophies.Row row) {
+        super(Properties.of().mapColor(MapColor.STONE).strength(1.5F, 6F).sound(SoundType.STONE).noOcclusion());
+        this.row = row;
+        float[] b = row.box();
+        shapes.put(Direction.NORTH, box(b[0], b[1], b[2], b[3], b[4], b[5]));
+        shapes.put(Direction.SOUTH, box(16 - b[3], b[1], 16 - b[5], 16 - b[0], b[4], 16 - b[2]));
+        shapes.put(Direction.EAST, box(16 - b[5], b[1], b[0], 16 - b[2], b[4], b[3]));
+        shapes.put(Direction.WEST, box(b[2], b[1], 16 - b[3], b[5], b[4], 16 - b[0]));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SOLO, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+        b.add(FACING, SOLO);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite())             // looks at whoever placed it
+                .setValue(SOLO, Solo.of(ctx.getItemInHand()) != null);
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return shapes.get(state.getValue(FACING));
+    }
+
+    /**
+     * A trophy is drawn by its block entity alone ({@code client/TrophyRenderer}), as Twilight Forest's are: its look follows its owner's
+     * record live, which a chunk's baked copy cannot, and a chunk copy under a gold one z-fought it (where the chunk's won, the glint
+     * found no depth of its own and the bare texture showed).
+     */
+    @Override
+    public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+        return net.minecraft.world.level.block.RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new TrophyBlockEntity(pos, state);
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (player.isShiftKeyDown()) return InteractionResult.PASS;                                       // sneak-click places against it
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (hand != InteractionHand.MAIN_HAND || !(level.getBlockEntity(pos) instanceof TrophyBlockEntity be)) return InteractionResult.CONSUME;
+        if (level.getGameTime() - be.lastUse < 10) return InteractionResult.CONSUME;                        // spam-clicking can't stack sounds
+        be.lastUse = level.getGameTime();
+        double x = pos.getX() + 0.5, y = pos.getY() + 0.7, z = pos.getZ() + 0.5;
+        if (!row.sound().isEmpty())
+            level.playSound(null, x, y, z, SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(row.sound())), SoundSource.BLOCKS,
+                    2F, row.pitch() * (0.9F + level.random.nextFloat() * 0.2F));
+        ServerLevel sl = (ServerLevel) level;
+        for (int i = 0; i < row.particles().size(); i++) {
+            ParticleOptions p = particle(sl, row.particles().get(i));
+            if (p != null) sl.sendParticles(p, x, y, z, i == 0 ? 14 : 8, 0.35 + i * 0.05, 0.4 + i * 0.05, 0.35 + i * 0.05, 0.02);
+        }
+        if (player instanceof ServerPlayer sp) TrophyStats.send(sp, row.boss());
+        return InteractionResult.CONSUME;
+    }
+
+    private static ParticleOptions particle(ServerLevel level, String spec) {
+        try {
+            return ParticleArgument.readParticle(new StringReader(spec), level.holderLookup(Registries.PARTICLE_TYPE));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** A gold trophy sparks on the client, every tick ({@code client/TrophyFx}); whether it is gold is live ({@code client/TrophyTier}). */
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? (l, pos, st, be) -> {
+            if (com.groid.cinematics.trophy.client.TrophyTier.of(be) != null) com.groid.cinematics.trophy.client.TrophyFx.gold(l, pos, row.box());
+        } : null;
+    }
+
+}

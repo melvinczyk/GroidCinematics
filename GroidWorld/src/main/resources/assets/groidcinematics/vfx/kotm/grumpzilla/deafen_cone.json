@@ -1,0 +1,240 @@
+{
+ "layers": [
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 0,
+   "life": 9,
+   "size": 3.0,
+   "orient": "dir",
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 3,
+   "life": 9,
+   "size": 4.6,
+   "orient": "dir",
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    0,
+    1.6
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 6,
+   "life": 9,
+   "size": 6.2,
+   "orient": "dir",
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    0,
+    3.2
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 9,
+   "life": 9,
+   "size": 7.800000000000001,
+   "orient": "dir",
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    0,
+    4.800000000000001
+   ]
+  },
+  {
+   "tex": "sonic",
+   "emit": {
+    "burst": 1
+   },
+   "delay": 12,
+   "life": 9,
+   "size": 9.4,
+   "orient": "dir",
+   "rot": 0,
+   "color": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "offset": [
+    0,
+    0,
+    6.4
+   ]
+  },
+  {
+   "tex": "spore",
+   "emit": {
+    "burst": 24
+   },
+   "dur": 1,
+   "offset": [
+    0,
+    0.0,
+    0
+   ],
+   "shape": {
+    "type": "sphere",
+    "r": 3
+   },
+   "vel": {
+    "mode": "out",
+    "speed": [
+     0.2,
+     0.4
+    ],
+    "spread": 30
+   },
+   "life": [
+    14,
+    24
+   ],
+   "size": [
+    0.25,
+    0.4
+   ],
+   "color": [
+    [
+     0,
+     "tint"
+    ],
+    [
+     1,
+     "#0b2f3a"
+    ]
+   ],
+   "alpha": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ]
+}

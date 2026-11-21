@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "mebahelelderscrollscore:block/hanging_moss_texture_2"
+  },
+  "render_type": "cutout"
+}
