@@ -85,6 +85,7 @@ public class JetOxuwarEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("jet_beam", 14, 70, 7, 240, 26, 56, 1.6F, 2.0F, 2.8F));
         a.add(Attack.ranged("barrage", 3, 10, 4, 260, 60, this::barrage).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("orbital", 8, 36, 3, 400, 48, this::orbital).tag(KotmBeast.CROWD));
         a.add(blow("jab", 6, 20, jab()).when(t -> !fistOut[1] && Math.abs(bearing(t)) < 60).then("cross"));

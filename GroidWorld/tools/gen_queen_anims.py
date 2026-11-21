@@ -578,6 +578,38 @@ def flinch_right(rig):
     return flinch_air(rig, 'right')
 
 
+@clip('flinch_rear', air=True)
+def flinch_rear(rig):
+    """Struck from behind in the air: she is thrown forward and down, the wings snap shut and catch the air again, the necks flung up, the tail whipping."""
+    c = Clip(rig, 0.95)
+    c.keys('body', [(0.1, [10, 0, 0], 'easeOutQuart'), (0.45, [-4, 0, 0]), (0.95, [0, 0, 0])])
+    c.keys('body', [(0.1, [0, -3, -4], 'easeOutQuart'), (0.95, [0, 0, 0])], chan='pos')
+    for s in 'LR':
+        wings(c, 'U', s, [(0.1, 0.8, -30, 14, 'easeOutQuart'), (0.4, 1.0, 40, 0, 'easeOutQuad'), (0.95, 1.0, 8, 0)])
+        wings(c, 'L', s, [(0.12, 0.7, -22, 10, 'easeOutQuart'), (0.45, 1.0, 30, 0), (0.95, 1.0, 6, 0)])
+    for k, s in enumerate('CLR'):
+        neck(c, s, [(0.1 + 0.02 * k, [-18, 6 * (k - 1), 0], 'easeOutQuart'), (0.5, [4, 0, 0]), (0.95, [0, 0, 0])], lag=0.04)
+    tail(c, [(0.08, [-18, 14, 0], 'easeOutQuart'), (0.5, [6, -8, 0]), (0.95, [0, 0, 0])], lag=0.05)
+    return c
+
+
+@clip('flinch_heavy', air=True)
+def flinch_heavy(rig):
+    """One huge blow: she is flung back and rolls onto a wing, wings thrown wide, all three heads shrieking skyward; she drops a few blocks, then
+    a hard beat catches her and she rights herself."""
+    c = Clip(rig, 1.5)
+    c.keys('body', [(0.15, [-22, -10, -26], 'easeOutQuart'), (0.5, [-16, 6, 14]), (0.9, [4, 0, -5], 'easeInOutSine'), (1.5, [0, 0, 0])])
+    c.keys('body', [(0.15, [0, 2, 6], 'easeOutQuart'), (0.6, [0, -5, 2], 'easeInQuad'), (1.0, [0, -3, 0]), (1.5, [0, 0, 0])], chan='pos')
+    for s in 'LR':
+        wings(c, 'U', s, [(0.15, 1.0, -34 if s == 'L' else 34, 8, 'easeOutQuart'), (0.55, 1.0, 10, 0), (0.9, 1.0, 50, 0, 'easeOutCubic'), (1.5, 1.0, 8, 0)])
+        wings(c, 'L', s, [(0.18, 1.0, 24 if s == 'L' else -24, 0), (0.6, 1.0, 14, 0), (0.95, 1.0, 36, 0), (1.5, 1.0, 6, 0)])
+    for k, s in enumerate('CLR'):
+        neck(c, s, [(0.14 + 0.03 * k, [-30, 12 * (k - 1), 0], 'easeOutQuart'), (0.6, [-20, 0, 0]), (0.95, [8, 0, 0]), (1.5, [0, 0, 0])], lag=0.04)
+        c.keys(JAW[s], [(0.12, [44, 0, 0], 'easeOutQuad'), (0.6, [36, 0, 0]), (1.0, [4, 0, 0]), (1.5, [0, 0, 0])])
+    tail(c, [(0.15, [-16, 24, 0], 'easeOutQuart'), (0.55, [8, -20, 0]), (1.5, [0, 0, 0])], lag=0.06)
+    return c
+
+
 @clip('stagger_air', air=True)
 def stagger_air(rig):
     """Knocked off her line (a broken Tidal Lock, a heavy blow): she tumbles a full roll, wings flailing out of time, and rights herself."""

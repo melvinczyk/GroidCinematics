@@ -102,6 +102,7 @@ public class AnguirusEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("seismic_beam", 14, 60, 8, 260, 40, 56, 1.7F, 2.0F, 1.8F));
         a.add(Attack.ranged("tectonic", 3, 22, 4, 300, 54, this::tectonic).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("spinestorm", 3, 12, 3, 300, 40, this::spinestorm).tag(KotmBeast.CROWD));
         a.add(blow("stomp", 4, 30, stompStrike()).when(t -> Math.abs(bearing(t)) < 70));      // GROID 0.206: its own bands, on its poses' contact frames

@@ -10115,6 +10115,7 @@
 4	arbiter
 1	arbitrary
 2	arc
+1	arc_cutter
 1	arc_leap
 1	arc_line
 2	arc_spider
@@ -11679,6 +11680,7 @@
 1	both_fists
 1	both_sides
 3	bottle
+1	boulder
 1	boulder_field
 1	boulder_pond
 1	boulder_stomp
@@ -12724,7 +12726,7 @@
 3	copper_monstrosity
 2	copper_pool
 2	copper_reanimate
-1	copper_rod
+2	copper_rod
 2	coppersmith
 1	copy
 1	copy_paste
@@ -15389,7 +15391,9 @@
 1	flight_takeoff
 5	flinch
 4	flinch_front
+4	flinch_heavy
 4	flinch_left
+4	flinch_rear
 4	flinch_right
 3	fling
 1	flint
@@ -15923,6 +15927,7 @@
 1	gait_swing
 1	gaitlog
 10	gale
+1	gale_beam
 1	galena_blue
 1	galena_red
 1	gallery
@@ -16496,7 +16501,7 @@
 1	great_jagras.geo.json
 1	greater
 1	greedyBestOf
-2	greek_brazier
+3	greek_brazier
 1	greek_fire
 1	greek_fire_floor_torch
 1	greek_fire_lantern
@@ -17250,6 +17255,7 @@
 1	group_b
 1	groups
 1	grove
+1	grove_beam
 2	groveburst
 6	grow
 5	growl
@@ -17869,6 +17875,7 @@
 1	hits knock things further back.
 1	hits set things on fire.
 3	hive_mound
+1	hive_ray
 2	hiya
 1	hlep
 1	hlp
@@ -18244,6 +18251,7 @@
 8	ice
 3	ice_ball
 1	ice_barrage
+2	ice_cluster
 14	ice_colossus
 1	ice_colossus_hall
 1	ice_crack
@@ -18254,7 +18262,7 @@
 4	ice_shard
 1	ice_shard_particle
 1	ice_shards
-9	ice_spike
+11	ice_spike
 1	ice_spike_line
 1	ice_spike_marker
 2	ice_spikes
@@ -18271,7 +18279,7 @@
 1	icespikeleft
 1	icespikeleft2
 1	icespikemarkermodel
-2	icicle
+4	icicle
 19	icon
 2	icons
 97	id
@@ -18701,6 +18709,7 @@
 1	jerboa
 1	jest
 5	jet
+1	jet_beam
 4	jet_blast
 1	jet_flare
 1	jet_jag
@@ -20385,6 +20394,8 @@
 2	magma_wave
 1	magmabeangargoyleatktexture
 1	magmagargoyleballtexture
+2	magnet_blue
+2	magnet_red
 16	magnetic
 1	magnetic_caves_ambience
 1	magnetic_caves_ambience_additions
@@ -22695,7 +22706,7 @@
 1	pioneer
 2	pipe
 1	pipe down
-1	pipe_vent
+3	pipe_vent
 1	piss off
 1	piston
 1	piston_crush
@@ -23988,6 +23999,7 @@
 2	s_take
 1	saber
 3	saber_arc
+1	saber_beam
 1	saber_boomerang
 1	saber_cut
 1	saber_dash
@@ -24032,7 +24044,7 @@
 21	sand_maw
 1	sand_maw_grotto
 1	sand_spike
-1	sand_spire
+2	sand_spire
 1	sand_wall
 1	sandstone
 9	sandworm
@@ -24159,7 +24171,7 @@
 1	sculk_eruption
 2	sculk_hand
 2	sculk_mound
-1	sculk_tendril
+2	sculk_tendril
 6	sculkbound_gladiator
 1	scum
 15	scylla
@@ -24220,6 +24232,7 @@
 1	segments still counts once, so this only scales damage.
 2	seidr_bind
 1	seismicWaveList
+1	seismic_beam
 3	seismic_roar
 1	seize
 1	select
@@ -25081,6 +25094,7 @@
 1	sonic
 1	sonicBoomCooldown
 1	sonicBoomFired
+1	sonic_beam
 1	sonic_boom
 2	sonic_wave
 1	sonicboom
@@ -25110,7 +25124,7 @@
 1	soul_
 3	soul_behold
 1	soul_burst
-1	soul_candle
+2	soul_candle
 1	soul_chains
 2	soul_clerk
 1	soul_clone
@@ -25155,6 +25169,7 @@
 1	soul_sword_spin
 2	soul_tentacle
 1	soul_torch
+1	soul_wisp
 3	soul_zombie
 2	soulfire
 10	souls
@@ -25318,6 +25333,7 @@
 23	spine2
 2	spine3
 2	spine_burst
+1	spine_ray
 1	spine_recall
 1	spines
 2	spinestorm
@@ -25440,6 +25456,7 @@
 1	star_3
 1	star_4
 1	star_5
+1	star_beam
 3	star_burst
 1	star_crystal
 1	star_idle
@@ -27073,6 +27090,7 @@
 13	tidal_lock
 7	tide
 1	tide_grotto
+1	tide_jet
 2	tide_one
 2	tide_two
 1	tidied
@@ -27918,6 +27936,7 @@
 2	vel
 1	velocity
 2	venom
+1	venom_jet
 1	venom_shield
 1	venomous
 12	vent

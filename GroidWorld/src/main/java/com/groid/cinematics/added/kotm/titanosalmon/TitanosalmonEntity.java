@@ -102,6 +102,7 @@ public class TitanosalmonEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("tide_jet", 14, 70, 8, 260, 30, 64, 2.1F, 1.8F, 2.2F));
         a.add(Attack.ranged("tide", 3, 22, 4, 300, 56, this::tide).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("maelstrom", 4, 16, 3, 340, 40, this::maelstrom).tag(KotmBeast.CROWD));
         a.add(blow("snap", 6, 18, snapStrike()).when(t -> Math.abs(bearing(t)) < 50));

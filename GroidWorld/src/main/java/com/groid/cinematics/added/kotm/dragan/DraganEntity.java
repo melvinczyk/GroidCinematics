@@ -86,6 +86,7 @@ public class DraganEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("saber_beam", 14, 70, 7, 240, 28, 50, 1.3F, 2.2F, 3.0F));
         a.add(Attack.ranged("tempest", 3, 10, 4, 260, 46, this::tempest).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("execution", 4, 14, 3, 340, 42, this::execution).tag(KotmBeast.PUNISH));
         a.add(Attack.melee("string_impale", upper().reachFromEdge(getBbWidth() * 0.5), 6, 90, 74, t -> string(t, 0)).when(t -> !sabersOut));

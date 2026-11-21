@@ -69,6 +69,7 @@ public class SkewdanEntity extends KotmBeast {
      */
     @Override
     protected void registerAttacks(List<Attack> a) {
+        a.add(breath("gale_beam", 14, 70, 7, 240, 28, 50, 1.4F, 2.0F, 3.0F));
         a.add(Attack.ranged("tailstorm", 3, 14, 4, 300, 54, this::tailstorm).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("wingdrop", 4, 16, 3, 340, 38, this::wingdrop).tag(KotmBeast.CROWD));
         java.util.function.Predicate<LivingEntity> ground = t -> !flying(), air = t -> flying();

@@ -431,6 +431,74 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
                 .onContact(b -> sound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 2F, 0.6F)));
     }
 
+    // ---- GROID calamity redo: mass (docs/beasts/CALAMITY_REDO.md "Mass and beams") ---------------------------------------------------------
+
+    /** False for a beast with no legs on the ground (a serpent, a flyer, a floater): it leaves no footfalls. */
+    protected boolean stomps() { return true; }
+
+    /** Ground covered between two footfalls: a longer stride for a bigger body. */
+    protected double strideLen() { return Mth.clamp(getBbWidth() * 0.9, 2.5, 7.0); }
+
+    private final java.util.Map<Integer, Integer> stompedAt = new java.util.HashMap<>();
+    private double strideAcc;
+    private int footSide = 1;
+    private Vec3 stepWas;
+
+    /**
+     * A footfall every stride walked or run: the screen shakes with the beast's size, dust and the ground's own block fly up under the foot, a low
+     * thud, and anyone under the foot is struck and shoved clear. Heavier beasts shake further; a charge is a drumroll.
+     */
+    private void footfall() {
+        Vec3 p = position();
+        Vec3 was = stepWas;
+        stepWas = p;
+        if (was == null || !stomps() || !onGround() || isDeadOrDying()) return;
+        double d = Math.sqrt(Mth.square(p.x - was.x) + Mth.square(p.z - was.z));
+        if (d > 3 || d < 0.03) return;
+        strideAcc += d;
+        if (strideAcc < strideLen()) return;
+        strideAcc = 0;
+        footSide = -footSide;
+        double w = getBbWidth();
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        Vec3 fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vec3(-fwd.z, 0, fwd.x);
+        Vec3 foot = p.add(fwd.scale(w * 0.3)).add(right.scale(footSide * w * 0.22));
+        ServerLevel s = server();
+        float mag = (float) Mth.clamp(0.12 + w * 0.045, 0.2, 0.75);
+        KotmFx.shake(s, foot, 14 + (float) w * 3F, mag, 6);
+        var block = KotmFx.ground(level(), foot);
+        s.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, block), foot.x, foot.y + 0.15, foot.z,
+                10 + (int) (w * 3), w * 0.28, 0.08, w * 0.28, 0.12);
+        s.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, foot.x, foot.y + 0.2, foot.z, 4 + (int) w, w * 0.3, 0.05, w * 0.3, 0.04);
+        float pitch = Mth.clamp(0.75F - (float) w * 0.05F + random.nextFloat() * 0.1F, 0.35F, 0.8F);
+        level().playSound(null, foot.x, foot.y, foot.z, net.minecraft.sounds.SoundEvents.WARDEN_STEP, SoundSource.HOSTILE, 2.5F, pitch);
+        level().playSound(null, foot.x, foot.y, foot.z, net.minecraft.sounds.SoundEvents.IRON_GOLEM_STEP, SoundSource.HOSTILE, 2F, pitch * 0.7F);
+        for (LivingEntity v : KotmFx.around(level(), this, foot, 1.5 + w * 0.2))
+            if (Math.abs(v.getY() - foot.y) < 2.2 && age - stompedAt.getOrDefault(v.getId(), -999) > 80) {      // once a four seconds each: a footfall is a hazard, not a combo
+                stompedAt.put(v.getId(), age);
+                if (KotmFx.hit(this, v, Math.max(4F, baseDamage() * 0.3F), false)) KotmFx.fling(v, foot, 0.9, 0.5);
+            }
+        if (stompedAt.size() > 40) stompedAt.values().removeIf(t -> age - t > 80);
+    }
+
+    /**
+     * A beam move for the brain: it plants, throws its head up, the light builds at the throat for {@code charge} ticks, and then a beam {@code width}
+     * wide burns for {@code ticks}, swinging after the quarry {@code turn} degrees a tick, {@code dpsMul} times its blow's damage a second. Each beast
+     * names it and tunes it; the colour is its palette and the art is the shared beam's until each has its own.
+     */
+    private float base() { return baseDamage(); }
+
+    protected Attack breath(String name, double min, double max, int weight, int cooldown, int charge, int ticks, float width, float dpsMul, float turn) {
+        return Attack.ranged(name, min, max, weight, cooldown, charge + ticks + 16, t -> {
+            faceNow(t);
+            String roar = roarAnim();
+            play(roar != null ? roar : idleAnim(), charge + ticks + 10);
+            root(charge + ticks + 8);
+            KotmFx.shake(server(), position(), 40, 0.45F, charge);
+            KotmFx.beam(this, getBbWidth() * 0.5 + 2, getBbHeight() * 0.62, charge, ticks, width, (float) max + 24F, base() * dpsMul, turn, palette());
+        });
+    }
+
     /** The old name of {@link #answerHug} (moves still call it to clear room). */
     protected void bodyCheck(LivingEntity t) {
         answerHug(t, Math.abs(bearing(t)) > 110);
@@ -810,6 +878,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
                     Math.round(distanceTo(q0)), isRooted(), ownMovement(), brainFree(), isActing(), Math.round(getHealth()));
         harmLately *= 0.985F;                         // about half gone in two seconds
         readPace(getTarget());
+        footfall();
         // GROID 0.206: several beasts plant themselves for a move with Slowness 6 to 255 lasting up to five seconds, which outlived the move and
         // left the chase standing still; once no move plays, a slowness that heavy (no player's potion is) is lifted
         if (!isActing() && !isRooted()) {
