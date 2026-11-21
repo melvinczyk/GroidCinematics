@@ -167,7 +167,7 @@ def frozen(S):
     Frost patches and the icicle storm have the whole floor; the crystal blooms stay at the rim."""
     R_ = 35.0
     dome = lambda x, z: None if dist(x, z) > R_ else FY + 9 + int(26 * math.sqrt(max(0.0, 1 - (dist(x, z) / 36.0) ** 2)))
-    ice = [(M + "packed_ice", 5), ("cataclysm:frosted_stone_bricks", 2), (M + "blue_ice", 1), (M + "stone_bricks", 2)]
+    ice = [(M + "packed_ice", 3), ("cataclysm:frosted_stone_bricks", 3), (M + "blue_ice", 1), (M + "stone_bricks", 3), (M + "deepslate_bricks", 1)]
     fl = lambda x, z: M + "blue_ice" if (abs(dist(x, z) - 9) < 0.8 or abs(dist(x, z) - 21) < 0.8) else mix([(M + "packed_ice", 5), (M + "stone_bricks", 2), (M + "calcite", 1)], x, FY, z, 6.0)
     R, air, top = build_room(S, dome, fl, lambda x, y, z: mix(ice, x, y, z, 6.0))
     d = dist
@@ -320,6 +320,9 @@ def magnetic(S):
         for dz in range(-9, 10):
             for dy in range(0, 4): R.set(cx + sgn * 3, FY + 11 + dy, C + dz, core)
         for dz in range(-9, 10): R.set(cx + sgn * 4, FY + 11, C + dz, "alexscaves:galena_pillar")
+        for zz in (C - 7, C + 7):                                                      # the pole faces glow, and a bolt of energy stands in front of each
+            for dy in range(0, 3):
+                R.set(cx - sgn * 3, FY + 12 + dy, zz, "alexscaves:energized_galena_scarlet" if sgn < 0 else "alexscaves:energized_galena_azure")
     for (x, z), t in top.items():                                                     # a crane rail along z, hung from the dome
         if abs(x - C) <= 1 and abs(z - C) < 33: R.set(x, min(t - 1, FY + 22), z, "alexscaves:scrap_metal_plate")
     for i in range(12):
