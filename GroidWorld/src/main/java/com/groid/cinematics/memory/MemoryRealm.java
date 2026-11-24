@@ -192,6 +192,7 @@ public final class MemoryRealm {
             return no(p, "The dungeon could not be built. Your orb is kept.");
         }
         RUNS.put(p.getUUID(), run);
+        Journal.settle(p);                                                                      // the run has begun: the orb is spent, win, loss, logout or crash (no refund)
         p.displayClientMessage(Component.literal(unquiet ? "An Unquiet run." : "The run begins."), true);
         return true;
     }
@@ -311,7 +312,7 @@ public final class MemoryRealm {
                 else p.getPersistentData().put(RETURN, j.copy());
                 if (run.delve != null && how != Outcome.ABANDONED) payDelve(p, run, how);
                 else if (how == Outcome.WON) pay(p, run);
-                else if (how == Outcome.ABANDONED && j.getBoolean("refund")) give(p, Orbs.refund(j, run.tier, run.unquiet));
+                else if (how == Outcome.ABANDONED && j.getBoolean("refund")) give(p, Orbs.refund(j, run.tier, run.unquiet));   // only a run that never began (settled once it does)
                 if (run.delve != null && how == Outcome.ABANDONED && run.delve.bankSpent() > 0) {      // a run cut short gives back what its starting shop took
                     com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID()).carried += run.delve.bankSpent();
                     com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
@@ -335,6 +336,7 @@ public final class MemoryRealm {
 
     private static void pay(ServerPlayer p, Run run) {
         for (ItemStack s : MemoryData.reward(run.tier, run.unquiet, p.getRandom())) give(p, s);
+        if (run.unquiet) give(p, com.groid.cinematics.added.beast.BeastLoot.bonusGem(p.getRandom()));   // Unquiet: a beast gem on top
         p.displayClientMessage(Component.literal("Run cleared."), true);
     }
 
@@ -351,7 +353,7 @@ public final class MemoryRealm {
         int echoes = sp.echoes(run.pact);
         var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
         int pactBefore = rec.pact;
-        rec.carried = com.groid.cinematics.memory.delve.Bank.afterRun(rec.carried, run.delve.fragments(), run.delve.deep());   // a quarter of what is left, every run, into the bank
+        rec.carried = com.groid.cinematics.memory.delve.Bank.afterRun(rec.carried, run.delve.fragments(), run.delve.deep(), run.unquiet);   // a quarter of what is left (an Unquiet run: all of it, death too), into the bank
         rec.ended(echoes, end == com.groid.cinematics.memory.delve.Spoils.End.WON, run.pact);
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         rec.log(run.delve.theme().name() + "|" + run.delve.className() + "|" + run.pact + "|" + end + "|" + run.delve.floorReached() + "|" + paid + "|" + echoes + "|" + run.delve.boonsHeld());
@@ -366,6 +368,8 @@ public final class MemoryRealm {
             if (end == com.groid.cinematics.memory.delve.Spoils.End.WON) payout.addAll(MemoryData.gems(run.tier, 1, true, p.getRandom()));   // the boss's cache: a step up
         }
         if (end == com.groid.cinematics.memory.delve.Spoils.End.WON && p.getRandom().nextDouble() < MemoryData.orbBack(run.pact)) payout.add(Orbs.roll(run.tier, p.getRandom(), run.found));
+        if (run.unquiet) payout.add(com.groid.cinematics.added.beast.BeastLoot.bonusGem(p.getRandom()));
+        payout.removeIf(ItemStack::isEmpty);   // Unquiet: a beast gem on top, however it ended
         List<String> itemLines = new ArrayList<>();
         for (ItemStack s : payout) {
             itemLines.add(s.save(new CompoundTag()).toString());
@@ -381,6 +385,7 @@ public final class MemoryRealm {
     }
 
     private static void give(ServerPlayer p, ItemStack s) {
+        if (s.isEmpty()) return;
         if (!p.getInventory().add(s)) p.drop(s, false);
     }
 

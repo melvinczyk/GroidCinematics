@@ -21,7 +21,7 @@ class and model bones), **calamity smithing templates** (one per calamity; Nectr
 
 | Source | Pays |
 |---|---|
-| Beasts and calamities | gems on a kill (**hunting-only**: nothing else pays element or calamity gems); parts on a break |
+| Beasts and calamities | gems on a kill (**hunting-only**: nothing else pays element or calamity gems, except one element gem per Unquiet orb run, docs/delve/MEMORY_HALL.md); parts on a break |
 | Beast parts | an armor **addon** (anvil), or ground into **Beast Essence**. A part is one or the other. |
 | Beast Essence | the reforging fuel of the Artifact, Heirloom and Esoteric rungs, in place of gem dust. Common to Ancient stay on dust or the Sigil of Rebirth. |
 | **Delve** | the **main source of rung materials**, by rating band (it is repeatable, so never a flat rate); old Apotheosis and Fallen gems, never the new ones. Pays no gem dust. |
