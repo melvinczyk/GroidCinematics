@@ -22,7 +22,7 @@ import org.joml.Vector3f;
  * for a while (its attack lane is locked); a broken wing grounds a flier and slows the beast; either leaves the boss reeling and open. Broken parts mend
  * after {@link #MEND} ticks, wounds fade when a part is left alone. Server only: the blood is server particles, nothing is synced.
  */
-public final class RoyalWounds {
+public final class RoyalWounds implements com.groid.cinematics.added.beast.WoundBoxes {
     public static final int BODY = 0, LEFT_HEAD = 1, CENTER_HEAD = 2, RIGHT_HEAD = 3, LEFT_WING = 4, RIGHT_WING = 5, N = 6;
     public static final String[] NAMES = {"body", "left_head", "center_head", "right_head", "left_wing", "right_wing"};
     /** Share of the boss's health each box can take before it breaks (the body never breaks: it only bleeds). */
@@ -39,6 +39,33 @@ public final class RoyalWounds {
     RoyalWounds(RoyalBossEntity boss) {
         this.boss = boss;
         java.util.Arrays.fill(lastHit, -9999);
+    }
+
+    @Override
+    public int size() {
+        return N;
+    }
+
+    @Override
+    public java.util.List<String> bones(int i) {
+        return java.util.List.of(BONES[i]);
+    }
+
+    private byte[] sent;
+
+    /** Server: tell the clients each box's state (the Hunt's part states), for the wound skin. */
+    private void sync() {
+        byte[] now = new byte[N];
+        boolean any = false;
+        for (int i = 0; i < N; i++) {
+            now[i] = (byte) state(i);
+            any |= now[i] > 0;
+        }
+        boolean same = sent != null ? java.util.Arrays.equals(sent, now) : !any;
+        if (same && !(any && boss.tickCount % 100 == 0)) return;
+        sent = now;
+        com.groid.cinematics.core.net.CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY.with(() -> boss),
+                new com.groid.cinematics.core.net.CineNetwork.HuntSync(boss.getId(), 0, 0, now, 0));
     }
 
     private float pool(int i) {
@@ -123,6 +150,7 @@ public final class RoyalWounds {
                 wound[i] = Math.max(0, wound[i] - pool(i) / 1000F);
             }
         }
+        sync();
         if (t % 4 == 0 && boss.level() instanceof ServerLevel level) {
             for (int i = 0; i < N; i++) {
                 int s = state(i);

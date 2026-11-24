@@ -32,6 +32,7 @@ final class GumWounds {
         boolean any = false;
         for (byte b : s.parts) any |= b > 0;
         if (!any) return;
+        bleed(e, model, mats, s.parts, w);
         Matrix4f pm = pose.last().pose();
         Matrix3f nm = pose.last().normal();
         Vector3f[] v = {new Vector3f(), new Vector3f(), new Vector3f(), new Vector3f()};
@@ -63,6 +64,33 @@ final class GumWounds {
                     }
                 }
             }
+        }
+    }
+
+    private static final java.util.Map<Integer, Integer> LAST = new java.util.HashMap<>();
+
+    /** Blood drips and sprays from the bones of every hurt box, where the posed model really is (the boxes themselves sit at its rest pose). Once a tick. */
+    private static void bleed(KingGumborahEntity e, BakedModel model, Matrix4f[] mats, byte[] states, MultipartWounds w) {
+        int t = e.tickCount;
+        Integer last = LAST.put(e.getId(), t);
+        if (last != null && last == t) return;
+        if (LAST.size() > 64) LAST.clear();
+        double yaw = Math.toRadians(180 - e.getYRot()), cos = Math.cos(yaw), sin = Math.sin(yaw);
+        var dust = new net.minecraft.core.particles.DustParticleOptions(new Vector3f(0.65F, 0.07F, 0.07F), 1.6F);
+        var r = e.getRandom();
+        for (int i = 0; i < states.length; i++) {
+            int st = states[i];
+            if (st <= 0 || t % (st >= 3 ? 1 : st == 2 ? 2 : 4) != 0) continue;
+            List<String> bones = w.bones(i);
+            int bi = model.bone(bones.get(r.nextInt(bones.size())));
+            if (bi < 0) continue;
+            Vector3f p = model.pivotOf(mats, bi);
+            double lx = p.x * 0.075, ly = p.y * 0.075, lz = p.z * 0.075;   // the renderer turns by 180 - yaw about Y, then scales by 0.075
+            double wx = e.getX() + lx * cos + lz * sin, wz = e.getZ() - lx * sin + lz * cos, wy = e.getY() + ly;
+            int n = st >= 3 ? 4 : 2;
+            for (int k = 0; k < n; k++)
+                e.level().addParticle(dust, wx + (r.nextDouble() - 0.5) * 0.8, wy + (r.nextDouble() - 0.5) * 0.8, wz + (r.nextDouble() - 0.5) * 0.8,
+                        (r.nextDouble() - 0.5) * 0.05, st >= 3 ? 0.04 : -0.01, (r.nextDouble() - 0.5) * 0.05);
         }
     }
 
