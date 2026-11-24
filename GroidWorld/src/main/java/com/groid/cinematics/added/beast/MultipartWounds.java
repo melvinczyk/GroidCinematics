@@ -78,6 +78,7 @@ public final class MultipartWounds {
             if (st <= 0 || (now + i * 3) % (st == 1 ? 14 : st == 2 ? 5 : 2) != 0) continue;
             com.groid.cinematics.vfx.Vfx.at(level, st >= 3 ? "beast/bleed_heavy" : "beast/bleed", spot(i)).send();
         }
+        sync();
         boolean want = broken > 0;
         if (want || this.slowed) {
             for (Attribute at : new Attribute[] {Attributes.MOVEMENT_SPEED, Attributes.FLYING_SPEED}) {
@@ -92,6 +93,28 @@ public final class MultipartWounds {
             }
             this.slowed = want;
         }
+    }
+
+    /** The model bones box {@code i} covers. */
+    public List<String> bones(int i) {
+        return List.of(this.bones[i]);
+    }
+
+    private byte[] sent;
+
+    /** Server: tell the clients which boxes are hurt, wounded or broken (the Hunt's part states, for the wound skin). */
+    private void sync() {
+        byte[] now = new byte[this.names.length];
+        boolean any = false;
+        for (int i = 0; i < now.length; i++) {
+            now[i] = (byte) state(i);
+            any |= now[i] > 0;
+        }
+        boolean same = this.sent != null ? java.util.Arrays.equals(this.sent, now) : !any;
+        if (same && !(any && this.mob.tickCount % 100 == 0)) return;
+        this.sent = now;
+        com.groid.cinematics.core.net.CineNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY.with(() -> this.mob),
+                new com.groid.cinematics.core.net.CineNetwork.HuntSync(this.mob.getId(), 0, 0, now, 0));
     }
 
     public int size() {

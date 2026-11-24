@@ -66,6 +66,7 @@ public class KingGumborahRenderer extends EntityRenderer<KingGumborahEntity> {
       var4.scale(0.075F, 0.075F, 0.075F);
       ModelDraw.draw(this.model, this.mats, var4, var5, var14, OverlayTexture.NO_OVERLAY, (boolean[])null, (int[])null, var10, var11, var12, var13);
       float var15 = var1.isDeadOrDying() ? Math.max(0.0F, 1.0F - ((float)var1.deathTime + var3) / 30.0F) : 1.0F;
+      GumWounds.draw(var1, this.model, this.mats, var4, var5, var14);
       GumGlow.render(this.model, this.mats, var4, var5, (float)var1.tickCount + var3, 1.0F - var8 * 0.85F, var15);
       float var16 = var1.beamStrength(var3);
       if (var16 > 0.0F) {
