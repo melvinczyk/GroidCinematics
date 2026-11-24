@@ -52,6 +52,8 @@ public final class BeastLoot {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GroidCinematics.MOD_ID);
     public static final RegistryObject<Item> PART = ITEMS.register("beast_part", () -> new PartItem(new Item.Properties().rarity(Rarity.RARE)));
+    /** The upgrade fuel of the Artifact rungs and above: a part ground at a grindstone (see {@link #grind}). */
+    public static final RegistryObject<Item> ESSENCE = ITEMS.register("beast_essence", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
     private static final Map<String, RegistryObject<Item>> TEMPLATES = new LinkedHashMap<>();
     private static final Map<ResourceLocation, Entry> TABLE = new LinkedHashMap<>();
     private static final String[] RARITY = {"epic", "mythic", "ancient"};
@@ -95,6 +97,7 @@ public final class BeastLoot {
     private static void tab(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
         TEMPLATES.values().forEach(e::accept);
+        e.accept(ESSENCE);
     }
 
     /** Dev: {@code /groid beastpart break <part>} breaks that part of the nearest beast (16 blocks) as the caller; {@code parts} lists them. */
@@ -211,6 +214,32 @@ public final class BeastLoot {
         public Component getName(ItemStack s) {
             return name(s);
         }
+    }
+
+    // ------------------------------------------------------------------------------------------------------------------------ essence
+
+    /** Essence a part grinds into (placeholder numbers): by its beast's class, head and body worth double. */
+    static int essence(ItemStack part) {
+        CompoundTag t = part.getTag();
+        if (t == null) return 1;
+        int base = switch (t.getString("class")) {
+            case "calamity" -> 10;
+            case "beast" -> 3;
+            default -> 1;
+        };
+        Hunt.Kind k = Hunt.kind(t.getString("part"));
+        return (k == Hunt.Kind.HEAD || k == Hunt.Kind.BODY ? base * 2 : base) * part.getCount();
+    }
+
+    /** A grindstone with only a beast part in it gives essence. */
+    @SubscribeEvent
+    public static void grind(net.minecraftforge.event.GrindstoneEvent.OnPlaceItem e) {
+        ItemStack top = e.getTopItem(), bottom = e.getBottomItem();
+        ItemStack part = top.is(PART.get()) ? top : bottom.is(PART.get()) ? bottom : ItemStack.EMPTY;
+        ItemStack other = part == top ? bottom : top;
+        if (part.isEmpty() || !other.isEmpty()) return;
+        e.setOutput(new ItemStack(ESSENCE.get(), essence(part)));
+        e.setXp(0);
     }
 
     // ------------------------------------------------------------------------------------------------------------------------ kills

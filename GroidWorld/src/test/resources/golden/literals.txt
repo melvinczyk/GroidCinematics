@@ -11130,7 +11130,7 @@
 1	beams
 1	bear_hug
 8	bearer
-26	beast
+27	beast
 2	beast.
 1	beast.colossus_
 1	beast/
@@ -11151,6 +11151,7 @@
 1	beast_corpse
 1	beast_dust
 1	beast_ember
+1	beast_essence
 2	beast_fall
 1	beast_fiery_smoke
 1	beast_fire
@@ -11935,7 +11936,7 @@
 1	cairn_rite
 4	cairnbearer
 2	cake
-5	calamity
+6	calamity
 1	calcite
 1	calculate
 1	calculateAnimationAngle
@@ -12512,7 +12513,7 @@
 1	clamp
 8	clap
 2	clash_detonation
-8	class
+9	class
 4	class_
 6	classes
 1	classxp
@@ -22559,7 +22560,7 @@
 2	park
 2	parry
 1	parryTicks
-20	part
+21	part
 2	participants
 1	particle.soul_escape
 2	particleCount
