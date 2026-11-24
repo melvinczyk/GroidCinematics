@@ -23,6 +23,7 @@ public final class MemoryPortal extends Entity {
     public static final float WIDTH = 5.0F, HEIGHT = 7.2F, DEPTH = 0.8F;   // a gateway; opens over two seconds
     private static final EntityDataAccessor<Integer> CLOSING = SynchedEntityData.defineId(MemoryPortal.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(MemoryPortal.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(MemoryPortal.class, EntityDataSerializers.FLOAT);
 
     public MemoryPortal(EntityType<? extends MemoryPortal> type, Level level) {
         super(type, level);
@@ -33,11 +34,21 @@ public final class MemoryPortal extends Entity {
     @Override
     protected void defineSynchedData() {
         entityData.define(CLOSING, -1);
+        entityData.define(SCALE, 1F);
         entityData.define(COLOR, 0xFF6F00);                                            // Tempad's own orange
     }
 
     public int closingTime() {
         return entityData.get(CLOSING);
+    }
+
+    /** 1 for the Delve's gateway; a boss altar's is smaller. */
+    public float scale() {
+        return entityData.get(SCALE);
+    }
+
+    public void setScale(float k) {
+        entityData.set(SCALE, k);
     }
 
     public int color() {
@@ -63,7 +74,7 @@ public final class MemoryPortal extends Entity {
         double rad = Math.toRadians(getYRot());
         Vec3 d = e.position().subtract(getX(), getY(), getZ());
         double across = d.x * Math.cos(rad) + d.z * Math.sin(rad), along = -d.x * Math.sin(rad) + d.z * Math.cos(rad);   // right and forward of a gate turned by yaw
-        return Math.abs(across) < WIDTH * 0.5 + 0.1 && Math.abs(along) < 1.5 && d.y > -1.8 && d.y < HEIGHT;
+        return Math.abs(across) < WIDTH * scale() * 0.5 + 0.1 && Math.abs(along) < 1.5 && d.y > -1.8 && d.y < HEIGHT * scale();
     }
 
     @Override
@@ -81,7 +92,7 @@ public final class MemoryPortal extends Entity {
 
     @Override
     protected AABB makeBoundingBox() {
-        return new AABB(getX() - 0.2, getY(), getZ() - 0.2, getX() + 0.2, getY() + HEIGHT, getZ() + 0.2);
+        return new AABB(getX() - 0.2, getY(), getZ() - 0.2, getX() + 0.2, getY() + HEIGHT * scale(), getZ() + 0.2);
     }
 
     @Override

@@ -309,3 +309,12 @@ Same method and checks as batch 1 (`support.py --boss`, `arena_kit.contain`, `jo
 - **Draugr Overlord**: the Frozen Sanctum (`draugr_crypt`, 51x32x75, closed), in the Draugr mod's own blocks (owner: not a longship hall; he is a frozen draugr): a barrow's innermost vault of stone bricks over cobble and andesite, cyan knotwork panels, a stepped vault on ribs; the glacier through the north wall half burying the dais and the open sarcophagus, frozen guards, snow drifts with deathbell, two-storey burial shelves with hanging moss, the warrior standing stone, a fallen pilaster, ochre braziers.
 - **Abyssal Warden**: the Listening Hall (`echo_well`, 67x40x67, night): an ancient-city amphitheatre, a round stage with sculk sensors, six tiers of seats, the reinforced-deepslate organ with its pipes, sculk on the seats, a passage through the tiers from the gate.
 `arena_kit.joins` sets every bars/fence connection from its real neighbours (the first gibbet cages were four loose bars).
+
+## Boss portals (0.365.0)
+
+- Laying an orb on a boss altar shrinks its head away (`spin`: scale 0 while any visit has `staked == s`; it grows back when the orb returns) and the orb rises as before.
+- The altar then waits for the way to be ready: the reserved plot's chunks loaded (`ready`) and `structureReady` (the boss is registered, every `ground` template exists, an own-structure id is in the registry). Only then a **boss portal** opens: a `MemoryPortal` at scale 0.6 (`setScale`; the Delve's gateway is 1) standing on the altar, squared to the side the player laid from, in the orb's colour. Until then: "The way to X is forming...".
+- Stepping into it begins the fight (`fight`, which closes the portal). Walking 14 blocks off closes it and returns the orb. With `/groid memory hall portal false` the old step-onto-the-altar returns.
+- Not done: the arena itself is still built when the player steps through (`fight`), not ahead of the portal; a prebuilt arena and boss would need `fight` split in two.
+- Glow effects (orb, portal) draw with `client/FxTypes.glow()`: additive, no depth write (vanilla `lightning` wrote depth and hid particles and other draws).
+

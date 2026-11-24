@@ -545,6 +545,7 @@
 1	 is nearly broken. 
 1	 is nearly gone. Mend it, or say goodbye.
 1	 is on its last legs. It has legs?
+1	 is open. Step through, or take the orb back.
 1	 is our 
 1	 is sealed. 
 1	 is sealed: defeat 
@@ -674,6 +675,7 @@
 1	 online. Near you: 
 1	 open
 2	 opens
+1	 opens in a moment.
 1	 or better) and right-click the altar.
 1	 or its variants earns XP, won or lost.
 1	 orb or better.
@@ -1325,7 +1327,7 @@
 1	-8
 1	-=
 2	->
-175	.
+173	.
 7	. 
 1	. A person. Not one of his.
 1	. Ask 'where is 
@@ -6808,8 +6810,6 @@
 2	Steam Vents
 1	Steel: Leaping Ruin
 1	Steel: Rending Fissure
-1	Step onto the altar to begin the fight with 
-1	Step onto the altar to begin the fight.
 1	Steps through the air to your back.
 1	Sticky
 4	StickyImmune
@@ -7360,7 +7360,7 @@
 1	The most health the boss can lose inside one window, however many blows land. 0 = no limit.
 1	The ones who keep the great beasts' lairs.
 1	The opening is already playing (/groid scene stop).
-1	The orb lies on the altar. Step onto it to begin the fight with 
+1	The orb lies on the altar. Its way to 
 1	The pack's miniboss list is empty. The full bosses are a different matter.
 1	The perilous way
 1	The player count is taken once, when he is summoned. At 1.5 with a
@@ -7398,7 +7398,7 @@
 1	The way in
 1	The way is forming...
 1	The way is open. Right-click the altar again to take the orb back.
-1	The way to 
+2	The way to 
 1	The way would not form. Your orb is kept.
 1	The way would not open. Your orb is kept.
 1	The weight of their blows; everything they do is scaled by it over the default.
@@ -7708,6 +7708,7 @@
 1	WHO/CHAT
 3	WOKE
 3	WON
+1	Wait for its way to open, then step through.
 3	WakeUpTimer
 3	WakingUp
 4	Walk
@@ -17448,6 +17449,7 @@
 1	groidcinematics_brain
 2	groidcinematics_cinder_arenas
 1	groidcinematics_ears
+1	groidcinematics_hall_glow
 1	groidcinematics_hunt
 1	groidcinematics_memory_ashes
 1	groidcinematics_memory_hall
@@ -21039,7 +21041,7 @@
 1	memory_orb_display
 1	memory_orb_esoteric
 1	memory_orb_heirloom
-3	memory_portal
+4	memory_portal
 1	memory_portal_filter
 1	memory_portal_hum
 24	memory_test
@@ -26056,7 +26058,7 @@
 1	strong_fireball
 1	stronger sweeping attacks.
 1	struck
-2	structure
+3	structure
 7	stuck
 2	stuck>~fuse
 10	stuff
