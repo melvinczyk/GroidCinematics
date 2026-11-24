@@ -23,6 +23,7 @@ public class KrakenRenderer extends GeoEntityRenderer<KrakenEntity> {
       this.shadowRadius = 2.0F;
       this.withScale(1.5F);
       this.addRenderLayer(new KrakenRenderer.KrakenEmissiveLayer(this));
+      this.addRenderLayer(new com.groid.cinematics.added.beast.BoxWounds<>(this, KrakenEntity::groid$wounds, 0x7A1414));   // GROID: wounds where its boxes are hurt
       this.addRenderLayer(new GlimmerEchoRendering.EmissiveLayer(this, GlimmerEchoRendering.emissiveTexture("kraken")));
    }
 
