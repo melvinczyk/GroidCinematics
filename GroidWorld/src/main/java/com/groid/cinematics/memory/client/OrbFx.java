@@ -88,6 +88,7 @@ public final class OrbFx {
 
         @Override
         public void render(OrbDisplay e, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
+            if (e.item().isEmpty()) return;                                                       // its data (item, colour) has not arrived: drawing now flashes the default lavender
             float age = e.tickCount + pt;
             int end = e.endingAt();
             float vt = end < 0 ? 0F : Mth.clamp((age - end) / OrbDisplay.VANISH, 0F, 1F);
