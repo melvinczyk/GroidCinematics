@@ -2133,6 +2133,32 @@ public class KingGumborahEntity extends Monster {
       }
    }
 
+   // GROID: boxes for its heads, wings, tail and legs, so a part can break and drop (GumZones); its own box stays hittable
+   private final GumZones groid$zones = new GumZones(this);
+   { this.groid$zones.claimIds(); }
+
+   public com.groid.cinematics.added.beast.MultipartWounds groid$wounds() {
+      return this.groid$zones.wounds();
+   }
+
+   public boolean isMultipartEntity() {
+      return this.groid$zones != null;
+   }
+
+   public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+      return this.groid$zones == null ? null : this.groid$zones.parts();
+   }
+
+   public void setId(int id) {
+      super.setId(id);
+      if (this.groid$zones != null) this.groid$zones.setIds(id);
+   }
+
+   public void baseTick() {
+      super.baseTick();
+      this.groid$zones.place();
+   }
+
    public boolean hurt(DamageSource var1, float var2) {
       String var3 = var1.getMsgId();
       if (!"inWall".equals(var3) && !"cramming".equals(var3) && !"fall".equals(var3) && !"drown".equals(var3)) {

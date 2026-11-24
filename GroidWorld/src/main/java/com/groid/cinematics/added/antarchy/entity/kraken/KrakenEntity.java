@@ -210,6 +210,26 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
       return KrakenMultipartLayout.INSTANCE;
    }
 
+   // GROID: its boxes pay out parts when broken (added/beast/MultipartWounds); the boxes are KrakenMultipartLayout's, in its order
+   private final com.groid.cinematics.added.beast.MultipartWounds groid$wounds = new com.groid.cinematics.added.beast.MultipartWounds(this,
+         new String[]{"tentacle_arms", "head", "back_head", "mantle", "crest"},
+         new String[][]{{"l_arm", "l_arm2", "l_arm3", "l_arm4", "r_arm", "r_arm2", "r_arm3", "r_arm4", "center_tentacule", "center_tentacule2", "center_tentacule3"},
+               {"mouth", "jaw"}, {"right_eye", "left_eye"}, {"body"}, {"head_top"}},
+         new float[]{0.10F, 0.07F, 0.06F, 0.0F, 0.06F});
+
+   public com.groid.cinematics.added.beast.MultipartWounds groid$wounds() {
+      return this.groid$wounds;
+   }
+
+   @Override
+   public boolean anthology$hurtMultipartPart(Entity part, DamageSource source, float amount) {
+      int index = part instanceof com.groid.cinematics.added.antarchy.lib.multipart.MultipartPartEntity mp ? mp.getPartIndex() : -1;
+      float before = this.getHealth();
+      boolean hurt = MultipartEntityOwner.super.anthology$hurtMultipartPart(part, source, amount);
+      if (index >= 0 && !this.level().isClientSide) this.groid$wounds.hit(index, before - this.getHealth());
+      return hurt;
+   }
+
    // GROID: Anthology spawned, moved and dropped the hitbox parts from mixins on Entity; here Forge's own multipart support holds them (its levels register an
    // owner's parts when it starts being tracked), moved where the mixin did (the end of Entity.tick, i.e. baseTick) and dropped with the owner.
    private net.minecraftforge.entity.PartEntity<?>[] groid$forgeParts;
