@@ -12774,7 +12774,7 @@
 4	codex
 2	coffer_mimic
 8	coil
-7	coil_burst
+9	coil_burst
 1	coil_charge
 2	coil_wisp
 1	cold
@@ -16123,6 +16123,7 @@
 1	g_turn
 2	g_turn_l
 2	g_turn_r
+1	g_undertow
 1	g_victory
 2	g_wade
 1	g_wake
@@ -26206,6 +26207,7 @@
 1	swarm drone_column
 4	swarm_burst
 1	swarm_fire
+1	swarm_water
 23	sweep
 1	sweep up
 1	sweep,slam,skyblasts,beam,quake
@@ -28214,7 +28216,7 @@
 1	underside_ceiling_short_gap
 1	underside_ceiling_spawners
 1	understood
-3	undertow
+5	undertow
 2	underwater
 1	underworld_arena_door
 3	underworld_knight
