@@ -29,16 +29,14 @@ for x in range(X0, X1 + 1):
         elif e <= 0.78: s(x, 1, z, IC)
         elif e <= 1.0: s(x, 1, z, PD if e > 0.9 else DT)          # the lake's old shore, ringed in deepslate
         elif x in (X0, X1) or z in (Z0, Z1): s(x, 1, z, DT)        # a deepslate band along the walls' foot
-# drift against the walls (snow layers, one even depth per side)
-for x in range(X0, X1 + 1):
-    for z in range(Z0, Z1 + 1):
-        if x in (X0 + 1,) or x == X1 - 1: s(x, 2, z, "snow[layers=2]")
 
 # --- the walls: ice between deepslate piers --------------------------------------------------------------------------------
 for x in range(X0 - 3, X1 + 4):
     for z in range(Z0 - 3, Z1 + 4):
         if X0 <= x <= X1 and Z0 <= z <= Z1: continue
-        for y in range(1, WALL_H + 1): s(x, y, z, DT if y <= 3 else PI if (y - 4) % 6 else DT)
+        foot = 3 + ((x * 3 + z) // 11) % 3 if (z < Z0 or z > Z1) else 3 + (z // 9) % 3   # the deepslate shows higher in some bays
+        vein = (x + z) % 23 in (0, 1) and (z < Z0 or x < X0)                                 # a few blue veins in the old ice
+        for y in range(1, WALL_H + 1): s(x, y, z, DT if y <= foot else BI if vein and y > 6 else PI)
         s(x, WALL_H + 1, z, SN)
 PZ = list(range(13, 80, 9))
 for z in PZ:
@@ -105,6 +103,87 @@ s(13, 2, 52, "campfire[facing=north,lit=false,signal_fire=false,waterlogged=fals
 K.gate(s, P, CX, 2, Z1 + 1, "north", w=7, h=10)
 for z in range(Z1 + 1, NZ):
     for x in range(CX - 3, CX + 4): s(x, 1, z, DT); s(x, 0, z, "stone")
+
+# === life: the hall as the cold left it ==============================================================================
+def is_air(x, y, z): return (x, y, z) not in R.b or g(x, y, z) == "air"
+SOLID = ("packed_ice", "blue_ice", "ice", "deepslate_tiles", "chiseled_deepslate", "polished_deepslate", "snow_block", "deepslate_tile_slab")
+TIP = "cataclysm:pointed_icicle[thickness=tip,vertical_direction=down,waterlogged=false]"
+FRUST = "cataclysm:pointed_icicle[thickness=frustum,vertical_direction=down,waterlogged=false]"
+
+# --- the mountain behind the north wall: jagged ice peaks, heights by hand per x ------------------------------------------
+PEAK = [2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 13, 14, 15, 16, 16, 17, 18, 18, 19, 20, 21, 21, 22, 22, 21, 20, 20, 19, 19, 18,
+        17, 17, 16, 16, 15, 15, 14, 13, 13, 12, 11, 10, 10, 9, 8, 7, 6, 5, 4, 3, 2, 2, 1, 1]       # one broad shoulder, left of centre
+NOTCH = {9: -2, 10: -3, 18: 2, 19: 3, 20: 2, 31: -2, 32: -2, 41: 2}                            # a few breaks so it is not a curve
+for x in range(NX):
+    top = PEAK[x] + NOTCH.get(x, 0)
+    for z in range(0, Z0):
+        h = max(0, top - (Z0 - 1 - z) * -1 - (Z0 - z) // 2 * 0) - max(0, (z - 2)) * 2      # the front rows step down toward the wall
+        h = max(0, top - max(0, z - 1) * 2)
+        for y in range(WALL_H + 2, WALL_H + 2 + h): s(x, y, z, PI if y < WALL_H + 2 + h - 3 or h < 4 else SN)
+# --- icicles: under every pier cornice and the wall top, two lengths, never on every cell ----------------------------------
+for x in range(X0 - 3, X1 + 4):
+    for z in range(Z0 - 3, Z1 + 4):
+        for y in range(WALL_H + 3, 3, -1):
+            if g(x, y, z) in SOLID and is_air(x, y - 1, z) and (x, y - 1, z) not in R.b and (x * 7 + z * 3 + y) % 5 in (0, 2):
+                if (x * 5 + z) % 3 == 0 and is_air(x, y - 2, z): s(x, y - 1, z, FRUST); s(x, y - 2, z, TIP)
+                else: s(x, y - 1, z, TIP)
+                break
+
+# --- snow heaped on the windward (east) side of every west pier and the lee of the seracs: each heap by hand -------------------
+HEAPS = [(10, 12, [3, 5, 4, 2]), (10, 21, [2, 4, 3]), (10, 30, [4, 6, 5, 3, 1]), (10, 57, [3, 4, 2]), (10, 66, [5, 7, 4, 2]),
+         (10, 75, [2, 3, 1]), (44, 16, [2, 3]), (44, 39, [3, 4, 2]), (44, 70, [4, 5, 3, 1])]
+for (x0, z0, layers) in HEAPS:
+    for i, n in enumerate(layers):
+        for dz in (-1, 0, 1):
+            m = n - abs(dz) * 2
+            if m > 0 and is_air(x0 + (i if x0 < CX else -i), 2, z0 + dz):
+                s(x0 + (i if x0 < CX else -i), 2, z0 + dz, SN if m >= 8 else "snow[layers=%d]" % m)
+
+# --- the warriors who stood guard, frozen where they stood: a skull and a shield of ice round each --------------------------
+GUARDS = [(9, 41), (9, 46), (46, 61)]
+for (x, z) in GUARDS:
+    for y in range(2, 5):
+        for (dx, dz) in ((0, 0), (1, 0), (0, 1), (1, 1), (-1, 0), (0, -1)):
+            if (x + dx, y, z + dz) in R.b and g(x + dx, y, z + dz) != "air": continue
+            s(x + dx, y, z + dz, IC)
+    s(x, 4, z, "skeleton_skull[rotation=%d]" % (4 if x < CX else 12)); s(x, 3, z, "chain[axis=y,waterlogged=false]") if False else None
+    s(x, 3, z, "iron_bars[north=false,south=false,east=false,west=false,waterlogged=false]")
+    s(x, 2, z, "iron_bars[north=false,south=false,east=false,west=false,waterlogged=false]")
+    s(x, 5, z, IC); s(x + 1, 5, z, IC)
+
+# --- the banquet table, half under the lake ice, its benches tipped -----------------------------------------------------------
+for z in range(64, 76): s(CX - 1, 2, z, "spruce_slab[type=top,waterlogged=false]"); s(CX, 2, z, "spruce_slab[type=top,waterlogged=false]")
+for z in range(70, 76):                                        # the south end sunk: the ice closed over it
+    for x in (CX - 1, CX): s(x, 2, z, IC)
+for z in range(64, 70, 2): s(CX - 1, 3, z, "flower_pot" if z == 66 else "candle[candles=2,lit=false,waterlogged=false]")
+for z in range(64, 69): s(CX - 3, 2, z, "spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]")   # one bench on its side
+for z in (65, 67): s(CX + 2, 2, z, "spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]")
+s(CX + 2, 2, 69, "spruce_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]")
+s(CX - 1, 3, 65, "skeleton_skull[rotation=8]")
+
+# --- the throne: a giant axe leaning on its right arm, skulls and broken shields at its feet -------------------------------
+AX = CX + 8
+for i in range(12): s(AX + i // 6, 3 + i, Z0 + 6 - i // 4, "stripped_dark_oak_log[axis=y]")        # the haft, leaning back
+for (dx, dy) in ((0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (0, -1), (1, -1), (2, 1), (2, -1), (3, 0)):
+    s(AX + 2 + dx, 15 + dy, Z0 + 3, "iron_block" if dx < 2 else "polished_deepslate")          # the head, against the throne back
+for (x, z, r_) in ((CX - 4, Z0 + 8, 2), (CX + 3, Z0 + 9, 6), (CX - 7, Z0 + 10, 14), (CX + 1, Z0 + 11, 10)):
+    y = 2
+    while not is_air(x, y, z): y += 1
+    s(x, y, z, "skeleton_skull[rotation=%d]" % r_)
+for (x, z) in ((CX - 2, Z0 + 10), (CX + 5, Z0 + 11)):
+    s(x, 3, z, "spruce_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")   # a shield face down
+
+# --- cracks in the lake ice, out from the dais (one line each, by hand) -----------------------------------------------------
+CR = [[(20, 17), (19, 19), (18, 20), (17, 22), (17, 23), (16, 25)], [(34, 17), (35, 19), (36, 20), (37, 22), (39, 23), (40, 25)],
+      [(27, 17), (27, 19), (26, 21), (26, 22), (27, 24), (27, 26), (28, 28)]]
+for line_ in CR:
+    for (x, z) in line_:
+        if g(x, 1, z) in ("packed_ice", "blue_ice", "ice", "deepslate_tiles", "polished_deepslate"): s(x, 1, z, "light_blue_stained_glass")
+
+# --- torn blue banners on the piers by the throne and the gate --------------------------------------------------------------
+for z in (13, 22):
+    s(X0 + 1, 11, z, "blue_wall_banner[facing=east]"); s(X1 - 1, 11, z, "blue_wall_banner[facing=west]")
+for x in (13, 41): s(x, 11, Z1 - 1, "blue_wall_banner[facing=north]")
 
 E.save(sys.argv[2])
 print("saved", sys.argv[2])

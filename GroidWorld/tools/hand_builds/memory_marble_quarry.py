@@ -46,11 +46,7 @@ for x in range(N):
     for z in range(N):
         if octo(x, z, WALL_IN + 3) and not octo(x, z, WALL_IN):
             for y in range(1, WALL_H + 1): s(x, y, z, CA)
-# a string course of quartz between the piers, two-thirds up, and a cornice slab on top of the wall
-for x in range(N):
-    for z in range(N):
-        if octo(x, z, WALL_IN + 1) and not octo(x, z, WALL_IN):
-            s(x, 11, z, "quartz_bricks"); s(x, WALL_H + 1, z, K.slab(P))
+# no band round the wall: the quarry's strata carry it (the life section, below)
 PIERS = [("north", x, 4) for x in (14, 22, 38, 46)] + [("south", x, 56) for x in (14, 22, 38, 46)] + \
         [("west", 4, z) for z in (14, 22, 30, 38, 46)] + [("east", 56, z) for z in (14, 22, 30, 38, 46)]
 FACE = {"north": "south", "south": "north", "west": "east", "east": "west"}
@@ -162,6 +158,144 @@ block(18, 22, 3, 4, 3, "z"); block(39, 33, 4, 3, 2, "x"); block(36, 19, 2, 3, 3,
 # a fallen column across the south-west of the ring, its capital rolled clear
 for x in (14, 15, 16, 18, 19): s(x, 2, 36, "quartz_pillar[axis=x]")
 s(21, 2, 37, P["cap"])
+
+# === life: what the court looks like after the work stopped and the guardian woke ==============================================
+def wall_cell(x, z): return octo(x, z, WALL_IN + 3) and not octo(x, z, WALL_IN)
+def is_air(x, y, z): return (x, y, z) not in R.b or g(x, y, z) == "air"
+VINE_W = "vine[east=false,north=false,south=false,up=false,west=true]"
+
+# --- the quarry face: tilted strata (a diorite bed and a tuff bed dipping to the south-east), and the face rising behind the
+#     court in rough benches toward the colossus (height by bearing, by hand; 0 = east, 6 = south, 12 = west, 18 = north)
+RISE = [3, 2, 1, 0, 0, 0, 0, 0, 0, 1, 2, 4, 5, 7, 9, 11, 13, 14, 14, 13, 11, 9, 7, 5]
+for x in range(N):
+    for z in range(N):
+        if not wall_cell(x, z): continue
+        dip = (x + (60 - z)) // 9
+        for y in range(2, WALL_H + 1):
+            if g(x, y, z) != "calcite": continue
+            if y in (6 + dip % 6, 7 + dip % 6): s(x, y, z, "diorite")
+            elif y == 12 + dip % 4: s(x, y, z, "tuff")
+        b = int(((math.degrees(math.atan2(z - C, x - C)) + 360) % 360) // 15)
+        outer = max(abs(x - C), abs(z - C)) - WALL_IN            # 1..3: the back cells rise more
+        for y in range(WALL_H + 1, WALL_H + 1 + RISE[b] * outer // 3): s(x, y, z, "calcite" if y % 7 else "diorite")
+
+# --- the seep (west wall, z 24): water out of a crack high in the face, down into a basin in the walk; moss and ferns round it -----
+for y in range(3, 14): s(5, y, 24, "water[level=8]")
+s(4, 14, 24, "water[level=0]")
+for (x, z) in ((6, 23), (6, 24), (6, 25), (7, 24)): s(x, 2, z, "water[level=0]")
+for (x, z) in ((5, 23), (5, 25), (7, 23), (7, 25), (8, 24)): s(x, 2, z, "mossy_stone_bricks")
+MOSS = {(6, 20): 1, (7, 20): 1, (6, 21): 2, (7, 21): 2, (8, 21): 1, (6, 22): 2, (7, 22): 2, (8, 22): 2, (9, 22): 1, (8, 23): 2,
+        (9, 23): 2, (9, 24): 2, (8, 25): 2, (9, 25): 2, (10, 25): 1, (6, 26): 2, (7, 26): 2, (8, 26): 2, (9, 26): 1, (6, 27): 1,
+        (7, 27): 1, (10, 23): 1, (10, 24): 1, (11, 24): 1}
+for (x, z), m in MOSS.items():
+    if g(x, 2, z) == "polished_andesite":
+        s(x, 2, z, "moss_block" if m == 2 else "mossy_cobblestone")
+        if m == 2 and (x + z) % 3 == 0: s(x, 3, z, "fern")
+        elif m == 2 and (x + z) % 3 == 1: s(x, 3, z, "moss_carpet")
+for (z, top) in ((21, 10), (22, 12), (26, 11), (27, 8)):          # ivy down the wet face either side of the fall
+    for y in range(4, top):
+        if is_air(5, y, z) and g(4, y, z) in ("calcite", "diorite", "tuff"): s(5, y, z, VINE_W)
+
+# --- a birch rooted in rubble on the north-east tower -----------------------------------------------------------------------
+TB = WALL_H + 5
+for (dx, dz) in ((-1, 0), (0, 1), (1, 1), (0, 0)): s(50 + dx, TB - 1, 10 + dz, "rooted_dirt")
+for y in range(TB, TB + 5): s(50, y, 10, "birch_log[axis=y]")
+s(51, TB + 3, 10, "birch_log[axis=x]"); s(52, TB + 4, 10, "birch_log[axis=x]")
+for (dx, dy, dz) in ((0, 5, 0), (1, 5, 0), (-1, 5, 0), (0, 5, 1), (0, 5, -1), (0, 6, 0), (1, 4, 1), (-1, 4, -1), (2, 5, 0),
+                     (2, 4, 1), (3, 5, 0), (2, 5, 1), (3, 4, 0), (2, 6, 0), (-1, 5, 1), (1, 6, 0), (3, 5, 1)):
+    p_ = (50 + dx, TB + dy, 10 + dz)
+    if is_air(*p_): s(*p_, "birch_leaves[distance=1,persistent=true,waterlogged=false]")
+
+# --- the collapsed pier (east wall, z 30) and its heap -----------------------------------------------------------------------
+for x in range(54, 59):
+    for z in range(28, 33):
+        for y in range(9, WALL_H + 15): R.b.pop((x, y, z), None)
+for x in range(55, 59):
+    for z in range(28, 33): s(x, 9 + (x + z) % 3, z, "calcite")
+HEAP = {(53, 29): 3, (53, 30): 4, (53, 31): 3, (52, 29): 2, (52, 30): 3, (52, 31): 2, (51, 30): 2, (51, 31): 1, (50, 30): 1,
+        (52, 32): 1, (53, 28): 2, (51, 29): 1}
+for (x, z), h in HEAP.items():
+    for y in range(3, 3 + h): s(x, y, z, "calcite")
+    if h >= 2: s(x, 3 + h, z, "quartz_slab[type=bottom,waterlogged=false]")
+for x in (45, 46, 48): s(x, 3, 30, "quartz_pillar[axis=x]")        # its drums rolled out across the walk
+s(47, 3, 31, "chiseled_quartz_block")
+
+# --- where the guardian struck: a crater in the ring floor, cracks running out of it ---------------------------------------
+CRATER = (37, 37)
+for x in range(33, 42):
+    for z in range(33, 42):
+        d = math.hypot(x - CRATER[0], z - CRATER[1])
+        if d <= 1.6: s(x, 1, z, "gravel")
+        elif d <= 3.2: s(x, 1, z, "cobbled_deepslate")
+CRACKS = [[(40, 38), (41, 38), (42, 39), (43, 39), (44, 40)], [(37, 33), (36, 32), (36, 31), (35, 30), (35, 29)],
+          [(33, 39), (32, 39), (31, 40), (30, 41)], [(40, 34), (41, 33), (42, 33)], [(38, 41), (38, 42), (39, 43)]]
+for line_ in CRACKS:
+    for (x, z) in line_:
+        if g(x, 1, z) in ("polished_diorite", "smooth_quartz", "quartz_bricks"): s(x, 1, z, "cobbled_deepslate")
+for (x, z, st) in ((35, 35, "calcite"), (40, 36, "quartz_slab[type=bottom,waterlogged=false]"), (36, 40, "calcite"),
+                   (41, 40, "quartz_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]")):
+    s(x, 2, z, st)                                                    # floor slabs thrown up round it
+
+# --- the workers' camp (south-east walk) ----------------------------------------------------------------------------------
+for z in (44, 48):
+    for y in range(3, 7): s(44, y, z, "spruce_fence[north=false,south=false,east=false,west=false,waterlogged=false]")
+for z in range(44, 49): s(44, 7, z, "stripped_spruce_log[axis=z]")
+for z in range(44, 49):                                               # canvas pitched down both sides of the ridge
+    for (x, y) in ((43, 6), (45, 6), (42, 5), (46, 5), (41, 4), (47, 4), (41, 3)):
+        s(x, y, z, "white_wool")
+for z in (44, 48): s(47, 3, z, "white_wool")                          # the flap open toward the court
+s(43, 3, 46, "white_bed[facing=north,occupied=false,part=foot]"); s(43, 3, 45, "white_bed[facing=north,occupied=false,part=head]")
+s(45, 3, 47, "chest[facing=west,type=single,waterlogged=false]")
+for (x, z, n) in ((48, 42, 2), (49, 42, 1), (48, 43, 1), (50, 47, 1)):
+    for y in range(3, 3 + n): s(x, y, z, "barrel[facing=up,open=false]")
+for x in (38, 39, 40): s(x, 3, 48, "spruce_slab[type=top,waterlogged=false]")
+s(39, 4, 48, "lantern[hanging=false,waterlogged=false]"); s(38, 4, 48, "flower_pot")
+for x in (38, 40): s(x, 3, 49, "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]")
+s(36, 3, 46, "grindstone[face=floor,facing=north]"); s(35, 3, 47, "anvil[facing=east]"); s(34, 3, 48, "smithing_table")
+# a cart track along the west walk to the derrick, a buffer at its end, a block slid off beside it
+for z in range(34, 44): s(9, 3, z, "rail[shape=north_south,waterlogged=false]")
+s(9, 3, 44, "barrel[facing=north,open=false]")
+for z in (36, 37): s(10, 3, z, "calcite")
+
+# --- lantern lines strung between the piers over the walk, either side of the gate ----------------------------------------
+def string(a, b, y):
+    (x1, z1), (x2, z2) = a, b
+    n = max(abs(x2 - x1), abs(z2 - z1))
+    for i in range(n + 1):
+        x = round(x1 + (x2 - x1) * i / n); z = round(z1 + (z2 - z1) * i / n)
+        if is_air(x, y, z): s(x, y, z, "chain[axis=%s,waterlogged=false]" % ("x" if x1 != x2 else "z"))
+    for i in (n // 3, 2 * n // 3):
+        x = round(x1 + (x2 - x1) * i / n); z = round(z1 + (z2 - z1) * i / n)
+        s(x, y - 1, z, "lantern[hanging=true,waterlogged=false]")
+string((15, 54), (21, 54), 17); string((39, 54), (45, 54), 17)
+for (x, z) in ((14, 54), (22, 54), (38, 54), (46, 54)): s(x, 10, z - 1, "light_gray_wall_banner[facing=north]")
+for ox in (20, 40): s(ox, 12, 15, "white_wall_banner[facing=south]")
+
+# --- offerings at the colossus's feet, and a beam between the obelisks with lanterns over the dais -------------------------
+for (x, z, n) in ((25, 12, 3), (26, 15, 2), (34, 12, 4), (35, 15, 1), (29, 15, 2), (31, 15, 3), (30, 14, 4)):
+    yy = 5 if 25 <= x <= 35 and 12 <= z <= 14 else 4
+    if is_air(x, yy, z): s(x, yy, z, "white_candle[candles=%d,lit=true,waterlogged=false]" % n)
+for (x, z) in ((24, 16), (36, 16)): s(x, 3, z, "potted_white_tulip" if False else "flower_pot")
+for x in range(21, 40): s(x, 19, 14, "stripped_spruce_log[axis=x]")
+for x in (25, 30, 35):
+    for y in (17, 18): s(x, y, 14, "chain[axis=y,waterlogged=false]")
+    s(x, 16, 14, "lantern[hanging=true,waterlogged=false]")
+
+# --- a working rig on the north-west face (between the piers at x 14 and 22): plank stages on log posts, a ladder, tools left up there
+for x in (15, 21):
+    for y in range(3, 14): s(x, y, 6, "spruce_log[axis=y]")
+for y in (7, 12):
+    for x in range(15, 22): s(x, y, 6, "spruce_slab[type=top,waterlogged=false]")
+for y in range(3, 13): s(18, y, 7, "ladder[facing=south,waterlogged=false]") if False else None
+for y in range(3, 7): s(16, y, 6, "ladder[facing=south,waterlogged=false]")
+for y in range(8, 12): s(20, y, 6, "ladder[facing=south,waterlogged=false]")
+s(18, 8, 6, "barrel[facing=up,open=false]"); s(17, 13, 6, "lantern[hanging=false,waterlogged=false]")
+for x in (16, 17, 19): s(x, 8, 5, "air")                                      # the face cut back where they were working
+s(19, 8, 6, "grindstone[face=floor,facing=south]")
+# trampled earth round the camp, one broad patch
+for x in range(36, 50):
+    for z in range(41, 52):
+        if g(x, 2, z) == "polished_andesite" and math.hypot(x - 43, z - 46) < 6.5: s(x, 2, z, "coarse_dirt" if math.hypot(x - 43, z - 46) < 4.5 else "dirt_path")
 
 E.save(sys.argv[2])
 print("saved", sys.argv[2])
