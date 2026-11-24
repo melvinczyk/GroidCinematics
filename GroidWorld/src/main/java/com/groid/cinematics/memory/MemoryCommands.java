@@ -44,8 +44,21 @@ public final class MemoryCommands {
                             SmithShop.open(c.getSource().getPlayerOrException());
                             return 1;
                         })
-                        .then(Commands.literal("forge").executes(c -> {                      // dev: the forge tab
+                        .then(Commands.literal("sockets").executes(c -> {                    // dev: the sockets tab
                             SmithShop.open(c.getSource().getPlayerOrException(), 1);
+                            return 1;
+                        }))
+                        .then(Commands.literal("pick").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0)).executes(c -> {   // dev: click offer n of the open screen
+                            SmithShop.devPick(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"));
+                            return 1;
+                        })))
+                        .then(Commands.literal("give").executes(c -> {                       // dev: a chestplate with four tiered sockets (Common, Uncommon, Rare, Ancient)
+                            var pl = c.getSource().getPlayerOrException();
+                            var it = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE);
+                            var d = it.getOrCreateTagElement("affix_data");
+                            d.putInt("sockets", 4);
+                            d.putIntArray(SmithShop.TIERS, new int[]{0, 1, 2, 5});
+                            pl.getInventory().add(it);
                             return 1;
                         })))
                 .then(Commands.literal("dungeon")

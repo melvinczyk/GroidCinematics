@@ -21,7 +21,6 @@ public final class Ashes extends SavedData {
 
     static final class Acct {
         int ashes;
-        int best = -1;                                                  // the highest orb tier won with (OrbTier ordinal), -1 none: the forge's ceiling
         final Map<String, double[]> heat = new HashMap<>();             // boss -> {heat, game time of the last win}
     }
 
@@ -54,16 +53,6 @@ public final class Ashes extends SavedData {
         return true;
     }
 
-    /** The highest orb tier {@code p} has won with (0 Artifact .. 2 Esoteric), -1 before a first win. */
-    public static int best(MinecraftServer s, UUID p) {
-        return of(s, p).best;
-    }
-
-    /** Pure: the rarity index (0 common .. 4 mythic) the smith's forge takes gear to for a best orb tier: uncommon before any win, then rare, epic, mythic. */
-    public static int ceiling(int best) {
-        return best < 0 ? 1 : Math.min(4, 2 + best);
-    }
-
     /** Pure: the share of full pay after {@code heat} recent wins. */
     static double mult(double heat) {
         return Math.max(FLOOR, Math.pow(REPEAT, heat));
@@ -81,7 +70,6 @@ public final class Ashes extends SavedData {
         double[] h = a.heat.computeIfAbsent(boss.toString(), k -> new double[]{0, now});
         double heat = cooled(h[0], now - (long) h[1]);
         int paid = (int) Math.round(BASE[tier.ordinal()] * mult(heat) * (first ? FIRST : 1) * (ascended ? ASCENDED : 1) * (unquiet ? UNQUIET : 1));
-        a.best = Math.max(a.best, tier.ordinal());
         h[0] = heat + 1;
         h[1] = now;
         a.ashes += paid;
@@ -96,7 +84,6 @@ public final class Ashes extends SavedData {
                 CompoundTag c = t.getCompound(k);
                 Acct a = new Acct();
                 a.ashes = c.getInt("ashes");
-                a.best = c.contains("best") ? c.getInt("best") : -1;
                 CompoundTag hs = c.getCompound("heat");
                 for (String b : hs.getAllKeys()) {
                     CompoundTag e = hs.getCompound(b);
@@ -113,7 +100,6 @@ public final class Ashes extends SavedData {
         accts.forEach((k, a) -> {
             CompoundTag c = new CompoundTag();
             c.putInt("ashes", a.ashes);
-            c.putInt("best", a.best);
             CompoundTag hs = new CompoundTag();
             a.heat.forEach((b, h) -> {
                 CompoundTag e = new CompoundTag();

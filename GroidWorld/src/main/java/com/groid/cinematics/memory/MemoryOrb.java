@@ -40,9 +40,9 @@ public final class MemoryOrb extends Item {
             int max = com.groid.cinematics.memory.delve.Remembrance.of(sp.server, sp.getUUID()).pact;
             int next = Pact.of(stack) >= max ? 0 : Pact.of(stack) + 1;
             Pact.set(stack, next);
-            sp.displayClientMessage(Component.literal(next == 0 ? "Difficulty 0." : "Difficulty " + next + ": " + Pact.NAMES[next] + " (" + Pact.DESC[next] + ")")
+            sp.displayClientMessage(Component.literal(next == 0 ? "Difficulty 0" : "Difficulty " + next + ": " + Pact.NAMES[next])
                     .withStyle(Style.EMPTY.withColor(next == 0 ? 0xAAAAAA : 0xC9A0DC)), true);
-            if (max == 0) sp.displayClientMessage(Component.literal("Clear a run to open higher difficulty."), true);
+            if (max == 0) sp.displayClientMessage(Component.literal("Clear a run first."), true);
             return InteractionResultHolder.success(stack);
         }
         if (!MemoryRealm.enter(sp, tier, unquiet, false, null, Pact.of(stack), stack)) return InteractionResultHolder.fail(stack);

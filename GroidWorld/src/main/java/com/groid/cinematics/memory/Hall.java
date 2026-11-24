@@ -421,7 +421,7 @@ public final class Hall {
         VISITS.put(p.getUUID(), new Visit(p.getUUID()));
         Journal.settle(p);                                                          // the orb is kept (MemoryOrb does not spend it here): nothing owed until one lies on an altar
         toFlame(p, mem);
-        title(p, Component.literal("The Memory Hall").withStyle(ChatFormatting.GOLD), Component.literal("Right-click an altar with a memory orb to challenge its boss").withStyle(ChatFormatting.GRAY));
+        title(p, Component.literal("The Memory Hall").withStyle(ChatFormatting.GOLD), Component.literal("Lay an orb on an altar").withStyle(ChatFormatting.GRAY));
         mem.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 0.7f);
         return true;
     }
@@ -516,7 +516,7 @@ public final class Hall {
         var tree = com.groid.cinematics.memory.delve.Descents.tree();
         var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());
         boolean reached = com.groid.cinematics.memory.delve.Descents.open(tree, rec, g.set);
-        return Component.literal(g.name + " is sealed. " + (reached ? "Beat its floor 3 boss: the Portal may lead there." : "Beat the floor 3 boss of the dungeon before it first.")).withStyle(ChatFormatting.GRAY);
+        return Component.literal("Sealed. " + (reached ? "Beat its floor 3 boss." : "Beat the dungeon before it.")).withStyle(ChatFormatting.GRAY);
     }
 
     /** An orb laid on an altar of a dungeon: its portal opens before it, and stepping into the portal begins the run. Sneak-use picks the Descent. */
@@ -529,7 +529,7 @@ public final class Hall {
             return;
         }
         if (g.set != null && p.isShiftKeyDown() && v.gate == g && portalEnabled) {       // its dungeon is being built for this Descent already
-            hint(p, Component.literal("Take the orb back to change the Descent.").withStyle(ChatFormatting.GRAY));
+            hint(p, Component.literal("Take the orb back first.").withStyle(ChatFormatting.GRAY));
             return;
         }
         if (g.set != null && p.isShiftKeyDown()) {
@@ -541,7 +541,7 @@ public final class Hall {
             return;
         }
         if (!(hand.getItem() instanceof MemoryOrb o)) {
-            hint(p, Component.literal(g.set == null ? "Hold a memory orb and right-click the altar." : g.name + ": hold a memory orb and right-click the altar.").withStyle(ChatFormatting.YELLOW));
+            hint(p, Component.literal("Hold an orb.").withStyle(ChatFormatting.YELLOW));
             smoke(mem, g.at);
             return;
         }
@@ -551,7 +551,7 @@ public final class Hall {
             return;
         }
         if (portalEnabled && busyElsewhere(p)) {                           // one delver at the portal at a time (the hall is shared)
-            hint(p, Component.literal("Another delver holds the portal. Wait for them to pass.").withStyle(ChatFormatting.GRAY));
+            hint(p, Component.literal("The portal is in use.").withStyle(ChatFormatting.GRAY));
             smoke(mem, g.at);
             return;
         }
@@ -562,7 +562,7 @@ public final class Hall {
         show(p, v, g.at, one);
         gateShows(p, v);
         if (!portalEnabled) {                                              // the dungeon beyond is not built yet: the orb lies on the pedestal, nothing opens
-            hint(p, Component.literal("The way beyond is not open yet. Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
+            hint(p, Component.literal("Not open yet. Click to take the orb back.").withStyle(ChatFormatting.GRAY));
             return;
         }
         v.forming = 12;                                                    // the orb shows first; the dungeon is built next, and the portal opens only once it stands
@@ -585,7 +585,7 @@ public final class Hall {
         }
         if (!MemoryRealm.prepareFromHall(p, o.tier, o.unquiet, com.groid.cinematics.memory.delve.Pact.of(v.stake), v.stake)) {
             MemoryRealm.clearNext(p.getUUID());
-            hint(p, Component.literal("The way would not form. Your orb is kept.").withStyle(ChatFormatting.RED));
+            hint(p, Component.literal("It would not form. Orb kept.").withStyle(ChatFormatting.RED));
             unstake(p, v);
             return;
         }
@@ -597,7 +597,7 @@ public final class Hall {
         v.portal = door.getUUID();
         PORTALS.add(door.getUUID());
         mem.playSound(null, BlockPos.containing(g.door), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(GroidCinematics.id("memory_portal")), SoundSource.BLOCKS, 5f, 1f);   // 5: heard across the whole hall
-        hint(p, Component.literal("The way is open. Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
+        hint(p, Component.literal("Open. Click again for the orb.").withStyle(ChatFormatting.GRAY));
     }
 
     /** The Delve's portals: an orb laid on a dungeon altar builds its dungeon and opens the portal (on since 0.361.0; {@code /groid memory hall portal false} shuts them, the orb then only lies there). */
@@ -732,7 +732,7 @@ public final class Hall {
         MemoryRealm.clearNext(p.getUUID());
         MemoryRealm.discardPrepared(p.getUUID());
         if (p.level().dimension().equals(MemoryRealm.DIM)) {                         // it could not start and the player is still here: the orb comes back
-            hint(p, Component.literal("The way would not open. Your orb is kept.").withStyle(ChatFormatting.RED));
+            hint(p, Component.literal("It would not open. Orb kept.").withStyle(ChatFormatting.RED));
             unstake(p, v);
         } else VISITS.remove(p.getUUID());                                            // the failed run sent them home with the orb: the visit is over
     }
@@ -793,8 +793,8 @@ public final class Hall {
     /** What the altar asks of a player: the orb it takes, or to hold one. */
     private static Component wants(Shrine s, ItemStack hand) {
         String tier = need(s).id;
-        if (!(hand.getItem() instanceof MemoryOrb)) return Component.literal(s.name + ": hold a memory orb (" + tier + " or better) and right-click the altar.").withStyle(ChatFormatting.YELLOW);
-        return Component.literal(s.name + " needs a " + tier + " orb or better.").withStyle(ChatFormatting.RED);
+        if (!(hand.getItem() instanceof MemoryOrb)) return Component.literal("Hold a " + tier + " orb.").withStyle(ChatFormatting.YELLOW);
+        return Component.literal("Needs a " + tier + " orb.").withStyle(ChatFormatting.RED);
     }
 
     private static void stake(ServerPlayer p, Visit v, Shrine s, ItemStack orb) {
