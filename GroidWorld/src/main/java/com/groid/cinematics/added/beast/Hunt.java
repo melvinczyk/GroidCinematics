@@ -90,12 +90,20 @@ public final class Hunt {
     }
 
     /** Per beast: its clip prefix ({@code animation.zinogre.}), its blood, its theme, its procedure tempo. */
-    public record Profile(String pre, int blood, Theme theme, double tempo) {}
+    public record Profile(String pre, int blood, Theme theme, double tempo, boolean light) {}
 
     private static final Map<Class<?>, Profile> PROFILES = new IdentityHashMap<>();
 
     public static void enable(Class<?> c, String pre, int blood, Theme theme, double tempo) {
-        PROFILES.put(c, new Profile(pre, blood, theme == null ? new Theme() {} : theme, tempo));
+        PROFILES.put(c, new Profile(pre, blood, theme == null ? new Theme() {} : theme, tempo, false));
+    }
+
+    /**
+     * GROID: a calamity's Hunt, the light one: its parts take wounds, break, bleed and weaken it (BeastBreaks) and are drawn wounded (HuntWounds), but it
+     * never reels, staggers, flees or sleeps: its own fight is its own (docs/proposals/ENDGAME_REWARDS.md section 16).
+     */
+    public static void enableLight(Class<?> c, int blood) {
+        PROFILES.put(c, new Profile("", blood, new Theme() {}, 1.0, true));
     }
 
     public static Profile profile(Entity e) {
@@ -240,6 +248,10 @@ public final class Hunt {
         byte before = idx < 0 ? 0 : partState(mob, bp, idx, s);
         if (idx >= 0) s.wound[idx] += dealt;
         s.lastHit = mob.tickCount;
+        if (p.light()) {   // a calamity keeps only the wounds
+            if (bp != null && idx >= 0 && partState(mob, bp, idx, s) != before) dirty(mob);
+            return;
+        }
         Entity by = event.getSource().getEntity();
         // stance
         float w = spec == null ? 0.5F : stanceWeight(spec, zone);
@@ -283,6 +295,10 @@ public final class Hunt {
         if (k == Kind.LEG_FORE || k == Kind.LEG_HIND) s.limp = (k == Kind.LEG_FORE ? 0 : 2) + (side(spec.name()) > 0 ? 2 : 1);
         p.theme().broke(level, mob, s, spec);
         BeastBreaks.gush(level, BeastParts.get(mob) == null ? null : BeastParts.get(mob).at(spec.name()));
+        if (p.light()) {
+            dirty(mob);
+            return;
+        }
         if (s.act == Act.FIGHT || s.act == Act.REACT) {
             BeastKit.cancel(mob);
             // GROID 0.255: a part's own break where it has one (a blade snapping, the tail cut), a trip when a leg goes at speed
@@ -414,10 +430,15 @@ public final class Hunt {
         }
         float hp = mob.getHealth() / mob.getMaxHealth();
         // limp: a broken leg, or badly hurt (on its worst leg)
-        if (s.limp == 0 && hp < 0.35F) s.limp = worstLeg(mob, bp, s);
+        if (s.limp == 0 && hp < 0.35F && !p.light()) s.limp = worstLeg(mob, bp, s);
         limpSpeed(mob, s.limp != 0);
         BeastBreaks.tick(level, mob, bp);
         BeastBreaks.bleed(level, mob, bp, s);
+        if (p.light()) {
+            if (now % 20 == 0) dirty(mob);
+            sync(mob, s, bp, p);
+            return;
+        }
         if (s.act != Act.FIGHT && s.act != Act.FLEE) {   // held: no drifting on its feet (a hop, a push) through a reaction, a fall, a rest
             Vec3 v = mob.getDeltaMovement();
             mob.setDeltaMovement(v.x * 0.3, v.y, v.z * 0.3);

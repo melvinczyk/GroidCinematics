@@ -76,6 +76,17 @@ public final class HuntBeasts {
         done = true;
         double um = UmCombat.TEMPO, m3 = M3hCombat.TEMPO;
 
+        // ---- the KOTM calamities: the light Hunt (wounds, breaks, bleeding, weakening; no reactions)
+        for (Class<?> c : new Class<?>[] {com.groid.cinematics.added.kotm.vissiyah.VissiyahEntity.class, com.groid.cinematics.added.kotm.titanoserpant.TitanoserpantEntity.class,
+                com.groid.cinematics.added.kotm.grugantuar.GrugantuarEntity.class, com.groid.cinematics.added.kotm.anguirus.AnguirusEntity.class,
+                com.groid.cinematics.added.kotm.kinghog.KinghogEntity.class, com.groid.cinematics.added.kotm.caligan.CaliganEntity.class,
+                com.groid.cinematics.added.kotm.dragan.DraganEntity.class, com.groid.cinematics.added.kotm.lucimus.LucimusEntity.class,
+                com.groid.cinematics.added.kotm.nostarion.NostarionEntity.class, com.groid.cinematics.added.kotm.nectra.NectraEntity.class,
+                com.groid.cinematics.added.kotm.fishnectra.FishNectraEntity.class, com.groid.cinematics.added.kotm.titanosalmon.TitanosalmonEntity.class,
+                com.groid.cinematics.added.kotm.skewdan.SkewdanEntity.class, com.groid.cinematics.added.kotm.grumpzilla.GrumpzillaEntity.class,
+                com.groid.cinematics.added.kotm.anglopine.AnglopineEntity.class, com.groid.cinematics.added.kotm.jetoxuwar.JetOxuwarEntity.class})
+            Hunt.enableLight(c, 0x7A1414);
+
         // ---- Unnamed Monster
         String z = "animation.zinogre.";
         Hunt.enable(ZinogreEntity.class, z, 0x7A1414, new ZinogreTheme(z), um);

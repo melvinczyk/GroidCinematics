@@ -21,6 +21,7 @@ public class KotmRenderer<T extends KotmBeast> extends GeoEntityRenderer<T> {
         super(ctx, model);
         this.scale = scale;
         this.shadowRadius = shadow;
+        addRenderLayer(new com.groid.cinematics.added.beast.HuntWounds<>(this));   // GROID: where a calamity is hurt (only the beasts with a Hunt profile show any)
         if (glow != null) {
             addRenderLayer(new GeoRenderLayer<>(this) {
                 @Override
