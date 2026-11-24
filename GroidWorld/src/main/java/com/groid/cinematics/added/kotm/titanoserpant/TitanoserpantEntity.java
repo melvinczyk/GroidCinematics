@@ -284,6 +284,8 @@ public class TitanoserpantEntity extends KotmBeast {
         after(45, () -> { KotmSig.slam(this, ahead(5, 0, 0), 7, 46, "coil_burst", 1.5F, 1.4, 0.9); });
     }
 
+    private float base() { return baseDamage(); }
+
     /**
      * Undertow (clip g_undertow, 2.6 s: head slams down at 1.0 s, heaves up at 1.55 s): a whirlpool opens under where the quarry stands at the slam, drags in and lifts
      * what it catches (a swarm of water droplets, KSwarm.water), then bursts as a geyser. The vortex lives 42 ticks; its swarm grinds for 11 then heaves, matching the clip.
@@ -295,7 +297,7 @@ public class TitanoserpantEntity extends KotmBeast {
         sound(SoundEvents.WARDEN_SONIC_CHARGE, 3F, 0.6F);
         after(20, () -> {
             Vec3 at = t.isAlive() ? t.position() : ahead(8, 0, 0);
-            KotmFx.vortex(this, at, 4F, 9F, 0F, 42, dmg(8), FxPalette.BLUE);
+            KotmFx.vortex(this, at, 4F, 9F, 0F, 42, base() * 0.5F, FxPalette.BLUE);
             KotmSig.slam(this, ahead(6, 0, 0), 5, 20, "coil_burst", 0.9F, 0.8, 0.6);
             KotmFx.shake(server(), at, 24, 0.5F, 14);
             level().playSound(null, at.x, at.y, at.z, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.6F);
