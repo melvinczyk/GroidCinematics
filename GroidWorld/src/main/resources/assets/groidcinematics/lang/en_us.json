@@ -3585,5 +3585,6 @@
   "beast_addon.speed": "+%s%% movement speed",
   "beast_addon.dodge": "+%s%% dodge chance",
   "beast_addon.taken": "This piece already carries a beast part",
-  "beast_addon.wrong": "That part does not fit this armor piece"
+  "beast_addon.wrong": "That part does not fit this armor piece",
+  "item.groidcinematics.beast_essence": "Beast Essence"
 }

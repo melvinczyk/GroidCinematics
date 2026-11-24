@@ -224,3 +224,21 @@ Open: the cooldown and damage share of each ability, the look of each (shown fir
 **Bleeding:** a hurt, wounded and broken part drips every 14 / 5 / 2 ticks, with bigger bursts and faster drops (`beast/bleed`, `beast/bleed_heavy`).
 **Dev:** `/groid beastpart audit` (what each entry pays, to the log), `selftest` (spawns each entry, breaks every part, logs parts / broke / dropped, `[loot]`), `break <part>`, `parts`. Gem catalog artifact: claude.ai/artifact/44P63YQEbmKLU7Ygu4zugw.
 
+
+## 15. The economy, as agreed (owner, 2026-11-23)
+
+Supersedes `ENDGAME_TODO.md` where they differ: **there is no Awakening material and no new "rung sigil".** The materials are four existing groups: (1) the rung materials Artifact Shards, Core of the Family, Galactic Core; (2) gems (11 element, 20 calamity, 19 eye); (3) attribute upgrades: the Sigil of Enhancement at the Augmenting Table, recipe unchanged; (4) socket upgrades from the Fallen mod: the Sigil of Elevation and Reinforced Gem Slate.
+
+| Source | Pays |
+|---|---|
+| Beasts and calamities | element and calamity gems (kill), parts (break). Gems are hunting-only. |
+| Beast parts | **Beast Essence** (below), or an armor addon. A part is one or the other. |
+| Delve | the **main source of rung materials**, by rating band (not a flat rate: it is repeatable); old Apotheosis and Fallen gems, never the new ones |
+| Memory bosses (one difficulty each; the `orb` in `hall.json` is the difficulty) | mostly **socket items**: Reinforced Gem Slate from every boss, the Sigil of Elevation from the hardest (Esoteric-orb) ones; little or no rung material. First win and first Ascended win only, as now. |
+| Mythic bosses | Fabled only, unchanged |
+
+**Beast Essence** (`beast_essence`, built 2026-11-23, untested): the reforging fuel of the Artifact, Heirloom and Esoteric rungs, in place of gem dust. Common to Ancient stay on dust or the Sigil of Rebirth. A beast part ground at a **grindstone** (the part alone in it) gives essence: lesser 1, beast 3, calamity 10, head and body double (placeholders, `BeastLoot.essence`). Icon is the blood-drop sprite, a placeholder for art.
+
+**Not wired, and why**
+- The live pack is Apotheosis 7.3.5 (groid5): Common to Ancient only. Artifact, Heirloom, Esoteric and their materials ship with Apotheotic Additions and the 7.4.8 swap (`../APOTHEOSIS_UPDATE.md`), which has not happened. Until it does, nothing can pay the rung materials, and there is no Artifact+ reforge for essence to fuel. In 7.3.5 the reforge menu takes dust in slot 2 (`ReforgingMenu`, `DustValues`); the essence swap for the new rungs belongs in the Apotheosis fork or the Esoteric Reforging Table.
+- `memory/rewards.json` still pays 7.3.5 items (superior sigils among them, removed in 7.4.8).
