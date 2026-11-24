@@ -229,3 +229,13 @@ blocks/s from game ticks (`ents` positions against `state.tick`), not by eye. Se
 
 Cause: sprite height from `frac(i * 0.618)` and angle from `i * 2.399963` (the golden angle, 0.382 turns): angle in turns is `1 - height`, so all sprites of a height share an angle. Hit: Vissiyah's cyclone drew
 as one thin tilted spiral. Fix: independent multipliers (0.7549 for angle, 0.5698 / 0.3247 / 0.8192 for jitter). Check: render the effect once from the side and from above before judging the look.
+
+## P48: a clip tore the body in half (2026-11-24, Titanoserpant Undertow)
+
+Cause: `upperbody` and `lowerbody` are siblings under `body` with pivots 100 units apart; the clip turned them by unequal angles (-36 and +8) and moved `lowerbody.pos` alone, so the
+waist opened 36 units. Also: the neck chain hangs off the ROOT, not the body, so it does not follow a pitched body; and `fk_polish` overshoots `body` and `body.pos` by itself, which
+un-carries a hand-carried neck. The first frame-by-frame review looked at side frames and missed it.
+Fix: pitch the whole `body` bone (everything under it turns together) about the hind feet and carry the neck's base by `neck.pos` (`bodyp()` in `tools/titanoserpant_fk.py`); never
+turn siblings against each other; no `fk_polish` on a clip that carries bones by hand. Rotations down a chain ADD (head = neck + upperneck + head). Position keys: y up, z toward the
+FRONT (opposite the geo's z). Check: `python tools/fk_joints.py <geo> <animation> <clip>` (forward kinematics, no Blockbench) must report 0 detached pairs, then look at every frame in
+a side view AND a rear 3/4 view (`tools/bb_kotm.py gif`, CAM=1 and CAM=0).

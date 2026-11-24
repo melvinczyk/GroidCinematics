@@ -12,14 +12,37 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fk_polish import polish
+import numpy as np
+import fk_joints
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ANIM = os.path.join(HERE, '..', 'src/main/resources/assets/groidcinematics/animations/kotm/kom/titanoserpant.animation.json')
 FPS = 40
 BONES = ('upperbody', 'lowerbody', 'neck', 'upperneck', 'head', 'lowerjaw', 'left_arm', 'right_arm', 'llowerarm', 'rlowerarm', 'left_leg', 'right_leg',
-         'tail', 'tail2', 'tail3', 'tail4', 'tail5', 'tail6', 'tail7', 'tail8', 'lowerbody.pos', 'upperbody.pos', 'llowerfoot', 'lfoot', 'rlowerleg', 'rfoot')
+         'tail', 'tail2', 'tail3', 'tail4', 'tail5', 'tail6', 'tail7', 'tail8', 'lowerbody.pos', 'upperbody.pos', 'llowerfoot', 'lfoot', 'rlowerleg', 'rfoot', 'body', 'body.pos', 'neck.pos')
 ZERO = {b: [0, 0, 0] for b in BONES}
 HITS = {}
+
+
+BODY_PIVOT = np.array([-8.0, 56.0, 56.0])     # the body bone's pivot (geo)
+NECK_BASE = np.array([-8.0, 54.0, -6.0])      # where the neck bone sits: the front of the body, but the neck is a child of the ROOT, so it must be carried by hand
+FOOT = np.array([0.0, 0.0, 104.0])            # the hind feet's ground point: the body pitches about it so the hind legs stay planted
+
+
+def bodyp(a, dy=0.0):
+    """Pitch the WHOLE body (upper and lower half, arms, legs, tail turn together about the hind feet: nothing can tear apart) by a degrees (-a raises the chest)
+    and carry the neck's base with the chest. Returns the keys: body, body.pos and neck.pos. Never turn upperbody and lowerbody against each other: they are siblings
+    with pivots 100 units apart, and unequal turns tear the body in half (the first Undertow did exactly that)."""
+    R = fk_joints.rot(a, 0, 0)
+    t = FOOT - (BODY_PIVOT + R @ (FOOT - BODY_PIVOT)) + np.array([0, dy, 0])
+    neck = (BODY_PIVOT + R @ (NECK_BASE - BODY_PIVOT) + t) - NECK_BASE
+    sg = fk_joints.POS_SIGN
+    return {'body': [a, 0, 0], 'body.pos': list(np.round(t / sg, 3)), 'neck.pos': list(np.round(neck / sg, 3))}
+
+
+def legs_for(a):
+    """The hind thighs counter-turn against the body's pitch so the feet stay under the hips."""
+    return -0.8 * a
 
 
 def P(t, snap=False, **b):
@@ -56,7 +79,8 @@ def sample(L, poses):
 
 
 def clip(L, *poses):
-    return {'animation_length': L, 'bones': sample(L, polish(list(poses), ZERO, L))}
+    # no fk_polish here: its overshoot turns `body` and `body.pos` by themselves while the neck's carried position is not, which tears the neck off the chest
+    return {'animation_length': L, 'bones': sample(L, sorted(poses, key=lambda p: p[0]))}
 
 
 def hold(t0, t1, a, b, amp, step=0.1):
@@ -109,30 +133,39 @@ def sway(t0, t1, period, **amp):
 
 def attacks():
     c = {}
-    # Undertow (2.6 s): it rears up with the jaw opening and the arms flung out (0-0.85 s), holds a beat with a tremble, DRIVES its head into the ground at 1.0 s
-    # (the whirlpool opens), grinds the snout round in a circle while the body bows over it (1.0-1.5 s), then heaves the head up at 1.5 s as the geyser bursts and roars.
-    # legs (a leg bone: +x kicks it back, -x swings it forward; a shin (llowerfoot/rlowerleg): +x folds the foot back; an arm: -x forward, +x back)
-    legs_crouch = dict(left_leg=[-42, 0, -10], right_leg=[-42, 0, 10], llowerfoot=52, rlowerleg=52, lfoot=-22, rfoot=-22)
-    legs_drive = dict(left_leg=[26, 0, -6], right_leg=[26, 0, 6], llowerfoot=-14, rlowerleg=-14, lfoot=14, rfoot=14)
-    up = dict(upperbody=-36, neck=-30, upperneck=-26, head=-34, lowerjaw=30, left_arm=[-44, 0, -32], right_arm=[-44, 0, 32], llowerarm=-24, rlowerarm=-24, lowerbody_pos=[0, -6, 0], lowerbody=8,
-              tail=8, tail2=9, tail3=9, tail4=8, **legs_crouch)
-    down = dict(upperbody=26, neck=22, upperneck=20, head=28, lowerjaw=6, left_arm=[-24, 0, -16], right_arm=[-24, 0, 16], llowerarm=-14, rlowerarm=-14, lowerbody_pos=[0, -4, 0], lowerbody=-12,
-                tail=-8, tail2=-9, tail3=-8, tail4=-6, **legs_drive)
-    heave = dict(upperbody=-14, neck=-12, upperneck=-12, head=-20, lowerjaw=34, left_arm=[-34, 0, -26], right_arm=[-34, 0, 26], llowerarm=-16, rlowerarm=-16, lowerbody_pos=[0, -2, 0], lowerbody=2,
-                 tail=4, tail2=5, tail3=5, left_leg=-30, right_leg=-30, llowerfoot=36, rlowerleg=36, lfoot=-14, rfoot=-14)
+    # Undertow (2.6 s): it rears up (the whole body pitches about the hind feet, chest rising, jaw opening, arms flung out; 0-0.85 s), holds a beat with a tremble, DRIVES its
+    # head into the ground at 1.0 s (the whirlpool opens), grinds the snout round while the hind legs shuffle the body round the pit and the tail sweeps (1.0-1.5 s), then heaves up
+    # at 1.5 s as the geyser bursts and roars. Body parts never turn against each other (bodyp): the neck chain is absolute (it hangs off the root), everything else rides the body.
+    def P2(t, snap, a, dy=0, **k):
+        d = dict(bodyp(a, dy))
+        for kk, v in k.items():
+            d[kk] = v
+        # the hind legs counter-turn against the pitch; the caller's left_leg / right_leg are extra on top of that
+        for leg in ('left_leg', 'right_leg'):
+            ex = d.get(leg, 0)
+            ex = ex if isinstance(ex, (list, tuple)) else [ex, 0, 0]
+            d[leg] = [legs_for(a) + ex[0], ex[1], ex[2]]
+        return P(t, snap, **d)
+
+    crouch = dict(left_leg=[-24, 0, -8], right_leg=[-24, 0, 8], llowerfoot=40, rlowerleg=40, lfoot=-18, rfoot=-18)
+    drive = dict(left_leg=[16, 0, -5], right_leg=[16, 0, 5], llowerfoot=-10, rlowerleg=-10, lfoot=10, rfoot=10)
+    up = dict(neck=-34, upperneck=-24, head=-27, lowerjaw=30, left_arm=[-40, 0, -30], right_arm=[-40, 0, 30], llowerarm=-24, rlowerarm=-24, tail=8, tail2=9, tail3=9, tail4=8, **crouch)
+    down = dict(neck=24, upperneck=20, head=22, lowerjaw=6, left_arm=[-26, 0, -16], right_arm=[-26, 0, 16], llowerarm=-14, rlowerarm=-14, tail=-8, tail2=-9, tail3=-8, tail4=-6, **drive)
+    heave = dict(neck=-16, upperneck=-12, head=-15, lowerjaw=30, left_arm=[-34, 0, -26], right_arm=[-34, 0, 26], llowerarm=-16, rlowerarm=-16, tail=4, tail2=5, tail3=5,
+                 left_leg=[-18, 0, 0], right_leg=[-18, 0, 0], llowerfoot=26, rlowerleg=26, lfoot=-10, rfoot=-10)
     c['g_undertow'] = clip(2.6,
-                           P(0.3, upperbody=-8, lowerbody_pos=[0, -2, 0], head=-8, lowerjaw=8, tail=3, left_leg=-16, right_leg=-16, llowerfoot=20, rlowerleg=20, left_arm=[-14, 0, -8], right_arm=[-14, 0, 8]),
-                           P(0.85, **up),
-                           *hold(0.88, 0.98, up, up, dict(head=2.4, upperbody=1.4, lowerjaw=2, left_arm=[2, 0, 0], right_arm=[2, 0, 0], left_leg=3, right_leg=-3)),
-                           P(1.0, True, **down),
-                           # the grind: the hips twist and the tail sweeps round while the hind legs shuffle the body round the pit (left and right out of step)
-                           *sweep(1.1, 1.5, 'head', 1.5, 16, x0=28),
-                           *sway(1.05, 1.55, 0.5, lowerbody=[3, 10, 0], tail=8, tail2=10, tail3=12, tail4=14, tail5=14),
-                           *hold(1.05, 1.5, dict(left_leg=26, right_leg=-18, llowerfoot=-10, rlowerleg=30), dict(left_leg=-18, right_leg=26, llowerfoot=30, rlowerleg=-10), dict(lfoot=6, rfoot=6), step=0.15),
-                           P(1.55, True, **heave),
-                           *hold(1.6, 2.0, dict(upperbody=-14, neck=-12, head=-20, lowerjaw=34, left_leg=-30, right_leg=-30), dict(upperbody=-9, neck=-8, head=-12, lowerjaw=30, left_leg=-12, right_leg=-12), dict(head=2, lowerjaw=3, upperbody=1)),
-                           *sway(1.6, 2.25, 0.8, lowerbody=[0, 3, 0], tail=5, tail2=7, tail3=8, tail4=9),
-                           P(2.3, upperbody=-2, neck=-2, head=-3, lowerjaw=6, lowerbody_pos=[0, 0, 0], lowerbody=0, left_arm=[-8, 0, -6], right_arm=[-8, 0, 6], llowerarm=0, rlowerarm=0,
+                           P2(0.3, False, -6, -1, neck=-8, head=-8, lowerjaw=8, tail=3, left_leg=[-10, 0, 0], right_leg=[-10, 0, 0], llowerfoot=14, rlowerleg=14, left_arm=[-12, 0, -8], right_arm=[-12, 0, 8]),
+                           P2(0.85, False, -24, -3, **up),
+                           *[P2(t, False, -24 + (1.2 if i % 2 else -1.2), -3, **dict(up, head=-27 + (2.0 if i % 2 else -2.0))) for i, t in enumerate((0.88, 0.93, 0.98))],
+                           P2(1.0, True, 18, -2, **down),
+                           # the grind: the head circles, the hind legs shuffle in turn, the hips twist and the tail sweeps round the pit (eased in and out)
+                           *sweep(1.1, 1.5, 'head', 1.5, 8, x0=22),
+                           *sway(1.05, 1.55, 0.5, tail=8, tail2=10, tail3=12, tail4=14, tail5=14),
+                           *hold(1.05, 1.5, dict(left_leg=[22, 0, 0], right_leg=[-16, 0, 0], llowerfoot=-8, rlowerleg=26), dict(left_leg=[-16, 0, 0], right_leg=[22, 0, 0], llowerfoot=26, rlowerleg=-8), dict(lfoot=5, rfoot=5), step=0.15),
+                           P2(1.55, True, -12, -2, **heave),
+                           *hold(1.6, 2.0, dict(neck=-16, upperneck=-12, head=-15, lowerjaw=30), dict(neck=-9, upperneck=-8, head=-10, lowerjaw=28), dict(head=2, lowerjaw=3)),
+                           *sway(1.6, 2.25, 0.8, tail=5, tail2=7, tail3=8, tail4=9),
+                           P(2.3, neck=-2, upperneck=-2, head=-3, lowerjaw=6, **{'body': [0, 0, 0], 'body.pos': [0, 0, 0], 'neck.pos': [0, 0, 0]}, left_arm=[-8, 0, -6], right_arm=[-8, 0, 6], llowerarm=0, rlowerarm=0,
                              left_leg=0, right_leg=0, llowerfoot=0, rlowerleg=0, lfoot=0, rfoot=0, tail=0, tail2=0, tail3=0, tail4=0, tail5=0))
     HITS['g_undertow'] = (1.0, 1.55)
     return c
