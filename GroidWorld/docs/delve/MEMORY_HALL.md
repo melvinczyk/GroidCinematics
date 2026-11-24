@@ -343,3 +343,19 @@ The mods' own rooms that had been used as cut, rebuilt by hand (same method; vie
 - **The Cruncher**: the Creaking Heart (`creaking/boss_room`, 28x19x28, closed): the hollow of a pale oak, a bark dome over a round chamber, a floor of stump rings with pale stone patches, the heart (a mound of rotten pale logs crowned with amber) in the north, amber-in-wood veins running out over the floor and up the wall, stripped-wood ribs, four root buttresses, hanging flowers and glow mushrooms. The Creaking Forest's own blocks (`ck_*`; the veins use `ck_amber_in_wood`, not `ck_creaking_nerves`, whose `facing` rules are unknown). No gate: sealed, the player starts inside. `memory_creaking_heart.py`.
 - **The Exo Mechs** (world memory): the plain stays flat (the owner's call, 2026-11-20), but `WorldArena.begin` now places `memory/arena/exo_assembly` (95x28x95, `memory_exo_assembly.py`) on the steel plain: four assembly cradles at the diagonals (hazard-banded pads, four gantry towers each joined by a crane beam, chains and red lamps, an empty cradle bed) and the relay pylon north of the middle, all outside the yellow ring and clear of the mechs' spot and the player's start. Cleared with the arena (`WorldArena.clear` empties the whole box).
 - **The Devourer of Gods**: left bare on purpose: its grass plain is the owner's superflat call and nothing in its lore asks for a set piece.
+
+## Legends' own arenas: Herobrine, Null, Notch (2026-11-24, 0.374.0)
+The trial stays (owner's call): `LegendArena.begin` places `structures/memory/arena/legend_<id>.nbt` when it exists (`buildOwn`: 63x32x63, floor 6 up, only that
+legend's statue), else the Monument. Every one keeps the ring the trial needs (`tools/hand_builds/legend_ring.py`: a flat open floor of radius 20 with nothing
+over it to 16 up, the alcove on the legend's angle with the plinth at radius 25, the way in on the south spoke); the Domain still reshapes the floor.
+- **Herobrine**: the Hollowed World (`memory_legend_herobrine.py`): a dead overworld clearing at night in a bowl of stone cliffs, two-high tunnels bored straight
+  into them with torches at their ends, leafless trees, a cave mouth in the east with his statue on mossy cobble and redstone torches, a gap and path in the south.
+- **Null**: the Server Room (`memory_legend_null.py`): a square black hall under light strips, a raised floor of grey panels, dead and lit screens and
+  missing-texture panels on the walls, racks with lit and dead lamps in all four corners, cable chains and trays, the core bay in the south-west (obsidian
+  plinth before a wall of missing texture), a hazard-striped blast door in the south.
+- **Notch**: the Gilded Throne (`memory_legend_notch.py`): a round quartz hall open at its middle, two gold rings in the floor, a colonnade of twelve quartz
+  pillars with gold capitals under an ambulatory roof, windows of white and yellow glass, the throne bay in the north (two-step plinth, the throne's back with a
+  gold sun, banners), an arched gate in the south.
+Checked in game with `-Pautoshot=duelnew -Pduelnew=Herobrine,Null,Notch` (the dev fight path): each arena placed, the statue stirs, the legend steps out
+and targets the player, the Domain reshapes the ring. Null's later frames show the player elsewhere (his own deletion move, not checked further). Entity 303,
+Naeus and BlackBone still use the Monument.

@@ -103,7 +103,7 @@ public final class LegendArena {
     /** Builds the Monument with its floor at {@code center} and starts {@code legend}'s trial for {@code player}. The legend steps out about three seconds later. */
     public static Fight begin(ServerLevel level, BlockPos center, Legend legend, ServerPlayer player) {
         hook();
-        build(level, center);
+        if (!buildOwn(level, center, legend)) build(level, center);
         Fight f = new Fight(level, center, legend, player);
         for (MonumentStatueEntity s : level.getEntitiesOfClass(MonumentStatueEntity.class, new AABB(center).inflate(HALF + 2, 20, HALF + 2), s -> s.legend() == legend))
             f.statue = s.getUUID();
@@ -270,6 +270,27 @@ public final class LegendArena {
     }
 
     // ---- the Monument (the original's MonumentPiece, placed at once instead of chunk by chunk) ----------------------------------------------------
+
+    /** A legend's own arena ({@code structures/memory/arena/legend_<id>.nbt}, 63 across, its floor {@link #OWN_FLOOR} up from its foot): the same ring of 20 round the middle
+     *  that the trial's leash, seal and Domain need, the legend's statue on its plinth in its alcove (at {@link MonumentLayout#pedestal}). Built by hand
+     *  ({@code tools/hand_builds/memory_legend_*.py}). */
+    public static final int OWN_FLOOR = 6;
+
+    /** Places {@code legend}'s own arena with its floor at {@code center} and only that legend's statue; false when it has none (the Monument serves). */
+    static boolean buildOwn(ServerLevel level, BlockPos center, Legend legend) {
+        var t = level.getStructureManager().get(com.groid.cinematics.GroidCinematics.id("memory/arena/legend_" + legend.id()));
+        if (t.isEmpty() || !legend.hasAlcove()) return false;
+        BlockPos at = center.offset(-HALF, -OWN_FLOOR, -HALF);
+        t.get().placeInWorld(level, at, at, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(), level.random, 2);
+        Vec3 pos = MonumentLayout.statuePos(center, legend);
+        MonumentStatueEntity statue = LbEntities.MONUMENT_STATUE.get().create(level);
+        if (statue != null) {
+            statue.setup(legend, center);
+            statue.moveTo(pos.x, pos.y, pos.z, MonumentLayout.yawToward(center, pos), 0.0F);
+            level.addFreshEntity(statue);
+        }
+        return true;
+    }
 
     /** Places the Monument with its floor at {@code center}: on a memory plot (empty sky) the foundation is its own, and so are its six statues. */
     public static void build(ServerLevel level, BlockPos center) {

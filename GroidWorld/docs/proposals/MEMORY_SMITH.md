@@ -23,7 +23,7 @@ The smith's screen has two tabs, **Wares** and **Forge** (`SmithShop.open(p, tab
   the Hall's own ladder: win with a higher orb to forge higher. Players with old wins get the ceiling back on their next win.
 - Checked in game 2026-11-24: Wares and Forge tabs, tiles, prices, balance, ceiling line (dev command `/groid memory smith forge`). Buying work needs Apotheosis (the dev client has none: the forge would refuse plain gear with "He cannot work that"): check it in the pack.
 
-## 0.373.0: the Sockets tab
+## 0.374.0: the Sockets tab
 The second tab is **Sockets** (`SmithScreen`, `SmithShop.sockets`): raise one tiered socket (`affix_data.tiered_socket_tiers`, the Fallen fork's) a tier for Ashes.
 - **Which gear**: only pieces of Apotheosis rarity **Artifact or better** (`SmithShop.cap`, matched on the path of `affix_data.rarity`). Each rarity has a highest
   socket tier: **Artifact up to Rare, Heirloom up to Mythic, Esoteric up to Ancient** (Fabled, above Esoteric, also Ancient). Lower gear is not listed; the server
