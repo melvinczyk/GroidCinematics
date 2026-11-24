@@ -17822,7 +17822,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-1069	head
+1070	head
 2	head_
 30	head_anchor
 1	head_bite

@@ -500,6 +500,12 @@ public final class BeastParts {
         return null;
     }
 
+    /** The box of the part named {@code name} where it is posed now, or null. */
+    public net.minecraft.world.phys.AABB box(String name) {
+        for (BeastPart p : this.parts) if (p.spec.name().equals(name)) return p.getBoundingBox();
+        return null;
+    }
+
     int index(Spec s) {
         for (int i = 0; i < this.parts.length; i++) if (this.parts[i].spec == s) return i;
         return -1;
