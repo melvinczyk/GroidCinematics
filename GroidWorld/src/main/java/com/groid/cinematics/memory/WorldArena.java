@@ -40,7 +40,19 @@ final class WorldArena {
             if (i < 81) chunk(mem, o, cp, style);
             else JOBS.add(() -> chunk(mem, o, cp, style));
         }
+        if (style.equals("steel")) assembly(mem, o);
         return new OwnArenas.Placed(box, o, false);
+    }
+
+    /** The Exo Mechs' hand-built pieces (tools/hand_builds/memory_exo_assembly.py): four cradles and the relay pylon, outside the yellow ring. Its middle is the arena's. */
+    private static void assembly(ServerLevel mem, BlockPos o) {
+        var t = mem.getStructureManager().get(new net.minecraft.resources.ResourceLocation("groidcinematics", "memory/arena/exo_assembly"));
+        if (t.isEmpty()) {
+            com.groid.cinematics.GroidCinematics.LOG.warn("[hall] the Exo assembly pieces are missing");
+            return;
+        }
+        BlockPos at = o.offset(-t.get().getSize().getX() / 2, 0, -t.get().getSize().getZ() / 2);
+        t.get().placeInWorld(mem, at, at, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(), mem.random, 2);
     }
 
     /** Clears an arena's box, a chunk a tick. */
