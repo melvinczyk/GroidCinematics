@@ -301,3 +301,11 @@ Rules these brought (owner, the same day):
 - **Stairs face their tall back**: a step's `facing` points up the climb (into the dais); a cornice or arch stair's back is against the wall or jamb it hangs from.
 - `datareload` does not refresh a structure the server already loaded, and the dev client reads resources as they were at launch: restart to test an arena change.
 - Test each with `/groid memory enter artifact trial`, then `/groid memory fight <name>`; end with `/kill` of the boss. Survival mode (the agent's shots leave you in spectator).
+
+## Hand-built boss arenas, batch 2 (2026-11-24)
+Same method and checks as batch 1 (`support.py --boss`, `arena_kit.contain`, `joins`); scripts in `tools/hand_builds/`:
+- **Agony Soul**: the Court of Wails (`agony_court`, 61x34x61, night): a blackstone court of judgement over soul sand; the Scale (soul fire in four basins) where the Agony Soul is held (it never walks), gibbet cages on chains down both walls, the judge's seat between two hooded judges, the Wall of the Waiting (a grid of niches with soul lights and candles), basalt and ribs where the valley broke in.
+- **Deepest Spawn**: the Broken Geode (`deepest_basin`, 67x44x67, closed): a cathedral-sized geode (basalt, calcite, amethyst, clusters growing inward), the spawn's calcite nest ringed by crystal spires as cover (it never walks), the miners' track, cart, lantern and crate at the crack they broke in by.
+- **Draugr Overlord**: the Barrow Hall (`draugr_crypt`, 51x32x75, closed): a chieftain's hall under its mound, dry-stone and wattle walls, rafters and tie beams with lanterns, a funeral longship in the middle (shields, dragon prow, grave goods), burial niches, the seat under horns of bone between two runestones.
+- **Abyssal Warden**: the Listening Hall (`echo_well`, 67x40x67, night): an ancient-city amphitheatre, a round stage with sculk sensors, six tiers of seats, the reinforced-deepslate organ with its pipes, sculk on the seats, a passage through the tiers from the gate.
+`arena_kit.joins` sets every bars/fence connection from its real neighbours (the first gibbet cages were four loose bars).
