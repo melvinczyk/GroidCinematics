@@ -116,6 +116,8 @@ Each beast keeps and grows its own attacks (8 to 12, GEMFED.md). So a finished b
 
 ## 5. Parts, breaks and drops: the code as built (2026-11-23, 0.348.0)
 
+**Calamities (0.353.0):** each has four named signature parts in `beast/CalamityParts` (zone name, item title, the moves it powers). Only they drop; a broken one switches its moves off. To change a calamity's set, edit that table (zone names must match its layout; `/groid beastpart selftest` flags a mismatch).
+
 The economy that hangs on parts is `../ENDGAME.md`; this is how it works for a beast author.
 - **A beast has parts if** its class has a layout in `BeastParts`' static block (`put(Class, geo, anim, scale, specs...)`, a `Spec` = name, zone weak/normal/armored, the share of its health that breaks it, the model's bones) **and** implements `BeastPartsHolder` (a `BeastParts.of(this)` field plus `isMultipartEntity`, `getParts`, `setId`, `isPickable` false). The M3H, Unnamed and Antarchy beasts do; `KotmBeast` does for all 16 KOTM calamities. Part names decide the kind (`Hunt.kind`: head/jaw, wing/fin/blade, tail, front/arm/claw, leg/hind, else body): use them.
 - **Zones follow the clip it plays** (`BeastParts.place`): the M3H and Unnamed `animationprocedure` field at tempo 1.3; a `KotmBeast`'s synced one-shot (`groid$actionClip`) at tempo 1; else its gait.
