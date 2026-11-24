@@ -104,6 +104,10 @@ public final class Hall {
         long leaveAt = -1, start;
         int slot = -1, gone, idle;
         int reserved = -1;                   // the far plot held for the fight at the altar the orb lies on, its chunks forced loaded until the fight takes it
+        boolean built, late;                // the arena and boss are built ahead of the portal; late: a legend's Monument or the Minotaur's bout, begun with the player in
+        @Nullable Vec3 spawn;                // where the player is sent in
+        float spawnYaw;
+        long builtAt;
         boolean awaiting;                   // its summon brings it later (the Devourer's ritual): looked for each tick, up to 20 s
         BlockPos arena;
         @Nullable Ground ground;
@@ -862,6 +866,9 @@ public final class Hall {
 
     /** The orb is gone from the altar (into the bag, or spent by a win): its display off, the journal settled. */
     private static void spend(ServerPlayer p, Visit v) {
+        if (v.built) clear(p.serverLevel(), v, v.staked != null && v.staked.world);   // an arena built ahead for a portal nobody went through: taken down
+        v.built = false;
+        v.late = false;
         release(p.serverLevel(), v);
         boolean had = !v.stake.isEmpty();
         v.stake = ItemStack.EMPTY;
@@ -906,29 +913,151 @@ public final class Hall {
 
     // ---- the fight ----
 
-    /** The fight at {@code s}: the boss as first met, or its Ascended form once beaten. */
+    /** The fight at {@code s}: the player steps through (or the dev command). The arena is built first if the altar had not already, then they are sent in and the duel begins. */
     private static void fight(ServerPlayer p, Visit v, Shrine s) {
+        ServerLevel mem = p.server.getLevel(MemoryRealm.DIM);
+        if (mem == null) {
+            unstake(p, v);
+            return;
+        }
+        if (!v.built && !build(p, v, s)) return;
+        hideStake(mem, v);
+        closePortal(mem, v);                                                      // the boss portal closes behind the one who went through
+        enter(p, mem, v, s);
+    }
+
+    /**
+     * Builds the arena and brings the boss ahead of the player, so the altar's portal opens onto a finished place. Nothing of the player's is touched (no teleport, no duel):
+     * that is {@link #enter}. A legend's Monument and the Minotaur's bout need the player and are begun on entering ({@code late}). False when it could not be built:
+     * what was made is cleared and the orb given back.
+     */
+    private static boolean build(ServerPlayer p, Visit v, Shrine s) {
         ServerLevel mem = p.server.getLevel(MemoryRealm.DIM);
         int slot = v.reserved >= 0 ? v.reserved : Plots.takeFar();
         v.reserved = -1;
         if (mem == null || slot < 0) {
             unstake(p, v);
-            return;
+            return false;
         }
         boolean asc = Records.of(p.server, p.getUUID(), s.boss).wins > 0;
         v.pays = !asc || Records.of(p.server, p.getUUID(), ascended(s.boss)).wins == 0;
-        hideStake(mem, v);
-        closePortal(mem, v);                                                      // the boss portal closes behind the one who went through
         BlockPos o = Plots.origin(slot);
         boolean world = s.world;
         v.ascended = asc;
         v.slot = slot;
         v.arena = o;
         v.ground = s.ground;
-        LivingEntity boss;
-        if (s.legend != null) {                                                   // a legend's Monument: built, the trial begun; the legend steps out in ~3 s (tick)
-            var legend = com.groid.cinematics.added.legend.arena.LegendArena.legend(s.legend);
-            if (legend != null) {
+        v.boss = null;
+        v.awaiting = false;
+        v.late = false;
+        v.spawn = null;
+        if (s.legend != null && com.groid.cinematics.added.legend.arena.LegendArena.legend(s.legend) != null || s.own != null && s.own.kind().equals("minotaur")) {
+            v.late = true;                                                        // begun with the player in it
+            v.built = true;
+            v.builtAt = clock;
+            return true;
+        }
+        LivingEntity boss = null;
+        if (s.own != null) {                                                      // its own mod's arena, built whole
+            Own a = s.own;
+            OwnArenas.Placed pl = a.kind().equals("tree") ? OwnArenas.tree(mem, o) : a.kind().equals("overworld") ? WorldArena.begin(mem, o, a.style())
+                    : OwnArenas.structure(mem, a.id(), o, a.marker(), a.local());
+            LivingEntity anchor = pl == null || a.anchor() == null ? null : OwnArenas.anchor(mem, pl.box(), a.anchor());
+            if (pl == null) {
+                GroidCinematics.LOG.warn("[hall] {}'s arena {} could not be placed", s.name, a.id());
+                clear(mem, v, false);
+                unstake(p, v);
+                return false;
+            }
+            v.ownBox = pl.box();
+            if (!a.kind().equals("overworld")) sealBox(mem, pl.box());                  // a mod's own structure is open at its joins: the box's six faces barrier
+            if (a.id() != null && a.id().getPath().equals("cinder/lothric_castle")) com.groid.cinematics.added.soulslike.cinder.CinderArenas.summonLothric(mem, pl.center());   // its door marker never ships: no player would wake him
+            v.arena = pl.center();
+            int h = pl.box().maxY() - pl.box().minY();
+            if (anchor != null) {                                                  // the fight is where the structure's own boss stands
+                BlockPos at = OwnArenas.ground(mem, anchor.blockPosition());
+                v.arena = at;
+                float yaw = anchor.getYRot();
+                double fx = -Math.sin(Math.toRadians(yaw)), fz = Math.cos(Math.toRadians(yaw));
+                BlockPos start = OwnArenas.stand(mem, at, fx * Math.abs(a.pz()), fz * Math.abs(a.pz()));
+                v.spawn = new Vec3(start.getX() + 0.5, start.getY(), start.getZ() + 0.5);
+                v.spawnYaw = yaw + 180f;
+                if (a.ownBoss()) {
+                    boss = anchor;
+                    boss.addTag(MemoryRealm.TAG);
+                    if (boss instanceof Mob m) m.setPersistenceRequired();
+                } else {
+                    anchor.discard();
+                    boss = summon(mem, s, at);
+                }
+            } else {
+                BlockPos start = pl.marked() ? OwnArenas.stand(mem, pl.center(), a.px(), a.pz())
+                        : floor(mem, new BlockPos(pl.center().getX() + a.px(), pl.box().minY(), pl.center().getZ() + a.pz()), h);
+                GroidCinematics.LOG.info("[hall] {}'s arena: box {}, centre {} (marked {}), start {}", s.name, pl.box(), pl.center(), pl.marked(), start);
+                v.spawn = new Vec3(start.getX() + 0.5, start.getY(), start.getZ() + 0.5);
+                v.spawnYaw = a.pz() > 0 ? 180f : 0f;
+                boss = a.ownBoss() ? null : summon(mem, s, floor(mem, new BlockPos(pl.center().getX() + a.bx(), pl.box().minY(), pl.center().getZ() + a.bz()), h));
+            }
+            v.awaiting = boss == null && (a.ownBoss() || !s.summon.isEmpty());      // the arena's own script (or a slow summon) brings it: awaited
+        } else if (s.ground != null) {                                            // the boss's own arena
+            BlockPos c = o.offset(-s.ground.size().getX() / 2, 0, -s.ground.size().getZ() / 2);
+            v.arena = c;
+            placeGround(mem, c, s.ground);
+            BlockPos start = floor(mem, c.offset(s.ground.px(), 0, s.ground.pz()), s.ground.size().getY());
+            v.spawn = new Vec3(start.getX() + 0.5, start.getY(), start.getZ() + 0.5);
+            v.spawnYaw = 180f;
+            boss = s.ground.bossInside() ? found(mem, s, new AABB(c, c.offset(s.ground.size()))) : null;
+            if (boss == null) boss = summon(mem, s, floor(mem, c.offset(s.ground.bx(), 0, s.ground.bz()), s.ground.size().getY()));
+            v.awaiting = boss == null;                                            // a summon that takes its time, or a boss not yet seen in its fresh chunk: awaited
+        } else {                                                                  // no arena of its own yet (docs/proposals/MEMORY_ARENAS.md): the plain disc, said so
+            GroidCinematics.LOG.info("[hall] {} has no arena yet: fought on the plain {}", s.name, world ? "platform" : "disc");
+            if (world) platform(mem, o, Blocks.DEEPSLATE_TILES.defaultBlockState());
+            else Arena.build(mem, o, s.terrain);
+            v.spawn = new Vec3(o.getX() + 0.5, o.getY() + 1, o.getZ() + (world ? 20 : Arena.R - 4) + 0.5);
+            v.spawnYaw = 180f;
+            boss = summon(mem, s, o.offset(0, 1, world ? -20 : -8));
+        }
+        if (boss == null && !v.awaiting) {
+            GroidCinematics.LOG.warn("[hall] {} could not be summoned; the orb is given back", s.boss);
+            clear(mem, v, world);
+            unstake(p, v);
+            return false;
+        }
+        v.boss = boss == null ? null : boss.getUUID();
+        v.built = true;
+        v.builtAt = clock;
+        return true;
+    }
+
+    /** The boss built ahead (or still on its way, or one the arena's own script brings once the player is in) is there: the portal may open. */
+    private static boolean wayReady(ServerLevel mem, Visit v) {
+        if (v.late || v.boss != null) return true;
+        LivingEntity b = v.staked == null ? null : seek(mem, v, v.staked);
+        if (b != null) {
+            v.boss = b.getUUID();
+            v.awaiting = false;
+            return true;
+        }
+        return clock - v.builtAt > 200;                                           // one that comes only when the player does: the portal opens after 10 s and the entry awaits it
+    }
+
+    /** Looks for a boss still on its way (a slow summon, an arena's own script) in the arena of {@code v}. */
+    @Nullable
+    private static LivingEntity seek(ServerLevel mem, Visit v, Shrine s) {
+        return v.ownBox != null ? found(mem, s, AABB.of(v.ownBox).inflate(s.world ? 160 : 24)) : v.arena == null ? null
+                : found(mem, s, new AABB(v.ground == null ? v.arena : v.arena.offset(v.ground.size().getX() / 2, 0, v.ground.size().getZ() / 2)).inflate(s.world ? 256 : 160));   // the Devourer comes down out of a sky rip far off
+    }
+
+    /** The player goes in: sent to the arena built for them (or the legend's Monument and the Minotaur's bout begun now), the duel begun, the record's tries counted. */
+    private static void enter(ServerPlayer p, ServerLevel mem, Visit v, Shrine s) {
+        boolean asc = v.ascended, world = s.world;
+        BlockPos o = Plots.origin(v.slot);
+        v.built = false;
+        LivingEntity boss = null;
+        if (v.late) {
+            v.late = false;
+            if (s.legend != null) {                                               // a legend's Monument: built, the trial begun; the legend steps out in ~3 s (tick)
+                var legend = com.groid.cinematics.added.legend.arena.LegendArena.legend(s.legend);
                 v.legend = com.groid.cinematics.added.legend.arena.LegendArena.begin(mem, o, legend, p);
                 Vec3 at = v.legend.start();
                 p.teleportTo(mem, at.x, at.y, at.z, 0f, 0f);
@@ -941,96 +1070,37 @@ public final class Hall {
                 announce(p, mem, s, asc);
                 return;
             }
+            if (!com.groid.cinematics.memory.delve.MinotaurBout.begin(mem, p)) {
+                clear(mem, v, false);
+                unstake(p, v);
+                return;
+            }
+            v.minotaur = true;
+            boss = com.groid.cinematics.memory.delve.MinotaurBout.wake(mem, p);
+            if (boss != null) {
+                boss.addTag(MemoryRealm.TAG);
+                if (boss instanceof Mob m) m.setPersistenceRequired();
+            }
+            v.awaiting = boss == null && (s.own.ownBoss() || !s.summon.isEmpty());
+        } else {
+            if (v.boss != null && mem.getEntity(v.boss) instanceof LivingEntity le && le.isAlive()) boss = le;
+            if (boss == null && !v.awaiting) {                                    // it fell, or went, while the portal stood
+                GroidCinematics.LOG.warn("[hall] {} is gone from its arena; the orb is given back", s.boss);
+                clear(mem, v, world);
+                unstake(p, v);
+                return;
+            }
+            p.teleportTo(mem, v.spawn.x, v.spawn.y, v.spawn.z, v.spawnYaw, 0f);
         }
-        if (s.own != null) {                                                      // its own mod's arena, built whole
-            Own a = s.own;
-            if (a.kind().equals("minotaur")) {
-                if (!com.groid.cinematics.memory.delve.MinotaurBout.begin(mem, p)) {
-                    clear(mem, v, false);
-                    unstake(p, v);
-                    return;
-                }
-                v.minotaur = true;
-                boss = com.groid.cinematics.memory.delve.MinotaurBout.wake(mem, p);
-                if (boss != null) {
-                    boss.addTag(MemoryRealm.TAG);
-                    if (boss instanceof Mob m) m.setPersistenceRequired();
-                }
-            } else {
-                OwnArenas.Placed pl = a.kind().equals("tree") ? OwnArenas.tree(mem, o) : a.kind().equals("overworld") ? WorldArena.begin(mem, o, a.style())
-                        : OwnArenas.structure(mem, a.id(), o, a.marker(), a.local());
-                LivingEntity anchor = pl == null || a.anchor() == null ? null : OwnArenas.anchor(mem, pl.box(), a.anchor());
-                if (pl == null) {
-                    GroidCinematics.LOG.warn("[hall] {}'s arena {} could not be placed", s.name, a.id());
-                    clear(mem, v, false);
-                    unstake(p, v);
-                    toFlame(p, mem);
-                    return;
-                }
-                v.ownBox = pl.box();
-                if (!a.kind().equals("overworld")) sealBox(mem, pl.box());                  // a mod's own structure is open at its joins: the box's six faces barrier
-                if (a.id() != null && a.id().getPath().equals("cinder/lothric_castle")) com.groid.cinematics.added.soulslike.cinder.CinderArenas.summonLothric(mem, pl.center());   // its door marker never ships: no player would wake him
-                v.arena = pl.center();
-                int h = pl.box().maxY() - pl.box().minY();
-                if (anchor != null) {                                              // the fight is where the structure's own boss stands
-                    BlockPos at = OwnArenas.ground(mem, anchor.blockPosition());
-                    v.arena = at;
-                    float yaw = anchor.getYRot();
-                    double fx = -Math.sin(Math.toRadians(yaw)), fz = Math.cos(Math.toRadians(yaw));
-                    BlockPos start = OwnArenas.stand(mem, at, fx * Math.abs(a.pz()), fz * Math.abs(a.pz()));
-                    p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, yaw + 180f, 0f);
-                    if (a.ownBoss()) {
-                        boss = anchor;
-                        boss.addTag(MemoryRealm.TAG);
-                        if (boss instanceof Mob m) m.setPersistenceRequired();
-                    } else {
-                        anchor.discard();
-                        boss = summon(mem, s, at);
-                    }
-                } else {
-                    BlockPos start = pl.marked() ? OwnArenas.stand(mem, pl.center(), a.px(), a.pz())
-                            : floor(mem, new BlockPos(pl.center().getX() + a.px(), pl.box().minY(), pl.center().getZ() + a.pz()), h);
-                    GroidCinematics.LOG.info("[hall] {}'s arena: box {}, centre {} (marked {}), start {}", s.name, pl.box(), pl.center(), pl.marked(), start);
-                    p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, a.pz() > 0 ? 180f : 0f, 0f);
-                    boss = a.ownBoss() ? null : summon(mem, s, floor(mem, new BlockPos(pl.center().getX() + a.bx(), pl.box().minY(), pl.center().getZ() + a.bz()), h));
-                }
-            }
-            if (boss == null && (a.ownBoss() || !s.summon.isEmpty())) {           // the arena's own script (or a slow summon) brings it: awaited
-                v.fighting = s;
-                v.boss = null;
-                v.awaiting = true;
-                v.start = p.server.overworld().getGameTime();
-                v.gone = 0;
-                Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss).tries++;
-                Records.changed(p.server);
-                announce(p, mem, s, asc);
-                return;
-            }
-        } else if (s.ground != null) {                                            // the boss's own arena
-            BlockPos c = o.offset(-s.ground.size().getX() / 2, 0, -s.ground.size().getZ() / 2);
-            v.arena = c;
-            placeGround(mem, c, s.ground);
-            BlockPos start = floor(mem, c.offset(s.ground.px(), 0, s.ground.pz()), s.ground.size().getY());
-            p.teleportTo(mem, start.getX() + 0.5, start.getY(), start.getZ() + 0.5, 180f, 0f);
-            boss = s.ground.bossInside() ? found(mem, s, new AABB(c, c.offset(s.ground.size()))) : null;
-            if (boss == null) boss = summon(mem, s, floor(mem, c.offset(s.ground.bx(), 0, s.ground.bz()), s.ground.size().getY()));
-            if (boss == null) {                                                   // a summon that takes its time, or a boss not yet seen in its fresh chunk: awaited
-                v.fighting = s;
-                v.boss = null;
-                v.awaiting = true;
-                v.start = p.server.overworld().getGameTime();
-                v.gone = 0;
-                Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss).tries++;
-                Records.changed(p.server);
-                announce(p, mem, s, asc);
-                return;
-            }
-        } else {                                                                  // no arena of its own yet (docs/proposals/MEMORY_ARENAS.md): the plain disc, said so
-            GroidCinematics.LOG.info("[hall] {} has no arena yet: fought on the plain {}", s.name, world ? "platform" : "disc");
-            if (world) platform(mem, o, Blocks.DEEPSLATE_TILES.defaultBlockState());
-            else Arena.build(mem, o, s.terrain);
-            p.teleportTo(mem, o.getX() + 0.5, o.getY() + 1, o.getZ() + (world ? 20 : Arena.R - 4) + 0.5, 180f, 0f);
-            boss = summon(mem, s, o.offset(0, 1, world ? -20 : -8));
+        if (boss == null && v.awaiting) {                                         // the arena's own script (or a slow summon) brings it: awaited
+            v.fighting = s;
+            v.boss = null;
+            v.start = p.server.overworld().getGameTime();
+            v.gone = 0;
+            Records.of(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss).tries++;
+            Records.changed(p.server);
+            announce(p, mem, s, asc);
+            return;
         }
         if (boss == null) {
             GroidCinematics.LOG.warn("[hall] {} could not be summoned; the orb is given back", s.boss);
@@ -1039,6 +1109,7 @@ public final class Hall {
             toFlame(p, mem);
             return;
         }
+        v.awaiting = false;
         v.fighting = s;
         v.boss = boss.getUUID();
         v.start = p.server.overworld().getGameTime();
@@ -1338,8 +1409,7 @@ public final class Hall {
             ServerPlayer p = server.getPlayerList().getPlayer(v.player);
             if (p == null || mem == null) continue;
             if (v.fighting != null && v.boss == null && v.awaiting) {           // a summon still on its way
-                LivingEntity b = v.ownBox != null ? found(mem, v.fighting, AABB.of(v.ownBox).inflate(v.fighting.world ? 160 : 24)) : v.arena == null ? null
-                        : found(mem, v.fighting, new AABB(v.ground == null ? v.arena : v.arena.offset(v.ground.size().getX() / 2, 0, v.ground.size().getZ() / 2)).inflate(v.fighting.world ? 256 : 160));   // the Devourer comes down out of a sky rip far off
+                LivingEntity b = seek(mem, v, v.fighting);
                 if (b != null) {
                     v.awaiting = false;
                     v.boss = b.getUUID();
@@ -1393,7 +1463,11 @@ public final class Hall {
                 } else if (pt != null) {
                     if (pt.inside(p)) fight(p, v, v.staked);
                 } else if (!portalEnabled && onAltar(p, v.staked) && ready(mem, v)) fight(p, v, v.staked);   // portals shut (dev): the old step onto the altar
-                else if (portalEnabled && ready(mem, v) && structureReady(mem, v.staked)) openBossPortal(p, v);
+                else if (portalEnabled && v.built) {                                // the arena and boss stand ready: the portal opens onto them
+                    if (wayReady(mem, v)) openBossPortal(p, v);
+                } else if (portalEnabled && ready(mem, v) && structureReady(mem, v.staked)) {
+                    if (!build(p, v, v.staked)) hint(p, Component.literal("The way would not form. Your orb is kept.").withStyle(ChatFormatting.RED));
+                }
                 else if (clock % 40 == 0) hint(p, Component.literal("The way to " + v.staked.name + " is forming...").withStyle(ChatFormatting.GRAY));
             } else if (clock % 10 == 0) {
                 altarStates(p, mem);
