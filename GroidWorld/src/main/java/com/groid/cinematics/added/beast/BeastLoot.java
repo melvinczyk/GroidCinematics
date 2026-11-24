@@ -112,6 +112,7 @@ public final class BeastLoot {
                 .then(net.minecraft.commands.Commands.literal("hit").then(net.minecraft.commands.Commands.argument("part", com.mojang.brigadier.arguments.StringArgumentType.word())
                         .then(net.minecraft.commands.Commands.argument("amount", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(1)).executes(c -> hit(c.getSource(),
                                 c.getArgument("part", String.class), c.getArgument("amount", Float.class))))))
+                .then(net.minecraft.commands.Commands.literal("boxwound").executes(c -> boxWound(c.getSource())))
                 .then(net.minecraft.commands.Commands.literal("selftest").executes(c -> selftest(c.getSource())))
                 .then(net.minecraft.commands.Commands.literal("break").then(arg.executes(c -> run(c.getSource(), c.getArgument("part", String.class))))));
     }
@@ -147,6 +148,27 @@ public final class BeastLoot {
             m.discard();
         }
         p.getInventory().clearContent();
+        return 1;
+    }
+
+    /** Dev: wound every box of the nearest Kraken, Gumborah, King or Queen (64 blocks) past its pool; says its speed and the cut on its blows. */
+    private static int boxWound(net.minecraft.commands.CommandSourceStack src) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        Mob best = null;
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(64),
+                x -> x instanceof com.groid.cinematics.added.antarchy.entity.kraken.KrakenEntity || x instanceof com.groid.cinematics.added.kotm.gumborah.KingGumborahEntity))
+            if (best == null || m.distanceToSqr(p) < best.distanceToSqr(p)) best = m;
+        if (best == null) {
+            src.sendFailure(Component.literal("[boxwound] no Kraken or Gumborah within 64"));
+            return 0;
+        }
+        double before = best.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        int n = woundAll(best, p);
+        MultipartWounds w = best instanceof com.groid.cinematics.added.antarchy.entity.kraken.KrakenEntity k ? k.groid$wounds()
+                : ((com.groid.cinematics.added.kotm.gumborah.KingGumborahEntity) best).groid$wounds();
+        Mob b = best;
+        src.sendSuccess(() -> Component.literal("[boxwound] broke " + n + " speed " + before + " (applies next tick) blowCut " + w.blowCut()), false);
+        GroidCinematics.LOG.info("[boxwound] {} broke={} speedBefore={} blowCut={}", b.getType().getDescriptionId(), n, before, w.blowCut());
         return 1;
     }
 
