@@ -86,7 +86,7 @@ public class PickScreen extends Screen {
             }
             case "shop" -> {
                 int cols = Math.max(1, Math.min(PER_ROW, n)), rows = (n + PER_ROW - 1) / PER_ROW;
-                W = Math.max(200, cols * TILE_W + (cols - 1) * 4 + 12);
+                W = Math.max(236, cols * TILE_W + (cols - 1) * 4 + 12);
                 H = 24 + rows * (TILE_H + 4) + 22;
             }
             default -> {
@@ -135,7 +135,7 @@ public class PickScreen extends Screen {
     private void take(int i) {
         if (!ready()) return;
         if (i >= 0 && look.equals("shop")) {                                                          // a buy: the server sends the shop again with the new balance
-            if (m.wallet() < m.cards().get(i).tier()) {
+            if (m.wallet() < m.cards().get(i).tier() || !m.cards().get(i).note().isEmpty()) {
                 snd(SoundEvents.VILLAGER_NO, 1f, .6f);
                 return;
             }
@@ -217,8 +217,13 @@ public class PickScreen extends Screen {
         panel(g, Math.round(width / k), Math.round(height / k), X, Y, W, H, edge);
         boolean withIcon = look.equals("event") && m.cards().get(0).tags().size() > 2;
         if (withIcon) draw(g, m.cards().get(0).tags().get(2), X + 6, Y + 5, 20);
-        text(g, cut(m.title().toUpperCase(java.util.Locale.ROOT), (int) W - 60), withIcon ? X + 30 : X + 6, withIcon ? Y + 11 : Y + 6, look.equals("curio") ? BLUE : look.equals("event") ? 0xE0C080 : look.equals("choice") ? RED : HOT, 1);
-        if (look.equals("shop")) amount(g, ash(), String.valueOf(m.wallet()), X + W - 6, Y + 6, ASH);
+        if (!look.equals("shop")) text(g, cut(m.title().toUpperCase(java.util.Locale.ROOT), (int) W - 60), withIcon ? X + 30 : X + 6, withIcon ? Y + 11 : Y + 6, look.equals("curio") ? BLUE : look.equals("event") ? 0xE0C080 : look.equals("choice") ? RED : HOT, 1);
+        if (look.equals("shop")) {
+            amount(g, ash(), String.valueOf(m.wallet()), X + W - 6, Y + 6, ASH);
+            text(g, "THE SMITH", X + 6, Y + 6, HOT, 1);
+            tab(g, 0, "Wares", X + 74);
+            tab(g, 1, "Forge", X + 74 + 46);
+        }
         else if (!look.equals("choice")) amount(g, DelveItems.fragment(5), String.valueOf(m.wallet()), X + W - 6, withIcon ? Y + 11 : Y + 6, SPARK);
         for (int i = 0; i < m.cards().size(); i++) {
             switch (look) {
@@ -228,7 +233,7 @@ public class PickScreen extends Screen {
                 default -> card(g, i);
             }
         }
-        if (look.equals("shop")) textC(g, "Esc to leave", X + W / 2f, Y + H - 13, FAINT, 1);
+        if (look.equals("shop")) textC(g, m.skip() == 1 ? m.title().replace("The Smith: ", "Works gear up to ") + ". Esc to leave" : "Esc to leave", X + W / 2f, Y + H - 13, FAINT, 1);
         else if (!look.equals("event") && !look.equals("choice")) buttonRow(g);
         g.pose().popPose();
         if (hover != was && hover >= 0) snd(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.5f, .3f);
@@ -263,6 +268,20 @@ public class PickScreen extends Screen {
         if (hov && !c.kind().equals("boon") && !c.icon().isEmpty()) tip = clean(c.icon());
     }
 
+    /** A tab of the smith's screen (0 the wares, 1 the forge); the server sends the other one as {@code -100 - t}. The open one is lit ({@code skip} carries it). */
+    private void tab(GuiGraphics g, int t, String label, float x) {
+        boolean on = m.skip() == t, hov = over(x, Y + 3, x + 42, Y + 17);
+        hits.add(new Hit(x, Y + 3, x + 42, Y + 17, () -> {
+            if (!ready() || on) return;
+            done = true;
+            snd(SoundEvents.UI_BUTTON_CLICK.get(), 1f, .8f);
+            CineNetwork.CHANNEL.sendToServer(new CineNetwork.PickChoice(m.id(), -100 - t));
+        }));
+        fill(g, x, Y + 3, x + 42, Y + 17, on ? PLATE_HI : PLATE, 1);
+        if (on || hov) frame(g, x, Y + 3, 42, 14, 1, on ? EMBER : SEAM, 1);
+        textC(g, label, x + 21, Y + 7, on ? HOT : hov ? ASH : DIM, 1);
+    }
+
     /** One of the smith's wares: its icon, its name in its rarity's colour, its price in Ashes (red when the player cannot pay). */
     private void ware(GuiGraphics g, int i) {
         PickCard c = m.cards().get(i);
@@ -278,6 +297,10 @@ public class PickScreen extends Screen {
         float ty = y + 32;
         for (int l = 0; l < Math.min(2, name.size()); l++, ty += 9)
             g.drawString(font, name.get(l), Math.round(x + TILE_W / 2f - font.width(name.get(l)) / 2f), Math.round(ty), 0xFF000000 | c.color(), true);
+        if (!c.note().isEmpty()) {                                                                    // nothing to buy here: a word where the price would be
+            textC(g, c.note(), x + TILE_W / 2f, y + TILE_H - 11, FAINT, 1);
+            return;
+        }
         String price = String.valueOf(c.tier());
         float pw = font.width(price) + 12;
         amount(g, ash(), price, x + TILE_W / 2f + pw / 2f, y + TILE_H - 11, can ? ASH : BAD);
