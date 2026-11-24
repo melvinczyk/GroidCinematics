@@ -170,7 +170,7 @@ def gif(out, model, anims, fps=12, loops=1):
             time.sleep(1.0)
         length = float(got)
         n = max(2, int(round(length * fps)))
-        frames = []
+        frames, full = [], []
         for i in range(n + 1):
             t = round(min(length, i / fps), 3)
             pose(anim, t)
@@ -180,7 +180,18 @@ def gif(out, model, anims, fps=12, loops=1):
             bg.alpha_composite(im)
             d = ImageDraw.Draw(bg)
             d.text((8, 6), '%s  %.2f / %.2f s' % (anim, t, length), fill=(255, 210, 90, 255))
+            full.append(bg)
             frames.append(bg.convert('P', palette=Image.ADAPTIVE, colors=128))
+        # every frame, in pages of PAGE (default 12) tiles, to look at one by one
+        per = int(os.environ.get('PAGE', 12))
+        for pg in range(0, len(full), per):
+            chunk = full[pg:pg + per]
+            tw, th = chunk[0].size
+            cols = 4
+            sheet_im = Image.new('RGBA', (tw * cols, th * ((len(chunk) + cols - 1) // cols)), (28, 28, 34, 255))
+            for j, fr in enumerate(chunk):
+                sheet_im.alpha_composite(fr, ((j % cols) * tw, (j // cols) * th))
+            sheet_im.save(os.path.join(out, '%s_p%d.png' % (anim, pg // per + 1)))
         p = os.path.join(out, anim + '.gif')
         frames[0].save(p, save_all=True, append_images=frames[1:] * loops, duration=int(1000 / fps), loop=0, disposal=2)
         print(p)
