@@ -36,6 +36,9 @@ The second tab is **Sockets** (`SmithScreen`, `SmithShop.sockets`): raise one ti
 - Each socket rides in the card's tags as `offer;tier;gem;price;gem name;all prices;highest tier`.
 - Dev: `/groid memory smith sockets`, `/groid memory smith give [n] [rarity]` (a chestplate with n tiered sockets, default 4 Esoteric), `/groid memory smith pick <n>`;
   the bridge's `click x y`. Checked in game 2026-11-24 (with `socket_unlock` 0): 8 sockets, a raise on the second row, the Artifact cap on screen and on the server, a Rare piece left out.
+- **Checked on real loot** (2026-11-24, `-Papoth`, `docs/AGENT_TESTING.md` "Real gear"): `/apoth lootify` Artifact, Heirloom, Esoteric and Rare chestplates; the three
+  Artifact+ pieces listed with their real sockets, the Rare one left out, the caps on the ladder, an Artifact socket raised Common to Uncommon (`[0,0,0,4]` to
+  `[1,0,0,4]`, 60 Ashes). Loot can roll a socket above its rarity's cap (that Mythic socket); the smith leaves it as it is and never raises it.
 
 ## Open (placeholders)
 Every number above and the prices; the boss's own loot in the shop (only its trophy now); the Ashes icon (Supplementaries ash, else the phoenix-ash rune).

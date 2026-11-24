@@ -145,6 +145,15 @@ dependencies {
     // the pack's renderer and dynamic lights (dev client only): the Labyrinth is lit by the player's torch alone, which Sodium Dynamic Lights makes light the world
     // the Labyrinth's borrowed horrors (memory/Dread: sounds and bodies by registry name; optional, nothing of them is copied): Cave Dweller (MIT)
     devOnly "cave_dweller", "1.20.1-1.6.4"
+    // the planned gear stack (dev client only, opt in with -Papoth; docs/AGENT_TESTING.md "Real gear"): Apotheosis 7.4.8, Apotheotic Additions 2.2.2
+    // (Artifact, Heirloom, Esoteric), fallen_lib 1.4.6 (its dev builds) and the Fallen fork (tiered sockets, Fabled). The live pack is still on 7.3.5.
+    if (project.hasProperty('apoth')) {
+        runtimeOnly fg.deobf("local:Apotheosis:1.20.1-7.4.8")
+        runtimeOnly fg.deobf("local:apotheotic_additions:2.2.2")
+        runtimeOnly fg.deobf("local:fallen_lib_core:1.4.6")
+        runtimeOnly fg.deobf("local:fallen_lib_runtime:1.4.6")
+        runtimeOnly fg.deobf("local:fallen_gems_affixes:groid")   // the Fallen fork (FallenGemsAffixes-Groid, 2.1.4), built and copied in by hand
+    }
     devOnly "Trials", "Final"                          // Trials Chambers (MIT): the Copper Works copies some of its chambers with their blocks (docs/delve/SETS.md)
     runtimeOnly fg.deobf("local:embeddium:0.3.31+mc1.20.1")
     runtimeOnly fg.deobf("local:sodiumdynamiclights-forge:1.0.10-1.20.1")
