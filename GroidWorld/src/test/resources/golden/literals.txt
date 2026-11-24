@@ -17462,6 +17462,7 @@
 1	groidcinematics_brain
 2	groidcinematics_cinder_arenas
 1	groidcinematics_ears
+1	groidcinematics_hall_glow
 1	groidcinematics_hunt
 1	groidcinematics_memory_ashes
 1	groidcinematics_memory_hall
