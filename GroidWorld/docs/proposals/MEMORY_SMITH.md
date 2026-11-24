@@ -21,7 +21,7 @@ The smith's screen has two tabs, **Wares** and **Forge** (`SmithShop.open(p, tab
   slot it was offered in. The result is new Apotheosis loot of that base item (as in the Delve): gems and sockets on the old piece are not carried over.
 - **Ceiling** (`Ashes.ceiling`): the best orb you have won with (`Acct.best`, saved): none uncommon, Artifact rare, Heirloom epic, Esoteric mythic. So the Ashes pay for
   the Hall's own ladder: win with a higher orb to forge higher. Players with old wins get the ceiling back on their next win.
-- Not checked in game (no free dev client this session): run `/groid memory ashes add 500`, right-click the smith, Forge tab, with Apotheosis gear in the pack (the dev client has no Apotheosis: the forge refuses plain gear with "He cannot work that").
+- Checked in game 2026-11-24: Wares and Forge tabs, tiles, prices, balance, ceiling line (dev command `/groid memory smith forge`). Buying work needs Apotheosis (the dev client has none: the forge would refuse plain gear with "He cannot work that"): check it in the pack.
 
 ## Open (placeholders)
 Every number above and the prices; the boss's own loot in the shop (only its trophy now); the Ashes icon (Supplementaries ash, else the phoenix-ash rune).

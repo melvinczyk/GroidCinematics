@@ -43,7 +43,11 @@ public final class MemoryCommands {
                 .then(Commands.literal("smith").executes(c -> {
                             SmithShop.open(c.getSource().getPlayerOrException());
                             return 1;
-                        }))
+                        })
+                        .then(Commands.literal("forge").executes(c -> {                      // dev: the forge tab
+                            SmithShop.open(c.getSource().getPlayerOrException(), 1);
+                            return 1;
+                        })))
                 .then(Commands.literal("dungeon")
                         .then(Commands.literal("list").executes(c -> dungeonList(c.getSource())))
                         .then(Commands.literal("unlock").then(Commands.argument("set", StringArgumentType.word()).suggests((c, b) -> dungeonSets(b))

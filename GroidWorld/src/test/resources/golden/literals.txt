@@ -3722,6 +3722,7 @@
 2	Gatling
 2	GauntletVisualOnly
 2	Gear
+1	Gear 
 1	Gear up. I'll help from behind, being useless.
 1	Gem-fed beasts roam the far-out lands (past the orb distances), each in its own habitat. docs/proposals/BEAST_ECOLOGY.md.
 1	General
@@ -7916,7 +7917,6 @@
 1	WopFallenSnapUsed
 1	WopFallenVictor
 1	Words are cheap. But that's a start.
-1	Works gear up to 
 1	World camera hook did not run
 1	World days that pass before camps start to be found out in the world.
 1	World depth framebuffer is incomplete
@@ -15713,7 +15713,7 @@
 4	forest
 1	forest_troll
 2	forever
-2	forge
+3	forge
 2	forge_drop
 3	forget
 1	forget it
@@ -17462,6 +17462,7 @@
 1	groidcinematics_brain
 2	groidcinematics_cinder_arenas
 1	groidcinematics_ears
+1	groidcinematics_hall_glow
 1	groidcinematics_hunt
 1	groidcinematics_memory_ashes
 1	groidcinematics_memory_hall
