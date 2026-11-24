@@ -985,8 +985,91 @@ def round_five():
     caligan_saw()
 
 
+WATER = [(12, 34, 78), (20, 58, 114), (30, 92, 152), (52, 134, 188), (98, 180, 220), (166, 224, 244), (228, 249, 252)]   # deep blue-violet to foam white
+
+
+def tide_wall():
+    """`tide_wall`: one panel of the Titanoserpant's Tide Cage (docs/beasts/CALAMITY_NEW_MOVES.md): a standing sheet of water three blocks wide and four tall on a
+    churning foam foot, curved (its ends come forward) and leaning in over the top into a curling crest with a foam lip. Its face (-z) looks at the caged quarry.
+    Three columns, each a chain: the sheet, the upper sheet pitched in, the crest pitched further, so `surge` can ripple along it. `rise` heaves it out of the ground
+    with an overshoot; `surge` keeps it alive; `burst` throws the crest forward as it collapses."""
+    t = Pack(256, 256)
+    W = WATER
+
+    def tone(i, f):
+        return shade(W[max(0, min(len(W) - 1, i))], FACE_LIGHT[f])
+
+    def sheet(top, bottom, seed, foam_rows=0):
+        """A water face: tone from `top` (its top row) to `bottom`; long flow streaks running down (each column its own period and phase, the phase drifting
+        smoothly across the face so the streaks read as one flowing sheet), wavy ripple troughs across, and a stepped foam band at the foot."""
+        def paint(f, x, y, w, h):
+            if f == 'down':
+                return tone(bottom - 1, f)
+            if f == 'up':      # seen from the cage when it leans in: foam clumps running across, not one flat lid
+                c = math.sin(x * 0.7 + seed) + math.sin(y * 1.3 + x * 0.25)
+                return tone(top - 1 + (c > -0.4) + (c > 1.0), f)
+            u = y / max(1, h - 1)
+            v = top + (bottom - top) * u
+            i = int(math.floor(v + 0.5 + 0.09 * math.sin(x * 0.8 + seed)))     # where two tones meet the edge wanders a few rows column to column, not a hard line
+            if f in ('east', 'west'):
+                return tone(i - 1, f)
+            if x % 3 != 2:      # every third column is bare: the streaks stand apart
+                p = 13 + (x * 5 + seed) % 7
+                L = 5 + (x * 3 + seed) % 5
+                k = (y + (x * 11 + seed * 7)) % p
+                if k < L:
+                    i += 2 if k == 0 else 1      # a long light streak with a bright head where it surges up
+            if foam_rows and y >= h - foam_rows - int(round(1.2 + math.sin(x * 0.9 + seed))):
+                i = 5 + ((x + y) % 4 == 0)
+            return tone(i, f)
+        return paint
+
+    def churn(f, x, y, w, h):
+        v = math.sin(x * 0.5) + math.sin(y * 0.8 + x * 0.21) + 0.6 * math.sin(x * 0.17 + y * 0.3)
+        return tone(5 + (v > 0.9) - (v < -1.1) - (f in ('down', 'east', 'west')), f)
+
+    def lip(f, x, y, w, h):
+        """The foam lip: a stepped spray edge along its top (taller tufts every few pixels), foam white at the tips down to light water at the root."""
+        tuft = 1 + int(round(2.5 * abs(math.sin(x * 0.62 + 0.4)))) + (2 if x % 7 == 3 else 0)
+        if y < h - tuft - 2:
+            return (0, 0, 0, 0)
+        return tone(6 if y < h - 3 else (5 if y < h - 1 else 4), 'north')
+
+    bones = [bone('wall', [t.put([-27, -2, -6], [54, 6, 12], churn), t.put([-31, -2, -4], [6, 4, 8], churn, rot=[0, -18, 0], pivot=[-26, 0, 0]),
+                           t.put([25, -2, -4], [6, 4, 8], churn, rot=[0, 18, 0], pivot=[26, 0, 0])])]
+    for n, (x0, yaw) in enumerate(((-24, 16), (-8, 0), (8, -16))):
+        x1, wd = (x0 - 1, 18) if yaw == 0 else (x0, 16)      # the middle column a pixel wider each side: it covers the seams where the curve opens them
+        piv = (-8 if x0 < -8 else (8 if x0 > -8 and yaw else 0), 0, -2)     # turned about the front edge: the faces stay joined where the cage sees them
+        col = {'name': 'col%d' % n, 'parent': 'wall', 'pivot': list(piv), 'rotation': [0, yaw, 0],
+               'cubes': [t.put([x1, 0, -2], [wd, 40, 4], sheet(3, 2, n * 3 + 1, foam_rows=3))]}
+        up = {'name': 'up%d' % n, 'parent': col['name'], 'pivot': [0, 40, 0], 'rotation': [14, 0, 0],
+              'cubes': [t.put([x1, 38, -2], [wd, 22, 4], sheet(4, 3, n * 3 + 2))]}
+        crest = {'name': 'crest%d' % n, 'parent': up['name'], 'pivot': [0, 60, 0], 'rotation': [38, 0, 0],
+                 'cubes': [t.put([x1, 58, -3], [wd, 8, 5], sheet(5, 4, n * 3 + 3)), t.put([x1, 64, -3.5], [wd, 8, 0], lip)]}
+        bones += [col, up, crest]
+
+    def rise(u):
+        k = min(1.0, u / 0.45)
+        return [1, max(0.03, k * (1 + 0.16 * math.sin(k * math.pi))), 1]
+    surge = {}
+    for n in range(3):
+        surge['up%d' % n] = {'rotation': keys(lambda s, n=n: [14 + 4 * math.sin(s * math.pi - n * 0.9), 0, 0], 2.0, 0.1)}
+        surge['crest%d' % n] = {'rotation': keys(lambda s, n=n: [38 + 7 * math.sin(s * math.pi - n * 0.9 - 0.6), 0, 0], 2.0, 0.1)}
+    burst = {'wall': {'scale': keys(lambda u: [1 + 0.25 * u / 0.4, max(0.02, 1 - (u / 0.4) ** 2), 1 + 0.25 * u / 0.4], 0.4)}}
+    for n in range(3):
+        burst['crest%d' % n] = {'rotation': keys(lambda u: [38 + 70 * min(1.0, u / 0.25), 0, 0], 0.4)}
+        burst['up%d' % n] = {'rotation': keys(lambda u: [14 + 30 * min(1.0, u / 0.3), 0, 0], 0.4)}
+    write('tide_wall', geo('tide_wall', 256, 256, bones), t,
+          {'rise': {'loop': 'hold_on_last_frame', 'animation_length': 0.6, 'bones': {'wall': {'scale': keys(rise, 0.6)}}},
+           'surge': {'loop': True, 'animation_length': 2.0, 'bones': surge},
+           'burst': {'loop': 'hold_on_last_frame', 'animation_length': 0.4, 'bones': burst}})
+
+
 if __name__ == '__main__':
     import sys
+    if sys.argv[1:] == ['tide_wall']:
+        tide_wall()
+        sys.exit(0)
     if sys.argv[1:] == ['round_five']:
         round_five()
         sys.exit(0)

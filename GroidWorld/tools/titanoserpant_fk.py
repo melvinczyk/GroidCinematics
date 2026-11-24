@@ -168,6 +168,51 @@ def attacks():
                            P(2.3, neck=-2, upperneck=-2, head=-3, lowerjaw=6, **{'body': [0, 0, 0], 'body.pos': [0, 0, 0], 'neck.pos': [0, 0, 0]}, left_arm=[-8, 0, -6], right_arm=[-8, 0, 6], llowerarm=0, rlowerarm=0,
                              left_leg=0, right_leg=0, llowerfoot=0, rlowerleg=0, lfoot=0, rfoot=0, tail=0, tail2=0, tail3=0, tail4=0, tail5=0))
     HITS['g_undertow'] = (1.0, 1.55)
+
+    # Tide Cage (4.0 s): the game drives it round the quarry in a circle (the quarry on its LEFT, so it turns left all the way) while this clip slithers: a low crouch
+    # (0-0.3 s), then the body swings in a wave from the neck to the tail tip, the four legs stride in a walking order, the body leans into the turn and the head stays
+    # turned in on the quarry (0.3-2.9 s; a water wall rises behind it every few steps). At 2.9 s it stops and rears (the walls close in), and at 3.45 s it drives its head
+    # down with the jaws open (the cage bursts), then settles.
+    import math
+
+    def stride(t0, t1, period, amp_leg=22, amp_arm=18):
+        out, t = [], t0
+        while t < t1 + 1e-9:
+            env = math.sin(math.pi * min(1.0, (t - t0) / max(1e-9, t1 - t0))) ** 0.5
+            ph = 2 * math.pi * (t - t0) / period
+            l, r = math.sin(ph), math.sin(ph + math.pi)
+            a_l, a_r = math.sin(ph + math.pi * 0.5), math.sin(ph + math.pi * 1.5)     # front legs a quarter step behind the hind legs (a walking order)
+            out.append(P(t, left_leg=[env * amp_leg * l, 0, -4], right_leg=[env * amp_leg * r, 0, 4],
+                         llowerfoot=env * 18 * max(0, -l), rlowerleg=env * 18 * max(0, -r), lfoot=-env * 10 * l, rfoot=-env * 10 * r,
+                         left_arm=[env * amp_arm * a_l, 0, -10], right_arm=[env * amp_arm * a_r, 0, 10], llowerarm=-env * 14 * max(0, a_l), rlowerarm=-env * 14 * max(0, a_r)))
+            t += 0.05
+        return out
+
+    def lean_in(t0, t1, roll, look):
+        """Leans the body into the left turn (body z) and keeps the head turned in on the quarry (neck, upperneck, head y), eased in and out."""
+        out, t = [], t0
+        while t < t1 + 1e-9:
+            e = math.sin(math.pi * min(1.0, (t - t0) / max(1e-9, t1 - t0))) ** 0.4
+            out.append(P(t, body=[0, 0, roll * e], body_pos=[0, 0, 0], neck_pos=[0, 0, 0], neck=[4 * e, look * 0.4 * e, 0], upperneck=[2 * e, look * 0.35 * e, 0], head=[6 * e, look * 0.25 * e, 0], lowerjaw=6 * e))
+            t += 0.1
+        return out
+
+    rear = dict(neck=-30, upperneck=-22, head=-24, lowerjaw=34, left_arm=[-36, 0, -26], right_arm=[-36, 0, 26], llowerarm=-20, rlowerarm=-20, tail=6, tail2=7, tail3=7, tail4=6,
+                left_leg=[-22, 0, -8], right_leg=[-22, 0, 8], llowerfoot=34, rlowerleg=34, lfoot=-14, rfoot=-14)
+    slam = dict(neck=20, upperneck=17, head=20, lowerjaw=34, left_arm=[-22, 0, -16], right_arm=[-22, 0, 16], llowerarm=-12, rlowerarm=-12, tail=-7, tail2=-8, tail3=-7, tail4=-5,
+                left_leg=[14, 0, -5], right_leg=[14, 0, 5], llowerfoot=-8, rlowerleg=-8, lfoot=8, rfoot=8)
+    c['g_tide_cage'] = clip(4.0,
+                            P2(0.3, False, 4, -2, neck=10, upperneck=6, head=4, lowerjaw=4, left_leg=[12, 0, -6], right_leg=[12, 0, 6], llowerfoot=-6, rlowerleg=-6),
+                            *lean_in(0.35, 2.85, -7, 26),
+                            *stride(0.35, 2.85, 0.62),
+                            *sway(0.35, 2.85, 1.24, tail=4, tail2=5, tail3=6, tail4=6, tail5=6, tail6=5, tail7=4),     # one slow wave per two strides; the bones add (36 degrees at the tip)
+                            P2(3.2, False, -20, -3, **rear),
+                            *[P2(t, False, -20 + (1.2 if i % 2 else -1.2), -3, **dict(rear, head=-24 + (2.0 if i % 2 else -2.0))) for i, t in enumerate((3.26, 3.32, 3.38))],
+                            P2(3.45, True, 16, -2, **slam),
+                            *hold(3.5, 3.7, dict(neck=20, upperneck=17, head=20, lowerjaw=30), dict(neck=16, upperneck=14, head=15, lowerjaw=20), dict(head=2, lowerjaw=3)),
+                            P(3.85, neck=2, upperneck=2, head=2, lowerjaw=4, **{'body': [0, 0, 0], 'body.pos': [0, 0, 0], 'neck.pos': [0, 0, 0]}, left_arm=[-6, 0, -4], right_arm=[-6, 0, 4],
+                              llowerarm=0, rlowerarm=0, left_leg=0, right_leg=0, llowerfoot=0, rlowerleg=0, lfoot=0, rfoot=0, tail=0, tail2=0, tail3=0, tail4=0, tail5=0, tail6=0, tail7=0))
+    HITS['g_tide_cage'] = (3.45,)
     return c
 
 
