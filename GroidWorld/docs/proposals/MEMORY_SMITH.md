@@ -13,5 +13,15 @@ Why: memory bosses paid socket items on the first win only, so a player would be
   Rebirth, Artifact/Heirloom/Esoteric material; plus each beaten boss's trophy (60) and, once beaten Ascended, its gilded trophy (150). Socket items no longer drop on a first win.
 - Dev: `/groid memory ashes [add <n>]`, `/groid memory smith`. Checked in game 2026-11-24: smith in place, pay 110 / 165 / 62 on first, first Ascended and repeat Ascended Esoteric wins, the screen.
 
+## 0.362.0: the forge (second tab)
+The smith's screen has two tabs, **Wares** and **Forge** (`SmithShop.open(p, tab)`; the client sends `-100 - tab` to switch, `OpenPick.skip` carries the open tab).
+- **Forge**: every piece you carry that the Delve's smith could work (up to 12: armour, hands, then the pack) is a tile with its price in Ashes. Under the ceiling it is
+  **raised a rarity**; at the ceiling it is **reforged** (same rarity, affixes drawn anew). Prices are the Delve smith's (`Smith.upPrice` / `rerollPrice`: uncommon 45,
+  rare 110, epic 260, mythic 600; reforge two fifths; helmet and boots x0.6, leggings x0.8), paid in Ashes instead of Fragments. The piece must still lie in the
+  slot it was offered in. The result is new Apotheosis loot of that base item (as in the Delve): gems and sockets on the old piece are not carried over.
+- **Ceiling** (`Ashes.ceiling`): the best orb you have won with (`Acct.best`, saved): none uncommon, Artifact rare, Heirloom epic, Esoteric mythic. So the Ashes pay for
+  the Hall's own ladder: win with a higher orb to forge higher. Players with old wins get the ceiling back on their next win.
+- Not checked in game (no free dev client this session): run `/groid memory ashes add 500`, right-click the smith, Forge tab, with Apotheosis gear in the pack (the dev client has no Apotheosis: the forge refuses plain gear with "He cannot work that").
+
 ## Open (placeholders)
 Every number above and the prices; the boss's own loot in the shop (only its trophy now); the Ashes icon (Supplementaries ash, else the phoenix-ash rune).

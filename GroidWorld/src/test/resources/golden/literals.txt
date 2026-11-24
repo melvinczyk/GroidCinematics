@@ -1,4 +1,4 @@
-1114	
+1119	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -1333,6 +1333,7 @@
 1	. Chat listening: 
 1	. Don't actually say it.
 1	. Eat something. Sit down.
+1	. Esc to leave
 1	. Every run as 
 1	. Everything else is on.
 1	. Extra for later.
@@ -2483,6 +2484,7 @@
 1	BeastReactDrink
 1	BeastReactTurf
 1	BeastReactWet
+1	Beat a boss
 1	Beat its floor 3 boss: the Portal may lead there.
 1	Beat the floor 3 boss of the dungeon before it first.
 1	Beds are brilliant. I never get one.
@@ -2715,6 +2717,7 @@
 1	Careful. I'm the one holding the light.
 1	Careful: 
 2	Caried
+1	Carry gear here
 1	Carter
 3	CasterUUID
 1	Catacombs of Carthus
@@ -3654,6 +3657,7 @@
 2	Forced
 1	Forearm1
 2	Forearm2
+1	Forge
 9	ForgeData
 1	Forget which? I have: 
 1	Forgotten. Mostly.
@@ -4217,7 +4221,7 @@
 1	Haunted
 1	He also reads names in battle. Your soul first, in a big host any name in the book.
 1	He arrives asking to be let in, like Cortés to the Papons. Don't let him.
-1	He cannot work that
+2	He cannot work that
 1	He cheated death. Again.
 1	He fell, just another body in a great pile. But eventually he awoke, crawling out from underneath the others.
 1	He fled the Nether. He's not going back easily.
@@ -5696,7 +5700,7 @@
 1	Not an altar.
 1	Not an entity id (like mod:boss_name)
 1	Not changed: 
-1	Not enough Ashes
+2	Not enough Ashes
 1	Not even in this dimension.
 1	Not feeling it right now.
 1	Not found yet
@@ -5744,10 +5748,12 @@
 1	Nothing to cure. Not poisoned, not withering. Yet.
 1	Nothing to report. Be nice and it gets better.
 1	Nothing to say. Nothing nice, anyway.
+1	Nothing to sell
 1	Nothing to show
 1	Nothing to stop. I was just vibing.
 1	Nothing to undo. I haven't put anything away lately.
 1	Nothing to use it on
+1	Nothing to work
 1	Nothing yet. I only say what the place makes me remember, and we haven't been anywhere that did.
 1	Nothing yet. Talk to your Wisp, or /wisp ask <text>, and it shows up here.
 1	Nothing. Absolutely nothing. You're alone, and so am I, and the view is great.
@@ -6227,6 +6233,7 @@
 1	Rain for %s more. Fun fact: I don't get wet.
 1	Rain. The torches don't like it, and neither do I.
 1	Raise it if you have remodelled him with longer segments, lower it for a denser
+1	Raise to 
 1	Rake Claw
 3	Rake Combo
 3	Rake L
@@ -6270,6 +6277,7 @@
 1	Red it is. Very dramatic. I approve.
 1	Red. Now I look like I mean it.
 1	Reflecting
+1	Reforge 
 1	Reforge it for 
 1	Regard 
 2	Regen
@@ -6906,6 +6914,7 @@
 1	THE LAND
 1	THE MINOTAUR
 1	THE SLOPSTROCITY arrives.
+1	THE SMITH
 1	THE STANDARD HAS FALLEN
 1	THE STANDARD IS OPEN
 2	THREAT
@@ -7016,6 +7025,7 @@
 1	That 
 1	That Eye is looking at you from the %s. Hide!
 1	That bad?
+1	That is not where it was
 1	That looked bad. Fixing.
 1	That looks expensive.
 1	That one didn't land either. What is it you're actually after?
@@ -7231,6 +7241,8 @@
 1	The Seraph
 1	The Skarrn's health_multiplier and damage_multiplier in skarrn-common.toml still count, on top of this.
 1	The Smith
+1	The Smith: 
+1	The Smith: up to 
 1	The Standard-Bearer decides a host. Kill him on the march and it breaks, soul by soul.
 1	The Teacher is done. His cult will have nothing to kneel to now.
 1	The Titan of the sea is down.
@@ -7721,6 +7733,7 @@
 1	Warded
 1	Warding
 1	Wardstone 
+1	Wares
 1	Warlike
 1	Warming. I think he's reading your name aloud.
 8	Warmup
@@ -7903,6 +7916,7 @@
 1	WopFallenSnapUsed
 1	WopFallenVictor
 1	Words are cheap. But that's a start.
+1	Works gear up to 
 1	World camera hook did not run
 1	World days that pass before camps start to be found out in the world.
 1	World depth framebuffer is incomplete
@@ -11390,7 +11404,7 @@
 2	berserker
 1	berserking
 1	beryl
-6	best
+9	best
 1	best day
 1	best friend
 1	best ghost
@@ -24757,7 +24771,7 @@
 2	shoot_3
 2	shooter
 3	shooting
-11	shop
+14	shop
 2	short
 1	short_grass
 5	short_hum
