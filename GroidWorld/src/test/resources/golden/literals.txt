@@ -1849,7 +1849,7 @@
 1	9sweep_mad
 1	9x5
 34	:
-50	: 
+51	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: Descent 
@@ -14921,6 +14921,7 @@
 2	erm
 2	error: 
 1	error: no entity 
+1	error: no player
 1	error: no screen
 1	error: no server player
 1	error: no such mode 
@@ -28330,8 +28331,10 @@
 6	urghast
 2	urself
 8	us
-5	use
+6	use
+1	use                       right-click with the main-hand item (an orb, a food), as the player would
 1	used
+1	used 
 3	used_fire_cracks
 4	used_swing_pose
 1	useful when a pack's weapons outscale him. Above 1 makes him softer.
