@@ -69,8 +69,13 @@ Cube.all.forEach(c => { c.visibility = !hide.has(c.uuid); }); Canvas.updateAll()
 
 
 def extent():
-    """[min xyz, max xyz] of the model at rest (model units)."""
-    return json.loads(json.loads(ev("""var b = new THREE.Box3(); Cube.all.forEach(c => { if (c.mesh) b.expandByObject(c.mesh); });
+    """[min xyz, max xyz] of the model at rest (model units). Effect cubes (a breath's, a beam's) sit far off the body and are hidden in game: cubes named like
+    them, and any cube whose centre is far from the body's (more than 2.5x the median distance from the median centre), do not count, so the camera frames the body."""
+    return json.loads(json.loads(ev("""var cs = []; Cube.all.forEach(c => { if (c.mesh && !/breath|beam|laser|fx|flame|smoke|particle/i.test(c.name)) { var b = new THREE.Box3().expandByObject(c.mesh); cs.push({b: b, c: b.getCenter(new THREE.Vector3())}); } });
+function med(a) { a = a.slice().sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; }
+var m = new THREE.Vector3(med(cs.map(o => o.c.x)), med(cs.map(o => o.c.y)), med(cs.map(o => o.c.z)));
+var md = med(cs.map(o => o.c.distanceTo(m))), lim = Math.max(md * 2.5, 1);
+var b = new THREE.Box3(); cs.forEach(o => { if (o.c.distanceTo(m) <= lim) b.union(o.b); });
 JSON.stringify([[b.min.x, b.min.y, b.min.z], [b.max.x, b.max.y, b.max.z]])""")))
 
 
