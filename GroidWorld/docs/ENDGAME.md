@@ -50,7 +50,11 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
 | The 16 KOTM calamities | `kotm/KotmBeast` is a `BeastPartsHolder`; layouts at the end of `BeastParts`' static block; `Hunt.enableLight` in `HuntBeasts.init` | generic zones by body plan; the **light Hunt**: wounds, bleeding, slowing, wound skin, blows cut as a whole by what is broken (`BeastBreaks.blended`/`hurt`); never reels, staggers, flees or sleeps |
 | Boxes of their own | `beast/MultipartWounds` (Kraken, King Gumborah), `kotm/gumborah/GumZones`, `antarchy/entity/royal/RoyalWounds` (King and Queen) | blows counted per box, a box breaks at its share of the beast's health, drops its part, mends after a minute. Gumborah is not GeckoLib: its 8 boxes sit at the model's rest pose and do not follow a wing beat. The Kraken and King Gumborah (`MultipartWounds.tick`/`blowCut`, 0.350.0) now bleed from a hurt box, slow 5% per broken box (max 35%) and hit 8% weaker per broken box (max 35%); the King and Queen already bled, slowed and lost head/wing moves in `RoyalWounds`. **Wound skin** (0.351.0): the Kraken (`BoxWounds` layer) and Gumborah (`GumWounds`, by hand over its baked model) draw wounds on the bones of each hurt or broken box; `MultipartWounds` sends the box states as the Hunt's part sync. Seen in game. The King and Queen draw it too (`BoxWounds` over `RoyalWounds`, 0.352.0). Gumborah's blood is drawn by the client at the posed bones (`GumWounds.bleed`), since its boxes sit at the rest pose. Untested in game. |
 | Element gem abilities | `gear/gem/` (11 abilities), `tools/gen_gem_vfx.py` | built, bridge-tested; not with real socketed gems |
-| Memory Hall payouts | `memory/` (`rewards.json`, `hall.json`) | the orb sets the altar; first win pays the orb's table. **`rewards.json` still names 7.3.5 items** (section 5). |
+| Memory Hall payouts | `memory/` (`rewards.json` `boss`, `Hall.won`, `MemoryData.bossReward`) | socket items, 0.353.0: Reinforced Gem Slate from every boss, the Sigil of Elevation from Esoteric-orb ones (15% Heirloom); first win, twice on the first Ascended. Counts placeholders. |
+| Delve payouts | `rewards.json` `table`, `MemoryData.reward` (`minRating`), `MemoryRealm.payDelve` | 0.353.0: the orb's own rung material (7.4.8 ids, Apotheosis fallback), more at rating bands 2, 4, 7; no gem dust; sockets, Enhancement, Rebirth sigils; old gems as before. Counts placeholders. |
+| Fabled material | `boss/MythicRewards` (from `BossFights.kill`) | 0.353.0: a Mythic (tier 5) kill pays 1 `fallen_gems_affixes:fabled_material` to every credited player, every kill. Mythics are still sealed (`BossGates`), so it pays nothing until that seal is lifted. |
+| Essence as reforge fuel | `recipes/sigil_of_rebirth_from_essence.json` | 0.353.0: 7.4.8 reforges with the Sigil of Rebirth (6 from 3 gem dust + 6 gem-fused slate); this recipe takes 3 essence for the dust. Not limited to Artifact+ (needs the Apotheosis fork). |
+| Common sockets on Artifact+ | Fallen fork `TieredSocketHelper.newSocketTier` | a new socket is never rolled: above Ancient it starts Common, Ancient and below untiered. Elevation is the only way up. Builds; untested in game. |
 
 ## 4. Dev tools
 
@@ -70,14 +74,13 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
   cutting restricted to next-tier material, condensed gem dust in the gem-cutting dust slot with `DustValues`, per-rarity cut cost, Festive extra drops 20 to 4). **It
   builds (`7.4.8-groid1`) and has never been run.** Reforging uses upstream's Sigil of Rebirth (our dust-in-reforging patch was dropped). Open: whether Passive Skill Tree works with it (unknown
   what breaks; the pack's PST jar bundles Apotheosis gem models and lists Apothic Curios as optional), the Esoteric Reforging Table, rarity files for the new rungs.
-- **`memory/rewards.json`** pays 7.3.5 items (`apotheosis:superior_sigil_of_socketing`, `superior_sigil_of_enhancement`, which 7.4.8 removes) and has no rung materials (it names
-  `artifact_shards`, `core_of_the_family`, `galactic_core`; the real ids are in section 1). Fix it with the swap.
+- `memory/rewards.json` now names 7.4.8, Apotheotic Additions and Fallen ids (0.353.0); with the live pack still on 7.3.5 those entries pay their Apotheosis fallback or nothing.
 - **Beast Essence as reforge fuel** needs the Artifact+ reforging recipes to exist (the swap). In 7.3.5 the reforging menu takes dust in slot 2; in 7.4.8 the Sigil of Rebirth, so the
   essence swap for the new rungs goes in the fork or the Esoteric Reforging Table.
 - **Fabled material** has no source in code (the fork cut the universal boss loot): write it for Mythic kills.
 - **Sockets on Artifact+ gear start Common** and rise only by Elevation: the fork's `socket_tiers/*.json` roll chances (Common 40 to Ancient 5) must be switched off for the new rungs, and Elevation's
   cap checked against them. Apothic Extensions adds no items (two client screens: the Affix Codex and an attribute search).
-- **Delve payouts by rating band** (`delve/` rewards, `DELVE_DEPTH.md` bands) and **memory boss payouts** (Reinforced Gem Slate, Sigil of Elevation): wire after the swap.
+- Delve payouts by rating band and memory boss socket payouts are wired (0.353.0, section 3); the counts are placeholders for balancing.
 
 ## 6. Part coverage (verified 2026-11-23 with `selftest`)
 

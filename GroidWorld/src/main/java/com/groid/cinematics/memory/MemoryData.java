@@ -66,7 +66,7 @@ public final class MemoryData {
         JsonArray a = tierOf(tier).has("table") ? tierOf(tier).getAsJsonArray("table") : new JsonArray();
         for (int i = 0; i < a.size(); i++) {
             JsonObject o = a.get(i).getAsJsonObject();
-            if (o.has("minPact")) continue;
+            if (o.has("minPact") || o.has("minRating")) continue;
             int rolls = unquiet && i == 0 ? 2 : 1;
             for (int r = 0; r < rolls; r++) roll(o, unquiet, rnd, out);
         }
@@ -77,12 +77,13 @@ public final class MemoryData {
      * A delve's payout (docs/delve/OVERHAUL.md section 9): the tier's table read as a 40-point run, scaled by {@code scale} (paid points / 40; Unquiet is already in the points), entries gated by
      * {@code pact}, bent by the orb's {@code facet}. A chance entry gets one roll per whole 40 points (at least one).
      */
-    static List<ItemStack> reward(OrbTier tier, double scale, int pact, @javax.annotation.Nullable com.groid.cinematics.memory.delve.Facet facet, RandomSource rnd) {
+    static List<ItemStack> reward(OrbTier tier, double scale, int pact, int rating, @javax.annotation.Nullable com.groid.cinematics.memory.delve.Facet facet, RandomSource rnd) {
         List<ItemStack> out = new ArrayList<>();
         JsonArray a = tierOf(tier).has("table") ? tierOf(tier).getAsJsonArray("table") : new JsonArray();
         for (JsonElement e : a) {
             JsonObject o = e.getAsJsonObject();
             if (o.has("minPact") && pact < o.get("minPact").getAsInt()) continue;
+            if (o.has("minRating") && rating < o.get("minRating").getAsInt()) continue;   // a rating band: orbs found farther out pay more of their rung
             Item it = item(o);
             if (it == null) continue;
             String cat = o.get("cat").getAsString();
@@ -102,6 +103,18 @@ public final class MemoryData {
                 n -= c;
             }
         }
+        return out;
+    }
+
+    /**
+     * A Memory Hall boss's first win (docs/ENDGAME.md section 2): the orb's {@code boss} table, socket items (Reinforced Gem Slate, the Sigil of Elevation from the hardest).
+     * Unquiet doubles the counts.
+     */
+    static List<ItemStack> bossReward(OrbTier tier, boolean unquiet, RandomSource rnd) {
+        List<ItemStack> out = new ArrayList<>();
+        JsonObject t = tierOf(tier);
+        if (!t.has("boss")) return out;
+        for (JsonElement e : t.getAsJsonArray("boss")) roll(e.getAsJsonObject(), unquiet, rnd, out);
         return out;
     }
 

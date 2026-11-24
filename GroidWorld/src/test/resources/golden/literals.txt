@@ -135,6 +135,7 @@
 1	 (also write logs/wisp_trace.log: run with -Dgroidcine.wisptrace=true)
 1	 (an aura, and a move that goes off by itself)
 1	 (an operator can run /wisp voice setup).
+1	 (applies next tick) blowCut 
 1	 (auto fixes the rest as they load)
 2	 (base 
 1	 (bond 
@@ -762,6 +763,7 @@
 1	 soloed
 1	 speak yet. Beat 
 1	 speaking 
+1	 speed 
 1	 spot near you.
 1	 sqrt $1 
 3	 stack
@@ -1784,6 +1786,7 @@
 1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e01
 1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e02
 1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e03
+1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e11
 1	6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a02
@@ -8307,11 +8310,15 @@
 1	[bosses] {} is unreadable ({}); trying the backup
 1	[bosses] {} killed in {} by {}
 1	[bosses] {} never came back after its phase ended: the fight is dropped
+1	[bosses] {} paid {} Fabled material for {}
 1	[bosses] {} vanished with {} hp and no next form: the fight is dropped
 1	[bosses] {} was removed mid-fight ({}): the fight is dropped
 1	[bosses] {} was removed with {} hp: not a kill, looking for its next form
 1	[bosses] {} was told to die with {} hp left ({}): refused
 1	[boxes] 
+1	[boxwound] broke 
+1	[boxwound] no Kraken or Gumborah within 64
+1	[boxwound] {} broke={} speedBefore={} blowCut={}
 1	[caps] {} could not be read ({}): the caps in force stay as they were
 1	[caps] {} could not be written: {}
 1	[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)
@@ -11178,8 +11185,8 @@
 2	beast.
 1	beast.colossus_
 1	beast/
-1	beast/bleed
-1	beast/bleed_heavy
+2	beast/bleed
+2	beast/bleed_heavy
 1	beast/gush
 2	beastRoamChance
 1	beastRoamNearby
@@ -11654,7 +11661,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-74	boss
+76	boss
 1	boss progress
 1	boss.antarchy.king.phase_three
 1	boss.antarchy.king.phase_two
@@ -11756,6 +11763,7 @@
 1	bows
 8	box
 2	boxes
+1	boxwound
 1	boyo
 1	bozo
 2	brah
@@ -15075,6 +15083,7 @@
 2	f_wave
 1	fa.lothran.swing
 1	fa233e1c-4180-4865-b01b-bcce9785aca3
+1	fabled_material
 3	face
 2	faces
 1	facesCamera
@@ -15122,6 +15131,7 @@
 1	fall_tree
 1	fallen
 1	fallen_caldera
+1	fallen_gems_affixes
 2	fallen_gems_affixes:
 2	fallen_gems_affixes:element/
 1	fallen_snap
@@ -16677,7 +16687,7 @@
 2	groid azazel quiet on
 1	groid azazel trial
 2	groid bosses fixstats heal @e[type=
-1	groid break
+2	groid break
 1	groid config
 1	groid dagon hp 49
 1	groid dagon move 
@@ -21064,6 +21074,7 @@
 9	min
 1	minGroup
 3	minPact
+3	minRating
 1	min_health
 1	min_health must not be above max_health
 2	mind
