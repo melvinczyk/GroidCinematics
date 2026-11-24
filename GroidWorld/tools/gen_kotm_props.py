@@ -989,7 +989,7 @@ WATER = [(12, 34, 78), (20, 58, 114), (30, 92, 152), (52, 134, 188), (98, 180, 2
 
 
 def tide_wall():
-    """`tide_wall`: one panel of the Titanoserpant's Tide Cage (docs/beasts/CALAMITY_NEW_MOVES.md): a standing sheet of water three blocks wide and four tall on a
+    """`tide_wall`: one panel of the Titanoserpant's Tide Cage (docs/beasts/CALAMITY_NEW_MOVES.md): a standing sheet of water four blocks wide and five tall on a
     churning foam foot, curved (its ends come forward) and leaning in over the top into a curling crest with a foam lip. Its face (-z) looks at the caged quarry.
     Three columns, each a chain: the sheet, the upper sheet pitched in, the crest pitched further, so `surge` can ripple along it. `rise` heaves it out of the ground
     with an overshoot; `surge` keeps it alive; `burst` throws the crest forward as it collapses."""
@@ -1035,34 +1035,45 @@ def tide_wall():
             return (0, 0, 0, 0)
         return tone(6 if y < h - 3 else (5 if y < h - 1 else 4), 'north')
 
-    bones = [bone('wall', [t.put([-27, -2, -6], [54, 6, 12], churn), t.put([-31, -2, -4], [6, 4, 8], churn, rot=[0, -18, 0], pivot=[-26, 0, 0]),
-                           t.put([25, -2, -4], [6, 4, 8], churn, rot=[0, 18, 0], pivot=[26, 0, 0])])]
-    for n, (x0, yaw) in enumerate(((-24, 16), (-8, 0), (8, -16))):
-        x1, wd = (x0 - 1, 18) if yaw == 0 else (x0, 16)      # the middle column a pixel wider each side: it covers the seams where the curve opens them
-        piv = (-8 if x0 < -8 else (8 if x0 > -8 and yaw else 0), 0, -2)     # turned about the front edge: the faces stay joined where the cage sees them
+    # 0.2 (owner: too small and thin): five blocks tall and seven pixels thick, columns 18 wide, the crest a deep curl
+    bones = [bone('wall', [t.put([-32, -2, -8], [64, 7, 16], churn), t.put([-37, -2, -6], [7, 5, 11], churn, rot=[0, -18, 0], pivot=[-31, 0, 0]),
+                           t.put([30, -2, -6], [7, 5, 11], churn, rot=[0, 18, 0], pivot=[31, 0, 0])])]
+    for n, (x0, yaw) in enumerate(((-27, 16), (-9, 0), (9, -16))):
+        x1, wd = (x0 - 1, 20) if yaw == 0 else (x0, 18)      # the middle column a pixel wider each side: it covers the seams where the curve opens them
+        piv = (-9 if x0 < -9 else (9 if x0 > -9 and yaw else 0), 0, -4)     # turned about the front edge: the faces stay joined where the cage sees them
         col = {'name': 'col%d' % n, 'parent': 'wall', 'pivot': list(piv), 'rotation': [0, yaw, 0],
-               'cubes': [t.put([x1, 0, -2], [wd, 40, 4], sheet(3, 2, n * 3 + 1, foam_rows=3))]}
-        up = {'name': 'up%d' % n, 'parent': col['name'], 'pivot': [0, 40, 0], 'rotation': [14, 0, 0],
-              'cubes': [t.put([x1, 38, -2], [wd, 22, 4], sheet(4, 3, n * 3 + 2))]}
-        crest = {'name': 'crest%d' % n, 'parent': up['name'], 'pivot': [0, 60, 0], 'rotation': [38, 0, 0],
-                 'cubes': [t.put([x1, 58, -3], [wd, 8, 5], sheet(5, 4, n * 3 + 3)), t.put([x1, 64, -3.5], [wd, 8, 0], lip)]}
+               'cubes': [t.put([x1, 0, -4], [wd, 50, 7], sheet(3, 2, n * 3 + 1, foam_rows=3))]}
+        up = {'name': 'up%d' % n, 'parent': col['name'], 'pivot': [0, 50, 0], 'rotation': [14, 0, 0],
+              'cubes': [t.put([x1, 48, -4], [wd, 30, 7], sheet(4, 3, n * 3 + 2))]}
+        crest = {'name': 'crest%d' % n, 'parent': up['name'], 'pivot': [0, 78, 0], 'rotation': [38, 0, 0],
+                 'cubes': [t.put([x1, 76, -5], [wd, 10, 8], sheet(5, 4, n * 3 + 3)), t.put([x1, 83, -5.5], [wd, 10, 0], lip)]}
         bones += [col, up, crest]
 
-    def rise(u):
-        k = min(1.0, u / 0.45)
-        return [1, max(0.03, k * (1 + 0.16 * math.sin(k * math.pi))), 1]
-    surge = {}
+    # Animation values are offsets from each bone's own rest rotation (GeckoLib adds them to it).
+    def ease(u):
+        u = max(0.0, min(1.0, u))
+        return u * u * (3 - 2 * u)
+
+    # rise (0.7 s): the wall surges up out of the ground crest first, the crest standing straight up as it breaks the surface, overshoots, then the crest curls over
+    rise = {'wall': {'position': keys(lambda u: [0, -90 * (1 - ease(u / 0.42)) + 6 * math.sin(math.pi * min(1.0, max(0.0, (u - 0.3) / 0.4))), 0], 0.7)}}
     for n in range(3):
-        surge['up%d' % n] = {'rotation': keys(lambda s, n=n: [14 + 4 * math.sin(s * math.pi - n * 0.9), 0, 0], 2.0, 0.1)}
-        surge['crest%d' % n] = {'rotation': keys(lambda s, n=n: [38 + 7 * math.sin(s * math.pi - n * 0.9 - 0.6), 0, 0], 2.0, 0.1)}
-    burst = {'wall': {'scale': keys(lambda u: [1 + 0.25 * u / 0.4, max(0.02, 1 - (u / 0.4) ** 2), 1 + 0.25 * u / 0.4], 0.4)}}
+        rise['up%d' % n] = {'rotation': keys(lambda u, n=n: [-14 * (1 - ease((u - 0.25) / 0.3)), 0, 0], 0.7)}
+        rise['crest%d' % n] = {'rotation': keys(lambda u, n=n: [-38 * (1 - ease((u - 0.3) / 0.3)) + 18 * math.sin(math.pi * min(1.0, max(0.0, (u - 0.45) / 0.25))), 0, 0], 0.7)}
+    # surge (2.0 s loop): the wall churns: the upper sheet and crest roll in and out in a wave along the columns, the columns breathe, the whole wall heaves
+    surge = {'wall': {'position': keys(lambda s: [0, 2.0 * math.sin(s * math.pi * 2), 0], 2.0, 0.1)}}
     for n in range(3):
-        burst['crest%d' % n] = {'rotation': keys(lambda u: [38 + 70 * min(1.0, u / 0.25), 0, 0], 0.4)}
-        burst['up%d' % n] = {'rotation': keys(lambda u: [14 + 30 * min(1.0, u / 0.3), 0, 0], 0.4)}
+        surge['up%d' % n] = {'rotation': keys(lambda s, n=n: [9 * math.sin(s * math.pi - n * 0.22), 0, 0], 2.0, 0.1)}
+        surge['crest%d' % n] = {'rotation': keys(lambda s, n=n: [18 * math.sin(s * math.pi - n * 0.22 - 0.7), 0, 0], 2.0, 0.1)}     # the columns nearly in step: out of step they split apart
+    # burst (0.7 s): it crashes in on the quarry: the whole wall topples inward, accelerating, the upper sheet and crest whip over it, then it smashes flat and spreads
+    burst = {'wall': {'rotation': keys(lambda u: [72 * min(1.0, u / 0.38) ** 2, 0, 0], 0.7),
+                      'scale': keys(lambda u: [1 + 0.35 * ease((u - 0.38) / 0.3), max(0.03, 1 - 0.95 * ease((u - 0.38) / 0.3)), 1 + 0.35 * ease((u - 0.38) / 0.3)], 0.7)}}
+    for n in range(3):
+        burst['up%d' % n] = {'rotation': keys(lambda u: [26 * ease(u / 0.35), 0, 0], 0.7)}
+        burst['crest%d' % n] = {'rotation': keys(lambda u: [60 * ease(u / 0.3), 0, 0], 0.7)}
     write('tide_wall', geo('tide_wall', 256, 256, bones), t,
-          {'rise': {'loop': 'hold_on_last_frame', 'animation_length': 0.6, 'bones': {'wall': {'scale': keys(rise, 0.6)}}},
+          {'rise': {'loop': 'hold_on_last_frame', 'animation_length': 0.7, 'bones': rise},
            'surge': {'loop': True, 'animation_length': 2.0, 'bones': surge},
-           'burst': {'loop': 'hold_on_last_frame', 'animation_length': 0.4, 'bones': burst}})
+           'burst': {'loop': 'hold_on_last_frame', 'animation_length': 0.7, 'bones': burst}})
 
 
 if __name__ == '__main__':
