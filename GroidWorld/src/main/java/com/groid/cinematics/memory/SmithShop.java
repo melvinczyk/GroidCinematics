@@ -45,8 +45,8 @@ public final class SmithShop {
     /** Pick ids at or above this are the smith's, not a delve's ({@link CineNetwork.PickChoice}). */
     public static final int ID_BASE = 1 << 24;
     public static int TROPHY_PRICE = 60, GILDED_PRICE = 150;
-    /** Where the smith stands from the Flame (x, y, z) and the way he faces: the recess at the end of the hallway south of the hall (hall 65, 10, 122), facing back up it. */
-    public static int[] OFFSET = {1, 1, 51};
+    /** Where the smith stands from the Flame (x, y, z) and the way he faces: the middle of the room at the end of the hallway south of the hall (hall 65, 10, 117), facing back up it. */
+    public static int[] OFFSET = {1, 1, 46};
     public static float FACING = 180;
 
     private SmithShop() {}
@@ -139,20 +139,15 @@ public final class SmithShop {
     static void keep(ServerLevel mem) {
         BlockPos at = Hall.flame().offset(OFFSET[0], OFFSET[1], OFFSET[2]);
         boolean placed = false;
-        for (Villager v : mem.getEntitiesOfClass(Villager.class, new AABB(Hall.flame()).inflate(96), v -> v.getTags().contains(TAG)))
+        for (Entity v : mem.getEntities((Entity) null, new AABB(Hall.flame()).inflate(96), v -> v.getTags().contains(TAG)))
             if (placed || v.blockPosition().distSqr(at) > 2) v.discard();                     // an old one where he used to stand, or a second
             else placed = true;
         if (placed) return;
-        Villager v = EntityType.VILLAGER.create(mem);
+        SmithNpc v = MemoryEntities.SMITH.get().create(mem);
         if (v == null) return;
         v.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, FACING, 0);
         v.setYHeadRot(FACING);
         v.setYBodyRot(FACING);
-        v.setVillagerData(new VillagerData(VillagerType.PLAINS, VillagerProfession.WEAPONSMITH, 5));
-        v.setNoAi(true);
-        v.setInvulnerable(true);
-        v.setSilent(true);
-        v.setPersistenceRequired();
         v.addTag(TAG);
         mem.addFreshEntity(v);
     }

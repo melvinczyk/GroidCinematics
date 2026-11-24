@@ -2283,13 +2283,8 @@ public final class Delve {
         BlockPos at = null;
         for (RoomEvents.Mark m : c.events) if (m.kind().equals("smith")) at = m.pos();                  // his shop is authored: he stands where its marker is
         if (at == null) at = spots(c, 1, p.blockPosition()).get(0);
-        net.minecraft.world.entity.npc.Villager v = EntityType.VILLAGER.create(level);
+        com.groid.cinematics.memory.SmithNpc v = com.groid.cinematics.memory.MemoryEntities.SMITH.get().create(level);   // the blacksmith (Dark Souls Expansion's)
         if (v == null) return;
-        v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.ARMORER).setLevel(5));
-        v.setNoAi(true);
-        v.setInvulnerable(true);
-        v.setSilent(true);
-        v.setPersistenceRequired();
         v.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
         v.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, p.getEyePosition());
         level.addFreshEntity(v);
