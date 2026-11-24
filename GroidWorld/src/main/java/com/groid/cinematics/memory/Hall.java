@@ -1263,9 +1263,15 @@ public final class Hall {
     private static BlockPos floor(ServerLevel mem, BlockPos at, int h) {
         for (int y = 0; y <= h; y++) {
             BlockPos q = at.offset(0, y, 0);
-            if (mem.getBlockState(q).isSolid() && mem.getBlockState(q.above()).isAir() && mem.getBlockState(q.above(2)).isAir()) return q.above();
+            if (mem.getBlockState(q).isSolid() && room(mem, q.above()) && room(mem, q.above(2))) return q.above();
         }
         return at.above();
+    }
+
+    /** Room to stand: air, or plain water (the Deep Mother's arena is flooded to its lid: the fight is under water). */
+    private static boolean room(ServerLevel mem, BlockPos q) {
+        BlockState st = mem.getBlockState(q);
+        return st.isAir() || st.is(Blocks.WATER);
     }
 
     /** A world memory's ground: a wide disc in open sky (the Devourer needs room), nothing around it. */
