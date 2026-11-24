@@ -125,3 +125,22 @@ def portcullis(s, x, y, z, face, w=7, h=9):
     st = "iron_bars[north=%s,south=%s,east=%s,west=%s,waterlogged=false]" % (("false", "false", "true", "true") if lx else ("true", "true", "false", "false"))
     for i in range(-(w // 2), w // 2 + 1):
         for yy in range(y, y + h): s(x + lx * i - fx, yy, z + lz * i - fz, st)
+
+
+JOINS = ("iron_bars", "_fence", "_pane", "glass_pane")
+def joins(E):
+    """Every bars/fence/pane cell's north/south/east/west from what is really next to it: another of its kind, or a full solid block.
+    Placement has no block updates (flag 2), so a state written by hand is what the player sees."""
+    R = E.R
+    NOT_FULL = ("air", "water", "barrier", "chain", "lantern", "soul_lantern", "candle", "torch", "slab", "stairs", "trapdoor", "carpet",
+                "skull", "door", "button", "sign", "banner", "vine", "ladder", "rail", "campfire", "fire", "leaves", "scaffolding", "kelp", "seagrass", "coral")
+    def connects(n, other):
+        o = other.split(":")[-1]
+        if any(k in o for k in JOINS): return ("fence" in n) == ("fence" in o) or "bars" in n and "pane" in o or "pane" in n and "bars" in o
+        return not any(k in o for k in NOT_FULL)
+    for (x, y, z), (n, pr) in list(R.b.items()):
+        sn = n.split(":")[-1]
+        if not any(k in sn for k in JOINS): continue
+        for d, (dx, dz) in (("north", (0, -1)), ("south", (0, 1)), ("east", (1, 0)), ("west", (-1, 0))):
+            q = (x + dx, y, z + dz)
+            pr[d] = "true" if q in R.b and connects(sn, R.b[q][0]) else "false"

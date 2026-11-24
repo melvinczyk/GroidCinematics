@@ -89,6 +89,7 @@
    "court": "The Court of Legends"
   },
   {
+   "night": true,
    "boss": "groidcinematics:cf_agonysoul",
    "name": "Agony Soul",
    "orb": "artifact",
@@ -108,16 +109,16 @@
      ]
     ],
     "size": [
-     62,
-     50,
-     72
+     61,
+     34,
+     61
     ],
     "player": [
-     31,
-     64
+     30,
+     48
     ],
     "boss": [
-     31,
+     30,
      30
     ],
     "boss_inside": false
@@ -149,17 +150,17 @@
      ]
     ],
     "size": [
-     70,
+     67,
      44,
-     72
+     67
     ],
     "player": [
-     35,
-     64
+     33,
+     52
     ],
     "boss": [
-     35,
-     34
+     33,
+     33
     ],
     "boss_inside": false
    },
@@ -332,17 +333,17 @@
      ]
     ],
     "size": [
-     45,
-     28,
-     71
+     51,
+     32,
+     75
     ],
     "player": [
-     22,
-     62
+     25,
+     60
     ],
     "boss": [
-     22,
-     30
+     25,
+     27
     ],
     "boss_inside": false
    },
@@ -820,6 +821,7 @@
    "court": "The Works and the Deep"
   },
   {
+   "night": true,
    "boss": "groidcinematics:wr_abyssal_warden",
    "name": "Abyssal Warden",
    "orb": "heirloom",
@@ -839,16 +841,16 @@
      ]
     ],
     "size": [
-     64,
-     50,
-     64
+     67,
+     40,
+     67
     ],
     "player": [
-     32,
-     48
+     33,
+     44
     ],
     "boss": [
-     32,
+     33,
      24
     ],
     "boss_inside": false
