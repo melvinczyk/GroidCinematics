@@ -31,6 +31,15 @@ public final class MemoryEvents {
         }
     }
 
+    /** The Memory Hall's smith: a right-click opens the Marks shop. */
+    @SubscribeEvent
+    public static void talked(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        if (SmithShop.interact(e.getEntity(), e.getTarget())) {
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        }
+    }
+
     @SubscribeEvent
     public static void joined(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
         Duel.join(e);
