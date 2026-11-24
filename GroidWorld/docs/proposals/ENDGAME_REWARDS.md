@@ -1,6 +1,10 @@
 # Endgame rewards: where every material comes from, and what each system is for
 
-Decided with the owner, 2026-11-18. Design only; nothing here is built. Builds on `POST_AZAZEL.md` (tiers, orbs), `FAR_PRESSURE.md` (the zone rule, rings, stakes),
+> **Read `../ENDGAME.md` first.** It is the current state (decided, built, blocked, open) and wins over this file where they differ. This file keeps the detailed design;
+> sections 13 to 16 record what was built. Sections 1 to 12 were written 2026-11-18 as design: the parts, drops, addons, element abilities and calamity zones they
+> describe are built since (sections 13 to 16); the Awakening paragraph in section 5 is **not** an agreed material (there is none).
+
+Decided with the owner, 2026-11-18. Design only at the time of writing. Builds on `POST_AZAZEL.md` (tiers, orbs), `FAR_PRESSURE.md` (the zone rule, rings, stakes),
 `DELVE_DEPTH.md` (rating bands, the rung-up item), `BEAST_ECOLOGY.md` (dens, structures) and `../beasts/HUNT.md` (parts, wounds). Resource list: the "Endgame Resource Ledger" artifact.
 
 ## 1. Fallen Gems & Affixes: kept, trimmed, forked
@@ -227,7 +231,7 @@ Open: the cooldown and damage share of each ability, the look of each (shown fir
 
 ## 15. The economy, as agreed (owner, 2026-11-23)
 
-Supersedes `ENDGAME_TODO.md` where they differ: **there is no Awakening material and no new "rung sigil".** The materials are four existing groups: (1) the rung materials Artifact Shards, Core of the Family, Galactic Core; (2) gems (11 element, 20 calamity, 19 eye); (3) attribute upgrades: the Sigil of Enhancement at the Augmenting Table, recipe unchanged; (4) socket upgrades from the Fallen mod: the Sigil of Elevation and Reinforced Gem Slate.
+Supersedes the deleted `ENDGAME_TODO.md` (see `../ENDGAME.md`): **there is no Awakening material and no new "rung sigil".** The materials are four existing groups: (1) the rung materials Artifact Shards, Core of the Family, Galactic Core; (2) gems (11 element, 20 calamity, 19 eye); (3) attribute upgrades: the Sigil of Enhancement at the Augmenting Table, recipe unchanged; (4) socket upgrades from the Fallen mod: the Sigil of Elevation and Reinforced Gem Slate.
 
 | Source | Pays |
 |---|---|

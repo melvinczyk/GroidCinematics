@@ -20,6 +20,7 @@ Typing `/groid` (or `/groid config`) as a player opens the settings screen (`doc
 | `reset [boss]` / `reset auto [on\|off]` | put loaded bosses back as they first loaded | `core/command/BossReset` |
 | `scene list\|stop\|pause\|resume\|step\|seek\|view\|debug` | the engine's scene controls | engine `command/SceneCommands` |
 | `<boss> ...` | each boss's scenes on demand and its fight controls (`/groid ignis intro`, `/groid azazel quiet on`) | `compat/<mod>/*Commands`, added with `CineCommand.branch` from the compat's init |
+| `beastpart parts\|break <part>\|hit <part> <damage>\|audit\|selftest` | dev: the nearest beast's parts, break or hit one as you, what every beast pays on a kill, and break every part of all 51 beasts and count the drops (docs/ENDGAME.md section 4) | `added/beast/BeastLoot` |
 | `<ported mod> summon <name>` (and the few `arena`, `move`, `wake`, `keep`, `fight`, `attack` the Hall and the autoshots call) | the ported bosses and beasts; the Memory Hall summons with these (`memory/hall.json`) | `added/<mod>/*Boot` |
 | `memory orb\|enter\|leave\|delve ...`, `delve place\|status\|save\|restore\|goto\|clear <set>` | memories and the delve; the room editing workflow (docs/delve/ROOMS.md) | `memory/MemoryCommands` |
 | `wisp give` / `reset` / `feel <player> <tier>` / `name <player> <name>` | give a Wisp, reset what it remembers, set how it feels and the name it knows | `wisp/WispOpCommands` |

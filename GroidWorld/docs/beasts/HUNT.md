@@ -113,3 +113,14 @@ Each beast keeps and grows its own attacks (8 to 12, GEMFED.md). So a finished b
 - Layouts and move tags as data (one JSON per beast), so tuning needs no Java.
 - Per-part wounds: our own code. Visual Health is GPL-3.0 and Groid World carries ported code under other licences, so none of its code or textures are copied; the technique is ours to
   reimplement and the wound sprites are drawn fresh to `docs/MOB_ART.md`.
+
+## 5. Parts, breaks and drops: the code as built (2026-11-23, 0.348.0)
+
+The economy that hangs on parts is `../ENDGAME.md`; this is how it works for a beast author.
+- **A beast has parts if** its class has a layout in `BeastParts`' static block (`put(Class, geo, anim, scale, specs...)`, a `Spec` = name, zone weak/normal/armored, the share of its health that breaks it, the model's bones) **and** implements `BeastPartsHolder` (a `BeastParts.of(this)` field plus `isMultipartEntity`, `getParts`, `setId`, `isPickable` false). The M3H, Unnamed and Antarchy beasts do; `KotmBeast` does for all 16 KOTM calamities. Part names decide the kind (`Hunt.kind`: head/jaw, wing/fin/blade, tail, front/arm/claw, leg/hind, else body): use them.
+- **Zones follow the clip it plays** (`BeastParts.place`): the M3H and Unnamed `animationprocedure` field at tempo 1.3; a `KotmBeast`'s synced one-shot (`groid$actionClip`) at tempo 1; else its gait.
+- **A break** (`BeastParts.fillRupture`, the rupture meter) calls `BeastLoot.partBroken` (the part item to the breaker, tagged beast, part, class, bones) and, if the class has a Hunt profile, `Hunt.broke`.
+- **Two Hunts.** The full one (`Hunt.enable`: reactions, stagger, knockdown, flee, sleep, themes; needs clips from `tools/hunt_anims.py`) is for the M3H, Unnamed and Antarchy small beasts. The **light** one (`Hunt.enableLight`) is for calamities: wounds, bleeding, slowing, wound skin (`HuntWounds` layer; `KotmRenderer` has it), and their blows cut by what is broken (`BeastBreaks.blended`); no acts, because a calamity's fight is its own. Register a calamity's class in `HuntBeasts.init`.
+- **Beasts with boxes of their own** (the Kraken's Anthology boxes, King Gumborah's `GumZones`, King and Queen's `RoyalWounds`) pay parts through `MultipartWounds` and have no Hunt yet.
+- **Checking one:** `/groid beastpart selftest` (all 51) and `/groid beastpart hit <part> <damage>` (`docs/ENDGAME.md` section 4). Pitfalls hit on the way: a zone layout's bone names must match the geo exactly (case and spaces); a first `selftest` on a client that has just loaded can report a layout missing (rerun); a calamity's renderer scale in `BeastParts` is its `KotmRenderer` scale argument.
+
