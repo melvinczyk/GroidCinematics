@@ -113,6 +113,7 @@ public final class Hall {
         @Nullable Ground ground;
         @Nullable net.minecraft.world.level.levelgen.structure.BoundingBox ownBox;   // an own mod arena built whole: cleared after
         boolean minotaur;
+        boolean spent;                      // the fight began: its orb is spent, won or lost (commit)
         @Nullable com.groid.cinematics.added.legend.arena.LegendArena.Fight legend;   // a legend's Monument: its boss steps out a moment after the start
         UUID boss;
 
@@ -864,8 +865,16 @@ public final class Hall {
         spend(p, v);
     }
 
-    /** The orb is gone from the altar (into the bag, or spent by a win): its display off, the journal settled. */
+    /** The fight has begun: the orb on the altar is spent, won or lost, whatever happens next (a logout or a crash gives nothing back). */
+    private static void commit(ServerPlayer p, Visit v) {
+        if (v.stake.isEmpty()) return;
+        v.spent = true;
+        Journal.settle(p);
+    }
+
+    /** The orb is gone from the altar (into the bag, or spent by a fight): its display off, the journal settled. */
     private static void spend(ServerPlayer p, Visit v) {
+        v.spent = false;
         if (v.built) clear(p.serverLevel(), v, v.staked != null && v.staked.world);   // an arena built ahead for a portal nobody went through: taken down
         v.built = false;
         v.late = false;
@@ -1062,6 +1071,7 @@ public final class Hall {
                 Vec3 at = v.legend.start();
                 p.teleportTo(mem, at.x, at.y, at.z, 0f, 0f);
                 v.fighting = s;
+                commit(p, v);
                 v.boss = null;
                 v.start = p.server.overworld().getGameTime();
                 v.gone = 0;
@@ -1094,6 +1104,7 @@ public final class Hall {
         }
         if (boss == null && v.awaiting) {                                         // the arena's own script (or a slow summon) brings it: awaited
             v.fighting = s;
+            commit(p, v);
             v.boss = null;
             v.start = p.server.overworld().getGameTime();
             v.gone = 0;
@@ -1111,6 +1122,7 @@ public final class Hall {
         }
         v.awaiting = false;
         v.fighting = s;
+        commit(p, v);
         v.boss = boss.getUUID();
         v.start = p.server.overworld().getGameTime();
         v.gone = 0;
@@ -1206,8 +1218,8 @@ public final class Hall {
     }
 
     /**
-     * A win. Paying (the boss's first, or its first Ascended): the orb is spent for the orb's boss table, socket items (twice over Ascended), the boss's trophy head (gilded
-     * Ascended) and the boss's own loot. Any other win pays nothing and the orb comes back: only the record moves.
+     * A win. Paying (the boss's first, or its first Ascended): the orb's boss table, socket items (twice over Ascended), the boss's trophy head (gilded
+     * Ascended) and the boss's own loot. Any other win pays Ashes only. The orb is spent either way, as it is by a loss ({@link #commit}); an Unquiet orb adds a beast gem.
      */
     private static void won(ServerPlayer p, Visit v) {
         Shrine s = v.fighting;
@@ -1222,6 +1234,10 @@ public final class Hall {
         if (!v.stake.isEmpty()) {                                              // every win pays Ashes (docs/proposals/MEMORY_SMITH.md), less for each repeat of this boss
             MemoryOrb o = (MemoryOrb) v.stake.getItem();
             ashes = Ashes.win(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss, o.tier, r.wins == 1, asc, o.unquiet);
+            if (o.unquiet) {                                                   // an Unquiet orb: a beast gem on top of every win (the orb is spent either way)
+                ItemStack gem = com.groid.cinematics.added.beast.BeastLoot.bonusGem(p.getRandom());
+                if (!gem.isEmpty()) giveOrb(p, gem);
+            }
             if (!paid) spend(p, v);
         }
         if (paid) {
@@ -1272,7 +1288,8 @@ public final class Hall {
         }
         p.heal(p.getMaxHealth());
         p.removeAllEffects();
-        unstake(p, v);                                                         // not spent by a paying win: the orb comes back
+        if (v.spent) spend(p, v);                                              // the fight began: the orb was its price, won or lost
+        else unstake(p, v);
         v.fighting = null;
         v.boss = null;
         v.ascended = false;

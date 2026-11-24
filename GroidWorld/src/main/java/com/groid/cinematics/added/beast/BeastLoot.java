@@ -371,6 +371,14 @@ public final class BeastLoot {
         return r;
     }
 
+    /** An Unquiet orb's bonus (docs/delve/MEMORY_HALL.md): one beast's element gem, the element drawn from the beasts in the table, purity rolled as a kill's. Empty without Apotheosis. */
+    public static ItemStack bonusGem(RandomSource rnd) {
+        List<String> els = new java.util.ArrayList<>();
+        for (Entry en : TABLE.values()) if (en.cls().equals("beast") && en.gem() != null && !els.contains(en.gem())) els.add(en.gem());
+        if (els.isEmpty()) return ItemStack.EMPTY;
+        return gem("fallen_gems_affixes:element/" + els.get(rnd.nextInt(els.size())), rnd);
+    }
+
     /** An Apotheosis gem (empty without Apotheosis), its purity rolled. */
     static ItemStack gem(String gemId, RandomSource rnd) {
         return gem(gemId, rnd, -1);

@@ -25,6 +25,7 @@ import org.joml.Vector3f;
  * The orb laid on a Memory Hall altar ({@link OrbDisplay}), drawn the way a relic should be: it rises off the stone with a small overshoot, then floats, bobs and
  * sways facing the viewer, in a soft halo of its tier's light with a pool of the same light on the stone, two thin rings turning round it (an armillary) each
  * carrying a bead, and motes drifting up. Taken back it lifts and flares out. Everything but the item is additive and unlit, so it reads in the dark hall.
+ * An <b>Unquiet</b> orb is grander: a larger halo breathing slowly inside a wide corona, a third ring, a larger orb, twice the motes and a spiral of sparks.
  */
 public final class OrbFx {
     private OrbFx() {}
@@ -37,6 +38,11 @@ public final class OrbFx {
     private static float back(float t) {
         float c = 1.9F, u = t - 1F;
         return 1F + (c + 1F) * u * u * u + c * u * u;
+    }
+
+    /** An Unquiet orb: drawn grander. */
+    private static boolean grand(OrbDisplay e) {
+        return e.item().getItem() instanceof com.groid.cinematics.memory.MemoryOrb o && o.unquiet;
     }
 
     /** The orb's centre above its feet: the rise, the float, and the lift when it is taken back. */
@@ -55,14 +61,20 @@ public final class OrbFx {
         int rgb = e.color();
         Vector3f col = new Vector3f((rgb >> 16 & 255) / 255F, (rgb >> 8 & 255) / 255F, (rgb & 255) / 255F);
         double cx = e.getX(), cy = e.getY() + lift(e, age, end < 0 ? 0F : Mth.clamp((age - end) / (float) OrbDisplay.VANISH, 0F, 1F)) + 0.1, cz = e.getZ();
+        boolean grand = grand(e);
         if (age == 1 || age == end + 1) {
-            for (int i = 0; i < 26; i++) {
+            for (int i = 0; i < (grand ? 52 : 26); i++) {
                 double a = r.nextDouble() * Math.PI * 2, s = 0.03 + r.nextDouble() * 0.05;
                 mc.level.addParticle(ParticleTypes.END_ROD, cx, cy, cz, Math.cos(a) * s, (r.nextDouble() - 0.3) * 0.04, Math.sin(a) * s);
             }
         }
         if (end >= 0) return;
-        if (age % 2 == 0) {                                                                // a mote lifts off the ring and climbs
+        if (grand) {                                                                       // Unquiet: a spiral of sparks winding up round it, and a mote every tick
+            double a = age * 0.35;
+            mc.level.addParticle(ParticleTypes.END_ROD, cx + Math.cos(a) * 0.7, cy - 0.35, cz + Math.sin(a) * 0.7, -Math.sin(a) * 0.02, 0.035, Math.cos(a) * 0.02);
+            if (age % 3 == 0) mc.level.addParticle(ParticleTypes.REVERSE_PORTAL, cx + (r.nextDouble() - 0.5) * 0.8, cy + (r.nextDouble() - 0.5) * 0.6, cz + (r.nextDouble() - 0.5) * 0.8, 0, 0.01, 0);
+        }
+        if (grand || age % 2 == 0) {                                                       // a mote lifts off the ring and climbs
             double a = r.nextDouble() * Math.PI * 2, rad = 0.35 + r.nextDouble() * 0.3;
             mc.level.addParticle(new DustParticleOptions(col, 0.7F + r.nextFloat() * 0.5F), cx + Math.cos(a) * rad, cy - 0.4 + r.nextDouble() * 0.2, cz + Math.sin(a) * rad, 0, 0.02 + r.nextDouble() * 0.02, 0);
         }
@@ -101,30 +113,33 @@ public final class OrbFx {
             float arrive = Mth.clamp(age / OrbDisplay.RISE, 0F, 1F);
             float fade = (1F - vt) * (0.4F + 0.6F * arrive);                                      // dim when it lands, full once it floats; out as it goes
             float flare = vt > 0F ? Mth.sin(vt * Mth.PI) : 0F;                                    // a brief flash as it leaves
-            float pulse = 0.88F + 0.12F * Mth.sin(age * 0.17F);
+            boolean grand = grand(e);
+            float pulse = grand ? 0.82F + 0.18F * Mth.sin(age * 0.09F) + 0.05F * Mth.sin(age * 0.31F) : 0.88F + 0.12F * Mth.sin(age * 0.17F);   // Unquiet: a slow deep breath
+            float big = grand ? 1.35F : 1F;
             float y = lift(e, age, vt);
             VertexConsumer glow = buf.getBuffer(FxTypes.glow());
 
             ps.pushPose();                                                                        // the pool of light on the stone
             ps.translate(0, 0.03, 0);
-            disc(glow, ps.last().pose(), 0.95F * pulse * (1F + flare * 0.6F), r, g, b, 0.38F * fade + flare * 0.3F);
+            disc(glow, ps.last().pose(), 0.95F * big * pulse * (1F + flare * 0.6F), r, g, b, 0.38F * fade + flare * 0.3F);
             ps.popPose();
 
             ps.pushPose();
             ps.translate(0, y, 0);
             ps.mulPose(this.entityRenderDispatcher.cameraOrientation());                          // halo and the orb face the viewer
-            disc(glow, ps.last().pose(), (0.78F + flare * 1.1F) * pulse, r, g, b, 0.5F * fade + flare * 0.5F);
+            if (grand) disc(glow, ps.last().pose(), 1.7F * (1.1F - 0.1F * pulse) * (1F + flare), r, g, b, 0.22F * fade + flare * 0.3F);   // the corona, breathing against the halo
+            disc(glow, ps.last().pose(), (0.78F + flare * 1.1F) * big * pulse, r, g, b, 0.5F * fade + flare * 0.5F);
             disc(glow, ps.last().pose(), 0.34F * pulse, 1F, 1F, 1F, 0.28F * fade + flare * 0.4F);
             ps.popPose();
 
-            for (int i = 0; i < 2; i++) {                                                         // two rings, tilted against each other, turning opposite ways
+            for (int i = 0; i < (grand ? 3 : 2); i++) {                                           // two rings, tilted against each other, turning opposite ways; Unquiet: a third, wide and near level
                 ps.pushPose();
                 ps.translate(0, y, 0);
-                ps.mulPose(Axis.YP.rotationDegrees((i == 0 ? 1 : -1) * age * (i == 0 ? 2.6F : 3.4F)));
-                ps.mulPose(Axis.XP.rotationDegrees(i == 0 ? 68F : -52F));
-                float rad = (i == 0 ? 0.62F : 0.5F) * (1F + flare * 0.8F);
-                ring(glow, ps.last().pose(), rad, 0.022F, r, g, b, 0.55F * fade + flare * 0.4F);
-                ps.mulPose(Axis.YP.rotationDegrees(age * (i == 0 ? 7F : -9F)));                   // a bead riding the ring
+                ps.mulPose(Axis.YP.rotationDegrees((i == 1 ? -1 : 1) * age * (i == 0 ? 2.6F : i == 1 ? 3.4F : 1.5F)));
+                ps.mulPose(Axis.XP.rotationDegrees(i == 0 ? 68F : i == 1 ? -52F : 14F));
+                float rad = (i == 0 ? 0.62F : i == 1 ? 0.5F : 0.86F) * (grand ? 1.12F : 1F) * (1F + flare * 0.8F);
+                ring(glow, ps.last().pose(), rad, grand ? 0.03F : 0.022F, r, g, b, (grand ? 0.75F : 0.55F) * fade + flare * 0.4F);
+                ps.mulPose(Axis.YP.rotationDegrees(age * (i == 0 ? 7F : i == 1 ? -9F : 4F)));     // a bead riding the ring
                 ps.translate(rad, 0, 0);
                 ps.mulPose(this.entityRenderDispatcher.cameraOrientation());
                 disc(glow, ps.last().pose(), 0.075F, 1F, 1F, 1F, 0.9F * fade);
@@ -137,7 +152,7 @@ public final class OrbFx {
             ps.mulPose(this.entityRenderDispatcher.cameraOrientation());
             ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(age * 0.06F) * 22F));
             ps.mulPose(Axis.ZP.rotationDegrees(Mth.sin(age * 0.045F + 1F) * 7F + vt * 200F));
-            float s = (0.45F + 0.4F * back(arrive)) * (1F + 0.035F * Mth.sin(age * 0.2F)) * (1F - vt * vt) * (1F + flare * 0.25F);
+            float s = (grand ? 1.15F : 1F) * (0.45F + 0.4F * back(arrive)) * (1F + 0.035F * Mth.sin(age * 0.2F)) * (1F - vt * vt) * (1F + flare * 0.25F);
             ps.scale(s, s, s);
             if (!e.item().isEmpty())
                 Minecraft.getInstance().getItemRenderer().renderStatic(e.item(), ItemDisplayContext.NONE, 0xF000F0, OverlayTexture.NO_OVERLAY, ps, buf, e.level(), e.getId());
@@ -148,7 +163,7 @@ public final class OrbFx {
             ps.mulPose(this.entityRenderDispatcher.cameraOrientation());
             ps.translate(0, 0, 0.1F);
             glow = buf.getBuffer(FxTypes.glow());                                         // a fresh consumer: the item's draw ended the old one, and writing to it breaks the frame (the portal's veil vanished)
-            disc(glow, ps.last().pose(), 0.46F * pulse * (1F - vt), r, g, b, 0.62F * fade);
+            disc(glow, ps.last().pose(), 0.46F * big * pulse * (1F - vt), r, g, b, 0.62F * fade);
             disc(glow, ps.last().pose(), 0.24F * pulse * (1F - vt), 1F, 1F, 1F, 0.5F * fade);
             ps.popPose();
         }

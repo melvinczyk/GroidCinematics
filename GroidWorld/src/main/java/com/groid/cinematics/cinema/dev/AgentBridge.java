@@ -51,6 +51,7 @@ final class AgentBridge {
             "shot <name> [gui]         a screenshot to run/screenshots/<name>.png (gui: with HUD)",
             "reload                    reload resource packs (textures, models, lang, sounds)",
             "datareload                /reload (datapacks, loot, recipes, tags)",
+            "use                       right-click with the main-hand item (an orb, a food), as the player would",
             "click <x> <y>              left-click the open screen at GUI-scaled x y",
             "quit                      close the client");
 
@@ -135,6 +136,11 @@ final class AgentBridge {
             });
             case "shot": return shot(mc, arg);
             case "close": return onClient(() -> { mc.setScreen(null); return "closed"; });
+            case "use": return onClient(() -> {                                   // a right-click with the main-hand item, as the player would (sent to the server)
+                if (mc.player == null || mc.gameMode == null) return "error: no player";
+                String held = mc.player.getMainHandItem().toString();
+                return "used " + held + ": " + mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            });
             case "click": return onClient(() -> {   // a left click on the open screen at GUI-scaled x y (what a mouse there would send)
                 if (mc.screen == null) return "error: no screen";
                 String[] xy = arg.trim().split("\s+");

@@ -23,15 +23,23 @@ twice at most and nothing can be ground. (Reversed 0.244.0, the owner: nobody co
 
 - **Open from the start:** every ported boss. What gates an altar is the orb it takes, set per boss by `orb` in `hall.json` (artifact, heirloom or esoteric; no boss difficulty, 2026-11-20, the old `souls` cut-offs were turned into it once: 11 / 13 / 12; a world memory Esoteric; a higher orb fits too, `Hall.need`). The
   easiest stand nearest the Flame.
+- **Every orb leads here** (0.373.0, the owner): using any orb, plain or Unquiet, with or without a Pact or facet, brings you into the Hall (`MemoryOrb` asks
+  `MemoryRealm.enter` for `Kind.TRIAL`); no orb drops you into a random dungeon any more. A dungeon is entered from its pedestal in the Hall.
 - **The orb is kept** on the way in (`MemoryOrb` does not spend it in the hall).
+- **The orb is the price** (0.373.0, the owner): it is spent the moment a fight begins (`Hall.commit`) or a delve starts (`MemoryRealm.enter` settles the
+  journal), **win or lose**: no refund for a death, a time-out, leaving, a logout or a crash. Only a fight or dungeon that never began (it could not be built)
+  gives it back.
+- **Unquiet orbs:** double rewards as before, **plus a beast gem** (`BeastLoot.bonusGem`: one beast's element gem, purity rolled as a kill's) on every win and
+  every delve's end, and an Unquiet delve **banks all its Fragments, death included** (`Bank.afterRun`, not the usual quarter). An exception, by the owner, to
+  element gems being hunting-only (docs/ENDGAME.md). Drawn grander too: a 48-frame animated texture (`tools/gen_unquiet_orbs.py`) and, on an altar, a wider
+  breathing halo and corona, a third ring and a spiral of sparks (`OrbFx`).
 - **Starting a fight:** right-click the altar with a fitting orb: the orb lies on it and the boss's head turns to you. Step onto the altar and you are in.
   Walk away (10 blocks) and the orb comes back. One orb on one altar at a time. An altar that will not take what you hold puffs smoke with a dull click.
 - **Ascended, by itself:** once a boss is beaten, every fight at its altar is its **Ascended** form (no sneaking): health x1.75, damage x1.4, +6 armour,
   20 % faster, knockback-resistant, its own moves sharpened (gaps cut to 60 %, `memory/Ascend`), glowing violet. Its record is its own.
 - **Payouts:** the first win spends the orb for the orb's table, the boss's trophy head and the boss's own loot (its drops, given to you). The first
-  Ascended win spends it for the table twice and a gilded head. Every other win only moves your record, and the orb comes back.
-- **Losing costs time only:** death, time out (15 min), a fight that cannot start, or leaving: back at the Flame, rested, the orb back. A crash or
-  logout: the journal owes it back.
+  Ascended win spends it for the table twice and a gilded head. Every other win pays Ashes and moves your record. The orb is spent either way.
+- **Losing costs the orb:** death, time out (15 min) or leaving: back at the Flame, rested, the orb gone. A fight that cannot start gives it back.
 
 Added 2026-11-14 (appended to `hubedit.py`'s roster so no earlier altar moved): the **Abyssal Warden** (Warden Reborn; a Heirloom orb, the plain plot)
 and **the Cruncher** (The Creaking Forest; an Artifact orb, fought in its own boss room, `creaking/boss_room`, sealed for the plot: its dome's gaps
