@@ -30,7 +30,7 @@ public final class CalamityParts {
         // beast id path, then (zone, title, moves it powers) three at a time
         set("kotm_vissiyah", "head", "Lava Throat", "lava_beam spit_fire", "right_wing", "Cinder Wing", "wingstorm sky_crush", "tail_tip", "Spined Brand", "tail_spines spine_recall",
                 "body", "Furnace Heart", "firestorm ember_rain");
-        set("kotm_titanoserpant", "head", "Venom Fang", "venom_jet bite", "tail", "Drowned Coil", "constrict crush_coil coil", "tail_tip", "Riptide Fin", "whiplash tail_right tail_left",
+        set("kotm_titanoserpant", "head", "Venom Fang", "venom_jet bite", "tail", "Drowned Coil", "constrict crush_coil coil tide_cage", "tail_tip", "Riptide Fin", "whiplash tail_right tail_left",
                 "right_arm", "Serpent Talon", "claw maul_combo");
         set("kotm_grugantuar", "body", "Rail Cannon Core", "rail_slugs rail_mortar rail_cannon", "right_arm", "Piston Fist", "piston_fist hammerfall pile_driver",
                 "head", "Spotter Eye", "spotter_flare carpet_bomb", "left_leg", "Siege Greave", "siege_stride iron_march");

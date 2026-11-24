@@ -12,6 +12,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -63,6 +64,7 @@ public class TitanoserpantEntity extends KotmBeast {
         moves.put("constrict", () -> { LivingEntity t = getTarget(); if (t != null) constrict(t); });
         moves.put("whiplash", () -> { LivingEntity t = getTarget(); if (t != null) whiplash(t); });
         moves.put("undertow", () -> { LivingEntity t = getTarget(); if (t != null) undertow(t); });
+        moves.put("tide_cage", () -> { LivingEntity t = getTarget(); if (t != null) tideCage(t); });
         moves.put("roar", this::roar);
     }
 
@@ -83,6 +85,7 @@ public class TitanoserpantEntity extends KotmBeast {
         a.add(Attack.ranged("constrict", 4, 18, 4, 340, 76, this::constrict).tag(KotmBeast.PUNISH));
         a.add(Attack.ranged("whiplash", 3, 14, 4, 300, 52, this::whiplash).tag(KotmBeast.CROWD));
         a.add(Attack.ranged("undertow", 4, 20, 5, 320, 52, this::undertow).tag(KotmBeast.CROWD | KotmBeast.PUNISH));
+        a.add(Attack.ranged("tide_cage", 4, 22, 4, 400, 104, this::tideCage).tag(KotmBeast.CROWD | KotmBeast.PUNISH));
         a.add(blow("bite", 6, 16, biteStrike()).when(t -> Math.abs(bearing(t)) < 50).then("claw"));
         a.add(blow("claw", 4, 30, clawStrike()).when(t -> Math.abs(bearing(t)) < 60));
         a.add(blow("strike", 5, 50, lungeBite()).when(t -> Math.abs(bearing(t)) < 35).tag(KotmBeast.GAP));
@@ -306,6 +309,97 @@ public class TitanoserpantEntity extends KotmBeast {
             Vec3 at = t.isAlive() ? t.position() : position();
             KotmSig.slam(this, at, 6, 36, "coil_burst", 1.5F, 1.8, 1.0);
             level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, net.minecraft.sounds.SoundSource.HOSTILE, 4F, 0.5F);
+        });
+    }
+
+    // ---- Tide Cage (docs/beasts/CALAMITY_NEW_MOVES.md; clip g_tide_cage, 5.2 s, tools/titanoserpant_fk.py) -------------------------------------------------------
+
+    /** The circle it slithers round (blocks from the cage's middle), the walls' ring, where they stop closing, how many walls, their size. */
+    private static final double CAGE_PATH = 8.5, CAGE_WALL = 6.0, CAGE_SHUT = 2.6;
+    private static final int CAGE_WALLS = 10;
+    private static final float WALL_SCALE = 1.3F;
+    /** Clip times in ticks: the slither 7-57, the walls close 66-82, the roar's peak (they crash) 82, the burst's length, the forefeet down 95. */
+    private static final int SLITHER_FROM = 7, SLITHER_TO = 57, CLOSE_FROM = 66, CRASH = 82, BURST_TICKS = 14;
+
+    /**
+     * Tide Cage: it slithers a full circle round the quarry (the quarry on its left, head turned in), and as it passes each tenth of the ring a wall of water heaves up
+     * out of the ground between it and the quarry (KotmPropEntity "tide_wall", drawn see-through). The ring holds whoever is inside: a wall throws them back in. Then it
+     * gathers, rears and roars; the walls slide in on the middle and at the roar's peak crash down on it and burst in a geyser (KotmFx.vortex, the water swarm).
+     */
+    private void tideCage(LivingEntity t) {
+        faceNow(t);
+        play("g_tide_cage", 104);
+        root(104);
+        sound(SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, 4F, 0.5F);
+        Vec3 mid = new Vec3(t.getX(), KotmFx.groundY(level(), t.getX(), t.getY(), t.getZ()), t.getZ());
+        double start = Math.atan2(getZ() - mid.z, getX() - mid.x), from = Math.max(3.0, Math.hypot(getX() - mid.x, getZ() - mid.z));
+        boolean[] raised = new boolean[CAGE_WALLS];
+        for (int k = SLITHER_FROM; k <= SLITHER_TO; k++) {
+            int tick = k;
+            after(k, () -> {
+                double u = (tick - SLITHER_FROM) / (double) (SLITHER_TO - SLITHER_FROM);
+                double ang = start - u * Math.PI * 2 * 1.04;                    // a little past a full turn, so the last wall closes the ring
+                double r = Mth.lerp(Math.min(1.0, u * 6), from, CAGE_PATH);     // it swings out (or in) onto its circle in the first steps
+                Vec3 want = new Vec3(mid.x + Math.cos(ang) * r, getY(), mid.z + Math.sin(ang) * r);
+                Vec3 v = want.subtract(position());
+                setDeltaMovement(v.x, getDeltaMovement().y, v.z);
+                hasImpulse = true;
+                // heading along the circle with the middle on its left: facing f = (-c.z, c.x) for c toward the middle, so yaw = atan2(c.z, c.x)
+                Vec3 c = new Vec3(mid.x - want.x, 0, mid.z - want.z).normalize();
+                float yaw = (float) (Mth.atan2(c.z, c.x) * Mth.RAD_TO_DEG);
+                setYRot(yaw);
+                yBodyRot = yaw;
+                yHeadRot = yaw;
+                // a wall at each tenth of the ring it has passed, rising behind it
+                double passed = (start - ang) / (Math.PI * 2);
+                for (int w = 0; w < CAGE_WALLS; w++) {
+                    if (raised[w] || passed < (w + 0.35) / CAGE_WALLS) continue;
+                    raised[w] = true;
+                    raiseWall(mid, start - (w + 0.5) / CAGE_WALLS * Math.PI * 2, tick);
+                }
+                if (tick % 6 == 0) sound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 2.5F, 0.55F);
+            });
+        }
+        after(78, () -> sound(TitanoserpantReg.ROAR.get(), 6F));
+        after(CRASH, () -> {
+            double reach = CAGE_SHUT + 2.5;
+            for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(mid, mid).inflate(reach, 4, reach), KotmFx.foe(this))) {
+                if (Math.hypot(v.getX() - mid.x, v.getZ() - mid.z) > reach || !KotmFx.hit(this, v, dmg(base() * 2.2F), false)) continue;
+                KotmFx.fling(v, mid.add(0, -1, 0), 0.4, 1.1);
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 2, false, false));
+            }
+            KotmFx.vortex(this, mid, 3.2F, 8F, 0F, 26, base() * 0.4F, FxPalette.BLUE);
+            KotmFx.shake(server(), mid, 30, 0.7F, 16);
+            level().playSound(null, mid.x, mid.y, mid.z, SoundEvents.GENERIC_SPLASH, net.minecraft.sounds.SoundSource.HOSTILE, 5F, 0.45F);
+            level().playSound(null, mid.x, mid.y, mid.z, SoundEvents.GENERIC_EXPLODE, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.7F);
+        });
+        after(95, () -> KotmFx.shake(server(), position(), 24, 0.4F, 8));
+    }
+
+    /** One wall of the cage at angle {@code ang} round {@code mid}, made at clip tick {@code made}: it rises, surges, holds the ring, slides in from CLOSE_FROM and crashes at CRASH. */
+    private void raiseWall(Vec3 mid, double ang, int made) {
+        double x = mid.x + Math.cos(ang) * CAGE_WALL, z = mid.z + Math.sin(ang) * CAGE_WALL;
+        double baseY = KotmFx.groundY(level(), x, mid.y + 2, z);
+        float face = (float) (Mth.atan2(mid.x - x, mid.z - z) * Mth.RAD_TO_DEG);       // its face (the model's nose) toward the middle
+        level().playSound(null, x, baseY, z, SoundEvents.GENERIC_SPLASH, net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.6F);
+        KotmFx.prop(this, "tide_wall", new Vec3(x, baseY, z), WALL_SCALE, CRASH - made + BURST_TICKS).fixedFacing(face, 0).anim("!rise").tick(w -> {
+            int k = made + w.tickCount;                                       // the clip tick now
+            if (w.tickCount == 14) w.anim("surge");
+            if (k == CRASH) w.anim("!burst");
+            double r = k < CLOSE_FROM ? CAGE_WALL : Mth.lerp(Math.min(1.0, (k - CLOSE_FROM) / (double) (CRASH - CLOSE_FROM)), CAGE_WALL, CAGE_SHUT);
+            w.setPos(mid.x + Math.cos(ang) * r, baseY, mid.z + Math.sin(ang) * r);
+            if (k >= CRASH || w.tickCount < 6) return;
+            // the ring holds: whoever inside comes up against a wall is thrown back in and slowed
+            for (LivingEntity v : level().getEntitiesOfClass(LivingEntity.class, w.getBoundingBox().inflate(4, 3, 4), KotmFx.foe(this))) {
+                double d = Math.hypot(v.getX() - mid.x, v.getZ() - mid.z);
+                double off = Math.abs(Mth.wrapDegrees((Math.atan2(v.getZ() - mid.z, v.getX() - mid.x) - ang) * Mth.RAD_TO_DEG));
+                if (off > 200.0 / CAGE_WALLS || d < r - 1.6 || d > r + 1.2) continue;
+                Vec3 back = new Vec3(mid.x - v.getX(), 0, mid.z - v.getZ()).normalize().scale(0.9);
+                v.setDeltaMovement(back.x, 0.25, back.z);
+                v.hurtMarked = true;
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 1, false, false));
+                if (v.invulnerableTime == 0) KotmFx.hit(this, v, dmg(base() * 0.25F), false);
+            }
         });
     }
 }

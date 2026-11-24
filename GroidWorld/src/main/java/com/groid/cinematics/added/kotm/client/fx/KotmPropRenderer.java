@@ -64,9 +64,18 @@ public class KotmPropRenderer extends GeoEntityRenderer<KotmPropEntity> {
         return !e.model().isEmpty();
     }
 
+    /** Props drawn see-through (water): translucent, at this alpha. */
+    private static final java.util.Map<String, Integer> SEE_THROUGH = java.util.Map.of("tide_wall", 170);
+
     @Override
     public RenderType getRenderType(KotmPropEntity e, ResourceLocation texture, MultiBufferSource buffers, float pt) {
-        return RenderType.entityCutoutNoCull(texture);
+        return SEE_THROUGH.containsKey(e.model()) ? RenderType.entityTranslucent(texture) : RenderType.entityCutoutNoCull(texture);
+    }
+
+    @Override
+    public software.bernie.geckolib.core.object.Color getRenderColor(KotmPropEntity e, float pt, int light) {
+        Integer a = SEE_THROUGH.get(e.model());
+        return a == null ? super.getRenderColor(e, pt, light) : software.bernie.geckolib.core.object.Color.ofRGBA(255, 255, 255, a);
     }
 
     @Override
