@@ -254,6 +254,156 @@ public final class BeastParts {
                 p("right_arm", N, 0, "rightArm", "rightElbow", "rightClaw"), p("left_arm", N, 0, "leftArm", "leftElbow", "leftClaw"),
                 p("front_right_leg", N, 0, "frontRightThigh", "frontRightKnee", "frontRightLeg", "frontRightFoot"), p("front_left_leg", N, 0, "frontLeftThigh", "frontLeftKnee", "frontLeftLeg", "frontLeftFoot"),
                 p("hind_right_leg", W, 0, "backRightThigh", "backRightKnee", "backRightLeg", "backRightFoot"), p("hind_left_leg", W, 0, "backLeftThigh", "backLeftKnee", "backLeftLeg", "backLeftFoot"));
+        put(PopoEntity.class, "geo/" + m + "poporemaster.geo.json", "animations/" + m + "poporemaster.animation.json", 1F,
+                p("head", W, 0.12F, "head", "jaw"), p("neck", N, 0, "neck"), p("body", N, 0, "body", "lowerbody"),
+                p("right_arm", N, 0, "rightarm"), p("left_arm", N, 0, "leftarm"), p("right_leg", N, 0, "rightleg"), p("left_leg", N, 0, "leftleg"));
+        // 0.346: the calamities (KOTM): generic zones by body plan; the renderer scale is each beast's own
+        put(com.groid.cinematics.added.kotm.vissiyah.VissiyahEntity.class, "geo/kotm/kc/vissiyah.geo.json", "animations/kotm/kc/vissiyah.animation.json", 1.0F,
+                p("head", W, 0.12F, "head", "jaw"),
+                p("neck", N, 0, "neck"),
+                p("body", N, 0, "upper_body", "lower_body"),
+                p("right_arm", N, 0, "right_arm"),
+                p("left_arm", N, 0, "left_arm"),
+                p("right_leg", N, 0, "right_leg"),
+                p("left_leg", N, 0, "left_leg"),
+                p("right_wing", A, 0.08F, "r_wing", "right_wing", "bone"),
+                p("left_wing", A, 0.08F, "l_wing", "left_wing", "bone2"),
+                p("tail", N, 0, "tail", "tail_2", "tail_3"),
+                p("tail_tip", W, 0.08F, "tail_4", "tail_5"));
+        put(com.groid.cinematics.added.kotm.titanoserpant.TitanoserpantEntity.class, "geo/kotm/kom/titanoserpant.geo.json", "animations/kotm/kom/titanoserpant.animation.json", 1.0F,
+                p("head", W, 0.12F, "head", "lowerjaw"),
+                p("neck", N, 0, "neck", "upperneck"),
+                p("body", N, 0, "upperbody", "lowerbody"),
+                p("left_arm", N, 0, "left_arm", "llowerarm", "lhand", "lfingure"),
+                p("right_arm", N, 0, "right_arm", "rlowerarm", "rhand", "rfingures"),
+                p("left_leg", N, 0, "left_leg", "llowerfoot", "lfoot", "llegfingure"),
+                p("right_leg", N, 0, "right_leg", "rlowerleg", "rfoot", "rfootfonigure"),
+                p("tail", N, 0, "tail", "tail2", "tail3", "tail4"),
+                p("tail_tip", W, 0.08F, "tail5", "tail6", "tail7", "uplip", "fin", "botlip"));
+        put(com.groid.cinematics.added.kotm.grugantuar.GrugantuarEntity.class, "geo/kotm/grug/grugantuar.geo.json", "animations/kotm/grug/grugantuar.animation.json", 1.2F,
+                p("head", W, 0.12F, "head"),
+                p("body", A, 0.12F, "upper_body", "right_rail", "right_top_lid", "right_bottom_lid", "left_rail", "left_top_lid", "left_bottom_lid"),
+                p("right_arm", N, 0, "right_arm", "right_piston", "right_middle_arm", "right_hand"),
+                p("left_arm", N, 0, "left_arm", "left_middle_arm", "left_hand"),
+                p("right_leg", N, 0, "right_leg"),
+                p("left_leg", N, 0, "left_leg"));
+        put(com.groid.cinematics.added.kotm.anguirus.AnguirusEntity.class, "geo/kotm/kc/anguirus_fish.geo.json", "animations/kotm/kc/anguirus_fish.animation.json", 1.2F,
+                p("head", W, 0.12F, "head", "mouth", "nose", "left_ear", "right_ear"),
+                p("body", A, 0.12F, "body", "chest", "saddle"),
+                p("tail", N, 0, "tail", "tail_2"),
+                p("left_leg", N, 0, "left_leg", "left_leg2", "left_leg3"),
+                p("right_leg", N, 0, "right_leg", "right_leg2", "right_leg3"));
+        put(com.groid.cinematics.added.kotm.kinghog.KinghogEntity.class, "geo/kotm/kc/kinghog.geo.json", "animations/kotm/kc/kinghog.animation.json", 1.8F,
+                p("head", W, 0.12F, "head", "right_ear", "left_ear"),
+                p("body", N, 0, "body"),
+                p("left_arm", N, 0, "left_arm"),
+                p("right_arm", N, 0, "right_arm"),
+                p("left_leg", N, 0, "left_leg"),
+                p("right_leg", N, 0, "right_leg"));
+        put(com.groid.cinematics.added.kotm.caligan.CaliganEntity.class, "geo/kotm/kom/caligan.geo.json", "animations/kotm/kom/caligan.animation.json", 1.0F,
+                p("head", W, 0.12F, "head", "r_mandible", "jaw", "l_mandible"),
+                p("neck", N, 0, "neck"),
+                p("body", N, 0, "upper_body", "lower_body"),
+                p("right_arm", N, 0, "right_arm_1", "right_lower_arm_1", "right_arm", "lower_right_arm"),
+                p("left_arm", N, 0, "left_arm_1", "left_lower_arm_1", "left_arm", "lower_left_arm"),
+                p("fins", A, 0.08F, "fin", "fin2", "fin3"),
+                p("tail", N, 0, "tail", "tail2", "tail3"),
+                p("right_leg", N, 0, "right_leg", "right_calf", "right_lower_leg"),
+                p("left_leg", N, 0, "left_leg", "left_calf", "left_lower_leg"));
+        put(com.groid.cinematics.added.kotm.dragan.DraganEntity.class, "geo/kotm/sharp/thedragan.geo.json", "animations/kotm/sharp/thedragan.animation.json", 2.0F,
+                p("head", W, 0.12F, "head", "lip", "jaw", "r_mandi", "l_mandi"),
+                p("neck", N, 0, "neck"),
+                p("body", N, 0, "upper_body", "lower_body"),
+                p("left_wing", A, 0.08F, "left_wing"),
+                p("right_wing", A, 0.08F, "right_wing"),
+                p("left_arm", N, 0, "left_arm", "l_bow", "l_hand", "left_arm2", "l_bow2", "l_hand2", "l_saber2"),
+                p("right_arm", N, 0, "right_arm", "r_bow", "r_hand", "right_arm2", "r_bow2", "r_hand2", "r_saber2"),
+                p("tail", N, 0, "tail3", "tail2", "tail"),
+                p("tail_tip", W, 0.08F, "tail_tip", "buzz_saw"));
+        put(com.groid.cinematics.added.kotm.lucimus.LucimusEntity.class, "geo/kotm/kc/lucimus.geo.json", "animations/kotm/kc/lucimus.animation.json", 1.0F,
+                p("head", W, 0.12F, "head", "Jaw", "Laser", "fea1", "fea2", "fea3", "fea4", "fea5"),
+                p("neck", N, 0, "neck4", "neck5"),
+                p("body", N, 0, "upperhalf", "Belly", "lowerhalf"),
+                p("left_arm", N, 0, "lshoulder", "l4arm", "lhand"),
+                p("right_arm", N, 0, "rshoulder", "r4arm", "rhand"),
+                p("right_leg", N, 0, "BottomRight", "brjoint1", "brjoint2", "brjoint3", "TopRight", "trjoint1", "trjoint2", "trjoint3"),
+                p("left_leg", N, 0, "BottomLeft", "bljoint1", "bljoint2", "bljoint3", "TopLeft", "tljoint1", "tljoint2", "tljoint3"),
+                p("tail", N, 0, "Tail1", "Tail2", "Tail3", "Tail4"));
+        put(com.groid.cinematics.added.kotm.nostarion.NostarionEntity.class, "geo/kotm/kc/nostarioncompletecherry.geo.json", "animations/kotm/kc/nostarioncompletecherry.animation.json", 1.5F,
+                p("head", W, 0.12F, "head", "Top", "Bottom", "left_ear", "right_ear", "left_antler", "right_antler"),
+                p("neck", N, 0, "neck"),
+                p("body", N, 0, "Torso", "Belly"),
+                p("front_left_leg", N, 0, "left_leg", "left_knee"),
+                p("front_right_leg", N, 0, "right_leg", "right_knee"),
+                p("hind_left_leg", N, 0, "back_left_leg", "back_leg_knee"),
+                p("hind_right_leg", N, 0, "back_right_leg", "back_right_knee"),
+                p("tail", N, 0, "tail", "mana"));
+        put(com.groid.cinematics.added.kotm.nectra.NectraEntity.class, "geo/kotm/sharp/nectra.geo.json", "animations/kotm/sharp/nectra.animation.json", 1.3F,
+                p("head", W, 0.12F, "head", "left_antenna", "right_antenna"),
+                p("body", N, 0, "body", "thorax"),
+                p("left_wing", A, 0.08F, "left_wing", "left_low_wing"),
+                p("right_wing", A, 0.08F, "right_wing", "right_low_wing"),
+                p("front_right_leg", N, 0, "r_leg_1", "r_low_leg_1"),
+                p("front_left_leg", N, 0, "l_leg_1", "l_low_leg_1"),
+                p("hind_right_leg", N, 0, "r_leg_2", "r_low_leg_2", "r_leg_3", "r_low_leg_3"),
+                p("hind_left_leg", N, 0, "l_leg_2", "l_low_leg_2", "l_leg_3", "l_low_leg_3"),
+                p("tail", W, 0.1F, "stinger"));
+        put(com.groid.cinematics.added.kotm.fishnectra.FishNectraEntity.class, "geo/kotm/kc/fish_nectra.geo.json", "animations/kotm/kc/fish_nectra.animation.json", 1.0F,
+                p("head", W, 0.12F, "head", "left_antenna", "right_antenna", "l_beam", "right_beam"),
+                p("body", N, 0, "body", "thorax"),
+                p("left_wing", A, 0.08F, "left_wing", "left_low_wing"),
+                p("right_wing", A, 0.08F, "right_wing", "right_low_wing"),
+                p("front_right_leg", N, 0, "r_leg_1", "r_low_leg_1"),
+                p("front_left_leg", N, 0, "l_leg_1", "l_low_leg_1"),
+                p("hind_right_leg", N, 0, "r_leg_2", "r_low_leg_2", "r_leg_3", "r_low_leg_3"),
+                p("hind_left_leg", N, 0, "l_leg_2", "l_low_leg_2", "l_leg_3", "l_low_leg_3"),
+                p("tail", W, 0.1F, "stinger"));
+        put(com.groid.cinematics.added.kotm.titanosalmon.TitanosalmonEntity.class, "geo/kotm/earth/titanosalmon.geo.json", "animations/kotm/earth/titanosalmon.animation.json", 1.5F,
+                p("head", W, 0.12F, "head", "jaw"),
+                p("neck", N, 0, "neck"),
+                p("body", N, 0, "body"),
+                p("left_arm", N, 0, "left_arm"),
+                p("right_arm", N, 0, "right_arm"),
+                p("left_leg", N, 0, "left_leg"),
+                p("right_leg", N, 0, "right_leg"),
+                p("tail", N, 0, "tail", "tail2"),
+                p("tail_tip", W, 0.08F, "tail3", "tail4"));
+        put(com.groid.cinematics.added.kotm.skewdan.SkewdanEntity.class, "geo/kotm/kom/edit_skewdan.geo.json", "animations/kotm/kom/edit_skewdan.animation.json", 1.0F,
+                p("head", W, 0.12F, "head", "jaw", "Tounge", "left_ear", "right_ear"),
+                p("neck", N, 0, "neck"),
+                p("body", N, 0, "upperbody", "lowerbody"),
+                p("left_arm", N, 0, "left_arm", "left_bow", "left_hand", "left_fingures"),
+                p("right_arm", N, 0, "right_arm", "right_bow", "right_hand", "right_fingure"),
+                p("left_wing", A, 0.08F, "left_wing"),
+                p("right_wing", A, 0.08F, "right_wing"),
+                p("left_leg", N, 0, "left_leg", "left_calf", "left_foot", "left_toe"),
+                p("right_leg", N, 0, "right_leg", "right_calf", "right_foot", "right_toe"),
+                p("tail", N, 0, "tail", "tail1", "tail2", "tail4"));
+        put(com.groid.cinematics.added.kotm.grumpzilla.GrumpzillaEntity.class, "geo/kotm/kc/gumpzilla.geo.json", "animations/kotm/kc/gumpzilla.animation.json", 1.8F,
+                p("head", W, 0.12F, "upper_jaw", "lower_jaw", "tounge", "bonetounge2"),
+                p("neck", N, 0, "neck"),
+                p("body", N, 0, "upper_body"),
+                p("right_arm", N, 0, "right_arm"),
+                p("left_arm", N, 0, "left_arm"),
+                p("right_leg", N, 0, "right_leg", "right_knee"),
+                p("left_leg", N, 0, "left_leg", "left_knee"),
+                p("tail", N, 0, "tail", "tail2"),
+                p("tail_tip", W, 0.08F, "tail3", "tail4"));
+        put(com.groid.cinematics.added.kotm.anglopine.AnglopineEntity.class, "geo/kotm/earth/anglopine.geo.json", "animations/kotm/earth/anglopine.animation.json", 1.6F,
+                p("head", W, 0.12F, "head", "horns", "horn", "jaw"),
+                p("body", N, 0, "body"),
+                p("tail", N, 0, "tail", "lower_tail"),
+                p("left_arm", N, 0, "left_arm"),
+                p("right_arm", N, 0, "right_arm"),
+                p("left_leg", N, 0, "left_leg"),
+                p("right_leg", N, 0, "right_leg"));
+        put(com.groid.cinematics.added.kotm.jetoxuwar.JetOxuwarEntity.class, "geo/kotm/kc/oxuwar.geo.json", "animations/kotm/kc/oxuwar.animation.json", 1.0F,
+                p("head", W, 0.12F, "head", "jaw"),
+                p("body", N, 0, "upper_torso", "Body_2"),
+                p("right_arm", N, 0, "right_arm", "right_elbow", "right_wrist"),
+                p("left_arm", N, 0, "left_arm", "left_elbow", "left_wrist"),
+                p("right_leg", N, 0, "right_leg", "right_knee"),
+                p("left_leg", N, 0, "left_leg", "left_knee"));
     }
 
     private static AtomicInteger counter;
@@ -392,6 +542,7 @@ public final class BeastParts {
     /** The move animation an M3H or Unnamed beast is playing ({@code animationprocedure}: "empty" or "" between moves). */
     public static String playing(Entity e) {
         if (e == null) return "";
+        if (e instanceof com.groid.cinematics.added.kotm.KotmBeast kb) return kb.groid$actionClip();
         Field f = ANIM_FIELD.computeIfAbsent(e.getClass(), c -> {
             try {
                 return c.getField("animationprocedure");
@@ -445,9 +596,11 @@ public final class BeastParts {
         }
         int started = BeastAnim.startTick(this.mob);   // GROID: the state machine's start: a move played twice in a row restarts its zones
         if (started >= 0) this.animStart = started;
+        boolean kotm = this.mob instanceof com.groid.cinematics.added.kotm.KotmBeast;
+        if (kotm && !a.isEmpty()) this.animStart = ((com.groid.cinematics.added.kotm.KotmBeast) this.mob).groid$actionStart();
         String use;
         float time;
-        float tempo = (float) com.groid.cinematics.added.m3h.M3hCombat.TEMPO;   // both families' moves play at 1.3
+        float tempo = kotm ? 1F : (float) com.groid.cinematics.added.m3h.M3hCombat.TEMPO;   // the KOTM calamities play at 1   // both families' moves play at 1.3
         String hunt = Hunt.zoneClip(this.mob);   // GROID: the Hunt's reaction, or its lying, sleeping loop
         if (hunt != null && this.rig.has(hunt) && Hunt.zoneLoop(this.mob)) {
             use = hunt;

@@ -60,7 +60,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * is a plain {@link Monster} hostile to players, with no owner, taming, riding, items or drops. A mob supplies its numbers, {@link #registerMoves} and {@link #combatTick}; this holds
  * what all of them share: a synced one-shot animation, delayed hits tied to this entity, the boss bar, target goals and damage helpers.
  */
-public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.cinematics.added.beast.BeastGait.OwnLoop {
+public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.cinematics.added.beast.BeastGait.OwnLoop, com.groid.cinematics.added.beast.BeastParts.BeastPartsHolder {
     private static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> ANIMATION_SEQ = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(KotmBeast.class, EntityDataSerializers.STRING);
@@ -1257,6 +1257,50 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
+    }
+
+    // GROID: hit zones on the model's own bones, generic by body plan (added/beast/BeastParts: a calamity's layout); none for a beast without one
+    private final com.groid.cinematics.added.beast.BeastParts groidParts = com.groid.cinematics.added.beast.BeastParts.of(this);
+    private int zoneSeq = -1, zoneStart;
+
+    @Override
+    public com.groid.cinematics.added.beast.BeastParts groid$parts() {
+        return this.groidParts;
+    }
+
+    /** Both sides: the one-shot it is playing (its zones follow it), and the tick it began. */
+    public String groid$actionClip() {
+        int seq = entityData.get(ANIMATION_SEQ);
+        if (seq != zoneSeq) {
+            zoneSeq = seq;
+            zoneStart = tickCount;
+        }
+        return entityData.get(ANIMATION);
+    }
+
+    public int groid$actionStart() {
+        return zoneStart;
+    }
+
+    @Override
+    public boolean isMultipartEntity() {
+        return this.groidParts != null;
+    }
+
+    @Override
+    public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+        return this.groidParts == null ? null : this.groidParts.parts();
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        if (this.groidParts != null) this.groidParts.setIds(id);
+    }
+
+    @Override
+    public boolean isPickable() {
+        return this.groidParts == null && super.isPickable();   // the zones take the hits
     }
 
     /** GROID: an action's end eases back instead of popping to the rest pose in the frame before the movement clip takes over (BeastParts.BeastPartsHolder). */

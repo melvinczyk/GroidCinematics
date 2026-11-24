@@ -90,7 +90,16 @@ public final class RoyalWounds {
         }
         boss.groid$expose(50);
         boss.triggerAnim("brain_action", "flinch_heavy");
+        // the part drops to whoever broke it (its box is one of the six; the model's own bones are its icon)
+        net.minecraft.world.entity.LivingEntity by = boss.getLastHurtByMob();
+        com.groid.cinematics.added.beast.BeastLoot.partBroken(boss, new com.groid.cinematics.added.beast.BeastParts.Spec(NAMES[part],
+                com.groid.cinematics.added.beast.BeastParts.Zone.NORMAL, 0, java.util.List.of(BONES[part])), by);
     }
+
+    /** The model's bones each box covers, for the dropped part's icon. */
+    private static final String[][] BONES = {{"Torso"}, {"L_neck", "L_neck2", "L_neck3", "L_head", "L_jaw"}, {"neck", "neck3", "neck4", "head", "jaw"},
+            {"R_neck", "R_neck2", "R_neck3", "R_head", "R_jaw"}, {"L_wing", "L_wing2", "L_wing3", "L_wing4", "L_wing5", "L_wing6"},
+            {"R_wing", "R_wing2", "R_wing3", "R_wing4", "R_wing5", "R_wing6"}};
 
     private static String label(int part) {
         return switch (part) {

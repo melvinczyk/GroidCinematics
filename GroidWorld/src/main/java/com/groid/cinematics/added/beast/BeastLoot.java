@@ -109,6 +109,9 @@ public final class BeastLoot {
                     for (String l : audit()) GroidCinematics.LOG.info("[loot] {}", l);
                     return 1;
                 }))
+                .then(net.minecraft.commands.Commands.literal("hit").then(net.minecraft.commands.Commands.argument("part", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .then(net.minecraft.commands.Commands.argument("amount", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(1)).executes(c -> hit(c.getSource(),
+                                c.getArgument("part", String.class), c.getArgument("amount", Float.class))))))
                 .then(net.minecraft.commands.Commands.literal("selftest").executes(c -> selftest(c.getSource())))
                 .then(net.minecraft.commands.Commands.literal("break").then(arg.executes(c -> run(c.getSource(), c.getArgument("part", String.class))))));
     }
@@ -137,6 +140,30 @@ public final class BeastLoot {
         return 1;
     }
 
+    /** Dev: hit the named zone of the nearest beast as the caller, as a player's blow, and say what it did (its health, and whether it broke). */
+    private static int hit(net.minecraft.commands.CommandSourceStack src, String part, float amount) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        Mob best = null;
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32), BeastParts::isBeast))
+            if (best == null || m.distanceToSqr(p) < best.distanceToSqr(p)) best = m;
+        BeastParts bp = best == null ? null : BeastParts.get(best);
+        if (bp == null) {
+            src.sendFailure(Component.literal("[beastpart] no beast within 32 blocks"));
+            return 0;
+        }
+        for (var pe : bp.parts()) {
+            BeastPart z = (BeastPart) pe;
+            if (!z.spec.name().equals(part)) continue;
+            float before = best.getHealth();
+            boolean landed = z.hurt(p.damageSources().playerAttack(p), amount);
+            Mob b = best;
+            src.sendSuccess(() -> Component.literal("[beastpart] landed=" + landed + " hp " + before + " -> " + b.getHealth() + (bp.broken(z.spec) ? " BROKEN" : "")), false);
+            return 1;
+        }
+        src.sendFailure(Component.literal("[beastpart] no zone " + part));
+        return 0;
+    }
+
     private static int count(ServerPlayer p) {
         int n = 0;
         for (ItemStack s : p.getInventory().items) if (s.getItem() == PART.get()) n += s.getCount();
@@ -161,7 +188,7 @@ public final class BeastLoot {
     // ------------------------------------------------------------------------------------------------------------------------ parts
 
     /** A part broke (server): it drops into the breaker's hands. No part for an unknown beast, or a break no player made. */
-    static void partBroken(Mob mob, BeastParts.Spec spec, Entity by) {
+    public static void partBroken(Mob mob, BeastParts.Spec spec, Entity by) {
         String part = spec.name();
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
         if (!(by instanceof ServerPlayer player) || id == null || !TABLE.containsKey(id)) return;
