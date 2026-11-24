@@ -42,7 +42,8 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
 | What | Where | Notes |
 |---|---|---|
 | Kill drops | `added/beast/BeastLoot` + `data/groidcinematics/beast_loot.json` (51 entries: class, element, gem, template) | beast: element gem (purity epic 60 / mythic 30 / ancient 10, placeholder); lesser: no gem; calamity: unique gem, **Prime gem** (its element, always Ancient; `element` per calamity, Lucimus = holy via `compat/spell_holy`) and its template. Gems are empty without Apotheosis (dev client has none). |
-| Parts | `BeastParts` (zones, rupture meter, layouts), `BeastPart`, `BeastLoot.partBroken` | a part drops to whoever broke it; **all 51 entries drop** (section 6). |
+| Calamity part sets | `beast/CalamityParts` | 4 named parts per calamity (zone, title, moves it powers). **Only these drop** (the other zones still break and weaken it); the item is titled ("Vissiyah Lava Throat"); while one is broken its moves are off the brain's list (`KotmBeast`, the 16 KOTM calamities). `selftest` logs `expected=` and `MISMATCH`. Checked in game: all 20 drop exactly 4. |
+| Parts | `BeastParts` (zones, rupture meter, layouts), `BeastPart`, `BeastLoot.partBroken` | a part drops to whoever broke it; **all 51 entries drop** (section 6; a calamity drops only its four signature parts). |
 | Part icon | `PartRenderer` (client BEWLR) | the beast's own GeckoLib model cut to the part's bones, in its skin; a bone item for a non-GeckoLib model |
 | Armor addon | `BeastAddon` | anvil: armor + part; 1 part, 3 levels; head to helmet (crit), body to chest (max health), legs and arms to leggings (speed), tail and wing to boots (dodge); values by lesser/beast/calamity (placeholders) |
 | Beast Essence | `BeastLoot.ESSENCE`, `grind` (Forge `GrindstoneEvent.OnPlaceItem`), `essence()` | a part alone in a grindstone: lesser 1, beast 3, calamity 10, head and body double (placeholders). **Checked in game 2026-11-24: Gumborah speed 0.32 to 0.21 and blows x0.65 with all 8 boxes broken, Kraken 0.24 to 0.19 and x0.72 with 4; blood seen on Gumborah. Icon is the blood-drop sprite (placeholder, needs art, `docs/PIXEL_ART.md`). |
@@ -98,8 +99,7 @@ blow cut are checked by code only. Five table gaps in the design: Leivekilth, Ra
 6. Gem balance (purity odds 60/30/10, essence yields, addon values, element ability numbers) and licences of the ported art (`THIRD_PARTY.md`, blood sprites not checked).
 7. Far dungeons (the owner's list is not in the repo), the Fusion Altar's fusion list, Fabled supply on repeat Mythic kills.
 8. Affix safety ceilings (`max_health_damage`, `current_hp_damage`, armor shred on bosses); the Far Pressure clamp is not applied to addons.
-9. For all calamities: a unique part set by name (the design says 3 to 4 unique parts;
-   today they are generic by body plan, which the owner chose 2026-11-23).
+9. (Done 0.353.0, owner 2026-11-24) Each calamity has four named signature parts (`CalamityParts`); open: the King's and Queen's head names, and the lock lists, are my guesses: check them.
 
 ## 8. Doc map
 

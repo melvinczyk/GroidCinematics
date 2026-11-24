@@ -135,7 +135,8 @@ public final class BeastLoot {
                 p.getInventory().clearContent();
                 int made = woundAll(m, p);
                 if (made >= 0) {
-                    GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={}", id.getPath(), TABLE.get(id).cls(), made, made, count(p));
+                    int got = count(p), want = want(id, made);
+                    GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={} expected={}{}", id.getPath(), TABLE.get(id).cls(), made, made, got, want, got != want ? "  MISMATCH" : "");
                     p.getInventory().clearContent();
                     m.discard();
                     continue;
@@ -144,7 +145,8 @@ public final class BeastLoot {
             p.getInventory().clearContent();
             int specs = bp == null ? 0 : bp.size(), before = 0, done = 0;
             for (int i = 0; i < specs; i++) if (bp.devBreak(bp.spec(i).name(), p) == null) done++;
-            GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={}{}", id.getPath(), TABLE.get(id).cls(), specs, done, count(p) - before, specs == 0 ? "  NO PART SYSTEM" : "");
+            int got = count(p) - before, want = want(id, done);
+            GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={} expected={}{}{}", id.getPath(), TABLE.get(id).cls(), specs, done, got, want, specs == 0 ? "  NO PART SYSTEM" : "", got != want ? "  MISMATCH" : "");
             m.discard();
         }
         p.getInventory().clearContent();
@@ -170,6 +172,11 @@ public final class BeastLoot {
         src.sendSuccess(() -> Component.literal("[boxwound] broke " + n + " speed " + before + " (applies next tick) blowCut " + w.blowCut()), false);
         GroidCinematics.LOG.info("[boxwound] {} broke={} speedBefore={} blowCut={}", b.getType().getDescriptionId(), n, before, w.blowCut());
         return 1;
+    }
+
+    /** What a beast should drop when every part is broken: a calamity its signature parts, any other every part. */
+    private static int want(ResourceLocation id, int broke) {
+        return TABLE.get(id).cls().equals("calamity") ? CalamityParts.count(id.getPath()) : broke;
     }
 
     /** Dev: hit the named zone of the nearest beast as the caller, as a player's blow, and say what it did (its health, and whether it broke). */
@@ -243,11 +250,14 @@ public final class BeastLoot {
         String part = spec.name();
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
         if (!(by instanceof ServerPlayer player) || id == null || !TABLE.containsKey(id)) return;
+        CalamityParts.Sig sig = CalamityParts.of(id.getPath(), part);
+        if (TABLE.get(id).cls().equals("calamity") && sig == null) return;   // a calamity pays only its own signature parts (CalamityParts)
         ItemStack s = new ItemStack(PART.get());
         CompoundTag t = s.getOrCreateTag();
         t.putString("beast", id.toString());
         t.putString("part", part);
         t.putString("class", TABLE.get(id).cls());
+        if (sig != null) t.putString("title", sig.title());
         t.putString("bones", String.join(",", spec.bones()));   // the icon is these bones of the beast's own model (PartRenderer)
         ItemHandlerHelper.giveItemToPlayer(player, s);
         player.displayClientMessage(Component.translatable("beast_part.broke", PartItem.name(s)).withStyle(ChatFormatting.GOLD), true);
@@ -278,7 +288,7 @@ public final class BeastLoot {
             ResourceLocation id = new ResourceLocation(t.getString("beast"));
             var type = ForgeRegistries.ENTITY_TYPES.getValue(id);
             Component beast = type == null ? Component.literal(id.getPath()) : type.getDescription();
-            String part = t.getString("part").replace('_', ' ');
+            String part = t.contains("title") ? t.getString("title") : t.getString("part").replace('_', ' ');
             return Component.translatable("item.groidcinematics.beast_part.named", beast, Component.literal(capitalize(part)));
         }
 

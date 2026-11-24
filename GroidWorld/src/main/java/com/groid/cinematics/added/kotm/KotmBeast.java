@@ -334,6 +334,7 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
             if (a.enraged() && !enraged) continue;
             if (d < a.min() || d > a.max()) continue;
             if (readyAt.getOrDefault(a.name(), 0) > age) continue;
+            if (com.groid.cinematics.added.beast.CalamityParts.locked(this, a.name())) continue;   // the part that powers it is broken
             if (a.when() != null && !a.when().test(t)) continue;
             if (ok.size() > 0 && a.name().equals(lastPick)) continue;           // never the same move twice running while another is ready
             float w = a.weight() * (stuck && a.ranged() ? 4 : 1);
