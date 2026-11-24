@@ -63,7 +63,7 @@ public class KotmPropEntity extends KotmFxEntity implements GeoEntity {
         return this;
     }
 
-    /** Loops this animation of its file from now on ("" for none). */
+    /** Loops this animation of its file from now on ("" for none; "!name" plays it as its file's loop setting says: once, or held on its last frame). */
     public KotmPropEntity anim(String name) {
         entityData.set(ANIM, name);
         return this;
@@ -172,7 +172,10 @@ public class KotmPropEntity extends KotmFxEntity implements GeoEntity {
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "loop", 2, e -> {
             String a = entityData.get(ANIM);
-            return a.isEmpty() ? PlayState.STOP : e.setAndContinue(RawAnimation.begin().thenLoop(a));
+            if (a.isEmpty()) return PlayState.STOP;
+            // "!name" plays it as its file says (a rise held on its last frame, a burst played once); a bare name loops
+            return e.setAndContinue(a.startsWith("!") ? RawAnimation.begin().then(a.substring(1), software.bernie.geckolib.core.animation.Animation.LoopType.DEFAULT)
+                    : RawAnimation.begin().thenLoop(a));
         }));
     }
 

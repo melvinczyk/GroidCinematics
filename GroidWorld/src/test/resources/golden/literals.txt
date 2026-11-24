@@ -856,7 +856,7 @@
 1	 × 
 1	 • 
 1	 → 
-11	!
+12	!
 1	! ALMOST THERE!
 1	! FINISH IT!
 1	! GO GO GO!
@@ -865,7 +865,9 @@
 1	! Stay up!
 1	! You can do this!
 2	!abyss_team
+1	!burst
 24	!creative
+1	!rise
 24	!spectator
 34	#
 1	#   #####    #
@@ -12891,7 +12893,7 @@
 1	connected_side
 1	constellation,tentacles,gate,eclipse
 2	constrict
-1	constrict crush_coil coil
+1	constrict crush_coil coil tide_cage
 2	construct
 2	consts
 1	consumeSummonItem
@@ -16130,6 +16132,7 @@
 1	g_tempest
 1	g_thrash
 1	g_tide
+1	g_tide_cage
 1	g_titan_stomp
 7	g_toward
 2	g_trip
@@ -26210,6 +26213,7 @@
 1	sure thing
 4	surf
 1	surface
+1	surge
 1	surgeSpeedMultiplier
 1	surrounded
 12	survival
@@ -27519,11 +27523,13 @@
 5	tidal_burst
 13	tidal_lock
 7	tide
+2	tide_cage
 1	tide_grotto
 1	tide_jet
 1	tide_jet snap
 2	tide_one
 2	tide_two
+2	tide_wall
 1	tidied
 2	tidy
 1	tidy's

@@ -40,6 +40,15 @@ def bodyp(a, dy=0.0):
     return {'body': [a, 0, 0], 'body.pos': list(np.round(t / sg, 3)), 'neck.pos': list(np.round(neck / sg, 3))}
 
 
+def bodyr(a, yaw=0.0, roll=0.0, dy=0.0):
+    """bodyp with a yaw and a roll too: the whole body turns about the hind feet' ground point (the chest swings, the hind feet stay put) and the neck's base is carried."""
+    R = fk_joints.rot(a, yaw, roll)
+    t = FOOT - (BODY_PIVOT + R @ (FOOT - BODY_PIVOT)) + np.array([0, dy, 0])
+    neck = (BODY_PIVOT + R @ (NECK_BASE - BODY_PIVOT) + t) - NECK_BASE
+    sg = fk_joints.POS_SIGN
+    return {'body': [a, yaw, roll], 'body.pos': list(np.round(t / sg, 3)), 'neck.pos': list(np.round(neck / sg, 3))}
+
+
 def legs_for(a):
     """The hind thighs counter-turn against the body's pitch so the feet stay under the hips."""
     return -0.8 * a
@@ -168,6 +177,74 @@ def attacks():
                            P(2.3, neck=-2, upperneck=-2, head=-3, lowerjaw=6, **{'body': [0, 0, 0], 'body.pos': [0, 0, 0], 'neck.pos': [0, 0, 0]}, left_arm=[-8, 0, -6], right_arm=[-8, 0, 6], llowerarm=0, rlowerarm=0,
                              left_leg=0, right_leg=0, llowerfoot=0, rlowerleg=0, lfoot=0, rfoot=0, tail=0, tail2=0, tail3=0, tail4=0, tail5=0))
     HITS['g_undertow'] = (1.0, 1.55)
+
+    # Tide Cage (5.2 s; 0.2 after the owner: the body snakes, bigger strides, a low hunting head, a long high rear and a roar that breaks the walls). The game drives it
+    # round the quarry in a circle (the quarry on its LEFT) while it slithers: a low crouch (0-0.3 s); then the whole body swings in an S about the hind feet, the neck
+    # base carried, the tail swinging the other way, the four legs striding in walking order, the head low and pushed forward, turned in on the quarry (0.35-2.85 s; a
+    # water wall rises behind it every few steps). It stops and gathers itself (2.9-3.5 s), rears high, chest off the ground, and roars (3.9-4.6 s): the walls crash in at
+    # the roar's peak (4.1 s). Then it drops onto its forefeet (4.75 s) and settles.
+    import math
+
+    def stride(t0, t1, period, amp_leg=34, amp_arm=30):
+        out, t = [], t0
+        while t < t1 + 1e-9:
+            env = math.sin(math.pi * min(1.0, (t - t0) / max(1e-9, t1 - t0))) ** 0.5
+            ph = 2 * math.pi * (t - t0) / period
+            l, r = math.sin(ph), math.sin(ph + math.pi)
+            a_l, a_r = math.sin(ph + math.pi * 0.5), math.sin(ph + math.pi * 1.5)     # front legs a quarter step behind the hind legs (a walking order)
+            out.append(P(t, left_leg=[env * amp_leg * l, 0, -5], right_leg=[env * amp_leg * r, 0, 5],
+                         llowerfoot=env * 30 * max(0, -l), rlowerleg=env * 30 * max(0, -r), lfoot=-env * 14 * l, rfoot=-env * 14 * r,
+                         left_arm=[env * amp_arm * a_l, 0, -12], right_arm=[env * amp_arm * a_r, 0, 12], llowerarm=-env * 26 * max(0, a_l), rlowerarm=-env * 26 * max(0, a_r)))
+            t += 0.05
+        return out
+
+    def slither(t0, t1, period, yaw, roll, look):
+        """The whole body swings side to side in an S (bodyr: about the hind feet, neck carried), leaning into the left turn; the head stays low, pushed forward and turned
+        in on the quarry, steadied against the swing; the tail swings the other way down its length. Eased in and out."""
+        out, t = [], t0
+        while t < t1 + 1e-9:
+            e = math.sin(math.pi * min(1.0, (t - t0) / max(1e-9, t1 - t0))) ** 0.4
+            sw = math.sin(2 * math.pi * (t - t0) / period)
+            d = dict(bodyr(2 * e, yaw * e * sw, roll * e, -2 * e))
+            # the neck follows the chest's swing (it hangs off the root, so a still neck opens the joint); the upper neck and head turn back against it, so the head stays on the quarry
+            d.update(neck=[18 * e, (0.8 * yaw * sw + 0.5 * look) * e, 0], upperneck=[6 * e, (-0.45 * yaw * sw + 0.3 * look) * e, 0],
+                     head=[-12 * e, (-0.3 * yaw * sw + 0.2 * look) * e, 0], lowerjaw=10 * e + 3 * e * abs(sw))
+            for k, (bn, amp) in enumerate((('tail', 6), ('tail2', 7), ('tail3', 8), ('tail4', 8), ('tail5', 8), ('tail6', 7), ('tail7', 6))):
+                d[bn] = [0, -amp * e * math.sin(2 * math.pi * (t - t0) / period - k * 0.5), 0]
+            out.append(P(t, **d))
+            t += 0.05
+        return out
+
+    RA = 34      # how high it rears (degrees of body pitch)
+
+    def mixd(a, b, f):
+        def v(x):
+            return x if isinstance(x, (list, tuple)) else [x, 0, 0]
+        return {k: [v(a.get(k, 0))[c] + (v(b.get(k, 0))[c] - v(a.get(k, 0))[c]) * f for c in range(3)] for k in set(a) | set(b)}
+
+    gather = dict(neck=22, upperneck=8, head=-6, lowerjaw=8, left_arm=[10, 0, -10], right_arm=[10, 0, 10], llowerarm=-20, rlowerarm=-20, left_leg=[16, 0, -6], right_leg=[16, 0, 6],
+                  llowerfoot=-10, rlowerleg=-10, tail=-4, tail2=-4, tail3=-3)
+    rear = dict(neck=-34, upperneck=-24, head=-24, lowerjaw=30, left_arm=[-52, 0, -34], right_arm=[-52, 0, 34], llowerarm=-30, rlowerarm=-30, tail=12, tail2=10, tail3=8, tail4=6,
+                left_leg=[-30, 0, -10], right_leg=[-30, 0, 10], llowerfoot=44, rlowerleg=44, lfoot=-18, rfoot=-18)
+    drop = dict(neck=8, upperneck=6, head=2, lowerjaw=16, left_arm=[-10, 0, -14], right_arm=[-10, 0, 14], llowerarm=-8, rlowerarm=-8, tail=-6, tail2=-6, tail3=-5,
+                left_leg=[8, 0, -4], right_leg=[8, 0, 4], llowerfoot=-4, rlowerleg=-4, lfoot=4, rfoot=4)
+    roar = [P2(t, False, -RA - 1.5 * (i / 8) + (1.0 if i % 2 else -1.0), -4,
+               **dict(rear, head=-24 - 3 * (i / 8) + (2.0 if i % 2 else -2.0), lowerjaw=30 + (2 if i % 2 else -2)))
+            for i, t in enumerate((3.98, 4.06, 4.14, 4.22, 4.30, 4.38, 4.46, 4.54, 4.62))]
+    c['g_tide_cage'] = clip(5.2,
+                            P2(0.3, False, 4, -2, neck=16, upperneck=6, head=-10, lowerjaw=6, left_leg=[12, 0, -6], right_leg=[12, 0, 6], llowerfoot=-6, rlowerleg=-6),
+                            *slither(0.35, 2.85, 1.24, 9, -6, 26),
+                            *stride(0.35, 2.85, 0.62),
+                            P2(3.45, False, 6, -3, **gather),
+                            # the chest travels an arc as it rises: keys along it so the carried neck base follows it (straight keys cut the arc and open the neck)
+                            *[P2(3.45 + 0.45 * f, False, 6 + (-RA - 6) * f, -3 - f, **mixd(gather, rear, f)) for f in (0.25, 0.5, 0.75)],
+                            P2(3.9, False, -RA, -4, **rear),
+                            *roar,
+                            *[P2(4.62 + 0.13 * f, True, -RA - 1.5 + (8 + RA + 1.5) * f, -4 + 2 * f, **mixd(rear, drop, f)) for f in (0.34, 0.67)],
+                            P2(4.75, True, 8, -2, **drop),
+                            P(5.05, neck=2, upperneck=2, head=0, lowerjaw=4, **{'body': [0, 0, 0], 'body.pos': [0, 0, 0], 'neck.pos': [0, 0, 0]}, left_arm=[-4, 0, -4], right_arm=[-4, 0, 4],
+                              llowerarm=0, rlowerarm=0, left_leg=0, right_leg=0, llowerfoot=0, rlowerleg=0, lfoot=0, rfoot=0, tail=0, tail2=0, tail3=0, tail4=0, tail5=0, tail6=0, tail7=0))
+    HITS['g_tide_cage'] = (4.1, 4.75)
     return c
 
 
