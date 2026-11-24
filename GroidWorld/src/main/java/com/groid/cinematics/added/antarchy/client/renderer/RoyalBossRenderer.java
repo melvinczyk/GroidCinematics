@@ -66,6 +66,7 @@ public class RoyalBossRenderer extends GeoEntityRenderer<RoyalBossEntity> {
    public RoyalBossRenderer(EntityRendererProvider.Context context) {
       super(context, new RoyalBossModel());
       this.shadowRadius = 8.0F;
+      this.addRenderLayer(new com.groid.cinematics.added.beast.BoxWounds<>(this, RoyalBossEntity::groid$wounds, 0x7A1414));   // GROID: wounds where its boxes are hurt
       this.addRenderLayer(new RoyalBossRenderer.RoyalAfterimageLayer(this));
       this.addRenderLayer(new RoyalBossRenderer.RoyalGlimmerEmissiveLayer(this));
    }

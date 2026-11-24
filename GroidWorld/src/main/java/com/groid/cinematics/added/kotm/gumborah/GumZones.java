@@ -43,7 +43,7 @@ public final class GumZones {
             pool[i] = (Float) BOXES[i][6];
             this.zones[i] = new Zone(mob, i, (Float) BOXES[i][4], (Float) BOXES[i][5]);
         }
-        this.wounds = new MultipartWounds(mob, names, bones, pool);
+        this.wounds = new MultipartWounds(mob, names, bones, pool).clientBlood().at(i -> this.zones[i] == null ? null : this.zones[i].position().add(0, this.zones[i].getBbHeight() * 0.5, 0));
     }
 
     public MultipartWounds wounds() {

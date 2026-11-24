@@ -85,6 +85,20 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
     private static int made;
 
     private static ResourceLocation texture(ResourceLocation base, BakedGeoModel model, BeastParts bp, byte[] states, int blood) {
+        return make(base, states, blood, (i, w, h) -> rects(model, bp.spec(i).bones(), w, h));
+    }
+
+    /** The texrect lists of one part (box) of a beast, for a skin of this size. */
+    public interface Rects {
+        List<int[]> of(int part, int w, int h);
+    }
+
+    /** The wound texture for these part states over this skin (cached by skin and states); null if the skin cannot be read. Shared with {@link BoxWounds}. */
+    public static ResourceLocation makeFor(ResourceLocation base, byte[] states, int blood, Rects rectsOf) {
+        return make(base, states, blood, rectsOf);
+    }
+
+    static ResourceLocation make(ResourceLocation base, byte[] states, int blood, Rects rectsOf) {
         StringBuilder k = new StringBuilder(base.toString()).append('|');
         for (byte b : states) k.append(b);
         String key = k.toString();
@@ -96,7 +110,7 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
         out.fillRect(0, 0, skin.getWidth(), skin.getHeight(), 0);
         for (int i = 0; i < states.length; i++) {
             if (states[i] <= 0) continue;
-            List<int[]> rects = rects(model, bp.spec(i).bones(), skin.getWidth(), skin.getHeight());
+            List<int[]> rects = rectsOf.of(i, skin.getWidth(), skin.getHeight());
             stamp(out, skin, rects, states[i], blood, i);
         }
         ResourceLocation id = new ResourceLocation("groidcinematics", "hunt_wound/" + (made++));
@@ -120,7 +134,7 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
     }
 
     /** The texture rectangles (x0, y0, x1, y1 in pixels) of every face of the cubes of these bones and their children. */
-    private static List<int[]> rects(BakedGeoModel model, List<String> bones, int w, int h) {
+    static List<int[]> rects(BakedGeoModel model, List<String> bones, int w, int h) {
         List<int[]> out = new ArrayList<>();
         for (String n : bones) model.getBone(n).ifPresent(b -> collect(b, out, w, h, n.equals(b.getName())));
         return out;

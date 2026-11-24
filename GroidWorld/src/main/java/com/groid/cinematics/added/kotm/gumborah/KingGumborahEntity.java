@@ -2157,6 +2157,7 @@ public class KingGumborahEntity extends Monster {
    public void baseTick() {
       super.baseTick();
       this.groid$zones.place();
+      if (!this.level().isClientSide) this.groid$zones.wounds().tick();
    }
 
    public boolean hurt(DamageSource var1, float var2) {

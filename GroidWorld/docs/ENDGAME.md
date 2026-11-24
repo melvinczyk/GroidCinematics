@@ -42,21 +42,26 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
 | What | Where | Notes |
 |---|---|---|
 | Kill drops | `added/beast/BeastLoot` + `data/groidcinematics/beast_loot.json` (51 entries: class, element, gem, template) | beast: element gem (purity epic 60 / mythic 30 / ancient 10, placeholder); lesser: no gem; calamity: unique gem, **Prime gem** (its element, always Ancient; `element` per calamity, Lucimus = holy via `compat/spell_holy`) and its template. Gems are empty without Apotheosis (dev client has none). |
-| Parts | `BeastParts` (zones, rupture meter, layouts), `BeastPart`, `BeastLoot.partBroken` | a part drops to whoever broke it; **all 51 entries drop** (section 6). |
+| Calamity part sets | `beast/CalamityParts` | 4 named parts per calamity (zone, title, moves it powers). **Only these drop** (the other zones still break and weaken it); the item is titled ("Vissiyah Lava Throat"); while one is broken its moves are off the brain's list (`KotmBeast`, the 16 KOTM calamities). `selftest` logs `expected=` and `MISMATCH`. Checked in game: all 20 drop exactly 4. |
+| Parts | `BeastParts` (zones, rupture meter, layouts), `BeastPart`, `BeastLoot.partBroken` | a part drops to whoever broke it; **all 51 entries drop** (section 6; a calamity drops only its four signature parts). |
 | Part icon | `PartRenderer` (client BEWLR) | the beast's own GeckoLib model cut to the part's bones, in its skin; a bone item for a non-GeckoLib model |
 | Armor addon | `BeastAddon` | anvil: armor + part; 1 part, 3 levels; head to helmet (crit), body to chest (max health), legs and arms to leggings (speed), tail and wing to boots (dodge); values by lesser/beast/calamity (placeholders) |
-| Beast Essence | `BeastLoot.ESSENCE`, `grind` (Forge `GrindstoneEvent.OnPlaceItem`), `essence()` | a part alone in a grindstone: lesser 1, beast 3, calamity 10, head and body double (placeholders). **Untested in game.** Icon is the blood-drop sprite (placeholder, needs art, `docs/PIXEL_ART.md`). |
+| Beast Essence | `BeastLoot.ESSENCE`, `grind` (Forge `GrindstoneEvent.OnPlaceItem`), `essence()` | a part alone in a grindstone: lesser 1, beast 3, calamity 10, head and body double (placeholders). **Checked in game 2026-11-24: Gumborah speed 0.32 to 0.21 and blows x0.65 with all 8 boxes broken, Kraken 0.24 to 0.19 and x0.72 with 4; blood seen on Gumborah. Icon is the blood-drop sprite (placeholder, needs art, `docs/PIXEL_ART.md`). |
 | Break effects, M3H and Unnamed beasts | `BeastBreaks` + `Hunt` | per-move damage cuts, slowing, a broken head makes it target who hurt it, bleeding, wound skin (`HuntWounds`), reel/limp/flee |
 | The 16 KOTM calamities | `kotm/KotmBeast` is a `BeastPartsHolder`; layouts at the end of `BeastParts`' static block; `Hunt.enableLight` in `HuntBeasts.init` | generic zones by body plan; the **light Hunt**: wounds, bleeding, slowing, wound skin, blows cut as a whole by what is broken (`BeastBreaks.blended`/`hurt`); never reels, staggers, flees or sleeps |
-| Boxes of their own | `beast/MultipartWounds` (Kraken, King Gumborah), `kotm/gumborah/GumZones`, `antarchy/entity/royal/RoyalWounds` (King and Queen) | blows counted per box, a box breaks at its share of the beast's health, drops its part, mends after a minute. Gumborah is not GeckoLib: its 8 boxes sit at the model's rest pose and do not follow a wing beat. These four have no break weakening, bleeding or wound skin yet. |
+| Boxes of their own | `beast/MultipartWounds` (Kraken, King Gumborah), `kotm/gumborah/GumZones`, `antarchy/entity/royal/RoyalWounds` (King and Queen) | blows counted per box, a box breaks at its share of the beast's health, drops its part, mends after a minute. Gumborah is not GeckoLib: its 8 boxes sit at the model's rest pose and do not follow a wing beat. The Kraken and King Gumborah (`MultipartWounds.tick`/`blowCut`, 0.350.0) now bleed from a hurt box, slow 5% per broken box (max 35%) and hit 8% weaker per broken box (max 35%); the King and Queen already bled, slowed and lost head/wing moves in `RoyalWounds`. **Wound skin** (0.351.0): the Kraken (`BoxWounds` layer) and Gumborah (`GumWounds`, by hand over its baked model) draw wounds on the bones of each hurt or broken box; `MultipartWounds` sends the box states as the Hunt's part sync. Seen in game. The King and Queen draw it too (`BoxWounds` over `RoyalWounds`, 0.352.0). Gumborah's blood is drawn by the client at the posed bones (`GumWounds.bleed`), since its boxes sit at the rest pose. Untested in game. |
 | Element gem abilities | `gear/gem/` (11 abilities), `tools/gen_gem_vfx.py` | built, bridge-tested; not with real socketed gems |
-| Memory Hall payouts | `memory/` (`rewards.json`, `hall.json`) | the orb sets the altar; first win pays the orb's table. **`rewards.json` still names 7.3.5 items** (section 5). |
+| Memory Hall payouts | `memory/` (`rewards.json` `boss`, `Hall.won`, `MemoryData.bossReward`) | socket items, 0.353.0: Reinforced Gem Slate from every boss, the Sigil of Elevation from Esoteric-orb ones (15% Heirloom); first win, twice on the first Ascended. Counts placeholders. |
+| Delve payouts | `rewards.json` `table`, `MemoryData.reward` (`minRating`), `MemoryRealm.payDelve` | 0.354.0: the orb's own rung material (7.4.8 ids, Apotheosis fallback), more at rating bands 2, 4, 7; no gem dust; sockets, Enhancement, Rebirth sigils; old gems as before. Counts placeholders. |
+| Fabled material | `boss/MythicRewards` (from `BossFights.kill`) | 0.354.0: a Mythic (tier 5) kill pays 1 `fallen_gems_affixes:fabled_material` to every credited player, every kill. Mythics are still sealed (`BossGates`), so it pays nothing until that seal is lifted. |
+| Essence as reforge fuel | `recipes/sigil_of_rebirth_from_essence.json` | 0.354.0: 7.4.8 reforges with the Sigil of Rebirth (6 from 3 gem dust + 6 gem-fused slate); this recipe takes 3 essence for the dust. Not limited to Artifact+ (needs the Apotheosis fork). |
+| Common sockets on Artifact+ | Fallen fork `TieredSocketHelper.newSocketTier` | a new socket is never rolled: above Ancient it starts Common, Ancient and below untiered. Elevation is the only way up. Builds; untested in game. |
 
 ## 4. Dev tools
 
 - `/groid beastpart parts | break <part> | hit <part> <damage> | audit | selftest` (operators; `BeastLoot.command`). `selftest` spawns each of the 51 entries beside you, breaks every part
   (wounding the boxes of the four with their own systems), counts the part items and logs one `[loot]` line each (`grep "\[loot\]" GroidWorld/run/logs/latest.log`): a
-  line with `NO PART SYSTEM` or `dropped` != `broke` is a bug. `audit` logs what each entry pays on a kill and whether its entity exists. `hit` sends a player's blow
+  line with `NO PART SYSTEM` or `dropped` != `broke` is a bug. `boxwound` breaks every box of the nearest Kraken or Gumborah (prints speed and blow cut). `audit` logs what each entry pays on a kill and whether its entity exists. `hit` sends a player's blow
   through a zone (health before and after, BROKEN). Wait about 10 s after `selftest` before reading the log.
 - Run it on a fresh client (`python tools/agent.py start --keep`, `docs/AGENT_TESTING.md`). A first `selftest` in a client that has only just loaded once reported 9 Antarchy
   beasts as having no parts (assets not ready); rerun before believing a `NO PART SYSTEM`.
@@ -70,14 +75,13 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
   cutting restricted to next-tier material, condensed gem dust in the gem-cutting dust slot with `DustValues`, per-rarity cut cost, Festive extra drops 20 to 4). **It
   builds (`7.4.8-groid1`) and has never been run.** Reforging uses upstream's Sigil of Rebirth (our dust-in-reforging patch was dropped). Open: whether Passive Skill Tree works with it (unknown
   what breaks; the pack's PST jar bundles Apotheosis gem models and lists Apothic Curios as optional), the Esoteric Reforging Table, rarity files for the new rungs.
-- **`memory/rewards.json`** pays 7.3.5 items (`apotheosis:superior_sigil_of_socketing`, `superior_sigil_of_enhancement`, which 7.4.8 removes) and has no rung materials (it names
-  `artifact_shards`, `core_of_the_family`, `galactic_core`; the real ids are in section 1). Fix it with the swap.
+- `memory/rewards.json` now names 7.4.8, Apotheotic Additions and Fallen ids (0.354.0); with the live pack still on 7.3.5 those entries pay their Apotheosis fallback or nothing.
 - **Beast Essence as reforge fuel** needs the Artifact+ reforging recipes to exist (the swap). In 7.3.5 the reforging menu takes dust in slot 2; in 7.4.8 the Sigil of Rebirth, so the
   essence swap for the new rungs goes in the fork or the Esoteric Reforging Table.
 - **Fabled material** has no source in code (the fork cut the universal boss loot): write it for Mythic kills.
 - **Sockets on Artifact+ gear start Common** and rise only by Elevation: the fork's `socket_tiers/*.json` roll chances (Common 40 to Ancient 5) must be switched off for the new rungs, and Elevation's
   cap checked against them. Apothic Extensions adds no items (two client screens: the Affix Codex and an attribute search).
-- **Delve payouts by rating band** (`delve/` rewards, `DELVE_DEPTH.md` bands) and **memory boss payouts** (Reinforced Gem Slate, Sigil of Elevation): wire after the swap.
+- Delve payouts by rating band and memory boss socket payouts are wired (0.354.0, section 3); the counts are placeholders for balancing.
 
 ## 6. Part coverage (verified 2026-11-23 with `selftest`)
 
@@ -98,8 +102,7 @@ blow cut are checked by code only. Five table gaps in the design: Leivekilth, Ra
 6. Gem balance (purity odds 60/30/10, essence yields, addon values, element ability numbers) and licences of the ported art (`THIRD_PARTY.md`, blood sprites not checked).
 7. Far dungeons (the owner's list is not in the repo), the Fusion Altar's fusion list, Fabled supply on repeat Mythic kills.
 8. Affix safety ceilings (`max_health_damage`, `current_hp_damage`, armor shred on bosses); the Far Pressure clamp is not applied to addons.
-9. For the four box-based calamities: the light Hunt (break weakening, bleeding, wound skin); for all calamities: a unique part set by name (the design says 3 to 4 unique parts;
-   today they are generic by body plan, which the owner chose 2026-11-23).
+9. (Done 0.353.0, owner 2026-11-24) Each calamity has four named signature parts (`CalamityParts`); open: the King's and Queen's head names, and the lock lists, are my guesses: check them.
 
 ## 8. Doc map
 

@@ -1102,7 +1102,7 @@ public final class Hall {
     }
 
     /**
-     * A win. Paying (the boss's first, or its first Ascended): the orb is spent for the orb's table (twice over Ascended), the boss's trophy head (gilded
+     * A win. Paying (the boss's first, or its first Ascended): the orb is spent for the orb's boss table, socket items (twice over Ascended), the boss's trophy head (gilded
      * Ascended) and the boss's own loot. Any other win pays nothing and the orb comes back: only the record moves.
      */
     private static void won(ServerPlayer p, Visit v) {
@@ -1116,7 +1116,7 @@ public final class Hall {
         boolean paid = v.pays && !v.stake.isEmpty();
         if (paid) {
             MemoryOrb o = (MemoryOrb) v.stake.getItem();
-            for (int i = 0; i < (asc ? 2 : 1); i++) for (ItemStack it : MemoryData.reward(o.tier, o.unquiet, p.getRandom())) giveOrb(p, it);
+            for (int i = 0; i < (asc ? 2 : 1); i++) for (ItemStack it : MemoryData.bossReward(o.tier, o.unquiet, p.getRandom())) giveOrb(p, it);
             var row = com.groid.cinematics.trophy.Trophies.of(s.boss);
             if (row != null) {
                 ItemStack head = row.stack(null);
