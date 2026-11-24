@@ -233,7 +233,7 @@ public class PickScreen extends Screen {
                 default -> card(g, i);
             }
         }
-        if (look.equals("shop")) textC(g, m.skip() == 1 ? m.title().replace("The Smith: ", "Works gear up to ") + ". Esc to leave" : "Esc to leave", X + W / 2f, Y + H - 13, FAINT, 1);
+        if (look.equals("shop")) textC(g, m.skip() == 1 ? m.title().replace("The Smith: ", "Gear ") + ". Esc to leave" : "Esc to leave", X + W / 2f, Y + H - 13, FAINT, 1);
         else if (!look.equals("event") && !look.equals("choice")) buttonRow(g);
         g.pose().popPose();
         if (hover != was && hover >= 0) snd(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.5f, .3f);
