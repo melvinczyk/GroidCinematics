@@ -52,15 +52,11 @@ public final class MemoryCommands {
                             SmithShop.devPick(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"));
                             return 1;
                         })))
-                        .then(Commands.literal("give").executes(c -> {                       // dev: a chestplate with four tiered sockets (Common, Uncommon, Rare, Ancient)
-                            var pl = c.getSource().getPlayerOrException();
-                            var it = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE);
-                            var d = it.getOrCreateTagElement("affix_data");
-                            d.putInt("sockets", 4);
-                            d.putIntArray(SmithShop.TIERS, new int[]{0, 1, 2, 5});
-                            pl.getInventory().add(it);
-                            return 1;
-                        })))
+                        .then(Commands.literal("give").executes(c -> devSockets(c.getSource(), 4, "esoteric"))   // dev: an Esoteric chestplate with tiered sockets (four by default; give <n> [rarity])
+                                .then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 8))
+                                        .executes(c -> devSockets(c.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"), "esoteric"))
+                                        .then(Commands.argument("rarity", StringArgumentType.word()).suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"rare", "artifact", "heirloom", "esoteric"}, b))
+                                                .executes(c -> devSockets(c.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"), StringArgumentType.getString(c, "rarity")))))))
                 .then(Commands.literal("dungeon")
                         .then(Commands.literal("list").executes(c -> dungeonList(c.getSource())))
                         .then(Commands.literal("unlock").then(Commands.argument("set", StringArgumentType.word()).suggests((c, b) -> dungeonSets(b))
@@ -293,6 +289,20 @@ public final class MemoryCommands {
     }
 
     /** {@code dungeon list}: for each dungeon, whether it is open, attuned, its highest Descent, mastered, and the Endless best. */
+    /** Dev: a diamond chestplate of Apotheosis rarity {@code rarity} with {@code n} tiered sockets, their tiers cycling Common, Uncommon, Rare, Ancient, Epic, Mythic. */
+    private static int devSockets(net.minecraft.commands.CommandSourceStack src, int n, String rarity) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var pl = src.getPlayerOrException();
+        var it = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE);
+        var d = it.getOrCreateTagElement("affix_data");
+        int[] cycle = {0, 1, 2, 5, 3, 4}, t = new int[n];
+        for (int k = 0; k < n; k++) t[k] = cycle[k % cycle.length];
+        d.putInt("sockets", n);
+        d.putString("rarity", "apotheosis:" + rarity);
+        d.putIntArray(SmithShop.TIERS, t);
+        pl.getInventory().add(it);
+        return 1;
+    }
+
     private static int dungeonList(CommandSourceStack s) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer p = s.getPlayerOrException();
         var rec = com.groid.cinematics.memory.delve.Remembrance.of(p.server, p.getUUID());

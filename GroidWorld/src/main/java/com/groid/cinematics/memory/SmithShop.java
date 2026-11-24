@@ -71,6 +71,21 @@ public final class SmithShop {
     public static int[] SOCKET_PRICE = {0, 60, 120, 240, 480, 900};
     public static int SOCKET_UNLOCK = 10;
 
+    /**
+     * The highest tier a socket may be raised to, by the piece's Apotheosis rarity ({@code affix_data.rarity}, matched on its path): Artifact up to Rare, Heirloom up to
+     * Mythic, Esoteric (and Fabled, above it) up to Ancient; -1 for anything below Artifact, whose sockets the smith does not work.
+     */
+    public static int cap(ItemStack s) {
+        CompoundTag d = s.getTagElement("affix_data");
+        String r = d == null ? "" : d.getString("rarity");
+        return switch (r.substring(r.indexOf(':') + 1)) {
+            case "artifact" -> 2;
+            case "heirloom" -> 4;
+            case "esoteric", "fabled" -> 5;
+            default -> -1;
+        };
+    }
+
     private static final Map<UUID, Open> OPEN = new HashMap<>();
     private static int ids;
     private static List<Offer> fixed;
@@ -135,7 +150,7 @@ public final class SmithShop {
         return d != null && d.contains(TIERS) ? d.getIntArray(TIERS) : new int[0];
     }
 
-    /** Every tiered socket the player carries (up to 30; armour and hands first, then the pack), one offer each. */
+    /** Every tiered socket on the Artifact-or-better pieces the player carries (up to 30; armour and hands first, then the pack), one offer each. */
     static List<Offer> sockets(ServerPlayer p, boolean locked) {
         var inv = p.getInventory();
         List<Offer> out = new ArrayList<>();
@@ -146,9 +161,11 @@ public final class SmithShop {
             ItemStack s = inv.getItem(slot);
             if (s.isEmpty()) continue;
             int[] t = tiers(s);
+            int cap = cap(s);
+            if (cap < 0) continue;                                                                // below Artifact: no socket of it may be raised
             for (int k = 0; k < t.length && out.size() < 30; k++)
                 if (t[k] >= 0)
-                    out.add(new Offer(s.copy(), t[k] < TIER.length - 1 ? SOCKET_PRICE[t[k] + 1] : 0, new Sock(s.copy(), slot, k, t[k]), locked));
+                    out.add(new Offer(s.copy(), t[k] < cap ? SOCKET_PRICE[t[k] + 1] : 0, new Sock(s.copy(), slot, k, t[k]), locked));
         }
         return out;
     }
@@ -176,7 +193,7 @@ public final class SmithShop {
         for (int n = 0; n < offers.size(); n++) {
             Offer o = offers.get(n);
             ItemStack s = o.item();
-            if (o.sock() != null) {                                                               // a piece with sockets is one card: its sockets ride in the tags as "offer;tier;gem;price"
+            if (o.sock() != null) {                                                               // a piece with sockets is one card: its sockets ride in the tags as "offer;tier;gem;price;gem name;all prices;highest tier"
                 if (o.sock().slot() != lastSlot) {
                     lastSlot = o.sock().slot();
                     if (lastSlot == pick) sel = cards.size();
@@ -186,7 +203,7 @@ public final class SmithShop {
                 var gems = s.getTagElement("affix_data") == null ? new ListTag() : s.getTagElement("affix_data").getList("gems", 10);
                 boolean filled = o.sock().socket() < gems.size() && gems.getCompound(o.sock().socket()).contains("id");
                 String gem = filled ? ItemStack.of(gems.getCompound(o.sock().socket())).getHoverName().getString().replace(';', ' ') : "";
-                cards.get(cards.size() - 1).tags().add(n + ";" + o.sock().from() + ";" + (filled ? 1 : 0) + ";" + o.price() + ";" + gem);
+                cards.get(cards.size() - 1).tags().add(n + ";" + o.sock().from() + ";" + (filled ? 1 : 0) + ";" + o.price() + ";" + gem + ";" + prices() + ";" + cap(s));
             } else if (o.sock() == null) {
                 int color = s.getRarity().color.getColor() == null ? 0xE0E0E0 : s.getRarity().color.getColor();
                 String name = (s.getCount() > 1 ? s.getCount() + " " : "") + s.getHoverName().getString();
@@ -194,8 +211,15 @@ public final class SmithShop {
             }
         }
         if (cards.isEmpty())                                                                      // an empty tab still draws: one tile that cannot be bought
-            cards.add(new CineNetwork.PickCard("shop", new ItemStack(net.minecraft.world.item.Items.BARRIER), (tab == 1 ? "No sockets" : "Nothing here"), 0x8A8A8A, Integer.MAX_VALUE, "", "", List.of(), "-"));
+            cards.add(new CineNetwork.PickCard("shop", new ItemStack(net.minecraft.world.item.Items.BARRIER), (tab == 1 ? "No Artifact gear with sockets" : "Nothing here"), 0x8A8A8A, Integer.MAX_VALUE, "", "", List.of(), "-"));
         CineNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new CineNetwork.OpenPick(id, "The Smith", Ashes.balance(p.server, p.getUUID()), sel, tab, cards));
+    }
+
+    /** The Ashes to raise a socket to each tier, Uncommon to Ancient: "60,120,240,480,900" (the screen's tier ladder). */
+    static String prices() {
+        StringBuilder b = new StringBuilder();
+        for (int i = 1; i < SOCKET_PRICE.length; i++) b.append(i > 1 ? "," : "").append(SOCKET_PRICE[i]);
+        return b.toString();
     }
 
     /** Dev: answers the screen the player has open, as a click would. */
@@ -231,7 +255,7 @@ public final class SmithShop {
         Sock k = o.sock();
         ItemStack s = p.getInventory().getItem(k.slot());
         int[] t = tiers(s);
-        if (!ItemStack.matches(s, k.item()) || k.socket() >= t.length || t[k.socket()] != k.from() || k.from() < 0 || k.from() >= TIER.length - 1) return;
+        if (!ItemStack.matches(s, k.item()) || k.socket() >= t.length || t[k.socket()] != k.from() || k.from() < 0 || k.from() >= cap(s)) return;   // gone, changed, or at its rarity's highest tier
         if (beaten(p)[0] < SOCKET_UNLOCK) {
             p.displayClientMessage(Component.literal("Locked").withStyle(ChatFormatting.RED), true);
             return;
@@ -243,7 +267,6 @@ public final class SmithShop {
         }
         t[k.socket()]++;
         s.getOrCreateTagElement("affix_data").putIntArray(TIERS, t);
-        p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.8f, 1f);
         p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_WORK_ARMORER, SoundSource.NEUTRAL, 1f, 1f);
     }
 

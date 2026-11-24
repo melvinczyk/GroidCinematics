@@ -1,8 +1,8 @@
-1121	
+1124	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-429	 
+430	 
 14	  
 5	   
 1	    
@@ -162,6 +162,7 @@
 1	 (none yet: voice chat is not sending the server anything)
 1	 (normally 
 1	 (not required: the post-Enforcer mechanics run anyway)
+1	 (not taken)
 1	 (of the altar at 
 1	 (or similar)
 1	 (ours)
@@ -1191,7 +1192,7 @@
 1	+-*/^
 1	+1 heart
 1	+=
-39	,
+41	,
 97	, 
 1	, Descent 
 2	, IN BLOCKS
@@ -1503,7 +1504,7 @@
 2	.xXo.
 1	.xo
 1	.zip
-53	/
+54	/
 1	/8
 1	/=
 1	/Documents/curseforge/minecraft/Instances/Groid Pack OG/global_packs/required_data/
@@ -1933,7 +1934,7 @@
 1	:guardian_spark_4
 2	:infrared_ray.target_lock
 1	:textures/models/armor/
-10	;
+14	;
 7	; 
 1	; %d moves, %.1f a minute, longest wait %d ticks
 1	; epoch 
@@ -2255,7 +2256,6 @@
 3	AnchorZ
 2	Ancient
 1	Ancient debris. Now THAT'S a find.
-1	Ancient: nothing higher
 2	And 
 1	And a few rarer things. Looting helps.
 1	And again.
@@ -3621,6 +3621,8 @@
 1	First blood: 
 1	Fishing is just waiting with extra steps.
 1	Fishing. The one hobby where waiting is winning.
+1	Fits every gem
+1	Fits gems up to 
 3	FixedPitch
 6	FixedYaw
 1	Flame Backflip
@@ -5152,7 +5154,6 @@
 2	LockY
 2	LockZ
 1	Locked
-1	Locked: beat 
 1	Lone Pilgrims: once Helvar is gone, a single Believer now and then walks past a player toward the nearest altar (needs Cult of Azazel).
 1	Look
 1	Look at a mob and ask 'what is that'. 'Mark that' makes it glow.
@@ -5285,6 +5286,7 @@
 2	Mask
 1	Material sampler
 1	Maul
+1	Max
 11	MaxAge
 1	MaxNearbyEntities
 6	MaxPlayersSeen
@@ -5581,6 +5583,7 @@
 1	No Alpha hunts you.
 1	No Ancient Remnant within 128 blocks.
 1	No Antarchy boss within 160 blocks.
+1	No Artifact gear with sockets
 1	No Dagonzilla within 400 blocks.
 1	No Divine Chariot within 96 blocks.
 1	No Hadean Enforcer within 64 blocks.
@@ -5653,7 +5656,6 @@
 1	No shrine named 
 1	No skills registered.
 1	No sleep. I just dim a little. Don't tell anyone.
-1	No sockets
 1	No solo yet
 2	No structure 
 2	No such boss
@@ -6695,7 +6697,6 @@
 1	Snowball Roll
 1	So many villagers. If one says 'hrm' at me again I'll flicker.
 1	Sockets
-1	Sockets: pick one
 1	Soft landings. Remember who did that.
 1	Solid blocks overhead a player needs to hide from the Eye (glass, leaves, water and other see-through blocks do not count).
 4	Solo
@@ -7502,6 +7503,7 @@
 1	Tide Jaw
 1	Tide Sourcer
 1	Tidying you out. Books with books, ores with ores.
+1	Tier
 1	Tiers: artifact, heirloom, esoteric
 1	Tiers: legionaries and zombies, then a Drummer and cavalry, then Charred Knights, then revenants and mutants.
 5	Time
@@ -8004,7 +8006,6 @@
 1	You don't have any on you.
 1	You feel watched.
 2	You have 
-1	You have beaten 
 1	You have everything for it.
 1	You have it.
 1	You have: 
@@ -8867,6 +8868,7 @@
 1	\\n\\nTakes hold after a restart.
 3	\\r
 1	\\r  level 
+1	\\s+
 11	\\t
 2	\\u00a79T.O Magic 'n Extras
 1	\\u0391
@@ -9366,7 +9368,7 @@
 1	affected_by_global_summon_count
 1	affectsTerrain
 1	affirmative
-28	affix_data
+29	affix_data
 2	affixes
 1	afraid
 1	after a blow from nothing
@@ -10247,7 +10249,7 @@
 2	apoth.boss
 2	apoth.rarity
 12	apotheosis
-4	apotheosis:
+5	apotheosis:
 1	apotheosis:ancient
 1	apotheosis:gem_dust
 2	apotheosis_nova
@@ -10474,7 +10476,7 @@
 1	around me
 2	arrive
 2	arrivedAt
-5	arrow
+4	arrow
 1	arrow or bullet that connects always counts.
 1	arrow_attack
 3	arrows
@@ -10487,7 +10489,7 @@
 1	artemis.dash
 1	artemis.laser
 1	artemis.thermal_beam
-4	artifact
+6	artifact
 1	artifact_material
 1	artifacts
 1	arzu_wa_hitbox
@@ -10518,7 +10520,7 @@
 1	ash_layer
 1	ash_puff
 1	ash_rain
-7	ashes
+8	ashes
 4	ashlord
 1	asin
 2	ask
@@ -12734,6 +12736,9 @@
 1	cleaving_leap
 16	clerk
 1	clever wisp
+1	click
+1	click <x> <y>              left-click the open screen at GUI-scaled x y
+1	clicked 
 3	client
 1	client gait %s clip %s proc %s pos %.2f,%.2f yaw %.0f | server pos %.2f,%.2f nav %s
 2	client_stunned
@@ -14914,6 +14919,7 @@
 2	erm
 2	error: 
 1	error: no entity 
+1	error: no screen
 1	error: no server player
 1	error: no such mode 
 1	error: no world yet
@@ -14928,7 +14934,7 @@
 1	escalation, so the tiers below still advance.
 2	escort
 1	escourt
-3	esoteric
+7	esoteric
 1	esoteric_material
 1	etch
 2	eternal_flame
@@ -15207,6 +15213,7 @@
 2	f_wave
 1	fa.lothran.swing
 1	fa233e1c-4180-4865-b01b-bcce9785aca3
+1	fabled
 1	fabled_material
 3	face
 2	faces
@@ -16240,7 +16247,6 @@
 1	gem:
 1	gem_
 1	gem_3
-1	gem_5
 1	gem_copy
 1	gem_copy/body_
 1	gem_copy/glow_
@@ -17725,7 +17731,7 @@
 1	halp
 2	halt
 1	halve
-8	hammer
+9	hammer
 1	hammerfall
 9	hand
 2	hand me
@@ -17937,7 +17943,7 @@
 1	heh
 1	hehe
 9	height
-3	heirloom
+5	heirloom
 1	heirloom_material
 1	hel
 3	held
@@ -20261,7 +20267,7 @@
 5	locate
 1	location
 1	locatorentity
-3	lock
+4	lock
 2	lockHead
 5	lockOffsetX
 5	lockOffsetZ
@@ -21055,6 +21061,7 @@
 1	memory duel ceiling
 1	memory.firelink
 1	memory/arena/exo_assembly
+1	memory/arena/legend_
 1	memory/hall
 1	memory/smith
 1	memory_daylight
@@ -21919,7 +21926,7 @@
 2	myth_automaton
 13	mythic
 2	mythic_material
-40	n
+43	n
 1	n unquiet
 2	n:
 1	nThreads
@@ -23529,10 +23536,10 @@
 2	rappidCutActive
 1	rappidCutFieldActive
 2	rappidCutTimer
-10	rare
+11	rare
 1	rare_material
 1	rarely
-22	rarity
+26	rarity
 1	rate
 10	rathalos
 1	rathalos.animation.json
@@ -25448,7 +25455,7 @@
 1	soc_running_lightning_throw
 4	soc_special_attack
 3	soc_thrust
-4	socket_
+2	socket_
 2	socket_prices
 2	socket_unlock
 2	sockets

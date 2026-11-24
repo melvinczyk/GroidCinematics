@@ -23,5 +23,19 @@ The smith's screen has two tabs, **Wares** and **Forge** (`SmithShop.open(p, tab
   the Hall's own ladder: win with a higher orb to forge higher. Players with old wins get the ceiling back on their next win.
 - Checked in game 2026-11-24: Wares and Forge tabs, tiles, prices, balance, ceiling line (dev command `/groid memory smith forge`). Buying work needs Apotheosis (the dev client has none: the forge would refuse plain gear with "He cannot work that"): check it in the pack.
 
+## 0.374.0: the Sockets tab
+The second tab is **Sockets** (`SmithScreen`, `SmithShop.sockets`): raise one tiered socket (`affix_data.tiered_socket_tiers`, the Fallen fork's) a tier for Ashes.
+- **Which gear**: only pieces of Apotheosis rarity **Artifact or better** (`SmithShop.cap`, matched on the path of `affix_data.rarity`). Each rarity has a highest
+  socket tier: **Artifact up to Rare, Heirloom up to Mythic, Esoteric up to Ancient** (Fabled, above Esoteric, also Ancient). Lower gear is not listed; the server
+  refuses a raise past the cap (`raise`). Prices `socket_prices` (Uncommon 60 .. Ancient 900), `socket_unlock` (10 Hall bosses beaten before any raise).
+- **Screen**: the carried pieces on the left (a pip per socket in its tier's colour); the chosen piece floats over a hot anvil in a forge (coals, embers), its sockets
+  set under it, one row up to five, two rows for six to eight; on the right a **tier rail** from Common to Ancient: lit up to this socket's tier, the next tier's
+  price, tiers past the piece's cap locked under a ceiling mark; the Raise button under it (a lock and a bosses-beaten bar while locked).
+- **A raise** plays on the screen (`SmithScreen.Raise`, carried across the server's reopen): three hammer blows (shake, flash, sparks, anvil sounds), then the
+  socket bursts into its new colour with its name rising, the rail fills and the Ashes count down. A burst is cancelled if the server did not raise it.
+- Each socket rides in the card's tags as `offer;tier;gem;price;gem name;all prices;highest tier`.
+- Dev: `/groid memory smith sockets`, `/groid memory smith give [n] [rarity]` (a chestplate with n tiered sockets, default 4 Esoteric), `/groid memory smith pick <n>`;
+  the bridge's `click x y`. Checked in game 2026-11-24 (with `socket_unlock` 0): 8 sockets, a raise on the second row, the Artifact cap on screen and on the server, a Rare piece left out.
+
 ## Open (placeholders)
 Every number above and the prices; the boss's own loot in the shop (only its trophy now); the Ashes icon (Supplementaries ash, else the phoenix-ash rune).
