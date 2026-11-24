@@ -33,6 +33,7 @@ python tools/agent.py waitidle 600
 python tools/agent.py log                         # new telling lines since the last call (PASS/FAIL, errors, [autoshot], camera clips)
 python tools/agent.py waitscene <key> 120         # block through a scene
 python tools/agent.py use                         # right-click with the main-hand item, as the player (an orb: into the Memory Hall)
+python tools/agent.py click 400 210               # left-click the open screen at GUI-scaled x y (a button, a tab)
 python tools/agent.py view back                   # third person (first | back | front): to see the player's own effects, e.g. the element gems' auras
 python tools/agent.py shot boss_open [gui]        # run/screenshots/boss_open.png (path printed)
 python tools/agent.py "cmd time set day ;; wait 20 ;; shot noon"   # several in one call

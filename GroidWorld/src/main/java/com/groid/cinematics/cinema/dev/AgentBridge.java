@@ -52,6 +52,7 @@ final class AgentBridge {
             "reload                    reload resource packs (textures, models, lang, sounds)",
             "datareload                /reload (datapacks, loot, recipes, tags)",
             "use                       right-click with the main-hand item (an orb, a food), as the player would",
+            "click <x> <y>              left-click the open screen at GUI-scaled x y",
             "quit                      close the client");
 
     private static boolean started;
@@ -139,6 +140,14 @@ final class AgentBridge {
                 if (mc.player == null || mc.gameMode == null) return "error: no player";
                 String held = mc.player.getMainHandItem().toString();
                 return "used " + held + ": " + mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            });
+            case "click": return onClient(() -> {   // a left click on the open screen at GUI-scaled x y (what a mouse there would send)
+                if (mc.screen == null) return "error: no screen";
+                String[] xy = arg.trim().split("\s+");
+                double x = Double.parseDouble(xy[0]), y = Double.parseDouble(xy[1]);
+                boolean took = mc.screen.mouseClicked(x, y, 0);
+                mc.screen.mouseReleased(x, y, 0);
+                return "clicked " + x + " " + y + (took ? "" : " (not taken)");
             });
             case "respawn": return onClient(() -> {   // a test player killed by what it was testing: back up, the death screen shut
                 if (mc.player == null || !mc.player.isDeadOrDying()) return "alive";

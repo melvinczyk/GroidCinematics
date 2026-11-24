@@ -101,6 +101,10 @@ public class KotmBeamEntity extends KotmFxEntity {
     }
 
     private Vec3 mouth() {
+        if (side == 0 && owner instanceof com.groid.cinematics.added.kotm.KotmBeast kb) {   // the posed jaws, not an offset from the hitbox
+            Vec3 m = kb.mouthNow();
+            if (m != null) return m;
+        }
         float br = owner.yBodyRot * Mth.DEG_TO_RAD;
         double sx = -Mth.sin(br), sz = Mth.cos(br);
         return owner.position().add(sx * forward - sz * side, up, sz * forward + sx * side);

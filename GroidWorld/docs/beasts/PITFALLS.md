@@ -239,3 +239,10 @@ Fix: pitch the whole `body` bone (everything under it turns together) about the 
 turn siblings against each other; no `fk_polish` on a clip that carries bones by hand. Rotations down a chain ADD (head = neck + upperneck + head). Position keys: y up, z toward the
 FRONT (opposite the geo's z). Check: `python tools/fk_joints.py <geo> <animation> <clip>` (forward kinematics, no Blockbench) must report 0 detached pairs, then look at every frame in
 a side view AND a rear 3/4 view (`tools/bb_kotm.py gif`, CAM=1 and CAM=0).
+
+## P49: a breath beam came out of the body (2026-11-24, Titanoserpant venom jet)
+
+Cause: `KotmFx.beam` placed every breath at a fixed offset from the hitbox (`bbWidth * 0.5 + 2` ahead, 62% up). The Titanoserpant's hitbox is 2.5 wide but its jaws are
+seven blocks out on its neck, so the jet started 3 blocks out, inside its neck and chest. Fix (0.373.0): `KotmBeamEntity.mouth()` asks `KotmBeast.mouthNow()`, the front of the
+posed `head` zone (`BeastParts.box("head")`), every tick; the old offset stays only for a beast with no head zone and for `.side()` beams. Check: `ents` during the charge, the
+beam's position must sit at the head part's front, then one third-person shot (`view back`) of the jet leaving the jaws.
