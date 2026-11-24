@@ -117,7 +117,16 @@ public final class BeastBreaks {
 
     /** A calamity (light Hunt) hurting something: its broken parts weaken the blow. */
     public static void hurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
-        if (!(e.getSource().getEntity() instanceof com.groid.cinematics.added.kotm.KotmBeast kb) || kb.level().isClientSide()) return;
+        net.minecraft.world.entity.Entity by = e.getSource().getEntity();
+        if (by == null || by.level().isClientSide()) return;
+        MultipartWounds mw = by instanceof com.groid.cinematics.added.antarchy.entity.kraken.KrakenEntity k ? k.groid$wounds()
+                : by instanceof com.groid.cinematics.added.kotm.gumborah.KingGumborahEntity g ? g.groid$wounds() : null;
+        if (mw != null) {   // the beasts with boxes of their own
+            float c = mw.blowCut();
+            if (c < 1F) e.setAmount(e.getAmount() * c);
+            return;
+        }
+        if (!(by instanceof com.groid.cinematics.added.kotm.KotmBeast kb)) return;
         float f = blended(kb);
         if (f < 1F) {
             if (BeastKit.LOG) org.apache.logging.log4j.LogManager.getLogger("beastkit").info("[beastkit]   breaks cut {} blow to x{}", kb.getType().getDescriptionId(), f);

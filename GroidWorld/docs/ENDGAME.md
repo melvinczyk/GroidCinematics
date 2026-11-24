@@ -48,7 +48,7 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
 | Beast Essence | `BeastLoot.ESSENCE`, `grind` (Forge `GrindstoneEvent.OnPlaceItem`), `essence()` | a part alone in a grindstone: lesser 1, beast 3, calamity 10, head and body double (placeholders). **Untested in game.** Icon is the blood-drop sprite (placeholder, needs art, `docs/PIXEL_ART.md`). |
 | Break effects, M3H and Unnamed beasts | `BeastBreaks` + `Hunt` | per-move damage cuts, slowing, a broken head makes it target who hurt it, bleeding, wound skin (`HuntWounds`), reel/limp/flee |
 | The 16 KOTM calamities | `kotm/KotmBeast` is a `BeastPartsHolder`; layouts at the end of `BeastParts`' static block; `Hunt.enableLight` in `HuntBeasts.init` | generic zones by body plan; the **light Hunt**: wounds, bleeding, slowing, wound skin, blows cut as a whole by what is broken (`BeastBreaks.blended`/`hurt`); never reels, staggers, flees or sleeps |
-| Boxes of their own | `beast/MultipartWounds` (Kraken, King Gumborah), `kotm/gumborah/GumZones`, `antarchy/entity/royal/RoyalWounds` (King and Queen) | blows counted per box, a box breaks at its share of the beast's health, drops its part, mends after a minute. Gumborah is not GeckoLib: its 8 boxes sit at the model's rest pose and do not follow a wing beat. These four have no break weakening, bleeding or wound skin yet. |
+| Boxes of their own | `beast/MultipartWounds` (Kraken, King Gumborah), `kotm/gumborah/GumZones`, `antarchy/entity/royal/RoyalWounds` (King and Queen) | blows counted per box, a box breaks at its share of the beast's health, drops its part, mends after a minute. Gumborah is not GeckoLib: its 8 boxes sit at the model's rest pose and do not follow a wing beat. The Kraken and King Gumborah (`MultipartWounds.tick`/`blowCut`, 0.350.0) now bleed from a hurt box, slow 5% per broken box (max 35%) and hit 8% weaker per broken box (max 35%); the King and Queen already bled, slowed and lost head/wing moves in `RoyalWounds`. **No wound skin on any of the four yet** (Kraken, Gumborah and the King and Queen have no `HuntWounds` layer). Untested in game. |
 | Element gem abilities | `gear/gem/` (11 abilities), `tools/gen_gem_vfx.py` | built, bridge-tested; not with real socketed gems |
 | Memory Hall payouts | `memory/` (`rewards.json`, `hall.json`) | the orb sets the altar; first win pays the orb's table. **`rewards.json` still names 7.3.5 items** (section 5). |
 
@@ -98,7 +98,7 @@ blow cut are checked by code only. Five table gaps in the design: Leivekilth, Ra
 6. Gem balance (purity odds 60/30/10, essence yields, addon values, element ability numbers) and licences of the ported art (`THIRD_PARTY.md`, blood sprites not checked).
 7. Far dungeons (the owner's list is not in the repo), the Fusion Altar's fusion list, Fabled supply on repeat Mythic kills.
 8. Affix safety ceilings (`max_health_damage`, `current_hp_damage`, armor shred on bosses); the Far Pressure clamp is not applied to addons.
-9. For the four box-based calamities: the light Hunt (break weakening, bleeding, wound skin); for all calamities: a unique part set by name (the design says 3 to 4 unique parts;
+9. For the four box-based calamities: wound skin only (break weakening and bleeding done 0.350.0); for all calamities: a unique part set by name (the design says 3 to 4 unique parts;
    today they are generic by body plan, which the owner chose 2026-11-23).
 
 ## 8. Doc map

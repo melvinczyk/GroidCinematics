@@ -215,7 +215,10 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
          new String[]{"tentacle_arms", "head", "back_head", "mantle", "crest"},
          new String[][]{{"l_arm", "l_arm2", "l_arm3", "l_arm4", "r_arm", "r_arm2", "r_arm3", "r_arm4", "center_tentacule", "center_tentacule2", "center_tentacule3"},
                {"mouth", "jaw"}, {"right_eye", "left_eye"}, {"body"}, {"head_top"}},
-         new float[]{0.10F, 0.07F, 0.06F, 0.0F, 0.06F});
+         new float[]{0.10F, 0.07F, 0.06F, 0.0F, 0.06F}).at(i -> {   // blood from the box's own hitbox
+            Entity[] ps = this.anthology$getMultipartParts();
+            return ps != null && i < ps.length && ps[i] != null ? ps[i].position().add(0, ps[i].getBbHeight() * 0.5, 0) : null;
+         });
 
    public com.groid.cinematics.added.beast.MultipartWounds groid$wounds() {
       return this.groid$wounds;
@@ -249,6 +252,7 @@ public class KrakenEntity extends Monster implements GeoEntity, MultipartEntityO
    public void baseTick() {
       super.baseTick();
       this.anthology$syncMultipartParts();
+      if (!this.level().isClientSide) this.groid$wounds.tick();
    }
 
    public void onRemovedFromWorld() {
