@@ -373,6 +373,7 @@ public final class Hall {
         for (Visit v : VISITS.values()) if (v.stakeShown != null) keep.add(v.stakeShown);
         for (Entity e : mem.getEntities((Entity) null, box, x -> x.getTags().contains(LABEL_TAG) || x instanceof net.minecraft.world.entity.Display.ItemDisplay)) {   // untagged item displays too: earlier builds left heads without the tag
             if (keep.contains(e.getUUID())) continue;                         // the orb lying on an altar (a display or the OrbDisplay)
+            if (e instanceof OrbDisplay od && od.endingAt() >= 0) continue;   // an orb lifting and flaring out: it discards itself, do not cut the animation
             boolean owned = false;
             if (e instanceof net.minecraft.world.entity.Display.ItemDisplay && !keep.contains(e.getUUID())) {
                 for (Shrine s : shrines()) {
@@ -593,8 +594,8 @@ public final class Hall {
         hint(p, Component.literal("The way is open. Right-click the altar again to take the orb back.").withStyle(ChatFormatting.GRAY));
     }
 
-    /** The Delve's portals open only once the dungeon behind them is built (dev: {@code /groid memory hall portal true}); until then an orb laid on a dungeon altar only lies there. */
-    private static boolean portalEnabled = false;
+    /** The Delve's portals: an orb laid on a dungeon altar builds its dungeon and opens the portal (on since 0.361.0; {@code /groid memory hall portal false} shuts them, the orb then only lies there). */
+    private static boolean portalEnabled = true;
     /** The portals standing now (client dims the hall while any is open; the heads and the gates' blocks dim with it). */
     private static final java.util.Set<UUID> PORTALS = new java.util.HashSet<>();
 
