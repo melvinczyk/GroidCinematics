@@ -55,7 +55,7 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
 | Delve payouts | `rewards.json` `table`, `MemoryData.reward` (`minRating`), `MemoryRealm.payDelve` | 0.354.0: the orb's own rung material (7.4.8 ids, Apotheosis fallback), more at rating bands 2, 4, 7; no gem dust; sockets, Enhancement, Rebirth sigils; old gems as before. Counts placeholders. |
 | Fabled material | `boss/MythicRewards` (from `BossFights.kill`) | 0.354.0: a Mythic (tier 5) kill pays 1 `fallen_gems_affixes:fabled_material` to every credited player, every kill. Mythics are still sealed (`BossGates`), so it pays nothing until that seal is lifted. |
 | Essence as reforge fuel | `recipes/sigil_of_rebirth_from_essence.json` | 0.354.0: 7.4.8 reforges with the Sigil of Rebirth (6 from 3 gem dust + 6 gem-fused slate); this recipe takes 3 essence for the dust. Not limited to Artifact+ (needs the Apotheosis fork). |
-| Common sockets on Artifact+ | Fallen fork `TieredSocketHelper.newSocketTier` | a new socket is never rolled: above Ancient it starts Common, Ancient and below untiered. Elevation is the only way up. Builds; untested in game. |
+| Common sockets on Artifact+ | Fallen fork `TieredSocketHelper.newSocketTier` | a new socket is never rolled: above Ancient it starts Common, Ancient and below untiered. Elevation is the only way up. **Not so in game (2026-11-24, `-Papoth`, `/apoth lootify`): new sockets still roll tiers: an Artifact chestplate came with `[0,0,0,4]` (a Mythic socket over its Rare cap), an Esoteric with `[2,0,0,0,3]`, an Esoteric sword `[4,0,0,0,0]`.** The fork's roll is still on. |
 
 ## 4. Dev tools
 

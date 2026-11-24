@@ -68,6 +68,16 @@ then a line holding `.`. Code: `cinema/dev/AgentBridge.java`, launched by `AutoS
 - Java hotswap: plain JDK 17 swaps only method bodies; relaunch with `--keep` instead.
 - Pixel diffs against golden frames: the pack's random mobs, particles and lighting make frames differ run to run.
 
+## Real gear: the planned Apotheosis stack (`-Papoth`)
+Anything that reads affixes, rarities or sockets is tested on real Apotheosis loot, never on hand-written `affix_data` (owner, 2026-11-24). The live pack is
+on Apotheosis 7.3.5; the planned stack is opt-in for the dev client: `python tools/agent.py start --keep -- -Papoth`. It loads, from `libs/`:
+`Apotheosis-1.20.1-7.4.8.jar` (upstream, from the Gradle cache; our `Apotheosis-Groid` 7.4.8 fork was not found on disk), `apotheotic_additions-2.2.2.jar`
+(cursemaven file 6393313: Artifact, Heirloom, Esoteric), `fallen_lib_core-1.4.6.jar` and `fallen_lib_runtime-1.4.6.jar` (its dev builds, from the Gradle cache)
+and `fallen_gems_affixes-groid.jar` (built from `Documents/FallenGemsAffixes-Groid`, `./gradlew build --offline -x test`, copied in by hand). Placebo and
+Apothic Attributes are the usual ones. The Fallen fork logs errors for its add-ons of mods the dev client lacks (guns, Ice and Fire): harmless.
+Real loot: hold a base item and `/apoth lootify <rarity>` (`apotheotic_additions:artifact|heirloom|esoteric`, `apotheosis:rare` ...; it answers "result 0"
+but works), then move it off the hand (`item replace entity @s hotbar.N from entity @s weapon.mainhand`). `/apoth set_sockets <n>` sets the count.
+
 ## Notes from the beast overhauls (0.259-0.260)
 - A test player killed by what it tests leaves the client on the death screen and every later command meaningless: `python tools/agent.py respawn`.
   Test with `effect give @p resistance infinite 3` (a move's damage is a fifth) and read `state` hp before and after each forced move.
