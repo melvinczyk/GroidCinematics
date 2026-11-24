@@ -152,7 +152,8 @@ public final class PortalFx {
         public void render(MemoryPortal e, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
             if (chain == null || shader == null) return;
             fit();
-            float w = MemoryPortal.WIDTH, h = MemoryPortal.HEIGHT, d = MemoryPortal.DEPTH, low = 0.2F * MemoryPortal.HEIGHT / 2.3F;
+            float sz = e.scale(), full = MemoryPortal.HEIGHT * sz;
+            float w = MemoryPortal.WIDTH * sz, h = full, d = MemoryPortal.DEPTH * sz, low = 0.2F * full / 2.3F;
             int closing = e.closingTime(), len = MemoryPortal.ANIMATION, half = len / 2, age = e.tickCount;
             float t = (age + pt) / len;
             if (age < half) {                                                         // opens: a thin line widens, then rises
@@ -169,11 +170,11 @@ public final class PortalFx {
             }
             ps.pushPose();
             ps.mulPose(Axis.YP.rotationDegrees(e.getYRot()));
-            ps.translate(0, MemoryPortal.HEIGHT * 0.5F, 0);
+            ps.translate(0, full * 0.5F, 0);
             if (w >= 0) box(ps.last().pose(), buf, w, h, d, e.color());
             float vis = Mth.clamp(age < len ? t : 1F, 0F, 1F);
             if (closing != -1) vis = Mth.clamp(1F - (age + pt - closing) / len, 0F, 1F);
-            aura(ps.last().pose(), buf, e.color(), vis, age + pt);
+            aura(ps.last().pose(), buf, e.color(), vis, age + pt, sz);
             ps.popPose();
             drawn = true;
         }
@@ -182,7 +183,7 @@ public final class PortalFx {
          * The light it throws, drawn into the world (additive, unlit, soft to the rim): a tall backlight behind the doorway and a long pool of it on the floor
          * the delver walks across. In the dark hall this is what lights the way.
          */
-        private static void aura(Matrix4f m, MultiBufferSource buf, int rgb, float vis, float time) {
+        private static void aura(Matrix4f m, MultiBufferSource buf, int rgb, float vis, float time, float sz) {
             if (vis <= 0.01F) return;
             float r = (rgb >> 16 & 255) / 255F, g = (rgb >> 8 & 255) / 255F, b = (rgb & 255) / 255F, k = Math.max(0.01F, Math.max(r, Math.max(g, b)));
             r = Math.min(1F, r / k * 0.8F + 0.2F);
@@ -190,10 +191,10 @@ public final class PortalFx {
             b = Math.min(1F, b / k * 0.8F + 0.2F);
             float pulse = 0.85F + 0.15F * Mth.sin(time * 0.11F) + 0.05F * Mth.sin(time * 0.37F);
             VertexConsumer c = buf.getBuffer(FxTypes.glow());
-            float hh = MemoryPortal.HEIGHT * 0.5F;
-            fan(c, m, 0, 0, -0.35F, 4.6F, 0, 0, 0, hh * 1.25F, 0, r, g, b, 0.30F * vis * pulse);                       // backlight
-            fan(c, m, 0, -hh + 0.03F, 1.9F, 3.3F, 0, 0, 0, 0, 4.4F, r, g, b, 0.42F * vis * pulse);                      // the pool on the floor in front
-            fan(c, m, 0, -hh + 0.04F, 0.2F, 2.6F, 0, 0, 0, 0, 1.6F, 1F, 1F, 1F, 0.16F * vis * pulse);                   // its bright heart at the threshold
+            float hh = MemoryPortal.HEIGHT * sz * 0.5F;
+            fan(c, m, 0, 0, -0.35F * sz, 4.6F * sz, 0, 0, 0, hh * 1.25F, 0, r, g, b, 0.30F * vis * pulse);                       // backlight
+            fan(c, m, 0, -hh + 0.03F, 1.9F * sz, 3.3F * sz, 0, 0, 0, 0, 4.4F * sz, r, g, b, 0.42F * vis * pulse);                      // the pool on the floor in front
+            fan(c, m, 0, -hh + 0.04F, 0.2F * sz, 2.6F * sz, 0, 0, 0, 0, 1.6F * sz, 1F, 1F, 1F, 0.16F * vis * pulse);                   // its bright heart at the threshold
         }
 
         /** An ellipse about {@code c} spanned by the vectors {@code u} and {@code v}: opaque-ish in the middle, nothing at the rim; both faces. */
