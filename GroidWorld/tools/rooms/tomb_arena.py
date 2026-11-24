@@ -74,7 +74,7 @@ for a in range(0, 3600, 5):
 # wall: pilasters on the pier angles, lancets between, gold idols on pedestals
 for i in range(16):
     deg = i * 22.5
-    panel(E, CX, CZ, R, deg, 3.5, 2, int(20 * K) + 2, PIL)
+    if deg != 90: panel(E, CX, CZ, R, deg, 3.5, 2, int(20 * K) + 2, PIL)   # 90: the south gate (a pilaster there plugged the doorway)
     panel(E, CX, CZ, R, deg + 11.25, 6, int(8 * K) + 2, int(18 * K) + 2, GLASS)
 for i in range(16):
     x, z = polar(CX, CZ, R - 2, i * 22.5 + 11.25)

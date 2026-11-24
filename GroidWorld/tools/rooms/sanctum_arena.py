@@ -69,7 +69,7 @@ for a in range(0, 3600, 5):
 # wall: pilasters on the pier angles, lancets and gargoyles between
 for i in range(16):
     deg = i * 22.5
-    panel(E, CX, CZ, R, deg, 3, 2, 20, PIL + "[axis=y]")
+    if deg != 90: panel(E, CX, CZ, R, deg, 3, 2, 20, PIL + "[axis=y]")   # 90: the south gate (a pilaster there plugged the doorway)
     panel(E, CX, CZ, R, deg + 11.25, 5, 8, 18, GLASS)
 for i in range(16):
     x, z = polar(CX, CZ, R - 2, i * 22.5 + 11.25)
