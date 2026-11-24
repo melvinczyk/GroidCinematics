@@ -18,10 +18,10 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
  * each hurt or broken box covers. The box states come from the server ({@link MultipartWounds#tick} sends them as the Hunt's part states).
  */
 public final class BoxWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<T> {
-    private final Function<T, MultipartWounds> boxes;
+    private final Function<T, ? extends WoundBoxes> boxes;
     private final int blood;
 
-    public BoxWounds(GeoRenderer<T> renderer, Function<T, MultipartWounds> boxes, int blood) {
+    public BoxWounds(GeoRenderer<T> renderer, Function<T, ? extends WoundBoxes> boxes, int blood) {
         super(renderer);
         this.boxes = boxes;
         this.blood = blood;
@@ -30,7 +30,7 @@ public final class BoxWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<T
     @Override
     public void render(PoseStack pose, T e, BakedGeoModel model, RenderType renderType, MultiBufferSource buffers, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
         Hunt.State s = Hunt.peek(e);
-        MultipartWounds w = this.boxes.apply(e);
+        WoundBoxes w = this.boxes.apply(e);
         if (s == null || w == null || s.parts.length != w.size()) return;
         boolean any = false;
         for (byte b : s.parts) any |= b > 0;

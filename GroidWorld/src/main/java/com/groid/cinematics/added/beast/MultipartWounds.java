@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
  * alone. A hurt box bleeds, a broken one gushes, and each broken box slows the beast and takes a share off its blows ({@link #tick}, {@link #blowCut}):
  * the light Hunt's weakening for beasts without {@link BeastParts} zones (docs/beasts/HUNT.md section 5).
  */
-public final class MultipartWounds {
+public final class MultipartWounds implements WoundBoxes {
     public static final int MEND = 1200, CALM = 200;
 
     private final Mob mob;
@@ -30,7 +30,7 @@ public final class MultipartWounds {
     private final int[] brokenUntil, lastHit;
     private IntFunction<Vec3> where;
     private static final UUID SLOW = UUID.fromString("6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e11");
-    private boolean slowed;
+    private boolean slowed, clientBlood;
 
     public MultipartWounds(Mob mob, String[] names, String[][] bones, float[] pool) {
         this.mob = mob;
@@ -45,6 +45,12 @@ public final class MultipartWounds {
     /** Where box {@code i} is in the world (for its blood); the beast's middle where unset or null. */
     public MultipartWounds at(IntFunction<Vec3> where) {
         this.where = where;
+        return this;
+    }
+
+    /** The blood is drawn by the client on the posed model (a beast whose boxes do not follow its pose, King Gumborah): no server blood or gush. */
+    public MultipartWounds clientBlood() {
+        this.clientBlood = true;
         return this;
     }
 
@@ -75,7 +81,7 @@ public final class MultipartWounds {
         for (int i = 0; i < this.names.length; i++) {
             int st = state(i);
             if (st == 3) broken++;
-            if (st <= 0 || (now + i * 3) % (st == 1 ? 14 : st == 2 ? 5 : 2) != 0) continue;
+            if (this.clientBlood || st <= 0 || (now + i * 3) % (st == 1 ? 14 : st == 2 ? 5 : 2) != 0) continue;
             com.groid.cinematics.vfx.Vfx.at(level, st >= 3 ? "beast/bleed_heavy" : "beast/bleed", spot(i)).send();
         }
         sync();
@@ -96,6 +102,7 @@ public final class MultipartWounds {
     }
 
     /** The model bones box {@code i} covers. */
+    @Override
     public List<String> bones(int i) {
         return List.of(this.bones[i]);
     }
@@ -117,6 +124,7 @@ public final class MultipartWounds {
                 new com.groid.cinematics.core.net.CineNetwork.HuntSync(this.mob.getId(), 0, 0, now, 0));
     }
 
+    @Override
     public int size() {
         return this.names.length;
     }
@@ -140,7 +148,7 @@ public final class MultipartWounds {
         this.wound[i] = 0;
         this.brokenUntil[i] = now + MEND;
         if (this.mob.level() instanceof ServerLevel level) {
-            BeastBreaks.gush(level, spot(i));
+            if (!this.clientBlood) BeastBreaks.gush(level, spot(i));
         }
         BeastLoot.partBroken(this.mob, new BeastParts.Spec(this.names[i], BeastParts.Zone.NORMAL, 0, List.of(this.bones[i])), this.mob.getLastHurtByMob());
         return true;
