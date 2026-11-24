@@ -8649,6 +8649,7 @@
 1	[hall] arena piece {} is missing
 1	[hall] cannot read memory/hall.json
 1	[hall] spin: {} heads turned
+1	[hall] the Exo assembly pieces are missing
 1	[hall] the Memory Hall (v{}) is placed at {}
 1	[hall] the structure memory/hall is missing
 1	[hall] {} could not be summoned; the orb is given back
@@ -17009,7 +17010,7 @@
 1	groidcine_autoreset
 1	groidcine_helvar_thrones
 1	groidcine_nointro
-801	groidcinematics
+802	groidcinematics
 1	groidcinematics-abyssal-client.toml
 1	groidcinematics-abyssal.toml
 1	groidcinematics-bossdamage.json
@@ -21048,6 +21049,7 @@
 1	memory duel
 1	memory duel ceiling
 1	memory.firelink
+1	memory/arena/exo_assembly
 1	memory/hall
 1	memory/smith
 1	memory_daylight
@@ -25922,7 +25924,7 @@
 1	steam_projectile
 3	steam_rupture
 2	steed
-1	steel
+2	steel
 1	steel_touched
 9	step
 1	stepped off, nothing opens
