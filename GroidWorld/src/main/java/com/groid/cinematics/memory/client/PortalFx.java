@@ -189,7 +189,7 @@ public final class PortalFx {
             g = Math.min(1F, g / k * 0.8F + 0.2F);
             b = Math.min(1F, b / k * 0.8F + 0.2F);
             float pulse = 0.85F + 0.15F * Mth.sin(time * 0.11F) + 0.05F * Mth.sin(time * 0.37F);
-            VertexConsumer c = buf.getBuffer(RenderType.lightning());
+            VertexConsumer c = buf.getBuffer(FxTypes.glow());
             float hh = MemoryPortal.HEIGHT * 0.5F;
             fan(c, m, 0, 0, -0.35F, 4.6F, 0, 0, 0, hh * 1.25F, 0, r, g, b, 0.30F * vis * pulse);                       // backlight
             fan(c, m, 0, -hh + 0.03F, 1.9F, 3.3F, 0, 0, 0, 0, 4.4F, r, g, b, 0.42F * vis * pulse);                      // the pool on the floor in front

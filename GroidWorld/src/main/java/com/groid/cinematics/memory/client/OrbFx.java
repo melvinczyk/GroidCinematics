@@ -103,7 +103,7 @@ public final class OrbFx {
             float flare = vt > 0F ? Mth.sin(vt * Mth.PI) : 0F;                                    // a brief flash as it leaves
             float pulse = 0.88F + 0.12F * Mth.sin(age * 0.17F);
             float y = lift(e, age, vt);
-            VertexConsumer glow = buf.getBuffer(RenderType.lightning());
+            VertexConsumer glow = buf.getBuffer(FxTypes.glow());
 
             ps.pushPose();                                                                        // the pool of light on the stone
             ps.translate(0, 0.03, 0);
@@ -147,7 +147,7 @@ public final class OrbFx {
             ps.translate(0, y, 0);
             ps.mulPose(this.entityRenderDispatcher.cameraOrientation());
             ps.translate(0, 0, 0.1F);
-            glow = buf.getBuffer(RenderType.lightning());                                         // a fresh consumer: the item's draw ended the old one, and writing to it breaks the frame (the portal's veil vanished)
+            glow = buf.getBuffer(FxTypes.glow());                                         // a fresh consumer: the item's draw ended the old one, and writing to it breaks the frame (the portal's veil vanished)
             disc(glow, ps.last().pose(), 0.46F * pulse * (1F - vt), r, g, b, 0.62F * fade);
             disc(glow, ps.last().pose(), 0.24F * pulse * (1F - vt), 1F, 1F, 1F, 0.5F * fade);
             ps.popPose();
