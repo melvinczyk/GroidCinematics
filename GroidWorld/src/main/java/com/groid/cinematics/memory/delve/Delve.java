@@ -2791,6 +2791,7 @@ public final class Delve {
     /** A right-click on one of the run's rewards (DelveEvents): it is taken on the next tick. True when {@code e} was one. */
     public boolean interact(ServerPlayer p, Entity e) {
         if (e == smithNpc && smithNpc != null && smithNpc.isAlive()) {
+            if (smithNpc instanceof com.groid.cinematics.memory.SmithNpc n) n.greet();
             smithScreen(p);
             return true;
         }

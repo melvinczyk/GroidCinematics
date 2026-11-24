@@ -45,8 +45,8 @@ public final class SmithShop {
     /** Pick ids at or above this are the smith's, not a delve's ({@link CineNetwork.PickChoice}). */
     public static final int ID_BASE = 1 << 24;
     public static int TROPHY_PRICE = 60, GILDED_PRICE = 150;
-    /** Where the smith stands from the Flame (x, y, z) and the way he faces: the middle of the room at the end of the hallway south of the hall (hall 65, 10, 117), facing back up it. */
-    public static int[] OFFSET = {1, 1, 46};
+    /** Where the smith stands from the Flame (x, y, z) and the way he faces: the middle of the room at the end of the hallway south of the hall (hall 64, 10, 117; its floor is x 60-68, z 111-123), an anvil two blocks before him, facing back up it. */
+    public static int[] OFFSET = {0, 1, 46};
     public static float FACING = 180;
 
     private SmithShop() {}
@@ -140,8 +140,13 @@ public final class SmithShop {
         BlockPos at = Hall.flame().offset(OFFSET[0], OFFSET[1], OFFSET[2]);
         boolean placed = false;
         for (Entity v : mem.getEntities((Entity) null, new AABB(Hall.flame()).inflate(96), v -> v.getTags().contains(TAG)))
-            if (placed || v.blockPosition().distSqr(at) > 2) v.discard();                     // an old one where he used to stand, or a second
+            if (placed || !v.blockPosition().equals(at)) v.discard();                     // an old one where he used to stand, or a second
             else placed = true;
+        net.minecraft.core.Direction ahead = net.minecraft.core.Direction.fromYRot(FACING);
+        BlockPos anvil = at.relative(ahead, 2);                                            // the anvil two blocks before him
+        if (mem.getBlockState(at.relative(ahead)).is(net.minecraft.world.level.block.Blocks.ANVIL)) mem.removeBlock(at.relative(ahead), false);   // where it stood before
+        if (mem.getBlockState(anvil).isAir())
+            mem.setBlock(anvil, net.minecraft.world.level.block.Blocks.ANVIL.defaultBlockState().setValue(net.minecraft.world.level.block.AnvilBlock.FACING, net.minecraft.core.Direction.fromYRot(FACING).getClockWise()), 3);
         if (placed) return;
         SmithNpc v = MemoryEntities.SMITH.get().create(mem);
         if (v == null) return;
@@ -155,7 +160,10 @@ public final class SmithShop {
     /** A right-click on the smith: the shop instead of the villager's trades. */
     public static boolean interact(Player player, Entity target) {
         if (!target.getTags().contains(TAG)) return false;
-        if (player instanceof ServerPlayer p) open(p);
+        if (player instanceof ServerPlayer p) {
+            if (target instanceof SmithNpc n) n.greet();
+            open(p);
+        }
         return true;
     }
 }
