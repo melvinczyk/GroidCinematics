@@ -352,8 +352,10 @@ public final class Hall {
                 ServerPlayer p = v.staked == s && v.fighting == null ? mem.getServer().getPlayerList().getPlayer(v.player) : null;
                 if (p != null) face = (float) Math.atan2(p.getX() - (s.at.getX() + 0.5), p.getZ() - (s.at.getZ() + 0.5));
             }
+            boolean laid = false;                                                    // an orb lies on this altar: its head shrinks away (its portal stands there instead)
+            for (Visit v : VISITS.values()) if (v.staked == s) laid = true;
             CompoundTag t = e.saveWithoutId(new CompoundTag());
-            t.put("transformation", transform(face, bob, s.sealed()));
+            t.put("transformation", laid ? transform(face, bob, false, 0f) : transform(face, bob, s.sealed()));
             if (t.contains("brightness")) t.put("brightness", light(dark()));       // lit as by day, unless a portal is open: then the hall is dark
             t.putInt("interpolation_duration", 20);
             t.putInt("start_interpolation", 0);
@@ -742,14 +744,42 @@ public final class Hall {
             return;
         }
         if (v.staked == s) {
-            hint(p, Component.literal("Step onto the altar to begin the fight.").withStyle(ChatFormatting.GOLD));
+            hint(p, Component.literal("Wait for its way to open, then step through.").withStyle(ChatFormatting.GOLD));
             return;
         }
         unstake(p, v);                                                         // an orb on another altar comes back first
         ItemStack one = hand.copyWithCount(1);
         if (!p.getAbilities().instabuild) hand.shrink(1);
         stake(p, v, s, one);
-        hint(p, Component.literal("The orb lies on the altar. Step onto it to begin the fight with " + s.name + ".").withStyle(ChatFormatting.GOLD));
+        hint(p, Component.literal("The orb lies on the altar. Its way to " + s.name + " opens in a moment.").withStyle(ChatFormatting.GOLD));
+    }
+
+    /** Its arena's pieces are on disk and registered, and the boss exists in the pack: the way to {@code s} can open. */
+    private static boolean structureReady(ServerLevel mem, Shrine s) {
+        if (s.sealed()) return false;
+        if (s.ground != null) for (ResourceLocation t : s.ground.templates()) if (mem.getStructureManager().get(t).isEmpty()) return false;
+        if (s.own != null && s.own.id() != null && (s.own.kind().equals("structure") || s.own.kind().isEmpty())
+                && mem.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(s.own.id()) == null) return false;
+        return true;
+    }
+
+    /** The altar's portal: a smaller gateway standing on the altar, turned to the one who laid the orb, in the orb's colour. Stepping into it begins the fight. */
+    private static void openBossPortal(ServerPlayer p, Visit v) {
+        ServerLevel mem = p.serverLevel();
+        Shrine s = v.staked;
+        if (s == null || v.stake.isEmpty() || !(v.stake.getItem() instanceof MemoryOrb o)) return;
+        double dx = p.getX() - (s.at.getX() + 0.5), dz = p.getZ() - (s.at.getZ() + 0.5);
+        float yaw = Math.round((float) Math.toDegrees(Math.atan2(-dx, dz)) / 90F) * 90F;     // square to the nearest side the player stands on
+        MemoryPortal door = new MemoryPortal(MemoryEntities.PORTAL.get(), mem);
+        door.setPos(s.at.getX() + 0.5, s.at.getY() + 1.0, s.at.getZ() + 0.5);
+        door.setYRot(yaw);
+        door.setScale(0.6F);
+        door.setColor(o.tier.color);
+        mem.addFreshEntity(door);
+        v.portal = door.getUUID();
+        PORTALS.add(door.getUUID());
+        mem.playSound(null, s.at, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(GroidCinematics.id("memory_portal")), SoundSource.BLOCKS, 5f, 1f);
+        hint(p, Component.literal("The way to " + s.name + " is open. Step through, or take the orb back.").withStyle(ChatFormatting.GOLD));
     }
 
     private static void hint(ServerPlayer p, Component c) {
@@ -767,6 +797,7 @@ public final class Hall {
         v.staked = s;
         show(p, v, s.at, orb);
         reserve(p.serverLevel(), v);
+        spin(p.serverLevel(), p.server.overworld().getGameTime());              // the head fades out at once
     }
 
     /** Chunks forced either side of a far plot's centre: the biggest arenas (Lothric 144 long, a world memory's rim) fit inside. */
@@ -887,6 +918,7 @@ public final class Hall {
         boolean asc = Records.of(p.server, p.getUUID(), s.boss).wins > 0;
         v.pays = !asc || Records.of(p.server, p.getUUID(), ascended(s.boss)).wins == 0;
         hideStake(mem, v);
+        closePortal(mem, v);                                                      // the boss portal closes behind the one who went through
         BlockPos o = Plots.origin(slot);
         boolean world = s.world;
         v.ascended = asc;
@@ -1353,15 +1385,16 @@ public final class Hall {
                     else if (v.forming == 0) openGate(p, v);
                     else unstake(p, v);                                         // its portal is gone
                 }
-            } else if (v.staked != null) {                                    // an orb on an altar: step onto it to go in, walk off and it comes back
-                if (onAltar(p, v.staked)) {
-                    if (ready(mem, v)) fight(p, v, v.staked);
-                    else if (clock % 40 == 0) hint(p, Component.literal("The way to " + v.staked.name + " is forming...").withStyle(ChatFormatting.GRAY));
-                }
-                else if (p.position().distanceToSqr(Vec3.atCenterOf(v.staked.at)) > 10 * 10) {
+            } else if (v.staked != null) {                                    // an orb on an altar: its portal opens once the way is ready; step into it, or walk off and it comes back
+                MemoryPortal pt = portalOf(mem, v);
+                if (p.position().distanceToSqr(Vec3.atCenterOf(v.staked.at)) > 14 * 14) {
                     mem.playSound(null, v.staked.at, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.6f, 0.5f);
                     unstake(p, v);
-                } else if (clock % 40 == 0) hint(p, Component.literal("Step onto the altar to begin the fight with " + v.staked.name + ".").withStyle(ChatFormatting.GOLD));
+                } else if (pt != null) {
+                    if (pt.inside(p)) fight(p, v, v.staked);
+                } else if (!portalEnabled && onAltar(p, v.staked) && ready(mem, v)) fight(p, v, v.staked);   // portals shut (dev): the old step onto the altar
+                else if (portalEnabled && ready(mem, v) && structureReady(mem, v.staked)) openBossPortal(p, v);
+                else if (clock % 40 == 0) hint(p, Component.literal("The way to " + v.staked.name + " is forming...").withStyle(ChatFormatting.GRAY));
             } else if (clock % 10 == 0) {
                 altarStates(p, mem);
                 nearHint(p);

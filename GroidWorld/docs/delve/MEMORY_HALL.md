@@ -326,3 +326,12 @@ Not yet in-game tested. Only the Copper Monstrosity's Copper Hall (`open_air2.py
 
 ## Hand-built boss arenas, batch 5 (2026-11-24, 0.368.0)
 - **Copper Monstrosity**: the Copper Works (`copper_hall`, 100x22x78, open sky): the engineers' assembly hall. A weathered copper shop floor, the turntable in the middle (copper disc, iron ring and eight spokes, waxed hub), the Great Cog in the north wall, a trap lane on each flank made of More Bosses' own floor plates (`mb_copper_booom` blows, `mb_copper_fall` drops away, `mb_copper_lava` turns to lava; engineers and the Monstrosity pass over them; `ArenaBlocks.Trap`) with a safe path of plain copper down the middle and a pressure plate at each lane end, four smelter towers with lit furnace mouths, an iron gantry with hanging lanterns across the north, ingot stacks and benches between copper-lit piers, a gate in the south. Script `memory_copper_works.py`. All 16 own-built arenas are now hand-built; none of batches 3-5 has been tested in game (the trap lanes most need a play: check the plates fire for a player and not for the boss).
+
+## Boss portals (0.369.0)
+
+- Laying an orb on a boss altar shrinks its head away (`spin`: scale 0 while any visit has `staked == s`; it grows back when the orb returns) and the orb rises as before.
+- The altar then waits for the way to be ready: the reserved plot's chunks loaded (`ready`) and `structureReady` (the boss is registered, every `ground` template exists, an own-structure id is in the registry). Only then a **boss portal** opens: a `MemoryPortal` at scale 0.6 (`setScale`; the Delve's gateway is 1) standing on the altar, squared to the side the player laid from, in the orb's colour. Until then: "The way to X is forming...".
+- Stepping into it begins the fight (`fight`, which closes the portal). Walking 14 blocks off closes it and returns the orb. With `/groid memory hall portal false` the old step-onto-the-altar returns.
+- Not done: the arena itself is still built when the player steps through (`fight`), not ahead of the portal; a prebuilt arena and boss would need `fight` split in two.
+- Glow effects (orb, portal) draw with `client/FxTypes.glow()`: additive, no depth write (vanilla `lightning` wrote depth and hid particles and other draws).
+
