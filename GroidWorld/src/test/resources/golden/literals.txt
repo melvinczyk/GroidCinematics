@@ -8575,6 +8575,7 @@
 1	[lang] missing {} ({})
 1	[loot] {}
 1	[loot] {} NOT A MOB
+1	[loot] {} [{}] parts={} broke={} dropped={}
 1	[loot] {} [{}] parts={} broke={} dropped={}{}
 1	[mech] {} (target {} blocks)
 1	[melkor clock] discarded: boss {}
@@ -10907,7 +10908,7 @@
 2	backRightThigh
 1	back_connected
 1	back_days
-1	back_head
+2	back_head
 1	back_hours
 5	back_kick
 1	back_left_foot
@@ -11583,7 +11584,7 @@
 1	boat/
 1	bob
 23	bod
-462	body
+463	body
 1	body 
 1	body.
 1	body0
@@ -12227,7 +12228,10 @@
 1	cell
 2	cell_empty
 5	center
-2	center_head
+3	center_head
+1	center_tentacule
+1	center_tentacule2
+1	center_tentacule3
 11	centeredbod
 1	cerberus
 1	cf
@@ -12919,7 +12923,7 @@
 1	creeper_armor
 2	creepers
 1	crescent
-1	crest
+2	crest
 1	cretin
 1	criking_tall
 1	crimson
@@ -17670,7 +17674,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-1051	head
+1053	head
 2	head_
 30	head_anchor
 1	head_bite
@@ -17697,6 +17701,7 @@
 2	head_stomp2
 9	head_sweep
 3	head_swipe
+1	head_top
 1	head_yaw
 1	headbutt
 2	headbutt_left
@@ -18817,7 +18822,7 @@
 1	jade_barroth_snowball
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
-412	jaw
+414	jaw
 2	jaw0
 2	jaw1
 2	jaw2
@@ -19305,10 +19310,10 @@
 12	l
 1	l4arm
 1	l8r
-1	l_arm
-1	l_arm2
-1	l_arm3
-1	l_arm4
+2	l_arm
+2	l_arm2
+2	l_arm3
+2	l_arm4
 2	l_beam
 2	l_bite
 1	l_bow
@@ -19672,7 +19677,7 @@
 18	left_claw_stagger
 4	left_ear
 1	left_elbow
-1	left_eye
+2	left_eye
 4	left_fin
 8	left_finger1
 8	left_finger1_2
@@ -19691,10 +19696,10 @@
 13	left_forearm_membrane2
 15	left_front_arm
 10	left_front_leg
-145	left_hand
+146	left_hand
 2	left_hand_sweep
 2	left_hand_sweep2
-5	left_head
+7	left_head
 1	left_headfin
 123	left_headthing
 103	left_headthing2
@@ -19703,8 +19708,9 @@
 2	left_horn1
 2	left_horn2
 8	left_item
-348	left_knee
-469	left_leg
+1	left_jaw
+349	left_knee
+471	left_leg
 18	left_leg2
 15	left_leg3
 1	left_leg4
@@ -19728,8 +19734,10 @@
 1	left_middle_arm
 1	left_middle_front_leg
 1	left_middle_hind_leg
+1	left_mouth
 1	left_nail1_r1
 1	left_nail3_r1
+1	left_neck8
 4	left_pelvis
 3	left_puncture
 2	left_puncture_end
@@ -19765,7 +19773,7 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-220	left_wing
+222	left_wing
 193	left_wing1
 116	left_wing2
 3	left_wing3
@@ -20656,7 +20664,7 @@
 1	mantis_hurt
 1	mantis_overworld_spawn_biomes
 1	mantis_spawn_biomes
-6	mantle
+7	mantle
 1	many
 1	map
 1	mar
@@ -21563,7 +21571,7 @@
 4	motionStart
 1	mountain
 1	mountain_troll
-8	mouth
+10	mouth
 19	move
 6	move 
 1	move.charge
@@ -21838,6 +21846,7 @@
 102	neck3
 3	neck4
 1	neck5
+1	neck8
 2	neck_1
 2	neck_2
 2	neck_3
@@ -23230,10 +23239,10 @@
 1	r0
 1	r4arm
 1	r_
-1	r_arm
-1	r_arm2
-1	r_arm3
-1	r_arm4
+2	r_arm
+2	r_arm2
+2	r_arm3
+2	r_arm4
 2	r_bite
 1	r_bow
 1	r_bow2
@@ -23761,7 +23770,7 @@
 18	right_claw_stagger
 4	right_ear
 1	right_elbow
-1	right_eye
+2	right_eye
 4	right_fin
 7	right_finger1
 7	right_finger1_2
@@ -23781,11 +23790,11 @@
 13	right_forearm_membrane2
 16	right_front_arm
 11	right_front_leg
-148	right_hand
+149	right_hand
 1	right_hand_summoning
 2	right_hand_sweep
 2	right_hand_sweep2
-5	right_head
+7	right_head
 1	right_headfin
 123	right_headthing
 103	right_headthing2
@@ -23794,8 +23803,9 @@
 2	right_horn1
 2	right_horn2
 49	right_item
-348	right_knee
-457	right_leg
+1	right_jaw
+349	right_knee
+459	right_leg
 15	right_leg1
 22	right_leg2
 18	right_leg3
@@ -23821,8 +23831,10 @@
 1	right_middle_arm
 1	right_middle_front_leg
 1	right_middle_hind_leg
+1	right_mouth
 1	right_nail1_r1
 1	right_nail3_r1
+1	right_neck8
 4	right_pelvis
 1	right_piston
 3	right_puncture
@@ -23861,7 +23873,7 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-221	right_wing
+223	right_wing
 192	right_wing1
 115	right_wing2
 3	right_wing3
@@ -26127,7 +26139,7 @@
 1	tag that
 1	tagging
 5	tags
-471	tail
+473	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -26137,31 +26149,31 @@
 1	tail1b
 1	tail1horizontal
 1	tail1rot
-421	tail2
+422	tail2
 10	tail2_anchor
 5	tail2_b
 1	tail2_r1
 1	tail2b
 1	tail2rot
-404	tail3
+405	tail3
 10	tail3_anchor
 1	tail3_r1
 1	tail3rot
-393	tail4
+394	tail4
 10	tail4_anchor
 2	tail4_r1
-383	tail5
+384	tail5
 12	tail5_anchor
 2	tail5_r1
-389	tail6
+390	tail6
 12	tail6_anchor
 2	tail6_r1
-245	tail7
+246	tail7
 5	tail7_anchor
 2	tail7_r1
 2	tail7_r2
 2	tail7_r3
-80	tail8
+81	tail8
 4	tail8_anchor
 4	tail_2
 3	tail_3
@@ -26483,6 +26495,7 @@
 5	ten
 2	tend
 2	tentacle
+1	tentacle_arms
 1	tentacle_lash
 1	tentacle_mass
 1	tentacles

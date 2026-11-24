@@ -420,6 +420,15 @@ public final class BeastParts {
         return counter;
     }
 
+    /** GROID: a beast with boxes of its own (not zones) takes the run of ids after its own, as {@link #of} gives a beast's zones. */
+    public static void claimIds(Mob mob, PartEntity<?>[] parts) {
+        AtomicInteger c = counter();
+        if (c == null) return;
+        int id = c.getAndAdd(parts.length + 1) + 1;
+        mob.setId(id);
+        for (int i = 0; i < parts.length; i++) parts[i].setId(id + i + 1);
+    }
+
     private final Mob mob;
     private final Layout layout;
     private final BeastRig rig;

@@ -130,6 +130,16 @@ public final class BeastLoot {
             m.moveTo(p.getX() + 3, p.getY(), p.getZ(), 0, 0);
             level.addFreshEntity(m);
             BeastParts bp = BeastParts.get(m);
+            if (bp == null) {   // a beast with boxes of its own (the Royals' six, the Kraken's five, Gumborah's eight): wound each past its pool
+                p.getInventory().clearContent();
+                int made = woundAll(m, p);
+                if (made >= 0) {
+                    GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={}", id.getPath(), TABLE.get(id).cls(), made, made, count(p));
+                    p.getInventory().clearContent();
+                    m.discard();
+                    continue;
+                }
+            }
             p.getInventory().clearContent();
             int specs = bp == null ? 0 : bp.size(), before = 0, done = 0;
             for (int i = 0; i < specs; i++) if (bp.devBreak(bp.spec(i).name(), p) == null) done++;
@@ -162,6 +172,25 @@ public final class BeastLoot {
         }
         src.sendFailure(Component.literal("[beastpart] no zone " + part));
         return 0;
+    }
+
+    /** Dev: breaks every box of a beast that keeps its own wound system, as the caller; the number of boxes that broke, or -1 if it has none. */
+    private static int woundAll(Mob m, ServerPlayer p) {
+        m.setLastHurtByMob(p);
+        int n = 0;
+        if (m instanceof com.groid.cinematics.added.antarchy.entity.royal.RoyalBossEntity r) {
+            var w = r.groid$wounds();
+            for (int i = 1; i < com.groid.cinematics.added.antarchy.entity.royal.RoyalWounds.N; i++) {
+                w.hit(i, 1e6F);
+                if (w.headBroken(i)) n++;
+            }
+            return n;
+        }
+        MultipartWounds w = m instanceof com.groid.cinematics.added.antarchy.entity.kraken.KrakenEntity k ? k.groid$wounds()
+                : m instanceof com.groid.cinematics.added.kotm.gumborah.KingGumborahEntity g ? g.groid$wounds() : null;
+        if (w == null) return -1;
+        for (int i = 0; i < w.size(); i++) if (w.hit(i, 1e6F)) n++;
+        return n;
     }
 
     private static int count(ServerPlayer p) {
