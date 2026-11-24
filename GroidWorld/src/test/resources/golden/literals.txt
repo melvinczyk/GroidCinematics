@@ -1,4 +1,4 @@
-1089	
+1090	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -183,7 +183,7 @@
 4	 -60 
 1	 -60 3 
 1	 -96 
-10	 -> 
+11	 -> 
 1	 -> makes 
 1	 -> player 
 2	 .
@@ -231,6 +231,7 @@
 1	 Anything left will have gone.
 1	 Armor Multiplier
 1	 Attacks Per Combo
+1	 BROKEN
 1	 DAY
 1	 DAYS
 1	 DPS Cap
@@ -503,6 +504,7 @@
 2	 hours
 2	 hours ago
 1	 hp
+1	 hp 
 1	 hp %.0f
 1	 hp %.0f/%.0f gait %s
 1	 hp over the test)
@@ -2475,6 +2477,7 @@
 1	Beds are brilliant. I never get one.
 1	Begin with a relic pick. More relic rooms. No boon shrines.
 1	Behind
+2	Belly
 3	Belly Charge
 2	Belly Crush
 1	Belly Drop
@@ -2557,6 +2560,7 @@
 1	Body Slam
 1	Body segments behind the head. Applies to a newly summoned boss only.
 54	Body2
+1	Body_2
 1	Bog Geyser
 1	Bold of you to call it that.
 1	Bold. {you} uses one and calls it a base.
@@ -2594,6 +2598,9 @@
 1	Bosses are out of my league. I won't mark that one.
 1	Bosses speak in the fight itself (a taunt when struck, now and then, when a player falls, near their end).
 1	Both at once. You owe me a torch.
+1	Bottom
+1	BottomLeft
+1	BottomRight
 1	Boulder Stomp
 3	Boulder Toss
 2	Boulder Uproot
@@ -4868,7 +4875,7 @@
 1	JUNK/
 1	JUNK: click to keep picking it up
 1	Jailer
-23	Jaw
+24	Jaw
 2	Jaw Grab
 1	Jolt
 1	Joly
@@ -4974,18 +4981,23 @@
 1	L_Wing2
 1	L_Wing3
 1	L_foot
-1	L_head
+2	L_head
+1	L_jaw
 1	L_leg
-1	L_neck
-1	L_neck2
-1	L_neck3
-1	L_wing
-1	L_wing2
-2	L_wing3
+2	L_neck
+2	L_neck2
+2	L_neck3
+2	L_wing
+2	L_wing2
+3	L_wing3
+1	L_wing4
+1	L_wing5
+1	L_wing6
 1	Lambda
 1	Lance %s... it fires after the line shows. Sidestep!
 2	LandingCooldown
 1	Largest group (never below minGroup).
+1	Laser
 2	Last
 1	Last 
 2	Last Stand
@@ -6135,14 +6147,18 @@
 1	R_Wing2
 1	R_Wing3
 3	R_foot
-1	R_head
+2	R_head
+1	R_jaw
 2	R_leg
-1	R_neck
-1	R_neck2
-1	R_neck3
-1	R_wing
-1	R_wing2
-2	R_wing3
+2	R_neck
+2	R_neck2
+2	R_neck3
+2	R_wing
+2	R_wing2
+3	R_wing3
+1	R_wing4
+1	R_wing5
+1	R_wing6
 1	Radiation 
 13	Radius
 1	Radius in blocks used to count players for the co-op scaling above.
@@ -6846,10 +6862,10 @@
 2	Tail Whip L
 2	Tail Whip R
 2	Tail Whirl
-1	Tail1
-25	Tail2
-25	Tail3
-2	Tail4
+2	Tail1
+26	Tail2
+26	Tail3
+3	Tail4
 6	TailCut
 1	Tail_2
 1	Tail_3
@@ -7415,6 +7431,9 @@
 1	Too late, 
 1	Too much? It was too much.
 1	Took 
+1	Top
+1	TopLeft
+1	TopRight
 2	ToppleCount
 2	Tops
 2	TopsyTurvyDuration
@@ -7422,11 +7441,13 @@
 1	Torch
 1	Torches. I like torches. They're like tiny cousins.
 2	Torn
+2	Torso
 1	Tough
 1	Tough crowd, then.
 1	Tough. Don't fight it hungry.
 1	Tougher Elites
 1	Toughness
+1	Tounge
 3	TracingLaserBreathCooldown
 1	Trade
 1	Trading? Keep them safe. His host loves a village.
@@ -8251,7 +8272,10 @@
 1	[beastkit]   thrown clear {} ({} deep)
 1	[beastkit] {} {} total={} hit={} target={}
 1	[beastpart] 
+1	[beastpart] landed=
 1	[beastpart] no beast within 16 blocks
+1	[beastpart] no beast within 32 blocks
+1	[beastpart] no zone 
 1	[bond] 
 1	[bossdmg] {} could not be read ({}): every boss at 1
 1	[bossdmg] {} could not be written: {}
@@ -9499,7 +9523,7 @@
 1	amethyst_shell_barroth
 2	amigo
 4	ammo
-6	amount
+8	amount
 1	amp
 1	amphibianambient
 14	an
@@ -9790,7 +9814,7 @@
 1	animation_timer
 3	animationprocedure
 8	animations
-33	animations/
+34	animations/
 1	animations/abyssal/abyssal_corrupter.animation.json
 2	animations/antarchy/
 2	animations/antarchy/basilisk.animation.json
@@ -9870,7 +9894,23 @@
 1	animations/infinitygolem/infinitygolem.animation.json
 1	animations/keeper/prop.animation.json
 1	animations/kotm/
+1	animations/kotm/earth/anglopine.animation.json
+1	animations/kotm/earth/titanosalmon.animation.json
+1	animations/kotm/grug/grugantuar.animation.json
+1	animations/kotm/kc/anguirus_fish.animation.json
+1	animations/kotm/kc/fish_nectra.animation.json
+1	animations/kotm/kc/gumpzilla.animation.json
+1	animations/kotm/kc/kinghog.animation.json
+1	animations/kotm/kc/lucimus.animation.json
+1	animations/kotm/kc/nostarioncompletecherry.animation.json
+1	animations/kotm/kc/oxuwar.animation.json
+1	animations/kotm/kc/vissiyah.animation.json
+1	animations/kotm/kom/caligan.animation.json
+1	animations/kotm/kom/edit_skewdan.animation.json
+1	animations/kotm/kom/titanoserpant.animation.json
 1	animations/kotm/prop/
+1	animations/kotm/sharp/nectra.animation.json
+1	animations/kotm/sharp/thedragan.animation.json
 1	animations/lb/blackbone.animation.json
 1	animations/lb/entity_303.animation.json
 1	animations/lb/herobrine.animation.json
@@ -10870,14 +10910,16 @@
 1	back_hours
 5	back_kick
 1	back_left_foot
-7	back_left_leg
+8	back_left_leg
 3	back_left_leg2
+1	back_leg_knee
 1	back_leg_left
 1	back_leg_right
 1	back_long
 1	back_press
 1	back_right_foot
-7	back_right_leg
+1	back_right_knee
+8	back_right_leg
 3	back_right_leg2
 1	back_spines
 1	back_step
@@ -11420,6 +11462,9 @@
 2	blistered_brute
 1	blizzard_damage
 1	blizzard_spin
+1	bljoint1
+1	bljoint2
+1	bljoint3
 1	bloat_toad
 18	block
 1	block.
@@ -11537,7 +11582,7 @@
 1	boat/
 1	bob
 23	bod
-438	body
+462	body
 1	body 
 1	body.
 1	body0
@@ -11576,15 +11621,16 @@
 1	bond_friendly
 1	bond_lean
 1	bond_mark
-31	bone
+32	bone
 1	bone 
-2	bone2
+3	bone2
 1	bone_block_side
 1	bone_block_top
 1	bone_gully
 1	bone_meal
 2	bone_spike
 25	bones
+1	bonetounge2
 1	bonfire
 1	bonusDamage
 1	boogie
@@ -11690,6 +11736,7 @@
 1	both hurt
 1	both_fists
 1	both_sides
+1	botlip
 3	bottle
 1	boulder
 1	boulder_field
@@ -11769,6 +11816,9 @@
 1	brink
 2	bristle
 1	bristle_rush
+1	brjoint1
+1	brjoint2
+1	brjoint3
 6	bro
 1	bro is goated
 1	broad_cant_boost
@@ -11889,7 +11939,7 @@
 1	buzz
 1	buzz off
 1	buzz-saw
-3	buzz_saw
+4	buzz_saw
 4	by
 1	by itself
 1	by yourself
@@ -12312,7 +12362,7 @@
 1	ches
 1	chesed
 2	chess
-57	chest
+58	chest
 2	chest_beat
 1	chest_boat/
 1	chest_puff
@@ -15161,6 +15211,11 @@
 1	favours
 1	fb0b5eeb-1752-3a19-aa92-1d1fe92133e5
 1	fc4e5b69-e462-39d8-b14c-0605fb3effec
+1	fea1
+1	fea2
+1	fea3
+1	fea4
+1	fea5
 3	fear
 1	feat_what
 8	feather
@@ -15260,7 +15315,9 @@
 1	filled_map
 4	film
 2	filter
-1	fin
+3	fin
+1	fin2
+1	fin3
 6	final
 1	finalThemeStarted
 5	final_boss_attack_health
@@ -15288,6 +15345,7 @@
 93	finger_6
 1	finisher
 1	finisherWeapon
+1	fins
 1	fins1
 1	fins2
 1	fins3
@@ -15623,14 +15681,14 @@
 1	front_hoof_r
 1	front_left
 1	front_left_foot
-19	front_left_leg
+22	front_left_leg
 3	front_left_leg2
 5	front_legs
 1	front_lower_l
 1	front_lower_r
 1	front_right
 1	front_right_foot
-25	front_right_leg
+28	front_right_leg
 3	front_right_leg2
 3	front_slam
 1	front_upper_l
@@ -16073,7 +16131,7 @@
 1	genius
 1	genuine multi-hit weapons with it.
 1	geo
-34	geo/
+35	geo/
 1	geo/abyssal/abyssal_corrupter.geo.json
 2	geo/antarchy/
 2	geo/antarchy/basilisk.geo.json
@@ -16159,7 +16217,23 @@
 1	geo/infinitygolem/infinitygolem.geo.json
 1	geo/keeper/
 1	geo/kotm/
+1	geo/kotm/earth/anglopine.geo.json
+1	geo/kotm/earth/titanosalmon.geo.json
+1	geo/kotm/grug/grugantuar.geo.json
+1	geo/kotm/kc/anguirus_fish.geo.json
+1	geo/kotm/kc/fish_nectra.geo.json
+1	geo/kotm/kc/gumpzilla.geo.json
+1	geo/kotm/kc/kinghog.geo.json
+1	geo/kotm/kc/lucimus.geo.json
+1	geo/kotm/kc/nostarioncompletecherry.geo.json
+1	geo/kotm/kc/oxuwar.geo.json
+1	geo/kotm/kc/vissiyah.geo.json
+1	geo/kotm/kom/caligan.geo.json
+1	geo/kotm/kom/edit_skewdan.geo.json
+1	geo/kotm/kom/titanoserpant.geo.json
 1	geo/kotm/prop/
+1	geo/kotm/sharp/nectra.geo.json
+1	geo/kotm/sharp/thedragan.geo.json
 1	geo/lb/
 1	geo/lb/blackbone.geo.json
 1	geo/lb/entity_303.geo.json
@@ -17595,7 +17669,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-1017	head
+1051	head
 2	head_
 30	head_anchor
 1	head_bite
@@ -17876,10 +17950,10 @@
 1	hind_cannon_r
 1	hind_kick
 1	hind_left
-6	hind_left_leg
+9	hind_left_leg
 6	hind_legs
 1	hind_right
-7	hind_right_leg
+10	hind_right_leg
 1	hind_shank_l
 1	hind_shank_r
 1	hind_stomp
@@ -17899,7 +17973,7 @@
 1	his maximum. Calamity uses 0.75.
 1	hiss
 4	history
-21	hit
+22	hit
 2	hit 
 1	hit, so changes apply immediately.
 1	hit1
@@ -17984,7 +18058,7 @@
 3	horizon_dive
 2	horizon_impact
 1	horizon_slash
-18	horn
+19	horn
 3	horn2
 2	hornL
 2	hornR
@@ -17992,6 +18066,7 @@
 9	horn_lift
 1	horn_toss
 1	horned_viper
+1	horns
 1	horseman
 12	host
 1	host.boom
@@ -18741,7 +18816,7 @@
 1	jade_barroth_snowball
 1	java.lang.IllegalStateException: Entity303 is not responding
 1	java.lang.NullPointerException
-403	jaw
+412	jaw
 2	jaw0
 2	jaw1
 2	jaw2
@@ -19227,18 +19302,31 @@
 4	kubejs
 1	kukulkan
 12	l
+1	l4arm
 1	l8r
 1	l_arm
 1	l_arm2
 1	l_arm3
 1	l_arm4
-1	l_beam
+2	l_beam
 2	l_bite
-2	l_hand2
+1	l_bow
+1	l_bow2
+1	l_hand
+3	l_hand2
 1	l_hand_tip
-2	l_saber2
+2	l_leg_1
+2	l_leg_2
+2	l_leg_3
+2	l_low_leg_1
+2	l_low_leg_2
+2	l_low_leg_3
+1	l_mandi
+1	l_mandible
+3	l_saber2
 1	l_shoulder
 4	l_w_i
+1	l_wing
 5	la_1
 6	la_2
 5	la_3
@@ -19556,9 +19644,11 @@
 1	leftPauldron
 1	leftUpperArm
 1	leftUpperWing
-8	left_antenna
-483	left_arm
-68	left_arm2
+10	left_antenna
+1	left_antler
+507	left_arm
+69	left_arm2
+1	left_arm_1
 13	left_arm_joint
 86	left_arm_membrane1
 13	left_arm_membrane2
@@ -19570,12 +19660,17 @@
 2	left_big_guantlet
 2	left_bite
 9	left_blade
+1	left_bottom_lid
+1	left_bow
 3	left_breath
+2	left_calf
 121	left_claw
 6	left_claw_break
 18	left_claw_flinch
 1	left_claw_open
 18	left_claw_stagger
+4	left_ear
+1	left_elbow
 1	left_eye
 4	left_fin
 8	left_finger1
@@ -19587,14 +19682,15 @@
 3	left_finger4
 8	left_finger4_2
 3	left_finger5
+1	left_fingures
 9	left_flinch
-254	left_foot
+255	left_foot
 301	left_forearm
 82	left_forearm_membrane1
 13	left_forearm_membrane2
 15	left_front_arm
 10	left_front_leg
-143	left_hand
+145	left_hand
 2	left_hand_sweep
 2	left_hand_sweep2
 5	left_head
@@ -19606,10 +19702,10 @@
 2	left_horn1
 2	left_horn2
 8	left_item
-345	left_knee
-444	left_leg
-17	left_leg2
-14	left_leg3
+348	left_knee
+469	left_leg
+18	left_leg2
+15	left_leg3
 1	left_leg4
 1	left_leg_back
 1	left_leg_back2
@@ -19617,14 +19713,18 @@
 1	left_leg_back4
 1	left_legs
 2	left_lib1
+2	left_low_wing
+1	left_lower_arm_1
 1	left_lower_feet_r1
 1	left_lower_feet_r2
 98	left_lower_foot
 14	left_lower_ice
+1	left_lower_leg
 1	left_lower_leg_r1
 1	left_mandibule
 1	left_membrane
 1	left_membrane2
+1	left_middle_arm
 1	left_middle_front_leg
 1	left_middle_hind_leg
 1	left_nail1_r1
@@ -19632,6 +19732,7 @@
 4	left_pelvis
 3	left_puncture
 2	left_puncture_end
+1	left_rail
 10	left_rotation
 3	left_slam
 1	left_spikes_1
@@ -19642,7 +19743,7 @@
 95	left_tail_4
 1	left_tail_swipe
 5	left_thumb
-2	left_toe
+3	left_toe
 5	left_toe1
 2	left_toe1_1
 4	left_toe1_2
@@ -19655,6 +19756,7 @@
 2	left_toe4_1
 4	left_toe4_2
 171	left_toes
+1	left_top_lid
 95	left_upper_foot
 1	left_upper_foot_r1
 9	left_upper_ice
@@ -19662,7 +19764,7 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-210	left_wing
+220	left_wing
 193	left_wing1
 116	left_wing2
 3	left_wing3
@@ -19681,8 +19783,8 @@
 115	left_wing_part4
 9	left_wing_stagger
 1	left_wingcase
-1	left_wrist
-14	leftarm
+2	left_wrist
+15	leftarm
 2	leftarm2
 1	lefteibow
 1	leftfin
@@ -19691,7 +19793,7 @@
 1	leftfinger3
 12	leftfoot
 7	lefthand
-16	leftleg
+17	leftleg
 1	leftleg2
 1	leftshoulder
 3	leftwing
@@ -19832,9 +19934,12 @@
 1	leviathan_wake
 1	leviathan_wake_short
 1	lewd
+1	lfingure
+1	lfoot
 1	lfttoeleft
 1	lfttoeright
 2	lg
+2	lhand
 2	lib
 1	libvosk.dll
 1	libvosk.dylib
@@ -19968,6 +20073,7 @@
 1	linux
 1	linux-
 1	linux-x86-64
+1	lip
 1	lisp
 5	list
 1	list bosses i beaten
@@ -19978,6 +20084,9 @@
 2	literally
 2	little
 1	living
+1	llegfingure
+1	llowerarm
+1	llowerfoot
 2	lmao
 1	lmb:immunetoshockwave
 1	lmfao
@@ -20281,18 +20390,23 @@
 1	lowerCloud_planes
 2	lowerRing
 2	lower_beak
-1	lower_body
+4	lower_body
+1	lower_jaw
 1	lower_jaw_r1
+1	lower_left_arm
 2	lower_mandibule
 98	lower_neck
 1	lower_neck_r1
 1	lower_part
+1	lower_right_arm
 2	lower_scissor
 2	lower_shield
+1	lower_tail
 4	lowerarm
 5	lowerarm2
-3	lowerbody
-1	lowerjaw
+6	lowerbody
+1	lowerhalf
+2	lowerjaw
 10	lowerleftarm
 1	lowerleftfin
 1	lowerleftfin2
@@ -20305,6 +20419,7 @@
 13	lowerrightleg
 1	lowkey
 1	loyalty
+1	lshoulder
 1	lucid_anchor_base_blocks
 1	lucid_anchor_immune
 1	lucid_bolt_immune
@@ -20504,6 +20619,7 @@
 2	malkor_time_erase_part2
 1	malkuth
 5	man
+1	mana
 1	mana_ray
 4	mane
 1	maneater
@@ -21446,7 +21562,7 @@
 4	motionStart
 1	mountain
 1	mountain_troll
-7	mouth
+8	mouth
 19	move
 6	move 
 1	move.charge
@@ -21715,11 +21831,12 @@
 5	nearest
 1	nearly
 1	nearly all
-461	neck
+481	neck
 279	neck1
 118	neck2
-101	neck3
-1	neck4
+102	neck3
+3	neck4
+1	neck5
 2	neck_1
 2	neck_2
 2	neck_3
@@ -22086,7 +22203,7 @@
 2	northwest_to_southeast_quick_slash
 1	northwest_to_southeast_slash
 1	northwest_to_west
-1	nose
+2	nose
 2	nostarion
 1	nostarion_ability
 1	nostarion_e
@@ -22560,7 +22677,7 @@
 2	park
 2	parry
 1	parryTicks
-21	part
+23	part
 2	participants
 1	particle.soul_escape
 2	particleCount
@@ -22858,6 +22975,8 @@
 3	pop
 4	popo
 2	popoattack
+1	poporemaster.animation.json
+1	poporemaster.geo.json
 1	popotexture
 2	poppy
 1	pores
@@ -23108,12 +23227,15 @@
 2	qz
 16	r
 1	r0
+1	r4arm
 1	r_
 1	r_arm
 1	r_arm2
 1	r_arm3
 1	r_arm4
 2	r_bite
+1	r_bow
+1	r_bow2
 2	r_call
 6	r_charge
 5	r_charge_wind
@@ -23122,14 +23244,23 @@
 3	r_dive
 3	r_eruption
 2	r_fling
-2	r_hand2
+1	r_hand
+3	r_hand2
 1	r_hand_tip
 2	r_knock
 2	r_land
 3	r_leap
+2	r_leg_1
+2	r_leg_2
+2	r_leg_3
+2	r_low_leg_1
+2	r_low_leg_2
+2	r_low_leg_3
+1	r_mandi
+1	r_mandible
 4	r_overhand
 2	r_plant
-2	r_saber2
+3	r_saber2
 2	r_shadow
 4	r_shoulder
 1	r_split
@@ -23138,6 +23269,7 @@
 4	r_trail
 2	r_trample
 5	r_wheel
+1	r_wing
 7	ra_1
 5	ra_2
 7	ra_3
@@ -23512,7 +23644,11 @@
 1	rewards.json
 3	rewind
 2	rewind_mark
+1	rfingures
+1	rfoot
+1	rfootfonigure
 1	rgb
+2	rhand
 1	rheno_wa_hitbox
 4	rhenokaika
 3	rhenokaikaattack1
@@ -23597,9 +23733,11 @@
 1	rightPauldron
 1	rightUpperArm
 1	rightUpperWing
-8	right_antenna
-496	right_arm
-73	right_arm2
+10	right_antenna
+1	right_antler
+520	right_arm
+74	right_arm2
+1	right_arm_1
 7	right_arm_joint
 86	right_arm_membrane1
 13	right_arm_membrane2
@@ -23607,16 +23745,21 @@
 105	right_armtip_membrane1
 35	right_armtip_membrane2
 1	right_back_kick
-1	right_beam
+2	right_beam
 2	right_bite
 1	right_bite,left_bite,headbutt_left,headbutt_right,hip_check,left_back_kick,right_back_kick,left_tail_swipe,right_tail_swipe,tail_sweep,jump_attack,fire,sneeze,slime_sneeze,roar
 13	right_blade
+1	right_bottom_lid
+1	right_bow
 3	right_breath
+2	right_calf
 124	right_claw
 6	right_claw_break
 18	right_claw_flinch
 1	right_claw_open
 18	right_claw_stagger
+4	right_ear
+1	right_elbow
 1	right_eye
 4	right_fin
 7	right_finger1
@@ -23628,15 +23771,16 @@
 2	right_finger4
 7	right_finger4_2
 3	right_finger5
+1	right_fingure
 1	right_fist
 9	right_flinch
-254	right_foot
+255	right_foot
 300	right_forearm
 82	right_forearm_membrane1
 13	right_forearm_membrane2
 16	right_front_arm
 11	right_front_leg
-146	right_hand
+148	right_hand
 1	right_hand_summoning
 2	right_hand_sweep
 2	right_hand_sweep2
@@ -23649,11 +23793,11 @@
 2	right_horn1
 2	right_horn2
 49	right_item
-345	right_knee
-432	right_leg
+348	right_knee
+457	right_leg
 15	right_leg1
-21	right_leg2
-17	right_leg3
+22	right_leg2
+18	right_leg3
 1	right_leg4
 1	right_leg_back
 1	right_leg_back2
@@ -23662,21 +23806,27 @@
 1	right_legs
 2	right_lib1
 2	right_lib2
+2	right_low_wing
+1	right_lower_arm_1
 1	right_lower_feet_r1
 1	right_lower_feet_r2
 98	right_lower_foot
 14	right_lower_ice
+1	right_lower_leg
 1	right_lower_leg_r1
 1	right_mandibule
 1	right_membrane
 1	right_membrane2
+1	right_middle_arm
 1	right_middle_front_leg
 1	right_middle_hind_leg
 1	right_nail1_r1
 1	right_nail3_r1
 4	right_pelvis
+1	right_piston
 3	right_puncture
 2	right_puncture_end
+1	right_rail
 10	right_rotation
 1	right_shoulder
 6	right_slam
@@ -23689,7 +23839,7 @@
 98	right_tail_4
 1	right_tail_swipe
 5	right_thumb
-2	right_toe
+3	right_toe
 5	right_toe1
 2	right_toe1_1
 4	right_toe1_2
@@ -23702,6 +23852,7 @@
 2	right_toe4_1
 4	right_toe4_2
 171	right_toes
+1	right_top_lid
 95	right_upper_foot
 1	right_upper_foot_r1
 9	right_upper_ice
@@ -23709,7 +23860,7 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-211	right_wing
+221	right_wing
 192	right_wing1
 115	right_wing2
 3	right_wing3
@@ -23728,8 +23879,8 @@
 117	right_wing_part4
 9	right_wing_stagger
 1	right_wingcase
-3	right_wrist
-14	rightarm
+4	right_wrist
+15	rightarm
 2	rightarm2
 1	righteibow
 1	rightfin
@@ -23738,7 +23889,7 @@
 1	rightfinger3
 12	rightfoot
 7	righthand
-16	rightleg
+17	rightleg
 1	rightleg2
 1	rightshoulder
 3	rightwing
@@ -23779,6 +23930,8 @@
 3	rite
 1	riteSeconds
 1	rivals
+1	rlowerarm
+1	rlowerleg
 1	rm -rf ./world
 1	rm_rf
 2	rn
@@ -23967,6 +24120,7 @@
 2	royal_wing_buffet
 1	royalty
 1	rpo_launcher_blast
+1	rshoulder
 1	rubbing_rock
 1	rubbish
 1	rubble_cyclone
@@ -24059,7 +24213,7 @@
 1	sacraphague_walk
 1	sacrifice
 2	sad
-1	saddle
+2	saddle
 1	saddle2
 1	saddlehead
 1	safe
@@ -25596,7 +25750,7 @@
 17	sting
 2	sting_dive
 1	sting_line
-4	stinger
+6	stinger
 1	stinger_dive
 1	stinky_repelled_hostiles
 1	stir
@@ -25972,46 +26126,46 @@
 1	tag that
 1	tagging
 5	tags
-448	tail
+471	tail
 14	tail*
 4	tail0
 1	tail0_r1
-395	tail1
+396	tail1
 10	tail1_anchor
 1	tail1_r1
 1	tail1b
 1	tail1horizontal
 1	tail1rot
-415	tail2
+421	tail2
 10	tail2_anchor
 5	tail2_b
 1	tail2_r1
 1	tail2b
 1	tail2rot
-399	tail3
+404	tail3
 10	tail3_anchor
 1	tail3_r1
 1	tail3rot
-389	tail4
+393	tail4
 10	tail4_anchor
 2	tail4_r1
-382	tail5
+383	tail5
 12	tail5_anchor
 2	tail5_r1
-388	tail6
+389	tail6
 12	tail6_anchor
 2	tail6_r1
-244	tail7
+245	tail7
 5	tail7_anchor
 2	tail7_r1
 2	tail7_r2
 2	tail7_r3
 80	tail8
 4	tail8_anchor
-2	tail_2
-2	tail_3
-2	tail_4
-2	tail_5
+4	tail_2
+3	tail_3
+3	tail_4
+3	tail_5
 6	tail_anchor
 6	tail_b
 2	tail_base
@@ -26038,7 +26192,7 @@
 11	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-52	tail_tip
+58	tail_tip
 6	tail_whip
 1	tailfin1
 1	tailfin2
@@ -27087,6 +27241,7 @@
 1	this: 
 1	thnx
 1	tho
+2	thorax
 1	thoraxis
 1	thoraxis_portal_frames
 1	thorn_ledge
@@ -27278,6 +27433,9 @@
 1	title.legendarybosses.notch.subtitle
 1	title.legendarybosses.null.subtitle
 1	tkae
+1	tljoint1
+1	tljoint2
+1	tljoint3
 1	tmrw
 1	tnt_cannon
 29	to
@@ -27408,6 +27566,7 @@
 1	totum
 2	touch
 2	toughness
+1	tounge
 6	tower
 2	tower_attack
 1	town
@@ -27608,6 +27767,9 @@
 1	triple_hop
 1	triple_slam
 6	triune_sweep
+1	trjoint1
+1	trjoint2
+1	trjoint3
 1	troop_hollow
 1	trophies
 1	trophies_all.png
@@ -27895,24 +28057,28 @@
 1	updated
 2	upgrade
 1	upgrade_smithing_template
+1	uplip
 233	upper
 1	upperBody
 2	upperCloud
 1	upperCloud1
 1	upperCloud_planes
 2	upperRing
-3	upper_body
+8	upper_body
 2	upper_cross
-4	upper_jaw
+5	upper_jaw
 3	upper_mandibule
 6	upper_mouth
 239	upper_neck
 1	upper_neck_r1
 1	upper_part
+1	upper_torso
 13	upperbod
-47	upperbody
+49	upperbody
 3	uppercut
+1	upperhalf
 3	upperjaw
+1	upperneck
 1	upping
 3	uproot
 1	upset
