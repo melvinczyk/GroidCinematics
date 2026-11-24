@@ -19,8 +19,9 @@ import com.groid.cinematics.memory.delve.Rating;
 import java.util.List;
 
 /**
- * A memory orb: one per {@link OrbTier}, and an <b>Unquiet</b> version of each (a harder memory with a richer reward). Using one spends it
- * and sends the player into a memory ({@link MemoryRealm#enter}); if the memory cannot start, the orb is kept.
+ * A memory orb: one per {@link OrbTier}, and an <b>Unquiet</b> version of each (a harder memory with a richer reward). Using one, whatever the orb, brings the player
+ * into the Memory Hall ({@link Hall#enter}), never straight into a dungeon: there it is laid on an altar, a memory boss's or a dungeon's, and spent the moment that
+ * fight or delve begins, win or lose (docs/delve/MEMORY_HALL.md). If the Hall cannot open, the orb is kept.
  */
 public final class MemoryOrb extends Item {
     public final OrbTier tier;
@@ -45,8 +46,8 @@ public final class MemoryOrb extends Item {
             if (max == 0) sp.displayClientMessage(Component.literal("Clear a run first."), true);
             return InteractionResultHolder.success(stack);
         }
-        if (!MemoryRealm.enter(sp, tier, unquiet, false, null, Pact.of(stack), stack)) return InteractionResultHolder.fail(stack);
-        if (!sp.getAbilities().instabuild && !Hall.in(sp)) stack.shrink(1);     // the Memory Hall keeps the orb: it is laid on a shrine and spent only by a paying win
+        if (!MemoryRealm.enter(sp, tier, unquiet, false, MemoryRealm.Kind.TRIAL, Pact.of(stack), stack)) return InteractionResultHolder.fail(stack);   // TRIAL: the Memory Hall, for every orb
+        if (!sp.getAbilities().instabuild && !Hall.in(sp)) stack.shrink(1);     // the Memory Hall keeps the orb: it is laid on an altar and spent when the fight or delve begins
         return InteractionResultHolder.consume(stack);
     }
 
@@ -57,7 +58,7 @@ public final class MemoryOrb extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
-        tip.add(Component.literal("Use: enter the dungeon").withStyle(Style.EMPTY.withColor(0xAAAAAA)));
+        tip.add(Component.literal("Use: enter the Memory Hall").withStyle(Style.EMPTY.withColor(0xAAAAAA)));
         tip.add(Component.literal("Rewards: " + tier.id.substring(0, 1).toUpperCase() + tier.id.substring(1)).withStyle(Style.EMPTY.withColor(tier.color)));
         int pact = Pact.of(stack);
         if (pact > 0) {
@@ -74,6 +75,10 @@ public final class MemoryOrb extends Item {
             tip.add(Component.literal(facet.label + ": " + (facet == Facet.KEYED ? "opens " + Facet.setName(Facet.set(stack)) + "." : facet.desc)).withStyle(Style.EMPTY.withColor(0x7FD0E8)));
         }
         tip.add(Component.literal("Sneak-use: difficulty").withStyle(Style.EMPTY.withColor(0x777777)));
-        if (unquiet) tip.add(Component.literal("Unquiet: harder, double rewards").withStyle(Style.EMPTY.withColor(0xC9A0DC)));
+        if (unquiet) {
+            tip.add(Component.literal("Unquiet: harder, double rewards").withStyle(Style.EMPTY.withColor(0xC9A0DC)));
+            tip.add(Component.literal("  a beast gem on top; a delve keeps all its Fragments").withStyle(Style.EMPTY.withColor(0x9A7AAA)));
+        }
+        tip.add(Component.literal("Spent when the fight or delve begins, win or lose").withStyle(Style.EMPTY.withColor(0x777777)));
     }
 }

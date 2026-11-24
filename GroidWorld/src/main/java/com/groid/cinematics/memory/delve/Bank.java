@@ -46,7 +46,12 @@ public final class Bank {
     }
 
     public static int afterRun(int bank, int fragments, boolean deep) {
-        return Math.max(0, bank) + carry(fragments, deep);
+        return afterRun(bank, fragments, deep, false);
+    }
+
+    /** As {@link #afterRun(int, int, boolean)}; {@code unquiet}: an Unquiet orb's run banks every Fragment it holds, however it ends (a death loses none). */
+    public static int afterRun(int bank, int fragments, boolean deep, boolean unquiet) {
+        return Math.max(0, bank) + (unquiet ? Math.max(0, fragments) : carry(fragments, deep));
     }
 
     /** Whether {@code o} is on offer to a bank of {@code bank}: the whole price for a buy, anything at all for the purse. */

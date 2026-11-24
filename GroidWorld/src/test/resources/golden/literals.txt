@@ -65,6 +65,7 @@
 2	  [
 1	  [remove]
 1	  \\u00d7
+1	  a beast gem on top; a delve keeps all its Fragments
 1	  armor     armor points.
 2	  closedSet=
 1	  damage    the weight of their blows: everything they do is scaled by this over the default.
@@ -6777,6 +6778,7 @@
 1	Speed during the passive phase, in blocks per tick.
 1	Speed incoming.
 1	Speed multiplier applied during a locked-on charge.
+1	Spent when the fight or delve begins, win or lose
 1	SphereCount
 1	SphereDataSampler
 1	Spider
@@ -7662,7 +7664,7 @@
 1	UragaanEntity
 1	Usage: VoiceBench <clips dir> [whisper dir] [--ptt] [--threads N]
 1	Use blockedEffects below to block specific ids.
-1	Use: enter the dungeon
+1	Use: enter the Memory Hall
 3	UseEyeHeight
 1	Used.
 1	Usual junk
@@ -11293,7 +11295,7 @@
 1	beams
 1	bear_hug
 8	bearer
-27	beast
+28	beast
 2	beast.
 1	beast.colossus_
 1	beast/
@@ -15257,7 +15259,7 @@
 1	fallen_caldera
 1	fallen_gems_affixes
 2	fallen_gems_affixes:
-2	fallen_gems_affixes:element/
+3	fallen_gems_affixes:element/
 1	fallen_snap
 1	fallen_warrior
 3	falling

@@ -104,7 +104,7 @@ Balance rules (unchanged from DELVE_GEAR_DESIGN): caps per boon (`max`), every l
 
 ## 7. Orbs
 
-Kept: found far out by tier, Unquiet 5%, spent on use, refunded on a crash. Added: the Pact level on the orb (the choice is made in the
+Kept: found far out by tier, Unquiet 5%, spent on use (since 0.373.0: spent when the run begins, no refund for a crash or logout; every orb opens the Memory Hall first). Added: the Pact level on the orb (the choice is made in the
 overworld, before you go: "do I risk a Pact 3 Heirloom run?"), and **four orbs of a tier fuse into an Unquiet orb** (crafting, shapeless):
 Unquiet is now something you can aim for, not only luck. The orb's run *type* stays a mystery, as decided in POST_AZAZEL §4.
 
