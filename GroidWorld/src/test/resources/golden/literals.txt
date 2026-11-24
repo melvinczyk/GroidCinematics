@@ -1,8 +1,8 @@
-1091	
+1109	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-427	 
+428	 
 14	  
 5	   
 1	    
@@ -59,6 +59,7 @@
 1	  DOOR STEP %+d into %s at %s%n
 1	  Difficulty 
 2	  GOT 
+2	  MISMATCH
 1	  NO PART SYSTEM
 1	  Rank 
 2	  [
@@ -135,6 +136,7 @@
 1	 (also write logs/wisp_trace.log: run with -Dgroidcine.wisptrace=true)
 1	 (an aura, and a move that goes off by itself)
 1	 (an operator can run /wisp voice setup).
+1	 (applies next tick) blowCut 
 1	 (auto fixes the rest as they load)
 2	 (base 
 1	 (bond 
@@ -762,6 +764,7 @@
 1	 soloed
 1	 speak yet. Beat 
 1	 speaking 
+1	 speed 
 1	 spot near you.
 1	 sqrt $1 
 3	 stack
@@ -1784,6 +1787,7 @@
 1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e01
 1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e02
 1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e03
+1	6b1c1e1a-6f0e-4d2b-9d7d-2b7c4c1a7e11
 1	6c1f2b7e-6a0e-4c8f-9f63-1a7a2d0c4e11
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a01
 1	6c1f3a52-0d7e-4b8a-9a31-5e2d7f0c4a02
@@ -2147,6 +2151,7 @@
 1	Abyss Watcher: cue {}
 1	Abyss Watcher: no port for function {}
 2	Abyss Watchers
+1	Abyssal Tentacles
 1	Abyssal Warden
 2	AccelerationCooldownTicks
 2	ActionAnimTicks
@@ -2171,6 +2176,7 @@
 1	After the True Azazel has fallen, a crack now and then opens in the sky near a player outdoors (Overworld and End), lets 3 to 6 null mobs through and closes. docs/proposals/BEAST_ECOLOGY.md.
 1	After three minutes it hits harder every second.
 1	After what you said? Cute.
+1	Afterburner
 1	Again. Of course.
 1	Again? You're running out of new ones.
 26	Age
@@ -2271,6 +2277,7 @@
 1	Another one
 1	Another one wakes.
 3	AntiMagicCooldown
+1	Antler Crown
 1	Any second now. Find open ground and keep moving.
 1	Any time.
 1	Anything for a fellow unwritten.
@@ -2344,6 +2351,7 @@
 1	Asked the server to read the moves file again
 8	Asleep
 1	Assigned renderer
+1	Astral Hand
 9	At
 1	At 1.0 that is 
 1	At dawn after an Eye night, faint blue script drifts across the clouds for a minute (a tally of the kept that night; atmosphere only).
@@ -2460,6 +2468,7 @@
 1	Be honest. Is {me} ever going to build a roof?
 1	Be nice to the villagers. They hum at me when I pass.
 1	Be nicer to yours. It helps.
+1	Beak of the Deep
 8	BeamDirection
 1	Bear Hug
 1	Bearers and envoys keep a piece of your max health with each blow: the Soul-Drawn.
@@ -2519,6 +2528,7 @@
 3	BlackBonePhase
 2	BlackHoleCooldownTicks
 1	BlackSunCollapseHandler
+1	Blackout Belly
 1	Blacksmith
 1	Blacksmith: up to 
 1	Blade Cyclone
@@ -2553,6 +2563,7 @@
 1	Blocks from the origin (the larger of |x| and |z|) where the Overworld's far lands begin.
 1	Blocks from the origin past which End chests can hold an Esoteric Memory Orb.
 1	Blocks from the world origin past which Overworld chests can hold an Artifact Memory Orb.
+1	Blood Crown
 2	Boar Charge
 1	Board: 
 33	Body
@@ -2571,6 +2582,7 @@
 1	Bomber 
 1	Bonus: clear it fast
 1	Bonus: take no damage
+1	Boomerang Arm
 2	Boon
 1	Boons
 1	Boots on the road, %s of here. A lot of them. Wear something thick.
@@ -2608,6 +2620,7 @@
 1	Brace yourself. 
 1	Brain setup did not finish.
 1	Brannoc
+1	Breach Hide
 2	Break the chant
 2	Break the spawners
 1	Break the wardstones
@@ -2618,6 +2631,7 @@
 1	Breathe. I've got air. Somehow.
 1	Brighter than yesterday. Slightly. How about you?
 1	Brilliant
+1	Bristle Hide
 4	Broken
 3	BrokenParts
 2	Bruiser Rush
@@ -2637,6 +2651,7 @@
 1	Burning. A rider could come any night now. Or any time, in the Nether.
 4	BurningImmune
 3	BurrowStrikeCooldown
+1	Burrower Claw
 3	BurstRadius
 2	BurstTicks
 1	Busy day for the undead. I mean, short.
@@ -2644,6 +2659,8 @@
 2	Button 
 1	Buy
 1	Buy a rung to start. Every run, every class.
+1	Buzz Arm
+1	Buzz Saw Tail
 1	By the way, you told me to stop 
 2	Bye for now.
 3	C
@@ -2732,7 +2749,9 @@
 1	Choose a boon
 1	Choose a relic
 1	Choose your reward
+1	Chorus Maw
 1	Cinder
+1	Cinder Wing
 2	CinderBattleKind
 2	CinderClips
 2	CinderHitbox
@@ -2797,6 +2816,7 @@
 1	Colour of his outline, as RRGGBB hex.
 2	CombatCryDone
 3	CombatOwner
+1	Comet Tail
 1	Coming and going
 1	Commands run once when he arrives, without the leading slash.
 1	Commands run once when he dies or leaves, same rules as above.
@@ -2872,6 +2892,7 @@
 1	Creeper
 2	Creepers are just shy explosions.
 1	Crimson Cross
+1	Crimson Head
 1	Crimson Horizon Max final explosion
 1	Crimson Horizon Maximum!
 1	Crimson Horizon eruption
@@ -2882,6 +2903,7 @@
 1	Crossing worlds won't lose it. It's following.
 2	Crown Breaker
 1	Crown Inferno
+1	Crown Maw
 4	Crown Plow
 1	Crown head
 1	Crownwheel Pursuit
@@ -2905,6 +2927,7 @@
 2	CustomTargeting
 3	Cut
 1	Cut its echoes down to break its ward. Then it's open for a few seconds: hit hard.
+1	Cutter Jaw
 3	Cutwing Barrage
 1	Cyan again. It always felt right.
 1	Cyclone
@@ -3175,6 +3198,7 @@
 2	DebrisCycloneCooldownTicks
 3	DeceasedCombatParticipants
 1	Decline
+1	Deep Eye
 1	Deep Sea Somnacanth
 1	Deep breath. Mine, this time.
 1	Deep-veined
@@ -3230,6 +3254,7 @@
 1	Difficulty 0.
 1	Difficulty normal; target is a cow with 10,000,000 health. Datapack: 
 1	DiffuseDepthSampler
+1	Digging Claw
 1	Digging again. Mind the lava.
 3	DilationFieldUuid
 6	Dim
@@ -3310,9 +3335,12 @@
 1	DreadRole
 1	Dream Bubbles
 1	Drinking speed penalty
+1	Drone Wing
 1	Dropping it. Not literally. Well, a bit literally.
 1	Drops are my problem again. Fine by me.
 4	DrownImmune
+1	Drowned Coil
+1	Drum Fist
 1	Drummer. Not a fan of the music, honestly.
 1	Drums, to the %s. Someone is throwing a war.
 1	Dry for now. Clouds in %s.
@@ -3366,6 +3394,7 @@
 1	Elite 
 1	Elite Boss
 1	Ember
+1	Ember Head
 1	Ember Rupture
 1	Ember Sneeze
 1	Ember Volley
@@ -3601,6 +3630,7 @@
 1	Flip Smash
 1	Float vertex does not fill stride
 1	Floating. Thinking. Mostly floating.
+1	Flood Tail
 1	Floor 
 1	Flower
 1	Fly
@@ -3642,6 +3672,7 @@
 1	From your armory
 30	Frontupperleg
 3	Frost Claws
+1	Frost Crown
 2	Frost Hook
 3	Frost Hook L
 1	Frost Pin
@@ -3660,6 +3691,7 @@
 1	Fun fact: I'm mostly glow.
 1	Funny how the quiet ones are always the loudest when they blow up.
 1	Furious Tail Slam
+1	Furnace Heart
 5	FuseTime
 2	G
 1	GATE
@@ -3677,6 +3709,7 @@
 2	GROID_BOND
 2	GROID_TWIST
 1	Galactic
+1	Gale Wing
 1	Gamma
 1	Gapples? Fine, but not near him. He takes the gold right back.
 2	Gatling
@@ -3699,6 +3732,7 @@
 1	Glacier Cage
 1	Glacier Line
 1	Glacier Roll
+2	Glacier Wing
 1	Glad I amuse you.
 1	Glass
 28	GlimmerEcho
@@ -3738,6 +3772,7 @@
 1	Gotcha.
 3	Grab
 2	Grace
+1	Grapple Claw
 1	Grapple Drag
 1	Gravel
 2	GraviticUpheavalCooldownTicks
@@ -4080,6 +4115,7 @@
 1	Guardian
 1	Guardian 
 3	GuardianProfile
+1	Gum Tail
 2	GumEagleDrop
 1	GumEagleDropT
 1	GumEagleDropYaw
@@ -4142,6 +4178,7 @@
 1	Hall
 2	Hall of Champions
 1	Hallowed
+1	Halo Core
 1	Halted. Nothing in progress.
 22	Hand
 1	Hand Swipe
@@ -4388,6 +4425,7 @@
 1	Hits beyond a full budget deal almost nothing, so bursts and multi-hit spells cannot shred him. 0 means no limit.
 1	Hits he lands before taunts move up to tier 2. Calamity escalates
 1	Hits he lands before taunts move up to tier 3. Calamity escalates
+1	Hive Stinger
 2	Hm.
 1	Hm. Maybe. Try being nice for a bit.
 1	Hm? I didn't catch that. Try 'wisp, help'.
@@ -4877,6 +4915,7 @@
 1	Jailer
 24	Jaw
 2	Jaw Grab
+1	Jet Visor
 1	Jolt
 1	Joly
 2	Jump
@@ -5010,6 +5049,7 @@
 1	Later. I'll keep your seat warm. Glowing.
 3	LaunchOwner
 2	LaunchedFromSquidzooka
+1	Lava Throat
 2	Lava! Don't. Please. I can't carry anything out.
 1	Lay an orb here.
 1	LayerGlow
@@ -5033,6 +5073,7 @@
 1	Leaving. Quietly. Glowing quietly.
 4	Ledgered
 7	Left
+1	Left Storm Wing
 1	Left alone it grows: another banner, a bigger garrison. Past strength three it sends hosts at villages.
 1	Left head
 1	Left wing
@@ -5056,6 +5097,7 @@
 1	Let the visuals move with the soundtrack instead of a fixed timer.
 3	Level 
 1	Levels of Resistance removed while Cosmic Flame is active, if the
+1	Leviathan Crest
 2	Life
 2	LifeMin
 3	LifeTicks
@@ -5146,6 +5188,7 @@
 21	Lowerleg2
 2	Lunge
 6	Lunge Bite
+1	Lure Horn
 1	Lux blow x1 (LuxFight.hurt)
 1	Lux magma hit x1 (LuxFight.magmaHurt)
 1	Luxtructosaurus
@@ -5216,6 +5259,8 @@
 1	Maledictus. Sealed in the Frosted Prison. He made a deal with Helvar for immortality, and Helvar kept the letter of it: sealed in his own prison.
 1	Maledictus: the Rising (a Cursed Tombstone lit, or him joining the world), and his death.
 1	Maledictus_Entity
+1	Mana Antennae
+1	Mana Tail
 1	Manners cost nothing. I'd know, I cost nothing either.
 1	Manticore
 2	ManticoreSummonCooldownTicks
@@ -5483,7 +5528,9 @@
 7	Nerves
 2	Nether
 1	Nether Attributes.zip
+1	Nether Tusk
 1	Nether crowd. Keep moving. Never stand still in the Nether.
+1	Netherforged Hide
 1	Netherite, eventually. Someone's been lucky.
 1	Netherite. I'd say shiny, but it's mostly dark. Very smart, though.
 1	Netherite. Shiny. I'm shinier.
@@ -5510,6 +5557,7 @@
 1	Night Lord Health Multiplier
 1	Night Lord Settings
 1	Night Lord Speed Multiplier
+1	Night Maw
 1	Night night. I'll keep the creepers company.
 1	Night. %s until the sun's back.
 2	Nightlord
@@ -6012,12 +6060,16 @@
 1	Picture time. I'll stand beside you.
 1	Pig
 1	Piglins like gold. Ghasts like you, apparently. Not in a good way.
+1	Pillar Fist
 1	Pillar height must be 1..27
 3	Pillars
 1	Pillars of Cinder
 2	Pin Bite
+1	Pin Stinger
 2	Pin and Maul
+1	Pinning Leg
 1	Pipeline state
+1	Piston Fist
 10	Pitch
 3	PivotOffsetX
 3	PivotOffsetZ
@@ -6129,6 +6181,7 @@
 1	Quiet. Only urgent things. Tell me 'come back' if that changes.
 3	Quill Barrage
 1	Quill Storm
+1	Quill Tail
 7	R
 1	RANCOR
 2	RECORD PACE
@@ -6166,9 +6219,11 @@
 1	Radius of the gravity aura, in blocks.
 1	Radius, in blocks, the altar's gilded ground can reach by the time the Hierophant has stood for the whole growth time.
 1	Raiders have champions of their own, with names nobody remembers.
+1	Rail Cannon Core
 1	Rain for %s more. Fun fact: I don't get wet.
 1	Rain. The torches don't like it, and neither do I.
 1	Raise it if you have remodelled him with longer segments, lower it for a denser
+1	Rake Claw
 3	Rake Combo
 3	Rake L
 3	Rake R
@@ -6276,6 +6331,7 @@
 1	Rift
 4	Right
 1	Right Button
+1	Right Storm Wing
 1	Right behind you. Always.
 1	Right behind you. Slightly above.
 1	Right click: previous mod
@@ -6299,7 +6355,9 @@
 2	RightUpperIceBroken
 1	RightWing
 1	RightWingEdge
+1	Rime Head
 1	Rings and tears thrown off by his charge.
+1	Riptide Fin
 1	Riptide Spin
 1	Rise and shine. I'm already shining.
 6	RiseTickCount
@@ -6322,6 +6380,7 @@
 1	Rock Leap
 2	Rock Salvo
 2	Rock Spit
+1	Rocket Fist
 1	Rockfall Spin
 3	Rolling Blunder Attack
 2	Rolling Crush
@@ -6333,6 +6392,7 @@
 1	Rough one, huh?
 1	Rough. Want to talk about it? I'm a light, I'm a great listener.
 2	Round 
+1	Royal Antennae
 1	Royal Cleave
 1	Royal Cleave chain
 2	RoyalBroken
@@ -6395,6 +6455,7 @@
 1	SUBJECT .......... 
 1	SW
 1	SWIFT
+1	Saber Arm
 2	Sabre Stab
 2	Saddled
 2	Said
@@ -6412,9 +6473,11 @@
 1	Sandfall Curse
 1	Sandworm (Sirok)
 1	Sandworm helm
+1	Sapling Hide
 1	Save it. I'm still admiring the other one.
 4	Saved
 1	Saved, but could not update the record: 
+1	Saw Fins
 1	Say 
 1	Say 'wisp' if you need me.
 1	Say 'wisp, help' for the short tour.
@@ -6438,7 +6501,9 @@
 1	Scorched
 3	Scorching Roar
 1	Score
+1	Scrap Tail
 3	Screenshake
+1	Sculk Tail
 1	Scylla
 1	Scylla is down.
 2	Scylla, Guardian of the Sea
@@ -6481,6 +6546,7 @@
 4	Sequence
 1	SeraphicCometHandler
 1	Serpent Caller woken.
+1	Serpent Talon
 1	Server
 1	Server > Griefing
 1	Server > Log
@@ -6496,10 +6562,12 @@
 1	Seven. I counted.
 1	Several at once
 2	Severing Steps
+1	Shade Wing
 1	Shader define
 1	Shadow
 2	Shadow Dash
 1	Shadow Spiral
+1	Shadow Tail
 1	Shadows
 1	Shall we go somewhere? Anywhere. I'm not picky. I'm a light.
 2	Shardfall
@@ -6543,6 +6611,8 @@
 1	Side Swipe R
 1	Sidestep L
 1	Sidestep R
+1	Siege Greave
+1	Sigil Wing
 1	Sigil-marked
 1	Sigma
 1	Signature weapon
@@ -6570,6 +6640,7 @@
 2	Sky Grab
 2	Sky Scorch
 2	SkyFire
+1	Slab Tail
 1	SlainDevourerBefore
 2	Slam Quake
 3	SlapCooldown
@@ -6664,6 +6735,7 @@
 2	SpawnedPhaseMinions
 1	Spawner 
 1	Spawners 
+1	Spawning Fin
 1	Spear of Melkor Damage
 1	Spear of Melkor Durability
 1	Spear of Melkor Pillar Cooldown
@@ -6692,6 +6764,8 @@
 1	Spikes are most of the body's rendering cost, and most of a 340 block
 1	Spin Kick
 1	Spin Swat
+1	Spined Brand
+1	Spined Carapace
 1	Spinning Strike Miracle Cooldown
 1	Spinning Sweep
 1	Spit Bug
@@ -6701,6 +6775,7 @@
 1	Splits in two when it dies.
 2	Splitting
 2	Spots
+1	Spotter Eye
 1	Springbug
 1	Stage 
 2	StaggerCount
@@ -6708,9 +6783,11 @@
 1	Stalagmite Burst
 1	Stampede Call
 1	Stampede Charge
+1	Stampeding Hoof
 1	Stand in each circle until it is full.
 1	Standard-Bearer of Helvar
 1	Standings
+1	Star Laser
 2	Starfall Chain
 1	Start
 1	Start with my name: 'wisp, ...'. Plain sentences work.
@@ -6805,6 +6882,7 @@
 2	Survive
 1	Survive 
 1	Swamps. Everything squelches and half of it watches.
+1	Swarm Wing
 4	Sweep
 1	Swimming. I'll stay up here, being dry and smug.
 3	Swipe
@@ -6901,6 +6979,7 @@
 2	TeThroneZ
 1	Tear down every banner first: the Standard is warded till then. Don't fight on his ground.
 1	Tear down his banners, then the Standard
+1	Tectonic Maw
 2	TelegraphOnly
 1	Teleport
 1	Teleport Miracle Cooldown
@@ -7402,6 +7481,7 @@
 2	TicksExisted
 3	Tidal Slam
 1	Tidal Wave
+1	Tide Jaw
 1	Tide Sourcer
 1	Tidying you out. Books with books, ores with ores.
 1	Tiers: artifact, heirloom, esoteric
@@ -7578,7 +7658,9 @@
 1	Variants: 
 1	Vaskar's community. Each one also follows your own choice in ~/.vaskar/prefs.properties, which modpacks do not ship.
 1	Vaskars Bestiary - every creature, one section each. The defaults are the numbers the mod is made with.
+1	Veil Wing
 1	Veiled 
+1	Venom Fang
 2	Venom Lob
 2	Venom Volley
 1	Verdant Surge
@@ -7593,6 +7675,7 @@
 1	Village
 1	Villagers hum at me. I hum back. Quietly.
 1	Villagers. 
+1	Violet Head
 2	Visual
 1	Visual darkness strength used by the altar entrance sequence.
 3	VisualSpawned
@@ -8307,11 +8390,15 @@
 1	[bosses] {} is unreadable ({}); trying the backup
 1	[bosses] {} killed in {} by {}
 1	[bosses] {} never came back after its phase ended: the fight is dropped
+1	[bosses] {} paid {} Fabled material for {}
 1	[bosses] {} vanished with {} hp and no next form: the fight is dropped
 1	[bosses] {} was removed mid-fight ({}): the fight is dropped
 1	[bosses] {} was removed with {} hp: not a kill, looking for its next form
 1	[bosses] {} was told to die with {} hp left ({}): refused
 1	[boxes] 
+1	[boxwound] broke 
+1	[boxwound] no Kraken or Gumborah within 64
+1	[boxwound] {} broke={} speedBefore={} blowCut={}
 1	[caps] {} could not be read ({}): the caps in force stay as they were
 1	[caps] {} could not be written: {}
 1	[caps] {}: a blow of {} was held to {} (first time this session; limits {} per hit, {} per {} ticks)
@@ -8575,8 +8662,8 @@
 1	[lang] missing {} ({})
 1	[loot] {}
 1	[loot] {} NOT A MOB
-1	[loot] {} [{}] parts={} broke={} dropped={}
-1	[loot] {} [{}] parts={} broke={} dropped={}{}
+1	[loot] {} [{}] parts={} broke={} dropped={} expected={}{}
+1	[loot] {} [{}] parts={} broke={} dropped={} expected={}{}{}
 1	[mech] {} (target {} blocks)
 1	[melkor clock] discarded: boss {}
 1	[melkor clock] gone ({}), summoned again
@@ -9274,6 +9361,7 @@
 1	after the Mask Cracks
 1	after the Mask Cracks +3s
 1	afterburner
+1	afterburner flank_boost jet_slam
 1	afternoon
 9	again
 8	age
@@ -10047,12 +10135,15 @@
 1	antarchy_emperor_scorpion
 1	antarchy_gooped
 1	antarchy_hercules_beetle
+1	antarchy_king
 1	antarchy_king_judgment_flash
+1	antarchy_kraken
 1	antarchy_magic_burst
 1	antarchy_manticore
 1	antarchy_mantis
 1	antarchy_nightmare
 1	antarchy_paralyzed
+1	antarchy_queen
 1	antarchy_royal_vitality_penalty
 1	antarchy_scorpion
 1	antarchy_spit_bug
@@ -10167,6 +10258,7 @@
 1	arbitrary
 2	arc
 1	arc_cutter
+1	arc_cutter slash
 1	arc_leap
 1	arc_line
 2	arc_spider
@@ -10431,6 +10523,7 @@
 1	asterion_smoke_belch
 1	asteroid_impact_crater
 2	astral
+1	astral orrery
 26	at
 1	at 10 hits; this is about 3x that.
 1	at 6 hits; this is about 3x that, since a Minecraft boss is hit more
@@ -10908,7 +11001,7 @@
 2	backRightThigh
 1	back_connected
 1	back_days
-2	back_head
+3	back_head
 1	back_hours
 5	back_kick
 1	back_left_foot
@@ -11178,8 +11271,8 @@
 2	beast.
 1	beast.colossus_
 1	beast/
-1	beast/bleed
-1	beast/bleed_heavy
+2	beast/bleed
+2	beast/bleed_heavy
 1	beast/gush
 2	beastRoamChance
 1	beastRoamNearby
@@ -11413,6 +11506,7 @@
 1	blackhole_controller
 1	blackhole_spin_loop
 3	blackout
+1	blackout belly_slam
 2	blackstone
 1	blackstone_pillar
 9	blade
@@ -11421,6 +11515,7 @@
 1	blade_spin
 2	blade_whirl
 1	bladedance
+1	bladedance saber_dash parry
 9	blades
 1	blango_wa_hitbox
 3	blangonga
@@ -11584,7 +11679,7 @@
 1	boat/
 1	bob
 23	bod
-463	body
+473	body
 1	body 
 1	body.
 1	body0
@@ -11654,7 +11749,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-74	boss
+76	boss
 1	boss progress
 1	boss.antarchy.king.phase_three
 1	boss.antarchy.king.phase_two
@@ -11756,6 +11851,7 @@
 1	bows
 8	box
 2	boxes
+1	boxwound
 1	boyo
 1	bozo
 2	brah
@@ -11783,6 +11879,7 @@
 1	brb
 1	brb afk
 11	breach
+1	breach geysers
 2	breaching
 1	bread
 6	break
@@ -11817,6 +11914,7 @@
 1	brings
 1	brink
 2	bristle
+1	bristle roll flurry
 1	bristle_rush
 1	brjoint1
 1	brjoint2
@@ -11927,6 +12025,7 @@
 1	burnt_clearing
 1	burnt_clearings
 18	burrow
+1	burrow antlion_pit
 14	burst
 1	burst,flurry,roll,roar
 1	burst>settle
@@ -11942,6 +12041,7 @@
 1	buzz off
 1	buzz-saw
 4	buzz_saw
+1	buzz_saw sawblender saw_frenzy
 4	by
 1	by itself
 1	by yourself
@@ -11988,7 +12088,7 @@
 1	cairn_rite
 4	cairnbearer
 2	cake
-6	calamity
+8	calamity
 1	calcite
 1	calculate
 1	calculateAnimationAngle
@@ -12228,7 +12328,7 @@
 1	cell
 2	cell_empty
 5	center
-3	center_head
+6	center_head
 1	center_tentacule
 1	center_tentacule2
 1	center_tentacule3
@@ -12573,10 +12673,12 @@
 6	classes
 1	classxp
 10	claw
+1	claw maul_combo
 1	claw,slash,double_slash,buzz_saw,twister,flying_saw,lazer,shotgun,roar
 1	claw,swipe,rend,wing_sweep,fire_breath,roar_slam
 2	claw_lunge
 4	claw_rake
+1	claw_rake maul
 2	claw_swipe
 1	claw_swipe_l
 2	clawattack
@@ -12756,6 +12858,7 @@
 1	connected_side
 1	constellation,tentacles,gate,eclipse
 2	constrict
+1	constrict crush_coil coil
 2	construct
 2	consts
 1	consumeSummonItem
@@ -12923,7 +13026,7 @@
 1	creeper_armor
 2	creepers
 1	crescent
-2	crest
+3	crest
 1	cretin
 1	criking_tall
 1	crimson
@@ -13228,6 +13331,7 @@
 7	cyan
 1	cyan, green, red, yellow, orange, black, white or purple
 2	cyclone
+1	cyclone wing_grab
 1	d27a6b94-1e03-48c5-b9d8-6a4f0e3c1a77
 1	da
 1	dagger
@@ -13400,6 +13504,7 @@
 1	decorationtail
 1	decorationtail2
 3	decree
+1	decree royal_guard barrage
 2	decree.antarchy.close_quarters
 1	decree.antarchy.come_no_closer
 1	decree.antarchy.do_not_run
@@ -13995,6 +14100,7 @@
 2	drone_burst
 1	drone_column
 1	drone_ring
+1	drone_ring buffet
 1	drone_ring,drone_column,comb_cell,sting_dive
 1	drones
 17	drop
@@ -15075,6 +15181,7 @@
 2	f_wave
 1	fa.lothran.swing
 1	fa233e1c-4180-4865-b01b-bcce9785aca3
+1	fabled_material
 3	face
 2	faces
 1	facesCamera
@@ -15122,6 +15229,7 @@
 1	fall_tree
 1	fallen
 1	fallen_caldera
+1	fallen_gems_affixes
 2	fallen_gems_affixes:
 2	fallen_gems_affixes:element/
 1	fallen_snap
@@ -15350,7 +15458,7 @@
 93	finger_6
 1	finisher
 1	finisherWeapon
-1	fins
+2	fins
 1	fins1
 1	fins2
 1	fins3
@@ -15408,6 +15516,7 @@
 1	fires the purple gravity beam (grab, throw and burn)
 1	fires the red gravity beam
 2	firestorm
+1	firestorm ember_rain
 7	firework
 3	fireworks
 7	first
@@ -15686,14 +15795,14 @@
 1	front_hoof_r
 1	front_left
 1	front_left_foot
-22	front_left_leg
+23	front_left_leg
 3	front_left_leg2
 5	front_legs
 1	front_lower_l
 1	front_lower_r
 1	front_right
 1	front_right_foot
-28	front_right_leg
+29	front_right_leg
 3	front_right_leg2
 3	front_slam
 1	front_upper_l
@@ -16027,6 +16136,7 @@
 1	gaitlog
 10	gale
 1	gale_beam
+1	gale_beam wing_sweep wingdrop
 1	galena_blue
 1	galena_red
 1	gallery
@@ -16539,6 +16649,7 @@
 8	gore
 1	gore,roar,ability,bellow,punch,fly,gift
 1	gore_combo
+1	gore_combo gore antler_toss
 1	gossip_bad
 1	gossip_good
 1	gossip_neutral
@@ -16577,10 +16688,12 @@
 1	grand_door
 1	grand_door_part
 1	grand_hex
+1	grand_hex sigilstorm mirror
 1	granite
 3	grant
 1	grantSkillPoints
 2	grapple_claw
+1	grapple_claw twin_slam
 1	grapple_drag
 14	grasp
 1	grasp_controller
@@ -16677,7 +16790,7 @@
 2	groid azazel quiet on
 1	groid azazel trial
 2	groid bosses fixstats heal @e[type=
-1	groid break
+2	groid break
 1	groid config
 1	groid dagon hp 49
 1	groid dagon move 
@@ -17373,6 +17486,7 @@
 1	groups
 1	grove
 1	grove_beam
+1	grove_beam groveburst grove
 2	groveburst
 6	grow
 5	growl
@@ -17465,7 +17579,7 @@
 1	gui:twisted_3
 2	gui:void_slash
 1	guide
-2	guillotine
+3	guillotine
 2	guillotine_burst
 23	gum
 1	gum_
@@ -17674,7 +17788,7 @@
 1	he overshoots and swings back instead of tracking the player closely.
 1	he'll
 1	he's court
-1053	head
+1069	head
 2	head_
 30	head_anchor
 1	head_bite
@@ -18834,6 +18948,7 @@
 1	jest
 5	jet
 1	jet_beam
+1	jet_beam orbital
 4	jet_blast
 1	jet_flare
 1	jet_jag
@@ -19261,23 +19376,26 @@
 1	kotm.only
 3	kotm/
 6	kotm_
-1	kotm_anglopine
-1	kotm_anguirus
+2	kotm_anglopine
+2	kotm_anguirus
+1	kotm_caligan
 1	kotm_caligan_plate
-1	kotm_dragan
-1	kotm_fish_nectra
-1	kotm_grugantuar
-1	kotm_grumpzilla
+2	kotm_dragan
+2	kotm_fish_nectra
+2	kotm_grugantuar
+2	kotm_grumpzilla
 1	kotm_gum_
 1	kotm_gum_laugh_roar
-1	kotm_jet_oxuwar
-1	kotm_king_gumborah
-1	kotm_kinghog
-1	kotm_lucimus
-1	kotm_nectra
-1	kotm_nostarion
-1	kotm_titanosalmon
-1	kotm_vissiyah
+2	kotm_jet_oxuwar
+2	kotm_king_gumborah
+2	kotm_kinghog
+2	kotm_lucimus
+2	kotm_nectra
+2	kotm_nostarion
+1	kotm_skewdan
+2	kotm_titanosalmon
+1	kotm_titanoserpant
+2	kotm_vissiyah
 1	kotm_vissiyah_phase_one
 1	kotm_vissiyah_phase_three
 1	kotm_vissiyah_phase_two
@@ -19540,6 +19658,7 @@
 5	launch
 13	lava
 2	lava_beam
+1	lava_beam spit_fire
 3	lava_burst
 1	lava_eater
 1	lava_geyser
@@ -19652,7 +19771,7 @@
 1	leftUpperWing
 10	left_antenna
 1	left_antler
-507	left_arm
+513	left_arm
 69	left_arm2
 1	left_arm_1
 13	left_arm_joint
@@ -19699,7 +19818,7 @@
 146	left_hand
 2	left_hand_sweep
 2	left_hand_sweep2
-7	left_head
+9	left_head
 1	left_headfin
 123	left_headthing
 103	left_headthing2
@@ -19710,7 +19829,7 @@
 8	left_item
 1	left_jaw
 349	left_knee
-471	left_leg
+473	left_leg
 18	left_leg2
 15	left_leg3
 1	left_leg4
@@ -19773,7 +19892,7 @@
 5	left_upper_ice2
 2	left_uppercut
 2	left_uppercut_end
-222	left_wing
+229	left_wing
 193	left_wing1
 116	left_wing2
 3	left_wing3
@@ -19833,6 +19952,7 @@
 14	legHR0
 3	legHR1
 1	leg_pin
+1	leg_pin pinning
 3	leg_stomp
 3	legacy
 1	legacyTimes
@@ -20448,6 +20568,7 @@
 11	lunge
 2	lunge_bite
 3	lure
+1	lure spine_ray
 2	lurk
 1	lute
 2	luv u
@@ -21064,6 +21185,7 @@
 9	min
 1	minGroup
 3	minPact
+3	minRating
 1	min_health
 1	min_health must not be above max_health
 2	mind
@@ -21914,6 +22036,7 @@
 3	nether_floor
 1	nether_keeper
 2	nether_rend
+1	nether_rend skullcrack
 1	nether_star
 1	nether_wart
 4	netherexp
@@ -22856,6 +22979,7 @@
 4	pillar_latch
 2	pillar_sentinel
 1	pillar_toss
+1	pillar_toss anvil_toss club
 1	pillar_wave
 7	pillars
 21	pin
@@ -22883,7 +23007,9 @@
 1	piston
 1	piston_crush
 2	piston_fist
+1	piston_fist hammerfall pile_driver
 4	pit
+1	pit pits sniff_and_dig
 6	pitch
 1	pitch_span
 2	pitch_steps
@@ -23174,6 +23300,7 @@
 1	quads
 17	quake
 2	quake_drum
+1	quake_drum chest_beat tantrum
 1	quake_stomp
 1	quart
 9	queen
@@ -23218,6 +23345,7 @@
 1	quiet down
 7	quill_burst
 1	quill_call
+1	quill_call spiral quillstorm
 1	quill_mark
 1	quill_storm
 2	quill_volley
@@ -23312,6 +23440,7 @@
 1	rail_charge
 1	rail_mortar
 1	rail_slugs
+1	rail_slugs rail_mortar rail_cannon
 7	rain
 1	rainbow
 1	rainbow_ant_activation_items
@@ -23344,6 +23473,7 @@
 6	ram
 1	rambling
 3	rampage
+1	rampage bull_rush
 1	rampage_run
 3	rampart
 1	rancor_storm
@@ -23570,7 +23700,7 @@
 2	removed
 2	removed_parts
 2	rend
-2	rend_combo
+3	rend_combo
 1	rend_pair
 1	render(Ltwilightforest/block/entity/TrophyBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V
 1	renderBeam
@@ -23745,7 +23875,7 @@
 1	rightUpperWing
 10	right_antenna
 1	right_antler
-520	right_arm
+527	right_arm
 74	right_arm2
 1	right_arm_1
 7	right_arm_joint
@@ -23794,7 +23924,7 @@
 1	right_hand_summoning
 2	right_hand_sweep
 2	right_hand_sweep2
-7	right_head
+9	right_head
 1	right_headfin
 123	right_headthing
 103	right_headthing2
@@ -23873,7 +24003,7 @@
 5	right_upper_ice2
 3	right_uppercut
 2	right_uppercut_end
-223	right_wing
+227	right_wing
 192	right_wing1
 115	right_wing2
 3	right_wing3
@@ -24052,6 +24182,7 @@
 5	rocket
 3	rocket_burst
 1	rocket_fist
+1	rocket_fist jet_punch both_fists
 1	rocket_fist,gun_run,sentry,lightning_rod
 1	rocket_mark
 1	rockets
@@ -24215,6 +24346,7 @@
 3	saber_arc
 1	saber_beam
 1	saber_boomerang
+1	saber_boomerang saw_disc
 1	saber_cut
 1	saber_dash
 1	sabre
@@ -24279,6 +24411,7 @@
 3	sandworm_spit
 1	sap_tree
 1	sapling
+1	sapling root_snare bramble_wall
 1	sapling,antler_toss,root_snare,petal_drift
 2	sarcophagus_bearer
 2	sarcophagus_crab
@@ -24312,6 +24445,7 @@
 1	saw_throw
 1	sawblender
 2	sawstorm
+1	sawstorm saw_throw flying_saw
 6	say
 3	say CHECK 
 1	say cheese
@@ -24361,6 +24495,7 @@
 1	scrap_burst
 1	scrape
 2	scrapnel
+1	scrapnel saw_lunge
 2	scratch
 1	scratch,sting,spin,cloud,roar
 2	scratch_combo
@@ -24383,6 +24518,7 @@
 2	scroll_binder
 1	sculk_bell
 2	sculk_bells
+1	sculk_bells sculk_eruption spike_line
 1	sculk_eruption
 2	sculk_hand
 2	sculk_mound
@@ -24448,9 +24584,11 @@
 2	seidr_bind
 1	seismicWaveList
 1	seismic_beam
+1	seismic_beam tectonic
 3	seismic_roar
 1	seize
 1	seize_crush
+1	seize_crush dive_bite
 1	select
 1	selection
 4	self
@@ -24672,12 +24810,14 @@
 1	side_swipe_r
 1	siege
 2	siege_stride
+1	siege_stride iron_march
 2	sig
 1	sig_
 1	sigil
 3	sigil_burst
 1	sigil_mark
 1	sigil_spikes
+1	sigil_spikes hex_flurry
 1	sigils,antenna_rays,mirror,hex
 2	sigilstorm
 1	sigkill
@@ -24845,6 +24985,7 @@
 3	sl_attack_triple
 3	sl_block_spin2
 2	slab_flip
+1	slab_flip rollcrash
 1	slab_ghast
 1	slag_arc
 1	slag_pool
@@ -25312,6 +25453,7 @@
 1	sonicBoomCooldown
 1	sonicBoomFired
 1	sonic_beam
+1	sonic_beam chorus deafen tongue_lash
 1	sonic_boom
 2	sonic_wave
 1	sonicboom
@@ -25417,6 +25559,7 @@
 3	spark
 1	spark_fawn
 53	spawn
+1	spawn bubble_net
 1	spawn must be \\"target\\" or \\"caster\\"
 1	spawn's
 1	spawn/te/fog_wall_end
@@ -25554,6 +25697,7 @@
 1	spine_recall
 1	spines
 2	spinestorm
+1	spinestorm back_spines
 24	spinning
 3	spinning/leaf_5_effects_0
 11	spinning_active
@@ -25599,6 +25743,7 @@
 1	spot 
 1	spotlight
 2	spotter_flare
+1	spotter_flare carpet_bomb
 3	spray
 4	spread
 1	spread>~churn
@@ -25649,6 +25794,7 @@
 1	stalwart
 5	stamp
 2	stampede
+1	stampede quake
 1	stampede_pack
 3	stance
 1	stanch
@@ -25674,6 +25820,7 @@
 1	star_4
 1	star_5
 1	star_beam
+1	star_beam comet
 4	star_burst
 1	star_crystal
 1	star_idle
@@ -25681,6 +25828,7 @@
 1	star_mini
 1	star_node
 2	starfall
+1	starfall meteor_storm
 1	starfall_chain
 1	starmech-server.toml
 1	starmech_battle
@@ -25761,10 +25909,12 @@
 1	still there
 1	still>slump
 17	sting
+1	sting sting_dive hive_ray
 2	sting_dive
 1	sting_line
 6	stinger
 1	stinger_dive
+1	stinger_dive sting double
 1	stinky_repelled_hostiles
 1	stir
 2	stock me up
@@ -26022,6 +26172,7 @@
 2	swap_none
 1	swap_ok
 3	swarm
+1	swarm drone_column
 4	swarm_burst
 1	swarm_fire
 23	sweep
@@ -26139,7 +26290,7 @@
 1	tag that
 1	tagging
 5	tags
-473	tail
+483	tail
 14	tail*
 4	tail0
 1	tail0_r1
@@ -26195,17 +26346,19 @@
 4	tail_right
 8	tail_slam
 1	tail_slap
+1	tail_slap flood maelstrom
 4	tail_spike
 1	tail_spike_fan
 6	tail_spike_l
 6	tail_spike_r
 6	tail_spin
 1	tail_spines
+1	tail_spines spine_recall
 1	tail_stab
 11	tail_sweep
 6	tail_sweep_l
 6	tail_sweep_r
-58	tail_tip
+63	tail_tip
 6	tail_whip
 1	tailfin1
 1	tailfin2
@@ -26213,6 +26366,7 @@
 1	tailspin_first
 1	tailspin_first2
 2	tailstorm
+1	tailstorm tail_right tail_left
 12	tailswipe
 9	take
 1	take a bow
@@ -26488,6 +26642,7 @@
 1	temperature
 1	temperatureInc
 3	tempest
+1	tempest onslaught
 5	template
 1	template:
 1	temple_duality
@@ -26495,7 +26650,7 @@
 5	ten
 2	tend
 2	tentacle
-1	tentacle_arms
+2	tentacle_arms
 1	tentacle_lash
 1	tentacle_mass
 1	tentacles
@@ -27312,6 +27467,7 @@
 7	tide
 1	tide_grotto
 1	tide_jet
+1	tide_jet snap
 2	tide_one
 2	tide_two
 1	tidied
@@ -27430,7 +27586,7 @@
 1	titansalmon_75
 1	titansalmon_e
 7	tithe
-8	title
+11	title
 1	title.groidcinematics.abyssal.ritual.arrival.subtitle
 1	title.groidcinematics.abyssal.ritual.arrival.title
 1	title.groidcinematics.abyssal.ritual.opening.subtitle
@@ -28170,6 +28326,7 @@
 1	velocity
 2	venom
 1	venom_jet
+1	venom_jet bite
 1	venom_shield
 1	venomous
 12	vent
@@ -28706,6 +28863,7 @@
 1	whip
 1	whip_bite
 2	whiplash
+1	whiplash tail_right tail_left
 1	whips
 4	whirl
 2	whirl_burst
@@ -28819,6 +28977,7 @@
 1	winged_attack2
 1	wings
 2	wingstorm
+1	wingstorm sky_crush
 1	winning_raid_1
 6	wins
 4	wip

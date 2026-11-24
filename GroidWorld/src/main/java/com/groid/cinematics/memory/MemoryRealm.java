@@ -361,7 +361,7 @@ public final class MemoryRealm {
         com.groid.cinematics.memory.delve.Remembrance.changed(p.server);
         List<ItemStack> payout = new ArrayList<>();
         if (paid > 0) {
-            payout.addAll(MemoryData.reward(run.tier, paid / 40.0, run.pact, facet, p.getRandom()));
+            payout.addAll(MemoryData.reward(run.tier, paid / 40.0, run.pact, com.groid.cinematics.memory.delve.Rating.of(run.tier, run.found), facet, p.getRandom()));
             payout.addAll(MemoryData.gems(run.tier, MemoryData.gemCount(paid) + run.delve.gemsOwed(), false, p.getRandom()));
             if (end == com.groid.cinematics.memory.delve.Spoils.End.WON) payout.addAll(MemoryData.gems(run.tier, 1, true, p.getRandom()));   // the boss's cache: a step up
         }

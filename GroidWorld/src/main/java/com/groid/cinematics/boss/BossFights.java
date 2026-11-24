@@ -507,6 +507,7 @@ public final class BossFights {
             announce(server, f, before, record);
             SoloBoard.forget(f.boss);
             TrophyRewards.award(server, f);
+            MythicRewards.award(server, f);
         }
         ledger.add(f);
         save();
