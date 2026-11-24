@@ -536,6 +536,19 @@ public abstract class KotmBeast extends Monster implements GeoEntity, com.groid.
         });
     }
 
+    /**
+     * Where its breath leaves it now: the front of its posed head zone (BeastParts), so a beam comes out of the jaws wherever the move's clip
+     * carries them (the Titanoserpant's head is seven blocks out on its neck, far past the hitbox's edge). Null with no head zone: the beam
+     * falls back to its fixed offset from the hitbox.
+     */
+    public Vec3 mouthNow() {
+        var bp = com.groid.cinematics.added.beast.BeastParts.get(this);
+        var box = bp == null ? null : bp.box("head");
+        if (box == null) return null;
+        Vec3 f = Vec3.directionFromRotation(0, yBodyRot);
+        return box.getCenter().add(f.scale(Math.min(box.getXsize(), box.getZsize()) * 0.45));
+    }
+
     /** The old name of {@link #answerHug} (moves still call it to clear room). */
     protected void bodyCheck(LivingEntity t) {
         answerHug(t, Math.abs(bearing(t)) > 110);
