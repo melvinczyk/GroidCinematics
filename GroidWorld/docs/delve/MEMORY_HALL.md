@@ -243,7 +243,7 @@ degrees, so it lay tilted. It is now `--rot` straightened (Bodymidlast, Midbody,
 
 ## Portal and orb pass (0.323.0)
 
-- **The Delve portals are shut until the dungeon is built.** `Hall.portalEnabled` (default false; dev: `/groid memory hall portal true|false`). Shut, an orb laid on a dungeon altar only lies on it (no portal, no hall darkening, no entry: the old path wiped the player's gear and gave the kit while the delve was not yet generated). Flip the default in `Hall` when the dungeon is real.
+- **The Delve portals** (0.361.0: ON by default; the dungeon is built ahead and the portal works, checked in game). `Hall.portalEnabled` (was default false until the dungeon was real; dev: `/groid memory hall portal true|false`). Shut, an orb laid on a dungeon altar only lies on it (no portal, no hall darkening, no entry: the old path wiped the player's gear and gave the kit while the delve was not yet generated). Flip the default in `Hall` when the dungeon is real.
 - **One delver at the portal.** While portals are open, a second player's altar answers "Another delver holds the portal" (`Hall.busyElsewhere`).
 - **Sound.** `memory_portal_hum` (a seamless 10 s mono loop, `tools/make_portal_hum.py`) follows each portal entity on every client (`client/PortalSound`, volume 5 = audible about 80 blocks off); the opening swell is also volume 5.
 - **Dark hall.** While an open portal stands in the hall the client eases to black (`HallClient.dark`: lightmap, fog, sky); the portal's own light (backlight, floor pool, bloom in `memory_portal_blur.fsh`) is the only light. The server dims the heads' and gate blocks' fullbright (`Hall.light`).
