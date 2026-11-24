@@ -1,5 +1,7 @@
 # Apotheosis update: Artifact, Heirloom, Esoteric, Fabled, the Augmenting Table
 
+> **2026-11-23:** the Apotheosis 7.4.8 port exists as branch `groid-7.4.8` of `Apotheosis-Groid` (worktree `Apotheosis-Groid-7.4.8`, unpushed): it builds, with the Groid patches that still apply, and has never been run. The pack is still 7.3.5. Current plan and what waits on this swap: `ENDGAME.md` section 5.
+
 Reference for what the four new jars add and how it differs from the pack today. Nothing here is built or enabled yet. It was read from the jars' data files
 and lang files (recipes, rarities, gems, set affixes, loot modifiers). **Behaviour that lives in Java (the Augmenting Table's costs, the Gem Case upgrade
 costs, how sockets carry over a reforge) was not decompiled, and is marked "unverified"** so nobody builds on a guess. Companion to

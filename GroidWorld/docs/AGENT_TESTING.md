@@ -71,3 +71,12 @@ then a line holding `.`. Code: `cinema/dev/AgentBridge.java`, launched by `AutoS
   Test with `effect give @p resistance infinite 3` (a move's damage is a fifth) and read `state` hp before and after each forced move.
 - Summon by registry name `groidcinematics:m3h_<beast>`; `execute as @e[tag=b] at @s rotated ~ 0 run tp @p ^ ^ ^4 facing entity @s` puts the player in front.
 - A move that kills the player ends the series: check hp is above 0 before trusting the next result.
+
+## Rebuilding `libs/` (2026-11-23)
+
+`libs/` is gitignored and **a deleted worktree takes it with it**. To rebuild it (the dev jars are `libs/<name>-<version>.jar`, names and versions from `gradle.properties`):
+1. Copy the pack instance's `mods/*.jar` into `libs/`, then copy each jar `./gradlew :GroidWorld:compileJava` reports missing as `libs/<name>-<version>.jar` from the pack jar that matches (the pack names differ: `L_Enders_Cataclysm-3.31.jar` is `cataclysm-3.31.jar`, `geckolib-forge-1.20.1-4.8.4.jar` is `geckolib-4.8.4.jar`, `curios-forge-5.14.1+1.20.1.jar` is `curios-5.14.1.jar`, a `-groid152` jar can stand in for `-groid151`). The error lists the real gaps; the `_mapped_official` lines are knock-on.
+2. Jars not on the Mac: `betterendisland` 2.0.6 (Modrinth `yungs-better-end-island`), `holyhell` 1.1.0 (Modrinth `holyhell`), `attributesetter` 2.1.1-forge (Modrinth `attributesetter`); `embeddium` 0.3.31 is in the `test` instance. Downloading is the owner's call: ask.
+3. The two `-dev` jars (Simply Swords, Simply Tooltips) are made, not copied: run `./gradlew :GroidWorld:createSrgToMcp` first (it writes `GroidWorld/build/createSrgToMcp/output.srg`, which `tools/dev_remap_mixins.py` needs), then the tool, then delete their folders in `~/.gradle/caches/forge_gradle/deobf_dependencies/local/`.
+4. `mkdir -p GroidWorld/run/logs` before the first `tools/agent.py start` (its log file lives there).
+
