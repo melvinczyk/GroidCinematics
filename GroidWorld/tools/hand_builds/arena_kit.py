@@ -73,8 +73,10 @@ def gate(s, P, x, y, z, face, w=7, h=9):
 
 
 def _side(face, side):
-    a, b = SIDE[face]
-    return b if side < 0 else a
+    """The facing of an arch corner stair on that side of the opening: its back against the jamb (outward along the wall)."""
+    fx, fz = OUT[face]
+    if fz: return "west" if side < 0 else "east"          # opening runs along x
+    return "north" if side < 0 else "south"
 
 
 def dais(s, P, x0, z0, x1, z1, y, steps=2, top=None):
@@ -88,7 +90,7 @@ def dais(s, P, x0, z0, x1, z1, y, steps=2, top=None):
                 if inner: s(x, yy, z, P["base"]); continue
                 f = "south" if z == z0 + k else "north" if z == z1 - k else "east" if x == x0 + k else "west"
                 if (x in (x0 + k, x1 - k)) and (z in (z0 + k, z1 - k)): s(x, yy, z, P["base"]); continue
-                s(x, yy, z, stair(P, _opp(f)))
+                s(x, yy, z, stair(P, f))                   # back toward the stage: you walk up into it
 
 
 def ring(s, cx, cz, r0, r1, y, st, only=None, g=None):
@@ -96,3 +98,30 @@ def ring(s, cx, cz, r0, r1, y, st, only=None, g=None):
         for z in range(int(cz - r1 - 1), int(cz + r1 + 2)):
             d = math.hypot(x - cx, z - cz)
             if r0 <= d <= r1 and (only is None or g(x, y, z) in only): s(x, y, z, st)
+
+
+def contain(E, inner, top):
+    """Isolation (owner: neither the boss nor the player may ever leave the arena): every empty cell of every column outside the fighting
+    footprint `inner(x, z)` becomes invisible barrier from the ground to `top` (the gate's passage, the wall tops, gaps in a broken wall,
+    the space round a backdrop), and a barrier lid closes the footprint at `top`. Columns with nothing in them at all are left to the
+    Hall's own box seal. Call it last."""
+    R = E.R
+    cols = {}
+    for (x, y, z) in R.b: cols.setdefault((x, z), []).append(y)
+    for x in range(R.sx):
+        for z in range(R.sz):
+            if inner(x, z):
+                if (x, top, z) not in R.b or E.g(x, top, z) == "air": E.s(x, top, z, "barrier")
+                continue
+            if (x, z) not in cols: continue
+            for y in range(1, top + 1):
+                if (x, y, z) not in R.b or E.g(x, y, z) in ("air", "cave_air"): E.s(x, y, z, "barrier")
+
+
+def portcullis(s, x, y, z, face, w=7, h=9):
+    """The gate let down: iron bars across the whole opening one cell out from its inner face (the gate() call's d = -1)."""
+    fx, fz = OUT[face]
+    lx, lz = (abs(fz), abs(fx))
+    st = "iron_bars[north=%s,south=%s,east=%s,west=%s,waterlogged=false]" % (("false", "false", "true", "true") if lx else ("true", "true", "false", "false"))
+    for i in range(-(w // 2), w // 2 + 1):
+        for yy in range(y, y + h): s(x + lx * i - fx, yy, z + lz * i - fz, st)

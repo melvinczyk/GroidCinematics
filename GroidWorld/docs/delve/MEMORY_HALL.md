@@ -284,3 +284,19 @@ agony_court, assembly_deck, copper_hall, deepest_basin, draugr_crypt, drowned_sa
 
 ### Round 2: eleven arenas rebuilt wide and calm (2026-11-20)
 The roof-stripped boxes (previous section) read as cramped, noisy holes, so copper_hall, marble_forge, agony_court, deepest_basin, draugr_crypt, echo_well, drowned_sanctum, sand_hypostyle, foundry_caldera, hollow_stump and the missing skarrn_lodge are rebuilt from scratch by `tools/memory_hall/open_air2.py`: same sizes and spots, low ragged rims, floors of two or three blocks in big patches or clean inlay (no speckle), handplaced set pieces per boss (gantry crane, marble colonnade and forge, gibbet gallows, sculk crater, dragon-rib nave and skull, tiered echo bowl, drowned pool with tentacle stumps, sand funnel under a hypostyle, lava moat with bridges, tree-ring stump with roots, burned lodge with antler seat). Not yet tested in game. `assembly_deck.nbt` is unused by hall.json and left as is.
+
+## Hand-built boss arenas, batch 1 (2026-11-24)
+Four of the script-built arenas rebuilt by hand as boss arenas (a bounded stage, a rhythm of lit piers, a gate let down, a raised focal piece),
+each with its own build script in `tools/hand_builds/memory_*.py` (rerun it to rebuild the .nbt exactly) and the shared parts in
+`tools/hand_builds/arena_kit.py`:
+- **Marble Guardian**: the Sculptors' Court (`marble_forge`, 61x40x61): an octagonal quarry court, a seated colossus half cut from the rock, the guardian's dais and obelisks, strata in the faces, a seep, a camp, a crater, a fallen pier.
+- **The Deep Mother**: the Drowned Cloister (`drowned_sanctum`, 67x40x67), **flooded to its lid**: the fight is under water. A conduit over the cistern in a 16-block frame gives Conduit Power (water breathing) to everyone within 32 and never strikes (that needs 42). `Hall.floor` now counts water as room to stand in.
+- **Ice Colossus**: the Frozen Tarn (`glacier_cathedral`, 55x44x91): a deepslate hall taken by a glacier, the ice throne between two frozen falls, frozen guards, a sunken banquet table.
+- **Tide Sourcer (Abyssal Corrupter)**: the Sculk Hollow (`reliquary`, 71x40x71): the boss is deep dark, not sea. A domed cavern under an ancient city, a sculk wound with shriekers that cannot summon, the city's reinforced-deepslate frame on a dais, a broken city room in the east.
+
+Rules these brought (owner, the same day):
+- **Isolated**: `arena_kit.contain` turns every empty cell outside the fighting floor into invisible barrier up to a lid, and `portcullis` lets the gate down. The Hall's box seal is only the backstop.
+- **Nothing floats, nothing falls**: `python tools/hand_builds/support.py <nbt>` must print ok (islands, props over air, lanterns hanging from a horizontal chain, banners and ladders on nothing, candles on stairs).
+- **Stairs face their tall back**: a step's `facing` points up the climb (into the dais); a cornice or arch stair's back is against the wall or jamb it hangs from.
+- `datareload` does not refresh a structure the server already loaded, and the dev client reads resources as they were at launch: restart to test an arena change.
+- Test each with `/groid memory enter artifact trial`, then `/groid memory fight <name>`; end with `/kill` of the boss. Survival mode (the agent's shots leave you in spectator).

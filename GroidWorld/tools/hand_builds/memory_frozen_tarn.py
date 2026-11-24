@@ -157,21 +157,27 @@ for z in range(70, 76):                                        # the south end s
     for x in (CX - 1, CX): s(x, 2, z, IC)
 for z in range(64, 70, 2): s(CX - 1, 3, z, "flower_pot" if z == 66 else "candle[candles=2,lit=false,waterlogged=false]")
 for z in range(64, 69): s(CX - 3, 2, z, "spruce_stairs[facing=east,half=top,shape=straight,waterlogged=false]")   # one bench on its side
-for z in (65, 67): s(CX + 2, 2, z, "spruce_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]")
+for z in (65, 67): s(CX + 2, 2, z, "spruce_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]")
 s(CX + 2, 2, 69, "spruce_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]")
 s(CX - 1, 3, 65, "skeleton_skull[rotation=8]")
 
 # --- the throne: a giant axe leaning on its right arm, skulls and broken shields at its feet -------------------------------
 AX = CX + 8
-for i in range(12): s(AX + i // 6, 3 + i, Z0 + 6 - i // 4, "stripped_dark_oak_log[axis=y]")        # the haft, leaning back
+prev = None
+for i in range(12):                                                    # the haft, leaning back; every step shares a face with the last
+    c = (AX + i // 6, 3 + i, Z0 + 6 - i // 4)
+    if prev and (c[0] != prev[0] or c[2] != prev[2]): s(c[0], prev[1], c[2], "stripped_dark_oak_log[axis=y]")
+    s(*c, "stripped_dark_oak_log[axis=y]"); prev = c
 for (dx, dy) in ((0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (0, -1), (1, -1), (2, 1), (2, -1), (3, 0)):
-    s(AX + 2 + dx, 15 + dy, Z0 + 3, "iron_block" if dx < 2 else "polished_deepslate")          # the head, against the throne back
+    s(AX + 2 + dx, 15 + dy, Z0 + 4, "iron_block" if dx < 2 else "polished_deepslate")          # the head, against the throne back
 for (x, z, r_) in ((CX - 4, Z0 + 8, 2), (CX + 3, Z0 + 9, 6), (CX - 7, Z0 + 10, 14), (CX + 1, Z0 + 11, 10)):
     y = 2
     while not is_air(x, y, z): y += 1
     s(x, y, z, "skeleton_skull[rotation=%d]" % r_)
 for (x, z) in ((CX - 2, Z0 + 10), (CX + 5, Z0 + 11)):
-    s(x, 3, z, "spruce_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")   # a shield face down
+    y = 2
+    while not is_air(x, y, z): y += 1
+    s(x, y, z, "spruce_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")   # a shield face down
 
 # --- cracks in the lake ice, out from the dais (one line each, by hand) -----------------------------------------------------
 CR = [[(20, 17), (19, 19), (18, 20), (17, 22), (17, 23), (16, 25)], [(34, 17), (35, 19), (36, 20), (37, 22), (39, 23), (40, 25)],
@@ -184,6 +190,10 @@ for line_ in CR:
 for z in (13, 22):
     s(X0 + 1, 11, z, "blue_wall_banner[facing=east]"); s(X1 - 1, 11, z, "blue_wall_banner[facing=west]")
 for x in (13, 41): s(x, 11, Z1 - 1, "blue_wall_banner[facing=north]")
+
+# --- isolation: the gate let down, invisible barrier everywhere outside the fighting floor and a lid over it -----------------
+K.portcullis(s, CX, 2, Z1 + 1, "north", w=7, h=10)
+K.contain(E, lambda x, z: X0 <= x <= X1 and Z0 <= z <= Z1, 42)
 
 E.save(sys.argv[2])
 print("saved", sys.argv[2])

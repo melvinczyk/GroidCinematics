@@ -39,7 +39,7 @@ for x in range(N):
     for z in range(N):
         r = math.hypot(x - C, z - C)
         if r <= POOL + 2.2 or not inner(x, z): continue
-        s(x, F - 1, z, PB)
+        for y in range(0, F): s(x, y, z, PB)          # solid ground under the shore: the Hall finds the floor from the bottom up
         s(x, F, z, DP if 15 <= r <= 16.4 or 21.6 <= r <= 23 else PR if r < 23 else PB)   # two clean tide rings
 K.ring(s, C, C, POOL + 0.1, POOL + 1.2, F, K.slab(P))                             # the lip
 for k in range(8):                                                                # spokes, lit where they cross the rings
@@ -62,7 +62,7 @@ for k in range(6):
     if h == 13:
         for dx in (-1, 0, 1):
             for dz in (-1, 0, 1): s(px + dx, F + 14, pz + dz, DP)
-        for (dx, dz, f) in ((0, -2, "north"), (0, 2, "south"), (-2, 0, "west"), (2, 0, "east")):
+        for (dx, dz, f) in ((0, -2, "south"), (0, 2, "north"), (-2, 0, "east"), (2, 0, "west")):   # backs against the column
             s(px + dx, F + 14, pz + dz, K.stair(P, f, "top"))
         s(px, F + 15, pz, SL)
     else:                                                                         # gnawed through: its drums lie beside it
@@ -73,7 +73,7 @@ for k in range(6):
 for x in range(N):
     for z in range(N):
         if wallc(x, z):
-            for y in range(F - 1, F + WALL_H + 1): s(x, y, z, DP if (y - F) % 5 == 0 else PB)
+            for y in range(0, F + WALL_H + 1): s(x, y, z, DP if (y - F) % 5 == 0 else PB)
             s(x, F + WALL_H + 1, z, K.slab(P))
 PIERS = [("north", x, 4) for x in (9, 17, 49, 57)] + [("south", x, 62) for x in (9, 17, 49, 57)] + \
         [("west", 4, z) for z in (9, 17, 25, 33, 41, 49, 57)] + [("east", 62, z) for z in (9, 17, 25, 33, 41, 49, 57)]
@@ -86,7 +86,7 @@ for z0 in (9, 17, 25, 33, 41, 49):
     for (x, f) in ((5, "west"), (61, "east")):
         for z in range(z0 + 2, z0 + 7):
             for y in range(F + 1, F + 8): s(x, y, z, PR)
-            s(x, F + 8, z, K.stair(P, "south" if z == z0 + 2 else "north" if z == z0 + 6 else f, "top") if z in (z0 + 2, z0 + 6) else DP)
+            s(x, F + 8, z, K.stair(P, "north" if z == z0 + 2 else "south" if z == z0 + 6 else f, "top") if z in (z0 + 2, z0 + 6) else DP)
 for (cx, cz) in ((5, 5), (61, 5), (5, 61), (61, 61)):
     for x in range(cx - 2, cx + 3):
         for z in range(cz - 2, cz + 3):
@@ -106,7 +106,7 @@ for x in range(N):
         r = math.hypot(x - C, z - 4)
         if r <= 11 and z >= 5:
             s(x, F + 1, z, DP); s(x, F + 2, z, PR if r < 9 else DP)
-            if 10 <= r <= 11: s(x, F + 2, z, K.stair(P, "south") if z >= 8 else DP)
+            if 10 <= r <= 11: s(x, F + 2, z, K.stair(P, "north") if z >= 8 else DP)          # the step up onto the stage
 for x in range(N):                                                               # the shell: ribs fanning up from the stage's back
     for z in range(1, 6):
         for y in range(F + 3, F + 22):
@@ -119,7 +119,7 @@ for x in range(N):                                                              
             elif rad <= 15 and z in (1, 2, 3): s(x, y, z, PB)
 for x in range(C - 15, C + 16):
     h = int(math.sqrt(max(0, 225 - (x - C) ** 2)))
-    s(x, F + 4 + h, 5, K.stair(P, "north", "top") if h > 0 else DP)
+    s(x, F + 3 + h, 5, K.stair(P, "north", "top") if h > 0 else DP)      # the shell's rim, against its last rib
 for y in range(F + 3, F + 8): s(C, y, 5, SL if y == F + 7 else DP)               # the shell's hinge, lit
 # two robed figures at the stage's ends
 for fx in (C - 10, C + 10):
@@ -133,6 +133,70 @@ s(C + 5, F + 3, 11, "bell[attachment=floor,facing=east,powered=false]")
 K.gate(s, P, C, F + 1, 61, "north", w=7, h=9)
 for z in range(62, 67):
     for x in range(C - 3, C + 4): s(x, F, z, DP); s(x, F - 1, z, PB)
+
+# === under water (owner, 2026-11-24: the Deep Mother's fight is fought wholly under water) =====================================
+LID = 38
+def is_air(x, y, z): return (x, y, z) not in R.b or g(x, y, z) == "air"
+
+# --- coral gardens on the shore, each bed by hand: (x0, z0, rows); B/T/F/P/H = brain, tube, fire, bubble, horn block; b/t/f/p/h = fan --
+CORAL = {"B": "brain", "T": "tube", "F": "fire", "P": "bubble", "H": "horn"}
+BEDS = [(8, 14, ["..t.b.", ".TTbB.", "tTTBBb", ".tTB..", "..b..."]),
+        (49, 12, [".f.p..", "fFFPp.", ".FFPPp", "..fP..", "...p.."]),
+        (10, 44, ["h.H...", "hHHb..", ".HHBB.", "..bBb."]),
+        (48, 44, ["..t...", ".pTTt.", "pPPTt.", ".pP...", "..p..."]),
+        (20, 24, ["b.", "Bh", ".H"]), (44, 26, [".t", "fT", "F."])]
+for (x0, z0, rows) in BEDS:
+    for dz, row in enumerate(rows):
+        for dx, c in enumerate(row):
+            if c == ".": continue
+            x, z = x0 + dx, z0 + dz
+            if not inner(x, z) or not is_air(x, F + 1, z) or g(x, F, z) not in ("prismarine_bricks", "prismarine", "dark_prismarine"): continue
+            if c.isupper():
+                s(x, F + 1, z, "%s_coral_block" % CORAL[c])
+                if is_air(x, F + 2, z): s(x, F + 2, z, "%s_coral[waterlogged=true]" % CORAL[c])
+            else:
+                s(x, F + 1, z, "%s_coral_fan[waterlogged=true]" % CORAL[c.upper()])
+# seagrass in broad meadows on the shore (west and east walks), kelp up the arcades
+for x in range(N):
+    for z in range(N):
+        if not inner(x, z) or not is_air(x, F + 1, z) or g(x, F, z) not in ("prismarine_bricks", "prismarine", "dark_prismarine"): continue
+        if (math.hypot(x - 12, z - 33) < 6 or math.hypot(x - 54, z - 37) < 5.5) and (x * 7 + z * 3) % 4:
+            s(x, F + 1, z, "seagrass")
+for (x, z, h) in ((6, 12, 12), (7, 20, 15), (6, 41, 10), (60, 15, 14), (60, 50, 11), (59, 29, 16), (16, 60, 9), (50, 60, 13)):
+    if not is_air(x, F + 1, z): continue
+    for y in range(F + 1, F + h): s(x, y, z, "kelp_plant")
+    s(x, F + h, z, "kelp[age=24]")
+
+# --- the conduit: hung over the cistern in a ring of prismarine on four dark posts from the cistern floor. A frame of sixteen
+#     (the 5 x 5 ring in its own plane) wakes it: water breathing for everyone within 32, too small to strike at anything --------
+CY = F + 6
+for dx in range(-2, 3):
+    for dz in range(-2, 3):
+        if abs(dx) == 2 or abs(dz) == 2: s(C + dx, CY, C + dz, PR)
+for (dx, dz) in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+    for y in range(2, CY): s(C + dx, y, C + dz, DP)
+s(C, CY, C, "conduit[waterlogged=true]")
+for dx in (-1, 0, 1):
+    for dy in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            if (dx, dy, dz) != (0, 0, 0) and is_air(C + dx, CY + dy, C + dz): s(C + dx, CY + dy, C + dz, "water[level=0]")
+
+# --- flood: every open cell of the court up to the lid is sea; every prop that can hold water does -------------------------------
+for x in range(N):
+    for z in range(N):
+        if not inner(x, z): continue
+        for y in range(1, LID):
+            if is_air(x, y, z): s(x, y, z, "water[level=0]")
+for p, (n, pr) in list(R.b.items()):
+    if pr.get("waterlogged") == "false" and inner(p[0], p[2]) and p[1] < LID: pr["waterlogged"] = "true"
+for p, (n, pr) in list(R.b.items()):                                    # what water would wash away: gone
+    if n.split(":")[-1] in ("wet_sponge", "dried_kelp_block") and inner(p[0], p[2]): s(*p, "water[level=0]")
+
+# --- isolation: the gate let down, invisible barrier everywhere outside the fighting floor and a lid over it -----------------
+K.portcullis(s, C, F + 1, 61, "north", w=7, h=9)
+for p, (n, pr) in list(R.b.items()):
+    if n.endswith("iron_bars"): pr["waterlogged"] = "true" if inner(p[0], p[2]) else pr.get("waterlogged", "false")
+K.contain(E, inner, LID)
 
 E.save(sys.argv[2])
 print("saved", sys.argv[2])
