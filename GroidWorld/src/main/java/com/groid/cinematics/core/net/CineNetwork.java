@@ -928,7 +928,9 @@ public final class CineNetwork {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             var sender = ctx.get().getSender();
             ctx.get().enqueueWork(() -> {
-                if (sender != null) com.groid.cinematics.memory.delve.Delve.choose(sender, id, index);
+                if (sender == null) return;
+                if (id >= com.groid.cinematics.memory.SmithShop.ID_BASE) com.groid.cinematics.memory.SmithShop.choose(sender, id, index);   // the Memory Hall smith
+                else com.groid.cinematics.memory.delve.Delve.choose(sender, id, index);
             });
             ctx.get().setPacketHandled(true);
         }

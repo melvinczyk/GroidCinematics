@@ -106,18 +106,6 @@ public final class MemoryData {
         return out;
     }
 
-    /**
-     * A Memory Hall boss's first win (docs/ENDGAME.md section 2): the orb's {@code boss} table, socket items (Reinforced Gem Slate, the Sigil of Elevation from the hardest).
-     * Unquiet doubles the counts.
-     */
-    static List<ItemStack> bossReward(OrbTier tier, boolean unquiet, RandomSource rnd) {
-        List<ItemStack> out = new ArrayList<>();
-        JsonObject t = tierOf(tier);
-        if (!t.has("boss")) return out;
-        for (JsonElement e : t.getAsJsonArray("boss")) roll(e.getAsJsonObject(), unquiet, rnd, out);
-        return out;
-    }
-
     /** Pure: how many gems a bank of {@code paid} points buys. */
     public static int gemCount(int paid) {
         return paid / 30;

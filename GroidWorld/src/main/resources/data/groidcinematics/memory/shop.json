@@ -1,0 +1,45 @@
+{
+ "_comment": "The Memory Hall smith's stock (docs/proposals/MEMORY_SMITH.md), bought with Marks. Prices are placeholders. An item that is not installed is left out. Beaten bosses' trophies are added by code (SmithShop).",
+ "offers": [
+  {
+   "item": "fallen_gems_affixes:reinforced_gem_slate",
+   "count": 1,
+   "price": 40
+  },
+  {
+   "item": "fallen_gems_affixes:sigil_of_elevation",
+   "count": 1,
+   "price": 250
+  },
+  {
+   "item": "apotheosis:sigil_of_socketing",
+   "count": 1,
+   "price": 60
+  },
+  {
+   "item": "apotheosis:sigil_of_enhancement",
+   "count": 1,
+   "price": 90
+  },
+  {
+   "item": "apotheosis:sigil_of_rebirth",
+   "count": 2,
+   "price": 30
+  },
+  {
+   "item": "apotheotic_additions:artifact_material",
+   "count": 1,
+   "price": 80
+  },
+  {
+   "item": "apotheotic_additions:heirloom_material",
+   "count": 1,
+   "price": 160
+  },
+  {
+   "item": "apotheotic_additions:esoteric_material",
+   "count": 1,
+   "price": 320
+  }
+ ]
+}

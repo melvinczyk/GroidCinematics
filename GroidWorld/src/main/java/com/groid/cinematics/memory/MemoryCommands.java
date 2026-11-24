@@ -29,6 +29,21 @@ public final class MemoryCommands {
                             return b.buildFuture();
                         }).executes(c -> enter(c.getSource(), tier(c.getSource(), StringArgumentType.getString(c, "tier")), false, kind(StringArgumentType.getString(c, "kind"))))
                                 .then(Commands.argument("unquiet", BoolArgumentType.bool()).executes(c -> enter(c.getSource(), tier(c.getSource(), StringArgumentType.getString(c, "tier")), BoolArgumentType.getBool(c, "unquiet"), kind(StringArgumentType.getString(c, "kind"))))))))
+                .then(Commands.literal("ashes").executes(c -> {
+                            var pl = c.getSource().getPlayerOrException();
+                            c.getSource().sendSuccess(() -> Component.literal(Ashes.balance(pl.server, pl.getUUID()) + " Ashes"), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("add").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer()).executes(c -> {
+                            var pl = c.getSource().getPlayerOrException();
+                            Ashes.add(pl.server, pl.getUUID(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"));
+                            c.getSource().sendSuccess(() -> Component.literal(Ashes.balance(pl.server, pl.getUUID()) + " Ashes"), false);
+                            return 1;
+                        }))))
+                .then(Commands.literal("smith").executes(c -> {
+                            SmithShop.open(c.getSource().getPlayerOrException());
+                            return 1;
+                        }))
                 .then(Commands.literal("dungeon")
                         .then(Commands.literal("list").executes(c -> dungeonList(c.getSource())))
                         .then(Commands.literal("unlock").then(Commands.argument("set", StringArgumentType.word()).suggests((c, b) -> dungeonSets(b))

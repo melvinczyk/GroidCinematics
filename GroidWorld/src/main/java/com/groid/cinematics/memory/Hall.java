@@ -1114,9 +1114,13 @@ public final class Hall {
         if (r.best <= 0 || ticks < r.best) r.best = ticks;
         Records.changed(p.server);
         boolean paid = v.pays && !v.stake.isEmpty();
-        if (paid) {
+        int ashes = 0;
+        if (!v.stake.isEmpty()) {                                              // every win pays Ashes (docs/proposals/MEMORY_SMITH.md), less for each repeat of this boss
             MemoryOrb o = (MemoryOrb) v.stake.getItem();
-            for (int i = 0; i < (asc ? 2 : 1); i++) for (ItemStack it : MemoryData.bossReward(o.tier, o.unquiet, p.getRandom())) giveOrb(p, it);
+            ashes = Ashes.win(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss, o.tier, r.wins == 1, asc, o.unquiet);
+            if (!paid) spend(p, v);
+        }
+        if (paid) {
             var row = com.groid.cinematics.trophy.Trophies.of(s.boss);
             if (row != null) {
                 ItemStack head = row.stack(null);
@@ -1131,7 +1135,7 @@ public final class Hall {
             spend(p, v);
         }
         endFight(p, v);
-        title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD), Component.literal(time(ticks)).withStyle(ChatFormatting.GRAY));
+        title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD), Component.literal(time(ticks) + (ashes > 0 ? "   +" + ashes + " Ashes" : "")).withStyle(ChatFormatting.GRAY));
         p.level().playSound(null, p.blockPosition(), paid ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 1f);
     }
 
@@ -1289,6 +1293,7 @@ public final class Hall {
         clock++;
         ServerLevel mem = server.getLevel(MemoryRealm.DIM);
         if (mem != null && clock % 100 == 1) sweep(mem);
+        if (mem != null && clock % 100 == 50) SmithShop.keep(mem);           // the smith by the Flame
         if (mem != null && clock % 20 == 0) PORTALS.removeIf(id -> mem.getEntity(id) == null);   // a portal that is gone no longer darkens the hall
         if (mem != null && clock % 20 == 0) for (Visit v : VISITS.values()) {
             ServerPlayer sp = server.getPlayerList().getPlayer(v.player);
@@ -1466,8 +1471,8 @@ public final class Hall {
 
     /** Each player's memory boss record: wins, tries, best time. Memory kills stay out of the boss ledger. */
     public static final class Records extends SavedData {
-        static final class Rec {
-            int wins, tries;
+        public static final class Rec {
+            public int wins, tries;
             long best;
         }
 
@@ -1478,7 +1483,7 @@ public final class Hall {
             return server.overworld().getDataStorage().computeIfAbsent(Records::load, Records::new, "groidcinematics_memory_records");
         }
 
-        static Rec of(MinecraftServer server, UUID player, ResourceLocation boss) {
+        public static Rec of(MinecraftServer server, UUID player, ResourceLocation boss) {
             return get(server).players.computeIfAbsent(player, k -> new HashMap<>()).computeIfAbsent(boss.toString(), k -> new Rec());
         }
 

@@ -3,6 +3,7 @@
 - **Chalk** by mortuusars (MIT, https://github.com/mortuusars/Chalk, v1.6.7): the X and arrow mark textures and the chalk item texture/model in
   `assets/groidcinematics/textures/block/chalk_*.png`, `textures/item/chalk.png`, `models/item/chalk.json`. The code (`memory/Chalk.java`) is our own.
 - **The Memory Hall's building** (`structures/memory/hall.nbt`): the owner's schematic of the Dark Souls III shrine, a bloxelizer.com voxel build of FromSoftware's level, edited (docs/delve/MEMORY_HALL.md). Not ours to publish on its own.
+- **The blacksmith** (`entity/memory/smith`: geo, idle animation, Andre texture): Dark Souls Expansion 5.2.1 (MCreator, All Rights Reserved; pack-mod art, permitted for this private pack), its `blacksmithgeo` model and `andre_texture`, unchanged. Used by `SmithNpc` in the Memory Hall and the Delve.
 - **Cave Dweller** (MIT): not copied; its body and sounds are used by registry name when the mod is installed (`memory/Dread.java`).
 
 ## Ported bosses (memory trial bosses: none is world-generated or craftable to summon; the Mech Monstrosity, the Wraith, Archaion's Last of Deepslate and Asterion's Minotaur are the newest)

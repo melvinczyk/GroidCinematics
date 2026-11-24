@@ -1,5 +1,5 @@
 {
- "_comment": "docs/ENDGAME.md section 2. Values are placeholders (balancing not done). table: what a delve (and a Trial or Labyrinth clear) pays, read as a 40-point run: the orb's own rung material is the main pay (items: the first one installed is paid; the Apotheosis materials after it are only a fallback without Apotheotic Additions). No gem dust (the Delve pays none). minRating: only from an orb of this rating or above (the rating bands: an orb found farther out pays more of its rung). minPact: only at this Pact or above. cat: material or sigil, what an orb's facet bends. gem: the rarity of the old Apotheosis gems a delve pays, one per 30 paid points; the boss cache one step up. boss: what a Memory Hall boss pays on its first win (twice on its first Ascended win): socket items, Reinforced Gem Slate from every boss, the Sigil of Elevation from the Esoteric-orb ones; little or no rung material.",
+ "_comment": "docs/ENDGAME.md section 2. Values are placeholders (balancing not done). table: what a delve (and a Trial or Labyrinth clear) pays, read as a 40-point run: the orb's own rung material is the main pay (items: the first one installed is paid; the Apotheosis materials after it are only a fallback without Apotheotic Additions). No gem dust (the Delve pays none). minRating: only from an orb of this rating or above (the rating bands: an orb found farther out pays more of its rung). minPact: only at this Pact or above. cat: material or sigil, what an orb's facet bends. gem: the rarity of the old Apotheosis gems a delve pays, one per 30 paid points; the boss cache one step up. Memory Hall bosses pay Marks on every win, spent at the smith (Marks, SmithShop, shop.json).",
  "artifact": {
   "gem": "rare",
   "table": [
@@ -74,17 +74,6 @@
     "max": 2,
     "chance": 0.3,
     "minPact": 3
-   }
-  ],
-  "boss": [
-   {
-    "cat": "socket",
-    "items": [
-     "fallen_gems_affixes:reinforced_gem_slate"
-    ],
-    "min": 1,
-    "max": 2,
-    "chance": 1.0
    }
   ]
  },
@@ -163,26 +152,6 @@
     "chance": 0.3,
     "minPact": 3
    }
-  ],
-  "boss": [
-   {
-    "cat": "socket",
-    "items": [
-     "fallen_gems_affixes:reinforced_gem_slate"
-    ],
-    "min": 1,
-    "max": 2,
-    "chance": 1.0
-   },
-   {
-    "cat": "socket",
-    "items": [
-     "fallen_gems_affixes:sigil_of_elevation"
-    ],
-    "min": 1,
-    "max": 1,
-    "chance": 0.15
-   }
   ]
  },
  "esoteric": {
@@ -259,26 +228,6 @@
     "max": 2,
     "chance": 0.3,
     "minPact": 3
-   }
-  ],
-  "boss": [
-   {
-    "cat": "socket",
-    "items": [
-     "fallen_gems_affixes:reinforced_gem_slate"
-    ],
-    "min": 1,
-    "max": 2,
-    "chance": 1.0
-   },
-   {
-    "cat": "socket",
-    "items": [
-     "fallen_gems_affixes:sigil_of_elevation"
-    ],
-    "min": 1,
-    "max": 1,
-    "chance": 1.0
    }
   ]
  }

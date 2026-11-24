@@ -36,6 +36,8 @@ public class PickScreen extends Screen {
     private record Line(String text, int rgb) {}
 
     private static final int CARD_W = 104, CARD_H = 122, GAP = 6;
+    /** The Memory Hall smith's wares (look {@code shop}): tiles in rows, the price (in {@code tier}) under each. */
+    private static final int TILE_W = 76, TILE_H = 62, PER_ROW = 6;
 
     private final CineNetwork.OpenPick m;
     private final String look;
@@ -82,6 +84,11 @@ public class PickScreen extends Screen {
                 W = Math.max(170, n * 74 + (n - 1) * 4 + 12);
                 H = 112;
             }
+            case "shop" -> {
+                int cols = Math.max(1, Math.min(PER_ROW, n)), rows = (n + PER_ROW - 1) / PER_ROW;
+                W = Math.max(200, cols * TILE_W + (cols - 1) * 4 + 12);
+                H = 24 + rows * (TILE_H + 4) + 22;
+            }
             default -> {
                 W = Math.max(180, n * CARD_W + (n - 1) * GAP + 12);
                 H = 20 + CARD_H + (buttons() ? 26 : 6);
@@ -94,7 +101,21 @@ public class PickScreen extends Screen {
 
     @Override
     public boolean shouldCloseOnEsc() {
-        return false;
+        return look.equals("shop");                                                                     // a shop is browsed and left; a pick is taken or left
+    }
+
+    @Override
+    public void onClose() {
+        if (look.equals("shop") && !done) {
+            done = true;
+            CineNetwork.CHANNEL.sendToServer(new CineNetwork.PickChoice(m.id(), -1));
+        }
+        super.onClose();
+    }
+
+    /** The currency of the Memory Hall smith: Ashes. */
+    private static ItemStack ash() {
+        return icon(net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(new net.minecraft.resources.ResourceLocation("supplementaries", "ash")) ? "supplementaries:ash" : "groidcinematics:rune_b_phoenix_ash");
     }
 
     @Override
@@ -113,6 +134,16 @@ public class PickScreen extends Screen {
 
     private void take(int i) {
         if (!ready()) return;
+        if (i >= 0 && look.equals("shop")) {                                                          // a buy: the server sends the shop again with the new balance
+            if (m.wallet() < m.cards().get(i).tier()) {
+                snd(SoundEvents.VILLAGER_NO, 1f, .6f);
+                return;
+            }
+            done = true;
+            snd(SoundEvents.AMETHYST_CLUSTER_BREAK, 1f, .8f);
+            CineNetwork.CHANNEL.sendToServer(new CineNetwork.PickChoice(m.id(), i));
+            return;
+        }
         if (i >= 0 && look.equals("event") && !m.cards().get(i).note().isEmpty()) {
             snd(SoundEvents.VILLAGER_NO, 1f, .6f);
             return;
@@ -148,6 +179,7 @@ public class PickScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (look.equals("shop")) return super.keyPressed(key, scan, mods);
         if (key >= 49 && key < 49 + m.cards().size()) {
             take(key - 49);
             return true;
@@ -179,21 +211,25 @@ public class PickScreen extends Screen {
             case "curio" -> BLUE;
             case "event" -> 0xE0C080;
             case "choice" -> 0xD6401A;
+            case "shop" -> EMBER;
             default -> EDGE;
         };
         panel(g, Math.round(width / k), Math.round(height / k), X, Y, W, H, edge);
         boolean withIcon = look.equals("event") && m.cards().get(0).tags().size() > 2;
         if (withIcon) draw(g, m.cards().get(0).tags().get(2), X + 6, Y + 5, 20);
         text(g, cut(m.title().toUpperCase(java.util.Locale.ROOT), (int) W - 60), withIcon ? X + 30 : X + 6, withIcon ? Y + 11 : Y + 6, look.equals("curio") ? BLUE : look.equals("event") ? 0xE0C080 : look.equals("choice") ? RED : HOT, 1);
-        if (!look.equals("choice")) amount(g, DelveItems.fragment(5), String.valueOf(m.wallet()), X + W - 6, withIcon ? Y + 11 : Y + 6, SPARK);
+        if (look.equals("shop")) amount(g, ash(), String.valueOf(m.wallet()), X + W - 6, Y + 6, ASH);
+        else if (!look.equals("choice")) amount(g, DelveItems.fragment(5), String.valueOf(m.wallet()), X + W - 6, withIcon ? Y + 11 : Y + 6, SPARK);
         for (int i = 0; i < m.cards().size(); i++) {
             switch (look) {
                 case "event" -> row(g, i);
                 case "choice" -> column(g, i);
+                case "shop" -> ware(g, i);
                 default -> card(g, i);
             }
         }
-        if (!look.equals("event") && !look.equals("choice")) buttonRow(g);
+        if (look.equals("shop")) textC(g, "Esc to leave", X + W / 2f, Y + H - 13, FAINT, 1);
+        else if (!look.equals("event") && !look.equals("choice")) buttonRow(g);
         g.pose().popPose();
         if (hover != was && hover >= 0) snd(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.5f, .3f);
         if (tip != null) g.renderComponentTooltip(font, tip, mouseX, mouseY);
@@ -225,6 +261,27 @@ public class PickScreen extends Screen {
             ty += 10;
         }
         if (hov && !c.kind().equals("boon") && !c.icon().isEmpty()) tip = clean(c.icon());
+    }
+
+    /** One of the smith's wares: its icon, its name in its rarity's colour, its price in Ashes (red when the player cannot pay). */
+    private void ware(GuiGraphics g, int i) {
+        PickCard c = m.cards().get(i);
+        int n = m.cards().size(), cols = Math.max(1, Math.min(PER_ROW, n));
+        float x = X + (W - (cols * TILE_W + (cols - 1) * 4)) / 2f + (i % PER_ROW) * (TILE_W + 4), y = Y + 22 + (i / PER_ROW) * (TILE_H + 4);
+        boolean can = m.wallet() >= c.tier(), hov = over(x, y, x + TILE_W, y + TILE_H);
+        if (hov) hover = i;
+        hits.add(new Hit(x, y, x + TILE_W, y + TILE_H, () -> take(i)));
+        fill(g, x, y, x + TILE_W, y + TILE_H, hov ? PLATE_HI : PLATE, 1);
+        frame(g, x, y, TILE_W, TILE_H, hov ? 2 : 1, hov ? c.color() : SEAM, 1);
+        item(g, c.icon(), x + TILE_W / 2f - 12, y + 5, 24);
+        List<FormattedCharSequence> name = font.split(Component.literal(c.name()), TILE_W - 6);
+        float ty = y + 32;
+        for (int l = 0; l < Math.min(2, name.size()); l++, ty += 9)
+            g.drawString(font, name.get(l), Math.round(x + TILE_W / 2f - font.width(name.get(l)) / 2f), Math.round(ty), 0xFF000000 | c.color(), true);
+        String price = String.valueOf(c.tier());
+        float pw = font.width(price) + 12;
+        amount(g, ash(), price, x + TILE_W / 2f + pw / 2f, y + TILE_H - 11, can ? ASH : BAD);
+        if (hov && !c.icon().isEmpty()) tip = clean(c.icon());
     }
 
     /** A boon's few words; a relic or a piece of gear says it with its own tooltip's first lines. */

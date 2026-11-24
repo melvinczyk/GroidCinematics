@@ -1,8 +1,8 @@
-1109	
+1114	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
-428	 
+429	 
 14	  
 5	   
 1	    
@@ -33,7 +33,7 @@
 1	   (its moves are the mod's own: they read the attribute themselves)
 1	   (live fight failed: 
 3	   (wanted 
-1	   +
+2	   +
 1	   -
 1	   Damage 
 1	   LIVE fight (%d ticks, boss attack %.2f then %.2f = x%.2f; biggest blow of each kind before armor):
@@ -232,6 +232,7 @@
 1	 And 
 1	 Anything left will have gone.
 1	 Armor Multiplier
+3	 Ashes
 1	 Attacks Per Combo
 1	 BROKEN
 1	 DAY
@@ -1553,6 +1554,7 @@
 1	/data/groidcinematics/memory/delve/rune_icons.json
 1	/data/groidcinematics/memory/delve/talents.json
 1	/data/groidcinematics/memory/hall.json
+1	/data/groidcinematics/memory/shop.json
 1	/delve/
 1	/entities/
 1	/execute as @e[type= minecraft:item , distance= ..1, sort= nearest, limit=1] run kill @s
@@ -3409,7 +3411,7 @@
 1	Enchanted gear? Fancy. Mind the anvil.
 1	Enchanted: 
 1	Enchantment levels taken from the chosen item each time.
-1	Enchantments
+2	Enchantments
 1	Enchants: 
 3	EncounterActive
 3	EncounterHomeX
@@ -3448,6 +3450,7 @@
 1	Error aplicando daño cryo: 
 1	Error aplicando daño: 
 1	Error: 
+1	Esc to leave
 1	Eta
 4	EternalFlameTagAmplifier
 6	EternalFlameTagDuration
@@ -5693,6 +5696,7 @@
 1	Not an altar.
 1	Not an entity id (like mod:boss_name)
 1	Not changed: 
+1	Not enough Ashes
 1	Not even in this dimension.
 1	Not feeling it right now.
 1	Not found yet
@@ -7226,6 +7230,7 @@
 1	The Sand Maw, the Deep Mother and the Trap Crown do not walk, so they have no speed.
 1	The Seraph
 1	The Skarrn's health_multiplier and damage_multiplier in skarrn-common.toml still count, on top of this.
+1	The Smith
 1	The Standard-Bearer decides a host. Kill him on the march and it breaks, soul by soul.
 1	The Teacher is done. His cult will have nothing to kneel to now.
 1	The Titan of the sea is down.
@@ -8757,6 +8762,7 @@
 1	[skarrn] missing {}
 1	[skarrn] rig: {} bones, animation drives {} bones
 1	[skarrn] {}: unknown variables read as 0: {}
+1	[smith] cannot read shop.json
 1	[ssgear-test] {}
 1	[temper] {} blocked {} (target {}, home {}, nav done {})
 1	[temper] {} dug {} blocks
@@ -9305,7 +9311,7 @@
 1	activeBars
 1	activity
 5	actually
-5	add
+6	add
 1	add waypoint
 1	addition
 1	additive_glow_triangles
@@ -10485,7 +10491,7 @@
 3	asap
 1	ascend
 1	ascended
-32	ash
+33	ash
 1	ash (the Mansion's door is open)
 1	ash over
 1	ash_flake
@@ -10494,6 +10500,7 @@
 1	ash_layer
 1	ash_puff
 1	ash_rain
+3	ashes
 4	ashlord
 1	asin
 2	ask
@@ -11679,7 +11686,7 @@
 1	boat/
 1	bob
 23	bod
-473	body
+474	body
 1	body 
 1	body.
 1	body0
@@ -11749,7 +11756,7 @@
 3	boros_breath
 2	boros_volley
 1	bos
-76	boss
+74	boss
 1	boss progress
 1	boss.antarchy.king.phase_three
 1	boss.antarchy.king.phase_two
@@ -12960,7 +12967,7 @@
 1	couldnt do (?:this|it) without you
 1	council
 1	counsel
-25	count
+27	count
 1	count as fighting, in blocks. Large by default, since he covers ground
 1	countdown
 3	counter
@@ -16939,6 +16946,7 @@
 1	groid_last_hit
 1	groid_ledger
 1	groid_memory_return
+1	groid_memory_smith
 1	groid_pact
 2	groid_portrait
 1	groid_pursuer
@@ -17313,6 +17321,7 @@
 1	groidcinematics:rhyza_tail
 1	groidcinematics:rod_sentry
 1	groidcinematics:rune_
+1	groidcinematics:rune_b_phoenix_ash
 2	groidcinematics:sarcophagus_bearer
 1	groidcinematics:scroll_binder
 1	groidcinematics:seeping
@@ -17342,6 +17351,7 @@
 1	groidcinematics:sm_potionslime
 1	groidcinematics:sm_snowcreeper
 1	groidcinematics:smashed_ground_effect
+1	groidcinematics:smith
 1	groidcinematics:snowflake_spider
 1	groidcinematics:soul_clerk
 1	groidcinematics:soul_clone
@@ -17439,6 +17449,7 @@
 2	groidcinematics_cinder_arenas
 1	groidcinematics_ears
 1	groidcinematics_hunt
+1	groidcinematics_memory_ashes
 1	groidcinematics_memory_hall
 1	groidcinematics_memory_portal
 1	groidcinematics_memory_records
@@ -17596,7 +17607,7 @@
 2	guy
 1	gve
 1	gvie
-11	h
+13	h
 2	h0
 2	h_come
 2	h_craft
@@ -17860,7 +17871,7 @@
 1	heart_of_the_sea
 1	heart_of_the_wraith
 2	hearts
-5	heat
+7	heat
 1	heatCoolPerMinute
 1	heatKindred
 1	heatPerKill
@@ -18528,7 +18539,7 @@
 1	identify this item
 3	idiot
 1	idk
-238	idle
+239	idle
 1	idle                      true when no plan steps are queued
 2	idle chatter
 4	idle2
@@ -18865,7 +18876,7 @@
 1	it up
 1	it walks (moved 
 1	it won't come off until you die.
-50	item
+51	item
 1	item info
 2	item replace entity @s armor.chest with minecraft:diamond_chestplate
 1	item replace entity @s armor.chest with minecraft:diamond_chestplate{affix_data:{gems:[{id:\\"minecraft:emerald\\",Count:1b,tag:{affix_data:{rarity:\\"apotheosis:epic\\"}}},{id:\\"minecraft:amethyst_shard\\",Count:1b}]}}
@@ -21021,6 +21032,7 @@
 1	memory duel ceiling
 1	memory.firelink
 1	memory/hall
+1	memory/smith
 1	memory_daylight
 1	memory_orb_
 1	memory_orb_artifact
@@ -21883,7 +21895,7 @@
 2	myth_automaton
 13	mythic
 2	mythic_material
-36	n
+38	n
 1	n unquiet
 2	n:
 1	nThreads
@@ -22466,6 +22478,7 @@
 12	offer
 1	offer_sub
 4	offering
+1	offers
 1	offf
 2	offhand
 4	offset
@@ -23205,6 +23218,7 @@
 2	pressure_junction
 1	previous
 164	previous_attack_animation
+1	price
 1	prices and rerolls cost a third more
 1	primal_magma
 1	primary
@@ -24743,7 +24757,7 @@
 2	shoot_3
 2	shooter
 3	shooting
-1	shop
+11	shop
 2	short
 1	short_grass
 5	short_hum
@@ -25245,7 +25259,7 @@
 1	smashed_ground_effect
 1	smell you later
 5	smite
-1	smith
+3	smith
 1	smith_room_%d.png
 1	smith_screen_a.png
 1	smith_screen_b.png
@@ -26151,6 +26165,8 @@
 1	supermassive_blackhole_pull_blacklist
 1	supernova
 1	supernova_explode
+1	supplementaries
+1	supplementaries:ash
 2	supplies
 1	suppressBlank
 1	suppressNonSpeechTokens
@@ -26250,7 +26266,7 @@
 1	sx
 1	sy
 1	sz
-14	t
+16	t
 1	t1_0
 1	tTicks
 2	t_bow1
