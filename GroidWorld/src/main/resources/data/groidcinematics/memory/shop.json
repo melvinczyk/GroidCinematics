@@ -1,5 +1,7 @@
 {
- "_comment": "The Memory Hall smith's stock (docs/proposals/MEMORY_SMITH.md), bought with Marks. Prices are placeholders. An item that is not installed is left out. Beaten bosses' trophies are added by code (SmithShop).",
+ "_comment": "The Memory Hall smith (docs/proposals/MEMORY_SMITH.md), paid in Ashes; all numbers are placeholders. socket_unlock: Hall bosses to beat before any socket may rise past Common. socket_prices: Ashes to raise a socket to Uncommon, Rare, Epic, Mythic, Ancient. An item not installed is left out. Beaten bosses' trophies are added by code (SmithShop).",
+ "socket_unlock": 10,
+ "socket_prices": [60, 120, 240, 480, 900],
  "offers": [
   {
    "item": "fallen_gems_affixes:reinforced_gem_slate",

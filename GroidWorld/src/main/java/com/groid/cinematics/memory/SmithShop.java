@@ -5,10 +5,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.groid.cinematics.GroidCinematics;
 import com.groid.cinematics.core.net.CineNetwork;
-import com.groid.cinematics.memory.delve.GearPool;
-import com.groid.cinematics.memory.delve.PickCards;
-import com.groid.cinematics.memory.delve.RunLoot;
-import com.groid.cinematics.memory.delve.Smith;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -55,17 +51,25 @@ public final class SmithShop {
 
     private SmithShop() {}
 
-    /** A ware ({@code BUY}), or work on a piece the player carries: {@code RAISE} a rarity or {@code REFORGE} at the ceiling ({@code item} is the piece, {@code slot} where it lies). */
-    public enum Kind { BUY, RAISE, REFORGE }
+    /** Socket work: a piece the player carries, the socket on it ({@code socket}) and the tier it stands at ({@code from}); the next tier is the offer. */
+    public record Sock(ItemStack item, int slot, int socket, int from) {}
 
-    public record Offer(ItemStack item, int price, Kind kind, int slot) {
+    /** A ware ({@code sock} null) or one socket raised a tier ({@code sock}); {@code locked} while too few bosses are beaten. */
+    public record Offer(ItemStack item, int price, Sock sock, boolean locked) {
         Offer(ItemStack item, int price) {
-            this(item, price, Kind.BUY, -1);
+            this(item, price, null, false);
         }
     }
 
-    /** The tabs of the screen: 0 the wares, 1 the forge. */
+    /** The tabs of the screen: 0 the wares, 1 the sockets. */
     private record Open(int id, int tab, List<Offer> offers) {}
+
+    /** Socket tiers are Apotheosis rarity ordinals: Common 0 .. Mythic 4, Ancient 5 (the Fallen fork's {@code affix_data.tiered_socket_tiers}; -1 is an untiered socket). */
+    public static final String TIERS = "tiered_socket_tiers";
+    public static final String[] TIER = {"Common", "Uncommon", "Rare", "Epic", "Mythic", "Ancient"};
+    /** Ashes to raise a socket to tier i (1..5; shop.json {@code socket_prices}), and the bosses to beat before any socket may pass Common ({@code socket_unlock}). */
+    public static int[] SOCKET_PRICE = {0, 60, 120, 240, 480, 900};
+    public static int SOCKET_UNLOCK = 10;
 
     private static final Map<UUID, Open> OPEN = new HashMap<>();
     private static int ids;
@@ -76,6 +80,11 @@ public final class SmithShop {
         fixed = new ArrayList<>();
         try (var in = SmithShop.class.getResourceAsStream("/data/groidcinematics/memory/shop.json")) {
             JsonObject o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            if (o.has("socket_unlock")) SOCKET_UNLOCK = o.get("socket_unlock").getAsInt();
+            if (o.has("socket_prices")) {
+                var pr = o.getAsJsonArray("socket_prices");
+                for (int i = 0; i < pr.size() && i + 1 < SOCKET_PRICE.length; i++) SOCKET_PRICE[i + 1] = pr.get(i).getAsInt();
+            }
             for (JsonElement e : o.getAsJsonArray("offers")) {
                 JsonObject j = e.getAsJsonObject();
                 ResourceLocation id = new ResourceLocation(j.get("item").getAsString());
@@ -109,19 +118,37 @@ public final class SmithShop {
         return out.size() > 40 ? out.subList(0, 40) : out;
     }
 
-    /** The forge: each piece {@code p} carries that the smith can work (up to 12; armour first, then the hands, then the pack), with its price in Ashes. A piece under the ceiling is raised a rarity, one at it reforged. */
-    static List<Offer> forge(ServerPlayer p) {
-        int cap = Ashes.ceiling(Ashes.best(p.server, p.getUUID()));
+    /** Bosses of the Hall this player has beaten, and how many there are. */
+    static int[] beaten(ServerPlayer p) {
+        int won = 0, all = 0;
+        for (Hall.Shrine s : Hall.shrines()) {
+            if (s.boss() == null) continue;
+            all++;
+            if (Hall.Records.of(p.server, p.getUUID(), s.boss()).wins > 0) won++;
+        }
+        return new int[]{won, all};
+    }
+
+    /** The tiers of {@code s}'s sockets ({@code affix_data.tiered_socket_tiers}); empty when it has none. */
+    static int[] tiers(ItemStack s) {
+        CompoundTag d = s.getTagElement("affix_data");
+        return d != null && d.contains(TIERS) ? d.getIntArray(TIERS) : new int[0];
+    }
+
+    /** Every tiered socket the player carries (up to 30; armour and hands first, then the pack), one offer each. */
+    static List<Offer> sockets(ServerPlayer p, boolean locked) {
         var inv = p.getInventory();
-        List<Integer> slots = new ArrayList<>();
-        for (int i = 36; i < 41; i++) if (Smith.workable(inv.getItem(i))) slots.add(i);
-        for (int i = 0; i < 36 && slots.size() < 12; i++) if (Smith.workable(inv.getItem(i))) slots.add(i);
         List<Offer> out = new ArrayList<>();
-        for (int i : slots) {
-            ItemStack s = inv.getItem(i);
-            int r = Smith.rarity(s);
-            boolean up = r < cap;
-            out.add(new Offer(s.copy(), up ? Smith.upPrice(s, r + 1) : Smith.rerollPrice(s), up ? Kind.RAISE : Kind.REFORGE, i));
+        int[] order = new int[41];
+        for (int i = 0; i < 5; i++) order[i] = 36 + i;
+        for (int i = 0; i < 36; i++) order[5 + i] = i;
+        for (int slot : order) {
+            ItemStack s = inv.getItem(slot);
+            if (s.isEmpty()) continue;
+            int[] t = tiers(s);
+            for (int k = 0; k < t.length && out.size() < 30; k++)
+                if (t[k] >= 0)
+                    out.add(new Offer(s.copy(), t[k] < TIER.length - 1 ? SOCKET_PRICE[t[k] + 1] : 0, new Sock(s.copy(), slot, k, t[k]), locked));
         }
         return out;
     }
@@ -130,31 +157,54 @@ public final class SmithShop {
         open(p, 0);
     }
 
-    /** The shop on {@code p}'s screen (again after a buy, with the new balance), on {@code tab}: 0 the wares, 1 the forge. */
+    /** The shop on {@code p}'s screen (again after a buy, with the new balance), on {@code tab}: 0 the wares, 1 the sockets. */
     public static void open(ServerPlayer p, int tab) {
-        List<Offer> offers = tab == 1 ? forge(p) : offers(p);
-        int cap = Ashes.ceiling(Ashes.best(p.server, p.getUUID()));
+        open(p, tab, -1);
+    }
+
+    /** As above; {@code pick} is the inventory slot of the piece the sockets tab starts on (the held one when -1, else the first). */
+    public static void open(ServerPlayer p, int tab, int pick) {
+        fixed();                                                                                 // the numbers of shop.json are read on first use
+        int[] b = beaten(p);
+        boolean locked = b[0] < SOCKET_UNLOCK;
+        List<Offer> offers = tab == 1 ? sockets(p, locked) : offers(p);
         int id = ID_BASE + (++ids & 0xFFFFFF);
         OPEN.put(p.getUUID(), new Open(id, tab, offers));
         List<CineNetwork.PickCard> cards = new ArrayList<>();
-        for (Offer o : offers) {
+        int lastSlot = -1, sel = 0;
+        if (pick < 0) pick = p.getInventory().selected;
+        for (int n = 0; n < offers.size(); n++) {
+            Offer o = offers.get(n);
             ItemStack s = o.item();
-            if (o.kind() == Kind.BUY) {
+            if (o.sock() != null) {                                                               // a piece with sockets is one card: its sockets ride in the tags as "offer;tier;gem;price"
+                if (o.sock().slot() != lastSlot) {
+                    lastSlot = o.sock().slot();
+                    if (lastSlot == pick) sel = cards.size();
+                    int color = s.getRarity().color.getColor() == null ? 0xE0E0E0 : s.getRarity().color.getColor();
+                    cards.add(new CineNetwork.PickCard("forge", s, s.getHoverName().getString(), color, 0, "", "", new ArrayList<>(), o.locked() ? b[0] + "/" + SOCKET_UNLOCK : ""));
+                }
+                var gems = s.getTagElement("affix_data") == null ? new ListTag() : s.getTagElement("affix_data").getList("gems", 10);
+                boolean filled = o.sock().socket() < gems.size() && gems.getCompound(o.sock().socket()).contains("id");
+                String gem = filled ? ItemStack.of(gems.getCompound(o.sock().socket())).getHoverName().getString().replace(';', ' ') : "";
+                cards.get(cards.size() - 1).tags().add(n + ";" + o.sock().from() + ";" + (filled ? 1 : 0) + ";" + o.price() + ";" + gem);
+            } else if (o.sock() == null) {
                 int color = s.getRarity().color.getColor() == null ? 0xE0E0E0 : s.getRarity().color.getColor();
                 String name = (s.getCount() > 1 ? s.getCount() + " " : "") + s.getHoverName().getString();
                 cards.add(new CineNetwork.PickCard("shop", s, name, color, o.price(), "", "", List.of(), ""));
-            } else {                                                                              // work: the verb in the colour of the rarity it ends at; the piece is the icon and its tooltip
-                int to = o.kind() == Kind.RAISE ? Smith.rarity(s) + 1 : Math.max(0, Smith.rarity(s));
-                String name = (o.kind() == Kind.RAISE ? "Raise to " : "Reforge ") + RunLoot.RARITY[to];
-                cards.add(new CineNetwork.PickCard("shop", s, name, PickCards.COLOR[to], o.price(), "", "", List.of(), ""));
             }
         }
         if (cards.isEmpty())                                                                      // an empty tab still draws: one tile that cannot be bought
-            cards.add(new CineNetwork.PickCard("shop", new ItemStack(net.minecraft.world.item.Items.BARRIER), tab == 1 ? "Nothing to work" : "Nothing to sell", 0x8A8A8A, Integer.MAX_VALUE, "", "", List.of(), tab == 1 ? "Carry gear here" : "Beat a boss"));
-        CineNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new CineNetwork.OpenPick(id, tab == 1 ? "The Smith: up to " + RunLoot.RARITY[cap] : "The Smith", Ashes.balance(p.server, p.getUUID()), 0, tab, cards));
+            cards.add(new CineNetwork.PickCard("shop", new ItemStack(net.minecraft.world.item.Items.BARRIER), (tab == 1 ? "No sockets" : "Nothing here"), 0x8A8A8A, Integer.MAX_VALUE, "", "", List.of(), "-"));
+        CineNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new CineNetwork.OpenPick(id, "The Smith", Ashes.balance(p.server, p.getUUID()), sel, tab, cards));
     }
 
-    /** The player's answer from the screen: a tile's index buys or works it; -100 and -101 are the tabs; -1 closes. */
+    /** Dev: answers the screen the player has open, as a click would. */
+    public static void devPick(ServerPlayer p, int index) {
+        Open o = OPEN.get(p.getUUID());
+        if (o != null) choose(p, o.id(), index);
+    }
+
+    /** The player's answer from the screen: a tile's index buys it or raises its socket; -100 and -101 are the tabs; -1 closes. */
     public static void choose(ServerPlayer p, int id, int index) {
         Open o = OPEN.get(p.getUUID());
         if (o == null || o.id() != id) return;
@@ -167,24 +217,23 @@ public final class SmithShop {
             return;
         }
         if (index < o.offers().size()) {
-            if (o.tab() == 1) work(p, o.offers().get(index));
-            else buy(p, o.offers().get(index));
+            Offer f = o.offers().get(index);
+            if (f.sock() != null) raise(p, f);
+            else buy(p, f);
+            open(p, o.tab(), f.sock() != null ? f.sock().slot() : -1);
+            return;
         }
         open(p, o.tab());
     }
 
-    /** The forge: the piece must still lie where it did; it comes back as Apotheosis loot of the new rarity (affixes drawn anew), as the Delve's smith does. Plain gear (no Apotheosis) is left as it is and costs nothing. */
-    static void work(ServerPlayer p, Offer o) {
-        var inv = p.getInventory();
-        ItemStack s = o.slot() < 0 ? ItemStack.EMPTY : inv.getItem(o.slot());
-        if (!ItemStack.matches(s, o.item()) || !Smith.workable(s)) {
-            p.displayClientMessage(Component.literal("That is not where it was").withStyle(ChatFormatting.RED), true);
-            return;
-        }
-        int r = Smith.rarity(s), to = o.kind() == Kind.RAISE ? r + 1 : Math.max(0, r);
-        ItemStack out = GearPool.affix(new ItemStack(s.getItem()), RunLoot.RARITY[to], p.getRandom());
-        if (Smith.rarity(out) < 0) {
-            p.displayClientMessage(Component.literal("He cannot work that").withStyle(ChatFormatting.RED), true);
+    /** One socket up a tier. The piece must still lie where it was offered and the socket stand at the tier shown; the bosses must be beaten. */
+    static void raise(ServerPlayer p, Offer o) {
+        Sock k = o.sock();
+        ItemStack s = p.getInventory().getItem(k.slot());
+        int[] t = tiers(s);
+        if (!ItemStack.matches(s, k.item()) || k.socket() >= t.length || t[k.socket()] != k.from() || k.from() < 0 || k.from() >= TIER.length - 1) return;
+        if (beaten(p)[0] < SOCKET_UNLOCK) {
+            p.displayClientMessage(Component.literal("Locked").withStyle(ChatFormatting.RED), true);
             return;
         }
         if (!Ashes.spend(p.server, p.getUUID(), o.price())) {
@@ -192,7 +241,8 @@ public final class SmithShop {
             p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 0.8f, 1f);
             return;
         }
-        inv.setItem(o.slot(), out);
+        t[k.socket()]++;
+        s.getOrCreateTagElement("affix_data").putIntArray(TIERS, t);
         p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.8f, 1f);
         p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_WORK_ARMORER, SoundSource.NEUTRAL, 1f, 1f);
     }
