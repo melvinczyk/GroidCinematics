@@ -69,8 +69,13 @@ Cube.all.forEach(c => { c.visibility = !hide.has(c.uuid); }); Canvas.updateAll()
 
 
 def extent():
-    """[min xyz, max xyz] of the model at rest (model units)."""
-    return json.loads(json.loads(ev("""var b = new THREE.Box3(); Cube.all.forEach(c => { if (c.mesh) b.expandByObject(c.mesh); });
+    """[min xyz, max xyz] of the model at rest (model units). Effect cubes (a breath's, a beam's) sit far off the body and are hidden in game: cubes named like
+    them, and any cube whose centre is far from the body's (more than 2.5x the median distance from the median centre), do not count, so the camera frames the body."""
+    return json.loads(json.loads(ev("""var cs = []; Cube.all.forEach(c => { if (c.mesh && !/breath|beam|laser|fx|flame|smoke|particle/i.test(c.name)) { var b = new THREE.Box3().expandByObject(c.mesh); cs.push({b: b, c: b.getCenter(new THREE.Vector3())}); } });
+function med(a) { a = a.slice().sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; }
+var m = new THREE.Vector3(med(cs.map(o => o.c.x)), med(cs.map(o => o.c.y)), med(cs.map(o => o.c.z)));
+var md = med(cs.map(o => o.c.distanceTo(m))), lim = Math.max(md * 2.5, 1);
+var b = new THREE.Box3(); cs.forEach(o => { if (o.c.distanceTo(m) <= lim) b.union(o.b); });
 JSON.stringify([[b.min.x, b.min.y, b.min.z], [b.max.x, b.max.y, b.max.z]])""")))
 
 
@@ -165,7 +170,7 @@ def gif(out, model, anims, fps=12, loops=1):
             time.sleep(1.0)
         length = float(got)
         n = max(2, int(round(length * fps)))
-        frames = []
+        frames, full = [], []
         for i in range(n + 1):
             t = round(min(length, i / fps), 3)
             pose(anim, t)
@@ -175,7 +180,18 @@ def gif(out, model, anims, fps=12, loops=1):
             bg.alpha_composite(im)
             d = ImageDraw.Draw(bg)
             d.text((8, 6), '%s  %.2f / %.2f s' % (anim, t, length), fill=(255, 210, 90, 255))
+            full.append(bg)
             frames.append(bg.convert('P', palette=Image.ADAPTIVE, colors=128))
+        # every frame, in pages of PAGE (default 12) tiles, to look at one by one
+        per = int(os.environ.get('PAGE', 12))
+        for pg in range(0, len(full), per):
+            chunk = full[pg:pg + per]
+            tw, th = chunk[0].size
+            cols = 4
+            sheet_im = Image.new('RGBA', (tw * cols, th * ((len(chunk) + cols - 1) // cols)), (28, 28, 34, 255))
+            for j, fr in enumerate(chunk):
+                sheet_im.alpha_composite(fr, ((j % cols) * tw, (j // cols) * th))
+            sheet_im.save(os.path.join(out, '%s_p%d.png' % (anim, pg // per + 1)))
         p = os.path.join(out, anim + '.gif')
         frames[0].save(p, save_all=True, append_images=frames[1:] * loops, duration=int(1000 / fps), loop=0, disposal=2)
         print(p)
