@@ -399,6 +399,10 @@ public final class KotmFxRenderers {
                 KSwarm.fire(buf, pose, cr, t, e.radius() * 1.5F * g, h);
                 return;
             }
+            if (p == FxPalette.BLUE) {                       // Titanoserpant's Undertow: a swarm of water droplets
+                KSwarm.water(buf, pose, cr, t, e.radius() * g, h);
+                return;
+            }
             g *= (float) Mth.clamp((Math.sqrt(cr.x * cr.x + cr.z * cr.z) - r0 * 1.2) / (r0 * 2 + 1), 0.12, 1);     // from inside, it thins
             int rings = 9;
             for (int i = 0; i < rings; i++) {

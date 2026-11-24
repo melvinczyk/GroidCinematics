@@ -15,7 +15,11 @@ import net.minecraft.world.phys.Vec3;
  */
 final class KSwarm {
     static final ResourceLocation FIRE = FxPalette.tex("swarm_fire");
+    static final ResourceLocation WATER = FxPalette.tex("swarm_water");
     static final int FLAMES = 460;
+    static final int DROPS = 520;
+    /** Undertow: the whirlpool grinds for this many ticks, then the geyser heaves (Titanoserpant's g_undertow: slam at 1.0 s, heave at 1.55 s). */
+    static final int GRIND = 11;
     private static final double GOLDEN = 2.399963;
 
     private static final float[] WHITE = {1F, 1F, 1F, 1F};
@@ -49,4 +53,40 @@ final class KSwarm {
         }
     }
 
+    /**
+     * Undertow's water: upright droplet sprites (tools/vfx_art/water_swarm.py, same sheet layout as the fire). Before {@link #GRIND} ticks a whirlpool: a funnel wide at the
+     * top, narrow at the floor, every drop spiralling down it. After, a geyser: a narrow column the drops climb, spreading and falling at its crown.
+     */
+    static void water(MultiBufferSource buf, PoseStack pose, Vec3 cam, float t, float top, float h) {
+        VertexConsumer vc = buf.getBuffer(RenderType.entityTranslucentEmissive(WATER));
+        PoseStack.Pose p = pose.last();
+        boolean geyser = t >= GRIND;
+        float rise = geyser ? Math.min(1F, (t - GRIND) / 8F) : 0F;
+        for (int i = 0; i < DROPS; i++) {
+            double ph = (i * 0.6180339887) % 1.0;
+            double j1 = (i * 0.5698403) % 1.0, j2 = (i * 0.3247179) % 1.0, j3 = (i * 0.8191725) % 1.0;
+            double a0 = ((i * 0.7548776662) % 1.0) * Math.PI * 2;
+            double x, y, z, u;
+            if (!geyser) {
+                u = (ph + t / 30.0) % 1.0;                                           // 0 at the rim of the pool, 1 at its drain
+                double r = top * (1.0 - 0.8 * u) * (0.85 + 0.3 * j1);
+                double a = a0 - u * 7 + t * 0.55;
+                x = Math.cos(a) * r; z = Math.sin(a) * r; y = (1.0 - u) * h * 0.22 * (0.8 + 0.4 * j2) - 0.1;
+            } else {
+                u = (ph + t / 16.0) % 1.0;                                           // 0 at the foot, 1 at the crown
+                double hh = h * Math.min(1.0, u * 1.4 * (0.4 + 0.6 * rise) + 0.0) * (0.6 + 0.4 * rise);
+                double r = top * (0.28 + 0.2 * j1) * (u < 0.8 ? 1 : 1 + (u - 0.8) * 5 * j2) * (0.5 + 0.5 * rise);
+                double a = a0 + t * 0.9;
+                x = Math.cos(a) * r; z = Math.sin(a) * r; y = hh * (0.5 + 0.5 * j2);
+            }
+            double size = 0.7 + 0.8 * j3 * j3;
+            double w = top * 0.11 * size, hh2 = top * 0.2 * size;
+            double dx = cam.x - x, dz = cam.z - z, len = Math.sqrt(dx * dx + dz * dz);
+            if (len < 1e-6) continue;
+            double rx = -dz / len * w * 0.5, rz = dx / len * w * 0.5;
+            int row = ((int) (t / 2) + i) % 4, col = u < 0.3 ? 0 : u < 0.7 ? 1 : 2;
+            float u0 = col / 3F, u1 = (col + 1) / 3F, v0 = row / 4F, v1 = (row + 1) / 4F;
+            KDraw.quad(vc, p, new Vec3(x - rx, y + hh2, z - rz), new Vec3(x - rx, y, z - rz), new Vec3(x + rx, y, z + rz), new Vec3(x + rx, y + hh2, z + rz), u0, v0, u1, v1, WHITE);
+        }
+    }
 }
