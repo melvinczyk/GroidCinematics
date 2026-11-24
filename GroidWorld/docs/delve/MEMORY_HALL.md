@@ -290,12 +290,13 @@ Four of the script-built arenas rebuilt by hand as boss arenas (a bounded stage,
 each with its own build script in `tools/hand_builds/memory_*.py` (rerun it to rebuild the .nbt exactly) and the shared parts in
 `tools/hand_builds/arena_kit.py`:
 - **Marble Guardian**: the Sculptors' Court (`marble_forge`, 61x40x61): an octagonal quarry court, a seated colossus half cut from the rock, the guardian's dais and obelisks, strata in the faces, a seep, a camp, a crater, a fallen pier.
-- **The Deep Mother**: the Drowned Cloister (`drowned_sanctum`, 67x40x67), **flooded to its lid**: the fight is under water. A conduit over the cistern in a 16-block frame gives Conduit Power (water breathing) to everyone within 32 and never strikes (that needs 42). `Hall.floor` now counts water as room to stand in.
+- **The Deep Mother**: the Drowned Cloister (`drowned_sanctum`, 67x34x67), **flooded to its lid**: the fight is under water over one flat floor (a first version's cistern caught her in its bottom; gone). Three conduits on the standing columns (about 20 frame blocks each) give Conduit Power (water breathing) within 32 and never strike (that needs 42). `Hall.floor` now counts water as room to stand in.
 - **Ice Colossus**: the Frozen Tarn (`glacier_cathedral`, 55x44x91): a deepslate hall taken by a glacier, the ice throne between two frozen falls, frozen guards, a sunken banquet table.
 - **Tide Sourcer (Abyssal Corrupter)**: the Sculk Hollow (`reliquary`, 71x40x71): the boss is deep dark, not sea. A domed cavern under an ancient city, a sculk wound with shriekers that cannot summon, the city's reinforced-deepslate frame on a dais, a broken city room in the east.
 
 Rules these brought (owner, the same day):
 - **Isolated**: `arena_kit.contain` turns every empty cell outside the fighting floor into invisible barrier up to a lid, and `portcullis` lets the gate down. The Hall's box seal is only the backstop.
+- **No boss is trapped**: `support.py <nbt> --boss x,z` checks that the boss's spawn is open 4 across and 8 up (the Deep Mother was caged by a conduit, then caught in a cistern; the Marble Guardian was boxed between the colossus's shins: its spawn moved onto the ring). The Marble Guardian never walks (movement speed 0 in its own code): that is the mob, not the arena.
 - **Nothing floats, nothing falls**: `python tools/hand_builds/support.py <nbt>` must print ok (islands, props over air, lanterns hanging from a horizontal chain, banners and ladders on nothing, candles on stairs).
 - **Stairs face their tall back**: a step's `facing` points up the climb (into the dais); a cornice or arch stair's back is against the wall or jamb it hangs from.
 - `datareload` does not refresh a structure the server already loaded, and the dev client reads resources as they were at launch: restart to test an arena change.

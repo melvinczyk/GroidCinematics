@@ -1,53 +1,45 @@
 """The Deep Mother's memory arena (memory/arena/drowned_sanctum), built by hand (docs/delve/ROOM_AUDIT.md method, docs/delve/MEMORY_HALL.md).
-Story: the Drowned Cloister. A sea-temple's court built round a cistern where the tide was let in to keep her. The cistern is twenty-one
-across and fourteen deep, sea lanterns on its floor so she is seen rising; six great columns stood round its lip and three are gnawed
-down to stumps. The court is paved in tide rings (dark bands with lights where the spokes cross them) and walled with prismarine piers,
-a light set in each; between them the bays are blind arches, and in two the sea came in and left its kelp and sponges. At the north
-the apse: a raised half-round stage under a great carved scallop shell, two robed figures at its ends, the bell fallen from its cote
-on the steps. The way in is the great gate in the south. Open sky (the Hall seals the box).
+Story: the Drowned Cloister. A sea-temple's court that the sea took whole: the fight is fought under water, from the floor to the lid.
+The court is one flat floor paved in tide rings with lit spokes; a rose of sea lanterns at its middle in a kelp forest. Six great columns
+stood round it and three are gnawed down to stumps; the three that stand carry the conduits that let a diver breathe. The walls are
+prismarine piers with blind arches between; coral gardens and seagrass meadows grow on the paving. At the north the apse: a raised
+half-round stage under a great carved scallop shell, two robed figures at its ends, the bell fallen on the steps. The way in is the gate
+in the south, let down. (2026-11-24: the first version had a cistern fourteen deep at its middle; the Deep Mother was caught in its
+bottom, so it is gone.)
 Run from GroidWorld/: python tools/hand_builds/memory_drowned_cloister.py <blank 67x40x67 .nbt> <out.nbt>"""
 import sys, os, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import hand_room as H, arena_kit as K
 E = H.Ed(sys.argv[1]); s = E.s; g = E.g; R = E.R
 R.b.clear(); R.nbt.clear()
-N = 67; C = 33; F = 16                      # F: the court's surface block; the player stands at F + 1
+N = 67; C = 33; F = 2                       # F: the court's surface block; the player stands at F + 1
 P = dict(wall="prismarine_bricks", pier="dark_prismarine", base="dark_prismarine", cap="prismarine_bricks", light="sea_lantern",
          trim="dark_prismarine_stairs", slab="dark_prismarine_slab")
 PB = "prismarine_bricks"; DP = "dark_prismarine"; PR = "prismarine"; SL = "sea_lantern"; W = "water[level=0]"
-POOL = 10.6; WALL_IN = 28; WALL_H = 14
+WALL_IN = 28; WALL_H = 14
 
 def inner(x, z): return max(abs(x - C), abs(z - C)) <= WALL_IN
 def wallc(x, z): return WALL_IN < max(abs(x - C), abs(z - C)) <= WALL_IN + 3
 
-# --- the cistern ---------------------------------------------------------------------------------------------------------
+# --- the court: one flat floor, the whole of it open water above (owner, 2026-11-24: no cistern; she was caught in its bottom) --------
 for x in range(N):
     for z in range(N):
+        if not inner(x, z): continue
         r = math.hypot(x - C, z - C)
-        if r <= POOL:
-            s(x, 0, z, PB); s(x, 1, z, PB)
-            for y in range(2, F): s(x, y, z, W)
-        elif r <= POOL + 2.2:
-            for y in range(0, F): s(x, y, z, PB if y % 5 else DP)
-K.ring(s, C, C, 4.6, 5.4, 1, SL); K.ring(s, C, C, 0, 1.5, 1, DP); s(C, 1, C, SL)
-for (x, z, h) in ((28, 31, 9), (29, 36, 6), (37, 29, 11), (38, 35, 7), (35, 39, 5), (27, 34, 4), (31, 27, 8), (40, 32, 10), (33, 25, 6)):
-    for y in range(2, 1 + h): s(x, y, z, "kelp_plant")
-    s(x, 1 + h, z, "kelp[age=20]")
-for (x, z) in ((32, 38), (39, 32), (26, 32)): s(x, 2, z, "sea_pickle[pickles=3,waterlogged=true]")
-
-# --- the court: paving in tide rings --------------------------------------------------------------------------------------
-for x in range(N):
-    for z in range(N):
-        r = math.hypot(x - C, z - C)
-        if r <= POOL + 2.2 or not inner(x, z): continue
-        for y in range(0, F): s(x, y, z, PB)          # solid ground under the shore: the Hall finds the floor from the bottom up
-        s(x, F, z, DP if 15 <= r <= 16.4 or 21.6 <= r <= 23 else PR if r < 23 else PB)   # two clean tide rings
-K.ring(s, C, C, POOL + 0.1, POOL + 1.2, F, K.slab(P))                             # the lip
+        s(x, 0, z, PB); s(x, 1, z, PB)
+        s(x, F, z, DP if 15 <= r <= 16.4 or 21.6 <= r <= 23 or 9.5 <= r <= 10.5 else PR if r < 23 else PB)   # tide rings
+K.ring(s, C, C, 4.6, 5.4, F, SL); K.ring(s, C, C, 0, 1.5, F, DP); s(C, F, C, SL)    # the rose where the cistern was
 for k in range(8):                                                                # spokes, lit where they cross the rings
     a = k * math.pi / 4 + math.pi / 8
-    for t in range(13, 27):
+    for t in range(6, 27):
         s(round(C + t * math.cos(a)), F, round(C + t * math.sin(a)), PB)
-    for t in (16, 22):
+    for t in (10, 16, 22):
         s(round(C + t * math.cos(a)), F, round(C + t * math.sin(a)), SL)
+# a kelp forest round the rose, each stalk by hand (x, z, height): tall enough to sway over her, never in a solid clump
+for (x, z, h) in ((28, 31, 14), (29, 36, 9), (37, 29, 17), (38, 35, 11), (35, 39, 8), (27, 34, 6), (31, 27, 12), (40, 32, 15), (33, 25, 9),
+                  (26, 28, 7), (41, 38, 10), (24, 37, 12), (36, 42, 6)):
+    for y in range(F + 1, F + h): s(x, y, z, "kelp_plant")
+    s(x, F + h, z, "kelp[age=20]")
+for (x, z) in ((32, 38), (39, 32), (26, 32), (30, 29)): s(x, F + 1, z, "sea_pickle[pickles=3,waterlogged=true]")
 
 # --- the six great columns ----------------------------------------------------------------------------------------------
 for k in range(6):
@@ -135,7 +127,7 @@ for z in range(62, 67):
     for x in range(C - 3, C + 4): s(x, F, z, DP); s(x, F - 1, z, PB)
 
 # === under water (owner, 2026-11-24: the Deep Mother's fight is fought wholly under water) =====================================
-LID = 38
+LID = F + 28
 def is_air(x, y, z): return (x, y, z) not in R.b or g(x, y, z) == "air"
 
 # --- coral gardens on the shore, each bed by hand: (x0, z0, rows); B/T/F/P/H = brain, tube, fire, bubble, horn block; b/t/f/p/h = fan --
@@ -167,19 +159,25 @@ for (x, z, h) in ((6, 12, 12), (7, 20, 15), (6, 41, 10), (60, 15, 14), (60, 50, 
     for y in range(F + 1, F + h): s(x, y, z, "kelp_plant")
     s(x, F + h, z, "kelp[age=24]")
 
-# --- the conduit: hung over the cistern in a ring of prismarine on four dark posts from the cistern floor. A frame of sixteen
-#     (the 5 x 5 ring in its own plane) wakes it: water breathing for everyone within 32, too small to strike at anything --------
-CY = F + 6
-for dx in range(-2, 3):
-    for dz in range(-2, 3):
-        if abs(dx) == 2 or abs(dz) == 2: s(C + dx, CY, C + dz, PR)
-for (dx, dz) in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
-    for y in range(2, CY): s(C + dx, y, C + dz, DP)
-s(C, CY, C, "conduit[waterlogged=true]")
-for dx in (-1, 0, 1):
-    for dy in (-1, 0, 1):
+# --- the conduits: one on each of the three standing columns, clear of her (a conduit hung over the middle caged her in). Each
+#     sits in its own frame of prismarine on a widened cap: about twenty frame blocks, water breathing for everyone within 32, too
+#     few to strike at anything (that takes 42) ------------------------------------------------------------------------------------
+for k in (0, 2, 4):
+    a = k * math.pi / 3 + math.pi / 6
+    px, pz = round(C + 15.5 * math.cos(a)), round(C + 15.5 * math.sin(a))
+    CY = F + 16
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            s(px + dx, F + 14, pz + dz, DP)                                    # the widened cap
+            if abs(dx) == 2 or abs(dz) == 2:
+                s(px + dx, F + 15, pz + dz, PB); s(px + dx, CY, pz + dz, PR)   # the frame's two courses
+            else:
+                s(px + dx, F + 15, pz + dz, "water[level=0]")
+    s(px, CY, pz, "conduit[waterlogged=true]")
+    for dx in (-1, 0, 1):
         for dz in (-1, 0, 1):
-            if (dx, dy, dz) != (0, 0, 0) and is_air(C + dx, CY + dy, C + dz): s(C + dx, CY + dy, C + dz, "water[level=0]")
+            if (dx, dz) != (0, 0): s(px + dx, CY, pz + dz, "water[level=0]")
+            s(px + dx, CY + 1, pz + dz, "water[level=0]")
 
 # --- flood: every open cell of the court up to the lid is sea; every prop that can hold water does -------------------------------
 for x in range(N):

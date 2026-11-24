@@ -78,6 +78,18 @@ def check(E):
     return out
 
 
+def clearance(E, x, z, r=4, h=8):
+    """The owner: bosses kept getting trapped. From the floor the Hall would stand a boss on at (x, z) (the lowest solid block with
+    two open cells over it), every cell within `r` across and `h` up must be open (air or water). Returns the blocked cells."""
+    open_ = lambda p: p not in E.R.b or (name(E, p) in ("air", "cave_air", "water", "seagrass", "kelp", "kelp_plant", "snow", "sculk_vein") or any(k in name(E, p) for k in ("candle", "skull", "carpet", "coral_fan")))
+    y0 = None
+    for y in range(E.R.sy - 2):
+        if solid(E, (x, y, z)) and open_((x, y + 1, z)) and open_((x, y + 2, z)): y0 = y + 1; break
+    if y0 is None: return [(x, -1, z)]
+    return [(x + dx, y, z + dz) for dx in range(-r, r + 1) for dz in range(-r, r + 1) if dx * dx + dz * dz <= r * r
+            for y in range(y0, y0 + h) if not open_((x + dx, y, z + dz))]
+
+
 def settle(E, only=None):
     """Drop props straight down onto the first solid cell below (only those in `only` if given). Returns the moves made."""
     moves = []
@@ -97,8 +109,15 @@ def settle(E, only=None):
 
 if __name__ == "__main__":
     bad_any = False
-    for f in sys.argv[1:]:
+    args = sys.argv[1:]
+    boss = None
+    if "--boss" in args:
+        i = args.index("--boss"); boss = tuple(int(v) for v in args[i + 1].split(",")); del args[i:i + 2]
+    for f in args:
         E = H.Ed(f); r = check(E)
+        if boss:
+            blk = clearance(E, *boss)
+            if blk: r["boss spawn not clear (radius 4, 8 up)"] = blk
         print("==", os.path.basename(f), "ok" if not r else "")
         for k, v in r.items():
             bad_any = True

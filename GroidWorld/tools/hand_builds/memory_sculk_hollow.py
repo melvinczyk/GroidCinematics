@@ -61,7 +61,7 @@ for line in TONGUES:
                 if abs(dx) + abs(dz) == w + 1 and inner(p[0], p[2]) and g(*p) in ("deepslate_tiles", "polished_deepslate") and is_air(p[0], 2, p[2]):
                     s(p[0], 2, p[2], "sculk_vein[down=true,east=false,north=false,south=false,up=false,waterlogged=false,west=false]")
 for (x, z) in ((35, 30), (40, 37), (30, 38)): s(x, 2, z, SHR)
-for (x, z) in ((44, 33), (23, 44), (37, 21), (20, 30)): s(x, 2, z, SENS)
+for (x, z) in ((44, 33), (23, 44), (40, 19), (20, 30)): s(x, 2, z, SENS)
 
 # --- ten columns of the city holding the dome; soul lanterns between them on long chains -------------------------------------
 COLS = []
