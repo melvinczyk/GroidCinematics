@@ -7412,7 +7412,7 @@
 1	The way is forming...
 1	The way is open. Right-click the altar again to take the orb back.
 2	The way to 
-1	The way would not form. Your orb is kept.
+2	The way would not form. Your orb is kept.
 1	The way would not open. Your orb is kept.
 1	The weight of their blows; everything they do is scaled by it over the default.
 1	The whole Nether just shook! That's not Ignis, the Sanctums still hold him. I think the Enforcer's last word got somewhere: 'tell the King the gate held.'
@@ -8652,8 +8652,9 @@
 1	[hall] the Exo assembly pieces are missing
 1	[hall] the Memory Hall (v{}) is placed at {}
 1	[hall] the structure memory/hall is missing
-1	[hall] {} could not be summoned; the orb is given back
+2	[hall] {} could not be summoned; the orb is given back
 1	[hall] {} has no arena yet: fought on the plain {}
+1	[hall] {} is gone from its arena; the orb is given back
 1	[hall] {}'s arena {} could not be placed
 1	[hall] {}'s arena: box {}, centre {} (marked {}), start {}
 1	[heard] '%s' as %s %s (%s) regard %.1f
