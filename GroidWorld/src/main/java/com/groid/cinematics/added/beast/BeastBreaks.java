@@ -96,6 +96,35 @@ public final class BeastBreaks {
         };
     }
 
+    /** A calamity's blows do not name a move, so a break cuts them as a whole: each broken part takes a share off (arms most, then the head, legs, body, tail, wings). */
+    static float blended(Mob mob) {
+        BeastParts bp = BeastParts.get(mob);
+        if (bp == null) return 1F;
+        float f = 1F;
+        for (int i = 0; i < bp.size(); i++) {
+            BeastParts.Spec sp = bp.spec(i);
+            if (!bp.broken(sp)) continue;
+            f *= switch (Hunt.kind(sp.name())) {
+                case LEG_FORE -> 0.85F;
+                case HEAD -> 0.85F;
+                case LEG_HIND -> 0.9F;
+                case BODY -> 0.92F;
+                case TAIL, WING -> 0.95F;
+            };
+        }
+        return Math.max(0.5F, f);
+    }
+
+    /** A calamity (light Hunt) hurting something: its broken parts weaken the blow. */
+    public static void hurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        if (!(e.getSource().getEntity() instanceof com.groid.cinematics.added.kotm.KotmBeast kb) || kb.level().isClientSide()) return;
+        float f = blended(kb);
+        if (f < 1F) {
+            if (BeastKit.LOG) org.apache.logging.log4j.LogManager.getLogger("beastkit").info("[beastkit]   breaks cut {} blow to x{}", kb.getType().getDescriptionId(), f);
+            e.setAmount(e.getAmount() * f);
+        }
+    }
+
     /** Server, each tick of a Hunt beast: its slowing, its sight, a head-broken beast's grudge. */
     static void tick(ServerLevel level, Mob mob, BeastParts bp) {
         if (bp == null) return;
