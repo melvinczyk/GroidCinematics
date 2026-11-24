@@ -1,4 +1,4 @@
-# The Memory Hall smith and Ashes (owner, 2026-11-24; built 0.356.0)
+# The Memory Hall smith and Ashes (owner, 2026-11-24; built 0.357.0)
 
 Why: memory bosses paid socket items on the first win only, so a player would beat a few and never return. Now every win pays **Ashes**, spent at the Hall's smith.
 
