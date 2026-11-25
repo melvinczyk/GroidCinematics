@@ -40,5 +40,16 @@ The second tab is **Sockets** (`SmithScreen`, `SmithShop.sockets`): raise one ti
   Artifact+ pieces listed with their real sockets, the Rare one left out, the caps on the ladder, an Artifact socket raised Common to Uncommon (`[0,0,0,4]` to
   `[1,0,0,4]`, 60 Ashes). Loot can roll a socket above its rarity's cap (that Mythic socket); the smith leaves it as it is and never raises it.
 
+## 0.378.0: boss shelves, Raise All
+- **Wares are shelves** (`SmithScreen.wares`): the smith's own stock ("Forge") and then one shelf per beaten Hall boss, down the left (scrolls); the chosen shelf's wares two
+  across on the right (scrolls). Long names wrap to two lines.
+- **Boss wares, Dark Souls style:** a boss's first win opens its shelf (`shop.json` `boss_wares`): its own gear where the mod has it (Farron Greatsword, Firelink
+  Greatsword and the miracles, Dark Moon Greatsword, Minotaur Hide), else pack pieces of its kind (Simply Swords, Cataclysm, Aquamirae, EEEAB's, Twilight). The last
+  ware of each shelf waits for an **Ascended** win: shown dark with a lock, refused by the server until then. Prices by the boss's orb (`boss_ware_prices`): Artifact
+  150/300, Heirloom 300/600, Esoteric 600/1200. Plus its trophy and gilded trophy as before. A ware of a mod not installed is left out.
+- **Raise All** (Sockets tab, over Raise): every socket below the piece's cap up one tier for the sum of their prices, all or nothing (`SmithShop.raiseAll`, pick
+  index `-1000 - offer`); every socket bursts at once. The anvil is the real anvil block now.
+- Dev: `/groid memory smith win` (every Hall boss beaten once), `win asc` (Ascended). Checked on a real Esoteric sword (5 sockets [0,2,5,3,1] -> [1,3,5,4,2], 900 Ashes).
+
 ## Open (placeholders)
-Every number above and the prices; the boss's own loot in the shop (only its trophy now); the Ashes icon (Supplementaries ash, else the phoenix-ash rune).
+Every number above and the prices; which pack pieces stand on each boss's shelf; the Ashes icon (Supplementaries ash, else the phoenix-ash rune).

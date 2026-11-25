@@ -150,7 +150,7 @@ dependencies {
     if (project.hasProperty('apoth')) {
         runtimeOnly fg.deobf("local:Apotheosis:1.20.1-7.4.8")
         runtimeOnly fg.deobf("local:apotheotic_additions:2.2.2")
-        runtimeOnly fg.deobf("local:fallen_lib_core:1.4.6")
+        // fallen_lib's core (a launcher service and a mod in one jar) goes in run/mods, not here: on the classpath it loads twice and the launch dies
         runtimeOnly fg.deobf("local:fallen_lib_runtime:1.4.6")
         runtimeOnly fg.deobf("local:fallen_gems_affixes:groid")   // the Fallen fork (FallenGemsAffixes-Groid, 2.1.4), built and copied in by hand
     }
@@ -163,7 +163,7 @@ dependencies {
     runtimeOnly fg.deobf("local:Placebo:1.20.1-8.6.3")
     runtimeOnly fg.deobf("local:AttributeFix-Forge:1.20.1-21.0.5")
     // Passive Skill Tree (and its library), for the delve's skill hold test (-Pautoshot=delveskills): only when their jars are in libs/
-    devOnly('PassiveSkillTree', '1.20.1-BETA-0.6.13a-mergefix-groid2')
+    if (!project.hasProperty('apoth')) devOnly('PassiveSkillTree', '1.20.1-BETA-0.6.13a-mergefix-groid2')   // built against Apotheosis 7.3.5: it fails to load beside 7.4.8
     devOnly('ItemProductionLib', '1.20.1-1.0.2b-all')
     runtimeOnly fg.deobf("local:Jadens-Nether-Expansion:${netherexp_version}")
     runtimeOnly fg.deobf("local:ElysiumAPI-1.20.1:${elysium_version}")

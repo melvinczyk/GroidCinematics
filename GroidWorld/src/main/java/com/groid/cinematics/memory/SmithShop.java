@@ -54,12 +54,22 @@ public final class SmithShop {
     /** Socket work: a piece the player carries, the socket on it ({@code socket}) and the tier it stands at ({@code from}); the next tier is the offer. */
     public record Sock(ItemStack item, int slot, int socket, int from) {}
 
-    /** A ware ({@code sock} null) or one socket raised a tier ({@code sock}); {@code locked} while too few bosses are beaten. */
-    public record Offer(ItemStack item, int price, Sock sock, boolean locked) {
-        Offer(ItemStack item, int price) {
-            this(item, price, null, false);
+    /**
+     * A ware ({@code sock} null) or one socket raised a tier ({@code sock}); {@code locked} while too few bosses are beaten (a socket) or the boss is not yet beaten
+     * Ascended (a ware). {@code group} is the shelf a ware stands on: "Forge", "Trophies", or the boss whose ware it is.
+     */
+    public record Offer(ItemStack item, int price, Sock sock, boolean locked, String group) {
+        Offer(ItemStack item, int price, String group) {
+            this(item, price, null, false, group);
         }
     }
+
+    /** A boss's ware in shop.json {@code boss_wares}: the item, and whether it waits for an Ascended win. */
+    private record BossWare(ResourceLocation item, int count, boolean ascended) {}
+
+    private static final Map<ResourceLocation, List<BossWare>> BOSS_WARES = new HashMap<>();
+    /** Ashes for a boss's ware by its orb (artifact, heirloom, esoteric): {plain, Ascended}; shop.json {@code boss_ware_prices}. */
+    private static final Map<String, int[]> BOSS_PRICE = new HashMap<>(Map.of("artifact", new int[]{150, 300}, "heirloom", new int[]{300, 600}, "esoteric", new int[]{600, 1200}));
 
     /** The tabs of the screen: 0 the wares, 1 the sockets. */
     private record Open(int id, int tab, List<Offer> offers) {}
@@ -104,33 +114,55 @@ public final class SmithShop {
                 JsonObject j = e.getAsJsonObject();
                 ResourceLocation id = new ResourceLocation(j.get("item").getAsString());
                 if (!ForgeRegistries.ITEMS.containsKey(id)) continue;
-                fixed.add(new Offer(new ItemStack(ForgeRegistries.ITEMS.getValue(id), j.has("count") ? j.get("count").getAsInt() : 1), j.get("price").getAsInt()));
+                fixed.add(new Offer(new ItemStack(ForgeRegistries.ITEMS.getValue(id), j.has("count") ? j.get("count").getAsInt() : 1), j.get("price").getAsInt(), "Forge"));
             }
+            if (o.has("boss_ware_prices"))
+                for (var e : o.getAsJsonObject("boss_ware_prices").entrySet()) {
+                    var a = e.getValue().getAsJsonArray();
+                    BOSS_PRICE.put(e.getKey(), new int[]{a.get(0).getAsInt(), a.get(1).getAsInt()});
+                }
+            if (o.has("boss_wares"))
+                for (var e : o.getAsJsonObject("boss_wares").entrySet()) {
+                    List<BossWare> l = new ArrayList<>();
+                    for (JsonElement w : e.getValue().getAsJsonArray()) {
+                        JsonObject j = w.getAsJsonObject();
+                        ResourceLocation id = new ResourceLocation(j.get("item").getAsString());
+                        if (ForgeRegistries.ITEMS.containsKey(id))                              // a ware of a mod not installed is left out
+                            l.add(new BossWare(id, j.has("count") ? j.get("count").getAsInt() : 1, j.has("ascended") && j.get("ascended").getAsBoolean()));
+                    }
+                    BOSS_WARES.put(new ResourceLocation(e.getKey()), l);
+                }
         } catch (Exception ex) {
             GroidCinematics.LOG.error("[smith] cannot read shop.json", ex);
         }
         return fixed;
     }
 
-    /** What {@code p} may buy now: the fixed stock, then a trophy for each Hall boss beaten (gilded once beaten Ascended). */
+    /**
+     * What {@code p} may buy now, shelf by shelf: the fixed stock ("Forge"), then for each Hall boss beaten (as the souls of a beaten lord buy his arms) its own shelf:
+     * its wares from shop.json {@code boss_wares} (the Ascended ones shown locked until it is beaten Ascended), its trophy, and the gilded trophy once beaten Ascended.
+     */
     static List<Offer> offers(ServerPlayer p) {
         List<Offer> out = new ArrayList<>(fixed());
         for (Hall.Shrine s : Hall.shrines()) {
             if (s.boss() == null || Hall.Records.of(p.server, p.getUUID(), s.boss()).wins == 0) continue;
+            boolean asc = Hall.Records.of(p.server, p.getUUID(), Hall.ascended(s.boss())).wins > 0;
+            int[] price = BOSS_PRICE.getOrDefault(s.orb().name().toLowerCase(java.util.Locale.ROOT), new int[]{150, 300});
+            for (BossWare w : BOSS_WARES.getOrDefault(s.boss(), List.of()))
+                out.add(new Offer(new ItemStack(ForgeRegistries.ITEMS.getValue(w.item()), w.count()), w.ascended() ? price[1] : price[0], null, w.ascended() && !asc, s.name()));
             var row = com.groid.cinematics.trophy.Trophies.of(s.boss());
-            if (row == null) continue;
-            ItemStack head = row.stack(null);
+            ItemStack head = row == null ? ItemStack.EMPTY : row.stack(null);
             if (head.isEmpty()) continue;
-            out.add(new Offer(head, TROPHY_PRICE));
-            if (Hall.Records.of(p.server, p.getUUID(), Hall.ascended(s.boss())).wins > 0) {
+            out.add(new Offer(head, TROPHY_PRICE, s.name()));
+            if (asc) {
                 ItemStack gilded = head.copy();
                 ListTag ench = new ListTag();
                 ench.add(new CompoundTag());
                 gilded.getOrCreateTag().put("Enchantments", ench);
-                out.add(new Offer(gilded, GILDED_PRICE));
+                out.add(new Offer(gilded, GILDED_PRICE, s.name()));
             }
         }
-        return out.size() > 40 ? out.subList(0, 40) : out;
+        return out.size() > 200 ? out.subList(0, 200) : out;
     }
 
     /** Bosses of the Hall this player has beaten, and how many there are. */
@@ -165,7 +197,7 @@ public final class SmithShop {
             if (cap < 0) continue;                                                                // below Artifact: no socket of it may be raised
             for (int k = 0; k < t.length && out.size() < 30; k++)
                 if (t[k] >= 0)
-                    out.add(new Offer(s.copy(), t[k] < cap ? SOCKET_PRICE[t[k] + 1] : 0, new Sock(s.copy(), slot, k, t[k]), locked));
+                    out.add(new Offer(s.copy(), t[k] < cap ? SOCKET_PRICE[t[k] + 1] : 0, new Sock(s.copy(), slot, k, t[k]), locked, ""));
         }
         return out;
     }
@@ -207,7 +239,7 @@ public final class SmithShop {
             } else if (o.sock() == null) {
                 int color = s.getRarity().color.getColor() == null ? 0xE0E0E0 : s.getRarity().color.getColor();
                 String name = (s.getCount() > 1 ? s.getCount() + " " : "") + s.getHoverName().getString();
-                cards.add(new CineNetwork.PickCard("shop", s, name, color, o.price(), "", "", List.of(), ""));
+                cards.add(new CineNetwork.PickCard("shop", s, name, color, o.price(), o.group(), o.locked() ? "Ascended" : "", List.of(), ""));
             }
         }
         if (cards.isEmpty())                                                                      // an empty tab still draws: one tile that cannot be bought
@@ -228,10 +260,18 @@ public final class SmithShop {
         if (o != null) choose(p, o.id(), index);
     }
 
-    /** The player's answer from the screen: a tile's index buys it or raises its socket; -100 and -101 are the tabs; -1 closes. */
+    /** The player's answer from the screen: a tile's index buys it or raises its socket; -100 and -101 are the tabs; -1 closes; {@code -1000 - i} raises every socket of offer i's piece. */
     public static void choose(ServerPlayer p, int id, int index) {
         Open o = OPEN.get(p.getUUID());
         if (o == null || o.id() != id) return;
+        if (index <= -1000) {
+            int i = -1000 - index;
+            if (i < o.offers().size() && o.offers().get(i).sock() != null) {
+                raiseAll(p, o.offers().get(i));
+                open(p, 1, o.offers().get(i).sock().slot());
+            } else open(p, o.tab());
+            return;
+        }
         if (index <= -100) {
             open(p, Math.max(0, Math.min(1, -100 - index)));
             return;
@@ -243,6 +283,7 @@ public final class SmithShop {
         if (index < o.offers().size()) {
             Offer f = o.offers().get(index);
             if (f.sock() != null) raise(p, f);
+            else if (f.locked()) p.displayClientMessage(Component.literal("Beat it Ascended first").withStyle(ChatFormatting.RED), true);
             else buy(p, f);
             open(p, o.tab(), f.sock() != null ? f.sock().slot() : -1);
             return;
@@ -268,6 +309,36 @@ public final class SmithShop {
         t[k.socket()]++;
         s.getOrCreateTagElement("affix_data").putIntArray(TIERS, t);
         p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_WORK_ARMORER, SoundSource.NEUTRAL, 1f, 1f);
+    }
+
+    /** Ashes to lift every socket of {@code s} below its rarity's cap one tier; 0 when none can rise. */
+    public static int raiseAllPrice(ItemStack s) {
+        int cap = cap(s), sum = 0;
+        for (int t : tiers(s)) if (t >= 0 && t < cap) sum += SOCKET_PRICE[t + 1];
+        return sum;
+    }
+
+    /** Every socket of the piece one tier up at once, for the sum of their prices; all or nothing. */
+    static void raiseAll(ServerPlayer p, Offer o) {
+        Sock k = o.sock();
+        ItemStack s = p.getInventory().getItem(k.slot());
+        if (!ItemStack.matches(s, k.item())) return;
+        int[] t = tiers(s);
+        int cap = cap(s), price = raiseAllPrice(s);
+        if (price <= 0) return;
+        if (beaten(p)[0] < SOCKET_UNLOCK) {
+            p.displayClientMessage(Component.literal("Locked").withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        if (!Ashes.spend(p.server, p.getUUID(), price)) {
+            p.displayClientMessage(Component.literal("Not enough Ashes").withStyle(ChatFormatting.RED), true);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.NEUTRAL, 0.8f, 1f);
+            return;
+        }
+        for (int i = 0; i < t.length; i++) if (t[i] >= 0 && t[i] < cap) t[i]++;
+        s.getOrCreateTagElement("affix_data").putIntArray(TIERS, t);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_WORK_ARMORER, SoundSource.NEUTRAL, 1f, 1f);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.NEUTRAL, .6f, 1.2f);
     }
 
     static void buy(ServerPlayer p, Offer o) {
