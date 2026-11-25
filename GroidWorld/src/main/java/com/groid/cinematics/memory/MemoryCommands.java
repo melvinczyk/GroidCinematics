@@ -52,6 +52,16 @@ public final class MemoryCommands {
                             SmithShop.devPick(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"));
                             return 1;
                         })))
+                        .then(Commands.literal("win").executes(c -> {                        // dev: every Hall boss beaten once, and Ascended once with "win asc" (opens their shelves)
+                                    var pl = c.getSource().getPlayerOrException();
+                                    for (Hall.Shrine sh : Hall.shrines()) if (sh.boss() != null) Hall.devWin(pl, sh.boss());
+                                    return 1;
+                                })
+                                .then(Commands.literal("asc").executes(c -> {
+                                    var pl = c.getSource().getPlayerOrException();
+                                    for (Hall.Shrine sh : Hall.shrines()) if (sh.boss() != null) Hall.devWin(pl, Hall.ascended(sh.boss()));
+                                    return 1;
+                                })))
                         .then(Commands.literal("give").executes(c -> devSockets(c.getSource(), 4, "esoteric"))   // dev: an Esoteric chestplate with tiered sockets (four by default; give <n> [rarity])
                                 .then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 8))
                                         .executes(c -> devSockets(c.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n"), "esoteric"))

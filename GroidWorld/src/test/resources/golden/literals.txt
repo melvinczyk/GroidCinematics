@@ -1,4 +1,4 @@
-1124	
+1126	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -234,7 +234,7 @@
 1	 And 
 1	 Anything left will have gone.
 1	 Armor Multiplier
-3	 Ashes
+4	 Ashes
 1	 Attacks Per Combo
 1	 BROKEN
 1	 DAY
@@ -652,7 +652,7 @@
 1	 now (no target, or no such move: 
 1	 now): add force if that is meant
 1	 null mobs from this dimension.
-24	 of 
+25	 of 
 1	 of 36.
 2	 of 6)
 1	 of 8 still alive; resident 
@@ -735,6 +735,7 @@
 1	 rooms: 
 1	 rotated 0 0 run groid helvar opening enforcer here
 1	 rotated 180 0 run groid helvar opening paladin here
+1	 rows
 1	 run groid 
 1	 run say Test passed
 1	 run tp @p ~ -60 ~
@@ -766,6 +767,7 @@
 1	 slain 
 1	 slot
 2	 socket
+1	 sockets for 
 1	 soloed
 1	 speak yet. Beat 
 1	 speaking 
@@ -1150,7 +1152,7 @@
 1	(empty)
 1	(their own stats above it are brought down to it; 0 takes it all; leave an attribute out to leave it alone). boss_max_per_hit / boss_max_per_second: the most 
 1	(words differ)
-88	)
+89	)
 1	)  <- '
 1	) \\u2500\\u2500
 1	) and no bonus
@@ -1306,7 +1308,7 @@
 2	,limit=1] {Health:50f}
 1	,solo=true]
 1	,| and | or |&
-61	-
+62	-
 1	- 
 1	- the closed eye
 1	--:--:---
@@ -1937,7 +1939,7 @@
 1	:guardian_spark_4
 2	:infrared_ray.target_lock
 1	:textures/models/armor/
-14	;
+15	;
 7	; 
 1	; %d moves, %.1f a minute, longest wait %d ticks
 1	; epoch 
@@ -2204,6 +2206,7 @@
 1	Alive? Debatable. Present? Absolutely.
 1	All
 1	All 
+1	All +1 (
 1	All armor moves
 1	All gone. You're welcome.
 1	All quiet. Suspiciously quiet.
@@ -2336,6 +2339,7 @@
 7	ArzurosLeapTimer
 5	ArzurosLeapTimerATK
 7	ArzurosWATimer
+2	Ascended
 1	Ash everywhere, the ground trembling, red pulsing in the sky. Ignis isn't awake. It's only a sign that something down here heard the gate held. Don't panic. Panic a little.
 1	Ashwick
 1	Ask 'what enchants are on this' about what's in your hand, or 'what's my armor' for a stat.
@@ -2487,6 +2491,8 @@
 1	BeastReactDrink
 1	BeastReactTurf
 1	BeastReactWet
+1	Beat it Ascended first
+1	Beat it Ascended to buy this
 1	Beat its floor 3 boss.
 1	Beat the dungeon before it.
 1	Beds are brilliant. I never get one.
@@ -3660,6 +3666,7 @@
 2	Forced
 1	Forearm1
 2	Forearm2
+2	Forge
 9	ForgeData
 1	Forget which? I have: 
 1	Forgotten. Mostly.
@@ -5156,7 +5163,7 @@
 2	LockX
 2	LockY
 2	LockZ
-1	Locked
+2	Locked
 1	Lone Pilgrims: once Helvar is gone, a single Believer now and then walks past a player toward the nearest altar (needs Cult of Azazel).
 1	Look
 1	Look at a mob and ask 'what is that'. 'Mark that' makes it glow.
@@ -5711,7 +5718,7 @@
 1	Not an altar.
 1	Not an entity id (like mod:boss_name)
 1	Not changed: 
-2	Not enough Ashes
+3	Not enough Ashes
 1	Not even in this dimension.
 1	Not feeling it right now.
 1	Not found yet
@@ -6245,6 +6252,7 @@
 1	Rain for %s more. Fun fact: I don't get wet.
 1	Rain. The torches don't like it, and neither do I.
 1	Raise
+1	Raise every socket one tier
 1	Raise it if you have remodelled him with longer segments, lower it for a denser
 1	Rake Claw
 3	Rake Combo
@@ -6526,6 +6534,7 @@
 1	Score
 1	Scrap Tail
 3	Screenshake
+1	Scroll: 
 1	Sculk Tail
 1	Scylla
 1	Scylla is down.
@@ -7402,6 +7411,7 @@
 1	The sky goes dark with ash and the ground shakes when it's sent. The dark lifts again. It brings more hounds, and it's frenzied sooner.
 1	The sky he arrives under. THUNDER also darkens it.
 1	The sky just went dark. That's him: the Pale Rider. It's coming for you, and only you.
+1	The smith's own stock
 1	The spawner is silent.
 1	The spear Melkor drops is unbreakable; this applies to any other copy.
 1	The stair
@@ -7742,6 +7752,7 @@
 1	Warding
 1	Wardstone 
 1	Wares
+1	Wares of a beaten foe
 1	Warlike
 1	Warming. I think he's reading your name aloud.
 8	Warmup
@@ -9372,7 +9383,7 @@
 1	affected_by_global_summon_count
 1	affectsTerrain
 1	affirmative
-29	affix_data
+30	affix_data
 2	affixes
 1	afraid
 1	after a blow from nothing
@@ -10493,7 +10504,7 @@
 1	artemis.dash
 1	artemis.laser
 1	artemis.thermal_beam
-6	artifact
+7	artifact
 1	artifact_material
 1	artifacts
 1	arzu_wa_hitbox
@@ -10513,8 +10524,9 @@
 1	as
 1	as written
 3	asap
+1	asc
 1	ascend
-1	ascended
+3	ascended
 32	ash
 1	ash (the Mansion's door is open)
 1	ash over
@@ -10524,7 +10536,7 @@
 1	ash_layer
 1	ash_puff
 1	ash_rain
-8	ashes
+9	ashes
 4	ashlord
 1	asin
 2	ask
@@ -11837,6 +11849,8 @@
 1	boss_untracked
 6	boss_waiting
 6	boss_waiting_timer
+2	boss_ware_prices
+2	boss_wares
 1	boss_weapon
 1	bossbar.legendarybosses.notch.invulnerable
 9	bossbar_timer
@@ -12995,7 +13009,7 @@
 1	couldnt do (?:this|it) without you
 1	council
 1	counsel
-27	count
+29	count
 1	count as fighting, in blocks. Large by default, since he covers ground
 1	countdown
 3	counter
@@ -14939,7 +14953,7 @@
 1	escalation, so the tiers below still advance.
 2	escort
 1	escourt
-7	esoteric
+8	esoteric
 1	esoteric_material
 1	etch
 2	eternal_flame
@@ -17949,7 +17963,7 @@
 1	heh
 1	hehe
 9	height
-5	heirloom
+6	heirloom
 1	heirloom_material
 1	hel
 3	held
@@ -18911,7 +18925,7 @@
 1	it up
 1	it walks (moved 
 1	it won't come off until you die.
-51	item
+52	item
 1	item info
 2	item replace entity @s armor.chest with minecraft:diamond_chestplate
 1	item replace entity @s armor.chest with minecraft:diamond_chestplate{affix_data:{gems:[{id:\\"minecraft:emerald\\",Count:1b,tag:{affix_data:{rarity:\\"apotheosis:epic\\"}}},{id:\\"minecraft:amethyst_shard\\",Count:1b}]}}
@@ -20273,7 +20287,7 @@
 5	locate
 1	location
 1	locatorentity
-4	lock
+5	lock
 2	lockHead
 5	lockOffsetX
 5	lockOffsetZ
@@ -28995,7 +29009,7 @@
 1	will it rain
 1	wilt
 1	wimp
-5	win
+6	win
 1	win-x64
 1	win32-x86-64
 7	wind

@@ -35,14 +35,16 @@ public class SmithScreen extends Screen {
     private static final int BAD = 0xE06F5F;
     private static final int W = 352, SHOP_H = 248, RACK = 4;
     /** What the player last chose here, kept across the reopen that follows every purchase. */
-    private static int lastCard = -1, lastSock = -1;
+    private static int lastCard = -1, lastSock = -1, lastShelfTop, lastGridTop;
+    private static String lastShelf = "";
 
     private final CineNetwork.OpenPick m;
     private final int tab;
     private final List<Hit> hits = new ArrayList<>();
     private final long opened = Util.getMillis();
     private float k = 1, X, Y, H, mx = -1, my = -1;
-    private int sel, sock = -1, rackTop;
+    private int sel, sock = -1, rackTop, shelfTop = lastShelfTop, gridTop;
+    private String shelf = lastShelf;
     private boolean done;
     private List<Component> tip;
 
@@ -67,7 +69,14 @@ public class SmithScreen extends Screen {
     @Override
     protected void init() {
         int n = m.cards().size();
-        H = empty() ? 80 : tab == 1 ? SHOP_H : 34 + ((n + 2) / 3) * 44 + 8;
+        H = empty() ? 80 : SHOP_H;
+        if (tab == 0) {
+            List<String> sh = shelves();
+            if (!sh.contains(shelf)) {
+                shelf = sh.isEmpty() ? "" : sh.get(0);
+                shelfTop = 0;
+            } else gridTop = lastGridTop;
+        }
         k = Math.min(1, Math.min(width / (W + 8f), height / (H + 8f)));
         X = (width / k - W) / 2;
         Y = (height / k - H) / 2;
@@ -97,7 +106,12 @@ public class SmithScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double d) {
-        if (tab == 1 && m.cards().size() > RACK) rackTop = Math.max(0, Math.min(m.cards().size() - RACK, rackTop - (int) Math.signum(d)));
+        int dir = (int) Math.signum(d);
+        if (tab == 1 && m.cards().size() > RACK) rackTop = Math.max(0, Math.min(m.cards().size() - RACK, rackTop - dir));
+        if (tab == 0) {
+            if (x / k < X + SHELF_W + 8) shelfTop = Math.max(0, Math.min(shelves().size() - SHELF_ROWS, shelfTop - dir));
+            else gridTop = Math.max(0, Math.min(Math.max(0, (wares(shelf).size() + 1) / 2 - GRID_ROWS), gridTop - dir));
+        }
         return true;
     }
 
@@ -131,6 +145,9 @@ public class SmithScreen extends Screen {
         done = true;
         lastCard = sel;
         lastSock = sock;
+        lastShelf = shelf;
+        lastShelfTop = shelfTop;
+        lastGridTop = gridTop;
         snd(s, 1f, pitch);
         CineNetwork.CHANNEL.sendToServer(new CineNetwork.PickChoice(m.id(), index));
     }
@@ -209,41 +226,138 @@ public class SmithScreen extends Screen {
         }));
     }
 
-    /** The wares: iron plates three across, the item in a slot on the left, its name over its price in Ashes. */
+    /** The wares tab's parts: the shelves (Forge, then one per beaten boss) down the left, that shelf's wares two across on the right. */
+    private static final float SHELF_W = 104, SHELF_H = 20, PLATE_W = 106, PLATE_H = 40;
+    private static final int SHELF_ROWS = 9, GRID_ROWS = 4;
+
+    /** The shelves in the server's order (a ware's {@code label}). */
+    private List<String> shelves() {
+        List<String> out = new ArrayList<>();
+        for (PickCard c : m.cards()) if (!out.contains(c.label())) out.add(c.label());
+        return out;
+    }
+
+    /** A ware's name: on one line when it fits, else in small type over up to two lines, cut at a word. */
+    private void name(GuiGraphics g, String s, float x, float y, int w, int rgb) {
+        if (font.width(s) <= w) {
+            text(g, s, x, y + 3, rgb, 1);
+            return;
+        }
+        int sw = (int) (w / .75f), at = s.length();
+        while (at > 0 && font.width(s.substring(0, at)) > sw) at = s.lastIndexOf(' ', at - 1);
+        if (at <= 0 || at >= s.length()) {                                                      // one word too long, or the whole name fits in small type
+            small(g, cut(s, sw), x, y + 3, rgb, 0);
+            return;
+        }
+        small(g, s.substring(0, at), x, y, rgb, 0);
+        small(g, cut(s.substring(at + 1), sw), x, y + 7, rgb, 0);
+    }
+
+    /** The indices of the wares on shelf {@code g}. */
+    private List<Integer> wares(String g) {
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i < m.cards().size(); i++) if (m.cards().get(i).label().equals(g)) out.add(i);
+        return out;
+    }
+
+    /**
+     * The wares: on the left the shelves, the smith's own stock first and then one for every boss beaten (its first ware as its mark, the count of what it holds);
+     * on the right the chosen shelf, its name over its wares, two across: the item in a slot, its name, its price in Ashes. A ware that waits on an Ascended win is
+     * dark and locked.
+     */
     private void wares(GuiGraphics g) {
-        for (int i = 0; i < m.cards().size(); i++) {
-            PickCard c = m.cards().get(i);
-            float x = X + 8 + (i % 3) * 112, y = Y + 34 + (i / 3) * 44;
-            boolean can = m.wallet() >= c.tier(), hov = over(x, y, x + 108, y + 40);
-            plate(g, x, y, 108, 40, hov ? PLATE_HI : PLATE, 1);
-            if (hov) {
-                frame(g, x, y, 108, 40, 1, can ? EMBER : BAD, 1);
-                tip = lines(c.icon());
+        long now = Util.getMillis();
+        List<String> sh = shelves();
+        float lx = X + 8, top = Y + 32;
+        for (int k = 0; k < SHELF_ROWS && shelfTop + k < sh.size(); k++) {
+            String name = sh.get(shelfTop + k);
+            List<Integer> on = wares(name);
+            float y = top + k * (SHELF_H + 1);
+            boolean cur = name.equals(shelf), hov = over(lx, y, lx + SHELF_W, y + SHELF_H);
+            fill(g, lx, y, lx + SHELF_W, y + SHELF_H, cur || hov ? PLATE_HI : PLATE, 1);
+            if (cur) {
+                fill(g, lx, y, lx + 2, y + SHELF_H, EMBER, 1);
+                glow(g, lx, y, SHELF_W, SHELF_H, EMBER, .25f + .1f * pulse(300));
             }
-            fill(g, x + 5, y + 8, x + 29, y + 32, SOOT, 1);
-            frame(g, x + 5, y + 8, 24, 24, 1, SEAM, 1);
+            DelveUi.item(g, m.cards().get(on.get(0)).icon(), lx + 4, y + 2, 16);
+            if (font.width(name) <= SHELF_W - 40) text(g, name, lx + 23, y + 6, cur ? HOT : hov ? ASH : DIM, 1);
+            else small(g, cut(name, (int) ((SHELF_W - 38) / .75f)), lx + 23, y + 7, cur ? HOT : hov ? ASH : DIM, 0);
+            small(g, String.valueOf(on.size()), lx + SHELF_W - 4, y + 7, FAINT, 2);
+            hits.add(new Hit(lx, y, lx + SHELF_W, y + SHELF_H, () -> {
+                if (!ready() || name.equals(shelf)) return;
+                shelf = name;
+                gridTop = 0;
+                snd(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.2f, .4f);
+            }));
+        }
+        if (sh.size() > SHELF_ROWS) {                                                             // a thin scroll bar beside the shelves
+            float bh = SHELF_ROWS * (SHELF_H + 1), kh = bh * SHELF_ROWS / sh.size(), ky = top + bh * shelfTop / sh.size();
+            fill(g, lx + SHELF_W + 2, top, lx + SHELF_W + 3, top + bh, SEAM, 1);
+            fill(g, lx + SHELF_W + 2, ky, lx + SHELF_W + 3, ky + kh, EDGE, 1);
+        }
+        // the shelf: a dark recess, its name over its wares
+        float gx = lx + SHELF_W + 8, gw = X + W - 8 - gx, bottom = Y + H - 8;
+        fill(g, gx, top, gx + gw, bottom, SOOT, 1);
+        frame(g, gx, top, gw, bottom - top, 1, SEAM, 1);
+        heatGlow(g, gx + 1, bottom - 18, gw - 2, 17, now, .45f);
+        List<Integer> on = wares(shelf);
+        text(g, cut(shelf, (int) gw - 60), gx + 6, top + 6, HOT, 1);
+        boolean boss = !shelf.equals("Forge") && !shelf.isEmpty();
+        small(g, boss ? "Wares of a beaten foe" : "The smith's own stock", gx + gw - 6, top + 7, FAINT, 2);
+        fill(g, gx + 6, top + 17, gx + gw - 6, top + 18, SEAM, 1);
+        for (int k = 0; k < GRID_ROWS * 2 && gridTop * 2 + k < on.size(); k++) {
+            int i = on.get(gridTop * 2 + k);
+            PickCard c = m.cards().get(i);
+            float x = gx + 5 + (k % 2) * (PLATE_W + 4), y = top + 22 + (k / 2) * (PLATE_H + 4);
+            boolean locked = !c.text().isEmpty(), can = !locked && m.wallet() >= c.tier(), hov = over(x, y, x + PLATE_W, y + PLATE_H);
+            int rgb = c.color() == 0 ? ASH : c.color();
+            if (hov && !locked) halo(g, x + 17, y + 20, 22, rgb, .35f);
+            plate(g, x, y, PLATE_W, PLATE_H, hov ? PLATE_HI : PLATE, 1);
+            if (hov) {
+                frame(g, x, y, PLATE_W, PLATE_H, 1, can ? EMBER : BAD, 1);
+                tip = new ArrayList<>(lines(c.icon()));
+                if (locked) tip.add(Component.literal("Beat it Ascended to buy this").withStyle(net.minecraft.ChatFormatting.RED));
+            }
+            fill(g, x + 5, y + 8, x + 29, y + 32, 0x1A1310, 1);
+            frame(g, x + 5, y + 8, 24, 24, 1, locked ? SEAM : lerp(SEAM, rgb, .5f), 1);
             DelveUi.item(g, c.icon(), x + 9, y + 12, 16);
-            text(g, cut(c.name(), 70), x + 33, y + 9, c.color() == 0 ? ASH : c.color(), 1);
-            icon(g, "ashes", x + 33, y + 21, 12);
-            text(g, String.valueOf(c.tier()), x + 48, y + 24, can ? ASH : BAD, 1);
+            if (locked) {                                                                          // over the item, which draws higher up than flat fills
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 250);
+                fill(g, x + 6, y + 9, x + 28, y + 31, 0x000000, .55f);
+                icon(g, "lock", x + 11, y + 14, 12, .9f);
+                g.pose().popPose();
+            }
+            name(g, c.name(), x + 33, y + 6, (int) PLATE_W - 37, locked ? lerp(rgb, FAINT, .6f) : rgb);
+            icon(g, "ashes", x + 33, y + 21, 12, locked ? .4f : 1f);
+            text(g, String.valueOf(c.tier()), x + 48, y + 24, locked ? FAINT : can ? ASH : BAD, 1);
+            if (locked) small(g, "Ascended", x + PLATE_W - 5, y + 32, BAD, 2);
             final int idx = i;
-            hits.add(new Hit(x, y, x + 108, y + 40, () -> {
+            hits.add(new Hit(x, y, x + PLATE_W, y + PLATE_H, () -> {
                 if (can) send(idx, SoundEvents.AMETHYST_CLUSTER_BREAK, .8f);
                 else if (ready()) snd(SoundEvents.VILLAGER_NO, 1f, .6f);
             }));
         }
+        int rows = (on.size() + 1) / 2;
+        if (rows > GRID_ROWS) small(g, "Scroll: " + (gridTop + 1) + "-" + Math.min(rows, gridTop + GRID_ROWS) + " of " + rows + " rows", gx + gw / 2f, bottom - 10, FAINT, 1);
     }
 
     // ------------------------------------------------------------------ the sockets tab
 
     /** Where the tab's parts stand, from the panel's left edge: the gear rack, the forge (the piece, its anvil, its sockets) and the tier ladder with the Raise button. */
-    private static final float FORGE_X = 64, FORGE_W = 190, LADDER_X = 260, LADDER_W = 84, SOCK_Y = 138;
+    private static final float FORGE_X = 64, FORGE_W = 190, LADDER_X = 260, LADDER_W = 84, SOCK_Y = 144;
     /** The raise, in ms from the click: three hammer blows land at 120, 370 and 620; the socket bursts into its new tier at 750; it is over at 1400. */
     private static final int[] BLOWS = {120, 370, 620};
     private static final int BURST = 750, RAISE_END = 1400;
+    private static final ItemStack ANVIL = new ItemStack(net.minecraft.world.item.Items.ANVIL);
 
     /** A raise being played: kept across the reopen the server sends back, so the blows and the burst play out on the new screen. */
-    private record Raise(int card, int sock, int from, int to, long start, int wallet) {
+    private record Raise(int card, int sock, int from, int to, long start, int wallet, int cost, int[] before) {
+        /** Every socket of the piece at once (Raise All). */
+        boolean all() {
+            return sock < 0;
+        }
+
         long age() {
             return Util.getMillis() - start;
         }
@@ -264,7 +378,9 @@ public class SmithScreen extends Screen {
     private int shownTier(PickCard c, int j) {
         Raise r = raising();
         int t = tierOf(c.tags().get(j));
-        return r != null && r.sock == j && r.age() < BURST ? r.from : t;
+        if (r == null || r.age() >= BURST) return t;
+        if (r.all()) return j < r.before.length ? r.before[j] : t;
+        return r.sock == j ? r.from : t;
     }
 
     /** A line of small text (three quarters of the font). */
@@ -293,7 +409,7 @@ public class SmithScreen extends Screen {
             }
         }
         Raise r = raising();
-        if (r != null && r.age() > 200 && r.sock < cnt && tierOf(c.tags().get(r.sock)) != r.to && r.age() > BURST - 60) raising = r = null;   // the server did not raise it: no burst
+        if (r != null && r.age() > BURST - 60 && !landed(c, r)) raising = r = null;                // the server did not raise it: no burst
         sounds(r);
         float fx = X + FORGE_X, cx = fx + FORGE_W / 2f, top = Y + 30, bottom = Y + H - 6;
         int tier = shownTier(c, sock);
@@ -312,14 +428,10 @@ public class SmithScreen extends Screen {
         if (r != null) for (int b : BLOWS) if (r.age() >= b && r.age() < b + 90) shake = (hash((int) (now / 16)) - .5f) * 3;
         g.pose().pushPose();
         g.pose().translate(shake, 0, 0);
-        float ay = Y + 102;
+        float ay = Y + 108;
         halo(g, cx, ay, 34, EMBER, .45f + .2f * pulse(260));
-        fill(g, cx - 36, ay, cx + 36, ay + 8, 0x4A4038, 1);
-        fill(g, cx - 36, ay, cx + 36, ay + 1, 0x8A7A6C, 1);
-        fill(g, cx - 44, ay + 1, cx - 36, ay + 5, 0x4A4038, 1);                                    // the horn
-        fill(g, cx - 20, ay + 8, cx + 20, ay + 17, 0x342B25, 1);
-        fill(g, cx - 28, ay + 17, cx + 28, ay + 22, 0x4A4038, 1);
-        if (r != null) for (int b : BLOWS) strike(g, cx - 36, ay, 72, 8, r.age() - b);
+        DelveUi.item(g, ANVIL, cx - 22, ay - 8, 44);                                              // the anvil itself, the block as the world has it
+        if (r != null) for (int b : BLOWS) strike(g, cx - 22, ay, 44, 8, r.age() - b);
         // the piece, floating over it in its socket's light
         float bob = Mth.sin(now / 500f) * 2;
         halo(g, cx, Y + 74 + bob, 26, TIER_RGB[tier], .3f);
@@ -347,7 +459,7 @@ public class SmithScreen extends Screen {
             icon(g, (filled ? "gem_" : "socket_") + t, x + 3, sy + 3, size - 6);
             small(g, TIER[t], x + size / 2f, sy + size + 3, on ? TIER_RGB[t] : FAINT, 1);
             if (on) fill(g, x + size / 2f, sy - 7, x + size / 2f + 1, sy, HOT, .8f);
-            if (r != null && r.sock == j && r.age() >= BURST) burstRing(g, x, sy, size, r);
+            if (r != null && r.age() >= BURST && rose(c, r, j)) burstRing(g, x, sy, size, r, tierOf(c.tags().get(j)));
             if (hov) {
                 String gemName = f.length > 4 ? f[4] : "";
                 tip = List.of(Component.literal(filled ? (gemName.isEmpty() ? "Gem" : gemName) + " in a " + TIER[t] + " socket" : "Empty " + TIER[t] + " socket"));
@@ -365,6 +477,35 @@ public class SmithScreen extends Screen {
         sparks(g, now);
     }
 
+    /** Whether socket {@code j} rose in raise {@code r} (it now stands above where it was). */
+    private static boolean rose(PickCard c, Raise r, int j) {
+        if (j >= c.tags().size()) return false;
+        return r.all() ? j < r.before.length && tierOf(c.tags().get(j)) > r.before[j] : r.sock == j && tierOf(c.tags().get(j)) == r.to;
+    }
+
+    /** Whether the server carried out raise {@code r}: some socket rose. */
+    private static boolean landed(PickCard c, Raise r) {
+        for (int j = 0; j < c.tags().size(); j++) if (rose(c, r, j)) return true;
+        return false;
+    }
+
+    /** The sockets' tiers as the screen has them now. */
+    private static int[] tiersOf(PickCard c) {
+        int[] t = new int[c.tags().size()];
+        for (int j = 0; j < t.length; j++) t[j] = tierOf(c.tags().get(j));
+        return t;
+    }
+
+    /** Ashes to lift every socket below the piece's cap one tier (the server's {@code raiseAllPrice}), and how many would rise. */
+    private static int[] allPrice(PickCard c) {
+        int cap = cap(c), sum = 0, n = 0;
+        for (int t : tiersOf(c)) if (t >= 0 && t < cap) {
+            sum += price(c, t + 1);
+            n++;
+        }
+        return new int[]{sum, n};
+    }
+
     /** The sockets' settings under the anvil: one row of up to five (30 across), two rows of up to four for six to eight (26 across), each row centred. */
     private static int slotSize(int n) {
         return n > 5 ? 26 : 30;
@@ -376,7 +517,7 @@ public class SmithScreen extends Screen {
 
     private float slotX(int j, int n) {
         int size = slotSize(n), row = perRow(n), inRow = j < row ? row : n - row, col = j < row ? j : j - row;
-        float gap = n > 5 ? 10 : 12, cx = X + FORGE_X + FORGE_W / 2f;
+        float gap = n > 5 ? 10 : n == 5 ? 7 : 12, cx = X + FORGE_X + FORGE_W / 2f;
         return cx - (inRow * size + (inRow - 1) * gap) / 2f + col * (size + gap);
     }
 
@@ -416,14 +557,14 @@ public class SmithScreen extends Screen {
      */
     private void ladder(GuiGraphics g, PickCard c, int tier, @org.jetbrains.annotations.Nullable Raise r) {
         long now = Util.getMillis();
-        float lx = X + LADDER_X, lw = LADDER_W, rail = lx + 10, foot = Y + 192, step = 26;
+        float lx = X + LADDER_X, lw = LADDER_W, rail = lx + 10, foot = Y + 186, step = 25;
         boolean locked = !c.note().isEmpty();
         text(g, "Tier", lx, Y + 34, DIM, 1);
         String[] f = c.tags().get(sock).split(";", -1);
         int flat = Integer.parseInt(f[0]), price = Integer.parseInt(f[3]);
         int wallet = shownWallet(r);
         float fill = tier;                                                                      // how far up the rail is lit, rising through the burst
-        if (r != null && r.sock == sock && r.age() >= BURST) fill = r.from + clamp01((r.age() - BURST) / 300f) * (r.to - r.from);
+        if (r != null && r.age() >= BURST && rose(c, r, sock)) fill = (tier - 1) + clamp01((r.age() - BURST) / 300f);
         fill(g, rail - 1, foot - (TIER.length - 1) * step, rail + 1, foot, SEAM, .7f);          // the bare rail
         for (int i = 0; i < TIER.length - 1; i++) {                                            // lit up to the tier reached
             float k = clamp01(fill - i);
@@ -456,6 +597,28 @@ public class SmithScreen extends Screen {
         }
         boolean maxed = tier >= cap, can = !locked && !maxed && m.wallet() >= price && r == null;
         float by = Y + H - 30, bh = 24;
+        int[] all = allPrice(c);
+        if (!locked && all[1] > 1) {                                                              // Raise All: every socket that can rise, one tier, for their summed price
+            float ay = by - 18;
+            boolean canAll = m.wallet() >= all[0] && r == null, hov = canAll && over(lx, ay, lx + lw, ay + 14);
+            fill(g, lx, ay, lx + lw, ay + 14, canAll ? (hov ? 0x8A3410 : 0x5A2410) : 0x1A1310, 1);
+            frame(g, lx, ay, lw, 14, 1, canAll ? (hov ? HOT : EMBER) : SEAM, 1);
+            small(g, "All +1 (" + all[1] + ")", lx + 4, ay + 4, canAll ? HOT : FAINT, 0);
+            icon(g, "ashes", lx + lw - 30, ay + 3, 8, canAll ? 1f : .5f);
+            small(g, String.valueOf(all[0]), lx + lw - 3, ay + 4, canAll ? ASH : r != null ? FAINT : BAD, 2);
+            if (over(lx, ay, lx + lw, ay + 14)) tip = List.of(Component.literal("Raise every socket one tier"), Component.literal(all[1] + " sockets for " + all[0] + " Ashes").withStyle(net.minecraft.ChatFormatting.GRAY));
+            final int first = Integer.parseInt(c.tags().get(0).split(";", -1)[0]);
+            hits.add(new Hit(lx, ay, lx + lw, ay + 14, () -> {
+                if (raising() != null) return;
+                if (!canAll) {
+                    if (ready()) snd(SoundEvents.VILLAGER_NO, 1f, .6f);
+                } else if (ready()) {
+                    raising = new Raise(sel, -1, 0, 0, Util.getMillis(), m.wallet(), all[0], tiersOf(c));
+                    played = -1;
+                    send(-1000 - first, SoundEvents.UI_BUTTON_CLICK.get(), .5f);
+                }
+            }));
+        }
         if (locked) {
             fill(g, lx, by, lx + lw, by + bh, 0x1A1310, 1);
             frame(g, lx, by, lw, bh, 1, SEAM, 1);
@@ -483,7 +646,7 @@ public class SmithScreen extends Screen {
             if (maxed || locked || m.wallet() < price) {
                 if (ready()) snd(SoundEvents.VILLAGER_NO, 1f, .6f);
             } else if (ready()) {
-                raising = new Raise(sel, sock, tier, tier + 1, Util.getMillis(), m.wallet());
+                raising = new Raise(sel, sock, tier, tier + 1, Util.getMillis(), m.wallet(), price, tiersOf(c));
                 played = -1;
                 send(flat, SoundEvents.UI_BUTTON_CLICK.get(), .5f);
             }
@@ -510,7 +673,7 @@ public class SmithScreen extends Screen {
     private int shownWallet(@org.jetbrains.annotations.Nullable Raise r) {
         if (r == null) return m.wallet();
         float k = clamp01((r.age() - BLOWS[0]) / (float) (BURST - BLOWS[0]));
-        int left = r.wallet - price(m.cards().get(Math.max(0, Math.min(m.cards().size() - 1, sel))), r.to);
+        int left = r.wallet - r.cost;
         return Math.round(r.wallet + (left - r.wallet) * k);
     }
 
@@ -529,16 +692,16 @@ public class SmithScreen extends Screen {
     }
 
     /** The burst: a white flash over the socket, a ring opening in the new tier's colour, the tier's name rising off it. */
-    private void burstRing(GuiGraphics g, float x, float y, int size, Raise r) {
+    private void burstRing(GuiGraphics g, float x, float y, int size, Raise r, int to) {
         float k = clamp01((r.age() - BURST) / (float) (RAISE_END - BURST)), cx = x + size / 2f, cy = y + size / 2f;
-        int rgb = TIER_RGB[r.to];
+        int rgb = TIER_RGB[to];
         if (k < .25f) fill(g, x, y, x + size, y + size, 0xFFFFFF, .9f * (1 - k * 4));
         float rad = 6 + k * 34;
         for (int i = 0; i < 48; i++) {
             float a = i / 48f * Mth.TWO_PI;
             fill(g, cx + Mth.cos(a) * rad, cy + Mth.sin(a) * rad, cx + Mth.cos(a) * rad + 1.5f, cy + Mth.sin(a) * rad + 1.5f, rgb, 1 - k);
         }
-        big(g, TIER[r.to], cx - font.width(TIER[r.to]) * .625f, y - 16 - k * 14, 1.25f, rgb, 1 - k * k);
+        if (!r.all()) big(g, TIER[to], cx - font.width(TIER[to]) * .625f, y - 16 - k * 14, 1.25f, rgb, 1 - k * k);   // all at once: the names under the sockets say it
     }
 
     /** The raise's sounds and sparks, each once, as their moment passes. */
@@ -549,14 +712,20 @@ public class SmithScreen extends Screen {
         for (int b : BLOWS)
             if (played < b && age >= b) {
                 snd(SoundEvents.ANVIL_LAND, 1.1f + .1f * b / 620f, .35f);
-                burst(cx, Y + 102, HOT, 14);
+                burst(cx, Y + 108, HOT, 14);
             }
         if (played < BURST && age >= BURST) {
-            snd(SoundEvents.AMETHYST_CLUSTER_BREAK, .7f + .12f * r.to, 1f);
-            snd(SoundEvents.AMETHYST_BLOCK_CHIME, .6f + .15f * r.to, 1f);
-            if (r.to >= 4) snd(SoundEvents.PLAYER_LEVELUP, 1.2f, .35f);
-            int n = m.cards().get(Math.max(0, Math.min(m.cards().size() - 1, sel))).tags().size(), size = slotSize(n);
-            burst(slotX(r.sock, n) + size / 2f, slotY(r.sock, n) + size / 2f, TIER_RGB[r.to], 30);
+            PickCard c = m.cards().get(Math.max(0, Math.min(m.cards().size() - 1, sel)));
+            int n = c.tags().size(), size = slotSize(n), top = 0;
+            for (int j = 0; j < n; j++)
+                if (rose(c, r, j)) {
+                    int t = tierOf(c.tags().get(j));
+                    top = Math.max(top, t);
+                    burst(slotX(j, n) + size / 2f, slotY(j, n) + size / 2f, TIER_RGB[t], r.all() ? 18 : 30);
+                }
+            snd(SoundEvents.AMETHYST_CLUSTER_BREAK, .7f + .12f * top, 1f);
+            snd(SoundEvents.AMETHYST_BLOCK_CHIME, .6f + .15f * top, 1f);
+            if (top >= 4 || r.all()) snd(SoundEvents.PLAYER_LEVELUP, 1.2f, .35f);
         }
         played = age;
     }

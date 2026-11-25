@@ -77,6 +77,10 @@ and `fallen_gems_affixes-groid.jar` (built from `Documents/FallenGemsAffixes-Gro
 Apothic Attributes are the usual ones. The Fallen fork logs errors for its add-ons of mods the dev client lacks (guns, Ice and Fire): harmless.
 Real loot: hold a base item and `/apoth lootify <rarity>` (`apotheotic_additions:artifact|heirloom|esoteric`, `apotheosis:rare` ...; it answers "result 0"
 but works), then move it off the hand (`item replace entity @s hotbar.N from entity @s weapon.mainhand`). `/apoth set_sockets <n>` sets the count.
+Rebuilt 2026-11-25 from the `test` instance's `mods/`: `Apotheosis-1.20.1-7.4.8.jar`, `ApotheoticAdditionsV2.2.2.jar` as `apotheotic_additions-2.2.2.jar`, and
+`fallen_lib-1.4.6.jar`: its nested `META-INF/runtime/fallen_lib-1.4.6-runtime.jar` goes to `libs/fallen_lib_runtime-1.4.6.jar`, and the outer jar, with that entry
+deleted (`zip -d`), to **`GroidWorld/run/mods/`** (on the classpath it loads twice: "Modules fallen.lib.core and fallen_lib export package"). The Fallen fork:
+`sh ./gradlew build -x test` in `FallenGemsAffixes-Groid` (online: `--offline` misses the foojay plugin). Passive Skill Tree is left out under `-Papoth` (built for 7.3.5).
 
 ## Notes from the beast overhauls (0.259-0.260)
 - A test player killed by what it tests leaves the client on the death screen and every later command meaningless: `python tools/agent.py respawn`.
