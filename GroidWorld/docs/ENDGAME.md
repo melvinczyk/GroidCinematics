@@ -55,7 +55,7 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
 | Delve payouts | `rewards.json` `table`, `MemoryData.reward` (`minRating`), `MemoryRealm.payDelve` | 0.354.0: the orb's own rung material (7.4.8 ids, Apotheosis fallback), more at rating bands 2, 4, 7; no gem dust; sockets, Enhancement, Rebirth sigils; old gems as before. Counts placeholders. |
 | Fabled material | `boss/MythicRewards` (from `BossFights.kill`) | 0.354.0: a Mythic (tier 5) kill pays 1 `fallen_gems_affixes:fabled_material` to every credited player, every kill. Mythics are still sealed (`BossGates`), so it pays nothing until that seal is lifted. |
 | Essence as reforge fuel | `recipes/sigil_of_rebirth_from_essence.json` | 0.354.0: 7.4.8 reforges with the Sigil of Rebirth (6 from 3 gem dust + 6 gem-fused slate); this recipe takes 3 essence for the dust. Not limited to Artifact+ (needs the Apotheosis fork). |
-| Common sockets on Artifact+ | Fallen fork `TieredSocketHelper.newSocketTier` | a new socket is never rolled: above Ancient it starts Common, Ancient and below untiered. Elevation is the only way up. **Not so in game (2026-11-24, `-Papoth`, `/apoth lootify`): new sockets still roll tiers: an Artifact chestplate came with `[0,0,0,4]` (a Mythic socket over its Rare cap), an Esoteric with `[2,0,0,0,3]`, an Esoteric sword `[4,0,0,0,0]`.** The fork's roll is still on. |
+| Common sockets on Artifact+ | Fallen fork `TieredSocketHelper.newSocketTier` and `assignSocketTiersToLootItem` | a new socket is never rolled: above Ancient it starts Common, Ancient and below untiered. Elevation is the only way up. Checked in game 2026-11-28 (`-Papoth`, `/apoth lootify`): Artifact `[0,0,0,0]`, Esoteric `[0,0,0,0,0]`, Ancient untiered (section 5). |
 
 ## 4. Dev tools
 
@@ -67,21 +67,21 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
   beasts as having no parts (assets not ready); rerun before believing a `NO PART SYSTEM`.
 - Dev client `libs/`: gitignored and **lost with a deleted worktree**. Rebuilding it: `docs/AGENT_TESTING.md`, "Rebuilding libs/".
 
-## 5. Blocked, and why
+## 5. The Apotheosis 7.4.8 swap (done in the pack instance 2026-11-28)
 
-- **The pack is still Apotheosis 7.3.5 (groid5).** Artifact, Heirloom, Esoteric and their materials, the Augmenting Table, Sigil of Elevation and Reinforced Gem Slate ship with
-  Apotheosis 7.4.8, Apotheotic Additions 2.2.2 and the Fallen fork (which needs `fallen_lib`). Nothing can pay or spend the rung materials until that swap (`APOTHEOSIS_UPDATE.md`).
-  State: **`Apotheosis-Groid-7.4.8`** (branch `groid-7.4.8`, a git worktree of `Apotheosis-Groid`, **not pushed**) is upstream 7.4.8 plus our patches (the fork constants, gem
-  cutting restricted to next-tier material, condensed gem dust in the gem-cutting dust slot with `DustValues`, per-rarity cut cost, Festive extra drops 20 to 4). **It
-  builds (`7.4.8-groid1`) and has never been run.** Reforging uses upstream's Sigil of Rebirth (our dust-in-reforging patch was dropped). Open: whether Passive Skill Tree works with it (unknown
-  what breaks; the pack's PST jar bundles Apotheosis gem models and lists Apothic Curios as optional), the Esoteric Reforging Table, rarity files for the new rungs.
-- `memory/rewards.json` now names 7.4.8, Apotheotic Additions and Fallen ids (0.354.0); with the live pack still on 7.3.5 those entries pay their Apotheosis fallback or nothing.
-- **Beast Essence as reforge fuel** needs the Artifact+ reforging recipes to exist (the swap). In 7.3.5 the reforging menu takes dust in slot 2; in 7.4.8 the Sigil of Rebirth, so the
-  essence swap for the new rungs goes in the fork or the Esoteric Reforging Table.
-- **Fabled material** has no source in code (the fork cut the universal boss loot): write it for Mythic kills.
-- **Sockets on Artifact+ gear start Common** and rise only by Elevation: the fork's `socket_tiers/*.json` roll chances (Common 40 to Ancient 5) must be switched off for the new rungs, and Elevation's
-  cap checked against them. Apothic Extensions adds no items (two client screens: the Affix Codex and an attribute search).
-- Delve payouts by rating band and memory boss socket payouts are wired (0.354.0, section 3); the counts are placeholders for balancing.
+The **pack instance** now runs (replaced jars kept in `mods-old-jars/apoth-7.3.5-swap-2026-11-28/`): `Apotheosis-1.20.1-7.4.8-groid1` (our fork `Apotheosis-Groid`, branch `groid`; 7.3.5 is tagged `v7.3.5-groid5`),
+`ApotheoticAdditionsV2.2.2`, `fallen_lib-1.4.6`, `fallen_gems_affixes-1.20.1-2.1.4-groid` (our fork `FallenGemsAffixes-Groid`, `main`), `PassiveSkillTree-1.20.1-BETA-0.6.13a-groid4` and
+`ancientreforging-1.2.4-groid4`. **The pack itself has not been launched on it yet; the Groid server is untouched** (it needs the same jars).
+- **Passive Skill Tree** (`PassiveSkillTree-Groid`, branch `groid`, cloned from daripher/Passive-Skill-Tree, GPL-3.0): still **0.6.13a** (the pre-overhaul version the pack uses; 0.6.14a rewrote
+  122 bonus classes and 0.7 is the overhaul, so neither is used), plus the pack's old `mergefix-groid2` patch rebuilt from its bytecode (a player's offhand is hotbar slot 0:
+  `OffhandFix`, `OffhandShieldAttributes`), plus **0.6.14a's Apotheosis 7.4 compat only** (`compat/apotheosis`, `mixin/apotheosis`: 7.4 moved `adventure.affix.socket` to `adventure.socket`).
+  PST's 24 Apotheosis gems lost their "jewelry" bonus (needs Apothic Curios, not in the pack; 7.4.8 rejects an empty gem class and dropped each whole gem). Its 7 jewelry affix files still fail to parse (same reason, harmless).
+- **Sockets:** new sockets on Artifact, Heirloom, Esoteric gear are **Common**, never rolled; Ancient and below keep untiered ones (Fallen fork `TieredSocketHelper.newSocketTier`, plus the fix
+  that turned the first socket untiered). Checked on `/apoth lootify` loot: Artifact `[0,0,0,0]`, Heirloom `[0]`, Esoteric `[0,0,0,0,0]`, Ancient `[-1,...]`.
+- **Ancient Reforging Table** (`AncientReforging-Groid`, 1.2.4-groid4): paid in Sigils of Rebirth like 7.4.8's own table; its Ancient recipe is now Apotheotic Additions' (2 material, 5 sigils,
+  150 levels) so both tables agree. Loads and its recipe parses; the menu was not clicked through in game (the bridge cannot use a block).
+- **Not done:** the Esoteric Reforging Table and rarity files for the new rungs; Essence as Artifact+-only fuel (`recipes/sigil_of_rebirth_from_essence.json` feeds any reforge); the forks
+  are not pushed (Fallen `main` is one commit ahead of GitHub; the Apotheosis, PST and Ancient Reforging forks have no remote of ours).
 
 ## 6. Part coverage (verified 2026-11-23 with `selftest`)
 
