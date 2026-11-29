@@ -225,7 +225,7 @@ public final class SmithShop {
         for (int n = 0; n < offers.size(); n++) {
             Offer o = offers.get(n);
             ItemStack s = o.item();
-            if (o.sock() != null) {                                                               // a piece with sockets is one card: its sockets ride in the tags as "offer;tier;gem;price;gem name;all prices;highest tier"
+            if (o.sock() != null) {                                                               // a piece with sockets is one card: its sockets ride in the tags as "offer;tier;gem;price;gem name;all prices;highest tier;socket index"
                 if (o.sock().slot() != lastSlot) {
                     lastSlot = o.sock().slot();
                     if (lastSlot == pick) sel = cards.size();
@@ -235,7 +235,7 @@ public final class SmithShop {
                 var gems = s.getTagElement("affix_data") == null ? new ListTag() : s.getTagElement("affix_data").getList("gems", 10);
                 boolean filled = o.sock().socket() < gems.size() && gems.getCompound(o.sock().socket()).contains("id");
                 String gem = filled ? ItemStack.of(gems.getCompound(o.sock().socket())).getHoverName().getString().replace(';', ' ') : "";
-                cards.get(cards.size() - 1).tags().add(n + ";" + o.sock().from() + ";" + (filled ? 1 : 0) + ";" + o.price() + ";" + gem + ";" + prices() + ";" + cap(s));
+                cards.get(cards.size() - 1).tags().add(n + ";" + o.sock().from() + ";" + (filled ? 1 : 0) + ";" + o.price() + ";" + gem + ";" + prices() + ";" + cap(s) + ";" + o.sock().socket());
             } else if (o.sock() == null) {
                 int color = s.getRarity().color.getColor() == null ? 0xE0E0E0 : s.getRarity().color.getColor();
                 String name = (s.getCount() > 1 ? s.getCount() + " " : "") + s.getHoverName().getString();
