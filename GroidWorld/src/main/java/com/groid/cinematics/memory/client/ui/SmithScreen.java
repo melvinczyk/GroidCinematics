@@ -556,6 +556,12 @@ public class SmithScreen extends Screen {
             int cn = c.tags().size();
             float pip = Math.min(7, 44f / Math.max(1, cn));                                    // up to eight pips across the plate
             for (int j = 0; j < cn; j++) fill(g, sx + 25 - cn * pip / 2 + j * pip, sy + 34, sx + 25 - cn * pip / 2 + j * pip + pip - 2, sy + 37, TIER_RGB[tierOf(c.tags().get(j))], 1);
+            int cheapest = Integer.MAX_VALUE;                                                    // the smouldering Ashes in the corner: a socket here can still rise
+            for (String t : c.tags()) {
+                String[] f = t.split(";", -1);
+                try { int pr = Integer.parseInt(f[3]); if (pr > 0) cheapest = Math.min(cheapest, pr); } catch (RuntimeException ignored) {}
+            }
+            if (cheapest != Integer.MAX_VALUE) icon(g, "ashes", sx + 38, sy + 2, 10, cheapest <= m.wallet() ? 1f : .4f);   // dim: not enough Ashes yet
             if (hov) tip = lines(c.icon());
             hits.add(new Hit(sx, sy, sx + 50, sy + 40, () -> {
                 if (!ready() || i == sel || raising() != null) return;

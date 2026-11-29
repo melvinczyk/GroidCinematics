@@ -1941,7 +1941,7 @@
 1	:guardian_spark_4
 2	:infrared_ray.target_lock
 1	:textures/models/armor/
-16	;
+17	;
 7	; 
 1	; %d moves, %.1f a minute, longest wait %d ticks
 1	; epoch 
@@ -10538,7 +10538,7 @@
 1	ash_layer
 1	ash_puff
 1	ash_rain
-12	ashes
+13	ashes
 4	ashlord
 1	asin
 2	ask
