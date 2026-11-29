@@ -1941,7 +1941,7 @@
 1	:guardian_spark_4
 2	:infrared_ray.target_lock
 1	:textures/models/armor/
-15	;
+16	;
 7	; 
 1	; %d moves, %.1f a minute, longest wait %d ticks
 1	; epoch 
@@ -9385,7 +9385,7 @@
 1	affected_by_global_summon_count
 1	affectsTerrain
 1	affirmative
-30	affix_data
+31	affix_data
 2	affixes
 1	afraid
 1	after a blow from nothing
@@ -16281,7 +16281,7 @@
 1	gem_copy_speed
 1	gem_fly
 1	gem_idle
-4	gems
+5	gems
 4	generic.
 6	generic.armor
 3	generic.armor_toughness
