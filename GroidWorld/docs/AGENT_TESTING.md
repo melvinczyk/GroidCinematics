@@ -96,3 +96,8 @@ deleted (`zip -d`), to **`GroidWorld/run/mods/`** (on the classpath it loads twi
 3. The two `-dev` jars (Simply Swords, Simply Tooltips) are made, not copied: run `./gradlew :GroidWorld:createSrgToMcp` first (it writes `GroidWorld/build/createSrgToMcp/output.srg`, which `tools/dev_remap_mixins.py` needs), then the tool, then delete their folders in `~/.gradle/caches/forge_gradle/deobf_dependencies/local/`.
 4. `mkdir -p GroidWorld/run/logs` before the first `tools/agent.py start` (its log file lives there).
 
+## Tables and menus (2026-11-29)
+`useblock` right-clicks the block in the crosshair (aim with `cmd "tp @s <x> <y> <z> <yaw> <pitch>"`; a low block such as the gem cutting table needs a flatter pitch, and `tp ... facing`
+aims from the feet), `slots` lists the open menu, `slot <n> shift` shift-clicks slot n (`slot <n>` picks it up), `button <n>` presses menu button n (cut, the old-style reforge buttons).
+Two sessions' clients cannot share a bridge port: set `GROID_AGENT_PORT` (for example 25611) for `start` and every command when another client is up.
+

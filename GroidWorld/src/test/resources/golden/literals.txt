@@ -1,4 +1,4 @@
-1125	
+1126	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -759,6 +759,7 @@
 1	 seconds.
 1	 seconds. I'm still memorising the last one.
 1	 self-resetting boss(es)
+1	 shift
 1	 showcase (
 2	 showcase is recorded.
 3	 showcase is recorded: run rooms place 
@@ -1216,6 +1217,7 @@
 1	, body 
 1	, body %.0f head %.0f yaw %.0f
 3	, camera is 
+1	, carried 
 1	, chance 
 1	, chunks drawn 
 2	, clear
@@ -1853,7 +1855,7 @@
 1	9sweep_mad
 1	9x5
 34	:
-51	: 
+54	: 
 1	: +
 1	: 3D field attachment must be 0
 1	: Descent 
@@ -8865,11 +8867,11 @@
 1	\\\\n
 1	\\\\p{M}
 1	\\\\s*(?:[,;.!?]+\\\\s*(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|next)?\\\\s*|\\\\s+(?:and\\\\s+)?((?:and\\\\s+)?then|after that|afterwards|also|plus|next)\\\\s+|\\\\s+and\\\\s+)
-34	\\\\s+
+35	\\\\s+
 1	\\\\s+$
 1	\\\\u%04x
 12	\\\\|
-22	\\n
+23	\\n
 2	\\n    
 2	\\n+
 1	\\nAllowed: 
@@ -12082,6 +12084,8 @@
 3	busy
 2	but
 1	butterfly_breeding_foods
+1	button
+1	button 
 1	buy
 1	buzz
 1	buzz off
@@ -14936,9 +14940,10 @@
 1	erase_line
 2	erm
 2	error: 
+1	error: no block in the crosshair
 1	error: no entity 
-1	error: no player
-1	error: no screen
+3	error: no player
+2	error: no screen
 1	error: no server player
 1	error: no such mode 
 1	error: no world yet
@@ -24784,6 +24789,7 @@
 2	shielded
 1	shields
 3	shieldwall
+1	shift
 1	shiftTimeOnSummon
 1	shiled
 1	shin
@@ -25285,8 +25291,10 @@
 2	slopstrocity_splooge
 2	slopstrocity_step
 2	slopstrocity_topsy_turvy
-7	slot
-1	slots
+8	slot
+1	slot 
+1	slot <n> [shift]          click slot n of the open menu (shift: shift-click); slots: list them; button <n>: press menu button n
+2	slots
 3	slow
 1	slow danc
 1	slow fall
@@ -28353,8 +28361,10 @@
 8	us
 6	use
 1	use                       right-click with the main-hand item (an orb, a food), as the player would
+1	useblock
+1	useblock                  right-click the block in the crosshair (opens its screen)
 1	used
-1	used 
+2	used 
 3	used_fire_cracks
 4	used_swing_pose
 1	useful when a pack's weapons outscale him. Above 1 makes him softer.

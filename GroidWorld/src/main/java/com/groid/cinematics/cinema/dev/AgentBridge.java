@@ -53,6 +53,8 @@ final class AgentBridge {
             "datareload                /reload (datapacks, loot, recipes, tags)",
             "use                       right-click with the main-hand item (an orb, a food), as the player would",
             "click <x> <y>              left-click the open screen at GUI-scaled x y",
+            "useblock                  right-click the block in the crosshair (opens its screen)",
+            "slot <n> [shift]          click slot n of the open menu (shift: shift-click); slots: list them; button <n>: press menu button n",
             "quit                      close the client");
 
     private static boolean started;
@@ -140,6 +142,32 @@ final class AgentBridge {
                 if (mc.player == null || mc.gameMode == null) return "error: no player";
                 String held = mc.player.getMainHandItem().toString();
                 return "used " + held + ": " + mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            });
+            case "useblock": return onClient(() -> {   // a right-click on the block in the crosshair (opens a table's screen)
+                if (mc.player == null || mc.gameMode == null || !(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)
+                        || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return "error: no block in the crosshair";
+                return "used " + hit.getBlockPos().toShortString() + ": " + mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+            });
+            case "slot": return onClient(() -> {   // a click on slot n of the open menu (shift: a shift-click), as the player's mouse would
+                if (mc.player == null || mc.gameMode == null || mc.screen == null) return "error: no screen";
+                String[] a = arg.trim().split("\\s+");
+                var menu = mc.player.containerMenu;
+                int n = Integer.parseInt(a[0]);
+                boolean shift = a.length > 1 && a[1].startsWith("shift");
+                mc.gameMode.handleInventoryMouseClick(menu.containerId, n, 0, shift ? net.minecraft.world.inventory.ClickType.QUICK_MOVE : net.minecraft.world.inventory.ClickType.PICKUP, mc.player);
+                return "slot " + n + (shift ? " shift" : "") + ": " + menu.getSlot(n).getItem() + ", carried " + menu.getCarried();
+            });
+            case "button": return onClient(() -> {   // press menu button n of the open menu (a table's craft / cut button)
+                if (mc.player == null || mc.gameMode == null) return "error: no player";
+                mc.gameMode.handleInventoryButtonClick(mc.player.containerMenu.containerId, Integer.parseInt(arg.trim()));
+                return "button " + arg.trim();
+            });
+            case "slots": return onClient(() -> {   // every slot of the open menu: index, item
+                if (mc.player == null) return "error: no player";
+                var menu = mc.player.containerMenu;
+                StringBuilder b = new StringBuilder(menu.getClass().getSimpleName());
+                for (int i = 0; i < menu.slots.size(); i++) if (!menu.getSlot(i).getItem().isEmpty() || i < 6) b.append("\n").append(i).append(": ").append(menu.getSlot(i).getItem());
+                return b.toString();
             });
             case "click": return onClient(() -> {   // a left click on the open screen at GUI-scaled x y (what a mouse there would send)
                 if (mc.screen == null) return "error: no screen";
