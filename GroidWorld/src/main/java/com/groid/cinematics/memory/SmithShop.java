@@ -79,7 +79,7 @@ public final class SmithShop {
     public static final String[] TIER = {"Common", "Uncommon", "Rare", "Epic", "Mythic", "Ancient"};
     /** Ashes to raise a socket to tier i (1..5; shop.json {@code socket_prices}), and the bosses to beat before any socket may pass Common ({@code socket_unlock}). */
     public static int[] SOCKET_PRICE = {0, 60, 120, 240, 480, 900};
-    public static int SOCKET_UNLOCK = 10;
+    public static int SOCKET_UNLOCK = 0;
 
     /**
      * The highest tier a socket may be raised to, by the piece's Apotheosis rarity ({@code affix_data.rarity}, matched on its path): Artifact up to Rare, Heirloom up to
@@ -203,7 +203,7 @@ public final class SmithShop {
     }
 
     public static void open(ServerPlayer p) {
-        open(p, 0);
+        open(p, 1);                                                                              // the smith's trade is sockets: he opens on them
     }
 
     /** The shop on {@code p}'s screen (again after a buy, with the new balance), on {@code tab}: 0 the wares, 1 the sockets. */
