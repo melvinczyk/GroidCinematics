@@ -171,7 +171,7 @@ public class SmithScreen extends Screen {
     private static void icon(GuiGraphics g, String name, float x, float y, float size, float a) {
         RenderSystem.enableBlend();
         RenderSystem.setShaderColor(1f, 1f, 1f, a);
-        int frames = name.equals("ashes") ? 8 : 1;                                            // the Ashes are a strip of 8 frames, a new one every 120 ms
+        int frames = name.equals("ashes") ? 12 : 1;                                           // the Ashes are a strip of 12 frames (smouldering), a new one every 120 ms
         float v = frames > 1 ? (int) (Util.getMillis() / 120 % frames) * 16 : 0;
         g.blit(new ResourceLocation("groidcinematics", "textures/gui/smith/" + name + ".png"), Math.round(x), Math.round(y), Math.round(size), Math.round(size), 0f, v, 16, 16, 16, 16 * frames);
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);

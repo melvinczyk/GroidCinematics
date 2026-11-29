@@ -34,6 +34,7 @@ public final class DelveItems {
         reg("fragment", Rarity.COMMON);
         reg("fragment_cluster", Rarity.UNCOMMON);
         reg("fragment_hoard", Rarity.RARE);
+        reg("ashes", Rarity.UNCOMMON);                                                    // the Memory Hall's Ashes, as heaps on an arena floor after a win (Hall.spoils)
         for (String k : KEYS) reg("delve_key_" + k, k.equals("mythic") ? Rarity.EPIC : Rarity.UNCOMMON);
         reg("rune_blank", Rarity.UNCOMMON);
         for (String n : icons()) reg(n, Rarity.UNCOMMON);                                  // the school emblems and every boon and curse motif (tools/gen_boon_icons.py)
@@ -127,6 +128,16 @@ public final class DelveItems {
         String f = family == null ? "blank" : family.toLowerCase(java.util.Locale.ROOT);
         for (String r : RUNES) if (r.equals(f)) return stack("rune_" + r);
         return stack("rune_blank");
+    }
+
+    /** One heap of the Memory Hall's Ashes (picked up by walking over it, never kept: Hall.spoils). */
+    public static ItemStack ashes() {
+        return stack("ashes");
+    }
+
+    public static boolean isAshes(ItemStack s) {
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(s.getItem());
+        return id != null && id.getNamespace().equals(GroidCinematics.MOD_ID) && id.getPath().equals("ashes");
     }
 
     private static ItemStack stack(String id) {

@@ -1,4 +1,4 @@
-1126	
+1125	
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52","bosses":{"groidcinematics:paimon":{"kills":3}}},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40","bosses":{"groidcinematics:paimon":{"kills":2}}},\n                         "Zeroeight":{"uuid":"5e0e1c2a-0000-4000-8000-000000000008","bosses":{"groidcinematics:paimon":{"kills":4}}}}
 1	\n                        {"melvin0czyk":{"uuid":"02433a22-8588-4003-bae0-9deded0cde52"},"Zerobarbecue117":{"uuid":"6694d52c-0985-4a24-9789-05df23c45059"},\n                         "blindhustler":{"uuid":"8c3c2ce5-c48e-40e3-99fd-a6d83fba4d40"},"Alex_K":{"uuid":"0c4f1d0e-0000-4000-8000-000000000004"}}
 1	\n            {"minecraft:husk":[\n              {"finisher":"melvin0czyk","durationMs":83412,"participants":{"melvin0czyk":{"damage":100,"share":1.0}}},\n              {"finisher":"Zerobarbecue117","durationSeconds":549.8,"participants":{"Zerobarbecue117":{"damage":96,"share":0.96},"melvin0czyk":{"damage":4,"share":0.04}}},\n              {"finisher":"mysteriousmex21","durationMs":1000,"participants":{"mysteriousmex21":{"damage":94,"share":0.94},"melvin0czyk":{"damage":6,"share":0.06}}},\n              {"finisher":"Alex_K","participants":{"Alex_K":{"damage":100,"share":1.0}}},\n              {"finisher":"blindhustler","durationMs":120500,"participants":{"blindhustler":{"damage":100,"share":1.0}}}%s],\n             "minecraft:zombie":[\n              {"finisher":"a","participants":{"a":{"damage":50,"share":0.5},"b":{"damage":50,"share":0.5}}}]}
@@ -33,7 +33,7 @@
 1	   (its moves are the mod's own: they read the attribute themselves)
 1	   (live fight failed: 
 3	   (wanted 
-2	   +
+1	   +
 1	   -
 1	   Damage 
 1	   LIVE fight (%d ticks, boss attack %.2f then %.2f = x%.2f; biggest blow of each kind before armor):
@@ -234,7 +234,7 @@
 1	 And 
 1	 Anything left will have gone.
 1	 Armor Multiplier
-4	 Ashes
+3	 Ashes
 1	 Attacks Per Combo
 1	 BROKEN
 1	 DAY
@@ -10536,7 +10536,7 @@
 1	ash_layer
 1	ash_puff
 1	ash_rain
-9	ashes
+12	ashes
 4	ashlord
 1	asin
 2	ask
@@ -21090,7 +21090,7 @@
 1	memory_orb_display
 1	memory_orb_esoteric
 1	memory_orb_heirloom
-4	memory_portal
+5	memory_portal
 1	memory_portal_filter
 1	memory_portal_hum
 24	memory_test
