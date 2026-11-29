@@ -260,6 +260,7 @@ public final class BeastLoot {
         if (sig != null) t.putString("title", sig.title());
         t.putString("bones", String.join(",", spec.bones()));   // the icon is these bones of the beast's own model (PartRenderer)
         ItemHandlerHelper.giveItemToPlayer(player, s);
+        ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(ESSENCE.get(), essence(s)));   // a break also pays essence: the part itself is still the player's, to wear or grind
         player.displayClientMessage(Component.translatable("beast_part.broke", PartItem.name(s)).withStyle(ChatFormatting.GOLD), true);
     }
 
@@ -306,17 +307,30 @@ public final class BeastLoot {
 
     // ------------------------------------------------------------------------------------------------------------------------ essence
 
-    /** Essence a part grinds into (placeholder numbers): by its beast's class, head and body worth double. */
-    static int essence(ItemStack part) {
-        CompoundTag t = part.getTag();
-        if (t == null) return 1;
-        int base = switch (t.getString("class")) {
-            case "calamity" -> 10;
-            case "beast" -> 3;
+    /** Essence by part kind (owner 2026-11-29, placeholders): a head or the body 2, a leg, wing or tail 1. */
+    static int kindEssence(Hunt.Kind k) {
+        return k == Hunt.Kind.HEAD || k == Hunt.Kind.BODY ? 2 : 1;
+    }
+
+    /** By the beast's class: a calamity's parts and kill are worth three times a beast's. */
+    static int classMult(String cls) {
+        return cls.equals("calamity") ? 3 : 1;
+    }
+
+    /** Essence every kill pays, broken parts or not: a lesser beast 1, a beast 2, a calamity 6. Breaking parts pays far more (docs/ENDGAME.md). */
+    static int killEssence(String cls) {
+        return switch (cls) {
+            case "calamity" -> 6;
+            case "beast" -> 2;
             default -> 1;
         };
-        Hunt.Kind k = Hunt.kind(t.getString("part"));
-        return (k == Hunt.Kind.HEAD || k == Hunt.Kind.BODY ? base * 2 : base) * part.getCount();
+    }
+
+    /** Essence a part is worth: on its break, and again if it is ground at a grindstone instead of worn. */
+    static int essence(ItemStack part) {
+        CompoundTag t = part.getTag();
+        if (t == null) return part.getCount();
+        return kindEssence(Hunt.kind(t.getString("part"))) * classMult(t.getString("class")) * part.getCount();
     }
 
     /** A grindstone with only a beast part in it gives essence. */
@@ -341,9 +355,10 @@ public final class BeastLoot {
         for (ItemStack st : kill(en, mob.getRandom())) drop(e, st);
     }
 
-    /** What a kill pays: its template, its element gem (a beast) or unique gem (a calamity), a calamity's Prime gem. */
+    /** What a kill pays: its essence, its template, its element gem (a beast) or unique gem (a calamity), a calamity's Prime gem. */
     static List<ItemStack> kill(Entry en, RandomSource rnd) {
         List<ItemStack> out = new ArrayList<>();
+        out.add(new ItemStack(ESSENCE.get(), killEssence(en.cls())));             // every kill pays essence; broken parts pay more
         if (en.template() != null) out.add(new ItemStack(TEMPLATES.get(en.template()).get()));
         if (en.gem() != null && !en.cls().equals("lesser")) {
             String id = en.cls().equals("calamity") ? "fallen_gems_affixes:" + en.gem() : "fallen_gems_affixes:element/" + en.gem();
