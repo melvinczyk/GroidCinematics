@@ -63,7 +63,7 @@ public final class Ashes extends SavedData {
         return Math.max(0, heat - Math.max(0, ticks) / (double) COOL_TICKS);
     }
 
-    /** A win: pays and records it; returns the Ashes paid. */
+    /** A win: records it and returns the Ashes it is worth (paid as heaps on the arena floor: Hall.spoils, then {@link #add}). */
     static int win(MinecraftServer s, UUID p, ResourceLocation boss, OrbTier tier, boolean first, boolean ascended, boolean unquiet) {
         Acct a = of(s, p);
         long now = s.overworld().getGameTime();
@@ -72,7 +72,6 @@ public final class Ashes extends SavedData {
         int paid = (int) Math.round(BASE[tier.ordinal()] * mult(heat) * (first ? FIRST : 1) * (ascended ? ASCENDED : 1) * (unquiet ? UNQUIET : 1));
         h[0] = heat + 1;
         h[1] = now;
-        a.ashes += paid;
         get(s).setDirty();
         return paid;
     }

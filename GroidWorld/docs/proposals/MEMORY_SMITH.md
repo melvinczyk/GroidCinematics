@@ -51,5 +51,11 @@ The second tab is **Sockets** (`SmithScreen`, `SmithShop.sockets`): raise one ti
   index `-1000 - offer`); every socket bursts at once. The anvil is the real anvil block now.
 - Dev: `/groid memory smith win` (every Hall boss beaten once), `win asc` (Ascended). Checked on a real Esoteric sword (5 sockets [0,2,5,3,1] -> [1,3,5,4,2], 900 Ashes).
 
+## 0.380.0 polish
+- **No weapons or gear**: `boss_wares` is empty; a boss's shelf holds only its trophy (and gilded trophy once Ascended).
+- **Ashes are a thing in the world**: the icon (`textures/gui/smith/ashes.png`, item `groidcinematics:ashes`, 12 frames) is Apotheosis's gem dust recoloured to ash, smouldering: embers rise off it and coals in it pulse.
+- **A win pays in the arena** (`Hall.spoils`): no "+N Ashes" in the title. The boss is gone and the clamp off; in the arena's middle the rewards drop (trophy, beast gem, the boss's loot) and the Ashes as smouldering heaps of 1/5/25, taken by walking over them like the Delve's Fragments. A portal home (the orb's colour) stands behind them; stepping in ends the fight. Whatever is left is taken on the way out (or after 5 minutes).
+- **The smithy** (hall v15): a blast-furnace forge with lava cauldrons and a hood in the south niche, coal and a chipped anvil beside it, grindstone, barrels, smithing table and quench cauldron along the walls, lanterns.
+
 ## Open (placeholders)
-Every number above and the prices; which pack pieces stand on each boss's shelf; the Ashes icon (Supplementaries ash, else the phoenix-ash rune).
+Every number above and the prices; which pack pieces stand on each boss's shelf; 

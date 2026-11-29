@@ -113,6 +113,11 @@ public final class Hall {
         @Nullable Ground ground;
         @Nullable net.minecraft.world.level.levelgen.structure.BoundingBox ownBox;   // an own mod arena built whole: cleared after
         boolean minotaur;
+        boolean spoils;                      // won: the rewards lie in the arena's middle, Ashes as heaps, a portal home stands by them
+        long spoilsAt;
+        @Nullable UUID exit;
+        final List<net.minecraft.world.entity.item.ItemEntity> prizes = new ArrayList<>();
+        final Map<net.minecraft.world.entity.item.ItemEntity, Integer> heaps = new HashMap<>();
         boolean spent;                      // the fight began: its orb is spent, won or lost (commit)
         @Nullable com.groid.cinematics.added.legend.arena.LegendArena.Fight legend;   // a legend's Monument: its boss steps out a moment after the start
         UUID boss;
@@ -229,7 +234,7 @@ public final class Hall {
     // ---- placing the hall ----
 
     /** The hall's version: a new one is placed over a cleared box (the old shrines would linger, as a structure never places air). */
-    private static final int VERSION = 14;
+    private static final int VERSION = 15;
 
     /** Places the hall once per world (and again when it changes), with a floating head over every shrine. */
     static void ensure(ServerLevel mem) {
@@ -1231,12 +1236,15 @@ public final class Hall {
         Records.changed(p.server);
         boolean paid = v.pays && !v.stake.isEmpty();
         int ashes = 0;
+        List<ItemStack> prizes = new ArrayList<>();
+        int color = 0xFF6F00;
         if (!v.stake.isEmpty()) {                                              // every win pays Ashes (docs/proposals/MEMORY_SMITH.md), less for each repeat of this boss
             MemoryOrb o = (MemoryOrb) v.stake.getItem();
+            color = o.tier.color;
             ashes = Ashes.win(p.server, p.getUUID(), asc ? ascended(s.boss) : s.boss, o.tier, r.wins == 1, asc, o.unquiet);
             if (o.unquiet) {                                                   // an Unquiet orb: a beast gem on top of every win (the orb is spent either way)
                 ItemStack gem = com.groid.cinematics.added.beast.BeastLoot.bonusGem(p.getRandom());
-                if (!gem.isEmpty()) giveOrb(p, gem);
+                if (!gem.isEmpty()) prizes.add(gem);
             }
             if (!paid) spend(p, v);
         }
@@ -1249,14 +1257,156 @@ public final class Hall {
                     ench.add(new CompoundTag());
                     head.getOrCreateTag().put("Enchantments", ench);
                 }
-                if (!head.isEmpty()) giveOrb(p, head);
+                if (!head.isEmpty()) prizes.add(head);
             }
             v.loot = v.boss;
             spend(p, v);
         }
-        endFight(p, v);
-        title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD), Component.literal(time(ticks) + (ashes > 0 ? "   +" + ashes + " Ashes" : "")).withStyle(ChatFormatting.GRAY));
+        spoils(p, v, prizes, ashes, color);
+        title(p, Component.literal(s.name).withStyle(asc ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD), Component.literal(time(ticks)).withStyle(ChatFormatting.GRAY));
         p.level().playSound(null, p.blockPosition(), paid ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 1f);
+    }
+
+    /**
+     * After a win the player stays in the arena: the clamp is off and the boss gone; the rewards lie in the arena's middle (Ashes as smouldering heaps taken by
+     * walking over them, as the Delve's Fragments) and a portal home stands by them. Stepping through it (or {@link #SPOILS_LIMIT}) ends the fight ({@link #endFight}),
+     * which takes whatever was left for the player.
+     */
+    private static void spoils(ServerPlayer p, Visit v, List<ItemStack> prizes, int ashes, int color) {
+        ServerLevel lv = p.serverLevel();
+        Duel.end(p);
+        Entity b = v.boss == null ? null : lv.getEntity(v.boss);
+        if (b != null) com.groid.cinematics.added.exomech.ExoBoot.dismiss(b);
+        if (b != null && !(b instanceof LivingEntity le && le.isDeadOrDying())) b.discard();   // a dying boss still drops its loot (loot(), into the spoils)
+        v.boss = null;                                                         // its removal is no longer the fight's
+        p.heal(p.getMaxHealth());
+        v.spoils = true;
+        v.spoilsAt = p.server.overworld().getGameTime();
+        Vec3 c = centre(lv, p, v);
+        for (ItemStack s : prizes) prize(lv, v, s, c);
+        int[] values = com.groid.cinematics.memory.delve.DelveItems.VALUES, count = new int[values.length];
+        int rest = ashes;
+        for (int i = 0; i < values.length; i++) {
+            count[i] = rest / values[i];
+            rest %= values[i];
+        }
+        while (count[0] + count[1] + count[2] > 12) {                         // never a swarm: five singles fold into a heap of five
+            if (count[2] >= 5) { count[2] -= 5; count[1]++; } else if (count[1] >= 5) { count[1] -= 5; count[0]++; } else break;
+        }
+        for (int i = 0; i < values.length; i++)
+            for (int k = 0; k < count[i]; k++) {
+                ItemStack heap = com.groid.cinematics.memory.delve.DelveItems.ashes();
+                if (heap.isEmpty()) { Ashes.add(p.server, p.getUUID(), values[i]); continue; }
+                heap.setCount(3 - i);                                          // a bigger heap looks bigger
+                var e = drop(lv, heap, c);
+                e.setPickUpDelay(32767);                                       // never picked up by the game: spoilsTick takes it
+                v.heaps.put(e, values[i]);
+            }
+        lv.sendParticles(ParticleTypes.LARGE_SMOKE, c.x, c.y + 0.5, c.z, 30, 0.6, 0.4, 0.6, 0.02);
+        lv.sendParticles(ParticleTypes.LAVA, c.x, c.y + 0.3, c.z, 12, 0.5, 0.2, 0.5, 0);
+        Vec3 to = new Vec3(p.getX() - c.x, 0, p.getZ() - c.z);
+        Vec3 dir = to.lengthSqr() < 1 ? new Vec3(0, 0, 1) : to.normalize();
+        Vec3 at = c.add(dir.scale(-4));                                        // behind the spoils, seen past them
+        MemoryPortal door = new MemoryPortal(MemoryEntities.PORTAL.get(), lv);
+        door.setPos(at.x, c.y, at.z);
+        door.setYRot(Math.round((float) Math.toDegrees(Math.atan2(-dir.x, dir.z)) / 90F) * 90F);
+        door.setScale(0.6F);
+        door.setColor(color);
+        lv.addFreshEntity(door);
+        v.exit = door.getUUID();
+        lv.playSound(null, BlockPos.containing(at), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(GroidCinematics.id("memory_portal")), SoundSource.BLOCKS, 3f, 1f);
+    }
+
+    private static final long SPOILS_LIMIT = 20 * 60 * 5;
+
+    private static net.minecraft.world.entity.item.ItemEntity drop(ServerLevel lv, ItemStack s, Vec3 c) {
+        var rnd = lv.getRandom();
+        var e = new net.minecraft.world.entity.item.ItemEntity(lv, c.x, c.y + 0.8, c.z, s, (rnd.nextDouble() - 0.5) * 0.3, 0.3 + rnd.nextDouble() * 0.15, (rnd.nextDouble() - 0.5) * 0.3);
+        e.setUnlimitedLifetime();
+        lv.addFreshEntity(e);
+        return e;
+    }
+
+    private static void prize(ServerLevel lv, Visit v, ItemStack s, Vec3 c) {
+        var e = drop(lv, s, c);
+        e.setPickUpDelay(20);
+        v.prizes.add(e);
+    }
+
+    /** The arena's middle, on its floor; the player's own spot when it cannot be found. */
+    private static Vec3 centre(ServerLevel lv, ServerPlayer p, Visit v) {
+        double x, z;
+        if (v.ownBox != null) {
+            var c = v.ownBox.getCenter();
+            x = c.getX() + 0.5;
+            z = c.getZ() + 0.5;
+        } else if (v.arena != null && v.ground != null) {
+            x = v.arena.getX() + v.ground.size().getX() / 2.0;
+            z = v.arena.getZ() + v.ground.size().getZ() / 2.0;
+        } else if (v.arena != null) {
+            x = v.arena.getX() + 0.5;
+            z = v.arena.getZ() + 0.5;
+        } else return p.position();
+        if ((x - p.getX()) * (x - p.getX()) + (z - p.getZ()) * (z - p.getZ()) > 80 * 80) return p.position();
+        int top = (int) Math.floor(p.getY()) + 6;
+        for (int y = top; y > top - 24; y--) {
+            BlockPos at = BlockPos.containing(x, y, z);
+            if (!lv.getBlockState(at).getCollisionShape(lv, at).isEmpty() && lv.getBlockState(at.above()).getCollisionShape(lv, at.above()).isEmpty()
+                    && lv.getBlockState(at.above(2)).getCollisionShape(lv, at.above(2)).isEmpty()) return new Vec3(x, y + 1, z);
+        }
+        return p.position();
+    }
+
+    /** While the spoils lie: heaps within reach are taken (near ones drift to the player); the portal takes them home. */
+    private static void spoilsTick(ServerPlayer p, Visit v, long now) {
+        ServerLevel lv = p.serverLevel();
+        for (var it = v.heaps.entrySet().iterator(); it.hasNext(); ) {
+            var k = it.next();
+            var e = k.getKey();
+            if (!e.isAlive()) { it.remove(); continue; }
+            if (e.tickCount < 15) continue;
+            Vec3 to = p.position().add(0, 0.7, 0).subtract(e.position());
+            double d = to.length();
+            if (d < 1.4) {
+                Ashes.add(p.server, p.getUUID(), k.getValue());
+                ashSound(p, k.getValue());
+                e.discard();
+                it.remove();
+            } else if (d < 5) e.setDeltaMovement(e.getDeltaMovement().scale(0.6).add(to.normalize().scale(0.18)));
+            else if (now % 10 == 0) lv.sendParticles(ParticleTypes.SMOKE, e.getX(), e.getY() + 0.3, e.getZ(), 1, 0.05, 0.05, 0.05, 0.01);
+        }
+        Entity door = v.exit == null ? null : lv.getEntity(v.exit);
+        if (door instanceof MemoryPortal pt && pt.inside(p) || now - v.spoilsAt > SPOILS_LIMIT || door == null && now - v.spoilsAt > 40) endFight(p, v);
+    }
+
+    /** What taking a heap of Ashes sounds like: embers settling, louder for a bigger heap. */
+    private static void ashSound(ServerPlayer p, int value) {
+        float pitch = 1.1f + (p.getRandom().nextFloat() - 0.5f) * 0.2f;
+        p.level().playSound(null, p.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.25f, 1.8f);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.35f, pitch);
+        if (value >= 5) p.level().playSound(null, p.blockPosition(), SoundEvents.CAMPFIRE_CRACKLE, SoundSource.PLAYERS, 0.9f, 1f);
+        if (value >= 25) p.level().playSound(null, p.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.3f, 0.6f);
+    }
+
+    /** The spoils end: what was left is the player's (Ashes to the purse, items to the pack), the portal closes. */
+    private static void settleSpoils(ServerPlayer p, Visit v) {
+        int left = 0;
+        for (var k : v.heaps.entrySet()) {
+            if (k.getKey().isAlive()) left += k.getValue();
+            k.getKey().discard();
+        }
+        if (left > 0) Ashes.add(p.server, p.getUUID(), left);
+        for (var e : v.prizes) {
+            if (e.isAlive() && !e.getItem().isEmpty()) giveOrb(p, e.getItem().copy());
+            e.discard();
+        }
+        v.heaps.clear();
+        v.prizes.clear();
+        ServerLevel lv = p.serverLevel();
+        Entity door = v.exit == null ? null : lv.getEntity(v.exit);
+        if (door != null) door.discard();
+        v.exit = null;
+        v.spoils = false;
     }
 
     /** A paying win's boss dropping its loot (after its death, so after {@link #won}): the drops go to the player. */
@@ -1265,7 +1415,8 @@ public final class Hall {
             if (boss.getUUID().equals(v.loot)) {
                 v.loot = null;
                 ServerPlayer p = boss.getServer() == null ? null : boss.getServer().getPlayerList().getPlayer(v.player);
-                if (p != null) for (var d : drops) giveOrb(p, d.getItem().copy());
+                if (p != null && v.spoils) for (var d : drops) prize(p.serverLevel(), v, d.getItem().copy(), centre(p.serverLevel(), p, v));
+                else if (p != null) for (var d : drops) giveOrb(p, d.getItem().copy());
                 return;
             }
     }
@@ -1277,6 +1428,7 @@ public final class Hall {
 
     /** The fight is over: the clamp off, the boss and the arena gone, the player at the Flame, rested. */
     private static void endFight(ServerPlayer p, Visit v) {
+        if (v.spoils) settleSpoils(p, v);
         Duel.end(p);
         ServerLevel mem = p.server.getLevel(MemoryRealm.DIM);
         if (mem != null) {
@@ -1425,7 +1577,8 @@ public final class Hall {
         for (Visit v : new ArrayList<>(VISITS.values())) {
             ServerPlayer p = server.getPlayerList().getPlayer(v.player);
             if (p == null || mem == null) continue;
-            if (v.fighting != null && v.boss == null && v.awaiting) {           // a summon still on its way
+            if (v.spoils) spoilsTick(p, v, now);
+            else if (v.fighting != null && v.boss == null && v.awaiting) {           // a summon still on its way
                 LivingEntity b = seek(mem, v, v.fighting);
                 if (b != null) {
                     v.awaiting = false;
