@@ -71,7 +71,7 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
 
 **The live pack stays on Apotheosis 7.3.5** (owner, 2026-11-28: the swap comes later). The future set is staged in the pack instance at `future/apoth-7.4.8/` (`SWAP.md` says
 what to remove and add): `Apotheosis-1.20.1-7.4.8-groid2` (our fork `Apotheosis-Groid`, branch `groid`; 7.3.5 is tagged `v7.3.5-groid5`), `ApotheoticAdditionsV2.2.2`, `fallen_lib-1.4.6`,
-`fallen_gems_affixes-1.20.1-2.1.4-groid` (our fork `FallenGemsAffixes-Groid`, `main`), `PassiveSkillTree-1.20.1-BETA-0.6.13a-groid4` and `ancientreforging-1.2.4-groid5`. Tested on the dev client
+`fallen_gems_affixes-1.20.1-2.1.4-groid` (our fork `FallenGemsAffixes-Groid`, `main`), `PassiveSkillTree-1.20.1-BETA-0.6.13a-groid4` and `ancientreforging-1.2.4-groid6`. Tested on the dev client
 (`-Papoth`) only; the pack has never been launched with it and the server needs the same change.
 - **Passive Skill Tree** (`PassiveSkillTree-Groid`, branch `groid`, cloned from daripher/Passive-Skill-Tree, GPL-3.0): still **0.6.13a** (the pre-overhaul version the pack uses; 0.6.14a rewrote
   122 bonus classes and 0.7 is the overhaul, so neither is used), plus the pack's old `mergefix-groid2` patch rebuilt from its bytecode (a player's offhand is hotbar slot 0:
@@ -81,9 +81,9 @@ what to remove and add): `Apotheosis-1.20.1-7.4.8-groid2` (our fork `Apotheosis-
   that turned the first socket untiered). Checked on `/apoth lootify` loot: Artifact `[0,0,0,0]`, Heirloom `[0]`, Esoteric `[0,0,0,0,0]`, Ancient `[-1,...]`.
 - **Nothing changes for Common to Ancient (owner, 2026-11-29).** Reforging Common to Ancient still pays **gem dust, condensed gem dust worth 9** (change back as gem dust), at the 7.3.5
   costs; only Artifact and above pay Sigils of Rebirth (`ReforgingMenu.usesDust`, 7.4.8-groid2). Gem cutting pays dust as now. The **Ancient Reforging Table** (`AncientReforging-Groid`,
-  1.2.4-groid5) keeps dust at 3 material, 10 dust, 125 levels, and overrides Apotheotic Additions' Ancient recipe to that same cost. Checked in game 2026-11-29 (`-Papoth`): a Rare
+  1.2.4-groid6) keeps dust at 3 material, 10 dust, 125 levels, and overrides Apotheotic Additions' Ancient recipe to that same cost. Checked in game 2026-11-29 (`-Papoth`): a Rare
   reforge (2 material, 2 dust from one condensed, 7 dust back), an Epic to Mythic cut (5 Godforged Pearls, 31 dust from 4 condensed, 5 back), an Ancient reforge at the Ancient table
-  (3 material, 10 dust from 2 condensed, 8 back; the sword came out Ancient).
+  (3 material, 10 dust from 2 condensed, 8 back; the sword came out Ancient). Its screen draws the 7.3.5 reforge texture, shipped in the mod (7.4.8 redrew Apotheosis' own for a new layout, which made the Ancient table's menu draw wrong; fixed in 1.2.4-groid6).
 - **Not done:** the Esoteric Reforging Table and rarity files for the new rungs; Essence as Artifact+-only fuel (`recipes/sigil_of_rebirth_from_essence.json` feeds any reforge); the forks
   are not pushed (Fallen `main` is one commit ahead of GitHub; the Apotheosis, PST and Ancient Reforging forks have no remote of ours).
 
