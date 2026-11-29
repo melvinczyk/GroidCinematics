@@ -80,7 +80,7 @@ but works), then move it off the hand (`item replace entity @s hotbar.N from ent
 Rebuilt 2026-11-25 from the `test` instance's `mods/`: `Apotheosis-1.20.1-7.4.8.jar`, `ApotheoticAdditionsV2.2.2.jar` as `apotheotic_additions-2.2.2.jar`, and
 `fallen_lib-1.4.6.jar`: its nested `META-INF/runtime/fallen_lib-1.4.6-runtime.jar` goes to `libs/fallen_lib_runtime-1.4.6.jar`, and the outer jar, with that entry
 deleted (`zip -d`), to **`GroidWorld/run/mods/`** (on the classpath it loads twice: "Modules fallen.lib.core and fallen_lib export package"). The Fallen fork:
-`sh ./gradlew build -x test` in `FallenGemsAffixes-Groid` (online: `--offline` misses the foojay plugin). Passive Skill Tree is left out under `-Papoth` (built for 7.3.5).
+`sh ./gradlew build -x test` in `FallenGemsAffixes-Groid` (online: `--offline` misses the foojay plugin). Under `-Papoth` the dev client loads **our** forks (2026-11-28): `Apotheosis-1.20.1-7.4.8-groid1.jar` (`Apotheosis-Groid`), `PassiveSkillTree-1.20.1-BETA-0.6.13a-groid4.jar` (`PassiveSkillTree-Groid`: the `-all` build, with jarJar) and `ancientreforging-1.2.4-groid4.jar` (`AncientReforging-Groid`); after replacing any of these in `libs/`, delete its folder in `~/.gradle/caches/forge_gradle/deobf_dependencies/local/` or the old one keeps loading. `GroidWorld/run/mods/` needs `fallen_lib_core-1.4.6.jar` (see above).
 
 ## Notes from the beast overhauls (0.259-0.260)
 - A test player killed by what it tests leaves the client on the death screen and every later command meaningless: `python tools/agent.py respawn`.
