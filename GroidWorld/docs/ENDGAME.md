@@ -67,11 +67,12 @@ Fusion Altar in the Memory Hall (two same-purity element gems, a Prime gem for t
   beasts as having no parts (assets not ready); rerun before believing a `NO PART SYSTEM`.
 - Dev client `libs/`: gitignored and **lost with a deleted worktree**. Rebuilding it: `docs/AGENT_TESTING.md`, "Rebuilding libs/".
 
-## 5. The Apotheosis 7.4.8 swap (done in the pack instance 2026-11-28)
+## 5. The Apotheosis 7.4.8 swap (built and staged 2026-11-28, **not applied**)
 
-The **pack instance** now runs (replaced jars kept in `mods-old-jars/apoth-7.3.5-swap-2026-11-28/`): `Apotheosis-1.20.1-7.4.8-groid1` (our fork `Apotheosis-Groid`, branch `groid`; 7.3.5 is tagged `v7.3.5-groid5`),
-`ApotheoticAdditionsV2.2.2`, `fallen_lib-1.4.6`, `fallen_gems_affixes-1.20.1-2.1.4-groid` (our fork `FallenGemsAffixes-Groid`, `main`), `PassiveSkillTree-1.20.1-BETA-0.6.13a-groid4` and
-`ancientreforging-1.2.4-groid4`. **The pack itself has not been launched on it yet; the Groid server is untouched** (it needs the same jars).
+**The live pack stays on Apotheosis 7.3.5** (owner, 2026-11-28: the swap comes later). The future set is staged in the pack instance at `future/apoth-7.4.8/` (`SWAP.md` says
+what to remove and add): `Apotheosis-1.20.1-7.4.8-groid1` (our fork `Apotheosis-Groid`, branch `groid`; 7.3.5 is tagged `v7.3.5-groid5`), `ApotheoticAdditionsV2.2.2`, `fallen_lib-1.4.6`,
+`fallen_gems_affixes-1.20.1-2.1.4-groid` (our fork `FallenGemsAffixes-Groid`, `main`), `PassiveSkillTree-1.20.1-BETA-0.6.13a-groid4` and `ancientreforging-1.2.4-groid4`. Tested on the dev client
+(`-Papoth`) only; the pack has never been launched with it and the server needs the same change.
 - **Passive Skill Tree** (`PassiveSkillTree-Groid`, branch `groid`, cloned from daripher/Passive-Skill-Tree, GPL-3.0): still **0.6.13a** (the pre-overhaul version the pack uses; 0.6.14a rewrote
   122 bonus classes and 0.7 is the overhaul, so neither is used), plus the pack's old `mergefix-groid2` patch rebuilt from its bytecode (a player's offhand is hotbar slot 0:
   `OffhandFix`, `OffhandShieldAttributes`), plus **0.6.14a's Apotheosis 7.4 compat only** (`compat/apotheosis`, `mixin/apotheosis`: 7.4 moved `adventure.affix.socket` to `adventure.socket`).
