@@ -24,7 +24,7 @@ class and model bones), **calamity smithing templates** (one per calamity; Nectr
 | Beasts and calamities | gems on a kill (**hunting-only**: nothing else pays element or calamity gems, except one element gem per Unquiet orb run, docs/delve/MEMORY_HALL.md); parts on a break |
 | Beast parts | a break pays the **part** (to wear as an armor addon, anvil) **and essence** for it; the part can still be ground for its essence again instead of worn. |
 | Beast kills | every kill pays **Beast Essence** (lesser 1, beast 2, calamity 6), parts broken or not; breaking parts pays far more (owner 2026-11-29). |
-| Beast Essence | **the Artifact+ reforge material** (Artifact, Heirloom, Esoteric), in place of gem dust; Common to Ancient stay on dust. Comes with the 7.4.8 swap (section 5). |
+| Beast Essence | **the Artifact+ reforge material** (Artifact, Heirloom, Esoteric), in place of gem dust; Common to Ancient stay on dust. Comes with the 7.4.8 swap (section 5): the **Esoteric Reforging Table** (Ancient Reforging fork 1.2.4-groid7) reforges Artifact, Heirloom and Esoteric for 2 material + 5/8/12 essence + 150/175/200 levels (placeholders); the vanilla and Ancient tables stop at Ancient. |
 | **Delve** | the **main source of rung materials**, by rating band (it is repeatable, so never a flat rate); old Apotheosis and Fallen gems, never the new ones. Pays no gem dust. |
 | **Memory bosses** (one difficulty each; its `orb` in `memory/hall.json` is the difficulty) | mostly **socket items**: Reinforced Gem Slate from every boss, the Sigil of Elevation from the hardest (Esoteric-orb) ones; little or no rung material. First win and first Ascended win only (no farming). |
 | Mythic bosses | Fabled only (unchanged); no source in code yet |
@@ -85,7 +85,8 @@ what to remove and add): `Apotheosis-1.20.1-7.4.8-groid2` (our fork `Apotheosis-
   1.2.4-groid6) keeps dust at 3 material, 10 dust, 125 levels, and overrides Apotheotic Additions' Ancient recipe to that same cost. Checked in game 2026-11-29 (`-Papoth`): a Rare
   reforge (2 material, 2 dust from one condensed, 7 dust back), an Epic to Mythic cut (5 Godforged Pearls, 31 dust from 4 condensed, 5 back), an Ancient reforge at the Ancient table
   (3 material, 10 dust from 2 condensed, 8 back; the sword came out Ancient). Its screen draws the 7.3.5 reforge texture, shipped in the mod (7.4.8 redrew Apotheosis' own for a new layout, which made the Ancient table's menu draw wrong; fixed in 1.2.4-groid6).
-- **Not done:** the Esoteric Reforging Table and rarity files for the new rungs; Essence as Artifact+-only fuel (`recipes/sigil_of_rebirth_from_essence.json` feeds any reforge); the forks
+- **Essence reforge (0.383.0, owner 2026-11-29):** Apotheosis 7.4.8-groid3 takes Beast Essence (`ReforgingMenu.highFuel`, by registry id) for every reforge above Ancient, never gem dust or Sigils of Rebirth; the essence-to-sigil recipe is gone. The Esoteric Reforging Table (1.2.4-groid7: the Ancient table's block and menu at max rarity Esoteric, purpur and violet; recipe: Ancient table, Galactic Core, 2 essence, 3 purpur) carries the reforging recipes for Artifact, Heirloom and Esoteric. Checked in game (`-Papoth`): an Artifact sword reforged for 2 Artifact Shards and 5 essence and stayed Artifact; with gem dust in the fuel slot it refused. Staged in `future/apoth-7.4.8` (SWAP.md).
+- **Not done:** rarity files for the new rungs' gem values; the forks
   are not pushed (Fallen `main` is one commit ahead of GitHub; the Apotheosis, PST and Ancient Reforging forks have no remote of ours).
 
 ## 6. Part coverage (verified 2026-11-23 with `selftest`)
