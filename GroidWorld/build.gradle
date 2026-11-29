@@ -148,11 +148,11 @@ dependencies {
     // the planned gear stack (dev client only, opt in with -Papoth; docs/AGENT_TESTING.md "Real gear"): Apotheosis 7.4.8, Apotheotic Additions 2.2.2
     // (Artifact, Heirloom, Esoteric), fallen_lib 1.4.6 (its dev builds) and the Fallen fork (tiered sockets, Fabled). The live pack is still on 7.3.5.
     if (project.hasProperty('apoth')) {
-        runtimeOnly fg.deobf("local:Apotheosis:1.20.1-7.4.8-groid2")   // our fork (Apotheosis-Groid, branch groid): gem dust reforges Common to Ancient
+        runtimeOnly fg.deobf("local:Apotheosis:1.20.1-7.4.8-groid3")   // our fork (Apotheosis-Groid, branch groid): gem dust reforges Common to Ancient, Beast Essence Artifact and above
         runtimeOnly fg.deobf("local:apotheotic_additions:2.2.2")
         // fallen_lib's core (a launcher service and a mod in one jar) goes in run/mods, not here: on the classpath it loads twice and the launch dies
         runtimeOnly fg.deobf("local:fallen_lib_runtime:1.4.6")
-        runtimeOnly fg.deobf("local:ancientreforging:1.2.4-groid6")   // our Ancient Reforging Table fork (AncientReforging-Groid), paid in gem dust
+        runtimeOnly fg.deobf("local:ancientreforging:1.2.4-groid7")   // our Ancient Reforging Table fork (AncientReforging-Groid): the Ancient table paid in gem dust, the Esoteric table (Artifact to Esoteric) in Beast Essence
         runtimeOnly fg.deobf("local:fallen_gems_affixes:groid")   // the Fallen fork (FallenGemsAffixes-Groid, 2.1.4), built and copied in by hand
     }
     devOnly "Trials", "Final"                          // Trials Chambers (MIT): the Copper Works copies some of its chambers with their blocks (docs/delve/SETS.md)
