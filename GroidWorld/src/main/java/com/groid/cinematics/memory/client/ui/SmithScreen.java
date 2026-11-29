@@ -458,7 +458,6 @@ public class SmithScreen extends Screen {
             fill(g, x + size - 3, sy + size - 3, x + size, sy + size, prong, 1);
             icon(g, (filled ? "gem_" : "socket_") + t, x + 3, sy + 3, size - 6);
             small(g, TIER[t], x + size / 2f, sy + size + 3, on ? TIER_RGB[t] : FAINT, 1);
-            if (on) fill(g, x + size / 2f, sy - 7, x + size / 2f + 1, sy, HOT, .8f);
             if (r != null && r.age() >= BURST && rose(c, r, j)) burstRing(g, x, sy, size, r, tierOf(c.tags().get(j)));
             if (hov) {
                 String gemName = f.length > 4 ? f[4] : "";
