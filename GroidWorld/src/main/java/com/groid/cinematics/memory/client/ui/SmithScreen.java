@@ -456,7 +456,10 @@ public class SmithScreen extends Screen {
             fill(g, x + size - 3, sy, x + size, sy + 3, prong, 1);
             fill(g, x, sy + size - 3, x + 3, sy + size, prong, 1);
             fill(g, x + size - 3, sy + size - 3, x + size, sy + size, prong, 1);
-            icon(g, (filled ? "gem_" : "socket_") + t, x + 3, sy + 3, size - 6);
+            icon(g, "socket_" + t, x + 3, sy + 3, size - 6);
+            ItemStack gem = filled ? gemIn(c.icon(), f) : ItemStack.EMPTY;                       // the gem itself in its setting, so the player sees which one rises
+            if (!gem.isEmpty()) DelveUi.item(g, gem, x + 5, sy + 5, size - 10);
+            else if (filled) icon(g, "gem_" + t, x + 3, sy + 3, size - 6);
             small(g, TIER[t], x + size / 2f, sy + size + 3, on ? TIER_RGB[t] : FAINT, 1);
             if (r != null && r.age() >= BURST && rose(c, r, j)) burstRing(g, x, sy, size, r, tierOf(c.tags().get(j)));
             if (hov) {
@@ -474,6 +477,19 @@ public class SmithScreen extends Screen {
         small(g, tier >= TIER.length - 1 ? "Fits every gem" : "Fits gems up to " + TIER[tier], cx, slotY(cnt - 1, cnt) + size + 13, DIM, 1);
         ladder(g, c, tier, r);
         sparks(g, now);
+    }
+
+    /** The gem in a socket: the piece's {@code affix_data.gems} at the socket index the server sent (the tag's 8th field); EMPTY if unknown. */
+    private static ItemStack gemIn(ItemStack piece, String[] f) {
+        var data = piece.getTagElement("affix_data");
+        if (data == null || f.length < 8) return ItemStack.EMPTY;
+        try {
+            var gems = data.getList("gems", 10);
+            int k = Integer.parseInt(f[7]);
+            return k >= 0 && k < gems.size() ? ItemStack.of(gems.getCompound(k)) : ItemStack.EMPTY;
+        } catch (NumberFormatException e) {
+            return ItemStack.EMPTY;
+        }
     }
 
     /** Whether socket {@code j} rose in raise {@code r} (it now stands above where it was). */
