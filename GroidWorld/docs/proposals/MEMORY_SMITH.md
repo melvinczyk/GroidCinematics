@@ -27,7 +27,7 @@ The smith's screen has two tabs, **Wares** and **Forge** (`SmithShop.open(p, tab
 The second tab is **Sockets** (`SmithScreen`, `SmithShop.sockets`): raise one tiered socket (`affix_data.tiered_socket_tiers`, the Fallen fork's) a tier for Ashes.
 - **Which gear**: only pieces of Apotheosis rarity **Artifact or better** (`SmithShop.cap`, matched on the path of `affix_data.rarity`). Each rarity has a highest
   socket tier: **Artifact up to Rare, Heirloom up to Mythic, Esoteric up to Ancient** (Fabled, above Esoteric, also Ancient). Lower gear is not listed; the server
-  refuses a raise past the cap (`raise`). Prices `socket_prices` (Uncommon 60 .. Ancient 900), `socket_unlock` (10 Hall bosses beaten before any raise).
+  refuses a raise past the cap (`raise`). Prices `socket_prices` (Uncommon 60 .. Ancient 900), `socket_unlock` (0 since 0.381.0: no bosses needed; the rarity cap is the only limit).
 - **Screen**: the carried pieces on the left (a pip per socket in its tier's colour); the chosen piece floats over a hot anvil in a forge (coals, embers), its sockets
   set under it, one row up to five, two rows for six to eight; on the right a **tier rail** from Common to Ancient: lit up to this socket's tier, the next tier's
   price, tiers past the piece's cap locked under a ceiling mark; the Raise button under it (a lock and a bosses-beaten bar while locked).
@@ -56,6 +56,8 @@ The second tab is **Sockets** (`SmithScreen`, `SmithShop.sockets`): raise one ti
 - **Ashes are a thing in the world**: the icon (`textures/gui/smith/ashes.png`, item `groidcinematics:ashes`, 12 frames) is Apotheosis's gem dust recoloured to ash, smouldering: embers rise off it and coals in it pulse.
 - **A win pays in the arena** (`Hall.spoils`): no "+N Ashes" in the title. The boss is gone and the clamp off; in the arena's middle the rewards drop (trophy, beast gem, the boss's loot) and the Ashes as smouldering heaps of 1/5/25, taken by walking over them like the Delve's Fragments. A portal home (the orb's colour) stands behind them; stepping in ends the fight. Whatever is left is taken on the way out (or after 5 minutes).
 - **The smithy** (hall v15): a blast-furnace forge with lava cauldrons and a hood in the south niche, coal and a chipped anvil beside it, grindstone, barrels, smithing table and quench cauldron along the walls, lanterns.
+
+- **0.381.0: sockets are the smith's main trade.** He opens on the Sockets tab (first, left of Wares), and raising needs no bosses beaten (`socket_unlock` 0). The anvil icon is redrawn (classic anvil, L2 Complements Eternal Anvil grain, a hot bar on the face).
 
 ## Open (placeholders)
 Every number above and the prices; which pack pieces stand on each boss's shelf; 

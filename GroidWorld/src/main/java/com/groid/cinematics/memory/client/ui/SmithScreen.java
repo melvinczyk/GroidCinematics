@@ -202,8 +202,8 @@ public class SmithScreen extends Screen {
         rivet(g, X + W - 6, Y + H - 6, 1);
         icon(g, "anvil", X + 8, Y + 5, 16);
         text(g, "SMITH", X + 28, Y + 9, HOT, 1);
-        tab(g, 0, "bag", "Wares", X + 92);
-        tab(g, 1, "gem_3", "Sockets", X + 92 + 70);
+        tab(g, 1, "gem_3", "Sockets", X + 92);                                                // sockets first: the smith's main trade
+        tab(g, 0, "bag", "Wares", X + 92 + 70);
         String bal = String.valueOf(tab == 1 ? shownWallet(raising()) : m.wallet());
         textR(g, bal, X + W - 10, Y + 9, ASH, 1);
         icon(g, "ashes", X + W - 10 - font.width(bal) - 15, Y + 5, 14);
