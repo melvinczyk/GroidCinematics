@@ -79,6 +79,7 @@ public final class BeastLoot {
         modBus.addListener(BeastLoot::tab);
         MinecraftForge.EVENT_BUS.register(BeastLoot.class);
         MinecraftForge.EVENT_BUS.register(BeastAddon.class);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) modBus.addListener(AddonClient::layers);
     }
 
     private static SmithingTemplateItem template(String id) {

@@ -20,20 +20,20 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * GROID: a beast part as an armor addon (docs/proposals/ENDGAME_REWARDS.md section 11). At an anvil, armor on the left and a {@code beast_part} on the right
  * gives that piece one addon (tag {@code beast_addon}); the piece keeps all its own stats. The part's kind picks the piece and the stat, the beast's class
- * the size: head: helmet, crit chance; body: chestplate, max health; legs and arms: leggings, movement speed; tail and wing: boots, dodge chance.
- * One addon a piece. The modifier is added by event (not written into the stack's own attribute list, which would drop the armor's base stats).
+ * the size. Where it fits: {@link #fits}; the stat follows the piece: helmet crit chance, chestplate max health, leggings movement speed, boots dodge chance.
+ * One addon a piece; a new part replaces the old. The modifier is added by event (not written into the stack's own attribute list, which would drop the armor's base stats).
  */
 public final class BeastAddon {
     private BeastAddon() {}
 
     private static final String TAG = "beast_addon";
 
-    private static EquipmentSlot slot(Hunt.Kind k) {
+    /** Where a part may be worn (owner 2026-11-29): a head on the helmet; arms, the body, wings and tails on the chestplate; legs on the leggings or the boots. */
+    static boolean fits(Hunt.Kind k, EquipmentSlot s) {
         return switch (k) {
-            case HEAD -> EquipmentSlot.HEAD;
-            case BODY -> EquipmentSlot.CHEST;
-            case LEG_FORE, LEG_HIND -> EquipmentSlot.LEGS;
-            case WING, TAIL -> EquipmentSlot.FEET;
+            case HEAD -> s == EquipmentSlot.HEAD;
+            case LEG_FORE, BODY, WING, TAIL -> s == EquipmentSlot.CHEST;
+            case LEG_HIND -> s == EquipmentSlot.LEGS || s == EquipmentSlot.FEET;
         };
     }
 
@@ -66,14 +66,15 @@ public final class BeastAddon {
     public static void anvil(AnvilUpdateEvent e) {
         ItemStack armor = e.getLeft(), part = e.getRight();
         if (part.getItem() != BeastLoot.PART.get() || !(armor.getItem() instanceof ArmorItem a) || !part.hasTag() || !part.getTag().contains("part")) return;
-        if (armor.hasTag() && armor.getTag().contains(TAG)) return;
-        EquipmentSlot s = slot(Hunt.kind(part.getTag().getString("part")));
-        if (a.getEquipmentSlot() != s) return;
+        // a piece already wearing a part takes the new one in its place (owner 2026-11-29): the old part is lost
+        if (!fits(Hunt.kind(part.getTag().getString("part")), a.getEquipmentSlot())) return;
         ItemStack out = armor.copy();
         CompoundTag t = new CompoundTag();
         t.putString("beast", part.getTag().getString("beast"));
         t.putString("part", part.getTag().getString("part"));
         t.putInt("tier", tier(part.getTag().getString("class")));
+        t.putString("class", part.getTag().getString("class"));
+        t.putString("bones", part.getTag().getString("bones"));   // drawn on the worn piece (AddonLayer)
         out.getOrCreateTag().put(TAG, t);
         e.setOutput(out);
         e.setMaterialCost(1);
