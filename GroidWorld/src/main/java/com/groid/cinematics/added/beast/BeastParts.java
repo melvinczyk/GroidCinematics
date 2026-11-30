@@ -687,7 +687,7 @@ public final class BeastParts {
             Vec3 f = BeastBody.forward(this.mob), to = by.position().subtract(this.mob.position()).multiply(1, 0, 1);
             if (to.lengthSqr() > 1.0E-3 && f.dot(to.normalize()) < -0.3) this.mob.getPersistentData().putInt("BeastPivot", 20);
         }
-        if (!this.broken(part.spec) && (part.spec.breakAt() > 0 || Hunt.kind(part.spec.name()) != Hunt.Kind.BODY) && this.fillRupture(part.spec, dealt))
+        if (!this.broken(part.spec) && (part.spec.breakAt() > 0 || Hunt.kind(part.spec.name()) != Hunt.Kind.BODY) && this.fillRupture(part.spec, dealt * BeastAddon.breakMult(source.getEntity(), this.mob)))
             this.breakPart(part, level, at, source.getEntity());
         return true;
     }

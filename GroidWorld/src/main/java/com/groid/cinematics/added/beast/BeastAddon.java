@@ -117,5 +117,74 @@ public final class BeastAddon {
         p.getOrCreateTag().putString("part", t.getString("part"));
         e.getToolTip().add(Component.translatable("beast_addon.line", BeastLoot.PartItem.name(p)).withStyle(ChatFormatting.GOLD));
         e.getToolTip().add(Component.literal(" ").append(stat).withStyle(ChatFormatting.BLUE));
+        e.getToolTip().add(Component.literal(" ").append(Component.translatable("beast_addon.edge", Math.round(EDGE[Math.min(2, Math.max(0, tr))] * 100))).withStyle(ChatFormatting.DARK_RED));
+        e.getToolTip().add(Component.literal(" ").append(Component.translatable("beast_addon.set")).withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    // ------------------------------------------------------------------------------------------------------------ Hunter's edge (section 13)
+
+    /** Hunter's edge per worn part of a beast (more damage to it, less from it, its parts break faster), by class: lesser, beast, calamity. */
+    private static final double[] EDGE = {0.04, 0.06, 0.10};
+
+    /** The edge a player has against this mob: the sum over the pieces wearing its parts, half again with two or more (the 2-piece), at most 0.6. */
+    static double edge(net.minecraft.world.entity.player.Player p, net.minecraft.world.entity.Entity mob) {
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+        if (id == null) return 0;
+        String want = id.toString();
+        double sum = 0;
+        int n = 0;
+        for (EquipmentSlot s : ARMOR) {
+            ItemStack st = p.getItemBySlot(s);
+            if (!st.hasTag() || !st.getTag().contains(TAG)) continue;
+            CompoundTag t = st.getTag().getCompound(TAG);
+            if (!t.getString("beast").equals(want)) continue;
+            sum += EDGE[Math.min(2, Math.max(0, t.getInt("tier")))];
+            n++;
+        }
+        return Math.min(0.6, n >= 2 ? sum * 1.5 : sum);
+    }
+
+    private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+    /** How much faster a blow by {@code by} fills this beast's part break meter. */
+    static float breakMult(net.minecraft.world.entity.Entity by, net.minecraft.world.entity.Entity mob) {
+        return by instanceof net.minecraft.world.entity.player.Player p ? (float) (1 + edge(p, mob)) : 1F;
+    }
+
+    @SubscribeEvent
+    public static void hunterEdge(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        var by = e.getSource().getEntity();
+        if (by instanceof net.minecraft.world.entity.player.Player p && !(e.getEntity() instanceof net.minecraft.world.entity.player.Player)) {
+            double d = edge(p, e.getEntity());
+            if (d > 0) e.setAmount((float) (e.getAmount() * (1 + d)));
+        } else if (e.getEntity() instanceof net.minecraft.world.entity.player.Player p && by != null) {
+            double d = edge(p, by);
+            if (d > 0) e.setAmount((float) (e.getAmount() * (1 - d)));
+        }
+    }
+
+    /** The 2-piece: with two or more parts of one beast worn, each of those pieces' slot stats counts half again (a transient modifier, kept in step each second). */
+    @SubscribeEvent
+    public static void setTick(net.minecraftforge.event.TickEvent.PlayerTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END || e.player.level().isClientSide() || e.player.tickCount % 20 != 0) return;
+        java.util.Map<String, Integer> count = new java.util.HashMap<>();
+        for (EquipmentSlot s : ARMOR) {
+            ItemStack st = e.player.getItemBySlot(s);
+            if (st.hasTag() && st.getTag().contains(TAG)) count.merge(st.getTag().getCompound(TAG).getString("beast"), 1, Integer::sum);
+        }
+        for (EquipmentSlot s : ARMOR) {
+            Attribute at = attr(s);
+            if (at == null) continue;
+            var inst = e.player.getAttribute(at);
+            if (inst == null) continue;
+            UUID u = UUID.nameUUIDFromBytes(("groid_beast_set_" + s).getBytes());
+            inst.removeModifier(u);
+            ItemStack st = e.player.getItemBySlot(s);
+            if (!st.hasTag() || !st.getTag().contains(TAG) || slotOf(st) != s) continue;
+            CompoundTag t = st.getTag().getCompound(TAG);
+            if (count.getOrDefault(t.getString("beast"), 0) < 2) continue;
+            inst.addTransientModifier(new AttributeModifier(u, "Beast set", value(s, t.getInt("tier")) * 0.5,
+                    s == EquipmentSlot.LEGS ? AttributeModifier.Operation.MULTIPLY_BASE : AttributeModifier.Operation.ADDITION));
+        }
     }
 }

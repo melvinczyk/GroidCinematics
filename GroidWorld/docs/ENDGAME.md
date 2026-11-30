@@ -22,7 +22,7 @@ class and model bones), **calamity smithing templates** (one per calamity; Nectr
 | Source | Pays |
 |---|---|
 | Beasts and calamities | gems on a kill (**hunting-only**: nothing else pays element or calamity gems, except one element gem per Unquiet orb run, docs/delve/MEMORY_HALL.md); parts on a break |
-| Beast parts | a break pays the **part** (to wear as an armor addon, anvil) **and essence** for it; the part can still be ground for its essence again instead of worn. |
+| Beast parts | a break pays the **part** (to wear as an armor addon at the anvil: drawn bloody on the armor, Hunter's edge against its beast, a 2-piece bonus: `docs/proposals/ENDGAME_REWARDS.md` section 13) **and essence** for it; the part can still be ground at a grindstone for its essence again instead of worn. |
 | Beast kills | every kill pays **Beast Essence** (lesser 1, beast 2, calamity 6), parts broken or not; breaking parts pays far more (owner 2026-11-29). |
 | Beast Essence | **the Artifact+ reforge material** (Artifact, Heirloom, Esoteric), in place of gem dust; Common to Ancient stay on dust. Comes with the 7.4.8 swap (section 5): the **Esoteric Reforging Table** (Ancient Reforging fork 1.2.4-groid7) reforges Artifact, Heirloom and Esoteric for 2 material + 5/8/12 essence + 150/175/200 levels (placeholders); the vanilla and Ancient tables stop at Ancient. |
 | **Delve** | the **main source of rung materials**, by rating band (it is repeatable, so never a flat rate); old Apotheosis and Fallen gems, never the new ones. Pays no gem dust. |
