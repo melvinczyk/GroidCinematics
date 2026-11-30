@@ -99,7 +99,12 @@ public final class HuntWounds<T extends Mob & GeoEntity> extends GeoRenderLayer<
     }
 
     static ResourceLocation make(ResourceLocation base, byte[] states, int blood, Rects rectsOf) {
-        StringBuilder k = new StringBuilder(base.toString()).append('|');
+        return make(base, states, blood, rectsOf, "");
+    }
+
+    /** As {@link #make}; {@code tag} tells apart textures of the same skin and states that wound other bones (a worn part: PartRenderer). */
+    static ResourceLocation make(ResourceLocation base, byte[] states, int blood, Rects rectsOf, String tag) {
+        StringBuilder k = new StringBuilder(base.toString()).append('|').append(tag).append('|');
         for (byte b : states) k.append(b);
         String key = k.toString();
         ResourceLocation have = MADE.get(key);
