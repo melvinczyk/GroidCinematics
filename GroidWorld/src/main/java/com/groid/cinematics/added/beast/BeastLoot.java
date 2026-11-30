@@ -136,7 +136,8 @@ public final class BeastLoot {
                 int made = woundAll(m, p);
                 if (made >= 0) {
                     int got = count(p), want = want(id, made);
-                    GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={} expected={}{}", id.getPath(), TABLE.get(id).cls(), made, made, got, want, got != want ? "  MISMATCH" : "");
+                    String ess = essenceCheck(p);
+                    GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={} expected={}{}{}", id.getPath(), TABLE.get(id).cls(), made, made, got, want, ess, got != want ? "  MISMATCH" : "");
                     p.getInventory().clearContent();
                     m.discard();
                     continue;
@@ -146,7 +147,8 @@ public final class BeastLoot {
             int specs = bp == null ? 0 : bp.size(), before = 0, done = 0;
             for (int i = 0; i < specs; i++) if (bp.devBreak(bp.spec(i).name(), p) == null) done++;
             int got = count(p) - before, want = want(id, done);
-            GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={} expected={}{}{}", id.getPath(), TABLE.get(id).cls(), specs, done, got, want, specs == 0 ? "  NO PART SYSTEM" : "", got != want ? "  MISMATCH" : "");
+            String ess = essenceCheck(p);
+            GroidCinematics.LOG.info("[loot] {} [{}] parts={} broke={} dropped={} expected={}{}{}{}", id.getPath(), TABLE.get(id).cls(), specs, done, got, want, ess, specs == 0 ? "  NO PART SYSTEM" : "", got != want ? "  MISMATCH" : "");
             m.discard();
         }
         p.getInventory().clearContent();
@@ -222,6 +224,20 @@ public final class BeastLoot {
         return n;
     }
 
+    /** Dev: the essence the breaks paid against what the parts are worth, and that every part grinds to essence. */
+    private static String essenceCheck(ServerPlayer p) {
+        int paid = 0, worth = 0, zero = 0;
+        for (ItemStack s : p.getInventory().items) {
+            if (s.is(ESSENCE.get())) paid += s.getCount();
+            else if (s.is(PART.get())) {
+                int e = essence(s);
+                worth += e;
+                if (e <= 0) zero++;
+            }
+        }
+        return " essence=" + paid + "/" + worth + (paid != worth ? "  ESSENCE MISMATCH" : "") + (zero > 0 ? "  " + zero + " PARTS GRIND TO 0" : "");
+    }
+
     private static int count(ServerPlayer p) {
         int n = 0;
         for (ItemStack s : p.getInventory().items) if (s.getItem() == PART.get()) n += s.getCount();
@@ -268,6 +284,12 @@ public final class BeastLoot {
     public static final class PartItem extends Item {
         public PartItem(Properties p) {
             super(p);
+        }
+
+        /** The grindstone takes only gear unless an item says it may go in: a part does, to grind into essence (grind). */
+        @Override
+        public boolean canGrindstoneRepair(ItemStack stack) {
+            return true;
         }
 
         @Override

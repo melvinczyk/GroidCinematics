@@ -73,6 +73,10 @@ public final class PartRenderer extends BlockEntityWithoutLevelRenderer {
             fallback(stack, ctx, pose, buffers, light, overlay);
             return;
         }
+        List<float[]> saved = new ArrayList<>();
+        List<GeoBone> all = new ArrayList<>();
+        for (GeoBone bone : bones) rest(bone, all, saved);   // the model is shared with every live beast of its kind: draw the part at rest, not mid-swing
+        try {
         float[] b = {1E9F, 1E9F, 1E9F, -1E9F, -1E9F, -1E9F};
         for (GeoBone bone : bones) bounds(bone, b);
         float ext = Math.max(b[3] - b[0], Math.max(b[4] - b[1], b[5] - b[2]));
@@ -89,6 +93,31 @@ public final class PartRenderer extends BlockEntityWithoutLevelRenderer {
         var buf = buffers.getBuffer(rt);
         for (GeoBone bone : bones) g.renderRecursively(pose, (software.bernie.geckolib.core.animatable.GeoAnimatable) r.entity(), bone, rt, buffers, buf, true, 0F, light, overlay, 1F, 1F, 1F, 1F);
         pose.popPose();
+        } finally {
+            for (int i = 0; i < all.size(); i++) restore(all.get(i), saved.get(i));
+        }
+    }
+
+    /** Puts a bone and its children in their rest pose, shown, and saves what they were. */
+    private static void rest(GeoBone bone, List<GeoBone> all, List<float[]> saved) {
+        all.add(bone);
+        saved.add(new float[]{bone.getRotX(), bone.getRotY(), bone.getRotZ(), bone.getPosX(), bone.getPosY(), bone.getPosZ(),
+                bone.getScaleX(), bone.getScaleY(), bone.getScaleZ(), bone.isHidden() ? 1 : 0, bone.isHidingChildren() ? 1 : 0});
+        var r = bone.getInitialSnapshot();
+        bone.setRotX(r.getRotX()); bone.setRotY(r.getRotY()); bone.setRotZ(r.getRotZ());
+        bone.setPosX(r.getOffsetX()); bone.setPosY(r.getOffsetY()); bone.setPosZ(r.getOffsetZ());
+        bone.setScaleX(r.getScaleX()); bone.setScaleY(r.getScaleY()); bone.setScaleZ(r.getScaleZ());
+        bone.setHidden(false);
+        bone.setChildrenHidden(false);
+        for (GeoBone ch : bone.getChildBones()) rest(ch, all, saved);
+    }
+
+    private static void restore(GeoBone bone, float[] v) {
+        bone.setRotX(v[0]); bone.setRotY(v[1]); bone.setRotZ(v[2]);
+        bone.setPosX(v[3]); bone.setPosY(v[4]); bone.setPosZ(v[5]);
+        bone.setScaleX(v[6]); bone.setScaleY(v[7]); bone.setScaleZ(v[8]);
+        bone.setHidden(v[9] != 0);
+        bone.setChildrenHidden(v[10] != 0);
     }
 
     private static void bounds(GeoBone bone, float[] b) {
