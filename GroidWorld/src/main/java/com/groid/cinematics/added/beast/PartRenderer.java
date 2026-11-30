@@ -62,7 +62,7 @@ public final class PartRenderer extends BlockEntityWithoutLevelRenderer {
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
         boolean drawn = tag != null && tag.contains("beast") && tag.contains("bones")
-                && draw(new ResourceLocation(tag.getString("beast")), tag.getString("bones"), pose, buffers, light, overlay, 0.95F);
+                && draw(new ResourceLocation(tag.getString("beast")), tag.getString("bones"), pose, buffers, light, overlay, 0.95F, true);
         pose.popPose();
         if (!drawn) fallback(stack, ctx, pose, buffers, light, overlay);
     }
@@ -73,6 +73,11 @@ public final class PartRenderer extends BlockEntityWithoutLevelRenderer {
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static boolean draw(ResourceLocation beast, String boneList, PoseStack pose, MultiBufferSource buffers, int light, int overlay, float size) {
+        return draw(beast, boneList, pose, buffers, light, overlay, size, false);
+    }
+
+    /** As above; {@code bloody} lays the beast's broken-part wound skin over it (HuntWounds), as the part looked when it came off. */
+    public static boolean draw(ResourceLocation beast, String boneList, PoseStack pose, MultiBufferSource buffers, int light, int overlay, float size, boolean bloody) {
         Ref r = ref(beast);
         if (r.renderer() == null) return false;
         GeoEntityRenderer g = r.renderer();
@@ -98,6 +103,17 @@ public final class PartRenderer extends BlockEntityWithoutLevelRenderer {
             pose.translate(-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -(b[2] + b[5]) / 2);
             var buf = buffers.getBuffer(rt);
             for (GeoBone bone : bones) g.renderRecursively(pose, (software.bernie.geckolib.core.animatable.GeoAnimatable) r.entity(), bone, rt, buffers, buf, true, 0F, light, overlay, 1F, 1F, 1F, 1F);
+            if (bloody) {
+                Hunt.Profile pr = Hunt.profile(r.entity());
+                List<String> own = new ArrayList<>(names);
+                ResourceLocation wound = HuntWounds.make(g.getTextureLocation((software.bernie.geckolib.core.animatable.GeoAnimatable) r.entity()), new byte[]{3},
+                        pr == null ? 0x8A0F0F : pr.blood(), (i, tw, th) -> HuntWounds.rects(model, own, tw, th), boneList);
+                if (wound != null) {
+                    RenderType wt = RenderType.entityTranslucent(wound);
+                    var wb = buffers.getBuffer(wt);
+                    for (GeoBone bone : bones) g.renderRecursively(pose, (software.bernie.geckolib.core.animatable.GeoAnimatable) r.entity(), bone, wt, buffers, wb, true, 0F, light, overlay, 1F, 1F, 1F, 1F);
+                }
+            }
             pose.popPose();
             return true;
         } finally {

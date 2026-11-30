@@ -74,7 +74,7 @@ public final class AddonLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
         if (mirror) pose.scale(-1, 1, 1);
         pose.mulPose(Axis.ZP.rotationDegrees(180));
         if (yaw != 0) pose.mulPose(Axis.YP.rotationDegrees(yaw));
-        PartRenderer.draw(beast, bones, pose, buffers, light, OverlayTexture.NO_OVERLAY, size);
+        PartRenderer.draw(beast, bones, pose, buffers, light, OverlayTexture.NO_OVERLAY, size, true);
         pose.popPose();
     }
 }
