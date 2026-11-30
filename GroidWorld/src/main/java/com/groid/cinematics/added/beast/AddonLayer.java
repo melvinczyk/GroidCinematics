@@ -43,12 +43,17 @@ public final class AddonLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
             String[] list = bones.split(",");
             if (slot == EquipmentSlot.LEGS) bones = list[0];                                                       // the thigh over the player's thigh
             else if (slot == EquipmentSlot.FEET && list.length > 1) bones = String.join(",", java.util.Arrays.copyOfRange(list, 1, list.length));   // shin and foot
-            draw(slot, Hunt.kind(part), Hunt.side(part), new ResourceLocation(t.getString("beast")), bones, pose, buffers, light);
+            Hunt.Kind kind = Hunt.kind(part);
+            int side = Hunt.side(part) == 0 ? -1 : Hunt.side(part);
+            ResourceLocation beast = new ResourceLocation(t.getString("beast"));
+            draw(slot, kind, side, false, beast, bones, pose, buffers, light);
+            boolean pair = slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET || (slot == EquipmentSlot.CHEST && (kind == Hunt.Kind.LEG_FORE || kind == Hunt.Kind.WING));
+            if (pair) draw(slot, kind, -side, true, beast, bones, pose, buffers, light);   // limbs and wings come in pairs: the other side is the mirror
         }
     }
 
     /** Model space: y down, +z the player's back, limbs hang from their pivot. The beast models are y up, so each part is turned over first. */
-    private void draw(EquipmentSlot slot, Hunt.Kind kind, int side, ResourceLocation beast, String bones, PoseStack pose, MultiBufferSource buffers, int light) {
+    private void draw(EquipmentSlot slot, Hunt.Kind kind, int side, boolean mirror, ResourceLocation beast, String bones, PoseStack pose, MultiBufferSource buffers, int light) {
         PlayerModel<AbstractClientPlayer> m = this.getParentModel();
         boolean left = side < 0;
         pose.pushPose();
@@ -66,6 +71,7 @@ public final class AddonLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
                 }
             }
         }
+        if (mirror) pose.scale(-1, 1, 1);
         pose.mulPose(Axis.ZP.rotationDegrees(180));
         if (yaw != 0) pose.mulPose(Axis.YP.rotationDegrees(yaw));
         PartRenderer.draw(beast, bones, pose, buffers, light, OverlayTexture.NO_OVERLAY, size);
