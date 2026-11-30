@@ -3583,6 +3583,7 @@
   "beast_addon.line": "Beast addon: %s",
   "beast_addon.edge": "Hunter's edge vs this beast: +%s%%",
   "beast_addon.set": "With 2+ parts of one beast: stats and edge +50%%",
+  "beast_addon.armor": "+%s armor",
   "beast_addon.crit": "+%s%% crit chance",
   "beast_addon.health": "+%s max health",
   "beast_addon.speed": "+%s%% movement speed",

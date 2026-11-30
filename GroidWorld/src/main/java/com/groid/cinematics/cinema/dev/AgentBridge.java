@@ -177,6 +177,10 @@ final class AgentBridge {
                 mc.screen.mouseReleased(x, y, 0);
                 return "clicked " + x + " " + y + (took ? "" : " (not taken)");
             });
+            case "power": return onClient(() -> {   // press power key N (0 first .. 3 fourth), as the player would
+                com.groid.cinematics.core.net.CineNetwork.CHANNEL.sendToServer(new com.groid.cinematics.core.net.CineNetwork.PowerKey(Integer.parseInt(arg.trim())));
+                return "pressed";
+            });
             case "respawn": return onClient(() -> {   // a test player killed by what it was testing: back up, the death screen shut
                 if (mc.player == null || !mc.player.isDeadOrDying()) return "alive";
                 mc.player.respawn();

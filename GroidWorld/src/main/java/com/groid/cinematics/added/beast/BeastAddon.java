@@ -53,6 +53,9 @@ public final class BeastAddon {
 
     private static final double[] CRIT = {0.03, 0.05, 0.10}, HEALTH = {2, 4, 10}, SPEED = {0.02, 0.04, 0.08}, DODGE = {0.03, 0.05, 0.10};
 
+    /** Extra armor points per worn part, by class (lesser, beast; calamity parts are not worn). */
+    private static final double[] ARMOR_PTS = {1, 2, 0};
+
     private static double value(EquipmentSlot s, int t) {
         return switch (s) {
             case HEAD -> CRIT[t];
@@ -68,6 +71,8 @@ public final class BeastAddon {
         if (part.getItem() != BeastLoot.PART.get() || !(armor.getItem() instanceof ArmorItem a) || !part.hasTag() || !part.getTag().contains("part")) return;
         // a piece already wearing a part takes the new one in its place (owner 2026-11-29): the old part is lost
         if (!fits(Hunt.kind(part.getTag().getString("part")), a.getEquipmentSlot())) return;
+        // calamities have their own armor sets (owner 2026-11-29): their parts are not worn
+        if (part.getTag().getString("class").equals("calamity")) return;
         ItemStack out = armor.copy();
         CompoundTag t = new CompoundTag();
         t.putString("beast", part.getTag().getString("beast"));
@@ -88,6 +93,9 @@ public final class BeastAddon {
         Attribute at = attr(e.getSlotType());
         if (at == null) return;
         int t = st.getTag().getCompound(TAG).getInt("tier");
+        // extra armor on top of the slot stat (owner 2026-11-29, in place of the 4-piece signature moves)
+        if (ARMOR_PTS[Math.min(2, t)] > 0) e.addModifier(Attributes.ARMOR, new AttributeModifier(UUID.nameUUIDFromBytes(("groid_beast_armor_" + e.getSlotType()).getBytes()),
+                "Beast addon armor", ARMOR_PTS[Math.min(2, t)], AttributeModifier.Operation.ADDITION));
         boolean mult = e.getSlotType() == EquipmentSlot.LEGS;
         e.addModifier(at, new AttributeModifier(UUID.nameUUIDFromBytes(("groid_beast_addon_" + e.getSlotType()).getBytes()), "Beast addon",
                 value(e.getSlotType(), t), mult ? AttributeModifier.Operation.MULTIPLY_BASE : AttributeModifier.Operation.ADDITION));
@@ -117,6 +125,8 @@ public final class BeastAddon {
         p.getOrCreateTag().putString("part", t.getString("part"));
         e.getToolTip().add(Component.translatable("beast_addon.line", BeastLoot.PartItem.name(p)).withStyle(ChatFormatting.GOLD));
         e.getToolTip().add(Component.literal(" ").append(stat).withStyle(ChatFormatting.BLUE));
+        if (ARMOR_PTS[Math.min(2, tr)] > 0)
+            e.getToolTip().add(Component.literal(" ").append(Component.translatable("beast_addon.armor", Math.round(ARMOR_PTS[Math.min(2, tr)]))).withStyle(ChatFormatting.BLUE));
         e.getToolTip().add(Component.literal(" ").append(Component.translatable("beast_addon.edge", Math.round(EDGE[Math.min(2, Math.max(0, tr))] * 100))).withStyle(ChatFormatting.DARK_RED));
         e.getToolTip().add(Component.literal(" ").append(Component.translatable("beast_addon.set")).withStyle(ChatFormatting.DARK_GRAY));
     }
