@@ -116,6 +116,92 @@ public final class Cam {
         return new Shot(s.eye(), s.lookAt(), s.fov(), roll, s.cut(), s.free(), s.exact());
     }
 
+    // ------------------------------------------------------------------ living moves (1.5): every shot breathes, every move eases
+
+    /** A shot as a function of the scene's time, for the moves that look at it over time (follow, bank). */
+    @FunctionalInterface
+    public interface Path { Shot at(float time); }
+
+    /** Slow, fast, slow with no jolt at either end (smootherstep): the default shape of a camera move. */
+    public static float ease(float k) {
+        k = Mth.clamp(k, 0F, 1F);
+        return k * k * k * (k * (k * 6F - 15F) + 10F);
+    }
+
+    /** From shot {@code a} to shot {@code b}: eye, aim, lens and roll eased together ({@link #ease}); {@code k} unshaped 0..1. */
+    public static Shot between(Shot a, Shot b, float k) {
+        float e = ease(k);
+        return new Shot(a.eye().lerp(b.eye(), e), a.lookAt().lerp(b.lookAt(), e), Mth.lerp(e, a.fov(), b.fov()), Mth.lerp(e, a.roll(), b.roll()),
+                a.cut(), a.free() || b.free(), a.exact() || b.exact());
+    }
+
+    /** The eye moved {@code by} blocks along the view (+ in, - out), the aim kept: a push-in or a pull-out with {@link #ease}d {@code by}. */
+    public static Shot push(Shot s, double by) {
+        Vec3 f = s.lookAt().subtract(s.eye());
+        double l = f.length();
+        if (l < 1e-6) return s;
+        return new Shot(s.eye().add(f.scale(Math.min(by, l - 0.2) / l)), s.lookAt(), s.fov(), s.roll(), s.cut(), s.free(), s.exact());
+    }
+
+    /**
+     * A camera that is never dead still: a slow float of the eye and the aim (an operator's breathing on a fluid head), {@code amount}
+     * blocks (~0.04 a locked-off close-up, ~0.12 a wide), the same on every screen. Slower and softer than {@link #handheld}.
+     */
+    public static Shot drift(Shot s, float amount, float time) {
+        double t = time * 0.05 * 0.22;
+        Vec3 d = new Vec3(wave(t, 1.0, 2.3), wave(t + 4, 1.4, 2.6) * 0.7, wave(t + 9, 1.2, 2.1)).scale(amount);
+        Vec3 a = new Vec3(wave(t + 2, 0.8, 1.9), wave(t + 6, 1.1, 2.4), wave(t + 13, 0.9, 1.7)).scale(amount * 0.45);
+        return new Shot(s.eye().add(d), s.lookAt().add(a), s.fov(), s.roll() + (float) wave(t + 17, 0.6, 1.3) * amount * 3F, s.cut(), s.free(),
+                s.exact());
+    }
+
+    /**
+     * The path as an operator follows it: the eye trails by {@code eyeLag} ticks and the aim by {@code aimLag} (a weighted look back over
+     * the path, so a move starts soft, lags a sudden turn of the subject and settles after it). Pure: the same at every time on every screen.
+     */
+    public static Shot follow(Path p, float time, float eyeLag, float aimLag) {
+        Shot now = p.at(time);
+        Vec3 eye = lagged(p, time, eyeLag, true), aim = lagged(p, time, aimLag, false);
+        return new Shot(eye == null ? now.eye() : eye, aim == null ? now.lookAt() : aim, now.fov(), now.roll(), now.cut(), now.free(), now.exact());
+    }
+
+    private static Vec3 lagged(Path p, float time, float lag, boolean eye) {
+        if (lag <= 0.01F) return null;
+        int n = 10;
+        double sx = 0, sy = 0, sz = 0, w = 0;
+        float step = lag * 3F / n;
+        for (int i = 0; i < n; i++) {
+            float at = time - i * step;
+            double wi = Math.exp(-i * step / lag);
+            Shot s = p.at(at);
+            Vec3 v = eye ? s.eye() : s.lookAt();
+            sx += v.x * wi;
+            sy += v.y * wi;
+            sz += v.z * wi;
+            w += wi;
+        }
+        return new Vec3(sx / w, sy / w, sz / w);
+    }
+
+    /** The camera leans into a sideways move, {@code amount} degrees per block a tick across the view (~6), as a crane or a car mount does. */
+    public static Shot bank(Path p, float time, float amount) {
+        Shot s = p.at(time), a = p.at(time - 2), b = p.at(time + 2);
+        Vec3 v = b.eye().subtract(a.eye()).scale(0.25);
+        Vec3 f = s.lookAt().subtract(s.eye());
+        Vec3 right = new Vec3(-f.z, 0, f.x);
+        double rl = right.length();
+        float across = rl < 1e-6 ? 0F : (float) (v.dot(right) / rl);
+        return new Shot(s.eye(), s.lookAt(), s.fov(), s.roll() + Mth.clamp(across * amount, -8F, 8F), s.cut(), s.free(), s.exact());
+    }
+
+    /** A quick narrowing of the lens on a beat at {@code at} ({@code amount} degrees, back over ~10 ticks): a punch-in on a word or a hit. */
+    public static Shot punch(Shot s, float time, float at, float amount) {
+        float u = time - at;
+        if (u < 0 || u > 14) return s;
+        float k = u < 2 ? u / 2F : 1F - ease((u - 2F) / 12F);
+        return new Shot(s.eye(), s.lookAt(), s.fov() - amount * k, s.roll(), s.cut(), s.free(), s.exact());
+    }
+
     private static double wave(double t, double a, double b) {
         return Math.sin(t * a * 6.283) * 0.6 + Math.sin(t * b * 6.283 + 1.3) * 0.4;
     }
