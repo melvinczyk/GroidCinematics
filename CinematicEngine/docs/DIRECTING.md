@@ -127,6 +127,21 @@ timing, staging, arcs, exaggeration, appeal.
 - **[craft]** Anticipation: before every big action, the small opposite one (a crouch before a leap, a breath before a shout).
 - **[craft]** Follow-through: parts keep going after the body stops (hair, a sombrero, wings); settle with an overshoot.
 - **[craft]** Staging: one clear silhouette per beat; the important action is not hidden behind someone else's.
+- **[craft]** Never key a body in lockstep (the "flat and stiff" look, 2026-12-21): two arms keyed on the same frames and mirrored, every
+  bone landing on a pose in the same frame, a stop dead on every key. Lead with the torso, let the arms and the head follow, the hair
+  and the hat after them. An offline pass can add it to keyed clips (Papon's `tools/acting.py`: springs per bone chasing the keys,
+  kicked by the parent's acceleration, the weaker arm trailing two ticks, wind-ups before fast big moves, holds that drift).
+- **[craft]** Derive what moving makes, never key it (NarrativeCraft's recorded actors read alive because the game derives it from real
+  motion): `perform/Motion` gives an actor on a path its lean into a start, the rock back and settle at a stop, the bank into a turn and
+  the body trailing the face round it; `perform/Talk` moves a speaker's head and chest with the words (a still head with a moving mouth
+  is a puppet), with a nod on the stressed beats. Both are additive, like `Life`.
+- **[craft]** Chains for anything that hangs (`perform/Chain`, after BBS2's physics chains): a tail, a cape, a braid springs after its
+  base, stiffer at the root and looser at the tip (0.4 of it; damping ~0.55), with a gust and a flutter of wind. A flat stiffness reads stiff.
+- **[craft]** Hands and feet that meet something reach it with `perform/Ik` (two bones, a pole, BBS2's soft reach: a limb slows into
+  straight instead of snapping), faded in and out with an `Envelope`. Moves with weight: `Ease.ELASTIC`, `BOUNCE`, and `Ease.shifted`
+  (BBS2's motion shift: the same move timed later or earlier, a wind-up or a long settle).
+- **[craft]** Springs, not lags, for anything with weight (`perform/Spring`: pure, the same at every time, scrub-safe): a lag never
+  overshoots, and a stop that does not run a little past reads as mechanical.
 
 ## 9. Camera moves and what they mean
 
@@ -142,8 +157,21 @@ timing, staging, arcs, exaggeration, appeal.
 | float | `Cam.drift` | life; the camera never looks dead |
 | handheld | `Cam.handheld` | panic, chaos; sparingly |
 | dolly zoom | `Cam.dollyZoom` | the world lurching: shock |
+| operated | `Cam.settle` | a follow with weight: soft start, a stop that runs past and settles (springs, not `follow`'s lag) |
+| curved track | `Cam.arc` | a move round the subject, not through the middle of the room |
+| look room | `Cam.lead` | a moving subject gets space ahead of it in the frame |
+| jolt | `Cam.shake` | an impact: noise (two octaves), dying away, the aim thrown more than the eye; never a sine |
+| ease a modifier in/out | `Cam.blend` + `perform/Envelope` | any modifier or second shot laid on by a weight, so nothing switches on |
+| re-timed move | `Cam.remap` (a `Warp`'s clock) | a move ramped into slow motion, held or reversed without rewriting it |
+| look where it goes | `Cam.forward` | a tracking or crane move aimed along its own travel |
+| mounted | `Cam.tracker` | a camera fixed in an actor's frame: a hand-cam, a car mount, a face held through a fall |
+| even speed | `CamPath.uniform(ease)` | a keyed path travelled at one eased speed end to end: no lurch where keys are unevenly spaced |
+| grade | `client/Grade` (vignette, wash) + `Envelope` | a shot's mood: cold closing in, a warm memory |
 
-**[craft]** Every move has a reason (a feeling or a reveal), starts and ends eased, and lands on a composed frame.
+**[craft]** Every move has a reason (a feeling or a reveal), starts and ends eased, and lands on a composed frame. A locked-off camera with only `drift` on it reads as a security camera: an
+operated shot travels a few degrees round its subject and in a little over the take, centred on the take's middle so the composed
+frame is still there when the critic measures it.
+
 
 ## Sources
 
@@ -162,6 +190,10 @@ timing, staging, arcs, exaggeration, appeal.
   [PremiumBeat, editing comedy](https://www.premiumbeat.com/blog/how-to-edit-comedy-scenes-for-maximum-laughs), [comic timing](https://en.wikipedia.org/wiki/Comic_timing).
 - Blocking and depth staging: [StudioBinder](https://www.studiobinder.com/blog/blocking-and-staging/).
 - Animation: [the twelve principles](https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation).
+- Tools studied for 1.6 (ideas only, both MIT): [BBS2](https://github.com/mchorse/bbs2) (keyframe interpolations and Bezier handles,
+  camera modifiers on layers with envelopes, deterministic drag, physics chains stiffer at the root, soft IK) and
+  [NarrativeCraft](https://modrinth.com/project/narrativecraft) (recorded actors, secondary motion from real movement, a speaker's
+  head moving with the line, trauma shake with exponential decay, eased letterbox).
 - Game cinematography: [Cine-AI (Evin, Hämäläinen, Guckelsberger, CHI PLAY 2022)](https://arxiv.org/abs/2208.05701): shot markers
   with drama and pace values, techniques in four layers (placement, lens, tracking, effects), placements checked for collisions and
   visibility; [GDC, Ubisoft camera theory](https://www.gamedeveloper.com/game-platforms/gdc-ubisoft-s-adam-thiery-talks-camera-theory).
