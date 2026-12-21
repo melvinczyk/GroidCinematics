@@ -23,6 +23,8 @@ public final class CamPath {
     private record Key(float t, Vec3 eye, Vec3 look, float fov, float roll, Ease ease) {}
 
     private final List<Key> keys = new ArrayList<>();
+    private Ease travel;
+    private double[] table;
 
     private CamPath() {}
 
@@ -44,6 +46,17 @@ public final class CamPath {
         return this;
     }
 
+    /**
+     * (After Aperture's speed paths, ideas only.) The eye travels the whole path at an even speed, eased by {@code ease} from the first key
+     * to the last (INOUT: starts and lands soft), instead of each segment in its own keys' time: no lurch where keys are spaced unevenly.
+     * The keys' times still set the start and the end; their eases are not used.
+     */
+    public CamPath uniform(Ease ease) {
+        this.travel = ease;
+        this.table = null;
+        return this;
+    }
+
     public float start() {
         return keys.isEmpty() ? 0 : keys.get(0).t;
     }
@@ -54,6 +67,7 @@ public final class CamPath {
 
     /** The camera at {@code time}: free and exact (the path is the motion), held at its ends. */
     public Shot at(float time) {
+        if (travel != null && keys.size() > 2) return even(time);
         int n = keys.size();
         if (n == 0) return new Shot(Vec3.ZERO, new Vec3(0, 0, 1), 70, 0, false).asExact();
         if (n == 1 || time <= keys.get(0).t) return shot(keys.get(0));
@@ -70,6 +84,45 @@ public final class CamPath {
         float fov = cubic(p0.fov, a.fov, b.fov, p3.fov, k);
         float roll = cubic(p0.roll, a.roll, b.roll, p3.roll, k);
         return new Shot(eye, look, fov, roll, false).asExact();
+    }
+
+    private static final int SAMPLES = 64;
+
+    /** The path at an even speed: the eased fraction of its length, found in a table of the length along it. */
+    private Shot even(float time) {
+        int n = keys.size(), segs = n - 1, m = segs * SAMPLES;
+        if (table == null) {
+            double[] tab = new double[m + 1];
+            Vec3 last = place(0);
+            for (int j = 1; j <= m; j++) {
+                Vec3 p = place(j / (double) SAMPLES);
+                tab[j] = tab[j - 1] + p.distanceTo(last);
+                last = p;
+            }
+            table = tab;
+        }
+        float k = travel.shape((time - start()) / Math.max(1e-4F, end() - start()));
+        double want = k * table[m];
+        int lo = 0, hi = m;
+        while (hi - lo > 1) {
+            int mid = (lo + hi) >>> 1;
+            if (table[mid] < want) lo = mid; else hi = mid;
+        }
+        double span = table[hi] - table[lo];
+        double s = (lo + (span < 1e-9 ? 0 : (want - table[lo]) / span)) / SAMPLES;
+        int i = Math.min(segs - 1, (int) Math.floor(s));
+        float u = (float) (s - i);
+        Key a = keys.get(i), b = keys.get(i + 1), p0 = keys.get(Math.max(0, i - 1)), p3 = keys.get(Math.min(n - 1, i + 2));
+        return new Shot(catmull(p0.eye, a.eye, b.eye, p3.eye, u), catmull(p0.look, a.look, b.look, p3.look, u), cubic(p0.fov, a.fov, b.fov, p3.fov, u),
+                cubic(p0.roll, a.roll, b.roll, p3.roll, u), false).asExact();
+    }
+
+    /** The eye at spline parameter {@code s} (segment index + fraction). */
+    private Vec3 place(double s) {
+        int n = keys.size(), i = Math.min(n - 2, (int) Math.floor(s));
+        float u = (float) (s - i);
+        Key a = keys.get(i), b = keys.get(i + 1), p0 = keys.get(Math.max(0, i - 1)), p3 = keys.get(Math.min(n - 1, i + 2));
+        return catmull(p0.eye, a.eye, b.eye, p3.eye, u);
     }
 
     private static Shot shot(Key k) {

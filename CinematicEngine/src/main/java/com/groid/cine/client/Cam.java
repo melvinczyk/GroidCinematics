@@ -202,6 +202,117 @@ public final class Cam {
         return new Shot(s.eye(), s.lookAt(), s.fov() - amount * k, s.roll(), s.cut(), s.free(), s.exact());
     }
 
+    // ------------------------------------------------------------------ 1.6: after BBS2 and NarrativeCraft (ideas only, both MIT)
+
+    /**
+     * A jolt (trauma): at {@code at} the camera is hit with {@code strength} (~0.3 a slam on a table, ~1 a blast) that dies away over
+     * {@code decay} ticks, noise not sine (two octaves), the aim thrown more than the eye, a little roll. Several jolts: call it again.
+     */
+    public static Shot shake(Shot s, float time, float at, float strength, float decay) {
+        float u = time - at;
+        if (u < 0 || u > decay * 4) return s;
+        float k = strength * (u < 1 ? u : (float) Math.exp(-(u - 1) / decay));
+        k *= k > 0 ? 1F : 0F;
+        long seed = Float.floatToIntBits(at);
+        float rate = 9F;
+        Vec3 f = s.lookAt().subtract(s.eye());
+        double d = Math.max(1, f.length());
+        Vec3 aim = new Vec3(com.groid.cine.perform.Noise.smooth(time, seed, rate), com.groid.cine.perform.Noise.smooth(time, seed + 1, rate) * 0.8,
+                com.groid.cine.perform.Noise.smooth(time, seed + 2, rate)).scale(k * 0.035 * d);
+        Vec3 eye = new Vec3(com.groid.cine.perform.Noise.smooth(time, seed + 3, rate), com.groid.cine.perform.Noise.smooth(time, seed + 4, rate),
+                com.groid.cine.perform.Noise.smooth(time, seed + 5, rate)).scale(k * 0.06);
+        return new Shot(s.eye().add(eye), s.lookAt().add(aim), s.fov(), s.roll() + com.groid.cine.perform.Noise.smooth(time, seed + 6, rate) * k * 3F,
+                s.cut(), s.free(), s.exact());
+    }
+
+    /**
+     * The path as an operator with weight follows it: eye and aim on springs ({@code hz} ~1.2 a heavy dolly, ~2.5 a light hand-held), so a
+     * move starts soft, a stop runs a little past and settles back ({@code damping} ~0.55; 1 is {@link #follow}'s lag with no overshoot). Pure.
+     */
+    public static Shot settle(Path p, float time, float hz, float damping) {
+        com.groid.cine.perform.Spring s = com.groid.cine.perform.Spring.of(hz, damping);
+        Shot now = p.at(time);
+        return new Shot(s.point(t -> p.at(t).eye(), time), s.point(t -> p.at(t).lookAt(), time), now.fov(), now.roll(), now.cut(), now.free(), now.exact());
+    }
+
+    /**
+     * Look room: the aim moved toward where a moving subject is going ({@code ahead} ticks on, {@code amount} of the way: ~0.35), so it has
+     * space in front of it in the frame instead of being chased by the edge.
+     */
+    public static Shot lead(Shot s, Path subject, float time, float ahead, float amount) {
+        Vec3 now = subject.at(time).lookAt(), soon = subject.at(time + ahead).lookAt();
+        return new Shot(s.eye(), s.lookAt().add(soon.subtract(now).scale(amount)), s.fov(), s.roll(), s.cut(), s.free(), s.exact());
+    }
+
+    /**
+     * From shot {@code a} to shot {@code b} round {@code pivot} (the subject): the eye travels on an arc (angle, distance and height about the
+     * pivot eased together) instead of a straight line through the middle, as a dolly on a curved track does; aim, lens and roll as
+     * {@link #between}.
+     */
+    public static Shot arc(Shot a, Shot b, Vec3 pivot, float k) {
+        float e = ease(k);
+        Vec3 da = a.eye().subtract(pivot), db = b.eye().subtract(pivot);
+        double ya = Math.atan2(da.z, da.x), yb = Math.atan2(db.z, db.x);
+        double dy = yb - ya;
+        while (dy > Math.PI) dy -= 2 * Math.PI;
+        while (dy < -Math.PI) dy += 2 * Math.PI;
+        double ra = Math.hypot(da.x, da.z), rb = Math.hypot(db.x, db.z);
+        double y = ya + dy * e, r = ra + (rb - ra) * e, h = da.y + (db.y - da.y) * e;
+        Vec3 eye = pivot.add(Math.cos(y) * r, h, Math.sin(y) * r);
+        return new Shot(eye, a.lookAt().lerp(b.lookAt(), e), Mth.lerp(e, a.fov(), b.fov()), Mth.lerp(e, a.roll(), b.roll()), a.cut(),
+                a.free() || b.free(), a.exact() || b.exact());
+    }
+
+    /**
+     * BBS2's layer mix: shot {@code over} laid on {@code under} by {@code weight} 0..1 (an {@link com.groid.cine.perform.Envelope}), so a
+     * modifier (a shake, a look, a lag) or a whole second shot eases in and out instead of switching on.
+     */
+    public static Shot blend(Shot under, Shot over, float weight) {
+        float w = Mth.clamp(weight, 0F, 1F);
+        if (w <= 0) return under;
+        if (w >= 1) return over;
+        return new Shot(under.eye().lerp(over.eye(), w), under.lookAt().lerp(over.lookAt(), w), Mth.lerp(w, under.fov(), over.fov()),
+                Mth.lerp(w, under.roll(), over.roll()), under.cut(), under.free() || over.free(), under.exact() || over.exact());
+    }
+
+    /**
+     * BBS2's remapper: a move played on its own clock ({@code clock} maps the scene's time to the move's: a {@link com.groid.cine.perform.Warp}'s
+     * {@code at}, a hold, a ramp into slow motion, a reverse), without touching the move itself.
+     */
+    public static Shot remap(Path p, com.groid.cine.perform.Spring.Of clock, float time) {
+        return p.at((float) clock.at(time));
+    }
+
+    /**
+     * Aim along the camera's own travel (BBS2's "forward"): a tracking or crane move that looks where it is going, {@code amount} of the way
+     * (0..1) from the path's aim; still, it keeps its aim.
+     */
+    public static Shot forward(Path p, float time, float amount) {
+        Shot s = p.at(time);
+        Vec3 v = p.at(time + 1).eye().subtract(p.at(time - 1).eye());
+        if (v.lengthSqr() < 1e-5) return s;
+        double d = s.lookAt().subtract(s.eye()).length();
+        Vec3 ahead = s.eye().add(v.normalize().scale(Math.max(1, d)));
+        return new Shot(s.eye(), s.lookAt().lerp(ahead, Mth.clamp(amount, 0F, 1F)), s.fov(), s.roll(), s.cut(), s.free(), s.exact());
+    }
+
+    /**
+     * A camera fixed to an actor (BBS2's tracker on a bone): the eye at {@code eye} in the actor's own frame (x right, y up, z forward,
+     * blocks) and looking at {@code look} in it, the frame at {@code origin} turned {@code yaw} (Minecraft's) and pitched {@code pitch}
+     * (+ down). A hand-cam, a car mount, a face held in frame through a fall.
+     */
+    public static Shot tracker(Vec3 origin, float yaw, float pitch, Vec3 eye, Vec3 look, float fov) {
+        return new Shot(local(origin, yaw, pitch, eye), local(origin, yaw, pitch, look), fov, 0F, false, true, true);
+    }
+
+    private static Vec3 local(Vec3 o, float yaw, float pitch, Vec3 p) {
+        double y = Math.toRadians(yaw), x = Math.toRadians(pitch);
+        // pitch about the actor's right axis, then the facing
+        double py = p.y * Math.cos(x) - p.z * Math.sin(x), pz = p.y * Math.sin(x) + p.z * Math.cos(x);
+        Vec3 fwd = new Vec3(-Math.sin(y), 0, Math.cos(y)), right = new Vec3(-Math.cos(y), 0, -Math.sin(y));
+        return o.add(right.scale(p.x)).add(0, py, 0).add(fwd.scale(pz));
+    }
+
     private static double wave(double t, double a, double b) {
         return Math.sin(t * a * 6.283) * 0.6 + Math.sin(t * b * 6.283 + 1.3) * 0.4;
     }

@@ -22,7 +22,11 @@ public enum Ease {
     /** Overshoots the key by a tenth and settles back. */
     BACK,
     /** Stays at the previous value until the key, then is there. */
-    HOLD;
+    HOLD,
+    /** Springs past the key and rings down onto it (BBS2's elastic: a pop, a boing). */
+    ELASTIC,
+    /** Drops onto the key and bounces (a landing, something set down hard). */
+    BOUNCE;
 
     /** The local shape for a segment, {@code u} 0..1. SPLINE is handled by the track. */
     public float shape(float u) {
@@ -38,6 +42,19 @@ public enum Ease {
                 yield 1F + c3 * v * v * v + c1 * v * v;
             }
             case HOLD -> u >= 1F ? 1F : 0F;
+            case ELASTIC -> u <= 0 ? 0F : u >= 1 ? 1F : (float) (Math.pow(2, -10 * u) * Math.sin((u * 10 - 0.75) * 2 * Math.PI / 3) + 1);
+            case BOUNCE -> 1F - (float) (Math.abs(Math.cos(4.5 * Math.PI * u)) * Math.exp(-5 * u)) * (1F - u);
         };
+    }
+
+    /**
+     * BBS2's motion shift: the time into a move skewed without changing the move's shape ({@code shift} -0.4..0.4: + holds back and lands
+     * late, a wind-up; - goes early and settles long). Monotone: f(0.5 + shift) = 0.5.
+     */
+    public static float shifted(float u, float shift) {
+        u = Mth.clamp(u, 0F, 1F);
+        float c = Mth.clamp(0.5F + shift, 0.08F, 0.92F);
+        double p = Math.log(0.5) / Math.log(c);
+        return (float) Math.pow(u, p);
     }
 }
