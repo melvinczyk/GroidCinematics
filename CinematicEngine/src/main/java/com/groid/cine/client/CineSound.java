@@ -16,6 +16,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.openal.AL10;
+import org.lwjgl.openal.AL11;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -48,7 +50,38 @@ public final class CineSound {
     /** The held sounds the scene is playing ({@link #ramp}), stopped when it ends. */
     private static final List<Ramp> RAMPS = new ArrayList<>();
 
+    /** How late the cues running now are, in ticks (the game hung): their sounds start that far in. */
+    private static int late;
+    /** Sounds asked for late, and when they should have begun (nanoTime): taken up on the sound thread as each starts. */
+    private static final Map<SoundInstance, Long> LATE = new java.util.concurrent.ConcurrentHashMap<>();
+
     private CineSound() {}
+
+    static void late(int ticks) {
+        late = ticks;
+    }
+
+    /** How late the cue running now is, in ticks: 0 but after the game has hung (for a scene that starts sounds of its own making). */
+    public static int late() {
+        return late;
+    }
+
+    /** A sound is starting, on the sound thread: one asked for late is moved on to where it would be, or stopped if it would be over. */
+    static void started(SoundInstance s, com.mojang.blaze3d.audio.Channel channel) {
+        Long due = LATE.isEmpty() ? null : LATE.remove(s);
+        if (due == null) return;
+        try {
+            int source = net.minecraftforge.fml.util.ObfuscationReflectionHelper.<Integer, com.mojang.blaze3d.audio.Channel>getPrivateValue(com.mojang.blaze3d.audio.Channel.class, channel, "f_83642_");
+            int buffer = AL10.alGetSourcei(source, AL10.AL_BUFFER);
+            int frame = AL10.alGetBufferi(buffer, AL10.AL_CHANNELS) * AL10.alGetBufferi(buffer, AL10.AL_BITS) / 8, rate = AL10.alGetBufferi(buffer, AL10.AL_FREQUENCY);
+            if (buffer == 0 || frame == 0 || rate == 0) return;
+            float length = AL10.alGetBufferi(buffer, AL10.AL_SIZE) / (float) frame / rate, in = (System.nanoTime() - due) / 1e9F * AL10.alGetSourcef(source, AL10.AL_PITCH);
+            if (in < length) AL10.alSourcef(source, AL11.AL_SEC_OFFSET, in);
+            else channel.stop();
+        } catch (Throwable e) {
+            CinematicEngine.LOG.warn("[cine] a late sound could not be moved on: {}", e.toString());
+        }
+    }
 
     public static boolean isOwn() { return own; }
 
@@ -59,6 +92,8 @@ public final class CineSound {
 
     private static void play(SoundInstance s) {
         own = true;
+        // (a tick or two is not heard; a loop has no place to be in)
+        if (late > 2 && !s.isLooping()) LATE.put(s, System.nanoTime() - late * 50_000_000L);
         try {
             Minecraft.getInstance().getSoundManager().play(s);
         } finally {
@@ -127,6 +162,7 @@ public final class CineSound {
 
     /** All held sounds stop (the scene ended). */
     static void stopRamps() {
+        LATE.clear();
         for (Ramp r : RAMPS) r.end();
         RAMPS.clear();
     }

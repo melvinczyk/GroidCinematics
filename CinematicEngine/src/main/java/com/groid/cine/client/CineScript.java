@@ -34,6 +34,12 @@ public interface CineScript {
         return hideMobs(c);
     }
 
+    /**
+     * Names what the scene plays and shows, so that nothing is read from disk on its cue: called once as it starts ({@code c} is null when it is only
+     * being made ready ahead, {@link ClientScenes#prepare}). A {@link Storyboard} names its own lines.
+     */
+    default void preload(@Nullable SceneCtx c, CinePreload p) {}
+
     /** Once per scene tick, in order (ticks missed to lag are caught up): cues for sounds, particles, flashes, shakes. */
     default void tick(SceneCtx c, int t) {}
 

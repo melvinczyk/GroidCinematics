@@ -52,6 +52,7 @@ public final class CineClientEvents {
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.START) {
+            GameClock.tick(System.nanoTime(), Minecraft.getInstance().isPaused());
             SceneSkip.tick();
             freeze();
             return;
@@ -110,6 +111,11 @@ public final class CineClientEvents {
     }
 
     @SubscribeEvent
+    public static void onSoundStarted(net.minecraftforge.client.event.sound.PlaySoundSourceEvent event) {
+        CineSound.started(event.getSound(), event.getChannel());
+    }
+
+    @SubscribeEvent
     public static void onMovement(MovementInputUpdateEvent event) {
         // held through a scene, except in the director's view, where you walk the set while it plays
         if (!ClientScenes.running() || CineDebug.director()) return;
@@ -137,7 +143,14 @@ public final class CineClientEvents {
     /** Before each frame: a per-frame camera path is placed for exactly this frame. */
     @SubscribeEvent
     public static void onRenderTick(TickEvent.RenderTickEvent event) {
-        if (event.phase == TickEvent.Phase.START && !Minecraft.getInstance().isPaused()) CineCamera.frame(event.renderTickTime);
+        if (event.phase != TickEvent.Phase.START) return;
+        GameClock.frame();
+        SceneCtx c = ClientScenes.ctx();
+        if (c != null) FrameTimes.frame(c);
+        if (Minecraft.getInstance().isPaused()) return;
+        FrameTimes.begin();
+        CineCamera.frame(event.renderTickTime);
+        FrameTimes.end();
     }
 
     /** A scene that keeps the stage to its own actors: the world's mobs and other players are not drawn (the actors are, see {@link com.groid.cine.fx.Actor}). */
@@ -153,13 +166,13 @@ public final class CineClientEvents {
 
     @SubscribeEvent
     public static void onCameraAngles(ViewportEvent.ComputeCameraAngles event) {
-        if (CineCamera.isActive()) event.setRoll(event.getRoll() + CineCamera.roll());
+        if (CineCamera.isActive()) event.setRoll(event.getRoll() + CineCamera.roll((float) event.getPartialTick()));
         CineFx.applyShake(event);
     }
 
     @SubscribeEvent
     public static void onFov(ViewportEvent.ComputeFov event) {
-        if (CineCamera.isActive()) event.setFOV(CineCamera.fov());
+        if (CineCamera.isActive()) event.setFOV(CineCamera.fov((float) event.getPartialTick()));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -197,8 +210,11 @@ public final class CineClientEvents {
         CineScript s = ClientScenes.script();
         if (c == null || s == null) return;
         var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        CineFx.view(event.getFrustum());
+        FrameTimes.begin();
         s.render(c, event.getPoseStack(), buffers, event.getCamera().getPosition(), event.getPartialTick());
         buffers.endBatch();
+        FrameTimes.end();
         CineHud.renderCaptions(event.getPoseStack(), buffers, event.getCamera().getPosition(), event.getPartialTick());
         CineDebug.render(event.getPoseStack(), buffers, event.getCamera().getPosition(), event.getPartialTick());
     }

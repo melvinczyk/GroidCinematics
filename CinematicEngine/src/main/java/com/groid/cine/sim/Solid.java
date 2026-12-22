@@ -4,10 +4,8 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 /**
@@ -51,7 +49,7 @@ public final class Solid {
     }
 
     private final List<Box> boxes = new ArrayList<>();
-    private final Map<Long, List<Box>> cells = new HashMap<>();
+    private final it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap<List<Box>> cells = new it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap<>();
     private static final int CELL = 4;
 
     public Solid add(Box b) {
@@ -70,23 +68,39 @@ public final class Solid {
     /** The boxes in the cells a segment (padded by a cell) passes. */
     public Set<Box> near(Vec3 a, Vec3 b) {
         Set<Box> out = new LinkedHashSet<>();
-        double len = a.distanceTo(b);
-        int n = Math.max(1, (int) Math.ceil(len / (CELL / 2.0)));
+        first(a, b, x -> {
+            out.add(x);
+            return false;
+        });
+        return out;
+    }
+
+    /** The first box {@code hit} takes, of those {@link #near} the segment in its order (a box in several cells is asked about in each), or null. */
+    @Nullable
+    private Box first(Vec3 a, Vec3 b, java.util.function.Predicate<Box> hit) {
+        int n = Math.max(1, (int) Math.ceil(a.distanceTo(b) / (CELL / 2.0))), px = 0, py = 0, pz = 0;
         for (int i = 0; i <= n; i++) {
             Vec3 p = a.lerp(b, i / (double) n);
             int cx = Math.floorDiv((int) Math.floor(p.x), CELL), cy = Math.floorDiv((int) Math.floor(p.y), CELL), cz = Math.floorDiv((int) Math.floor(p.z), CELL);
-            for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) {
-                List<Box> l = cells.get(key(cx + dx, cy + dy, cz + dz));
-                if (l != null) out.addAll(l);
+            if (i > 0 && cx == px && cy == py && cz == pz) continue;
+            for (int x = cx - 1; x <= cx + 1; x++) for (int y = cy - 1; y <= cy + 1; y++) for (int z = cz - 1; z <= cz + 1; z++) {
+                // asked about at the sample before (the line runs one way, so a cell it has left it never comes back to)
+                if (i > 0 && Math.abs(x - px) <= 1 && Math.abs(y - py) <= 1 && Math.abs(z - pz) <= 1) continue;
+                List<Box> l = cells.get(key(x, y, z));
+                if (l != null) for (int k = 0, m = l.size(); k < m; k++) if (hit.test(l.get(k))) return l.get(k);
             }
+            px = cx;
+            py = cy;
+            pz = cz;
         }
-        return out;
+        return null;
     }
 
     /** What the camera at {@code p} is inside or within {@code pad} of, or null. */
     @Nullable
     public String camera(Vec3 p, double pad, List<Body> bodies, Set<String> see) {
-        for (Box b : near(p, p)) if (b.dist(p) < pad) return b.what();
+        Box in = first(p, p, b -> b.dist(p) < pad);
+        if (in != null) return in.what();
         for (Body b : bodies) if (!see.contains(b.who()) && b.inside(p, pad * 0.75)) return b.who();
         return null;
     }
@@ -99,11 +113,14 @@ public final class Solid {
         if (len < 0.3) return null;
         // stop short of the subject itself (its eyes sit inside its own head)
         Vec3 end = from.add(d.scale((len - 0.25) / len));
-        for (Box b : near(from, end)) if (!b.clear() && !b.what().equals(self) && b.cuts(from, end, 0.04)) return b.what();
+        Box in = first(from, end, b -> !b.clear() && b.cuts(from, end, 0.04) && !b.what().equals(self));
+        if (in != null) return in.what();
         for (Body b : bodies) {
             // its own parts too (ghost:wings for ghost)
-            if (b.who().equals(self) || b.who().startsWith(self + ":") || see.contains(b.who()) || see.contains(b.who().split(":")[0])) continue;
-            if (b.cuts(from, end, 0.05)) return b.who();
+            if (!b.cuts(from, end, 0.05)) continue;
+            int part = b.who().indexOf(':');
+            if (b.who().equals(self) || b.who().startsWith(self) && part == self.length() || see.contains(b.who()) || part >= 0 && see.contains(b.who().substring(0, part))) continue;
+            return b.who();
         }
         return null;
     }

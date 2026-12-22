@@ -24,7 +24,11 @@ minecraft {
             args '-mixin.config=cinematicengine.mixins.json'
             mods { "${engine_mod_id}" { source sourceSets.main } }
         }
-        client { taskName 'runEngineClient' }
+        client {
+            taskName 'runEngineClient'
+            // ./gradlew runEngineClient -Pcinebench: measures the engine in a flat world and quits (client/dev/CineBench, [bench] in the log)
+            if (project.hasProperty('cinebench')) property 'cine.bench', project.property('cinebench').toString()
+        }
         server {
             taskName 'runEngineServer'
             args '--nogui'
