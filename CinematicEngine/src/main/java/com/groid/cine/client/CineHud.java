@@ -55,7 +55,7 @@ public final class CineHud {
 
     public static void title(Title t) {
         title = t;
-        titleAt = gameTime();
+        titleAt = begun();
         CineDebug.note("title " + t.main().getString());
     }
 
@@ -65,9 +65,9 @@ public final class CineHud {
         speakerColor = color;
         line = text;
         typeTicks = 0;
-        lineAt = gameTime();
+        lineAt = begun();
         // left up a good while after it is said (until the next line replaces it): long lines need reading
-        lineUntil = gameTime() + ticks + 50;
+        lineUntil = lineAt + ticks + 50;
         CineDebug.note("say " + text.getString());
     }
 
@@ -84,20 +84,20 @@ public final class CineHud {
     public static void card(Component small, Component big, int ticks) {
         cardSmall = small;
         cardBig = big;
-        cardAt = gameTime();
+        cardAt = begun();
         cardTicks = ticks;
         CineDebug.note("card " + big.getString());
     }
 
     /** Words floating in the world at {@code at} for {@code ticks}, facing the camera, readable through anything in front of them. */
     public static void caption(Component text, Vec3 at, int ticks) {
-        CAPTIONS.add(new Caption(text, at, null, gameTime(), ticks));
+        CAPTIONS.add(new Caption(text, at, null, begun(), ticks));
         CineDebug.note("caption " + text.getString());
     }
 
     /** Words over {@code e}'s head for {@code ticks}, carried with it (a speech bubble). */
     public static void speech(Entity e, Component text, int ticks) {
-        CAPTIONS.add(new Caption(text, null, e, gameTime(), ticks));
+        CAPTIONS.add(new Caption(text, null, e, begun(), ticks));
         CineDebug.note("speech " + text.getString());
     }
 
@@ -165,9 +165,13 @@ public final class CineHud {
         return cardBig != null;
     }
 
+    /** When something said or shown now began: earlier than now if its cue is late (the game hung), so it goes when it would have. */
+    private static long begun() {
+        return gameTime() - CineSound.late();
+    }
+
     private static long gameTime() {
-        var level = Minecraft.getInstance().level;
-        return level == null ? 0 : level.getGameTime();
+        return GameClock.time();
     }
 
     static void render(GuiGraphics g, int w, int h, float pt) {

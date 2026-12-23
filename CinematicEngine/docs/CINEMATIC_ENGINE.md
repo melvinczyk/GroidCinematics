@@ -49,6 +49,22 @@ ClientScenes.register("mymod_reveal", () -> Storyboard.of()
   the world, a fixed size on screen), `speech` (words over an entity's head, carried with it).
 - `CineFx`: `shake`, `flash`, `fade`, `tint`, `vignette`, `blur`.
 
+## Even playback: what the engine does, what a scene can do (1.7.0)
+
+- **After a hang** the scene is level with its sound again in the same frame. The game runs at most ten ticks a frame and forgets the rest, so
+  half a second and more used to put the picture behind the voices for good. `GameClock` counts what was lost, `ClientScenes` makes it up and runs
+  every cue missed (200 ticks at most), and a sound whose cue comes late starts that far in, or not at all if it would be over. `CineSound.late()`
+  is how late the cue running now is, for a scene that starts sounds of its own making. A streamed sound (music) starts from its beginning.
+- **Behind or ahead of the server** without a hang: a client more than 3 ticks behind runs 1.1x, one more than 10 ahead 0.5x, until level.
+- **Sounds before their cue**: the game decodes a sound the first time it is played, so it was heard 16 to 410 ms late. A `Storyboard` has its
+  `line`s decoded as it starts. Name the rest: `.preload(p -> p.sounds("mymod:boom").voice("ignis", "roar").textures(SKIN))`, or
+  `CineScript.preload` in a script of your own. `ClientScenes.prepare(key)` does it before the scene (the boss is near): a cue in the first
+  half second needs that.
+- **A place nobody is at**: `SceneSpec.of(...).prepare()` a few seconds before `start()` has the server load it (held 20 s).
+- **What is behind the camera** is still drawn if the scene draws it: `if (CineFx.seen(at, radius)) Actor.draw(...)`. Give the radius room. Not
+  for a GeckoLib actor whose clip starts when it is first drawn, unless it may start late.
+- **Zoom and roll** move every frame as the camera does. A shot marked exact is still put in place tick by tick: give it a `frameShot`.
+
 ## Who watches: audiences and ferrying
 
 `SceneSpec.audience(NEARBY | LEVEL | SERVER | LISTED)`, `.range(blocks)`, `.players(list)`. A scene with `.ferry(true)` (on by default for
@@ -85,6 +101,10 @@ Search an autoshot run's log for them.
   `Storyboard` names its own), the camera's place, aim, lens and roll, whether the view is clear, and the last cues fired with their ticks.
 - `/groid scene debug director`: the scene plays but the camera is not taken; walk the set while the camera is drawn (frustum, aim), with its
   trail and the path ahead (`CineScript.preview`), and the scene's anchor and axes (front red, right green, up blue).
+- **How evenly it plays**: the overlay's frame line (fps, average, slowest 1 in 100, worst, and the scene's own share). In the log, every scene ends with
+  `[cine] '<scene>' played: ... fps, slowest 1% ..., worst ... at tick N (<shot>)`, and a frame over 100 ms is named with its shot: `[cine] slow: ...`.
+- `./gradlew runEngineClient -Pcinebench` (or `=stall,crowd`): films small scenes in a flat world, measures all of the above, logs `[bench] ...`
+  and quits; about a minute after the game is up (`client/dev/CineBench`).
 - `/groid scene pause|resume|step [ticks]|seek <tick>`: hold the clock on the server and every screen, run it on a few ticks, jump ahead.
 - `/groid scene view <id> [players]`: watch a running scene from anywhere.
 

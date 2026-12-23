@@ -24,7 +24,7 @@ import java.util.List;
  * key, which cycles them):
  * <ul>
  * <li><b>The overlay</b>: the scene, its tick (and whether it is held), the shot playing ({@link CineScript#shotName}), the camera's place,
- * aim, lens and roll, whether the view is clear, and the last cues it fired (sounds, lines, titles, flashes) with the tick of each.</li>
+ * aim, lens and roll, whether the view is clear, how long its frames take, and the last cues it fired (sounds, lines, titles, flashes) with the tick of each.</li>
  * <li><b>The director's view</b>: the scene plays but the camera is not taken: you walk round the set while the scripted camera is drawn where
  * it stands (its frustum, its aim), with the trail it has made and, for a script that can say ({@link CineScript#preview}, every
  * {@link Storyboard}), the path it will take; the scene's anchor and axes are drawn too, for laying out {@link SceneCtx#at}.</li>
@@ -115,6 +115,8 @@ public final class CineDebug {
         }
     }
 
+    static String shotName(SceneCtx c) { return shotLabel(c); }
+
     private static String shotLabel(SceneCtx c) {
         CineScript s = ClientScenes.script();
         String n = s == null ? null : s.shotName(c);
@@ -144,6 +146,7 @@ public final class CineDebug {
                 rows.add(String.format(java.util.Locale.ROOT, "fov %.0f  roll %.0f  %s%s%s  view: %s", shot.fov(), shot.roll(), shot.cut() ? "cut " : "",
                         shot.free() ? "free " : "", shot.exact() ? "exact" : "", view));
             } else rows.add("camera with the player");
+            rows.add(FrameTimes.line());
             rows.add("anchor " + fmt(c.anchor) + "  yaw " + Math.round(c.yaw));
             for (Note note : NOTES) rows.add("  " + note.tick + "  " + note.text);
         }

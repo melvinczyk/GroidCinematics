@@ -3,6 +3,7 @@ package com.groid.cine.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import net.minecraftforge.client.event.ViewportEvent;
 
 import java.util.ArrayList;
@@ -25,6 +26,21 @@ public final class CineFx {
     private static int tintColor;
     private static float blurWant, blurNow;
     private static float vignette, vignetteO, vignetteTarget;
+
+    @Nullable private static net.minecraft.client.renderer.culling.Frustum view;
+
+    static void view(@Nullable net.minecraft.client.renderer.culling.Frustum f) {
+        view = f;
+    }
+
+    /**
+     * May anything within {@code radius} of {@code middle} be on the screen this frame? For {@link CineScript#render}: a crowd, a set piece or a cloud of
+     * effects behind the camera need not be drawn. Give it room: a wing, a cape and a jump all count. (An actor whose clips start when it is first
+     * drawn, as GeckoLib's do, should go on being drawn through the scene, or be asked with a radius that takes in the ticks before it is seen.)
+     */
+    public static boolean seen(Vec3 middle, double radius) {
+        return view == null || view.isVisible(new net.minecraft.world.phys.AABB(middle.x - radius, middle.y - radius, middle.z - radius, middle.x + radius, middle.y + radius, middle.z + radius));
+    }
 
     private CineFx() {}
 

@@ -64,6 +64,17 @@ public final class SceneCtx {
         if (!paused) clock += rate;
     }
 
+    /** {@code ticks} the game never ran (it hung longer than it makes up for): the scene is where it would be now. */
+    void lost(int ticks) {
+        if (paused) return;
+        clock += ticks;
+        // the server's clock came in with the hang's first tick and hurried the others: that much of it is made up already
+        if (rate > 1) {
+            clock -= GameClock.MOST * (rate - 1);
+            rate = 1;
+        }
+    }
+
     /** The server moved the clock (a seek, a step, a pause). */
     void set(int tick, boolean held) {
         clock = tick;
@@ -74,14 +85,15 @@ public final class SceneCtx {
     /**
      * The server's tick for the scene, sent every second: a client half a second or more ahead of a badly lagging server runs at half speed until
      * it is level again (smoothly, never rewound: its cues are not played twice), so the scene on screen keeps pace with what the server does in
-     * it (the boss released, the next scene begun). A client behind is never jumped forward: that would fire the cues between at once, lines
-     * over lines.
+     * it (the boss released, the next scene begun). One a little behind (a game that cannot keep twenty ticks a second) runs a tenth faster until it is
+     * level: too little to see. It is never jumped forward from here; a hang is made up at once, on this side ({@link #lost}).
      */
     void sync(int serverTick) {
         if (paused) return;
         double drift = clock - serverTick;
         if (drift > 10) rate = 0.5;
-        else if (drift <= 0.5) rate = 1;
+        else if (drift < -3) rate = 1.1;
+        else if (rate < 1 ? drift <= 0.5 : drift >= -0.5) rate = 1;
     }
 
     /** True while the clock runs slow to let the server catch up. */

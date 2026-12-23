@@ -103,6 +103,13 @@ public final class SceneSpec {
         return this;
     }
 
+    /** Has the server load the scene's place now, round its anchor and its view point, without starting it: call it a few seconds before {@link #start}. */
+    public SceneSpec prepare() {
+        SceneManager.prepare(level, anchor, 8);
+        if (viewPoint != null) SceneManager.prepare(level, viewPoint, 8);
+        return this;
+    }
+
     public ActiveScene start() {
         return SceneManager.start(this);
     }

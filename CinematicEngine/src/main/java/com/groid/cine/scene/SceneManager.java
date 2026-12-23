@@ -90,6 +90,19 @@ public final class SceneManager {
         return start(SceneSpec.of(level, key, anchor, yaw, duration).ticker(ticker).onEnd(onEnd));
     }
 
+    /** Chunks held ready for a scene, by their middle; each lets go of itself after a while. */
+    private static final net.minecraft.server.level.TicketType<net.minecraft.world.level.ChunkPos> SET =
+            net.minecraft.server.level.TicketType.create("cinematicengine_set", java.util.Comparator.comparingLong(net.minecraft.world.level.ChunkPos::toLong), 400);
+
+    /**
+     * Loads the chunks within {@code radius} of {@code middle} in the background and holds them twenty seconds: called a few seconds before a scene is
+     * shown somewhere nobody is, its first shots are of the place and not of a hole being filled in. {@link SceneSpec#prepare} does it for a scene's own.
+     */
+    public static void prepare(ServerLevel level, Vec3 middle, int radius) {
+        var at = new net.minecraft.world.level.ChunkPos(net.minecraft.core.BlockPos.containing(middle));
+        level.getChunkSource().addRegionTicket(SET, at, Math.min(radius, level.getServer().getPlayerList().getViewDistance()), at);
+    }
+
     public static ActiveScene start(SceneSpec spec) {
         ActiveScene s = new ActiveScene(nextId++, spec);
         SCENES.add(s);

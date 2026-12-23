@@ -76,9 +76,26 @@ public final class ClientScenes {
         if (ctx != null) finish();
         ctx = new SceneCtx(m);
         script = make.get();
+        try {
+            script.preload(ctx, CinePreload.INSTANCE);
+        } catch (Throwable e) {
+            CinematicEngine.LOG.error("[cine] '{}' could not name what it plays", m.key(), e);
+        }
+        FrameTimes.started();
         hideNightVision();
         CineDebug.started(ctx);
         CinematicEngine.LOG.info("[cine] watching '{}' from tick {}", m.key(), ctx.t());
+    }
+
+    /** A scene of this kind is about to be shown (its boss is near, its door is opening): what it plays and shows is made ready now ({@link CineScript#preload}). */
+    public static void prepare(String key) {
+        Supplier<CineScript> make = SCRIPTS.get(key);
+        if (make == null) return;
+        try {
+            make.get().preload(null, CinePreload.INSTANCE);
+        } catch (Throwable e) {
+            CinematicEngine.LOG.error("[cine] '{}' could not be made ready", key, e);
+        }
     }
 
     public static void stop(int id) {
@@ -122,6 +139,7 @@ public final class ClientScenes {
 
     private static void finish() {
         if (ctx != null && script != null) {
+            FrameTimes.ended(ctx);
             try {
                 script.end(ctx);
             } catch (Throwable e) {
@@ -135,7 +153,10 @@ public final class ClientScenes {
         restoreNightVision();
     }
 
-    /** Client tick: the script's cues for every scene tick since the last (caught up after lag, at most two seconds' worth). */
+    /** The longest hang whose cues are all still given, in ticks: a fade back from black must not be lost with it. */
+    private static final int HANG = 200;
+
+    /** Client tick: the script's cues for every scene tick since the last (caught up after a seek, at most two seconds' worth; after a hang, all of them). */
     static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (ctx == null) return;
@@ -144,6 +165,11 @@ public final class ClientScenes {
             return;
         }
         ctx.advance();
+        int lost = GameClock.lost();
+        if (lost > 0 && !ctx.paused()) {
+            CinematicEngine.LOG.info("[cine] '{}': the game hung at tick {}; {} ticks made up", ctx.key, ctx.t(), lost);
+            ctx.lost(lost);
+        }
         hideNightVision();
         int now = ctx.t();
         if (now > ctx.duration + OVERRUN) {
@@ -151,13 +177,18 @@ public final class ClientScenes {
             return;
         }
         if (ctx.lastTick == Integer.MIN_VALUE) ctx.lastTick = now - 1;
-        int from = Math.max(ctx.lastTick + 1, now - 40);
+        int from = Math.max(ctx.lastTick + 1, now - (lost > 0 ? HANG : 40));
         try {
-            for (int t = from; t <= now; t++) script.tick(ctx, t);
+            for (int t = from; t <= now; t++) {
+                CineSound.late(lost > 0 ? now - t : GameClock.late());
+                script.tick(ctx, t);
+            }
         } catch (Throwable e) {
             CinematicEngine.LOG.error("[cine] '{}' failed at tick {}; leaving it", ctx.key, now, e);
             finish();
             return;
+        } finally {
+            CineSound.late(0);
         }
         ctx.lastTick = now;
     }

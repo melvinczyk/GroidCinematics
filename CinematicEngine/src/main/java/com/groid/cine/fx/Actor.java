@@ -21,6 +21,7 @@ import java.util.function.Consumer;
  */
 public final class Actor {
     private static int drawing;
+    private static final java.util.Set<net.minecraft.world.entity.EntityType<?>> FAILED = new java.util.HashSet<>();
 
     private Actor() {}
 
@@ -64,8 +65,9 @@ public final class Actor {
         try {
             var r = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e);
             r.render(e, yaw, frac, pose, buffers, light);
-        } catch (Throwable ignored) {
-            // a renderer that cannot draw a body outside the world: no actor
+        } catch (Throwable ex) {
+            // a renderer that cannot draw a body outside the world: no actor (said once: a missing one is hard to find otherwise)
+            if (FAILED.add(e.getType())) com.groid.cine.CinematicEngine.LOG.warn("[cine] the actor {} could not be drawn", e.getType(), ex);
         } finally {
             drawing--;
             pose.popPose();

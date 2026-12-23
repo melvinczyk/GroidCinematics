@@ -59,6 +59,8 @@ public class Storyboard implements CineScript {
     @Nullable private Render render;
     @Nullable private Cue end;
     private boolean hush;
+    private final List<String[]> lines = new ArrayList<>();
+    @Nullable private java.util.function.Consumer<CinePreload> preload;
 
     @FunctionalInterface
     public interface Hud {
@@ -120,11 +122,13 @@ public class Storyboard implements CineScript {
 
     /** A voiced, subtitled line ({@link CineSound#line}). */
     public Storyboard line(int t, String bank, String line, Component who, int color) {
+        lines.add(new String[]{bank, line});
         return at(t, (c, u) -> CineSound.line(bank, line, c.anchor, who, color));
     }
 
     /** A voiced line whose subtitle is typed out as it is spoken. */
     public Storyboard lineTyped(int t, String bank, String line, Component who, int color) {
+        lines.add(new String[]{bank, line});
         return at(t, (c, u) -> CineSound.lineTyped(bank, line, who, color));
     }
 
@@ -188,6 +192,12 @@ public class Storyboard implements CineScript {
         return this;
     }
 
+    /** The sounds and textures its cues use, made ready as it starts (its {@link #line lines} are already). */
+    public Storyboard preload(java.util.function.Consumer<CinePreload> p) {
+        this.preload = p;
+        return this;
+    }
+
     /** The world's own sounds are silenced through it (only the scene's are heard). */
     public Storyboard hush() {
         this.hush = true;
@@ -238,6 +248,12 @@ public class Storyboard implements CineScript {
         Seg s = seg(c.t());
         if (s == null) return null;
         return (shots.indexOf(s) + 1) + "/" + shots.size() + " " + s.name + " [" + s.from + "-" + s.to + "]";
+    }
+
+    @Override
+    public void preload(@Nullable SceneCtx c, CinePreload p) {
+        for (String[] l : lines) p.voice(l[0], l[1]);
+        if (preload != null) preload.accept(p);
     }
 
     @Override

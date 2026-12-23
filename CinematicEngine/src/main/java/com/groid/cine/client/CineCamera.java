@@ -26,10 +26,12 @@ public final class CineCamera {
     /** What the view was through before the scene took it (the player, or the one a mod put it on, as Groid World's battle view does). */
     @Nullable private static net.minecraft.world.entity.Entity savedEntity;
     private static float bars, barsO;
-    private static float fov = 70;
-    private static float roll;
+    private static float fov = 70, fovO = 70;
+    private static float roll, rollO;
     /** The fallback angle picked for the current shot, kept until the next cut so the camera does not hop. */
     private static int unblockPick;
+    /** The scene tick no angle at all was clear in: not searched for again until the next (a camera placed every frame asked 400 rays a frame). */
+    private static int noWayAt = Integer.MIN_VALUE;
 
     private CineCamera() {}
 
@@ -49,9 +51,20 @@ public final class CineCamera {
         return roll;
     }
 
+    /** The lens at this frame: a zoom moves between ticks as the camera does. */
+    static float fov(float partial) {
+        return Mth.lerp(partial, fovO, fov);
+    }
+
+    static float roll(float partial) {
+        return Mth.lerp(partial, rollO, roll);
+    }
+
     static void tick() {
         Minecraft mc = Minecraft.getInstance();
         barsO = bars;
+        fovO = fov;
+        rollO = roll;
         SceneCtx c = ClientScenes.ctx();
         CineScript s = ClientScenes.script();
         Shot shot = null;
@@ -83,7 +96,7 @@ public final class CineCamera {
         mc.options.setCameraType(CameraType.FIRST_PERSON);
         camera = new Marker(EntityType.MARKER, mc.level);
         place(shot, true);
-        fov = shot.fov();
+        fov = fovO = shot.fov();
         mc.setCameraEntity(camera);
     }
 
@@ -96,8 +109,8 @@ public final class CineCamera {
         if (savedType != null) mc.options.setCameraType(savedType);
         savedType = null;
         camera = null;
-        fov = 70;
-        roll = 0;
+        fov = fovO = 70;
+        roll = rollO = 0;
     }
 
     /**
@@ -118,8 +131,8 @@ public final class CineCamera {
 
     private static void pin(Shot shot) {
         place(shot, true);
-        fov = shot.fov();
-        roll = shot.roll();
+        fov = fovO = shot.fov();
+        roll = rollO = shot.roll();
     }
 
     private static void move(Shot shot) {
@@ -132,7 +145,7 @@ public final class CineCamera {
         boolean cut = shot.cut() || jumped(shot);
         if (cut) unblockPick = 0;
         place(shot, cut);
-        if (cut) fov = shot.fov();
+        if (cut) fov = fovO = shot.fov();
         else fov += (shot.fov() - fov) * 0.3F;
         roll += (shot.roll() - roll) * 0.4F;
     }
@@ -198,6 +211,23 @@ public final class CineCamera {
     private static Shot unblock(Minecraft mc, Shot s) {
         Vec3 rel = s.eye().subtract(s.lookAt());
         if (rel.lengthSqr() < 1e-4) return s;
+        SceneCtx c = ClientScenes.ctx();
+        int now = c == null ? Integer.MIN_VALUE : c.t();
+        if (now != noWayAt || now == Integer.MIN_VALUE) {
+            Shot round = around(mc, s, rel);
+            if (round != null) return round;
+            noWayAt = now;
+        }
+        Vec3 hit = firstHit(mc, s.lookAt(), s.eye());
+        Vec3 back = rel.normalize();
+        Vec3 in = hit.subtract(back.scale(0.5));
+        if (in.distanceTo(s.lookAt()) < 0.8) in = s.lookAt().add(back.scale(0.8));
+        return new Shot(in, s.lookAt(), s.fov(), s.roll(), s.cut(), false);
+    }
+
+    /** The first clear angle on the subject from the one picked last, or null. */
+    @Nullable
+    private static Shot around(Minecraft mc, Shot s, Vec3 rel) {
         int i = 0;
         // round it a twelfth of a turn at a time, then higher, then nearer: in a cluttered hall (a gate of pillars and blades) the high
         // and near views are often the only clear ones
@@ -216,11 +246,7 @@ public final class CineCamera {
                 }
             }
         }
-        Vec3 hit = firstHit(mc, s.lookAt(), s.eye());
-        Vec3 back = rel.normalize();
-        Vec3 in = hit.subtract(back.scale(0.5));
-        if (in.distanceTo(s.lookAt()) < 0.8) in = s.lookAt().add(back.scale(0.8));
-        return new Shot(in, s.lookAt(), s.fov(), s.roll(), s.cut(), false);
+        return null;
     }
 
     /**
