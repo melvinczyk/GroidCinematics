@@ -1,21 +1,23 @@
-# Groid World + Cinematic Engine
+# Groid World
 
-Two Forge 1.20.1 (47.4.10) mods, Java 17, one repo (`github.com/melvinczyk/GroidCinematics`, branch `master`):
+A Forge 1.20.1 (47.4.10) mod, Java 17 (`github.com/melvinczyk/GroidCinematics`, branch `master`), and the engine it films with:
 - **Groid World** (`GroidWorld/`): the Groid Pack's lore mod: boss cutscenes, the Wisp, Helvar's world, boss gear, world mechanics. Modid
   `groidcinematics` (never rename it: worlds would lose every item and entity), package `com.groid.cinematics`, version `gradle.properties:mod_version`,
   jar `groidworld-<ver>.jar`. Needs the engine. Its folder also holds `docs/`, `lore/`, `tools/` (asset generators, Blockbench viewers, voice) and `run/`.
-- **Cinematic Engine** (`CinematicEngine/`): the reusable scene engine. Modid `cinematicengine`, package `com.groid.cine`, version
-  `gradle.properties:engine_version` (Groid World needs `engine_version_range`). Knows nothing of Groid: mods register scripts, voice namespaces,
-  hushed keys, casts. Guide: `CinematicEngine/docs/CINEMATIC_ENGINE.md`.
+- **Cinematic Engine**: a mod and repository of its own (`github.com/melvinczyk/CinematicEngine`), checked out beside this one as `../CinematicEngine`.
+  Modid `cinematicengine`, package `com.groid.cine`. Groid World builds against its jar in `libs/` (`gradle.properties:engine_version`) and needs
+  `engine_version_range`; `./gradlew install` in the engine puts the jar there. Its own `CLAUDE.md` is the short guide. Never copy its source in here.
+- **A new cutscene is a film** (a JSON file or `Film.of` in Java), checked and pictured without the game: `../CinematicEngine/docs/SCENE_FILES.md`,
+  `python ../CinematicEngine/tools/cine.py check|frames <file>`. Groid World's go in `GroidWorld/src/main/resources/data/groidcinematics/cine/`.
 
-The root holds only the two mod folders and the shared Gradle build (`settings.gradle`, `build.gradle`, `gradle.properties`, `gradle/`, the
+The root holds only `GroidWorld/` and the Gradle build (`settings.gradle`, `build.gradle`, `gradle.properties`, `gradle/`, the
 wrapper) plus `libs/` (gitignored). Nothing else goes at the root. Paths in Groid World's docs, comments and tools are relative to `GroidWorld/`:
 run `./gradlew` from the root and `python tools/...` from `GroidWorld/`.
 
 ## Rules
 
 - **Branch for every change.** Start: `git fetch origin && git switch -c claude/<task> origin/master`. When finished: `./gradlew build`, bump
-  `mod_version` (never reuse a released one; bump `engine_version` too when the engine changed, and widen `engine_version_range` on a major), merge into `master` (`git switch master && git pull --ff-only && git merge --no-ff claude/<task>`), build again, `git push`,
+  `mod_version` (never reuse a released one; when the engine changed, set `engine_version` to its new jar, and widen `engine_version_range` on a major), merge into `master` (`git switch master && git pull --ff-only && git merge --no-ff claude/<task>`), build again, `git push`,
   then tag `git tag -a v<ver> -m "Groid Cinematics <ver>" && git push origin v<ver>`.
 - Avoid making new worktrees, prefer making a new branch.
 - At the end of every main fix, always merge back into master, always do this but if there are conflicts then notify the user.
@@ -38,14 +40,14 @@ run `./gradlew` from the root and `python tools/...` from `GroidWorld/`.
 
 ## Layout
 
-`CinematicEngine/src/main/java/com/groid/cine/`: `scene/` (server: `SceneManager`, `SceneSpec` audiences, `Ferry`, `VoiceBank`, `Staged`),
+`../CinematicEngine/src/main/java/com/groid/cine/`: `film/` (scene files), `scene/` (server: `SceneManager`, `SceneSpec` audiences, `Ferry`, `VoiceBank`, `Staged`),
 `client/` (`ClientScenes` + `CineScript`: `shot()` camera, `tick()` events, `render()` world fx, `hud()`/`fog()`; `Storyboard`, `Cam`, `CamPath`,
 `CineCamera`, `CineSound`, `CineHud`, `CineFx`, `CineDebug`), `perform/`, `fx/`, `net/CineNet`, `command/SceneCommands`.
 `GroidWorld/src/main/java/com/groid/cinematics/`: `cinema/dev/` (autoshot), `wisp/`, `voice/`, `helvar/`, `gear/`, `lore/`, `core/` (net, commands),
 `boss/` (fight tracking, the ledger, gates: docs/BOSS_FIGHTS.md), `compat/<mod>`. Commands: operators `/groid scene|boss|wisp|helvar|world`, players `/wisp`; never add a root (`docs/COMMANDS.md`).
 
 Docs (in `GroidWorld/docs/` unless named). Read the one for the area you touch:
-- Engine: `CinematicEngine/docs/CINEMATIC_ENGINE.md` (writing, viewing and debugging scenes). Repo state: `docs/RESTRUCTURE_STATUS.md` (layout, the cleanups, what is left).
+- Engine (`../CinematicEngine/docs/`): `SCENE_FILES.md` (writing a scene: start here), `CINEMATIC_ENGINE.md` (scenes in Java, sound, audiences, debugging), `DIRECTING.md`. Repo state: `docs/RESTRUCTURE_STATUS.md` (layout, the cleanups, what is left).
 - Operating the mod: `docs/COMMANDS.md`, `docs/SETTINGS_SCREEN.md`, `docs/DAMAGE_CAPS.md`, `docs/BOSS_FIGHTS.md` (fights, the ledger, the website's data), `docs/TROPHIES.md`, `docs/ARMOR_POWERS.md`.
 - **The endgame economy (materials, gems, beast parts, essence, calamity drops, what is blocked): `docs/ENDGAME.md`: start there, then `docs/proposals/ENDGAME_REWARDS.md`.**
 - Bosses: `docs/bosses/STATUS.md` (every boss), then one file per boss in `docs/bosses/`.
@@ -67,11 +69,11 @@ Record decisions there, not here.
   The `-dev` jars (Simply Swords, Simply Tooltips: SRG mixins, no refmap) are never plain copies, or `runClient` dies at launch:
   make them with `python GroidWorld/tools/dev_remap_mixins.py <pack jar> libs/<name>-dev.jar`, then delete their folders in
   `~/.gradle/caches/forge_gradle/deobf_dependencies/local/`.
-- `./gradlew build` (both jars: `CinematicEngine/build/libs`, `GroidWorld/build/libs`); `./gradlew test` (golden snapshots;
+- `./gradlew build` (`GroidWorld/build/libs`; the engine's jar must be in `libs/`); `./gradlew test` (golden snapshots;
   `./gradlew test "-Pgolden.update"` re-records after a deliberate change). The pack needs both jars in `mods/`.
 - In game: `./gradlew runClient -Pautoshot=<mode>` (Groid World with the engine; modes: the `MODES` table in `cinema/dev/AutoShot`, plus each boss compat's own). Frames go to
-  `GroidWorld/run/screenshots/`. The log names every bad camera frame: `grep "\[cine\] clip" GroidWorld/run/logs/latest.log`. `./gradlew runEngineClient`:
-  the engine alone (its own `CinematicEngine/run/`).
+  `GroidWorld/run/screenshots/`. The log names every bad camera frame: `grep "\[cine\] clip" GroidWorld/run/logs/latest.log`.
+  The engine alone: `./gradlew runClient` in `../CinematicEngine`.
   Autoshot hides the GUI (F1) for clean frames; `-Pautoshotgui` keeps it. Look at the frames before calling it done
   (from `GroidWorld/`: `python tools/sheet.py <glob> out.png`, `python tools/make_preview.py <scene> out.mp4`).
 - Jar size (144 MB at 0.243.0; measure with `unzip -lv`, not folder sizes): after porting a mod's assets run `tools/shrink_sounds.py`,

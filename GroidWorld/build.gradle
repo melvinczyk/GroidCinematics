@@ -1,4 +1,4 @@
-// Groid World: the pack's lore mod (boss cutscenes, the Wisp, Helvar's world, boss gear), built on CinematicEngine.
+// Groid World: the pack's lore mod (boss cutscenes, the Wisp, Helvar's world, boss gear), built on the Cinematic Engine (libs/cinematicengine-<v>.jar).
 // Its modid stays groidcinematics (worlds keep its items and entities); the jar is groidworld-<version>.jar.
 plugins {
     id 'eclipse'
@@ -32,7 +32,6 @@ minecraft {
             for (String c : groidMixins + ['cinematicengine.mixins.json']) args '-mixin.config=' + c
             mods {
                 "${mod_id}" { source sourceSets.main }
-                "${engine_mod_id}" { source project(':CinematicEngine').sourceSets.main }
             }
         }
         client {
@@ -106,7 +105,9 @@ dependencies {
     compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     // the scene engine every cutscene is filmed with (a separate mod: cinematicengine)
-    implementation project(':CinematicEngine')
+    if (!rootProject.file("libs/cinematicengine-${engine_version}.jar").exists())
+        throw new GradleException("libs/cinematicengine-${engine_version}.jar is missing: clone github.com/melvinczyk/CinematicEngine next to this folder and run ./gradlew install in it")
+    implementation fg.deobf("local:cinematicengine:${engine_version}")
     implementation fg.deobf("local:cataclysm:${cataclysm_version}")
     implementation fg.deobf("local:lionfishapi:${lionfish_version}")
     // Block Factory's Bosses (Helvar) and the GeckoLib it renders with
