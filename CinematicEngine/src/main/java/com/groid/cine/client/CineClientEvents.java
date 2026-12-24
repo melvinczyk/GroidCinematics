@@ -61,7 +61,7 @@ public final class CineClientEvents {
         if (mc.isPaused()) return;
         CullingCompat.tick();
         ClientScenes.tick();
-        if (ClientScenes.running()) silenceMusic(mc);
+        if (ClientScenes.running() && !ClientScenes.keepsMusic()) silenceMusic(mc);
         if (hushed()) hushWorld(mc);
         CineCamera.tick();
         CineFx.tick();
@@ -107,6 +107,7 @@ public final class CineClientEvents {
             event.setSound(null);
             return;
         }
+        if (ClientScenes.keepsMusic()) return;
         if (s.getSource() == net.minecraft.sounds.SoundSource.MUSIC || s.getSource() == net.minecraft.sounds.SoundSource.RECORDS) event.setSound(null);
     }
 

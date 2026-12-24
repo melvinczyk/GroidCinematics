@@ -31,7 +31,7 @@ public final class SceneSkip {
     static void tick() {
         Minecraft mc = Minecraft.getInstance();
         SceneCtx c = ClientScenes.ctx();
-        if (c == null || mc.player == null) {
+        if (c == null || mc.player == null || !ClientScenes.skippable()) {
             sceneId = -1;
             held = 0;
             total = shown = 0;
@@ -72,7 +72,7 @@ public final class SceneSkip {
 
     static void render(GuiGraphics g, int w, int h, int bar) {
         Minecraft mc = Minecraft.getInstance();
-        if (!ClientScenes.running() || mc.player == null) return;
+        if (!ClientScenes.skippable() || mc.player == null) return;
         UUID me = mc.player.getUUID();
         boolean others = voters.stream().anyMatch(u -> !u.equals(me));
         if (shown <= 0 && held <= 0 && voters.isEmpty()) return;

@@ -65,6 +65,21 @@ public interface CineScript {
         return false;
     }
 
+    /** The music playing is the scene's own (a band on its stage, a boss's song): it is not silenced. Without this no music plays under a scene. */
+    default boolean keepsMusic(SceneCtx c) {
+        return false;
+    }
+
+    /** Whether viewers may vote to skip it; false for a scene a client runs by itself from what it sees (no server scene to skip). */
+    default boolean skippable(SceneCtx c) {
+        return true;
+    }
+
+    /** A free, exact shot goes just where the script says, even against a wall (the author has placed it and seen it): the camera is not drawn off blocks. */
+    default boolean untouched(SceneCtx c) {
+        return false;
+    }
+
     /** What the shot playing now is called, for the scene overlay ({@code /groid scene debug}); null if the script does not say. */
     @Nullable
     default String shotName(SceneCtx c) {

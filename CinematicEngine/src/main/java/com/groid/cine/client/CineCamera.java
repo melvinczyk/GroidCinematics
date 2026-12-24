@@ -71,7 +71,7 @@ public final class CineCamera {
         if (c != null && s != null && mc.level != null && mc.player != null && mc.player.isAlive()) {
             shot = s.shot(c);
             if (shot != null && !shot.free()) shot = unblock(mc, shot);
-            if (shot != null) shot = clearOf(mc, outOfSubject(shot));
+            if (shot != null && !untouched(c, s, shot)) shot = clearOf(mc, outOfSubject(shot));
         }
         if (shot != null && CineDebug.director()) {
             // drawn where it would be, not looked through
@@ -126,7 +126,12 @@ public final class CineCamera {
         if (shot == null) return;
         // an exact shot that is not free (indoors: a crypt, a gate) is still kept off the walls
         if (!shot.free()) shot = unblock(Minecraft.getInstance(), shot);
-        pin(clearOf(Minecraft.getInstance(), outOfSubject(shot)));
+        pin(untouched(c, s, shot) ? shot : clearOf(Minecraft.getInstance(), outOfSubject(shot)));
+    }
+
+    /** Left exactly where the script put it ({@link CineScript#untouched}). */
+    static boolean untouched(SceneCtx c, CineScript s, Shot shot) {
+        return shot.free() && shot.exact() && s.untouched(c);
     }
 
     private static void pin(Shot shot) {

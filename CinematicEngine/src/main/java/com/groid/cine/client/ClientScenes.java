@@ -42,6 +42,16 @@ public final class ClientScenes {
         return false;
     }
 
+    /** The scene playing now has music of its own ({@link CineScript#keepsMusic}). */
+    static boolean keepsMusic() {
+        return ctx != null && script != null && script.keepsMusic(ctx);
+    }
+
+    /** There is a scene, and its viewers may skip it ({@link CineScript#skippable}). */
+    static boolean skippable() {
+        return ctx != null && script != null && script.skippable(ctx);
+    }
+
     /** The keys of every registered script, sorted (for commands and the overlay). */
     public static List<String> keys() {
         List<String> k = new ArrayList<>(SCRIPTS.keySet());
