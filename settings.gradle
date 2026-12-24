@@ -11,5 +11,6 @@ plugins {
 
 rootProject.name = 'GroidCinematics'
 
-// the scene engine (modid cinematicengine) and the Groid World mod built on it (modid groidcinematics: never renamed, worlds keep its items)
-include 'CinematicEngine', 'GroidWorld'
+// Groid World (modid groidcinematics: never renamed, worlds keep its items). The scene engine it films with is its own mod and repository
+// (github.com/melvinczyk/CinematicEngine, checked out next to this one): its jar comes from libs/, put there by its `./gradlew install`.
+include 'GroidWorld'
