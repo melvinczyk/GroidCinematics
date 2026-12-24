@@ -65,6 +65,12 @@ ClientScenes.register("mymod_reveal", () -> Storyboard.of()
   for a GeckoLib actor whose clip starts when it is first drawn, unless it may start late.
 - **Zoom and roll** move every frame as the camera does. A shot marked exact is still put in place tick by tick: give it a `frameShot`.
 
+## A scene a client runs by itself (1.8.0)
+
+A fight whose cutscenes follow a synced state (Papon's) starts its own on each client: `ClientScenes.start(new CineNet.Start(id, key, ...))` with a
+negative id, `ClientScenes.stop(id)` when the state is over. Its script answers `skippable` false (there is no server scene to vote on),
+`keepsMusic` true if the song on stage plays on through it, and `untouched` true if its free, exact shots are to stand exactly where it says.
+
 ## Who watches: audiences and ferrying
 
 `SceneSpec.audience(NEARBY | LEVEL | SERVER | LISTED)`, `.range(blocks)`, `.players(list)`. A scene with `.ferry(true)` (on by default for
