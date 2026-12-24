@@ -51,6 +51,10 @@ com.groid.cinematics
 Asset generators and Blockbench viewers in `tools/` that nothing references (`gen_fx.py`, `gen_wisp_motes.py`, `gen_paladin_blade.py`; `bb_hound.py`, `bb_roaring.py`,
 `bb_weapons.py`; `voice_live.sh`) were kept: the generators are how shipped assets were made, the viewers are how a model is reviewed.
 
+### Pass 5: the engine leaves (branch `claude/engine-own-mod`, 2026-12-23)
+The Cinematic Engine is its own repository, `github.com/melvinczyk/CinematicEngine` (its history went with it), checked out as `../CinematicEngine`. This one
+builds Groid World alone, against the engine's jar in `libs/`. The passes below are as they were: their `CinematicEngine/` paths are in that repository now.
+
 ### Pass 3: two mods (branch `claude/engine-split`, 2026-10-26)
 The repo builds two mods. `CinematicEngine/` (modid `cinematicengine`, package `com.groid.cine`): what was `cinema/scene|client|perform|fx|mixin`,
 made mod-agnostic (its own channel `CineNet`, config, mixins; voice banks, hushed scenes and player casts registered by the mod that owns
